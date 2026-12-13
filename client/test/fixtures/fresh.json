@@ -17,29 +17,17 @@
     },
     "heritage": {
         "name": "",
-        "wises": [
-            "",
-            "",
-            ""
-        ]
+        "wises": ["", "", ""]
     },
     "background": {
         "name": "",
-        "wises": [
-            "",
-            "",
-            ""
-        ]
+        "wises": ["", "", ""]
     },
     "traits": [],
     "notTraits": [],
     "desires": [],
     "notDesires": [],
-    "features": [
-        "",
-        "",
-        ""
-    ],
+    "features": ["", "", ""],
     "featuresCrucibles": {
         "age": "",
         "clothing": "",

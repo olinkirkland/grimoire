@@ -17,39 +17,17 @@
     },
     "heritage": {
         "name": "Sage",
-        "wises": [
-            "Libraries",
-            "Old tongues",
-            "Footnotes"
-        ]
+        "wises": ["Libraries", "Old tongues", "Footnotes"]
     },
     "background": {
         "name": "Apprentice",
-        "wises": [
-            "Cantrips",
-            "Cellars",
-            "Gossip"
-        ]
+        "wises": ["Cantrips", "Cellars", "Gossip"]
     },
-    "traits": [
-        "curious",
-        "quiet"
-    ],
-    "notTraits": [
-        "rash"
-    ],
-    "desires": [
-        "knowledge",
-        "wisdom"
-    ],
-    "notDesires": [
-        "glory"
-    ],
-    "features": [
-        "ink-stained fingers",
-        "silver streak in hair",
-        "soft laugh"
-    ],
+    "traits": ["curious", "quiet"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "wisdom"],
+    "notDesires": ["glory"],
+    "features": ["ink-stained fingers", "silver streak in hair", "soft laugh"],
     "featuresCrucibles": {
         "age": "",
         "clothing": "",
@@ -59,10 +37,7 @@
         "hair": ""
     },
     "path": "wizard",
-    "talents": [
-        "spellcraft",
-        "familiar"
-    ],
+    "talents": ["spellcraft", "familiar"],
     "talentsData": {
         "spellcraft": {
             "spellCrucibles": {
@@ -74,9 +49,7 @@
                 "theorem": "Flame kisses the wick",
                 "magicSchool": "evocation"
             },
-            "theorems": [
-                "Flame kisses the wick"
-            ]
+            "theorems": ["Flame kisses the wick"]
         },
         "familiar": {
             "name": "Pipkin",

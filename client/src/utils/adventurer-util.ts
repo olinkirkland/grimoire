@@ -1,5 +1,5 @@
 import talentsData from '@/assets/data/talents.json';
-import Adventurer from '@/adventurer';
+import type Adventurer from '@/adventurer';
 import { t } from '@/i18n/locale';
 import { CoreTalentsByPath, Step } from '@/step';
 import { v4 as uuid } from 'uuid';
@@ -12,9 +12,9 @@ export const Modify = {
 /**
  * Import an adventurer from a URI.
  * @param uri - The URI string to import.
- * @returns The imported adventurer or null if the import failed.
+ * @returns The raw decoded data. It is untrusted: run it through `loadAdventurer` from '@/schema' before use.
  */
-export function decodeURI(uri: string): Adventurer | null {
+export function decodeURI(uri: string): unknown {
     // Convert URL-safe Base64 back to standard Base64
     const base64String = uri
         .replace(/-/g, '+') // Replace '-' with '+'

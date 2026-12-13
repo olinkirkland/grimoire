@@ -17,34 +17,17 @@
     },
     "heritage": {
         "name": "",
-        "wises": [
-            "",
-            "",
-            ""
-        ]
+        "wises": ["", "", ""]
     },
     "background": {
         "name": "",
-        "wises": [
-            "",
-            "",
-            ""
-        ]
+        "wises": ["", "", ""]
     },
-    "traits": [
-        "confident",
-        "caring"
-    ],
-    "notTraits": [
-        "quiet"
-    ],
+    "traits": ["confident", "caring"],
+    "notTraits": ["quiet"],
     "desires": [],
     "notDesires": [],
-    "features": [
-        "",
-        "",
-        ""
-    ],
+    "features": ["", "", ""],
     "featuresCrucibles": {
         "age": "",
         "clothing": "",
@@ -54,9 +37,7 @@
         "hair": ""
     },
     "path": "bard",
-    "talents": [
-        "bardsong"
-    ],
+    "talents": ["bardsong"],
     "talentsData": {
         "bardsong": {
             "bardicInstrument": "Fiddle"
