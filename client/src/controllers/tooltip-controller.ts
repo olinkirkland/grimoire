@@ -20,10 +20,7 @@ export default class TooltipController {
         this.subject.next(d);
     }
 
-    public static open(
-        tooltip: ComponentOptions<any>,
-        tooltipConfig?: any
-    ): void {
+    public static open(tooltip: ComponentOptions<any>, tooltipConfig?: any): void {
         this.getInstance().dispatch({
             tooltip,
             tooltipConfig
