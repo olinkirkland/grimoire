@@ -105,6 +105,7 @@
             "title": "Import Successful"
         }
     },
+    "Short-link": { "loading": "Opening shared character..." },
     "Reference": { "page": "Page {page}" },
     "Step": {
         "Alchemist": {
@@ -1870,6 +1871,13 @@
             },
             "Save": { "label": "Save Image" },
             "Share": { "label": "Share as URL" },
+            "Short-URL": {
+                "copy": "Copy short link",
+                "error": "<p>The short link could not be created. Check your connection and try again.</p>",
+                "error-title": "Short Link Failed",
+                "label": "Create short link",
+                "loading": "Creating..."
+            },
             "copied": "Copied!",
             "instructions": "Customize and share your character sheet.",
             "title": "Review"

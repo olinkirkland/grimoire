@@ -6,44 +6,29 @@
 </template>
 
 <script setup lang="ts">
-import type Adventurer from '@/adventurer';
 import ModalController from '@/controllers/modal-controller';
 import { t } from '@/i18n/locale';
 import { PageName, router } from '@/router';
-import { loadAdventurer } from '@/schema';
-import { useAdventurersStore } from '@/store/adventurers-store';
-import { decodeURI } from '@/utils/adventurer-util';
-import { v4 as uuid } from 'uuid';
+import { importEncodedAdventurer } from '@/utils/import-util';
 import { ref } from 'vue';
 import InfoModal from '../modals/templates/InfoModal.vue';
 
 const encodedData = ref<string | null>(null);
 const { params } = router.currentRoute.value;
 encodedData.value = params.data as string | null;
-let adventurer: Adventurer | null = null;
-try {
-    if (encodedData.value) {
-        const result = loadAdventurer(decodeURI(encodedData.value));
-        if (result.ok) adventurer = result.adventurer;
-        else console.error('Invalid adventurer data:', result.error);
-    }
-} catch (e) {
-    console.error('Error decoding data:', e);
-}
+const result = importEncodedAdventurer(encodedData.value ?? '');
 
-if (adventurer) {
-    adventurer.id = uuid();
-    useAdventurersStore().addAdventurer(adventurer);
+if (result.ok) {
     router.push({
         name: PageName.ADVENTURER,
-        params: { id: adventurer.id }
+        params: { id: result.id }
     });
     ModalController.open(InfoModal, {
         title: t('Modals.Import.title'),
-        message: t('Modals.Import.message', { name: adventurer.name })
+        message: t('Modals.Import.message', { name: result.name })
     });
 } else {
-    console.error('No valid adventurer data found.');
+    console.error('No valid adventurer data found:', result.error);
     // Redirect to the home page and open an error modal
     router.push({ name: PageName.HOME });
     ModalController.open(InfoModal, {
