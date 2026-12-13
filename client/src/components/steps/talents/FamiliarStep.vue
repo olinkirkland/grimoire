@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import nameTablesData from '@/assets/data/familiar-name-tables.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import NamePicker from '@/components/ui/NamePicker.vue';
@@ -52,7 +52,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'familiar'>,
         required: true
     }
 });

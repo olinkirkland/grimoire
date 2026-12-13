@@ -25,7 +25,7 @@ function migrateV0ToV1(data: PlainObject): PlainObject {
     merged.schemaVersion = 1;
 
     const talents = Array.isArray(merged.talents) ? (merged.talents as string[]) : [];
-    const core = typeof merged.path === 'string' ? (CoreTalentsByPath as Record<string, string>)[merged.path] : null;
+    const core = typeof merged.path === 'string' ? CoreTalentsByPath[merged.path] : null;
     const keys = new Set([...talents, ...(core ? [core] : [])]);
     const talentsData = merged.talentsData as PlainObject;
     for (const key of keys) {

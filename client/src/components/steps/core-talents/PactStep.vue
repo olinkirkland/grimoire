@@ -106,7 +106,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import nameTablesData from '@/assets/data/patron-name-tables.json';
 import patronTrappingsData from '@/assets/data/patron-trappings.json';
 import TextAreaGroup from '@/components/ui/TextAreaGroup.vue';
@@ -115,7 +115,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'pact'>,
         required: true
     }
 });

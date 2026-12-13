@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import druidicTellsData from '@/assets/data/druidic-tells.json';
 import talentsData from '@/assets/data/talents.json';
 import wildTalentsData from '@/assets/data/wild-talents.json';
@@ -78,7 +78,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'wild-shape'>,
         required: true
     }
 });

@@ -1,13 +1,11 @@
-import talentsData from '@/assets/data/talents.json';
 import type Adventurer from '@/adventurer';
-import { t } from '@/i18n/locale';
-import { CoreTalentsByPath, Step } from '@/step';
+import { getTalentSpec, isTalentId, TALENTS, type DataTalentId, type TalentData, type TalentDataMap } from '@/talents';
 import { v4 as uuid } from 'uuid';
 import { capitalizeFirstLetter } from './string-util';
 
 export const Modify = {
     STATS: 'modify-stats'
-};
+} as const;
 
 /**
  * Import an adventurer from a URI.
@@ -108,287 +106,24 @@ export function generateMarkovName(names: string[]): string | null {
 }
 
 /**
- * Return a template for talent data, if it's available.
- * @param name - The talent key (e.g., bardsong, frenzy)
- * @returns The template string or null if not available.
+ * Return a fresh copy of a talent's default data, if it stores any.
+ * @param key - The talent id (e.g., bardsong, frenzy)
+ * @returns The default data, or null for talents without data and unknown ids.
  */
-export function getTalentTemplate(key: string): any | null {
-    switch (key) {
-        case Step.CUSTOM:
-            return {
-                name: '',
-                description: '',
-                growth: ''
-            };
-            break;
-        case Step.BARDSONG:
-            return { bardicInstrument: '' };
-        case Step.FRENZY:
-            return {
-                frenzySources: [],
-                notFrenzySources: [],
-                scars: ['', '', '']
-            };
-        case Step.CHANNEL_DIVINITY:
-            return {
-                god: {
-                    name: '',
-                    epithet: ''
-                },
-                holySymbol: '',
-                domains: [
-                    {
-                        name: '',
-                        description: '',
-                        tenets: '',
-                        magic: ''
-                    },
-                    {
-                        name: '',
-                        description: '',
-                        tenets: '',
-                        magic: ''
-                    },
-                    {
-                        name: '',
-                        description: '',
-                        tenets: '',
-                        magic: ''
-                    }
-                ]
-            };
-        case Step.WILD_SHAPE:
-            return {
-                druidicTells: ''
-            };
-        case Step.WEAPON_MASTERY:
-            return {
-                origin: '',
-                originCrucible: '',
-                style: ''
-            };
-        case Step.DISCIPLINE:
-            return {
-                martialArtsStyle: {
-                    concepts: '',
-                    stances: '',
-                    weapons: ''
-                },
-                martialArtsCrucibles: {
-                    concepts: '',
-                    stances: '',
-                    weapons: ''
-                }
-            };
-        case Step.OATHSWORN:
-            return {
-                builder: '',
-                tenets: ['', '', '']
-            };
-        case Step.HUNTERS_MARK:
-            return { traps: ['', ''] };
-        case Step.EXPERTISE:
-            return {
-                skillset: '',
-                guildTraits: [],
-                notGuildTraits: [],
-                crimeBuilder: '',
-                crime: ''
-            };
-        case Step.SORCERY:
-            return {
-                magicPaths: [],
-                techniques: [],
-                wildSurgeCrucibles: {
-                    a: '',
-                    b: ''
-                }
-            };
-        case Step.PACT:
-            return {
-                patron: {
-                    name: '',
-                    communication: '',
-                    followerSize: 'some',
-                    details: '',
-                    color: '',
-                    patronCrucibles: {
-                        nature: '',
-                        desires: ''
-                    }
-                }
-            };
-        case Step.SPELLCRAFT:
-            return {
-                spellCrucibles: {
-                    style: '',
-                    essence: '',
-                    focus: ''
-                },
-                builder: {
-                    theorem: '',
-                    magicSchool: ''
-                },
-                theorems: []
-            };
-        case Step.BARDIC_LORE:
-            return {
-                wises: ['', '', '']
-            };
-        case Step.JACK_OF_ALL_TRADES:
-            return {
-                [Modify.STATS]: 1
-            };
-        case Step.WARSONGS:
-            return {
-                songs: ['', '', '']
-            };
-        case Step.HERBALISM:
-            return {
-                crucibles: {
-                    prefix: '',
-                    suffix: ''
-                }
-            };
-        case Step.PRIMORDIAL_FORCES:
-            return {
-                takenAgain: false,
-                forces: [] // fire, water, earth, air
-            };
-        case Step.ANIMAL_COMPANION:
-            return {
-                name: '',
-                description: '',
-                takenAgain: false,
-                tricks: [],
-                flaws: []
-            };
-        case Step.TROPHIES:
-            return {
-                trophies: []
-            };
-        case Step.ELDRITCH_GROWTH:
-            return {
-                name: ''
-            };
-        case Step.OTHERWORLDLY_FORM:
-            return {
-                effects: []
-            };
-        case Step.ARCANE_SPECIALTY:
-            return {
-                magicSchool: ''
-            };
-        case Step.MASTERED_THEOREM:
-            return {
-                theorem: -1
-            };
-        case Step.PRIMORDIAL_BONDS:
-            return {
-                bonds: {
-                    fire: {
-                        name: t(`Step.Primordial-bonds.fire`),
-                        intensity: '',
-                        nature: '',
-                        description: ''
-                    },
-                    water: {
-                        name: t(`Step.Primordial-bonds.water`),
-                        intensity: '',
-                        nature: '',
-                        description: ''
-                    },
-                    earth: {
-                        name: t(`Step.Primordial-bonds.earth`),
-                        intensity: '',
-                        nature: '',
-                        description: ''
-                    },
-                    air: {
-                        name: t(`Step.Primordial-bonds.air`),
-                        intensity: '',
-                        nature: '',
-                        description: ''
-                    }
-                }
-            };
-        case Step.TRUE_SHAPE:
-            return {
-                shape: '',
-                wildTalents: ['', '']
-            };
-        case Step.ARCANE_TRAINING:
-            return {
-                spellCrucibles: {
-                    style: '',
-                    essence: '',
-                    focus: ''
-                },
-                builder: {
-                    theorem: '',
-                    magicSchool: ''
-                },
-                theorems: []
-            };
-        case Step.DIVINE_BLESSING:
-            return {
-                god: {
-                    name: '',
-                    epithet: ''
-                },
-                holySymbol: '',
-                domain: {
-                    name: '',
-                    description: '',
-                    tenets: '',
-                    magic: ''
-                }
-            };
-        case Step.ELDRITCH_AFFINITY:
-            return { magicPaths: [], techniques: [] };
-        case Step.WISPS:
-            return { traits: [] };
-        case Step.ALCHEMIST:
-            return {
-                spellCrucibles: {
-                    style: '',
-                    essence: '',
-                    focus: ''
-                },
-                builder: {
-                    theorem: '',
-                    magicSchool: ''
-                },
-                theorems: []
-            };
-        case Step.FAMILIAR:
-            return {
-                name: '',
-                description: ''
-            };
-        case Step.INGENUITY:
-            return {
-                babble: '',
-                babbleCrucibles: {
-                    prefix: '',
-                    suffix: ''
-                }
-            };
-    }
-
-    return null;
+export function getTalentTemplate<K extends DataTalentId>(key: K): TalentDataMap[K];
+export function getTalentTemplate(key: string): TalentData | null;
+export function getTalentTemplate(key: string): TalentData | null {
+    if (!isTalentId(key)) return null;
+    const spec = TALENTS[key];
+    return 'defaults' in spec ? spec.defaults() : null;
 }
 
 /**
  * Return whether or not a talent belongs to a path (source).
- * @param key - The talent key (e.g., bardic-instrument, frenzy)
- * @param path - The path key (e.g., bard, druid)
- * @returns True if the talent belongs to the path, false otherwise.
+ * @param talent - The talent id (e.g., bardic-lore, frenzy)
+ * @param path - The path id (e.g., bard, druid)
+ * @returns True if the talent belongs to the path (core talents included), false otherwise.
  */
 export function isTalentInPath(talent: string, path: string): boolean {
-    // Core talent?
-    if (CoreTalentsByPath[path] === talent) return true;
-    // Non-core talent, look for source
-    const source = talentsData.find((t) => t.id === talent)?.source;
-    return !!source && source === path;
+    return getTalentSpec(talent)?.path === path;
 }

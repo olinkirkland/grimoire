@@ -160,6 +160,10 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                 if (point) drawRoughSlash(roughCanvas, point, color);
             });
 
+            // `any`: untyped view of talentsData for the notes switch below, where each case reads its own talent's
+            // fields. Goes away when the switch moves into the talent registry (#8).
+            const looseTalentsData: Record<string, any> = adventurer.talentsData;
+
             // Fill out talent bubbles
             for (const talent of adventurer.talents) {
                 // If it's not a talent from the adventurer's path, bubble it in
@@ -170,7 +174,7 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                 const point = sheetData.talents[talent as keyof typeof sheetData.talents];
                 if (point) drawRoughDot(roughCanvas, point, color);
 
-                const takenAgain = adventurer.talentsData[talent]?.takenAgain;
+                const takenAgain = looseTalentsData[talent]?.takenAgain;
                 if (takenAgain) {
                     const secondTalentName = talent + '-2';
                     const point2 = sheetData.talents[secondTalentName as keyof typeof sheetData.talents];
@@ -179,7 +183,7 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
             }
 
             // Write all talents in the notes section
-            for (const [key, talent] of Object.entries(adventurer.talentsData)) {
+            for (const [key, talent] of Object.entries(looseTalentsData)) {
                 // if (adventurer.path && isTalentInPath(key, adventurer.path))
                 switch (key) {
                     // Core Talents
@@ -464,7 +468,7 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                     case Step.BARDIC_LORE:
                         if (talent.wises.length > 0)
                             notesArray.push(
-                                `${t('Step.Bardic-lore.Painter.wises', { wises: joinStrings(adventurer.talentsData[Step.BARDIC_LORE].wises) })}`
+                                `${t('Step.Bardic-lore.Painter.wises', { wises: joinStrings(looseTalentsData[Step.BARDIC_LORE].wises) })}`
                             );
                         break;
                     case Step.WARSONGS:
@@ -724,7 +728,7 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                         break;
                     case Step.MASTERED_THEOREM:
                         const theoremIndex = talent.theorem;
-                        const masteredTheorem = adventurer.talentsData[Step.SPELLCRAFT].theorems[theoremIndex];
+                        const masteredTheorem = looseTalentsData[Step.SPELLCRAFT].theorems[theoremIndex];
                         notesArray.push(
                             t(`Step.Mastered-theorem.Painter.mastered-theorem`, {
                                 theorem: masteredTheorem.name,

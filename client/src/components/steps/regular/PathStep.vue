@@ -82,7 +82,7 @@ function onClickPath(path: string) {
     props.adventurer.path = path;
 
     // Update the adventurer's talentsData with the new path's core talent
-    const newCoreTalentKey = CoreTalentsByPath[path];
+    const newCoreTalentKey: string = CoreTalentsByPath[path];
     const talentTemplate = getTalentTemplate(newCoreTalentKey);
     if (talentTemplate) props.adventurer.talentsData[newCoreTalentKey] = talentTemplate;
 

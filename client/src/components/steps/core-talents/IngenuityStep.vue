@@ -103,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import { prefixes as prefixesData, suffixes as suffixesData } from '@/assets/data/technobabble.json';
 import CrucibleCard from '@/components/ui/CrucibleCard.vue';
 import { t } from '@/i18n/locale';
@@ -112,7 +112,7 @@ import gadgetData from '@/assets/data/gadget.json';
 import { capitalizeFirstLetter } from '@/utils/string-util';
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'ingenuity'>,
         required: true
     }
 });

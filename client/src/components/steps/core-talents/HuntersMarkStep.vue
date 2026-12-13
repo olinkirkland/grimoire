@@ -47,14 +47,14 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import trapsData from '@/assets/data/traps.json';
 import { t } from '@/i18n/locale';
 import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'hunters-mark'>,
         required: true
     }
 });

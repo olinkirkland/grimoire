@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import magicPathsData from '@/assets/data/magic-paths.json';
 import magicTechniquesData from '@/assets/data/magic-techniques.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
@@ -50,7 +50,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'eldritch-affinity'>,
         required: true
     }
 });

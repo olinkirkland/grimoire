@@ -1,0 +1,141 @@
+import { describe, expect, it, vi } from 'vitest';
+
+// Primordial bonds defaults name each bond through i18n; the fixture was captured with this same stub
+vi.mock('@/i18n/locale', () => ({ t: (key: string) => `[${key}]` }));
+
+import talentsJson from '@/assets/data/talents.json';
+import { Path } from '@/path';
+import { CoreTalentsByPath, Step, StepDefinitions, StepType } from '@/step';
+import { getTalentTemplate, isTalentInPath } from '@/utils/adventurer-util';
+import oldTemplates from '../../test/fixtures/talent-templates.json';
+import { CORE_TALENTS } from './core-talents';
+import { PATH_TALENTS } from './path-talents';
+import { ANY_PATH, CORE_TALENT_BY_PATH, getTalentSpec, Talent, TALENT_IDS, TALENTS, toConstantName } from '.';
+
+describe('talent registry', () => {
+    it('has exactly one entry per talent in talents.json, and no other non-core entries', () => {
+        const jsonIds = talentsJson.map((talent) => talent.id);
+        expect(new Set(jsonIds).size).toBe(jsonIds.length);
+        expect(Object.keys(PATH_TALENTS).sort()).toEqual([...jsonIds].sort());
+    });
+
+    it('agrees with talents.json on each talent path', () => {
+        for (const talent of talentsJson) expect(getTalentSpec(talent.id)?.path, talent.id).toBe(talent.source);
+    });
+
+    it('has one core talent per path and no id in both lists', () => {
+        const paths = Object.values(Path).sort();
+        expect(
+            Object.values(CORE_TALENTS)
+                .map((spec) => spec.path)
+                .sort()
+        ).toEqual(paths);
+        expect(Object.keys(CORE_TALENT_BY_PATH).sort()).toEqual(paths);
+        for (const id of Object.keys(CORE_TALENTS)) expect(id in PATH_TALENTS, id).toBe(false);
+        expect(TALENT_IDS.length).toBe(Object.keys(CORE_TALENTS).length + Object.keys(PATH_TALENTS).length);
+    });
+
+    it('only uses known paths', () => {
+        const allowed = new Set<string>([...Object.values(Path), ANY_PATH]);
+        for (const id of TALENT_IDS) expect(allowed.has(TALENTS[id].path), id).toBe(true);
+    });
+
+    it('exposes every id as a Talent / Step constant', () => {
+        for (const id of TALENT_IDS) {
+            const name = toConstantName(id);
+            expect(name).toMatch(/^[A-Z_]+$/);
+            expect(Talent[name]).toBe(id);
+            expect((Step as Record<string, string>)[name]).toBe(id);
+        }
+        expect(Object.keys(Talent).length).toBe(TALENT_IDS.length);
+    });
+});
+
+describe('getTalentTemplate', () => {
+    // Captured from the hand-written switch before the registry replaced it (incl. main step ids, all null)
+    const fixture = oldTemplates as Record<string, unknown>;
+
+    it('returns the same defaults as before the registry', () => {
+        for (const [id, template] of Object.entries(fixture)) expect(getTalentTemplate(id), id).toEqual(template);
+    });
+
+    it('covers every registry talent in the fixture', () => {
+        for (const id of TALENT_IDS) expect(id in fixture, id).toBe(true);
+    });
+
+    it('returns null for unknown ids', () => {
+        expect(getTalentTemplate('no-such-talent')).toBeNull();
+        expect(getTalentTemplate('toString')).toBeNull();
+    });
+
+    it('returns a fresh copy on every call', () => {
+        const a = getTalentTemplate(Step.CHANNEL_DIVINITY);
+        const b = getTalentTemplate(Step.CHANNEL_DIVINITY);
+        expect(a).not.toBe(b);
+        expect(a.domains[0]).not.toBe(a.domains[1]);
+        a.domains[0].name = 'changed';
+        expect(b.domains[0].name).toBe('');
+        expect(getTalentTemplate(Step.SPELLCRAFT).theorems).not.toBe(getTalentTemplate(Step.ALCHEMIST).theorems);
+    });
+});
+
+describe('isTalentInPath', () => {
+    it('matches core talents to their path', () => {
+        for (const [path, id] of Object.entries(CoreTalentsByPath)) {
+            expect(isTalentInPath(id, path)).toBe(true);
+            expect(isTalentInPath(id, path === Path.BARD ? Path.DRUID : Path.BARD)).toBe(false);
+        }
+    });
+
+    it('matches path talents to their talents.json source', () => {
+        for (const talent of talentsJson) {
+            expect(isTalentInPath(talent.id, talent.source)).toBe(true);
+            expect(isTalentInPath(talent.id, talent.source === Path.BARD ? Path.DRUID : Path.BARD)).toBe(false);
+        }
+    });
+
+    it('is false for unknown talents', () => {
+        expect(isTalentInPath('no-such-talent', Path.BARD)).toBe(false);
+    });
+});
+
+describe('step definitions', () => {
+    // The steps that existed before the registry, by type
+    const coreSteps = Object.keys(CORE_TALENTS);
+    const talentSteps = [
+        'bardic-lore',
+        'warsongs',
+        'herbalism',
+        'primordial-forces',
+        'animal-companion',
+        'primordial-bonds',
+        'true-shape',
+        'arcane-training',
+        'divine-blessing',
+        'trophies',
+        'eldritch-affinity',
+        'eldritch-growth',
+        'wisps',
+        'otherworldly-form',
+        'alchemist',
+        'arcane-specialty',
+        'familiar',
+        'mastered-theorem'
+    ];
+
+    it('has a step for the same talents as before, with the same types', () => {
+        const talentStepIds = TALENT_IDS.filter((id) => StepDefinitions[id]);
+        expect(talentStepIds.sort()).toEqual([...coreSteps, ...talentSteps].sort());
+        for (const id of coreSteps) expect(StepDefinitions[id].type, id).toBe(StepType.CORE_TALENT);
+        for (const id of talentSteps) expect(StepDefinitions[id].type, id).toBe(StepType.TALENT);
+    });
+
+    it('loads every talent step component', async () => {
+        for (const id of TALENT_IDS) {
+            const step = getTalentSpec(id)?.step;
+            if (!step) continue;
+            const module = await step();
+            expect(module.default, id).toBeTruthy();
+        }
+    });
+});

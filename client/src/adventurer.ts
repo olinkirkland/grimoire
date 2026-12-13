@@ -1,3 +1,4 @@
+import type { DataTalentId, TalentDataMap, TalentsData } from '@/talents';
 import { v4 as uuid } from 'uuid';
 
 export const CURRENT_SCHEMA_VERSION = 1;
@@ -72,10 +73,9 @@ export interface Adventurer {
     talents: string[];
 
     // Talent data is an object that contains customized information for each chosen talent.
-    // It's stored in a key/value format, where the key is the talent name and the value is an object with varying properties.
-    talentsData: {
-        [key: string]: any;
-    };
+    // It's stored in a key/value format, where the key is the talent id and the value's shape is defined per talent
+    // in src/talents (see TalentDataMap).
+    talentsData: TalentsData;
 
     // Stats
     // Begin with 1 in each stat, then assign 4 more points amongst them as you like, to a max of 3 in any single stat.
@@ -114,6 +114,14 @@ export interface Adventurer {
     // TODO: Conditions & Notes
     // TODO: Vex
 }
+
+/**
+ * An adventurer known to have talent `K`'s data, e.g. the adventurer a talent's step component edits.
+ * The wizard only shows a talent's step once its data exists.
+ */
+export type AdventurerWithTalent<K extends DataTalentId> = Adventurer & {
+    talentsData: { [P in K]: TalentDataMap[P] };
+};
 
 /**
  * Create a brand new adventurer with default values.

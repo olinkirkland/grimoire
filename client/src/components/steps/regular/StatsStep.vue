@@ -58,7 +58,7 @@ const maxPoints = computed(() => {
         const template = getTalentTemplate(talent);
         if (template) {
             // Check if the talent has a Modify.STATS value
-            if (template[Modify.STATS]) {
+            if (Modify.STATS in template && template[Modify.STATS]) {
                 // Add the value to the starting max points
                 points += template[Modify.STATS];
             }

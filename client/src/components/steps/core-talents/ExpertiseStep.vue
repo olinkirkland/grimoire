@@ -75,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import crimeData from '@/assets/data/crime.json';
 import guildTraitsData from '@/assets/data/guild-traits.json';
 import skillsetData from '@/assets/data/skillset.json';
@@ -85,7 +85,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'expertise'>,
         required: true
     }
 });

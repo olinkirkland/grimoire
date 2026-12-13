@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import { t } from '@/i18n/locale';
@@ -57,7 +57,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'trophies'>,
         required: true
     }
 });

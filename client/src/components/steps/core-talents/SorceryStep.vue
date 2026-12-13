@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import magicPathsData from '@/assets/data/magic-paths.json';
 import magicTechniquesData from '@/assets/data/magic-techniques.json';
 import wildSurgesData from '@/assets/data/wild-surges.json';
@@ -65,7 +65,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'sorcery'>,
         required: true
     }
 });

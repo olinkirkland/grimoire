@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import herbalismData from '@/assets/data/herbalism.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import CrucibleCard from '@/components/ui/CrucibleCard.vue';
@@ -47,7 +47,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'herbalism'>,
         required: true
     }
 });

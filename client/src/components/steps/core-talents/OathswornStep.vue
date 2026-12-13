@@ -35,13 +35,13 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import TenetCard from '@/components/ui/TenetCard.vue';
 import { t } from '@/i18n/locale';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'oathsworn'>,
         required: true
     }
 });

@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import weaponOriginData from '@/assets/data/weapon-origin.json';
 import weaponStylesData from '@/assets/data/weapon-styles.json';
 import { t } from '@/i18n/locale';
@@ -55,7 +55,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'weapon-mastery'>,
         required: true
     }
 });
