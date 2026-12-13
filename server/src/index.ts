@@ -1,11 +1,22 @@
 import cors from 'cors';
 import dotenv from 'dotenv';
-import express from 'express';
+import express, { NextFunction, Request, RequestHandler, Response } from 'express';
+import { StatusCode } from 'status-code-enum';
 import { createServer } from 'http';
 import logRequest from './middleware/log-request';
 import { createDataEntry, createTable, getDataBySemanticId } from './database/db-helpers';
 
+const MAX_DATA_LENGTH = 50_000;
+const MAX_BODY_BYTES = '100kb';
+
 export const origin = ['http://localhost:5173', 'https://olinkirk.land'];
+
+// Forward rejected promises from async handlers to the error handler
+function asyncHandler(fn: (req: Request, res: Response) => Promise<unknown>): RequestHandler {
+    return (req, res, next) => {
+        fn(req, res).catch(next);
+    };
+}
 
 async function main() {
     dotenv.config();
@@ -16,7 +27,7 @@ async function main() {
     // Initialize REST server
     const app = express();
 
-    app.use(express.json());
+    app.use(express.json({ limit: MAX_BODY_BYTES }));
     app.use(logRequest);
     app.use(
         cors({
@@ -27,18 +38,41 @@ async function main() {
 
     // Routes
     // Create an entry in the database with the data provided, and return the id
-    app.post('/', (req, res) => {
-        const { body } = req;
-        const semanticId = createDataEntry(body);
-        return res.status(201).send(String(semanticId));
-    });
+    app.post(
+        '/',
+        asyncHandler(async (req, res) => {
+            const body: unknown = req.body?.body;
+            if (typeof body !== 'string' || body.length === 0 || body.length > MAX_DATA_LENGTH) {
+                return res.status(StatusCode.ClientErrorBadRequest).json({
+                    error: `Request body must be { body: string } with 1-${MAX_DATA_LENGTH} characters`
+                });
+            }
+
+            const semanticId = await createDataEntry(body);
+            return res.status(StatusCode.SuccessCreated).json({ semanticId });
+        })
+    );
 
     // Retrieve the data for the given id
-    app.get('/:semanticId', (req, res) => {
-        const { semanticId } = req.params;
-        const data = getDataBySemanticId(semanticId);
-        if (data === null) return res.status(404).json({ error: 'Not found' });
-        return res.status(200).json({ data });
+    app.get(
+        '/:semanticId',
+        asyncHandler(async (req, res) => {
+            const data = await getDataBySemanticId(String(req.params.semanticId));
+            if (data === null) return res.status(StatusCode.ClientErrorNotFound).json({ error: 'Not found' });
+            return res.status(StatusCode.SuccessOK).json({ data });
+        })
+    );
+
+    // Error handler: never leak stack traces
+    app.use((err: { type?: string; status?: number }, _req: Request, res: Response, _next: NextFunction) => {
+        if (err.type === 'entity.too.large') {
+            return res.status(StatusCode.ClientErrorPayloadTooLarge).json({ error: 'Payload too large' });
+        }
+        if (err.status && err.status >= 400 && err.status < 500) {
+            return res.status(StatusCode.ClientErrorBadRequest).json({ error: 'Bad request' });
+        }
+        console.error('Request failed:', err);
+        return res.status(StatusCode.ServerErrorInternal).json({ error: 'Internal server error' });
     });
 
     // Initialize Server
