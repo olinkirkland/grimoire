@@ -1,3 +1,4 @@
+import type Adventurer from '@/adventurer';
 import type { Component } from 'vue';
 
 /** Marks a talent that any path may take (none do yet). */
@@ -27,7 +28,12 @@ export interface TalentSpec<D = unknown> {
     step?: StepLoader;
     /** Fresh default `talentsData` entry; talents without one store no data. */
     defaults?: () => D;
+    /**
+     * Lines for the sheet's notes section, from this talent's data. Gets the whole adventurer too, since some talents
+     * read the path or other talents' data. Talents without it add no notes.
+     * Method syntax on purpose: it makes `data` bivariant, so specs with a concrete `D` satisfy `TalentSpec`.
+     */
+    summarize?(data: D, adventurer: Adventurer): string[];
     // Reserved for later tasks, not implemented yet:
-    // summarize?: (data: D) => string[]; // sheet notes, replacing the sheet-painter switch (#8)
     // tracker?: TrackerSpec; // what the dynamic sheet lets players tick off during play
 }

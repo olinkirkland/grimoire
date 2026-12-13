@@ -1,0 +1,110 @@
+// Sheet notes of the core talents (`TalentSpec.summarize`). Keep this file free of component imports (see types.ts).
+import type Adventurer from '@/adventurer';
+import { t } from '@/i18n/locale';
+import { capitalizeFirstLetter, joinStrings, removeHtmlTags } from '@/utils/string-util';
+import type * as D from './data-types';
+
+/** "Name (school) • Name (school)" */
+export const theoremList = (theorems: D.Theorem[]): string =>
+    joinStrings(theorems.map(({ name, magicSchool }) => `${name} (${magicSchool})`));
+
+/** One domain's line, shared with divine blessing. */
+export const domainNote = (domain: D.Domain, kind: 'major' | 'minor'): string =>
+    t(`Step.Channel-divinity.Painter.${kind}-domain`, { name: domain.name, description: domain.description });
+
+/** The adventurer path lists every chosen talent in the notes, since its sheet has no talent bubbles. */
+export function summarizeCustom(_data: D.CustomData, adventurer: Adventurer): string[] {
+    const talentNamesAndDescriptions = adventurer.talents.map(
+        (l) =>
+            t(`Step.Talents.${capitalizeFirstLetter(l)}.name`).toUpperCase() +
+            ': ' +
+            removeHtmlTags(t(`Step.Talents.${capitalizeFirstLetter(l)}.description`))
+    );
+    return [
+        t(`Step.Custom.Painter.talents-heading`),
+        joinStrings(talentNamesAndDescriptions, '\n'),
+        '   ',
+        t(`Step.Custom.Painter.notes-heading`)
+    ];
+}
+
+export function summarizeBardsong(data: D.BardsongData): string[] {
+    return [t(`Step.Bardsong.Painter.bardic-instrument`, { instrument: data.bardicInstrument })];
+}
+
+const frenzySourceList = (sources: string[]): string =>
+    joinStrings(
+        sources.map((s) => t(`Step.Frenzy.Frenzy-source.${s}`).toLowerCase()),
+        ` ${t('and')} `
+    );
+
+export function summarizeFrenzy(data: D.FrenzyData): string[] {
+    const notes: string[] = [];
+    const { frenzySources, notFrenzySources } = data;
+    if (frenzySources.length > 0 && notFrenzySources.length > 0) {
+        notes.push(
+            t(`Step.Frenzy.Painter.sources`, {
+                sources: frenzySourceList(frenzySources),
+                notSources: frenzySourceList(notFrenzySources)
+            })
+        );
+    } else if (notFrenzySources.length > 0) {
+        notes.push(t(`Step.Frenzy.Painter.sources-only-yes`, { notSources: frenzySourceList(notFrenzySources) }));
+    } else if (frenzySources.length > 0) {
+        notes.push(t(`Step.Frenzy.Painter.sources-only-no`, { sources: frenzySourceList(frenzySources) }));
+    }
+    notes.push(t(`Step.Frenzy.Painter.scars`, { scars: joinStrings(data.scars) }));
+    return notes;
+}
+
+export function summarizeChannelDivinity(data: D.ChannelDivinityData): string[] {
+    return data.domains.map((domain, index) => domainNote(domain, index === 0 ? 'major' : 'minor'));
+}
+
+export function summarizeWildShape(data: D.WildShapeData): string[] {
+    return data.druidicTells.length > 0
+        ? [t('Step.Wild-shape.Painter.druidic-tells', { tells: data.druidicTells })]
+        : [];
+}
+
+export function summarizeWeaponMastery(data: D.WeaponMasteryData): string[] {
+    const { origin } = data;
+    return origin.length > 0 ? [t('Step.Weapon-mastery.Painter.weapon-origin', { origin })] : [];
+}
+
+export function summarizeDiscipline(data: D.DisciplineData): string[] {
+    const { concepts, stances, weapons } = data.martialArtsStyle;
+    const parts: string[] = [];
+    if (concepts.length > 0) parts.push(t('Step.Discipline.Painter.concepts', { concepts }));
+    if (stances.length > 0) parts.push(t('Step.Discipline.Painter.stances', { stances }));
+    if (weapons.length > 0) parts.push(t('Step.Discipline.Painter.weapons', { weapons }));
+    return [t(`Step.Discipline.Painter.martial-arts-style`, { style: joinStrings(parts) })];
+}
+
+export function summarizeHuntersMark(data: D.HuntersMarkData): string[] {
+    return data.traps.length > 0 ? [t(`Step.Hunters-mark.Painter.traps`, { traps: joinStrings(data.traps) })] : [];
+}
+
+const guildTraitList = (traits: string[]): string =>
+    joinStrings(traits.map((trait) => t(`Step.Expertise.Thieves-guild.Table.${trait}`)));
+
+export function summarizeExpertise(data: D.ExpertiseData): string[] {
+    const notes: string[] = [];
+    const { guildTraits, notGuildTraits, crime } = data;
+    if (guildTraits.length > 0)
+        notes.push(t(`Step.Expertise.Painter.guild-traits`, { traits: guildTraitList(guildTraits) }));
+    if (notGuildTraits.length > 0)
+        notes.push(t(`Step.Expertise.Painter.not-guild-traits`, { traits: guildTraitList(notGuildTraits) }));
+    if (crime.length > 0) notes.push(t(`Step.Expertise.Painter.criminal-history`, { crime }));
+    return notes;
+}
+
+export function summarizePact(data: D.PactData): string[] {
+    // Reads `followerSize` (the defaults' key), not the `followers` the step writes: see data-types.ts
+    const { name, followerSize, communication, color, details } = data.patron;
+    return [t(`Step.Pact.Painter.patron`, { name, followerSize, communication, color, details })];
+}
+
+export function summarizeSpellcraft(data: D.SpellcraftData): string[] {
+    return [t(`Step.Spellcraft.Painter.theorems`, { theorems: theoremList(data.theorems) })];
+}

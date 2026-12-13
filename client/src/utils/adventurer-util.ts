@@ -1,5 +1,13 @@
 import type Adventurer from '@/adventurer';
-import { getTalentSpec, isTalentId, TALENTS, type DataTalentId, type TalentData, type TalentDataMap } from '@/talents';
+import {
+    getTalentSpec,
+    isTalentId,
+    TALENTS,
+    type DataTalentId,
+    type TalentData,
+    type TalentDataMap,
+    type TalentsData
+} from '@/talents';
 import { v4 as uuid } from 'uuid';
 import { capitalizeFirstLetter } from './string-util';
 
@@ -126,4 +134,15 @@ export function getTalentTemplate(key: string): TalentData | null {
  */
 export function isTalentInPath(talent: string, path: string): boolean {
     return getTalentSpec(talent)?.path === path;
+}
+
+/**
+ * The sheet bubbles a talent fills: its own, plus `<id>-2` when its data says it was taken again.
+ * @param talent - The talent id
+ * @param talentsData - The adventurer's talent data
+ */
+export function talentBubbleKeys(talent: string, talentsData: TalentsData): string[] {
+    const data = talentsData[talent];
+    const takenAgain = typeof data === 'object' && data !== null && 'takenAgain' in data && Boolean(data.takenAgain);
+    return takenAgain ? [talent, `${talent}-2`] : [talent];
 }

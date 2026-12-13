@@ -1,5 +1,6 @@
 import { Path } from '@/path';
 import type * as D from './data-types';
+import * as S from './core-summaries';
 import type { StepModule, TalentSpec } from './types';
 
 const emptyDomain = (): D.Domain => ({ name: '', description: '', tenets: '', magic: '' });
@@ -17,19 +18,22 @@ export const CORE_TALENTS = {
         path: Path.ADVENTURER,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/CustomStep.vue'),
-        defaults: (): D.CustomData => ({ name: '', description: '', growth: '' })
+        defaults: (): D.CustomData => ({ name: '', description: '', growth: '' }),
+        summarize: S.summarizeCustom
     },
     bardsong: {
         path: Path.BARD,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/BardsongStep.vue'),
-        defaults: (): D.BardsongData => ({ bardicInstrument: '' })
+        defaults: (): D.BardsongData => ({ bardicInstrument: '' }),
+        summarize: S.summarizeBardsong
     },
     frenzy: {
         path: Path.BERSERKER,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/FrenzyStep.vue'),
-        defaults: (): D.FrenzyData => ({ frenzySources: [], notFrenzySources: [], scars: ['', '', ''] })
+        defaults: (): D.FrenzyData => ({ frenzySources: [], notFrenzySources: [], scars: ['', '', ''] }),
+        summarize: S.summarizeFrenzy
     },
     'channel-divinity': {
         path: Path.CLERIC,
@@ -39,19 +43,22 @@ export const CORE_TALENTS = {
             god: { name: '', epithet: '' },
             holySymbol: '',
             domains: [emptyDomain(), emptyDomain(), emptyDomain()]
-        })
+        }),
+        summarize: S.summarizeChannelDivinity
     },
     'wild-shape': {
         path: Path.DRUID,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/WildShapeStep.vue'),
-        defaults: (): D.WildShapeData => ({ druidicTells: '' })
+        defaults: (): D.WildShapeData => ({ druidicTells: '' }),
+        summarize: S.summarizeWildShape
     },
     'weapon-mastery': {
         path: Path.FIGHTER,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/WeaponMasteryStep.vue'),
-        defaults: (): D.WeaponMasteryData => ({ origin: '', originCrucible: '', style: '' })
+        defaults: (): D.WeaponMasteryData => ({ origin: '', originCrucible: '', style: '' }),
+        summarize: S.summarizeWeaponMastery
     },
     discipline: {
         path: Path.MONK,
@@ -60,7 +67,8 @@ export const CORE_TALENTS = {
         defaults: (): D.DisciplineData => ({
             martialArtsStyle: { concepts: '', stances: '', weapons: '' },
             martialArtsCrucibles: { concepts: '', stances: '', weapons: '' }
-        })
+        }),
+        summarize: S.summarizeDiscipline
     },
     oathsworn: {
         path: Path.PALADIN,
@@ -72,7 +80,8 @@ export const CORE_TALENTS = {
         path: Path.RANGER,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/HuntersMarkStep.vue'),
-        defaults: (): D.HuntersMarkData => ({ traps: ['', ''] })
+        defaults: (): D.HuntersMarkData => ({ traps: ['', ''] }),
+        summarize: S.summarizeHuntersMark
     },
     expertise: {
         path: Path.ROGUE,
@@ -84,7 +93,8 @@ export const CORE_TALENTS = {
             notGuildTraits: [],
             crimeBuilder: '',
             crime: ''
-        })
+        }),
+        summarize: S.summarizeExpertise
     },
     sorcery: {
         path: Path.SORCERER,
@@ -105,13 +115,15 @@ export const CORE_TALENTS = {
                 color: '',
                 patronCrucibles: { nature: '', desires: '' }
             }
-        })
+        }),
+        summarize: S.summarizePact
     },
     spellcraft: {
         path: Path.WIZARD,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/SpellcraftStep.vue'),
-        defaults: (): D.SpellcraftData => theoremBuilderDefaults()
+        defaults: (): D.SpellcraftData => theoremBuilderDefaults(),
+        summarize: S.summarizeSpellcraft
     },
     'awakened-mind': {
         path: Path.PSION,
