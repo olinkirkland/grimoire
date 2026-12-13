@@ -49,10 +49,10 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - One registry entry per talent: id, path, step component, default data, (later) sheet summary and tracker spec.
   - `talentsData` typed as a map keyed by talent id; step map and templates derived from the registry.
   - Saved-character shape unchanged (existing schema tests must still pass); `sheet-painter.ts` stays out of scope (#8).
-- [~] #8 **Port sheet-painter talent switch into the registry** _(in progress: `feat/talent-notes`)_ (M) — `client/src/sheet-painter.ts`, `client/src/talents/**`, tests. _Depends on #7._
+- [x] #8 **Port sheet-painter talent switch into the registry** (M) — `client/src/sheet-painter.ts`, `client/src/talents/**`, tests. _Depends on #7._
   - Each talent provides `summarize(adventurer)` for the notes section; painter iterates the registry.
   - Done: PNG output unchanged for all fixtures (snapshot of notes text per fixture).
-- [~] #9 **Remove dead talent code** _(in progress: `feat/talent-notes`)_ (S) — files touched by #7/#8. _Depends on #8._
+- [x] #9 **Remove dead talent code** (S) — files touched by #7/#8. _Depends on #8._
   - Delete now-unused enums, switches and imports.
 
 ## P3 — Features
