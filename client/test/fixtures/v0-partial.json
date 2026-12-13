@@ -1,0 +1,37 @@
+{
+    "id": "33333333-3333-4333-8333-333333333333",
+    "createdAt": 1735689600000,
+    "name": "Partial Pip",
+    "playerName": "",
+    "heritage": {
+        "name": "",
+        "wises": ["", "", ""]
+    },
+    "background": {
+        "name": "",
+        "wises": ["", "", ""]
+    },
+    "traits": [],
+    "desires": [],
+    "features": ["", "", ""],
+    "path": "wizard",
+    "talents": ["spellcraft", "familiar"],
+    "talentsData": {
+        "familiar": {
+            "name": "Moss"
+        },
+        "spellcraft": {
+            "theorems": ["fire"],
+            "builder": {
+                "theorem": "x"
+            }
+        }
+    },
+    "options": {
+        "color": "#112233"
+    },
+    "stats": {
+        "brawn": 2,
+        "wits": 3
+    }
+}

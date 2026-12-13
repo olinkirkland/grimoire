@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import Adventurer, { createAdventurer } from '@/adventurer';
 import ModalController from '@/controllers/modal-controller';
 import { t } from '@/i18n/locale';
 import { PageName, router } from '@/router';
@@ -70,7 +70,7 @@ function updateDisplayedAdventurers() {
 }
 
 function onClickNewAdventurer() {
-    const newAdventurer = new Adventurer(
+    const newAdventurer = createAdventurer(
         getUniqueName(
             adventurersStore.adventurers.map((adventurer) => adventurer.name),
             t('Home.new-adventurer-name')

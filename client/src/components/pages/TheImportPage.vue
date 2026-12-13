@@ -6,10 +6,11 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type Adventurer from '@/adventurer';
 import ModalController from '@/controllers/modal-controller';
 import { t } from '@/i18n/locale';
 import { PageName, router } from '@/router';
+import { loadAdventurer } from '@/schema';
 import { useAdventurersStore } from '@/store/adventurers-store';
 import { decodeURI } from '@/utils/adventurer-util';
 import { v4 as uuid } from 'uuid';
@@ -21,7 +22,11 @@ const { params } = router.currentRoute.value;
 encodedData.value = params.data as string | null;
 let adventurer: Adventurer | null = null;
 try {
-    if (encodedData.value) adventurer = decodeURI(encodedData.value);
+    if (encodedData.value) {
+        const result = loadAdventurer(decodeURI(encodedData.value));
+        if (result.ok) adventurer = result.adventurer;
+        else console.error('Invalid adventurer data:', result.error);
+    }
 } catch (e) {
     console.error('Error decoding data:', e);
 }

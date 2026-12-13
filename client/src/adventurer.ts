@@ -1,11 +1,16 @@
 import { v4 as uuid } from 'uuid';
 
+export const CURRENT_SCHEMA_VERSION = 1;
+
 export type Background = {
     name: string;
     wises: string[]; // Array of strings representing the three wises of the background
 };
 
-export default class Adventurer {
+export interface Adventurer {
+    // Version of the saved-character format (see src/schema). Data without it is version 0.
+    schemaVersion: number;
+
     id: string;
     createdAt: number;
     updatedAt: number;
@@ -108,77 +113,71 @@ export default class Adventurer {
 
     // TODO: Conditions & Notes
     // TODO: Vex
-
-    constructor(name: string) {
-        this.id = uuid();
-        this.createdAt = Date.now();
-        this.updatedAt = Date.now();
-
-        this.options = {
-            useHeritage: true, // Default to true
-            color: '#717854', // Default color
-            font: 'Open Sans' // Default font
-        };
-
-        this.name = name;
-        this.playerName = '';
-
-        this.heritageCrucibles = {
-            folk: '',
-            mood: '',
-            land: '',
-            wises: ''
-        };
-
-        this.heritage = {
-            name: '',
-            wises: ['', '', '']
-        };
-        this.background = {
-            name: '',
-            wises: ['', '', '']
-        };
-        this.traits = [];
-        this.notTraits = [];
-        this.desires = [];
-        this.notDesires = [];
-        this.features = ['', '', ''];
-        this.featuresCrucibles = {
-            age: '',
-            clothing: '',
-            voice: '',
-            body: '',
-            eyes: '',
-            hair: ''
-        };
-        this.path = null;
-        this.talents = [];
-        this.talentsData = {};
-        this.stats = {
-            brawn: 1,
-            agility: 1,
-            wits: 1,
-            presence: 1
-        };
-        this.arcs = [];
-        this.bonds = [];
-        this.experience = 0;
-        this.storyPoints = 0;
-        this.sparkPoints = 0;
-    }
-
-    static saveToFile(fileName: string, adventurer: Adventurer) {
-        console.log('Saving adventurer to file...');
-        // Save the adventurer to a file
-        const adventurerData = JSON.stringify(adventurer, null, 2);
-        const blob = new Blob([adventurerData], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${fileName}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }
 }
+
+/**
+ * Create a brand new adventurer with default values.
+ * @param name - The adventurer's name.
+ */
+export function createAdventurer(name: string): Adventurer {
+    const adventurer = {} as Adventurer;
+    adventurer.schemaVersion = CURRENT_SCHEMA_VERSION;
+    adventurer.id = uuid();
+    adventurer.createdAt = Date.now();
+    adventurer.updatedAt = Date.now();
+
+    adventurer.options = {
+        useHeritage: true, // Default to true
+        color: '#717854', // Default color
+        font: 'Open Sans' // Default font
+    };
+
+    adventurer.name = name;
+    adventurer.playerName = '';
+
+    adventurer.heritageCrucibles = {
+        folk: '',
+        mood: '',
+        land: '',
+        wises: ''
+    };
+
+    adventurer.heritage = {
+        name: '',
+        wises: ['', '', '']
+    };
+    adventurer.background = {
+        name: '',
+        wises: ['', '', '']
+    };
+    adventurer.traits = [];
+    adventurer.notTraits = [];
+    adventurer.desires = [];
+    adventurer.notDesires = [];
+    adventurer.features = ['', '', ''];
+    adventurer.featuresCrucibles = {
+        age: '',
+        clothing: '',
+        voice: '',
+        body: '',
+        eyes: '',
+        hair: ''
+    };
+    adventurer.path = null;
+    adventurer.talents = [];
+    adventurer.talentsData = {};
+    adventurer.stats = {
+        brawn: 1,
+        agility: 1,
+        wits: 1,
+        presence: 1
+    };
+    adventurer.arcs = [];
+    adventurer.bonds = [];
+    adventurer.experience = 0;
+    adventurer.storyPoints = 0;
+    adventurer.sparkPoints = 0;
+    return adventurer;
+}
+
+export default Adventurer;

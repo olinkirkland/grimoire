@@ -17,7 +17,7 @@ describe('encodeURI / decodeURI', () => {
             const uri = encodeURI(source);
             expect(uri).toMatch(/^[A-Za-z0-9_-]+$/);
 
-            const decoded = decodeURI(uri);
+            const decoded = decodeURI(uri) as Adventurer | null;
             expect(decoded).not.toBeNull();
             expect(decoded!.id).not.toBe(source.id);
             expect(decoded!.id).toMatch(/^[0-9a-f-]{36}$/);
