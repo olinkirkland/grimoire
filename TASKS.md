@@ -6,7 +6,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 ## P1 — Bugs & foundations
 
-- [~] #1 **Fix share-link server** _(in progress: `feat/share-link-server`)_ (M) — `server/src/**`, `client/src/utils/shortened-url-util.ts`, `client/.env.example`, `server/.env.example`
+- [x] #1 **Fix share-link server** (M) — `server/src/**`, `client/src/utils/shortened-url-util.ts`, `client/.env.example`, `server/.env.example`
   - Generate a semantic ID on insert (`utils/semantic-id-util.ts`); `await` all DB helpers in routes.
   - `CREATE TABLE IF NOT EXISTS` only — no `DROP` on boot. Stop logging `DATABASE_URL`.
   - Validate `POST /` body (`{ body: string }`, non-empty, size limit); errors as `{ error }` JSON with proper status codes.
@@ -14,10 +14,10 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Client API host from a Vite env var (`VITE_SHORTENER_URL`), not hardcoded.
   - Enable `strict` in `server/tsconfig.json` and fix resulting errors.
   - Done: the Review step's short-link button produces a URL that opens the character.
-- [~] #2 **Cap Markov name generator attempts** _(in progress: `feat/client-fixes-vitest`)_ (S) — `client/src/utils/adventurer-util.ts`, `client/src/components/ui/NamePicker.vue`
+- [x] #2 **Cap Markov name generator attempts** (S) — `client/src/utils/adventurer-util.ts`, `client/src/components/ui/NamePicker.vue`
   - Bound total attempts; return the best name found or `null`; NamePicker handles `null` with a user-facing message.
   - Done: name tables with 1–2 entries never hang the tab.
-- [~] #3 **Add Vitest to client** _(in progress: `feat/client-fixes-vitest`)_ (S) — `client/package.json`, `client/package-lock.json`, `client/vite.config.ts` (or `vitest.config.ts`), `client/src/**/*.test.ts`, `client/test/fixtures/**`, `AGENTS.md` (Commands)
+- [x] #3 **Add Vitest to client** (S) — `client/package.json`, `client/package-lock.json`, `client/vite.config.ts` (or `vitest.config.ts`), `client/src/**/*.test.ts`, `client/test/fixtures/**`, `AGENTS.md` (Commands)
   - `npm test` script; fixtures of real current saved characters.
   - First tests: encode/decode round-trip and name generator termination.
   - Update AGENTS.md Single test + Verify commands.
@@ -30,7 +30,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 ## P2 — Quality & architecture
 
-- [~] #5 **`encodeURI` encodes its copy** _(in progress: `feat/client-fixes-vitest`)_ (S) — `client/src/utils/adventurer-util.ts`
+- [x] #5 **`encodeURI` encodes its copy** (S) — `client/src/utils/adventurer-util.ts`
   - Stringify the copy with the fresh id, not the original.
 - [ ] #6 **Analytics consent prompt** (M) — `client/src/router/index.ts`, `client/src/tracker.ts`, `client/src/components/modals/templates/AppSettingsModal.vue`, new consent component, `client/src/i18n/locales/en/translations.json`
   - Tracking defaults to off; first-visit prompt with Allow/Decline stored in localStorage; Settings toggle still works.
