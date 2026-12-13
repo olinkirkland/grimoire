@@ -64,7 +64,7 @@ import AppSettingsModal from '@/components/modals/templates/AppSettingsModal.vue
 import ModalController from '@/controllers/modal-controller';
 import { changeLanguage, t } from '@/i18n/locale';
 import { useAdventurersStore } from '@/store/adventurers-store';
-import { startTracking, stopTracking } from '@/tracker';
+import { getConsent, setConsent } from '@/tracker';
 import { bytesToReadable } from '@/utils/storage-util';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -74,18 +74,16 @@ import LoadingModal from './LoadingModal.vue';
 const props = defineProps<{}>();
 
 const languages = ['en'];
-const isTrackingEnabled = ref(localStorage.getItem('tracking') === 'true');
+const isTrackingEnabled = ref(getConsent() === true);
 
 function onClickTrackingOn() {
     isTrackingEnabled.value = true;
-    localStorage.setItem('tracking', isTrackingEnabled.value.toString());
-    startTracking();
+    setConsent(true);
 }
 
 function onClickTrackingOff() {
     isTrackingEnabled.value = false;
-    localStorage.setItem('tracking', isTrackingEnabled.value.toString());
-    stopTracking();
+    setConsent(false);
 }
 
 function onClickClearStorage() {

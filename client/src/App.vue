@@ -8,10 +8,12 @@
         </router-view>
         <the-modal-container />
         <the-tooltip-container />
+        <the-consent-banner />
     </div>
 </template>
 
 <script setup lang="ts">
+import TheConsentBanner from '@/components/TheConsentBanner.vue';
 import TheModalContainer from '@/components/modals/TheModalContainer.vue';
 import TheTooltipContainer from '@/components/tooltips/TheTooltipContainer.vue';
 import { initializeI18nInstance } from './i18n/locale';

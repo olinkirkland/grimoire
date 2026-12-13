@@ -19,6 +19,11 @@
         "mud": "Mud",
         "tapestry": "Tapestry"
     },
+    "Consent": {
+        "allow": "Allow",
+        "decline": "Decline",
+        "message": "Help improve Grimoire by allowing anonymous usage tracking. No personal information is collected. You can change this anytime in App Settings."
+    },
     "Crucible": {
         "choose": "Choose",
         "description": "<strong>Crucibles</strong> are d66 tables that provide a few words to smash together for inspiration. Interpret them literally or figuratively. Re-roll if needed.",

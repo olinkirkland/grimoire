@@ -2,7 +2,7 @@ import TheAdventurerPage from '@/components/pages/TheAdventurerPage.vue';
 import TheHomePage from '@/components/pages/TheHomePage.vue';
 import TheImportPage from '@/components/pages/TheImportPage.vue';
 import TheLostPage from '@/components/pages/TheLostPage.vue';
-import { startTracking, stopTracking } from '@/tracker';
+import { getConsent, startTracking, stopTracking } from '@/tracker';
 import { RouterOptions, createRouter, createWebHistory } from 'vue-router';
 
 export const PageName = {
@@ -61,20 +61,8 @@ const routerOptions = {
 export const router = createRouter(routerOptions as RouterOptions);
 
 router.beforeEach(async (to, from, next) => {
-    // Only track if the user has allowed it (localStorage)
-
-    let allowTracking: boolean = false;
-
-    // If there's no tracking key in localStorage, set it to true
-    if (localStorage.getItem('tracking') === null) localStorage.setItem('tracking', 'true');
-
-    // User has allowed tracking
-    if (localStorage.getItem('tracking') === 'true') allowTracking = true;
-
-    // User has denied tracking
-    if (window.location.hostname === 'localhost') allowTracking = false;
-
-    if (allowTracking) startTracking();
+    // Only track with explicit consent, and never on localhost
+    if (getConsent() === true && window.location.hostname !== 'localhost') startTracking();
     else stopTracking();
 
     next();
