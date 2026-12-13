@@ -40,6 +40,7 @@
 
 <script setup lang="ts">
 import CustomNameTablesModal from '@/components/modals/templates/CustomNameTablesModal.vue';
+import InfoModal from '@/components/modals/templates/InfoModal.vue';
 import ModalController from '@/controllers/modal-controller';
 import { t } from '@/i18n/locale';
 import { useCustomNameTablesStore } from '@/store/custom-name-tables-store';
@@ -134,7 +135,14 @@ function onClickGenerateName() {
     });
 
     const generatedName = generateMarkovName(allNames);
-    if (generatedName) emit('update:name', generatedName);
+    if (generatedName) {
+        emit('update:name', generatedName);
+        return;
+    }
+    ModalController.open(InfoModal, {
+        title: t('generate'),
+        message: t('name-generation-failed')
+    });
 }
 
 function onClickRollName() {

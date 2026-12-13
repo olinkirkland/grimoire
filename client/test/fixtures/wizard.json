@@ -1,0 +1,108 @@
+{
+    "id": "22222222-2222-4222-8222-222222222222",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": false,
+        "color": "#4a3b6b",
+        "font": "Open Sans"
+    },
+    "name": "Zéphyrine d'Ávila 🔮",
+    "playerName": "Søren",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "Sage",
+        "wises": [
+            "Libraries",
+            "Old tongues",
+            "Footnotes"
+        ]
+    },
+    "background": {
+        "name": "Apprentice",
+        "wises": [
+            "Cantrips",
+            "Cellars",
+            "Gossip"
+        ]
+    },
+    "traits": [
+        "curious",
+        "quiet"
+    ],
+    "notTraits": [
+        "rash"
+    ],
+    "desires": [
+        "knowledge",
+        "wisdom"
+    ],
+    "notDesires": [
+        "glory"
+    ],
+    "features": [
+        "ink-stained fingers",
+        "silver streak in hair",
+        "soft laugh"
+    ],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "wizard",
+    "talents": [
+        "spellcraft",
+        "familiar"
+    ],
+    "talentsData": {
+        "spellcraft": {
+            "spellCrucibles": {
+                "style": "whispered",
+                "essence": "ember",
+                "focus": "door"
+            },
+            "builder": {
+                "theorem": "Flame kisses the wick",
+                "magicSchool": "evocation"
+            },
+            "theorems": [
+                "Flame kisses the wick"
+            ]
+        },
+        "familiar": {
+            "name": "Pipkin",
+            "description": "A one-eared jackdaw"
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 3,
+        "presence": 2
+    },
+    "arcs": [
+        {
+            "description": "Find the lost grimoire"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 3,
+    "storyPoints": 1,
+    "sparkPoints": 2
+}
