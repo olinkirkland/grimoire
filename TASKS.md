@@ -37,7 +37,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Move `cors()` before `express.json()` so parser errors carry CORS headers.
   - All strings via i18n.
   - Done: a short link created on the Review step opens and imports the character in a fresh browser.
-- [~] #13 **Core talent in `talents` crashes the Talents step** (S) — `client/src/schema/migrate.ts`, `client/src/components/steps/regular/TalentsStep.vue`, `client/test/fixtures/wizard.json`, schema tests. _(in progress: `feat/talents-import-fixes`)_
+- [x] #13 **Core talent in `talents` crashes the Talents step** (S) — `client/src/schema/migrate.ts`, `client/src/components/steps/regular/TalentsStep.vue`, `client/test/fixtures/wizard.json`, schema tests.
   - `migrate()` drops core talents (any path's) from `talents` on load and import; their `talentsData` stays.
   - `TalentsStep` skips ids it can't find in the talent data instead of throwing.
   - Remove `spellcraft` from the wizard fixture's `talents`; add a test for the stripped case.
@@ -59,7 +59,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Done: PNG output unchanged for all fixtures (snapshot of notes text per fixture).
 - [x] #9 **Remove dead talent code** (S) — files touched by #7/#8. _Depends on #8._
   - Delete now-unused enums, switches and imports.
-- [~] #14 **Import page shows debug text** (S) — `client/src/components/pages/TheImportPage.vue`, `client/src/components/pages/TheShortLinkPage.vue` (only if extracting shared markup), new `client/src/components/ui/` loading component if extracted, `client/src/i18n/locales/en/translations.json`. _(in progress: `feat/talents-import-fixes`)_
+- [x] #14 **Import page shows debug text** (S) — `client/src/components/pages/TheImportPage.vue`, `client/src/components/pages/TheShortLinkPage.vue` (only if extracting shared markup), new `client/src/components/ui/` loading component if extracted, `client/src/i18n/locales/en/translations.json`.
   - Remove the hardcoded `IMPORT PAGE` heading and the raw encoded data.
   - Show the same localized loading state as `/s/:id` (reuse or extract it into `ui/`).
   - Done: opening an `/i/` link never shows raw data on screen.
