@@ -21,7 +21,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - `npm test` script; fixtures of real current saved characters.
   - First tests: encode/decode round-trip and name generator termination.
   - Update AGENTS.md Single test + Verify commands.
-- [~] #4 **Versioned saved-character schema** _(in progress: `feat/versioned-schema`)_ (M) — `client/src/adventurer.ts`, `client/src/store/adventurers-store.ts`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/adventurer-util.ts`, new `client/src/schema/**`, tests. _Depends on #3._
+- [x] #4 **Versioned saved-character schema** (M) — `client/src/adventurer.ts`, `client/src/store/adventurers-store.ts`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/adventurer-util.ts`, new `client/src/schema/**`, tests. _Depends on #3._
   - Add `schemaVersion`; `validate()` + `migrate()` run on localStorage load and on import.
   - Migration fills missing defaults, including per-talent `talentsData` (fixes fragile reads such as Mastered Theorem).
   - Invalid imports show the import-error modal; existing saves load unchanged.
@@ -42,7 +42,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 - [x] #5 **`encodeURI` encodes its copy** (S) — `client/src/utils/adventurer-util.ts`
   - Stringify the copy with the fresh id, not the original.
-- [~] #6 **Analytics consent prompt** _(in progress: `feat/analytics-consent`)_ (M) — `client/src/router/index.ts`, `client/src/tracker.ts`, `client/src/components/modals/templates/AppSettingsModal.vue`, new consent component, `client/src/i18n/locales/en/translations.json`
+- [x] #6 **Analytics consent prompt** (M) — `client/src/router/index.ts`, `client/src/tracker.ts`, `client/src/components/modals/templates/AppSettingsModal.vue`, new consent component, `client/src/i18n/locales/en/translations.json`
   - Tracking defaults to off; first-visit prompt with Allow/Decline stored in localStorage; Settings toggle still works.
   - Done: Mixpanel is never initialized before consent.
 - [ ] #7 **Talent registry + typed `talentsData`** (M) — `client/src/step.ts`, `client/src/utils/adventurer-util.ts` (`getTalentTemplate`), new `client/src/talents/**`, `client/src/adventurer.ts` types. _Depends on #4._
