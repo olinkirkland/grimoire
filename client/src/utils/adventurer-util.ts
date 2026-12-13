@@ -36,7 +36,7 @@ export function encodeURI(adventurer: Adventurer): string {
     // Convert JSON object to a string
     const copy = { ...adventurer };
     copy.id = uuid();
-    const jsonString = JSON.stringify(adventurer);
+    const jsonString = JSON.stringify(copy);
 
     // Encode the string to UTF-8 and then Base64
     const base64String = btoa(
@@ -52,10 +52,13 @@ export function encodeURI(adventurer: Adventurer): string {
     return urlSafeBase64;
 }
 
+const MARKOV_MAX_ATTEMPTS = 200; // Total generation attempts before giving up
+const MARKOV_MAX_NAME_LENGTH = 40; // Safety cap on a single generated name
+
 /**
  * Use Markov chains to generate a random adventurer name.
  * @param names - An array of names to use as a base for the Markov chain.
- * @returns A random name generated using the Markov chain algorithm.
+ * @returns A random name not already in the input, or null if none was found within the attempt cap.
  */
 export function generateMarkovName(names: string[]): string | null {
     if (names.length === 0) return null;
@@ -65,9 +68,6 @@ export function generateMarkovName(names: string[]): string | null {
     const totalLength = names.reduce((sum, name) => sum + name.length, 0);
     const averageLength = Math.floor(totalLength / names.length);
     const order = averageLength > 6 ? 3 : 2;
-    console.log(`markov order is ${order} because average length is ${averageLength}`);
-
-    const count = 5; // Number of unique names to generate
 
     // Build model
     for (const name of names) {
@@ -80,14 +80,12 @@ export function generateMarkovName(names: string[]): string | null {
         }
     }
 
-    const results = new Set<string>();
+    const known = new Set(names.map((name) => name.toLowerCase()));
 
-    while (results.size < count) {
+    for (let attempt = 0; attempt < MARKOV_MAX_ATTEMPTS; attempt++) {
         let prefix = '^'.repeat(order);
         let name = '';
-        let attempts = 0;
-        while (true) {
-            attempts++;
+        while (name.length < MARKOV_MAX_NAME_LENGTH) {
             const possible = model[prefix];
             if (!possible) break;
             const next = possible[Math.floor(Math.random() * possible.length)];
@@ -96,17 +94,17 @@ export function generateMarkovName(names: string[]): string | null {
             prefix = prefix.slice(1) + next;
         }
 
-        const finalName = name.charAt(0).toUpperCase() + name.slice(1);
-        if (!names.includes(finalName) && finalName.length >= 3) {
-            results.add(finalName);
+        // Only the first acceptable name is needed
+        if (name.length >= 3 && !known.has(name.toLowerCase())) {
+            // Capitalize each word
+            return name
+                .split(' ')
+                .map((word) => capitalizeFirstLetter(word))
+                .join(' ');
         }
     }
 
-    const name = Array.from(results)[0];
-    // Capitalize each word
-    const words = name.split(' ');
-    for (let i = 0; i < words.length; i++) words[i] = capitalizeFirstLetter(words[i]);
-    return words.join(' ');
+    return null;
 }
 
 /**

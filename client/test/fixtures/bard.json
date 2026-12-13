@@ -1,0 +1,76 @@
+{
+    "id": "33333333-3333-4333-8333-333333333333",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#8b2e2e",
+        "font": "Open Sans"
+    },
+    "name": "Rowan 王",
+    "playerName": "",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "",
+        "wises": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "background": {
+        "name": "",
+        "wises": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "traits": [
+        "confident",
+        "caring"
+    ],
+    "notTraits": [
+        "quiet"
+    ],
+    "desires": [],
+    "notDesires": [],
+    "features": [
+        "",
+        "",
+        ""
+    ],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "bard",
+    "talents": [
+        "bardsong"
+    ],
+    "talentsData": {
+        "bardsong": {
+            "bardicInstrument": "Fiddle"
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 1,
+        "presence": 3
+    },
+    "arcs": [],
+    "bonds": [],
+    "experience": 0,
+    "storyPoints": 0,
+    "sparkPoints": 0
+}

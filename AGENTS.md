@@ -12,9 +12,9 @@ Grimoire is a character keeper for the Grimwild TTRPG: a client-first Vue 3 SPA 
 
 - **Install:** `cd client && npm install` / `cd server && npm install`
 - **Dev:** `cd client && npm run dev` (Vite, http://localhost:5173) / `cd server && npm run dev` (nodemon + ts-node, port 3000)
-- **Single test:** N/A — no test runner yet. Adding one (e.g. Vitest) is a dependency change and needs user approval.
+- **Test:** `cd client && npm test` (Vitest, jsdom). Single test: `cd client && npx vitest run <path>`. The server has no test runner yet.
 - **Verify (required before completion):** run for every package you touched:
-  - `cd client && npm run build && npx prettier --check src`
+  - `cd client && npm test && npm run build && npx prettier --check src`
   - `cd server && npm run build && npx --prefix ../client prettier --check src`
 - **Build:** `cd client && npm run build` / `cd server && npm run build`
 - **Deploy (user only):** `npm run deploy:staging` / `npm run deploy:production` in `client/`. Agents never deploy.
