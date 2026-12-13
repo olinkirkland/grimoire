@@ -7,8 +7,10 @@ import { t } from './i18n/locale';
 import { Path } from './path';
 import { BASE_URL } from './router';
 import { Step } from './step';
-import { capitalizeFirstLetter, joinStrings, removeHtmlTags } from './utils/string-util';
+import { theoremList } from './talents/core-summaries';
 import { buildTalentNotes } from './talents/notes';
+import { talentBubbleKeys } from './utils/adventurer-util';
+import { joinStrings } from './utils/string-util';
 
 const SHOW_COORDS = false;
 const SHOW_TEXT_BORDERS = false;
@@ -55,10 +57,6 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
             if (SHOW_GRID) drawGrid(ctx, canvas);
 
             const pathData = sheetData.paths[adventurer.path as keyof typeof sheetData.paths] || {};
-
-            // Notes are built by buildTalentNotes; the switch below still pushes its old copy here until it is
-            // ported to the registry (#8), and this array is not drawn.
-            const notesArray = [];
 
             // Names
             const { name, playerName } = sheetData;
@@ -160,90 +158,27 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                 if (point) drawRoughSlash(roughCanvas, point, color);
             });
 
-            // `any`: untyped view of talentsData for the notes switch below, where each case reads its own talent's
-            // fields. Goes away when the switch moves into the talent registry (#8).
-            const looseTalentsData: Record<string, any> = adventurer.talentsData;
-
             // Fill out talent bubbles
             for (const talent of adventurer.talents) {
                 // If it's not a talent from the adventurer's path, bubble it in
                 const talentPath = talentsData.find((t) => t.id === talent)?.source;
                 if (talentPath !== adventurer.path) continue;
 
-                // Bubble in the talent
-                const point = sheetData.talents[talent as keyof typeof sheetData.talents];
-                if (point) drawRoughDot(roughCanvas, point, color);
-
-                const takenAgain = looseTalentsData[talent]?.takenAgain;
-                if (takenAgain) {
-                    const secondTalentName = talent + '-2';
-                    const point2 = sheetData.talents[secondTalentName as keyof typeof sheetData.talents];
-                    if (point2) drawRoughDot(roughCanvas, point2, color);
+                // Bubble in the talent, and its second bubble when taken again
+                for (const bubble of talentBubbleKeys(talent, adventurer.talentsData)) {
+                    const point = sheetData.talents[bubble as keyof typeof sheetData.talents];
+                    if (point) drawRoughDot(roughCanvas, point, color);
                 }
             }
 
-            // Write all talents in the notes section
-            for (const [key, talent] of Object.entries(looseTalentsData)) {
-                // if (adventurer.path && isTalentInPath(key, adventurer.path))
-                switch (key) {
-                    // Core Talents
-                    case Step.BARDSONG:
-                        // Core Talent
-                        notesArray.push(
-                            `${t(`Step.Bardsong.Painter.bardic-instrument`, { instrument: talent.bardicInstrument })}`
-                        );
-                        break;
-                    case Step.FRENZY:
-                        // Source
-                        if (talent.frenzySources.length > 0 || talent.notFrenzySources.length > 0) {
-                            if (talent.frenzySources.length > 0 && talent.notFrenzySources.length > 0) {
-                                // If there are both sources and notSources
-                                notesArray.push(
-                                    t(`Step.Frenzy.Painter.sources`, {
-                                        sources: joinStrings(
-                                            talent.frenzySources.map((s: string) =>
-                                                t(`Step.Frenzy.Frenzy-source.${s}`).toLowerCase()
-                                            ),
-                                            ` ${t('and')} `
-                                        ),
-                                        notSources: joinStrings(
-                                            talent.notFrenzySources.map((s: string) =>
-                                                t(`Step.Frenzy.Frenzy-source.${s}`).toLowerCase()
-                                            ),
-                                            ` ${t('and')} `
-                                        )
-                                    })
-                                );
-                            } else if (talent.notFrenzySources.length > 0) {
-                                // If there are notSources only
-                                notesArray.push(
-                                    t(`Step.Frenzy.Painter.sources-only-yes`, {
-                                        notSources: joinStrings(
-                                            talent.notFrenzySources.map((s: string) =>
-                                                t(`Step.Frenzy.Frenzy-source.${s}`).toLowerCase()
-                                            ),
-                                            ` ${t('and')} `
-                                        )
-                                    })
-                                );
-                            } else if (talent.frenzySources.length) {
-                                // If there are sources only
-                                notesArray.push(
-                                    t(`Step.Frenzy.Painter.sources-only-no`, {
-                                        sources: joinStrings(
-                                            talent.frenzySources.map((s: string) =>
-                                                t(`Step.Frenzy.Frenzy-source.${s}`).toLowerCase()
-                                            ),
-                                            ` ${t('and')} `
-                                        )
-                                    })
-                                );
-                            }
-                        }
+            // `any`: untyped view of talentsData for the template drawing switch below, where each case reads its own
+            // talent's fields. Stays until the PNG painter is retired for the dynamic sheet (#10); sheet notes come
+            // from each talent's typed `summarize` (see buildTalentNotes).
+            const looseTalentsData: Record<string, any> = adventurer.talentsData;
 
-                        // Scars
-                        notesArray.push(t(`Step.Frenzy.Painter.scars`, { scars: joinStrings(talent.scars) }));
-                        break;
+            // Draw talent details onto the path's sheet template
+            for (const [key, talent] of Object.entries(looseTalentsData)) {
+                switch (key) {
                     case Step.CHANNEL_DIVINITY:
                         // Name and Epithet
                         if (talent.god.name || talent.god.epithet) {
@@ -254,15 +189,6 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
 
                         // Domains
                         talent.domains.forEach((domain: any, index: number) => {
-                            const domainText = t(
-                                `Step.Channel-divinity.Painter.${index === 0 ? 'major' : 'minor'}-domain`,
-                                { ...domain }
-                            );
-
-                            // Write the domain in the notes section
-                            notesArray.push(domainText);
-
-                            // Write the domain in the sheet
                             const domainPoint = sheetData.paths.cleric.domains[index];
                             if (domainPoint)
                                 writeText(
@@ -274,40 +200,17 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                                     normalFont
                                 );
                         });
-
                         break;
-                    case Step.WILD_SHAPE:
-                        // Druidic tells
-                        if (talent.druidicTells.length > 0) {
-                            notesArray.push(
-                                `${t('Step.Wild-shape.Painter.druidic-tells', { tells: talent.druidicTells })}`
-                            );
-                        }
-                        break;
-                    case Step.WEAPON_MASTERY:
-                        // Core Talent
-                        const { style, origin } = talent;
+                    case Step.WEAPON_MASTERY: {
+                        const { style } = talent;
                         if (style.length > 0) {
                             const styleKey = style as keyof (typeof sheetData.paths.fighter)['weapon-mastery'];
                             const point = sheetData.paths.fighter['weapon-mastery'][styleKey];
                             if (point) drawRoughCircle(roughCanvas, point, color, point.width, point.height);
                         }
-                        if (origin.length > 0)
-                            notesArray.push(`${t('Step.Weapon-mastery.Painter.weapon-origin', { origin })}`);
                         break;
-                    case Step.DISCIPLINE:
-                        const { concepts, stances, weapons } = talent.martialArtsStyle;
-                        const partsArray = [];
-                        if (concepts.length > 0) partsArray.push(t('Step.Discipline.Painter.concepts', { concepts }));
-                        if (stances.length > 0) partsArray.push(t('Step.Discipline.Painter.stances', { stances }));
-                        if (weapons.length > 0) partsArray.push(t('Step.Discipline.Painter.weapons', { weapons }));
-                        notesArray.push(
-                            t(`Step.Discipline.Painter.martial-arts-style`, {
-                                style: joinStrings(partsArray)
-                            })
-                        );
-                        break;
-                    case Step.OATHSWORN:
+                    }
+                    case Step.OATHSWORN: {
                         // Enter oath tenets
                         const { tenets } = talent;
                         for (let i = 0; i < Math.min(tenets.length, 3); i++) {
@@ -316,61 +219,17 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                             writeText(ctx, tenet, x, y, width, smallFont, maxLines, 'middle');
                         }
                         break;
-                    case Step.HUNTERS_MARK:
-                        const { traps } = talent;
-                        if (traps.length > 0) {
-                            notesArray.push(
-                                t(`Step.Hunters-mark.Painter.traps`, {
-                                    traps: joinStrings(traps)
-                                })
-                            );
-                        }
-
-                        break;
-                    case Step.EXPERTISE:
+                    }
+                    case Step.EXPERTISE: {
                         // Skillset
                         const { skillset } = talent;
                         if (skillset === 'skullduggery')
                             drawRoughDot(roughCanvas, sheetData.paths.rogue.skillset.skullduggery, color);
                         if (skillset === 'assassination')
                             drawRoughDot(roughCanvas, sheetData.paths.rogue.skillset.assassination, color);
-
-                        // Guild
-                        const { guildTraits, notGuildTraits } = talent;
-                        if (guildTraits.length > 0) {
-                            notesArray.push(
-                                t(`Step.Expertise.Painter.guild-traits`, {
-                                    traits: joinStrings(
-                                        guildTraits.map((trait: string) =>
-                                            t(`Step.Expertise.Thieves-guild.Table.${trait}`)
-                                        )
-                                    )
-                                })
-                            );
-                        }
-                        if (notGuildTraits.length > 0) {
-                            notesArray.push(
-                                t(`Step.Expertise.Painter.not-guild-traits`, {
-                                    traits: joinStrings(
-                                        notGuildTraits.map((trait: string) =>
-                                            t(`Step.Expertise.Thieves-guild.Table.${trait}`)
-                                        )
-                                    )
-                                })
-                            );
-                        }
-
-                        // Criminal history
-                        const { crime } = talent;
-                        if (crime.length > 0) {
-                            notesArray.push(
-                                t(`Step.Expertise.Painter.criminal-history`, {
-                                    crime
-                                })
-                            );
-                        }
                         break;
-                    case Step.SORCERY:
+                    }
+                    case Step.SORCERY: {
                         const sorceryMagicPaths = talent.magicPaths;
                         const sorceryTechniques = talent.techniques;
                         const sorceryPathsAndTechniques = [];
@@ -400,25 +259,8 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                                 'middle'
                             );
                         break;
-                    case Step.PACT:
-                        // name, nature, desires, communication, followerSize, knownFacts, color
-                        const { patron } = talent;
-                        notesArray.push(t(`Step.Pact.Painter.patron`, { ...patron }));
-                        break;
-                    case Step.SPELLCRAFT:
-                        const spellcraftTheorems = talent.theorems;
-                        notesArray.push(
-                            t(`Step.Spellcraft.Painter.theorems`, {
-                                theorems: joinStrings(
-                                    spellcraftTheorems.map((theorem: { name: string; magicSchool: string }) => {
-                                        const { name, magicSchool } = theorem;
-                                        return `${name} (${magicSchool})`;
-                                    })
-                                )
-                            })
-                        );
-                        break;
-                    case Step.CUSTOM:
+                    }
+                    case Step.CUSTOM: {
                         writeText(
                             ctx,
                             talent.name,
@@ -446,78 +288,25 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                         const rect = sheetData.paths.adventurer.rectangle;
                         ctx.fillStyle = 'white';
                         ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-
-                        notesArray.push(t(`Step.Custom.Painter.talents-heading`));
-
-                        // Add a list of all talent names to the notes
-                        const talentNamesAndDescriptions = adventurer.talents.map((l) => {
-                            return (
-                                t(`Step.Talents.${capitalizeFirstLetter(l)}.name`).toUpperCase() +
-                                ': ' +
-                                removeHtmlTags(t(`Step.Talents.${capitalizeFirstLetter(l)}.description`))
-                            );
-                        });
-
-                        notesArray.push(joinStrings(talentNamesAndDescriptions, '\n'));
-                        notesArray.push('   ');
-                        notesArray.push(t(`Step.Custom.Painter.notes-heading`));
-
                         break;
-
-                    // Talents
-                    case Step.BARDIC_LORE:
-                        if (talent.wises.length > 0)
-                            notesArray.push(
-                                `${t('Step.Bardic-lore.Painter.wises', { wises: joinStrings(looseTalentsData[Step.BARDIC_LORE].wises) })}`
-                            );
-                        break;
-                    case Step.WARSONGS:
-                        const combinedSongs = joinStrings(talent.songs);
-                        notesArray.push(`${t('Step.Warsongs.Painter.warsongs', { warsongs: combinedSongs })}`);
-                        break;
-                    case Step.TRUE_SHAPE:
-                        const { shape, wildTalents } = talent;
-                        if (shape.length > 0) {
-                            if (wildTalents.length > 0) {
-                                notesArray.push(
-                                    `${t('Step.True-shape.Painter.true-shape', { shape, wildTalents: joinStrings(wildTalents, ', ') })}`
-                                );
-                            } else {
-                                notesArray.push(
-                                    `${t('Step.True-shape.Painter.true-shape-no-wild-talent', { shape: t(`Step.True-shape.${shape}`) })}`
-                                );
-                            }
-                        }
-                        break;
+                    }
                     case Step.ARCANE_TRAINING:
-                        const { theorems } = talent;
-                        if (theorems.length > 0) {
-                            const theoremsStrings = theorems.map((theorem: { name: string; magicSchool: string }) => {
-                                const { name, magicSchool } = theorem;
-                                return name + ` (${magicSchool})`;
-                            });
-
-                            if (adventurer.path === Path.FIGHTER) {
-                                writeText(
-                                    ctx,
-                                    `${t('Step.Arcane-training.Painter.theorems', { theorems: joinStrings(theoremsStrings) })}`,
-                                    sheetData.paths.fighter.theorems.x,
-                                    sheetData.paths.fighter.theorems.y,
-                                    sheetData.paths.fighter.theorems.width,
-                                    smallFont,
-                                    2
-                                );
-                            } else {
-                                notesArray.push(
-                                    `${t('Step.Arcane-training.Painter.theorems', { theorems: joinStrings(theoremsStrings) })}`
-                                );
-                            }
+                        // Fighter sheets have a theorems field; other paths get them in the notes
+                        if (talent.theorems.length > 0 && adventurer.path === Path.FIGHTER) {
+                            writeText(
+                                ctx,
+                                `${t('Step.Arcane-training.Painter.theorems', { theorems: theoremList(talent.theorems) })}`,
+                                sheetData.paths.fighter.theorems.x,
+                                sheetData.paths.fighter.theorems.y,
+                                sheetData.paths.fighter.theorems.width,
+                                smallFont,
+                                2
+                            );
                         }
                         break;
                     case Step.PRIMORDIAL_FORCES:
-                        const { forces } = talent;
-                        const forcesArray: string[] = [];
-                        forces.forEach((force: 'fire' | 'earth' | 'air' | 'water') => {
+                        // Monk sheets list the forces; other paths get them in the notes
+                        talent.forces.forEach((force: 'fire' | 'earth' | 'air' | 'water') => {
                             const forcePoint = sheetData.paths.monk['primordial-forces'][force];
                             if (adventurer.path === Path.MONK && forcePoint) {
                                 drawRoughCircle(
@@ -528,104 +317,18 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                                     forcePoint.height
                                 );
                             }
-
-                            forcesArray.push(t(`Step.Primordial-forces.${force}`));
                         });
-
-                        if (adventurer.path !== Path.MONK) {
-                            notesArray.push(
-                                t(`Step.Primordial-forces.Painter.primordial-forces`, {
-                                    forces: joinStrings(forcesArray)
-                                })
-                            );
-                        }
                         break;
-                    case Step.PRIMORDIAL_BONDS:
-                        const primordialBonds = Object.values(talent.bonds).map((bond) => {
-                            const { name, intensity, nature } = bond as {
-                                name: string;
-                                intensity: string;
-                                nature: string;
-                            };
-                            const intensityAndNature = `${joinStrings([intensity, nature], ' ')}`;
-                            return intensity || nature ? `${name} (${intensityAndNature})` : name;
-                        });
-
-                        notesArray.push(
-                            t(`Step.Primordial-bonds.Painter.bonds`, { bonds: joinStrings(primordialBonds) })
-                        );
-                        break;
-                    case Step.DIVINE_BLESSING:
-                        // God
-                        const { god } = talent;
-                        const combinedName = joinStrings([god.name, god.epithet], ', ');
-                        notesArray.push(`${t('Step.Divine-blessing.Painter.god', { name: combinedName })}`);
-                        // Domain
+                    case Step.DIVINE_BLESSING: {
+                        // Write the domain in the sheet
                         const { domain } = talent;
-                        if (domain) {
-                            // Write the domain in the sheet
-                            const domainPoint = sheetData.paths.paladin['divine-blessing'].domain;
-                            if (adventurer.path === Path.PALADIN && domainPoint) {
-                                writeText(
-                                    ctx,
-                                    domain.name,
-                                    domainPoint.x,
-                                    domainPoint.y,
-                                    domainPoint.width,
-                                    normalFont
-                                );
-                            }
-                            // Write the domain in the notes section
-                            const domainText = t('Step.Channel-divinity.Painter.minor-domain', { ...domain });
-                            notesArray.push(domainText);
+                        const domainPoint = sheetData.paths.paladin['divine-blessing'].domain;
+                        if (domain && adventurer.path === Path.PALADIN && domainPoint) {
+                            writeText(ctx, domain.name, domainPoint.x, domainPoint.y, domainPoint.width, normalFont);
                         }
                         break;
-                    case Step.ANIMAL_COMPANION:
-                        const { tricks, flaws } = talent;
-                        // Name and description
-                        if (!talent.name && !talent.description) {
-                            notesArray.push(t(`Step.Animal-companion.Painter.no-animal-name`));
-                        } else {
-                            notesArray.push(
-                                t(`Step.Animal-companion.Painter.animal-name`, {
-                                    name: joinStrings([talent.name, talent.description])
-                                })
-                            );
-                        }
-                        // Tricks
-                        const tricksAndFlaws = [];
-                        if (tricks.length > 0) {
-                            tricksAndFlaws.push(
-                                t(`Step.Animal-companion.Painter.tricks`, {
-                                    tricks: joinStrings(tricks)
-                                })
-                            );
-                        }
-                        // Flaws
-                        if (flaws.length > 0) {
-                            tricksAndFlaws.push(
-                                t(`Step.Animal-companion.Painter.flaws`, {
-                                    flaws: joinStrings(flaws)
-                                })
-                            );
-                        }
-
-                        if (tricksAndFlaws.length > 0) notesArray.push(joinStrings(tricksAndFlaws, ' ... '));
-                        break;
-                    case Step.TROPHIES:
-                        const { trophies } = talent;
-                        const trophiesArray = trophies.map((trophy: { name: string; description: string }) => {
-                            const { name, description } = trophy;
-                            return name + (description ? ` (${description})` : '');
-                        });
-
-                        notesArray.push(
-                            t(`Step.Trophies.Painter.trophies`, {
-                                trophies: joinStrings(trophiesArray)
-                            })
-                        );
-                        break;
-                    case Step.ELDRITCH_AFFINITY:
+                    }
+                    case Step.ELDRITCH_AFFINITY: {
                         const { magicPaths, techniques } = talent;
                         const magicPathsAndTechniques = [];
                         if (magicPaths.length > 0) {
@@ -654,89 +357,18 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
                                 'middle'
                             );
                         break;
-                    case Step.ELDRITCH_GROWTH:
-                        notesArray.push(
-                            t(`Step.Eldritch-growth.Painter.eldritch-growth`, {
-                                growth: talent.name
-                            })
-                        );
-                        break;
-                    case Step.WISPS:
-                        const wispTraits = talent.traits;
-                        if (wispTraits.length > 0) {
-                            notesArray.push(
-                                t(`Step.Wisps.Painter.wisp-traits`, {
-                                    traits: joinStrings(
-                                        wispTraits.map((trait: string) => t(`Step.Wisps.Traits.${trait}`))
-                                    )
-                                })
-                            );
-                        }
-                        break;
+                    }
                     case Step.OTHERWORLDLY_FORM:
-                        const otherworldlyFormEffects = talent.effects;
-                        console.log(otherworldlyFormEffects);
+                        // Warlock sheets list the effects; other paths get them in the notes
                         if (adventurer.path === Path.WARLOCK) {
-                            // TODO: Circle them
-                            otherworldlyFormEffects.forEach((effect: string) => {
+                            talent.effects.forEach((effect: string) => {
                                 const point =
                                     sheetData.paths.warlock['otherworldly-form'][
                                         effect as keyof (typeof sheetData.paths.warlock)['otherworldly-form']
                                     ];
                                 drawRoughCircle(roughCanvas, point, color, point.width, point.height);
                             });
-                        } else {
-                            notesArray.push(
-                                t(`Step.Otherworldly-form.Painter.otherworldly-form`, {
-                                    effects: joinStrings(otherworldlyFormEffects)
-                                })
-                            );
                         }
-                        break;
-                    case Step.ARCANE_SPECIALTY:
-                        const { magicSchool } = talent;
-                        notesArray.push(
-                            t(`Step.Arcane-specialty.Painter.arcane-specialty`, {
-                                magicSchool: t(
-                                    `Step.Spellcraft.Magic-schools.${capitalizeFirstLetter(magicSchool)}.label`
-                                )
-                            })
-                        );
-                        break;
-                    case Step.ALCHEMIST:
-                        const recipes = talent.theorems;
-                        if (recipes.length > 0) {
-                            notesArray.push(
-                                t(`Step.Alchemist.Painter.recipes`, {
-                                    recipes: joinStrings(
-                                        recipes.map((recipe: { name: string; magicSchool: string }) => {
-                                            const { name, magicSchool } = recipe;
-                                            return `${name} (${magicSchool})`;
-                                        })
-                                    )
-                                })
-                            );
-                        }
-                        break;
-                    case Step.FAMILIAR:
-                        notesArray.push(
-                            t(`Step.Familiar.Painter.familiar`, {
-                                name: talent.name,
-                                description: talent.description
-                            })
-                        );
-                        break;
-                    case Step.MASTERED_THEOREM:
-                        const theoremIndex = talent.theorem;
-                        const masteredTheorem = looseTalentsData[Step.SPELLCRAFT].theorems[theoremIndex];
-                        notesArray.push(
-                            t(`Step.Mastered-theorem.Painter.mastered-theorem`, {
-                                theorem: masteredTheorem.name,
-                                magicSchool: t(
-                                    `Step.Spellcraft.Magic-schools.${capitalizeFirstLetter(masteredTheorem.magicSchool)}.label`
-                                )
-                            })
-                        );
                         break;
                 }
             }

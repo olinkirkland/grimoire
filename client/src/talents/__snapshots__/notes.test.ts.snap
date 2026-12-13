@@ -103,6 +103,18 @@ exports[`buildTalentNotes > fighter weapon mastery + arcane training 1`] = `
 ]
 `;
 
+exports[`buildTalentNotes > mastered theorem without spellcraft 1`] = `
+[
+  "Talents (non-path): Mastered Theorem",
+]
+`;
+
+exports[`buildTalentNotes > mastered theorem without spellcraft theorem 1`] = `
+[
+  "Spell theorems: Ember Lance (evocation) • Veil of Ash (illusion)",
+]
+`;
+
 exports[`buildTalentNotes > monk discipline + primordial forces on monk 1`] = `
 [
   "Martial arts style: concepts: flow • stances: crane • weapons: staff",

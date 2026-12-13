@@ -2,6 +2,7 @@ import { t } from '@/i18n/locale';
 import { Path } from '@/path';
 import { theoremBuilderDefaults } from './core-talents';
 import type * as D from './data-types';
+import * as S from './path-summaries';
 import type { StepModule, TalentSpec } from './types';
 
 const bond = (element: keyof D.PrimordialBondsData['bonds']): D.PrimordialBond => ({
@@ -16,7 +17,8 @@ export const PATH_TALENTS = {
     'bardic-lore': {
         path: Path.BARD,
         step: (): StepModule => import('@/components/steps/talents/BardicLoreStep.vue'),
-        defaults: (): D.BardicLoreData => ({ wises: ['', '', ''] })
+        defaults: (): D.BardicLoreData => ({ wises: ['', '', ''] }),
+        summarize: S.summarizeBardicLore
     },
     'dynamic-entrance': { path: Path.BARD },
     'forked-tongue': { path: Path.BARD },
@@ -37,7 +39,8 @@ export const PATH_TALENTS = {
     warsongs: {
         path: Path.BERSERKER,
         step: (): StepModule => import('@/components/steps/talents/WarsongsStep.vue'),
-        defaults: (): D.WarsongsData => ({ songs: ['', '', ''] })
+        defaults: (): D.WarsongsData => ({ songs: ['', '', ''] }),
+        summarize: S.summarizeWarsongs
     },
 
     blessed: { path: Path.CLERIC },
@@ -60,12 +63,14 @@ export const PATH_TALENTS = {
         step: (): StepModule => import('@/components/steps/talents/PrimordialBondsStep.vue'),
         defaults: (): D.PrimordialBondsData => ({
             bonds: { fire: bond('fire'), water: bond('water'), earth: bond('earth'), air: bond('air') }
-        })
+        }),
+        summarize: S.summarizePrimordialBonds
     },
     'true-shape': {
         path: Path.DRUID,
         step: (): StepModule => import('@/components/steps/talents/TrueShapeStep.vue'),
-        defaults: (): D.TrueShapeData => ({ shape: '', wildTalents: ['', ''] })
+        defaults: (): D.TrueShapeData => ({ shape: '', wildTalents: ['', ''] }),
+        summarize: S.summarizeTrueShape
     },
     'verdant-whispers': { path: Path.DRUID },
     windcaller: { path: Path.DRUID },
@@ -73,7 +78,8 @@ export const PATH_TALENTS = {
     'arcane-training': {
         path: Path.FIGHTER,
         step: (): StepModule => import('@/components/steps/talents/ArcaneTrainingStep.vue'),
-        defaults: (): D.ArcaneTrainingData => theoremBuilderDefaults()
+        defaults: (): D.ArcaneTrainingData => theoremBuilderDefaults(),
+        summarize: S.summarizeArcaneTraining
     },
     bulwark: { path: Path.FIGHTER },
     control: { path: Path.FIGHTER },
@@ -89,7 +95,8 @@ export const PATH_TALENTS = {
     'primordial-forces': {
         path: Path.MONK,
         step: (): StepModule => import('@/components/steps/talents/PrimordialForcesStep.vue'),
-        defaults: (): D.PrimordialForcesData => ({ takenAgain: false, forces: [] })
+        defaults: (): D.PrimordialForcesData => ({ takenAgain: false, forces: [] }),
+        summarize: S.summarizePrimordialForces
     },
     tether: { path: Path.MONK },
     'there-is-no-try': { path: Path.MONK },
@@ -105,7 +112,8 @@ export const PATH_TALENTS = {
             god: { name: '', epithet: '' },
             holySymbol: '',
             domain: { name: '', description: '', tenets: '', magic: '' }
-        })
+        }),
+        summarize: S.summarizeDivineBlessing
     },
     guardian: { path: Path.PALADIN },
     rebuke: { path: Path.PALADIN },
@@ -113,7 +121,14 @@ export const PATH_TALENTS = {
     'animal-companion': {
         path: Path.RANGER,
         step: (): StepModule => import('@/components/steps/talents/AnimalCompanionStep.vue'),
-        defaults: (): D.AnimalCompanionData => ({ name: '', description: '', takenAgain: false, tricks: [], flaws: [] })
+        defaults: (): D.AnimalCompanionData => ({
+            name: '',
+            description: '',
+            takenAgain: false,
+            tricks: [],
+            flaws: []
+        }),
+        summarize: S.summarizeAnimalCompanion
     },
     'keen-senses': { path: Path.RANGER },
     relentless: { path: Path.RANGER },
@@ -123,7 +138,8 @@ export const PATH_TALENTS = {
     trophies: {
         path: Path.RANGER,
         step: (): StepModule => import('@/components/steps/talents/TrophiesStep.vue'),
-        defaults: (): D.TrophiesData => ({ trophies: [] })
+        defaults: (): D.TrophiesData => ({ trophies: [] }),
+        summarize: S.summarizeTrophies
     },
 
     'according-to-plan': { path: Path.ROGUE },
@@ -141,7 +157,8 @@ export const PATH_TALENTS = {
     'eldritch-growth': {
         path: Path.SORCERER,
         step: (): StepModule => import('@/components/steps/talents/EldritchGrowthStep.vue'),
-        defaults: (): D.EldritchGrowthData => ({ name: '' })
+        defaults: (): D.EldritchGrowthData => ({ name: '' }),
+        summarize: S.summarizeEldritchGrowth
     },
     maelstrom: { path: Path.SORCERER },
     'magic-sense': { path: Path.SORCERER },
@@ -150,7 +167,8 @@ export const PATH_TALENTS = {
     wisps: {
         path: Path.SORCERER,
         step: (): StepModule => import('@/components/steps/talents/WispsStep.vue'),
-        defaults: (): D.WispsData => ({ traits: [] })
+        defaults: (): D.WispsData => ({ traits: [] }),
+        summarize: S.summarizeWisps
     },
     wrath: { path: Path.SORCERER },
 
@@ -160,7 +178,8 @@ export const PATH_TALENTS = {
     'otherworldly-form': {
         path: Path.WARLOCK,
         step: (): StepModule => import('@/components/steps/talents/OtherworldlyFormStep.vue'),
-        defaults: (): D.OtherworldlyFormData => ({ effects: [] })
+        defaults: (): D.OtherworldlyFormData => ({ effects: [] }),
+        summarize: S.summarizeOtherworldlyForm
     },
     ritualist: { path: Path.WARLOCK },
     visions: { path: Path.WARLOCK },
@@ -169,24 +188,28 @@ export const PATH_TALENTS = {
     alchemist: {
         path: Path.WIZARD,
         step: (): StepModule => import('@/components/steps/talents/AlchemistStep.vue'),
-        defaults: (): D.AlchemistData => theoremBuilderDefaults()
+        defaults: (): D.AlchemistData => theoremBuilderDefaults(),
+        summarize: S.summarizeAlchemist
     },
     'arcane-specialty': {
         path: Path.WIZARD,
         step: (): StepModule => import('@/components/steps/talents/ArcaneSpecialtyStep.vue'),
-        defaults: (): D.ArcaneSpecialtyData => ({ magicSchool: '' })
+        defaults: (): D.ArcaneSpecialtyData => ({ magicSchool: '' }),
+        summarize: S.summarizeArcaneSpecialty
     },
     arcanist: { path: Path.WIZARD },
     colleagues: { path: Path.WIZARD },
     familiar: {
         path: Path.WIZARD,
         step: (): StepModule => import('@/components/steps/talents/FamiliarStep.vue'),
-        defaults: (): D.FamiliarData => ({ name: '', description: '' })
+        defaults: (): D.FamiliarData => ({ name: '', description: '' }),
+        summarize: S.summarizeFamiliar
     },
     'mastered-theorem': {
         path: Path.WIZARD,
         step: (): StepModule => import('@/components/steps/talents/MasteredTheoremStep.vue'),
-        defaults: (): D.MasteredTheoremData => ({ theorem: -1 })
+        defaults: (): D.MasteredTheoremData => ({ theorem: -1 }),
+        summarize: S.summarizeMasteredTheorem
     },
     'prepared-spell': { path: Path.WIZARD },
 

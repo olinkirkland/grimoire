@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import bard from '../../test/fixtures/bard.json';
 import fresh from '../../test/fixtures/fresh.json';
 import wizard from '../../test/fixtures/wizard.json';
-import { decodeURI, encodeURI, generateMarkovName } from './adventurer-util';
+import { decodeURI, encodeURI, generateMarkovName, talentBubbleKeys } from './adventurer-util';
 
 const fixtures: Record<string, Adventurer> = {
     fresh: fresh as unknown as Adventurer,
@@ -57,5 +57,18 @@ describe('generateMarkovName', () => {
             expect(table).not.toContain((result as string).toLowerCase());
             expect((result as string).length).toBeGreaterThanOrEqual(3);
         }
+    });
+});
+
+describe('talentBubbleKeys', () => {
+    it('adds the second bubble only for talents taken again', () => {
+        const talentsData = {
+            'animal-companion': { name: '', description: '', takenAgain: true, tricks: [], flaws: [] },
+            'primordial-forces': { takenAgain: false, forces: [] }
+        };
+        expect(talentBubbleKeys('animal-companion', talentsData)).toEqual(['animal-companion', 'animal-companion-2']);
+        expect(talentBubbleKeys('primordial-forces', talentsData)).toEqual(['primordial-forces']);
+        expect(talentBubbleKeys('mighty', talentsData)).toEqual(['mighty']);
+        expect(talentBubbleKeys('odd', { odd: 'not an object' })).toEqual(['odd']);
     });
 });

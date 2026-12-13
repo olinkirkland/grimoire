@@ -286,8 +286,33 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     ['cleric no talentsData, non-path talents', 'cleric', ['mighty', 'familiar'], {}]
 ];
 
+// Added with the registry port; the 26 above predate it
+const GUARD_FIXTURES: [string, string, string[], Record<string, unknown>][] = [
+    [
+        'mastered theorem without spellcraft theorem',
+        'wizard',
+        ['spellcraft', 'mastered-theorem'],
+        {
+            spellcraft: { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems },
+            'mastered-theorem': { theorem: 5 }
+        }
+    ],
+    [
+        'mastered theorem without spellcraft',
+        'fighter',
+        ['weapon-mastery', 'mastered-theorem'],
+        {
+            'mastered-theorem': { theorem: 0 }
+        }
+    ]
+];
+
 describe('buildTalentNotes', () => {
     it.each(FIXTURES)('%s', (_label, path, talents, talentsData) => {
+        expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
+    });
+
+    it.each(GUARD_FIXTURES)('%s', (_label, path, talents, talentsData) => {
         expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
     });
 });
