@@ -27,7 +27,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Invalid imports show the import-error modal; existing saves load unchanged.
   - Replace the `Adventurer` class with a type + `createAdventurer()` factory; move `saveToFile` into a util.
   - Done: fixture saves from #3 migrate and validate in tests.
-- [ ] #12 **Repo-wide Prettier pass** (S) — `client/src/**`, `server/src/**` (formatting only). _Run alone, before #4 and #11 branch off._
+- [~] #12 **Repo-wide Prettier pass** _(in progress: `feat/prettier-pass`)_ (S) — `client/src/**`, `server/src/**` (formatting only). _Run alone, before #4 and #11 branch off._
   - `prettier --write` on `client/src` and `server/src` with the root `.prettierrc`; no logic changes.
   - Done: `npx prettier --check src` passes in both packages; `npm test` and both builds still pass.
 - [ ] #11 **Short-link client flow** (M) — `client/src/components/steps/regular/ReviewStep.vue`, `client/src/router/index.ts`, new `client/src/components/pages/TheShortLinkPage.vue`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/shortened-url-util.ts`, `client/src/i18n/locales/en/translations.json`, `server/src/index.ts` (cors order only), tests. _Depends on #12 and #4 (shares `TheImportPage.vue`); never parallel with #4._
