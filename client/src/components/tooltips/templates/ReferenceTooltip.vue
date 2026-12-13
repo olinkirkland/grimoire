@@ -31,7 +31,7 @@ const target = computed(() => {
     flex-direction: column;
     gap: 1.6rem;
     height: 100%;
-    
+
     * {
         font-size: 1.2rem;
     }

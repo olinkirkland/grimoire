@@ -6,12 +6,13 @@ export function startTracking() {
     try {
         mixpanel.init('af6159e7511c8ee7401aa33f6271f41d');
         isTrackingAllowed = true;
-    } catch (error) { }
+    } catch (error) {}
 }
 
 export function stopTracking() {
-    try { mixpanel.reset(); }
-    catch (error) { }
+    try {
+        mixpanel.reset();
+    } catch (error) {}
 
     isTrackingAllowed = false;
 }
