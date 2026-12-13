@@ -1,0 +1,349 @@
+{
+    "according-to-plan": null,
+    "aegis": null,
+    "alchemist": {
+        "spellCrucibles": {
+            "style": "",
+            "essence": "",
+            "focus": ""
+        },
+        "builder": {
+            "theorem": "",
+            "magicSchool": ""
+        },
+        "theorems": []
+    },
+    "anchorshot": null,
+    "animal-companion": {
+        "name": "",
+        "description": "",
+        "takenAgain": false,
+        "tricks": [],
+        "flaws": []
+    },
+    "arcane-specialty": {
+        "magicSchool": ""
+    },
+    "arcane-training": {
+        "spellCrucibles": {
+            "style": "",
+            "essence": "",
+            "focus": ""
+        },
+        "builder": {
+            "theorem": "",
+            "magicSchool": ""
+        },
+        "theorems": []
+    },
+    "arcanist": null,
+    "arcs": null,
+    "authority": null,
+    "automatons": null,
+    "awaken": null,
+    "awakened-mind": null,
+    "background": null,
+    "background-2": null,
+    "bardic-lore": {
+        "wises": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "bardsong": {
+        "bardicInstrument": ""
+    },
+    "blessed": null,
+    "bonds": null,
+    "bulwark": null,
+    "challenge": null,
+    "channel-divinity": {
+        "god": {
+            "name": "",
+            "epithet": ""
+        },
+        "holySymbol": "",
+        "domains": [
+            {
+                "name": "",
+                "description": "",
+                "tenets": "",
+                "magic": ""
+            },
+            {
+                "name": "",
+                "description": "",
+                "tenets": "",
+                "magic": ""
+            },
+            {
+                "name": "",
+                "description": "",
+                "tenets": "",
+                "magic": ""
+            }
+        ]
+    },
+    "colleagues": null,
+    "control": null,
+    "custom": {
+        "name": "",
+        "description": "",
+        "growth": ""
+    },
+    "dauntless": null,
+    "devout": null,
+    "discipline": {
+        "martialArtsStyle": {
+            "concepts": "",
+            "stances": "",
+            "weapons": ""
+        },
+        "martialArtsCrucibles": {
+            "concepts": "",
+            "stances": "",
+            "weapons": ""
+        }
+    },
+    "disturbed-mind": null,
+    "divine-blessing": {
+        "god": {
+            "name": "",
+            "epithet": ""
+        },
+        "holySymbol": "",
+        "domain": {
+            "name": "",
+            "description": "",
+            "tenets": "",
+            "magic": ""
+        }
+    },
+    "double-barreled-blunderbuss": null,
+    "dynamic-entrance": null,
+    "eldritch-affinity": {
+        "magicPaths": [],
+        "techniques": []
+    },
+    "eldritch-growth": {
+        "name": ""
+    },
+    "eldritch-weaponry": null,
+    "expertise": {
+        "skillset": "",
+        "guildTraits": [],
+        "notGuildTraits": [],
+        "crimeBuilder": "",
+        "crime": ""
+    },
+    "familiar": {
+        "name": "",
+        "description": ""
+    },
+    "fearsome": null,
+    "flesh-wounds": null,
+    "flow-state": null,
+    "forked-tongue": null,
+    "frenzy": {
+        "frenzySources": [],
+        "notFrenzySources": [],
+        "scars": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "friendly-face": null,
+    "got-your-back": null,
+    "grenades": null,
+    "guardian": null,
+    "healer": null,
+    "healing-hands": null,
+    "herbalism": {
+        "crucibles": {
+            "prefix": "",
+            "suffix": ""
+        }
+    },
+    "heritage": null,
+    "hex": null,
+    "hunters-mark": {
+        "traps": [
+            "",
+            ""
+        ]
+    },
+    "influence": null,
+    "ingenuity": {
+        "babble": "",
+        "babbleCrucibles": {
+            "prefix": "",
+            "suffix": ""
+        }
+    },
+    "into-the-fray": null,
+    "iron-will": null,
+    "jack-of-all-trades": {
+        "modify-stats": 1
+    },
+    "joyful-warrior": null,
+    "keen-senses": null,
+    "kindred-spirits": null,
+    "knowing-gaze": null,
+    "lightning-reflexes": null,
+    "lurker": null,
+    "maelstrom": null,
+    "magic-sense": null,
+    "mastered-theorem": {
+        "theorem": -1
+    },
+    "measured-tones": null,
+    "mechanical-mount": null,
+    "mighty": null,
+    "mind-over-matter": null,
+    "mind-seed": null,
+    "mind-thief": null,
+    "oathsworn": {
+        "builder": "",
+        "tenets": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "opportunist": null,
+    "otherworldly-form": {
+        "effects": []
+    },
+    "overkill": null,
+    "pact": {
+        "patron": {
+            "name": "",
+            "communication": "",
+            "followerSize": "some",
+            "details": "",
+            "color": "",
+            "patronCrucibles": {
+                "nature": "",
+                "desires": ""
+            }
+        }
+    },
+    "path": null,
+    "personality": null,
+    "poisoner": null,
+    "prepared-spell": null,
+    "primordial-bonds": {
+        "bonds": {
+            "fire": {
+                "name": "[Step.Primordial-bonds.fire]",
+                "intensity": "",
+                "nature": "",
+                "description": ""
+            },
+            "water": {
+                "name": "[Step.Primordial-bonds.water]",
+                "intensity": "",
+                "nature": "",
+                "description": ""
+            },
+            "earth": {
+                "name": "[Step.Primordial-bonds.earth]",
+                "intensity": "",
+                "nature": "",
+                "description": ""
+            },
+            "air": {
+                "name": "[Step.Primordial-bonds.air]",
+                "intensity": "",
+                "nature": "",
+                "description": ""
+            }
+        }
+    },
+    "primordial-forces": {
+        "takenAgain": false,
+        "forces": []
+    },
+    "psychic-warrior": null,
+    "reader": null,
+    "rebuke": null,
+    "relentless": null,
+    "review": null,
+    "rings-false": null,
+    "ritualist": null,
+    "scout-ahead": null,
+    "seasoned-hunter": null,
+    "sermons": null,
+    "sharpshooter": null,
+    "shepherd": null,
+    "sorcery": {
+        "magicPaths": [],
+        "techniques": [],
+        "wildSurgeCrucibles": {
+            "a": "",
+            "b": ""
+        }
+    },
+    "spellcraft": {
+        "spellCrucibles": {
+            "style": "",
+            "essence": "",
+            "focus": ""
+        },
+        "builder": {
+            "theorem": "",
+            "magicSchool": ""
+        },
+        "theorems": []
+    },
+    "spelleater": null,
+    "stats": null,
+    "steamhammer": null,
+    "subtle-casting": null,
+    "swift-recovery": null,
+    "swiftwing": null,
+    "tactician": null,
+    "talents": null,
+    "tether": null,
+    "there-is-no-try": null,
+    "trap-sense": null,
+    "trophies": {
+        "trophies": []
+    },
+    "true-shape": {
+        "shape": "",
+        "wildTalents": [
+            "",
+            ""
+        ]
+    },
+    "tumultuous-mind": null,
+    "verdant-whispers": null,
+    "visions": null,
+    "warsongs": {
+        "songs": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "wayfarer": null,
+    "weapon-mastery": {
+        "origin": "",
+        "originCrucible": "",
+        "style": ""
+    },
+    "weasel": null,
+    "wild-shape": {
+        "druidicTells": ""
+    },
+    "wilder": null,
+    "windcaller": null,
+    "wisps": {
+        "traits": []
+    },
+    "wordplay": null,
+    "wrath": null
+}
