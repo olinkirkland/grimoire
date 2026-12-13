@@ -1,6 +1,7 @@
 import TheAdventurerPage from '@/components/pages/TheAdventurerPage.vue';
 import TheHomePage from '@/components/pages/TheHomePage.vue';
 import TheImportPage from '@/components/pages/TheImportPage.vue';
+import TheShortLinkPage from '@/components/pages/TheShortLinkPage.vue';
 import TheLostPage from '@/components/pages/TheLostPage.vue';
 import { getConsent, startTracking, stopTracking } from '@/tracker';
 import { RouterOptions, createRouter, createWebHistory } from 'vue-router';
@@ -10,7 +11,8 @@ export const PageName = {
     ADVENTURER: 'adventurer-page',
     ADVENTURER_STEP: 'adventurer-step-page',
     LOST: 'lost-page',
-    IMPORT: 'import-page'
+    IMPORT: 'import-page',
+    SHORT_LINK: 'short-link-page'
 };
 
 const routes = [
@@ -49,6 +51,14 @@ const routes = [
             page: TheImportPage
         },
         name: PageName.IMPORT
+    },
+    {
+        // Import an adventurer stored on the shortener server under a semantic ID
+        path: '/s/:id',
+        components: {
+            page: TheShortLinkPage
+        },
+        name: PageName.SHORT_LINK
     }
 ];
 

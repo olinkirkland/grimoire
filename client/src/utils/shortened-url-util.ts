@@ -5,6 +5,7 @@ function getApiUrl(): string {
     return url.replace(/\/+$/, '');
 }
 
+/** Store an encoded character on the server and return its semantic ID. */
 export async function createEntry(body: string): Promise<string> {
     const response = await fetch(`${getApiUrl()}/`, {
         method: 'POST',
@@ -23,4 +24,19 @@ export async function createEntry(body: string): Promise<string> {
         throw new Error('Failed to create share link (server returned no ID)');
     }
     return data.semanticId;
+}
+
+/** Fetch the stored encoded character for a semantic ID. Throws on 404, network errors or bad responses. */
+export async function getEntry(semanticId: string): Promise<string> {
+    const response = await fetch(`${getApiUrl()}/${encodeURIComponent(semanticId)}`);
+
+    if (!response.ok) {
+        throw new Error(`Failed to load share link (server responded ${response.status} ${response.statusText})`);
+    }
+
+    const data = await response.json();
+    if (typeof data?.data !== 'string' || !data.data) {
+        throw new Error('Failed to load share link (server returned no data)');
+    }
+    return data.data;
 }

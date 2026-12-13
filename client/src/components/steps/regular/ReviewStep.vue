@@ -35,10 +35,17 @@
                         {{ $t(showCopyNotification ? 'Step.Review.copied' : 'Step.Review.Share.label') }}
                     </Button>
                     <!-- Shortened URL -->
-                    <Button @click="onClickGenerateShortURL">
-                        {{ $t('Step.Review.Short-URL.label') }}
+                    <Button v-if="!shortURL" @click="onClickGenerateShortURL" :disabled="isShortening">
+                        <i class="fas" :class="isShortening ? 'fa-spinner fa-spin' : 'fa-link'"></i>
+                        {{ $t(isShortening ? 'Step.Review.Short-URL.loading' : 'Step.Review.Short-URL.label') }}
                     </Button>
-                    <!-- <p>{{ generatedShortURL }}</p> -->
+                    <template v-else>
+                        <input class="short-url" type="text" readonly :value="shortURL" @focus="selectInput" />
+                        <Button @click="onClickCopyShortURL" :disabled="showShortCopyNotification">
+                            <i class="fas" :class="showShortCopyNotification ? 'fa-check' : 'fa-copy'"></i>
+                            {{ $t(showShortCopyNotification ? 'Step.Review.copied' : 'Step.Review.Short-URL.copy') }}
+                        </Button>
+                    </template>
                 </div>
 
                 <!-- Fonts -->
@@ -80,6 +87,8 @@ import { t } from '@/i18n/locale';
 import { BASE_URL } from '@/router';
 import { paintSheet } from '@/sheet-painter';
 import { Step } from '@/step';
+import ModalController from '@/controllers/modal-controller';
+import InfoModal from '@/components/modals/templates/InfoModal.vue';
 import { trackEvent } from '@/tracker';
 import { encodeURI } from '@/utils/adventurer-util';
 import { createEntry } from '@/utils/shortened-url-util';
@@ -98,6 +107,9 @@ const props = defineProps({
 });
 
 const showCopyNotification = ref(false);
+const isShortening = ref(false);
+const shortURL = ref('');
+const showShortCopyNotification = ref(false);
 const sheetDataURL = ref('');
 const sheetPreview = ref<HTMLImageElement | null>(null);
 
@@ -238,10 +250,40 @@ function onClickSaveImage() {
 }
 
 async function onClickGenerateShortURL() {
-    const encodedString = encodeURI(props.adventurer);
-    const longURL = `${window.location.origin}${BASE_URL}i/${encodedString}`;
-    const shortenedURL = await createEntry(longURL);
-    console.log('Shortened URL:', shortenedURL);
+    isShortening.value = true;
+    try {
+        const semanticId = await createEntry(encodeURI(props.adventurer));
+        shortURL.value = `${window.location.origin}${BASE_URL}s/${semanticId}`;
+    } catch (e) {
+        console.error('Short link creation failed:', e);
+        ModalController.open(InfoModal, {
+            title: t('Step.Review.Short-URL.error-title'),
+            message: t('Step.Review.Short-URL.error')
+        });
+    } finally {
+        isShortening.value = false;
+    }
+}
+
+function selectInput(event: FocusEvent) {
+    (event.target as HTMLInputElement).select();
+}
+
+async function onClickCopyShortURL() {
+    try {
+        await navigator.clipboard.writeText(shortURL.value);
+    } catch {
+        const textArea = document.createElement('textarea');
+        textArea.value = shortURL.value;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+    }
+    showShortCopyNotification.value = true;
+    setTimeout(() => {
+        showShortCopyNotification.value = false;
+    }, 2000);
 }
 </script>
 
@@ -284,6 +326,15 @@ async function onClickGenerateShortURL() {
 .share {
     display: flex;
     gap: 1rem;
+}
+
+.short-url {
+    min-width: 0;
+    padding: 0 0.8rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: var(--text);
 }
 
 .color-box {

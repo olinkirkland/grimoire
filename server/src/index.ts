@@ -27,14 +27,14 @@ async function main() {
     // Initialize REST server
     const app = express();
 
-    app.use(express.json({ limit: MAX_BODY_BYTES }));
-    app.use(logRequest);
     app.use(
         cors({
             origin,
             credentials: true
         })
     );
+    app.use(express.json({ limit: MAX_BODY_BYTES }));
+    app.use(logRequest);
 
     // Routes
     // Create an entry in the database with the data provided, and return the id
