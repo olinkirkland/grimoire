@@ -19,6 +19,13 @@ export function mergeDefaults(defaults: unknown, existing: unknown): unknown {
     return structuredClone(existing);
 }
 
+/** Core talents live only in `talentsData`; drop any core talent id from the chosen `talents` array. */
+function dropCoreTalents(data: PlainObject): PlainObject {
+    if (!Array.isArray(data.talents)) return data;
+    const coreIds = new Set<string>(Object.values(CoreTalentsByPath)); // lazy: avoids an import cycle with '@/step'
+    return { ...data, talents: data.talents.filter((id) => typeof id !== 'string' || !coreIds.has(id)) };
+}
+
 /** v0 (unversioned) -> v1: add schemaVersion, fill every missing field and talent data with defaults. */
 function migrateV0ToV1(data: PlainObject): PlainObject {
     const merged = mergeDefaults(createAdventurer(''), data) as PlainObject;
@@ -33,7 +40,7 @@ function migrateV0ToV1(data: PlainObject): PlainObject {
         if (template === null) continue;
         talentsData[key] = mergeDefaults(template, talentsData[key]);
     }
-    return merged;
+    return dropCoreTalents(merged);
 }
 
 // MIGRATIONS[n] upgrades schema version n to n + 1
@@ -51,7 +58,7 @@ export function migrate(raw: unknown): Adventurer {
 
     let data = raw as PlainObject;
     let version = typeof data.schemaVersion === 'number' ? data.schemaVersion : 0;
-    if (version === CURRENT_SCHEMA_VERSION) return structuredClone(data) as unknown as Adventurer;
+    if (version === CURRENT_SCHEMA_VERSION) return dropCoreTalents(structuredClone(data)) as unknown as Adventurer;
     while (version < CURRENT_SCHEMA_VERSION) {
         data = MIGRATIONS[version](data);
         version++;

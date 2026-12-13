@@ -45,6 +45,15 @@ describe('v0 -> v1 migration', () => {
         expect(migrated.talentsData.bardsong).toEqual({ bardicInstrument: '' });
     });
 
+    it('drops core talents from talents but keeps their talentsData', () => {
+        const migrated = migrate({ ...wizard, talents: ['spellcraft', 'familiar'] });
+        expect(migrated.talents).toEqual(['familiar']);
+        expect(migrated.talentsData.spellcraft).toEqual(wizard.talentsData.spellcraft);
+        const v0 = migrate({ ...partial, talents: ['spellcraft', 'familiar'] });
+        expect(v0.talents).toEqual(['familiar']);
+        expect(v0.talentsData.spellcraft?.theorems).toEqual(['fire']);
+    });
+
     it('does not mutate its input', () => {
         const copy = structuredClone(partial);
         migrate(copy);

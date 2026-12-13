@@ -60,7 +60,6 @@
     },
     "path": "wizard",
     "talents": [
-        "spellcraft",
         "familiar"
     ],
     "talentsData": {
