@@ -61,8 +61,8 @@ const routerOptions = {
 export const router = createRouter(routerOptions as RouterOptions);
 
 router.beforeEach(async (to, from, next) => {
-    // Only track with explicit consent, and never on localhost
-    if (getConsent() === true && window.location.hostname !== 'localhost') startTracking();
+    // startTracking() itself requires consent and a non-localhost host
+    if (getConsent() === true) startTracking();
     else stopTracking();
 
     next();

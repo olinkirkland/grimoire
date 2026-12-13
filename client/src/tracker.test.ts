@@ -10,6 +10,8 @@ describe('tracker consent', () => {
 
     beforeEach(async () => {
         localStorage.clear();
+        vi.unstubAllGlobals();
+        vi.stubGlobal('location', { hostname: 'example.com' });
         vi.clearAllMocks();
         vi.resetModules();
         tracker = await import('./tracker');
@@ -24,7 +26,7 @@ describe('tracker consent', () => {
     });
 
     it('inits when consent is true', () => {
-        localStorage.setItem('tracking', 'true');
+        localStorage.setItem('analytics-consent', 'true');
         expect(tracker.getConsent()).toBe(true);
         tracker.startTracking();
         expect(mixpanel.init).toHaveBeenCalledTimes(1);
@@ -33,7 +35,7 @@ describe('tracker consent', () => {
     });
 
     it('does not init when consent is false', () => {
-        localStorage.setItem('tracking', 'false');
+        localStorage.setItem('analytics-consent', 'false');
         expect(tracker.getConsent()).toBe(false);
         tracker.startTracking();
         expect(mixpanel.init).not.toHaveBeenCalled();
@@ -41,12 +43,32 @@ describe('tracker consent', () => {
 
     it('setConsent persists and starts/stops tracking', () => {
         tracker.setConsent(true);
-        expect(localStorage.getItem('tracking')).toBe('true');
+        expect(localStorage.getItem('analytics-consent')).toBe('true');
         expect(mixpanel.init).toHaveBeenCalledTimes(1);
         tracker.setConsent(false);
-        expect(localStorage.getItem('tracking')).toBe('false');
+        expect(localStorage.getItem('analytics-consent')).toBe('false');
         expect(tracker.getConsent()).toBe(false);
         tracker.trackEvent('x');
         expect(mixpanel.track).not.toHaveBeenCalled();
+    });
+
+    it('ignores legacy tracking=true and removes the legacy key', () => {
+        localStorage.setItem('tracking', 'true');
+        expect(tracker.getConsent()).toBeNull();
+        expect(localStorage.getItem('tracking')).toBeNull();
+    });
+
+    it('treats legacy tracking=false as a decline and removes the legacy key', () => {
+        localStorage.setItem('tracking', 'false');
+        expect(tracker.getConsent()).toBe(false);
+        expect(localStorage.getItem('tracking')).toBeNull();
+        expect(localStorage.getItem('analytics-consent')).toBe('false');
+    });
+
+    it('never inits on localhost, even with consent', () => {
+        vi.stubGlobal('location', { hostname: 'localhost' });
+        tracker.setConsent(true);
+        expect(tracker.getConsent()).toBe(true);
+        expect(mixpanel.init).not.toHaveBeenCalled();
     });
 });
