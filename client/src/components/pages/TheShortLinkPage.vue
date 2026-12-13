@@ -1,8 +1,5 @@
 <template>
-    <div class="page page--short-link">
-        <i class="fas fa-spinner fa-spin"></i>
-        <p>{{ $t('Short-link.loading') }}</p>
-    </div>
+    <LoadingState class="page page--short-link" :text="t('Short-link.loading')" />
 </template>
 
 <script setup lang="ts">
@@ -12,6 +9,7 @@ import { PageName, router } from '@/router';
 import { importEncodedAdventurer } from '@/utils/import-util';
 import { getEntry } from '@/utils/shortened-url-util';
 import { onMounted } from 'vue';
+import LoadingState from '../ui/LoadingState.vue';
 import InfoModal from '../modals/templates/InfoModal.vue';
 
 const id = String(router.currentRoute.value.params.id ?? '');
@@ -43,13 +41,3 @@ onMounted(async () => {
     });
 });
 </script>
-
-<style scoped lang="scss">
-.page--short-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 4rem 1rem;
-}
-</style>

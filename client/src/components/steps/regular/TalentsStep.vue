@@ -19,7 +19,7 @@
                                     <span>{{ t('Step.Talents.remove') }}</span>
                                 </Button>
                             </header>
-                            <h2>{{ getSourceLabel(talentsData.find((t) => t.id === talent)!.source) }}</h2>
+                            <h2 v-if="talentSource(talent)">{{ getSourceLabel(talentSource(talent) ?? '') }}</h2>
                         </div>
                     </Card>
                 </li>
@@ -121,6 +121,10 @@ const filteredTalents = computed(() => {
             return 0;
         });
 });
+
+function talentSource(id: string): string | undefined {
+    return talentsData.find((t) => t.id === id)?.source;
+}
 
 function getSourceLabel(source: string): string {
     const path = t(`Step.Path.${capitalizeFirstLetter(source)}.name`);

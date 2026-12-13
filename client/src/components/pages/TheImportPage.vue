@@ -1,8 +1,5 @@
 <template>
-    <div class="page page--import">
-        <p>IMPORT PAGE</p>
-        <pre>{{ encodedData }}</pre>
-    </div>
+    <LoadingState class="page page--import" :text="t('Import.loading')" />
 </template>
 
 <script setup lang="ts">
@@ -11,6 +8,7 @@ import { t } from '@/i18n/locale';
 import { PageName, router } from '@/router';
 import { importEncodedAdventurer } from '@/utils/import-util';
 import { ref } from 'vue';
+import LoadingState from '../ui/LoadingState.vue';
 import InfoModal from '../modals/templates/InfoModal.vue';
 
 const encodedData = ref<string | null>(null);

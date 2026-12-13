@@ -105,6 +105,7 @@
             "title": "Import Successful"
         }
     },
+    "Import": { "loading": "Importing character..." },
     "Short-link": { "loading": "Opening shared character..." },
     "Reference": { "page": "Page {page}" },
     "Step": {
