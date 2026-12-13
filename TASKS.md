@@ -21,13 +21,13 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - `npm test` script; fixtures of real current saved characters.
   - First tests: encode/decode round-trip and name generator termination.
   - Update AGENTS.md Single test + Verify commands.
-- [ ] #4 **Versioned saved-character schema** (M) — `client/src/adventurer.ts`, `client/src/store/adventurers-store.ts`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/adventurer-util.ts`, new `client/src/schema/**`, tests. _Depends on #3._
+- [~] #4 **Versioned saved-character schema** _(in progress: `feat/versioned-schema`)_ (M) — `client/src/adventurer.ts`, `client/src/store/adventurers-store.ts`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/adventurer-util.ts`, new `client/src/schema/**`, tests. _Depends on #3._
   - Add `schemaVersion`; `validate()` + `migrate()` run on localStorage load and on import.
   - Migration fills missing defaults, including per-talent `talentsData` (fixes fragile reads such as Mastered Theorem).
   - Invalid imports show the import-error modal; existing saves load unchanged.
   - Replace the `Adventurer` class with a type + `createAdventurer()` factory; move `saveToFile` into a util.
   - Done: fixture saves from #3 migrate and validate in tests.
-- [~] #12 **Repo-wide Prettier pass** _(in progress: `feat/prettier-pass`)_ (S) — `client/src/**`, `server/src/**` (formatting only). _Run alone, before #4 and #11 branch off._
+- [x] #12 **Repo-wide Prettier pass** (S) — `client/src/**`, `server/src/**` (formatting only). _Run alone, before #4 and #11 branch off._
   - `prettier --write` on `client/src` and `server/src` with the root `.prettierrc`; no logic changes.
   - Done: `npx prettier --check src` passes in both packages; `npm test` and both builds still pass.
 - [ ] #11 **Short-link client flow** (M) — `client/src/components/steps/regular/ReviewStep.vue`, `client/src/router/index.ts`, new `client/src/components/pages/TheShortLinkPage.vue`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/shortened-url-util.ts`, `client/src/i18n/locales/en/translations.json`, `server/src/index.ts` (cors order only), tests. _Depends on #12 and #4 (shares `TheImportPage.vue`); never parallel with #4._
@@ -42,7 +42,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 - [x] #5 **`encodeURI` encodes its copy** (S) — `client/src/utils/adventurer-util.ts`
   - Stringify the copy with the fresh id, not the original.
-- [ ] #6 **Analytics consent prompt** (M) — `client/src/router/index.ts`, `client/src/tracker.ts`, `client/src/components/modals/templates/AppSettingsModal.vue`, new consent component, `client/src/i18n/locales/en/translations.json`
+- [~] #6 **Analytics consent prompt** _(in progress: `feat/analytics-consent`)_ (M) — `client/src/router/index.ts`, `client/src/tracker.ts`, `client/src/components/modals/templates/AppSettingsModal.vue`, new consent component, `client/src/i18n/locales/en/translations.json`
   - Tracking defaults to off; first-visit prompt with Allow/Decline stored in localStorage; Settings toggle still works.
   - Done: Mixpanel is never initialized before consent.
 - [ ] #7 **Talent registry + typed `talentsData`** (M) — `client/src/step.ts`, `client/src/utils/adventurer-util.ts` (`getTalentTemplate`), new `client/src/talents/**`, `client/src/adventurer.ts` types. _Depends on #4._
