@@ -1,5 +1,4 @@
 import sheetData from '@/assets/data/sheet-data.json';
-import talentsData from '@/assets/data/talents.json';
 import rough from 'roughjs';
 import { RoughCanvas } from 'roughjs/bin/canvas';
 import Adventurer from './adventurer';
@@ -9,7 +8,7 @@ import { BASE_URL } from './router';
 import { Step } from './step';
 import { theoremList } from './talents/core-summaries';
 import { buildTalentNotes } from './talents/notes';
-import { talentBubbleKeys } from './utils/adventurer-util';
+import { isTalentInPath, talentBubbleKeys } from './utils/adventurer-util';
 import { joinStrings } from './utils/string-util';
 
 const SHOW_COORDS = false;
@@ -160,9 +159,8 @@ export async function paintSheet(adventurer: Adventurer): Promise<HTMLCanvasElem
 
             // Fill out talent bubbles
             for (const talent of adventurer.talents) {
-                // If it's not a talent from the adventurer's path, bubble it in
-                const talentPath = talentsData.find((t) => t.id === talent)?.source;
-                if (talentPath !== adventurer.path) continue;
+                // Only the adventurer's own path talents have bubbles; the notes list the others
+                if (!adventurer.path || !isTalentInPath(talent, adventurer.path)) continue;
 
                 // Bubble in the talent, and its second bubble when taken again
                 for (const bubble of talentBubbleKeys(talent, adventurer.talentsData)) {
