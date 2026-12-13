@@ -1,0 +1,293 @@
+import { describe, expect, it, vi } from 'vitest';
+
+// Real English strings, through vue-i18n's global composer (the app's `t` needs a component instance)
+vi.mock('@/i18n/locale', async (importOriginal) => {
+    const original = await importOriginal<typeof import('@/i18n/locale')>();
+    const global = original.default.global;
+    return {
+        ...original,
+        t: (key: string, data?: Record<string, unknown>) =>
+            global.t(key, data ?? {}).replaceAll(/<br\s*\/?>/g, '<span class="br"></span>')
+    };
+});
+
+import { createAdventurer, type Adventurer } from '@/adventurer';
+import { buildTalentNotes } from './notes';
+
+const theorems = [
+    { name: 'Ember Lance', magicSchool: 'evocation' },
+    { name: 'Veil of Ash', magicSchool: 'illusion' }
+];
+const domain = (name: string) => ({
+    name,
+    description: `${name} desc`,
+    tenets: `${name} tenets`,
+    magic: `${name} magic`
+});
+const crucibles = { style: 'quick', essence: 'fire', focus: '', form: 'lance' };
+
+function make(path: string, talents: string[], talentsData: Record<string, unknown>): Adventurer {
+    const adventurer = createAdventurer('Fixture');
+    adventurer.path = path;
+    adventurer.talents = talents;
+    adventurer.talentsData = talentsData;
+    return adventurer;
+}
+
+// Each fixture: [label, path, talents, talentsData]. Together they reach every case of the old painter switch.
+const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
+    [
+        'adventurer custom',
+        'adventurer',
+        ['custom', 'mighty'],
+        { custom: { name: 'Lucky', description: 'Rolls well', growth: 'More luck' } }
+    ],
+    [
+        'bard bardsong + bardic lore + warsongs (non-path)',
+        'bard',
+        ['bardsong', 'bardic-lore', 'warsongs'],
+        {
+            bardsong: { bardicInstrument: 'lute' },
+            'bardic-lore': { wises: ['old kings', 'sea shanties', ''] },
+            warsongs: { songs: ['Iron Hymn', 'Red Dawn', ''] }
+        }
+    ],
+    [
+        'bard empty bardic lore',
+        'bard',
+        ['bardsong', 'bardic-lore'],
+        { bardsong: { bardicInstrument: '' }, 'bardic-lore': { wises: [] } }
+    ],
+    [
+        'berserker frenzy both',
+        'berserker',
+        ['frenzy'],
+        { frenzy: { frenzySources: ['pain', 'fear'], notFrenzySources: ['anger'], scars: ['left eye', 'back', ''] } }
+    ],
+    [
+        'berserker frenzy not only',
+        'berserker',
+        ['frenzy'],
+        { frenzy: { frenzySources: [], notFrenzySources: ['anger'], scars: ['', '', ''] } }
+    ],
+    [
+        'berserker frenzy yes only',
+        'berserker',
+        ['frenzy'],
+        { frenzy: { frenzySources: ['pain'], notFrenzySources: [], scars: ['jaw'] } }
+    ],
+    [
+        'berserker frenzy none',
+        'berserker',
+        ['frenzy'],
+        { frenzy: { frenzySources: [], notFrenzySources: [], scars: [] } }
+    ],
+    [
+        'cleric channel divinity',
+        'cleric',
+        ['channel-divinity'],
+        {
+            'channel-divinity': {
+                god: { name: 'Aure', epithet: 'the Bright' },
+                holySymbol: 'sun',
+                domains: [domain('Light'), domain('Healing'), domain('Storms')]
+            }
+        }
+    ],
+    [
+        'druid wild shape + animal companion + true shape + primordial forces/bonds',
+        'druid',
+        ['wild-shape', 'animal-companion', 'true-shape', 'primordial-forces', 'primordial-bonds'],
+        {
+            'wild-shape': { druidicTells: 'mossy hair' },
+            'animal-companion': {
+                name: 'Bramble',
+                description: 'a badger',
+                takenAgain: true,
+                tricks: ['fetch', 'guard'],
+                flaws: ['greedy']
+            },
+            'true-shape': { shape: 'wolf', wildTalents: ['keen nose', 'pack tactics'] },
+            'primordial-forces': { takenAgain: false, forces: ['fire', 'water'] },
+            'primordial-bonds': {
+                bonds: {
+                    fire: { name: 'Fire', intensity: 'deep', nature: 'awe', description: '' },
+                    water: { name: 'Water', intensity: '', nature: '', description: '' },
+                    earth: { name: 'Earth', intensity: 'lowkey', nature: '', description: '' },
+                    air: { name: 'Air', intensity: '', nature: 'curiosity', description: '' }
+                }
+            }
+        }
+    ],
+    [
+        'druid empty companion + true shape without wild talents',
+        'druid',
+        ['wild-shape', 'animal-companion', 'true-shape'],
+        {
+            'wild-shape': { druidicTells: '' },
+            'animal-companion': { name: '', description: '', takenAgain: false, tricks: [], flaws: [] },
+            'true-shape': { shape: 'bear', wildTalents: [] }
+        }
+    ],
+    [
+        'fighter weapon mastery + arcane training',
+        'fighter',
+        ['weapon-mastery', 'arcane-training'],
+        {
+            'weapon-mastery': { origin: "my father's blade", originCrucible: '', style: 'duelist' },
+            'arcane-training': { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems }
+        }
+    ],
+    [
+        'fighter empty origin',
+        'fighter',
+        ['weapon-mastery'],
+        { 'weapon-mastery': { origin: '', originCrucible: '', style: '' } }
+    ],
+    [
+        'monk discipline + primordial forces on monk',
+        'monk',
+        ['discipline', 'primordial-forces'],
+        {
+            discipline: {
+                martialArtsStyle: { concepts: 'flow', stances: 'crane', weapons: 'staff' },
+                martialArtsCrucibles: { concepts: '', stances: '', weapons: '' }
+            },
+            'primordial-forces': { takenAgain: true, forces: ['air'] }
+        }
+    ],
+    [
+        'monk empty discipline',
+        'monk',
+        ['discipline'],
+        {
+            discipline: {
+                martialArtsStyle: { concepts: '', stances: '', weapons: '' },
+                martialArtsCrucibles: { concepts: '', stances: '', weapons: '' }
+            }
+        }
+    ],
+    [
+        'paladin oathsworn + divine blessing',
+        'paladin',
+        ['oathsworn', 'divine-blessing'],
+        {
+            oathsworn: { builder: '', tenets: ['Protect', 'Endure', 'Forgive'] },
+            'divine-blessing': { god: { name: 'Tor', epithet: '' }, holySymbol: '', domain: domain('War') }
+        }
+    ],
+    [
+        'ranger hunters mark + trophies',
+        'ranger',
+        ['hunters-mark', 'trophies'],
+        {
+            'hunters-mark': { traps: ['snare', 'pit'] },
+            trophies: {
+                trophies: [
+                    { name: 'wolf fang', description: 'from the alpha' },
+                    { name: 'antler', description: '' }
+                ]
+            }
+        }
+    ],
+    ['ranger empty traps', 'ranger', ['hunters-mark'], { 'hunters-mark': { traps: [] } }],
+    [
+        'rogue expertise + eldritch affinity',
+        'rogue',
+        ['expertise', 'eldritch-affinity'],
+        {
+            expertise: {
+                skillset: 'skullduggery',
+                guildTraits: ['ancient', 'ruthless'],
+                notGuildTraits: ['secretive'],
+                crimeBuilder: '',
+                crime: 'stole a crown'
+            },
+            'eldritch-affinity': { magicPaths: ['shadow'], techniques: ['blink'] }
+        }
+    ],
+    [
+        'rogue empty expertise',
+        'rogue',
+        ['expertise'],
+        { expertise: { skillset: '', guildTraits: [], notGuildTraits: [], crimeBuilder: '', crime: '' } }
+    ],
+    [
+        'sorcerer sorcery + eldritch growth + wisps',
+        'sorcerer',
+        ['sorcery', 'eldritch-growth', 'wisps'],
+        {
+            sorcery: { magicPaths: ['flame'], techniques: ['burst'], wildSurgeCrucibles: { a: '', b: '' } },
+            'eldritch-growth': { name: 'third eye' },
+            wisps: { traits: ['bright', 'loyal'] }
+        }
+    ],
+    [
+        'sorcerer empty wisps',
+        'sorcerer',
+        ['sorcery', 'wisps'],
+        { sorcery: { magicPaths: [], techniques: [], wildSurgeCrucibles: { a: '', b: '' } }, wisps: { traits: [] } }
+    ],
+    [
+        'warlock pact + otherworldly form on warlock',
+        'warlock',
+        ['pact', 'otherworldly-form'],
+        {
+            pact: {
+                patron: {
+                    name: 'The Hollow',
+                    communication: 'dreams',
+                    followerSize: '',
+                    followers: 'a few',
+                    details: 'old',
+                    color: 'violet',
+                    patronCrucibles: { nature: 'cold', desires: 'souls' }
+                }
+            },
+            'otherworldly-form': { effects: ['horns', 'glowing-eyes'] }
+        }
+    ],
+    [
+        'bard with otherworldly form (non-path)',
+        'bard',
+        ['bardsong', 'otherworldly-form'],
+        {
+            bardsong: { bardicInstrument: 'harp' },
+            'otherworldly-form': { effects: ['horns'] }
+        }
+    ],
+    [
+        'wizard spellcraft + arcane specialty + alchemist + familiar + mastered theorem',
+        'wizard',
+        ['spellcraft', 'arcane-specialty', 'alchemist', 'familiar', 'mastered-theorem'],
+        {
+            spellcraft: { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems },
+            'arcane-specialty': { magicSchool: 'evocation' },
+            alchemist: {
+                spellCrucibles: crucibles,
+                builder: { theorem: '', magicSchool: '' },
+                theorems: [theorems[1]]
+            },
+            familiar: { name: 'Pip', description: 'a clever owl' },
+            'mastered-theorem': { theorem: 1 }
+        }
+    ],
+    [
+        'wizard empty alchemist + unknown key',
+        'wizard',
+        ['spellcraft', 'alchemist'],
+        {
+            spellcraft: { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems: [] },
+            alchemist: { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems: [] },
+            'removed-talent': { anything: true },
+            'jack-of-all-trades': { 'modify-stats': 1 }
+        }
+    ],
+    ['cleric no talentsData, non-path talents', 'cleric', ['mighty', 'familiar'], {}]
+];
+
+describe('buildTalentNotes', () => {
+    it.each(FIXTURES)('%s', (_label, path, talents, talentsData) => {
+        expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
+    });
+});

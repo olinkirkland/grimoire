@@ -1,0 +1,173 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildTalentNotes > adventurer custom 1`] = `
+[
+  "Talents (non-path): Mighty",
+  "Talents",
+  "[STEP.TALENTS.CUSTOM.NAME]: [Step.Talents.Custom.description]
+MIGHTY: When given time, you can pull off potent feats of raw strength, like uprooting a tree or breaking through a castle gate. You can push yourself to do it on the spot.",
+  "   ",
+  "Notes",
+]
+`;
+
+exports[`buildTalentNotes > bard bardsong + bardic lore + warsongs (non-path) 1`] = `
+[
+  "Talents (non-path): Warsongs",
+  "Bardic Instrument: lute",
+  "Bardic Lore: old kings • sea shanties",
+  "Warsongs: Iron Hymn • Red Dawn",
+]
+`;
+
+exports[`buildTalentNotes > bard empty bardic lore 1`] = `
+[
+  "Bardic Instrument: ",
+]
+`;
+
+exports[`buildTalentNotes > bard with otherworldly form (non-path) 1`] = `
+[
+  "Talents (non-path): Otherworldly Form",
+  "Bardic Instrument: harp",
+  "Otherworldly form is characterized by horns",
+]
+`;
+
+exports[`buildTalentNotes > berserker frenzy both 1`] = `
+[
+  "Your power comes from [step.frenzy.frenzy-source.pain] and [step.frenzy.frenzy-source.fear] but I feel disdain for [step.frenzy.frenzy-source.anger]",
+  "Scars: left eye • back",
+]
+`;
+
+exports[`buildTalentNotes > berserker frenzy none 1`] = `
+[
+  "Scars: ",
+]
+`;
+
+exports[`buildTalentNotes > berserker frenzy not only 1`] = `
+[
+  "Your power comes from ",
+  "Scars: ",
+]
+`;
+
+exports[`buildTalentNotes > berserker frenzy yes only 1`] = `
+[
+  "I feel disdain for ",
+  "Scars: jaw",
+]
+`;
+
+exports[`buildTalentNotes > cleric channel divinity 1`] = `
+[
+  "Major Domain: Light • Light desc",
+  "Minor Domain: Healing • Healing desc",
+  "Minor Domain: Storms • Storms desc",
+]
+`;
+
+exports[`buildTalentNotes > cleric no talentsData, non-path talents 1`] = `
+[
+  "Talents (non-path): Mighty • Familiar",
+]
+`;
+
+exports[`buildTalentNotes > druid empty companion + true shape without wild talents 1`] = `
+[
+  "Talents (non-path): Animal Companion",
+  "Animal companion",
+  "True Shape: [Step.True-shape.bear]",
+]
+`;
+
+exports[`buildTalentNotes > druid wild shape + animal companion + true shape + primordial forces/bonds 1`] = `
+[
+  "Talents (non-path): Animal Companion • Primordial Forces",
+  "Druidic tells: mossy hair",
+  "Animal companion: Bramble • a badger",
+  "(tricks) fetch • guard ... (flaws) greedy",
+  "True Shape: wolf (keen nose, pack tactics)",
+  "Primordial Forces: Fire • Water",
+  "Primordial bonds: Fire (deep awe) • Water • Earth (lowkey) • Air (curiosity)",
+]
+`;
+
+exports[`buildTalentNotes > fighter empty origin 1`] = `[]`;
+
+exports[`buildTalentNotes > fighter weapon mastery + arcane training 1`] = `
+[
+  "Origin: my father's blade",
+]
+`;
+
+exports[`buildTalentNotes > monk discipline + primordial forces on monk 1`] = `
+[
+  "Martial arts style: concepts: flow • stances: crane • weapons: staff",
+]
+`;
+
+exports[`buildTalentNotes > monk empty discipline 1`] = `
+[
+  "Martial arts style: ",
+]
+`;
+
+exports[`buildTalentNotes > paladin oathsworn + divine blessing 1`] = `
+[
+  "God: Tor",
+  "Minor Domain: War • War desc",
+]
+`;
+
+exports[`buildTalentNotes > ranger empty traps 1`] = `[]`;
+
+exports[`buildTalentNotes > ranger hunters mark + trophies 1`] = `
+[
+  "Favorite traps: snare • pit",
+  "Trophies: wolf fang (from the alpha) • antler",
+]
+`;
+
+exports[`buildTalentNotes > rogue empty expertise 1`] = `[]`;
+
+exports[`buildTalentNotes > rogue expertise + eldritch affinity 1`] = `
+[
+  "My thieves guild is/has: [Step.Expertise.Thieves-guild.Table.ancient] • [Step.Expertise.Thieves-guild.Table.ruthless]",
+  "My thieves guild is not/doesn't have: [Step.Expertise.Thieves-guild.Table.secretive]",
+  "Criminal history: stole a crown",
+]
+`;
+
+exports[`buildTalentNotes > sorcerer empty wisps 1`] = `[]`;
+
+exports[`buildTalentNotes > sorcerer sorcery + eldritch growth + wisps 1`] = `
+[
+  "Eldritch growth: third eye",
+  "Wisp traits: [Step.Wisps.Traits.bright] • [Step.Wisps.Traits.loyal]",
+]
+`;
+
+exports[`buildTalentNotes > warlock pact + otherworldly form on warlock 1`] = `
+[
+  "Pact with The Hollow: followers?  • communicates with dreams • distinct signature: violet • old",
+]
+`;
+
+exports[`buildTalentNotes > wizard empty alchemist + unknown key 1`] = `
+[
+  "Spell theorems: ",
+]
+`;
+
+exports[`buildTalentNotes > wizard spellcraft + arcane specialty + alchemist + familiar + mastered theorem 1`] = `
+[
+  "Spell theorems: Ember Lance (evocation) • Veil of Ash (illusion)",
+  "All your spells can also be cast with Evocation (Arcane Specialty).",
+  "Recipes (+known Spell Theorems): Veil of Ash (illusion)",
+  "Familiar: Pip (a clever owl)",
+  "Mastered Theorem: Veil of Ash (Illusion)",
+]
+`;
