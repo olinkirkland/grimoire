@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #11 -->
+<!-- Next available ID: #13 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -27,6 +27,16 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Invalid imports show the import-error modal; existing saves load unchanged.
   - Replace the `Adventurer` class with a type + `createAdventurer()` factory; move `saveToFile` into a util.
   - Done: fixture saves from #3 migrate and validate in tests.
+- [ ] #12 **Repo-wide Prettier pass** (S) — `client/src/**`, `server/src/**` (formatting only). _Run alone, before #4 and #11 branch off._
+  - `prettier --write` on `client/src` and `server/src` with the root `.prettierrc`; no logic changes.
+  - Done: `npx prettier --check src` passes in both packages; `npm test` and both builds still pass.
+- [ ] #11 **Short-link client flow** (M) — `client/src/components/steps/regular/ReviewStep.vue`, `client/src/router/index.ts`, new `client/src/components/pages/TheShortLinkPage.vue`, `client/src/components/pages/TheImportPage.vue`, `client/src/utils/shortened-url-util.ts`, `client/src/i18n/locales/en/translations.json`, `server/src/index.ts` (cors order only), tests. _Depends on #12 and #4 (shares `TheImportPage.vue`); never parallel with #4._
+  - Review step sends only the encoded character (base64), not the full URL; server unchanged.
+  - Button shows a loading state, then the short URL with a copy-to-clipboard button; failures show `InfoModal`.
+  - New `/s/:id` route: loading state, fetches `GET /:id`, then runs the same import as `/i/:data` (extract a shared import function); unknown/invalid IDs show the import-error modal.
+  - Move `cors()` before `express.json()` so parser errors carry CORS headers.
+  - All strings via i18n.
+  - Done: a short link created on the Review step opens and imports the character in a fresh browser.
 
 ## P2 — Quality & architecture
 
