@@ -70,7 +70,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import bardicInstrumentsData from '@/assets/data/bardic-instruments.json';
 import bardsongData from '@/assets/data/bardsong.json';
 import { t } from '@/i18n/locale';
@@ -78,7 +78,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'bardsong'>,
         required: true
     }
 });

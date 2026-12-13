@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import wisesData from '@/assets/data/wises.json';
 import { t } from '@/i18n/locale';
@@ -59,7 +59,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'bardic-lore'>,
         required: true
     }
 });

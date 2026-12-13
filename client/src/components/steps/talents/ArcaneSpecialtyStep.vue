@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import spellcraftData from '@/assets/data/spellcraft.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import { t } from '@/i18n/locale';
@@ -53,7 +53,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'arcane-specialty'>,
         required: true
     }
 });

@@ -77,7 +77,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import { default as talentDefinitionsData, default as talentsData } from '@/assets/data/talents.json';
 import wildTalentsData from '@/assets/data/wild-talents.json';
 import TalentModal from '@/components/modals/templates/TalentModal.vue';
@@ -90,7 +90,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'true-shape'>,
         required: true
     }
 });

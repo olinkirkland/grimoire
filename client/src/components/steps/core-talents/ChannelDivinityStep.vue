@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import nameTablesData from '@/assets/data/god-name-tables.json';
 import holySymbolsData from '@/assets/data/holy-symbols.json';
 import DomainCard from '@/components/ui/DomainCard.vue';
@@ -73,7 +73,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'channel-divinity'>,
         required: true
     }
 });

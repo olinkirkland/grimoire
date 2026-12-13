@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import { t } from '@/i18n/locale';
 import { Step } from '@/step';
@@ -49,7 +49,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'mastered-theorem'>,
         required: true
     }
 });

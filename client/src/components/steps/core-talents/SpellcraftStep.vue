@@ -37,7 +37,7 @@
                 class="specialty-note"
                 v-html="
                     t('Step.Spellcraft.specialty', {
-                        school: adventurer.talentsData[Step.ARCANE_SPECIALTY].magicSchool
+                        school: adventurer.talentsData[Step.ARCANE_SPECIALTY]?.magicSchool ?? ''
                     })
                 "
             ></p>
@@ -108,7 +108,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import spellcraftData from '@/assets/data/spellcraft.json';
 import { t } from '@/i18n/locale';
 import { Step } from '@/step';
@@ -117,7 +117,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'spellcraft'>,
         required: true
     }
 });

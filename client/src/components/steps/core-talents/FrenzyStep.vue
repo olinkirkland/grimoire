@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import frenzySourceData from '@/assets/data/frenzy-source.json';
 import scarsData from '@/assets/data/scars.json';
 import { t } from '@/i18n/locale';
@@ -74,7 +74,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'frenzy'>,
         required: true
     }
 });

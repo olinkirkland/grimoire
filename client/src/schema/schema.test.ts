@@ -35,9 +35,9 @@ describe('v0 -> v1 migration', () => {
     it('fills talentsData defaults for talents and the core talent without overriding values', () => {
         const migrated = migrate(partial);
         expect(migrated.talentsData.familiar).toEqual({ name: 'Moss', description: '' });
-        expect(migrated.talentsData.spellcraft.theorems).toEqual(['fire']);
-        expect(migrated.talentsData.spellcraft.builder).toEqual({ theorem: 'x', magicSchool: '' });
-        expect(migrated.talentsData.spellcraft.spellCrucibles).toEqual({ style: '', essence: '', focus: '' });
+        expect(migrated.talentsData.spellcraft?.theorems).toEqual(['fire']);
+        expect(migrated.talentsData.spellcraft?.builder).toEqual({ theorem: 'x', magicSchool: '' });
+        expect(migrated.talentsData.spellcraft?.spellCrucibles).toEqual({ style: '', essence: '', focus: '' });
     });
 
     it('fills the core talent of the path even if it is not listed', () => {
@@ -55,7 +55,7 @@ describe('v0 -> v1 migration', () => {
 describe('v1 round trip', () => {
     it('leaves a current save unchanged', () => {
         const v1 = createAdventurer('Roundtrip');
-        v1.talentsData = { familiar: { name: 'Pip' } };
+        v1.talentsData = { familiar: { name: 'Pip', description: '' } };
         const migrated = migrate(JSON.parse(JSON.stringify(v1)));
         expect(migrated).toEqual(v1);
     });

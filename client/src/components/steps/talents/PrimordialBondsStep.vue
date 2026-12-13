@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card glass>
             <ul class="bonds-list">
-                <li v-for="(bond, element) in adventurer.talentsData[Step.PRIMORDIAL_BONDS].bonds" :key="bond">
+                <li v-for="(bond, element) in adventurer.talentsData[Step.PRIMORDIAL_BONDS].bonds" :key="element">
                     <Card class="bond-card">
                         <div class="force-image">
                             <div class="force-image__background"></div>
@@ -62,7 +62,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import bondsData from '@/assets/data/bonds.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import InputGroup from '@/components/ui/InputGroup.vue';
@@ -73,7 +73,7 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'primordial-bonds'>,
         required: true
     }
 });

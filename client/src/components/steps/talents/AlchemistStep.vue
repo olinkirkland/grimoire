@@ -26,7 +26,7 @@
             >
                 <Card
                     v-if="adventurer.talentsData[Step.SPELLCRAFT]?.theorems.length"
-                    v-for="(theorem, index) in adventurer.talentsData[Step.SPELLCRAFT].theorems"
+                    v-for="(theorem, index) in adventurer.talentsData[Step.SPELLCRAFT]?.theorems"
                     @click="onClickGoToSpellcraft"
                     @mouseover="
                         TooltipController.open(InfoTooltip, {
@@ -59,7 +59,7 @@
                 class="specialty-note"
                 v-html="
                     t('Step.Spellcraft.specialty', {
-                        school: adventurer.talentsData[Step.ARCANE_SPECIALTY].magicSchool
+                        school: adventurer.talentsData[Step.ARCANE_SPECIALTY]?.magicSchool ?? ''
                     })
                 "
             ></p>
@@ -130,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import spellcraftData from '@/assets/data/spellcraft.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import InfoTooltip from '@/components/tooltips/templates/InfoTooltip.vue';
@@ -142,7 +142,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer,
+        type: Object as () => AdventurerWithTalent<'alchemist'>,
         required: true
     },
     changeStep: {
