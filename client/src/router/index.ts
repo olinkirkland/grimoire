@@ -1,6 +1,7 @@
 import TheAdventurerPage from '@/components/pages/TheAdventurerPage.vue';
 import TheHomePage from '@/components/pages/TheHomePage.vue';
 import TheImportPage from '@/components/pages/TheImportPage.vue';
+import TheSheetPage from '@/components/pages/TheSheetPage.vue';
 import TheShortLinkPage from '@/components/pages/TheShortLinkPage.vue';
 import TheLostPage from '@/components/pages/TheLostPage.vue';
 import { getConsent, startTracking, stopTracking } from '@/tracker';
@@ -13,6 +14,7 @@ export const PageName = {
     LOST: 'lost-page',
     IMPORT: 'import-page',
     SHORT_LINK: 'short-link-page',
+    SHEET: 'sheet-page',
     DEV_SHEET: 'dev-sheet-page'
 };
 
@@ -30,6 +32,14 @@ const routes = [
             page: TheAdventurerPage
         },
         name: PageName.ADVENTURER
+    },
+    {
+        // Printable character sheet (print / save as PDF)
+        path: '/a/:id/sheet',
+        components: {
+            page: TheSheetPage
+        },
+        name: PageName.SHEET
     },
     {
         path: '/a/:id/:step',

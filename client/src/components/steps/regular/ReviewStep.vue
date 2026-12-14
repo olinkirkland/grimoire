@@ -20,9 +20,13 @@
             <div class="flex wrap full-width">
                 <!-- Export -->
                 <div class="share">
-                    <Button @click="onClickSaveImage" :disabled="!adventurer.path">
-                        <i class="fas fa-download"></i>
-                        {{ $t('Step.Review.Save.label') }}
+                    <Button @click="onClickOpenSheet" :disabled="!adventurer.path">
+                        <i class="fas fa-file-lines"></i>
+                        {{ $t('Step.Review.Open-sheet.label') }}
+                    </Button>
+                    <Button @click="onClickPrint" :disabled="!adventurer.path">
+                        <i class="fas fa-print"></i>
+                        {{ $t('Step.Review.Print.label') }}
                     </Button>
                     <Button @click="onClickCopyURI" :disabled="showCopyNotification">
                         <i
@@ -64,10 +68,13 @@
             </div>
 
             <Card class="preview-card" v-if="adventurer.path">
-                <div class="loader" v-if="isLoading">
-                    <i class="fas fa-spinner fa-spin"></i>
+                <div ref="previewFrame" class="preview" :style="{ height: previewHeight }">
+                    <CharacterSheet
+                        class="preview__sheet"
+                        :style="{ transform: `scale(${previewScale})` }"
+                        :adventurer="adventurer"
+                    />
                 </div>
-                <img ref="sheetPreview" class="preview" :class="{ 'is-loading': isLoading }" />
             </Card>
         </Card>
 
@@ -84,16 +91,15 @@
 <script setup lang="ts">
 import Adventurer from '@/adventurer';
 import { t } from '@/i18n/locale';
-import { BASE_URL } from '@/router';
-import { paintSheet } from '@/sheet-painter';
+import { BASE_URL, PageName, router } from '@/router';
+import CharacterSheet from '@/components/sheet/CharacterSheet.vue';
 import { Step } from '@/step';
 import ModalController from '@/controllers/modal-controller';
 import InfoModal from '@/components/modals/templates/InfoModal.vue';
 import { trackEvent } from '@/tracker';
 import { encodeURI } from '@/utils/adventurer-util';
 import { createEntry } from '@/utils/shortened-url-util';
-import { toFileName } from '@/utils/string-util';
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps({
     adventurer: {
@@ -110,8 +116,13 @@ const showCopyNotification = ref(false);
 const isShortening = ref(false);
 const shortURL = ref('');
 const showShortCopyNotification = ref(false);
-const sheetDataURL = ref('');
-const sheetPreview = ref<HTMLImageElement | null>(null);
+const previewFrame = ref<HTMLElement | null>(null);
+const previewScale = ref(0.3);
+const previewHeight = ref('auto');
+// A sheet page is 11in wide and 8.5in tall at 96px/in
+const SHEET_WIDTH = 11 * 96;
+const SHEET_HEIGHT = 8.5 * 96;
+let resizeObserver: ResizeObserver | undefined;
 
 const fonts = [
     {
@@ -159,11 +170,22 @@ const colors = [
     }
 ];
 
-const isLoading = ref(true);
-
 onMounted(() => {
-    generateImage();
+    if (!previewFrame.value || typeof ResizeObserver === 'undefined') return;
+    resizeObserver = new ResizeObserver(updatePreviewScale);
+    resizeObserver.observe(previewFrame.value);
+    updatePreviewScale();
 });
+
+onBeforeUnmount(() => resizeObserver?.disconnect());
+
+// Shrink the sheet to the card's width; show the first page only
+function updatePreviewScale() {
+    const width = previewFrame.value?.clientWidth;
+    if (!width) return;
+    previewScale.value = width / SHEET_WIDTH;
+    previewHeight.value = `${SHEET_HEIGHT * previewScale.value}px`;
+}
 
 function onClickGoToPath() {
     props.changeStep(Step.PATH);
@@ -171,34 +193,19 @@ function onClickGoToPath() {
 
 function onClickChangeColor(color: string) {
     props.adventurer.options.color = color;
-    generateImage();
 }
 
 function onClickChangeFont(font: string) {
     props.adventurer.options.font = font;
-    generateImage();
 }
 
-async function generateImage() {
-    isLoading.value = true;
+function onClickOpenSheet() {
+    router.push({ name: PageName.SHEET, params: { id: props.adventurer.id } });
+}
 
-    // We're painting the sheet twice to ensure the font is loaded
-    await paintSheet(props.adventurer);
-    await new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(true);
-        }, 500);
-    });
-    const canvas = await paintSheet(props.adventurer);
-    if (!canvas) return;
-
-    sheetDataURL.value = canvas.toDataURL('image/png');
-    if (!sheetPreview.value) return;
-    sheetPreview.value!.src = sheetDataURL.value;
-    sheetPreview.value!.style.opacity = '1';
-
-    sheetPreview.value!.style.transform = 'scale(1)';
-    isLoading.value = false;
+// The sheet page opens the browser's print dialog once it has loaded
+function onClickPrint() {
+    router.push({ name: PageName.SHEET, params: { id: props.adventurer.id }, query: { print: '1' } });
 }
 
 function onClickCopyURI() {
@@ -215,28 +222,6 @@ function onClickCopyURI() {
     }, 2000);
 
     trackEvent('copy-uri', {
-        name: props.adventurer.name,
-        path: props.adventurer.path,
-        stats: {
-            brawn: props.adventurer.stats.brawn,
-            agility: props.adventurer.stats.agility,
-            wits: props.adventurer.stats.wits,
-            presence: props.adventurer.stats.presence
-        },
-        talents: props.adventurer.talents
-    });
-}
-
-function onClickSaveImage() {
-    if (!props.adventurer.path) return;
-    const fileName = toFileName(props.adventurer.name);
-    const link = document.createElement('a');
-    link.download = `${fileName}.png`;
-    link.href = sheetDataURL.value.replace('image/png', 'image/octet-stream');
-    link.click();
-    link.remove();
-
-    trackEvent('save-image', {
         name: props.adventurer.name,
         path: props.adventurer.path,
         stats: {
@@ -291,36 +276,28 @@ async function onClickCopyShortURL() {
 .preview-card {
     display: flex;
     width: 100%;
-    min-height: 16rem;
     height: fit-content;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     padding: 0;
+    overflow: hidden;
     box-shadow: var(--shadow-sm);
-
-    > .loader {
-        position: absolute;
-        height: 2.4rem;
-        width: 2.4rem;
-        > i {
-            position: absolute;
-            font-size: 2.4rem;
-            color: var(--text);
-            top: 0;
-            left: 0;
-            transform: translate(-50%, -50%);
-        }
-    }
-
-    .is-loading {
-        opacity: 0.2 !important;
-    }
 }
 
 .preview {
+    position: relative;
     width: 100%;
-    transition: all 0.2s;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.preview__sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11in;
+    transform-origin: top left;
 }
 
 .share {
