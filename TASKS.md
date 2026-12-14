@@ -6,12 +6,12 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 ## P2 — Features & polish
 
-- [~] #26 **Small UI fixes: version, consent buttons, one Share button** (S) — `client/package.json` (+ lockfile version field), `client/src/components/TheConsentBanner.vue`, `client/src/components/steps/regular/ReviewStep.vue`, `client/src/i18n/locales/en/translations.json`. _(in progress: `feat/review-print`)_
+- [x] #26 **Small UI fixes: version, consent buttons, one Share button** (S) — `client/package.json` (+ lockfile version field), `client/src/components/TheConsentBanner.vue`, `client/src/components/steps/regular/ReviewStep.vue`, `client/src/i18n/locales/en/translations.json`.
   - Client version → 2.0.0 (server stays 1.0.0).
   - Consent banner: two standalone buttons (Allow primary, Decline) instead of a `ButtonBar`.
   - Review step: "Share as URL" and "Create Short Link" become one Share button. It creates a short link and copies it; if the server call fails it copies the full `/i/` link instead. A short note says which kind was copied. No error modal on fallback.
   - Done: tests/build/Prettier pass; screenshots of the banner and the Review step; short-link success and fallback both checked (server down → full URL copied).
-- [~] #27 **Printable sheet in a new tab, no UI** (S) — `client/src/components/pages/TheSheetPage.vue`, `client/src/components/steps/regular/ReviewStep.vue`, translations. _Bundle with #26 (same Review step)._ _(in progress: `feat/review-print`)_
+- [x] #27 **Printable sheet in a new tab, no UI** (S) — `client/src/components/pages/TheSheetPage.vue`, `client/src/components/steps/regular/ReviewStep.vue`, translations. _Bundle with #26 (same Review step)._
   - Review step: "Open Sheet" and "Print" become one "Print sheet" button that opens the sheet page in a new tab (`target=_blank` / `window.open` with the router-resolved URL).
   - The sheet page shows only the sheet: no back button, no print button, no header, footer, consent banner or other app UI on screen or in print. The print dialog opens automatically once fonts have loaded (current `?print=1` behaviour, now always).
   - Done: new tab shows only sheet pages at full size; the print PDF is unchanged (1 page per sheet page); remove now-unused strings.
@@ -21,12 +21,12 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - A "Settings" button (icon + word) floats bottom right on desktop; on mobile it sits in the flow at the bottom, under the character list.
   - An "Attribution" button under Settings opens a new Attribution modal holding the current attribution block (moved, not duplicated). _Extra Community Edition attribution text: waits for the user to supply it; leave a clearly marked spot._
   - Done: screenshots at 1280 and 375; tests/build/Prettier pass.
-- [~] #29 **Sheet heading font comparison** (S) — `client/src/components/sheet/DevSheetPage.vue` (dev-only), sheet font variables, font imports. _(in progress: `feat/sheet-fonts`)_
+- [x] #29 **Sheet heading font comparison** (S) — `client/src/components/sheet/DevSheetPage.vue` (dev-only), sheet font variables, font imports.
   - On the dev sheet page, render the Wizard sheet with 4 open-licence heading fonts replacing Oleo Script Swash Caps (e.g. Cinzel, Alegreya SC, IM Fell English SC, Spectral SC); body stays Arvo. Screenshot each.
   - Done: four screenshots for the user to choose from; no change to the production sheet yet. _Then the user picks one for #30._
-- [ ] #30 **Sheet rework: chosen talents, legibility, chosen font** (M) — `client/src/components/sheet/**`, its tests and fixtures. _After #29 (needs the user's font choice)._
+- [ ] #30 **Sheet rework: chosen talents, legibility, chosen font** (M) — `client/src/components/sheet/**`, its tests and fixtures. _After #29 (done)._
   - Print only the core talent and the talents the character has, with their trackers (not every talent in the path). Use the freed space for larger type.
-  - Small caps noticeably larger; increase line height for legibility. Apply the chosen heading font; remove the Swash font from the sheet.
+  - Small caps noticeably larger; increase line height for legibility. Heading font: **Alegreya SC** (user choice from #29; it fit the Wizard stat-name row with 5px+ gaps). Load it for the sheet, replace `--sheet-heading`, and remove the Swash font from the sheet; check every path's stat-name row and title still fit. Remove the dev font picker from `DevSheetPage.vue` once the font is wired in.
   - Done: every path's fixture still fits its pages; before/after screenshots and print PDFs; tests updated.
 - [ ] #31 **Sheet Bubble component** (M) — `client/src/components/sheet/**`. _After #30 (same files; same worker)._
   - One `Bubble.vue` in `components/sheet/` with `shape: round | square | diamond` and `state: empty | filled | marked` (filled = solid black; marked = an X inside). Modelled on `references/ui-components/bubble.astro` and `xp-box.astro` (diamond = xp-box). Clean, not hand-drawn.
