@@ -51,20 +51,6 @@
                         </Button>
                     </template>
                 </div>
-
-                <!-- Fonts -->
-                <ButtonBar class="font-bar">
-                    <Button
-                        :disabled="!adventurer.path"
-                        class="font-button"
-                        v-for="font in fonts"
-                        :key="font"
-                        @click="onClickChangeFont(font.value)"
-                        :pressed="props.adventurer.options.font === font.value"
-                    >
-                        <span :style="{ fontFamily: font.value }"> {{ font.name }}</span>
-                    </Button>
-                </ButtonBar>
             </div>
 
             <Card class="preview-card" v-if="adventurer.path">
@@ -124,21 +110,6 @@ const SHEET_WIDTH = 11 * 96;
 const SHEET_HEIGHT = 8.5 * 96;
 let resizeObserver: ResizeObserver | undefined;
 
-const fonts = [
-    {
-        name: 'Open Sans',
-        value: 'Open Sans'
-    },
-    {
-        name: 'Gummy',
-        value: 'Sour Gummy'
-    },
-    {
-        name: 'Fraunces',
-        value: 'Fraunces'
-    }
-];
-
 const colors = [
     {
         name: 'midnight',
@@ -193,10 +164,6 @@ function onClickGoToPath() {
 
 function onClickChangeColor(color: string) {
     props.adventurer.options.color = color;
-}
-
-function onClickChangeFont(font: string) {
-    props.adventurer.options.font = font;
 }
 
 function onClickOpenSheet() {
