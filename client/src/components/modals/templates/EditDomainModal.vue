@@ -34,7 +34,7 @@
                 </InputGroup>
             </div>
             <Card class="preset-domains table-card">
-                <ul class="table">
+                <ul class="domain-list">
                     <li v-for="(domain, index) in domainsData" :key="index" @click="onClickApplyDomain(domain)">
                         <!-- Domain card to pick from -->
                         <h3 v-html="t(`Step.Channel-divinity.${capitalizeFirstLetter(domain)}.name`)"></h3>

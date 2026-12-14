@@ -15,6 +15,7 @@ import TableGroup from '@/components/ui/TableGroup.vue';
 import { router } from '@/router';
 import { createPinia } from 'pinia';
 import { createApp } from 'vue';
+import './assets/tailwind.css';
 import App from './App.vue';
 import TextAreaGroup from './components/ui/TextAreaGroup.vue';
 import ToggleCard from './components/ui/ToggleCard.vue';
