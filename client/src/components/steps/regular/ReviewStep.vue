@@ -20,39 +20,15 @@
             <div class="flex wrap full-width">
                 <!-- Export -->
                 <div class="share gap-4 max-md:w-full max-md:flex-col">
-                    <Button @click="onClickOpenSheet" :disabled="!adventurer.path">
-                        <i class="fas fa-file-lines"></i>
-                        {{ $t('Step.Review.Open-sheet.label') }}
-                    </Button>
                     <Button @click="onClickPrint" :disabled="!adventurer.path">
                         <i class="fas fa-print"></i>
                         {{ $t('Step.Review.Print.label') }}
                     </Button>
-                    <Button @click="onClickCopyURI" :disabled="showCopyNotification">
-                        <i
-                            class="fas"
-                            :class="{ 'fa-check': showCopyNotification, 'fa-copy': !showCopyNotification }"
-                        ></i>
-                        {{ $t(showCopyNotification ? 'Step.Review.copied' : 'Step.Review.Share.label') }}
+                    <Button @click="onClickShare" :disabled="isSharing">
+                        <i class="fas" :class="isSharing ? 'fa-spinner fa-spin' : 'fa-share-nodes'"></i>
+                        {{ $t(isSharing ? 'Step.Review.Share.loading' : 'Step.Review.Share.label') }}
                     </Button>
-                    <!-- Shortened URL -->
-                    <Button v-if="!shortURL" @click="onClickGenerateShortURL" :disabled="isShortening">
-                        <i class="fas" :class="isShortening ? 'fa-spinner fa-spin' : 'fa-link'"></i>
-                        {{ $t(isShortening ? 'Step.Review.Short-URL.loading' : 'Step.Review.Short-URL.label') }}
-                    </Button>
-                    <template v-else>
-                        <input
-                            class="short-url min-w-0 px-3"
-                            type="text"
-                            readonly
-                            :value="shortURL"
-                            @focus="selectInput"
-                        />
-                        <Button @click="onClickCopyShortURL" :disabled="showShortCopyNotification">
-                            <i class="fas" :class="showShortCopyNotification ? 'fa-check' : 'fa-copy'"></i>
-                            {{ $t(showShortCopyNotification ? 'Step.Review.copied' : 'Step.Review.Short-URL.copy') }}
-                        </Button>
-                    </template>
+                    <p v-if="shareNote" class="share__note" role="status">{{ shareNote }}</p>
                 </div>
             </div>
 
@@ -87,8 +63,6 @@ import { t } from '@/i18n/locale';
 import { BASE_URL, PageName, router } from '@/router';
 import CharacterSheet from '@/components/sheet/CharacterSheet.vue';
 import { Step } from '@/step';
-import ModalController from '@/controllers/modal-controller';
-import InfoModal from '@/components/modals/templates/InfoModal.vue';
 import { trackEvent } from '@/tracker';
 import { encodeURI } from '@/utils/adventurer-util';
 import { createEntry } from '@/utils/shortened-url-util';
@@ -105,10 +79,8 @@ const props = defineProps({
     }
 });
 
-const showCopyNotification = ref(false);
-const isShortening = ref(false);
-const shortURL = ref('');
-const showShortCopyNotification = ref(false);
+const isSharing = ref(false);
+const shareNote = ref('');
 const previewFrame = ref<HTMLElement | null>(null);
 const previewScale = ref(0.3);
 const previewHeight = ref('auto');
@@ -116,6 +88,7 @@ const previewHeight = ref('auto');
 const SHEET_WIDTH = 11 * 96;
 const SHEET_HEIGHT = 8.5 * 96;
 let resizeObserver: ResizeObserver | undefined;
+let noteTimer: ReturnType<typeof setTimeout> | undefined;
 
 const colors = [
     {
@@ -155,7 +128,10 @@ onMounted(() => {
     updatePreviewScale();
 });
 
-onBeforeUnmount(() => resizeObserver?.disconnect());
+onBeforeUnmount(() => {
+    resizeObserver?.disconnect();
+    clearTimeout(noteTimer);
+});
 
 // Shrink the sheet to the card's width; show the first page only
 function updatePreviewScale() {
@@ -173,27 +149,44 @@ function onClickChangeColor(color: string) {
     props.adventurer.options.color = color;
 }
 
-function onClickOpenSheet() {
-    router.push({ name: PageName.SHEET, params: { id: props.adventurer.id } });
-}
-
-// The sheet page opens the browser's print dialog once it has loaded
+// The sheet opens in a new tab and prints itself once its fonts have loaded
 function onClickPrint() {
-    router.push({ name: PageName.SHEET, params: { id: props.adventurer.id }, query: { print: '1' } });
+    const { href } = router.resolve({ name: PageName.SHEET, params: { id: props.adventurer.id } });
+    window.open(href, '_blank');
 }
 
-function onClickCopyURI() {
-    const encodedString = encodeURI(props.adventurer);
-    const textArea = document.createElement('textarea');
-    textArea.value = `${window.location.origin}${BASE_URL}i/${encodedString}`;
-    document.body.appendChild(textArea);
-    textArea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textArea);
-    showCopyNotification.value = true;
-    setTimeout(() => {
-        showCopyNotification.value = false;
-    }, 2000);
+async function copyText(text: string) {
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+    }
+}
+
+// Copy the short link; fall back to the full /i/ link when the short-link service is unavailable
+async function onClickShare() {
+    isSharing.value = true;
+    shareNote.value = '';
+    const encoded = encodeURI(props.adventurer);
+    let link = `${window.location.origin}${BASE_URL}i/${encoded}`;
+    let isShort = false;
+    try {
+        const semanticId = await createEntry(encoded);
+        link = `${window.location.origin}${BASE_URL}s/${semanticId}`;
+        isShort = true;
+    } catch (e) {
+        console.error('Short link creation failed:', e);
+    }
+    await copyText(link);
+    isSharing.value = false;
+    shareNote.value = t(isShort ? 'Step.Review.Share.short-copied' : 'Step.Review.Share.full-copied');
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => (shareNote.value = ''), 4000);
 
     trackEvent('copy-uri', {
         name: props.adventurer.name,
@@ -206,43 +199,6 @@ function onClickCopyURI() {
         },
         talents: props.adventurer.talents
     });
-}
-
-async function onClickGenerateShortURL() {
-    isShortening.value = true;
-    try {
-        const semanticId = await createEntry(encodeURI(props.adventurer));
-        shortURL.value = `${window.location.origin}${BASE_URL}s/${semanticId}`;
-    } catch (e) {
-        console.error('Short link creation failed:', e);
-        ModalController.open(InfoModal, {
-            title: t('Step.Review.Short-URL.error-title'),
-            message: t('Step.Review.Short-URL.error')
-        });
-    } finally {
-        isShortening.value = false;
-    }
-}
-
-function selectInput(event: FocusEvent) {
-    (event.target as HTMLInputElement).select();
-}
-
-async function onClickCopyShortURL() {
-    try {
-        await navigator.clipboard.writeText(shortURL.value);
-    } catch {
-        const textArea = document.createElement('textarea');
-        textArea.value = shortURL.value;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-    }
-    showShortCopyNotification.value = true;
-    setTimeout(() => {
-        showShortCopyNotification.value = false;
-    }, 2000);
 }
 </script>
 
@@ -273,11 +229,9 @@ async function onClickCopyShortURL() {
     transform-origin: top left;
 }
 
-.short-url {
-    border: 1px solid var(--surface-border);
-    border-radius: 0.4rem;
-    background: transparent;
-    color: var(--text);
+.share__note {
+    align-self: center;
+    opacity: 0.8;
 }
 
 .color-box {

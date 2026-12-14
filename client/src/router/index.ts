@@ -39,7 +39,8 @@ const routes = [
         components: {
             page: TheSheetPage
         },
-        name: PageName.SHEET
+        name: PageName.SHEET,
+        meta: { bare: true } // No app chrome: the sheet page shows only the sheet
     },
     {
         path: '/a/:id/:step',

@@ -1,23 +1,11 @@
 <template>
     <div v-if="adventurer" class="page sheet-page overflow-auto">
-        <div class="sheet-page__toolbar flex-wrap justify-center gap-4">
-            <Button @click="onClickBack">
-                <i class="fas fa-arrow-left"></i>
-                <span>{{ t('Sheet.Page.back') }}</span>
-            </Button>
-            <Button primary @click="onClickPrint" :disabled="!adventurer.path">
-                <i class="fas fa-print"></i>
-                <span>{{ t('Sheet.Page.print') }}</span>
-            </Button>
-        </div>
-        <p class="sheet-page__hint">{{ t('Sheet.Page.hint') }}</p>
         <CharacterSheet class="sheet-page__sheet shrink-0" :adventurer="adventurer" />
     </div>
 </template>
 
 <script setup lang="ts">
 import CharacterSheet from '@/components/sheet/CharacterSheet.vue';
-import { t } from '@/i18n/locale';
 import { PageName, router } from '@/router';
 import { useAdventurersStore } from '@/store/adventurers-store';
 import { trackEvent } from '@/tracker';
@@ -35,10 +23,6 @@ const adventurer = computed(() => {
 // Unknown id: same handling as the adventurer page
 if (!adventurer.value) router.replace({ name: PageName.LOST });
 
-function onClickBack() {
-    router.push({ name: PageName.ADVENTURER, params: { id: route.params.id } });
-}
-
 function onClickPrint() {
     const current = adventurer.value;
     if (!current) return;
@@ -47,8 +31,8 @@ function onClickPrint() {
 }
 
 onMounted(async () => {
-    // The Review step's "Print" button lands here with ?print=1: wait for the web fonts, then open the dialog
-    if (route.query.print !== '1' || !adventurer.value?.path) return;
+    // Opened from the Review step in a new tab: wait for the web fonts, then open the print dialog
+    if (!adventurer.value?.path) return;
     await document.fonts?.ready;
     await new Promise((resolve) => setTimeout(resolve, 300));
     onClickPrint();
@@ -63,15 +47,6 @@ onMounted(async () => {
     justify-content: flex-start;
     gap: 0.2in;
     padding: 0.3in;
-}
-
-.sheet-page__toolbar {
-    display: flex;
-}
-
-.sheet-page__hint {
-    opacity: 0.7;
-    text-align: center;
 }
 
 .sheet-page__sheet {

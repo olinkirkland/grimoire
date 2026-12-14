@@ -8,17 +8,16 @@
             :aria-label="t('Consent.message')"
         >
             <p>{{ t('Consent.message') }}</p>
-            <ButtonBar>
+            <div class="flex flex-wrap gap-3">
                 <Button primary @click="onChoose(true)">{{ t('Consent.allow') }}</Button>
                 <Button @click="onChoose(false)">{{ t('Consent.decline') }}</Button>
-            </ButtonBar>
+            </div>
         </Card>
     </Transition>
 </template>
 
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
-import ButtonBar from '@/components/ui/ButtonBar.vue';
 import Card from '@/components/ui/Card.vue';
 import { t } from '@/i18n/locale';
 import { getConsent, setConsent } from '@/tracker';
