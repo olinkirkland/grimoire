@@ -123,7 +123,7 @@ const notes = computed(() => buildTalentNotes(props.adventurer));
 .path-panel__talents {
     display: flex;
     flex-direction: column;
-    gap: 0.045in;
+    gap: 0.03in;
     padding: 0.05in 0.08in;
 }
 

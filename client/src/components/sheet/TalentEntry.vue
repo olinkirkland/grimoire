@@ -76,11 +76,12 @@ withDefaults(
 }
 
 .talent-entry__text {
-    // Larger than the 7.5pt sheet base: talents use the official sheet's condensed wording
-    font-size: 8.5pt;
+    // Larger than the 7.5pt sheet base (talents use the official sheet's condensed wording).
+    // Size and line-height are the most that keep the Wizard on one 11x8.5in page.
+    font-size: 8.25pt;
     text-align: justify;
     hyphens: auto;
-    line-height: 1.2;
+    line-height: 1.1;
 }
 
 .talent-entry__name {
