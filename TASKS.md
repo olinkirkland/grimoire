@@ -69,7 +69,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Show the same localized loading state as `/s/:id` (reuse or extract it into `ui/`).
   - Done: opening an `/i/` link never shows raw data on screen.
 
-- [~] #16 **Short sheet wording for talents** (M) _(in progress: `feat/sheet-wording`)_ — `client/src/i18n/locales/en/translations.json` (new `Talents.<id>.sheet` keys), `client/src/components/sheet/TalentEntry.vue`, `client/src/components/sheet/CharacterSheet.test.ts`.
+- [x] #16 **Short sheet wording for talents** (M) — `client/src/i18n/locales/en/translations.json` (new `Talents.<id>.sheet` keys), `client/src/components/sheet/TalentEntry.vue`, `client/src/components/sheet/CharacterSheet.test.ts`.
   - Transcribe each talent's condensed wording from the official sheet PNGs in `client/public/assets/sheets/` (user confirmed copying the official sheet under CC-BY).
   - `TalentEntry` prints the short wording at a readable size; talents with no sheet wording fall back to the full rules text.
   - Done: the Wizard sheet fits one page with talent text noticeably larger than ~6.75pt.
