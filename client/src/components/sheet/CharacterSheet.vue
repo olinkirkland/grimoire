@@ -45,7 +45,9 @@ const color = computed(() => props.adventurer.options.color || '#000000');
     --sheet-panel: #e8e6e3;
     --sheet-subhead: #b3b3b3;
     --sheet-text: #111111;
+    // Oleo for the path title and stat names; bold Arvo caps for every section bar, like the official sheet
     --sheet-heading: var(--display);
+    --sheet-bar: var(--body);
 
     box-sizing: border-box;
     width: 11in;

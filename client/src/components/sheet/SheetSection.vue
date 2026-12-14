@@ -40,7 +40,8 @@ defineProps<{
     min-height: 0.2in;
 
     h2 {
-        font-family: var(--sheet-heading);
+        font-family: var(--sheet-bar);
+        font-weight: 700;
         font-size: 1.45em;
         line-height: 1;
         text-transform: uppercase;

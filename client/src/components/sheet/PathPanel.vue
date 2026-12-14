@@ -94,7 +94,8 @@ const notes = computed(() => buildTalentNotes(props.adventurer));
     }
 
     span {
-        font-family: var(--sheet-heading);
+        font-family: var(--sheet-bar);
+        font-weight: 700;
         font-size: 1.3em;
         text-transform: uppercase;
     }

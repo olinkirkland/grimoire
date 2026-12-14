@@ -88,7 +88,7 @@ const POOL_SIZE = 2;
 
 .conditions-block__pools {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.1in;
 }
 
@@ -102,8 +102,9 @@ const POOL_SIZE = 2;
     padding: 0.03in 0.06in;
 
     span {
-        font-family: var(--sheet-heading);
-        font-size: 1.4em;
+        font-family: var(--sheet-bar);
+        font-weight: 700;
+        font-size: 1.2em;
         text-transform: uppercase;
         margin-right: 0.03in;
     }
