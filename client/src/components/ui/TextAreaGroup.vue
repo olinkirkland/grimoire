@@ -1,11 +1,12 @@
 <template>
-    <div class="text-area-group">
-        <div class="prepend" :class="{ 'is-slot-empty': isSlotEmpty }">
+    <div class="text-area-group relative flex flex-col items-center! gap-0! w-full overflow-hidden">
+        <div class="prepend flex gap-4 items-center! px-5 w-full" :class="{ 'is-slot-empty': isSlotEmpty }">
             <slot></slot>
         </div>
 
         <textarea
             v-bind="attrs"
+            class="block w-full overflow-hidden py-3 px-5"
             :value="modelValue"
             @input="onInput"
             ref="textarea"
@@ -61,23 +62,15 @@ function autoFitTextArea() {
 
 <style scoped lang="scss">
 .text-area-group {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     border-radius: 5px;
-    width: 100%;
     background-color: var(--background);
     border: 1px solid var(--surface-alt);
     outline: none;
-    overflow: hidden;
 
     textarea {
-        overflow: hidden;
         resize: none;
         box-sizing: border-box;
         line-height: 1.4;
-        padding: 0.8rem 1.2rem;
     }
 
     &:focus-within {
@@ -89,14 +82,9 @@ function autoFitTextArea() {
     }
 
     > .prepend {
-        display: flex;
-        gap: 1rem;
-        align-items: center;
-        padding: 0 1.2rem;
         background-color: var(--surface);
         border-bottom: 1px solid var(--surface-alt);
         min-height: 3.2rem;
-        width: 100%;
         white-space: nowrap;
     }
 
@@ -105,9 +93,6 @@ function autoFitTextArea() {
     }
 
     > textarea {
-        display: block;
-        width: 100%;
-        overflow: hidden;
         background-color: transparent;
         color: var(--primary);
 

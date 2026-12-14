@@ -1,10 +1,17 @@
 <template>
-    <div class="input-group" :class="{ 'is-append-slot-empty': isAppendSlotEmpty }">
-        <div class="prepend" :class="{ 'is-prepend-slot-empty': isPrependSlotEmpty }">
+    <div
+        class="input-group relative flex items-center! gap-0! w-full"
+        :class="{ 'is-append-slot-empty': isAppendSlotEmpty }"
+    >
+        <div
+            class="prepend flex shrink-0 gap-4 items-center! px-5 mr-2.5 h-full"
+            :class="{ 'is-prepend-slot-empty': isPrependSlotEmpty }"
+        >
             <slot></slot>
         </div>
         <input
             v-bind="attrs"
+            class="block w-full overflow-hidden h-full pl-1.5"
             :value="modelValue"
             @input="onInput"
             @keydown.enter="onPressEnterKey"
@@ -14,14 +21,14 @@
             @blur="onBlur"
         />
         <button
-            class="clear"
+            class="clear h-full"
             @mousedown="onClickClear"
             :class="{ show: showClearButton && modelValue.length > 0 }"
             tabindex="-1"
         >
             <i class="fas fa-times-circle"></i>
         </button>
-        <div class="append">
+        <div class="append relative -right-px">
             <slot name="append"></slot>
         </div>
     </div>
@@ -90,12 +97,8 @@ function onPressEnterKey() {
 
 <style scoped lang="scss">
 .input-group {
-    position: relative;
-    display: flex;
-    align-items: center;
     border-radius: 5px;
     height: 3.2rem;
-    width: 100%;
     min-height: 3.2rem;
     background-color: var(--background);
     border: 1px solid var(--surface-alt);
@@ -110,14 +113,7 @@ function onPressEnterKey() {
     }
 
     > .prepend {
-        display: flex;
-        flex-shrink: 0;
-        gap: 1rem;
-        align-items: center;
-        padding: 0 1.2rem;
         background-color: var(--surface);
-        margin-right: 0.6rem;
-        height: 100%;
         border-right: 1px solid var(--surface-alt);
         white-space: nowrap;
         border-top-left-radius: 5px;
@@ -125,9 +121,6 @@ function onPressEnterKey() {
     }
 
     > .append {
-        position: relative;
-        right: -1px;
-
         :deep(.btn:first-of-type > .btn__content) {
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
@@ -141,13 +134,8 @@ function onPressEnterKey() {
     }
 
     > input {
-        display: block;
-        width: 100%;
-        overflow: hidden;
-        height: 100%;
         background-color: transparent;
         color: var(--primary);
-        padding-left: 0.4rem;
 
         &:focus {
             outline: none;
@@ -166,8 +154,6 @@ function onPressEnterKey() {
         font-size: 1.2rem;
         min-width: 3.2rem;
         width: 3.2rem;
-        height: 100%;
-        left: 0.4rem;
         display: none;
 
         &.show {

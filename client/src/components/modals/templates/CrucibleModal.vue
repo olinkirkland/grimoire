@@ -1,5 +1,5 @@
 <template>
-    <ModalFrame class="crucible-modal">
+    <ModalFrame class="crucible-modal max-w-384">
         <template v-slot:header>
             <ModalHeader close-button>
                 <h2>{{ props.title }}</h2>
@@ -9,7 +9,7 @@
             <ReferenceCard :page="6">
                 <p class="crucible-description" v-html="t('Crucible.description')"></p>
             </ReferenceCard>
-            <div class="crucible-choice">
+            <div class="crucible-choice flex justify-center! items-center! gap-0! p-6.5">
                 <Button @click="onClickRoll">
                     <i class="fas fa-random"></i>
                     <span v-if="currentValue">
@@ -67,17 +67,6 @@ function onClickRoll() {
 </script>
 
 <style scoped lang="scss">
-.crucible-choice {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1.6rem;
-}
-
-.crucible-modal {
-    max-width: 96rem;
-}
-
 .crucible {
     display: flex;
     flex-direction: column;

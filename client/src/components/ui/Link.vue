@@ -1,5 +1,5 @@
 <template>
-    <span class="link">
+    <span class="link inline">
         <slot></slot>
     </span>
 </template>
@@ -8,7 +8,6 @@
 
 <style lang="scss">
 span.link {
-    display: inline;
     text-decoration: none;
     color: var(--on-surface);
     transition: all 0.2s ease-in-out;

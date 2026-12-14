@@ -1,11 +1,11 @@
 <template>
     <Card class="card crucible">
-        <header>
+        <header class="w-full py-2.5 px-3">
             {{ t('Step.Oathsworn.Oath.Tenet.builder') }}
         </header>
 
         <!-- Use some translations from crucible -->
-        <div class="card-content">
+        <div class="card-content w-full p-6.5 pt-3 flex flex-col items-center! gap-4">
             <p v-if="props.modelValue" class="crucible-value" v-html="props.modelValue"></p>
             <p v-else class="crucible-value-empty">
                 <em>{{ t('Crucible.no-data') }}</em>
@@ -96,18 +96,14 @@ function onClickCopy() {
 
 <style lang="scss" scoped>
 .card {
-    width: 100%;
     align-items: center;
     justify-content: space-between;
     padding: 0;
     gap: 0;
 
     header {
-        width: 100%;
         background-color: var(--overlay);
         border-bottom: 1px solid var(--surface-border);
-        padding: 0.6rem 0.8rem;
-        gap: 0.4rem;
         color: var(--surface-alt);
         text-align: center;
         font-size: 1.2rem;
@@ -117,13 +113,6 @@ function onClickCopy() {
     }
 
     .card-content {
-        width: 100%;
-        padding: 1.6rem;
-        padding-top: 0.8rem;
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        gap: 1rem;
         text-align: center;
     }
 

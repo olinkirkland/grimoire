@@ -1,7 +1,7 @@
 <template>
     <ModalFrame>
         <template v-slot:content>
-            <div class="loader">
+            <div class="loader flex w-full h-full justify-center! items-center! gap-0!">
                 <i class="fas fa-spinner fa-spin"></i>
             </div>
         </template>
@@ -13,14 +13,6 @@ import ModalFrame from '@/components/modals/ModalFrame.vue';
 </script>
 
 <style scoped lang="scss">
-.loader {
-    display: flex;
-    width: 100%;
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-}
-
 .loader > i {
     font-size: 1.6rem;
 }

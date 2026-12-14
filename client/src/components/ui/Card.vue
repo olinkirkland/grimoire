@@ -1,11 +1,10 @@
 <template>
     <div
-        class="card"
-        :class="{
-            'card--allow-overflow': overflow,
-            'card--with-shadow': shadow,
-            glass: glass
-        }"
+        class="card w-full max-w-full p-8 flex-none flex flex-col items-start gap-4"
+        :class="[
+            overflow ? 'card--allow-overflow overflow-visible' : 'overflow-y-auto overflow-x-hidden',
+            { 'card--with-shadow': shadow, glass: glass }
+        ]"
     >
         <slot></slot>
     </div>
@@ -30,19 +29,9 @@ const props = defineProps({
 
 <style lang="scss" scoped>
 .card {
-    width: 100%;
-    max-width: 100%;
-    padding: 2rem;
     border-radius: 5px;
     background-color: var(--background);
     border: 1px solid var(--surface-border);
-    overflow-y: auto;
-    overflow-x: hidden;
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    gap: 1rem;
 
     &.glass {
         background: unset;
@@ -51,10 +40,6 @@ const props = defineProps({
 
     &--with-shadow {
         box-shadow: var(--shadow-sm);
-    }
-
-    &--allow-overflow {
-        overflow: visible;
     }
 }
 

@@ -1,6 +1,9 @@
 <template>
-    <div class="modal-container" :class="{ active: !!currentModal }">
-        <div class="modal-container__background" @click="onClickBackground()"></div>
+    <div
+        class="modal-container w-full absolute top-0 flex flex-col justify-center! items-center! gap-0! z-99 p-4 max-md:p-0"
+        :class="{ active: !!currentModal }"
+    >
+        <div class="modal-container__background w-full h-full absolute top-0 -z-1" @click="onClickBackground()"></div>
         <Transition name="modal-transition" mode="out-in">
             <component :is="currentModal" v-bind="currentModalConfig" ref="modalRef" />
         </Transition>
@@ -78,29 +81,13 @@ ModalController.getInstance().addEventListener(({ modal, modalConfig }) => {
 
 <style scoped lang="scss">
 .modal-container {
-    width: 100%;
-
     height: 100vh; // Works everywhere, but buggy on mobile Safari (includes address bar)
     height: 100dvh; // Modern fix, uses the dynamic viewport height. Works properly with iOS Safari and all modern browsers
     min-height: -webkit-fill-available; // Fallback for iOS Safari
 
     -webkit-overflow-scrolling: touch;
-    position: absolute;
-    top: 0;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 99;
-    padding: 1rem;
 
     > .modal-container__background {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        z-index: -1;
         background-color: rgba(0, 0, 0, 0.5);
         opacity: 1;
     }
@@ -119,10 +106,6 @@ ModalController.getInstance().addEventListener(({ modal, modalConfig }) => {
 
 // Media queries
 @media (max-width: 768px) {
-    .modal-container {
-        padding: 0;
-    }
-
     .modal {
         min-width: 100%;
         max-width: 100%;

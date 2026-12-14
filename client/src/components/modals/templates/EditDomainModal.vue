@@ -1,12 +1,12 @@
 <template>
-    <ModalFrame class="edit-domain-modal">
+    <ModalFrame class="edit-domain-modal max-w-384">
         <template v-slot:header>
             <ModalHeader close-button>
                 <h2>{{ t('Modals.Edit-domain.title') }}</h2>
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="edit-domain-modal__content">
+            <div class="edit-domain-modal__content flex flex-col gap-4 w-full items-stretch!">
                 <p v-html="t('Modals.Edit-domain.instructions')"></p>
                 <InputGroup
                     v-model="localValue.name"
@@ -33,9 +33,14 @@
                     <span> {{ t('Step.Channel-divinity.Domains.Magic.label') }} </span>
                 </InputGroup>
             </div>
-            <Card class="preset-domains table-card">
+            <Card class="preset-domains table-card mt-4">
                 <ul class="domain-list">
-                    <li v-for="(domain, index) in domainsData" :key="index" @click="onClickApplyDomain(domain)">
+                    <li
+                        v-for="(domain, index) in domainsData"
+                        :key="index"
+                        class="flex flex-col p-4 gap-0! items-stretch!"
+                        @click="onClickApplyDomain(domain)"
+                    >
                         <!-- Domain card to pick from -->
                         <h3 v-html="t(`Step.Channel-divinity.${capitalizeFirstLetter(domain)}.name`)"></h3>
                         <p v-html="t(`Step.Channel-divinity.${capitalizeFirstLetter(domain)}.description`)"></p>
@@ -121,25 +126,10 @@ function onClickCancel() {
 </script>
 
 <style scoped lang="scss">
-.edit-domain-modal {
-    max-width: 96rem;
-
-    .edit-domain-modal__content {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        width: 100%;
-    }
-}
-
 .preset-domains {
-    margin-top: 1rem;
     li {
-        display: flex;
-        flex-direction: column;
         font-style: normal;
         cursor: pointer;
-        padding: 1rem;
 
         h3 {
             margin-bottom: 0;

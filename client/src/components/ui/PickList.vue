@@ -1,9 +1,14 @@
 <template>
     <Card>
-        <ul class="pick-list" :class="{ wide: averageItemLength > 12 }">
-            <li v-for="(item, index) in items" :key="index" @click="onClickCycleItem(item)">
+        <ul class="pick-list w-full" :class="{ wide: averageItemLength > 12 }">
+            <li
+                v-for="(item, index) in items"
+                :key="index"
+                class="flex items-center! gap-4 py-1.5 px-3"
+                @click="onClickCycleItem(item)"
+            >
                 <i :class="getItemSelectionClass(item)"></i>
-                <span v-html="labelFunction ? labelFunction(item) : item"></span>
+                <span class="overflow-hidden" v-html="labelFunction ? labelFunction(item) : item"></span>
             </li>
         </ul>
     </Card>
@@ -69,23 +74,16 @@ function onClickCycleItem(item: string) {
 }
 
 ul.pick-list {
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     &.wide {
         grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     }
     > li {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-
         cursor: pointer;
-        padding: 0.4rem 0.8rem;
         font-style: italic;
 
         > span {
-            overflow: hidden;
             text-overflow: ellipsis;
         }
     }

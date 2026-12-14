@@ -1,13 +1,15 @@
 <template>
-    <div class="modal">
+    <div class="modal relative flex flex-col items-stretch! gap-0! overflow-hidden">
         <slot name="header"></slot>
-        <div class="modal__content">
+        <div
+            class="modal__content flex flex-col items-stretch! gap-0! p-8 flex-1 max-w-full overflow-x-hidden overflow-y-auto"
+        >
             <slot name="content"></slot>
         </div>
-        <footer v-if="$slots.footer">
+        <footer v-if="$slots.footer" class="p-4 w-full flex items-stretch! gap-4 justify-end! max-md:justify-center!">
             <slot name="footer"></slot>
         </footer>
-        <div class="modal__background"></div>
+        <div class="modal__background absolute top-0 left-0 -z-1 w-full h-full"></div>
     </div>
 </template>
 
@@ -15,52 +17,21 @@
 
 <style lang="scss" scoped>
 .modal {
-    position: relative;
-    display: flex;
-    flex-direction: column;
     color: var(--on-surface);
-    overflow: hidden;
     box-shadow: var(--shadow-sm);
     border-radius: 5px;
 
     .modal__background {
-        position: absolute;
         background-color: var(--background);
-        z-index: -1;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    .modal__content {
-        display: flex;
-        flex-direction: column;
-        padding: 2rem;
-        flex: 1;
-        max-width: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
     }
 
     footer {
         border-top: 1px solid var(--surface-border);
         background-color: var(--overlay);
-        padding: 1rem;
-        width: 100%;
-        display: flex;
-        gap: 1rem;
-        justify-content: flex-end;
     }
 }
 
 :deep(.modal__content > *) {
     width: 100%;
-}
-
-@media (max-width: 768px) {
-    .modal footer {
-        justify-content: center;
-    }
 }
 </style>

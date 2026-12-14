@@ -1,11 +1,13 @@
 <template>
     <Card :class="{ empty: !domain.name }">
         <h3>{{ domain.name }}</h3>
-        <p class="domain-type">{{ t(`Step.Channel-divinity.Domains.${primary ? 'major' : 'minor'}`) }}</p>
-        <p v-if="!domain.name" class="no-domain">
+        <p class="domain-type w-full -mt-1.5 mb-3">
+            {{ t(`Step.Channel-divinity.Domains.${primary ? 'major' : 'minor'}`) }}
+        </p>
+        <p v-if="!domain.name" class="no-domain w-full">
             {{ t('Step.Channel-divinity.Domains.empty') }}
         </p>
-        <div class="domain__content" v-if="domain.name">
+        <div class="domain__content flex flex-col gap-1.5! items-stretch!" v-if="domain.name">
             <p v-if="domain.description">
                 <em>{{ domain.description }}</em>
             </p>
@@ -18,7 +20,7 @@
                 v-html="t(`Step.Channel-divinity.Domains.magic-phrase`, { magic: domain.magic })"
             ></p>
         </div>
-        <div class="controls">
+        <div class="controls flex justify-center! w-full pt-3 mt-auto gap-4">
             <Button @click="onClickRoll">
                 <i class="fas fa-random"></i>
                 <span>{{ t('roll') }}</span>
@@ -66,32 +68,13 @@ function onClickEdit() {
 
 <style scoped lang="scss">
 .domain-type {
-    width: 100%;
     color: var(--surface-alt);
     font-size: 1.4rem;
     font-style: italic;
 }
 
-.controls {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    padding-top: 0.8rem;
-    margin-top: auto;
-    gap: 1rem;
-}
-
 .card {
     gap: 0;
-    > p.domain-type {
-        margin-top: -0.4rem;
-        margin-bottom: 0.8rem;
-    }
-    .domain__content {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-    }
 }
 
 .empty {
@@ -107,7 +90,6 @@ function onClickEdit() {
 }
 
 .no-domain {
-    width: 100%;
     text-align: center;
     font-style: italic;
     color: var(--surface-alt);

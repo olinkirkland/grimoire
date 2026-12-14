@@ -6,7 +6,7 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="custom-name-tables">
+            <div class="custom-name-tables flex flex-col gap-4 items-stretch!">
                 <Card>
                     <p v-html="t('Modals.Custom-name-tables.instructions')"></p>
                     <div class="flex wrap">
@@ -19,12 +19,13 @@
                         </Button>
                     </div>
                     <TableCard
+                        class="max-h-80"
                         :title="t('Modals.Custom-name-tables.table-title')"
                         :items="customNameTablesArray"
                         v-if="customNameTablesArray.length > 0"
                     >
                         <template #item="{ item }">
-                            <div class="table-item">
+                            <div class="table-item w-full flex justify-between! items-center! gap-0!">
                                 <span>{{ item.id }}</span>
                                 <Button @click="onClickRemoveTable(item.id)" icon mini>
                                     <i class="fas fa-trash"></i>
@@ -111,31 +112,6 @@ function onClickRemoveTable(id: string) {
 
 <style scoped lang="scss">
 .card {
-    width: 100%;
-    display: flex;
     max-width: 64rem;
-}
-
-.custom-name-tables {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.table-card {
-    max-height: 20rem;
-}
-
-.table-item {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-@media (max-width: 768px) {
-    .card {
-        flex-direction: column;
-    }
 }
 </style>
