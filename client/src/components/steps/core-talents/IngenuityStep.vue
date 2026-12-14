@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Ingenuity.title`) }}</h3>
                 <p v-html="t(`Step.Ingenuity.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong>
                         : {{ t('Step.Ingenuity.growth') }}
@@ -31,7 +31,7 @@
                 class="text-center"
                 v-html="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.template-instructions')"
             ></p>
-            <div class="crucibles">
+            <div class="crucibles w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     ref="prefixesCrucible"
                     :title="t('Step.Ingenuity.Making-up-gadgets.Babble-crucibles.prefixes')"
@@ -151,23 +151,10 @@ function generateGadgetDescription() {
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
-.crucibles {
+.crucibles > * {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    > * {
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .crucibles {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

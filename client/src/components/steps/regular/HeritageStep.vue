@@ -4,7 +4,7 @@
             <p v-html="t('Step.Heritage.instructions')"></p>
         </ReferenceCard>
         <Card class="heritage-and-wises">
-            <section>
+            <section class="mb-3">
                 <InputGroup v-model="adventurer.heritage.name" :placeholder="t('Step.Heritage.placeholder')">
                     <span>{{ t('Step.Heritage.label') }}</span>
                     <template #append>
@@ -13,7 +13,7 @@
                         </Button>
                     </template>
                 </InputGroup>
-                <div class="crucible-cards">
+                <div class="crucible-cards grid grid-cols-3 gap-4 max-md:grid-cols-1">
                     <CrucibleCard
                         :items="heritagesData.folk"
                         :labelFunction="(item: string) => t(`Step.Heritage.Folk.${item}`)"
@@ -37,7 +37,7 @@
 
             <section>
                 <p v-html="t('Step.Heritage.Wises.instructions')"></p>
-                <ul class="wises">
+                <ul class="wises w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                     <li>
                         <InputGroup
                             v-model="adventurer.heritage.wises[0]"
@@ -105,22 +105,10 @@ function onClickGenerateHeritage() {
 
 <style scoped lang="scss">
 .heritage-and-wises {
-    width: 100%;
     .input-group {
         width: 100%;
         max-width: 100%;
     }
-
-    > section:not(:last-child) {
-        margin-bottom: 0.8rem;
-    }
-}
-
-.wises {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
 }
 
 .crucible {
@@ -166,23 +154,7 @@ function onClickGenerateHeritage() {
     }
 }
 
-.crucible-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    > .card {
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .wises {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .crucible-cards {
-        grid-template-columns: 1fr;
-    }
+.crucible-cards > .card {
+    width: 100%;
 }
 </style>

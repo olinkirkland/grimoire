@@ -2,7 +2,7 @@
     <StepFrame>
         <Card class="name">
             <p v-html="t('Step.Personality.Name.instructions')"></p>
-            <div class="name-inputs">
+            <div class="name-inputs w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <InputGroup v-model="adventurer.name" :placeholder="t('Step.Personality.Adventurer-name.placeholder')">
                     <span>{{ t('Step.Personality.Adventurer-name.label') }}</span>
                 </InputGroup>
@@ -22,7 +22,7 @@
                 <p v-html="t('Step.Personality.Name.Generator.instructions')"></p>
             </NamePicker>
         </Card>
-        <div class="traits-and-desires">
+        <div class="traits-and-desires gap-4 w-full max-md:flex-col">
             <Card class="traits">
                 <p v-html="t('Step.Personality.Traits.instructions')"></p>
                 <PickList
@@ -44,7 +44,7 @@
         </div>
         <Card class="features">
             <p v-html="t('Step.Personality.Features.instructions')"></p>
-            <ul class="features-list">
+            <ul class="features-list w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <li>
                     <InputGroup
                         v-model="adventurer.features[0]"
@@ -67,7 +67,7 @@
                     </InputGroup>
                 </li>
             </ul>
-            <div class="crucibles">
+            <div class="crucibles w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     v-for="(features, key) in featuresData"
                     :items="features"
@@ -102,26 +102,13 @@ const props = defineProps({
 </script>
 
 <style scoped lang="scss">
-.card.name {
+.name-inputs > .input-group {
     width: 100%;
-
-    .name-inputs {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-
-        > .input-group {
-            width: 100%;
-            max-width: 100%;
-        }
-    }
+    max-width: 100%;
 }
 
 .traits-and-desires {
     display: flex;
-    gap: 1rem;
-    width: 100%;
 }
 
 .card.traits,
@@ -129,39 +116,7 @@ const props = defineProps({
     flex: 1; // Make the cards take equal space
 }
 
-.features-list {
+.crucibles > * {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
-.crucibles {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    > * {
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .traits-and-desires {
-        flex-direction: column;
-    }
-
-    .name-inputs {
-        grid-template-columns: 1fr !important;
-    }
-
-    .features-list {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .crucibles {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

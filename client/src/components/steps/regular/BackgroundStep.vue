@@ -4,7 +4,7 @@
             <p v-html="t('Step.Background.instructions')"></p>
         </ReferenceCard>
         <Card class="background">
-            <section>
+            <section class="mb-3">
                 <InputGroup v-model="adventurer[currentStep].name" :placeholder="t('Step.Background.placeholder')">
                     <span>{{ t('Step.Background.label') }}</span>
                     <template #append>
@@ -14,9 +14,9 @@
                     </template>
                 </InputGroup>
             </section>
-            <section>
+            <section class="mb-3">
                 <p v-html="t('Step.Background.Wises.instructions')"></p>
-                <ul class="wises">
+                <ul class="wises w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                     <li>
                         <InputGroup
                             v-model="adventurer[currentStep].wises[0]"
@@ -43,7 +43,10 @@
 
             <TableCard :items="backgroundsData">
                 <template #item="{ item }">
-                    <div class="background-item" @click="onClickBackground(item)">
+                    <div
+                        class="background-item justify-between w-full max-md:flex-col max-md:overflow-hidden"
+                        @click="onClickBackground(item)"
+                    >
                         <p v-html="makeBackgroundNamesString(item.names)"></p>
                         <p v-html="makeBackgroundWisesString(item.wises)"></p>
                     </div>
@@ -102,42 +105,19 @@ function onClickRandomBackground() {
 
 <style scoped lang="scss">
 .background {
-    width: 100%;
     .input-group {
         width: 100%;
         max-width: 100%;
     }
-
-    > section:not(:last-child) {
-        margin-bottom: 0.8rem;
-    }
-}
-
-.wises {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
 }
 
 .background-item {
-    width: 100%;
     display: flex;
-    justify-content: space-between;
     cursor: pointer;
 }
 
 @media (max-width: 768px) {
-    .wises {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
     .background-item {
-        display: flex;
-        flex-direction: column;
-
-        overflow: hidden;
         text-overflow: ellipsis;
         * {
             white-space: wrap;

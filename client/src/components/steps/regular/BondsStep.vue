@@ -3,17 +3,20 @@
         <ReferenceCard :page="14">
             <p v-html="t('Step.Bonds.instructions')"></p>
         </ReferenceCard>
-        <Card glass class="bonds" :class="{ empty: adventurer.bonds.length === 0 }">
+        <Card glass class="bonds">
             <Card class="bond-card" v-for="(bond, index) in adventurer.bonds" :key="index">
-                <header>
-                    <p v-html="t('Step.Bonds.bond-with', { name: bond.name || '...' })"></p>
+                <header class="items-center justify-between w-full h-13 pl-4 pr-1.5 overflow-hidden">
+                    <p
+                        class="w-full overflow-hidden"
+                        v-html="t('Step.Bonds.bond-with', { name: bond.name || '...' })"
+                    ></p>
                     <!-- Remove Bond Button -->
                     <Button @click="removeBond(index)" class="remove-bond" icon>
                         <i class="fas fa-trash"></i>
                     </Button>
                 </header>
-                <div class="bond-card__content">
-                    <div class="inputs">
+                <div class="bond-card__content flex-col gap-4 w-full p-4">
+                    <div class="inputs w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                         <!-- Name -->
                         <InputGroup v-model="bond.name" :placeholder="t('Step.Bonds.Name.placeholder')">
                             <span>{{ t('Step.Bonds.Name.label') }}</span>
@@ -44,7 +47,12 @@
                     </TextAreaGroup>
                 </div>
             </Card>
-            <Button @click="onClickAddBond" primary full-width-mobile class="add-bond">
+            <Button
+                @click="onClickAddBond"
+                primary
+                full-width-mobile
+                :class="adventurer.bonds.length === 0 ? 'mx-auto' : 'ml-auto'"
+            >
                 <i class="fas fa-plus"></i>
                 <span>{{ t('Step.Bonds.add') }}</span>
             </Button>
@@ -105,52 +113,18 @@ function getRandomNature() {
     padding: 0;
     gap: 0;
     header {
-        width: 100%;
-        height: 3.2rem;
-        padding-left: 1rem;
-        padding-right: 0.4rem;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
         background-color: var(--overlay);
         border-bottom: 1px dashed var(--surface-border);
-        overflow: hidden;
 
         > p {
-            width: 100%;
             white-space: nowrap;
-            overflow: hidden;
             text-overflow: ellipsis;
         }
     }
 
     > .bond-card__content {
-        width: 100%;
-        padding: 1rem;
         display: flex;
-        flex-direction: column;
-        gap: 1rem;
-
-        > .inputs {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-        }
-    }
-}
-
-button.add-bond {
-    margin-left: auto;
-}
-
-.empty button.add-bond {
-    margin: 0 auto;
-}
-
-@media (max-width: 768px) {
-    .card.bond-card > .bond-card__content > .inputs {
-        grid-template-columns: 1fr;
     }
 }
 </style>

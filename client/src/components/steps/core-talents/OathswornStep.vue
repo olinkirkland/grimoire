@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Oathsworn.title`) }}</h3>
                 <p v-html="t(`Step.Oathsworn.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Oathsworn.growth') }}
@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card class="swear-your-oath">
             <p v-html="t(`Step.Oathsworn.Oath.instructions`)"></p>
-            <ul class="tenets-list">
+            <ul class="tenets-list flex-col gap-4 w-full">
                 <li v-for="(tenet, index) in props.adventurer.talentsData.oathsworn.tenets" :key="index">
                     <InputGroup
                         v-model="props.adventurer.talentsData.oathsworn.tenets[index]"
@@ -54,16 +54,10 @@ const props = defineProps({
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
-.swear-your-oath {
-    ul.tenets-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        width: 100%;
-    }
+.tenets-list {
+    display: flex;
 }
 </style>

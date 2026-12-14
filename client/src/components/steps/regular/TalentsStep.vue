@@ -4,30 +4,34 @@
             <p v-html="t('Step.Talents.instructions')"></p>
         </ReferenceCard>
         <Card glass class="added-talents">
-            <ul class="talents-list">
+            <ul class="talents-list grid w-full gap-4 h-min max-md:flex max-md:flex-col max-md:overflow-hidden">
                 <p v-if="!props.adventurer.talents.length" class="no-results">
                     {{ t('Step.Talents.no-added-talents') }}
                 </p>
-                <li v-else v-for="(talent, index) in props.adventurer.talents" :key="index">
-                    <Card>
-                        <div class="talent-info">
-                            <header>
-                                <i class="fas fa-info-circle" @click="onClickTalent(talent)"></i>
-                                <h3>{{ t(`Step.Talents.${capitalizeFirstLetter(talent)}.name`) }}</h3>
-                                <Button @click="onClickRemoveTalent(index, talent)" primary>
+                <li v-else v-for="(talent, index) in props.adventurer.talents" :key="index" class="w-full h-full">
+                    <Card class="h-full">
+                        <div class="talent-info w-full max-md:overflow-hidden">
+                            <header class="items-start justify-between gap-2.5 max-md:w-full max-md:mt-1 max-md:gap-4">
+                                <i class="fas fa-info-circle relative top-3" @click="onClickTalent(talent)"></i>
+                                <h3 class="w-full overflow-hidden">
+                                    {{ t(`Step.Talents.${capitalizeFirstLetter(talent)}.name`) }}
+                                </h3>
+                                <Button @click="onClickRemoveTalent(index, talent)" primary class="ml-auto">
                                     <i class="fas fa-trash"></i>
                                     <span>{{ t('Step.Talents.remove') }}</span>
                                 </Button>
                             </header>
-                            <h2 v-if="talentSource(talent)">{{ getSourceLabel(talentSource(talent) ?? '') }}</h2>
+                            <h2 v-if="talentSource(talent)" class="-mt-1.5 mb-3">
+                                {{ getSourceLabel(talentSource(talent) ?? '') }}
+                            </h2>
                         </div>
                     </Card>
                 </li>
             </ul>
         </Card>
         <Card class="talents">
-            <div class="filters">
-                <div class="search-container">
+            <div class="filters items-center justify-between gap-4 w-full max-md:flex-col max-md:items-start">
+                <div class="search-container flex-1 w-full">
                     <InputGroup :placeholder="t('Step.Talents.search-placeholder')" v-model="searchTerm" class="search">
                         <i class="fas fa-search"></i>
                     </InputGroup>
@@ -48,11 +52,13 @@
                 </ButtonBar>
             </div>
             <Card class="filtered-talents" v-if="filteredTalents.length">
-                <ul class="talents-list">
-                    <li v-for="(talent, index) in filteredTalents" :key="index">
+                <ul class="talents-list flex-col w-full">
+                    <li v-for="(talent, index) in filteredTalents" :key="index" class="w-full p-3">
                         <div class="talent-info">
-                            <header>
-                                <h3>{{ t(`Step.Talents.${capitalizeFirstLetter(talent.id)}.name`) }}</h3>
+                            <header class="items-start justify-between gap-4">
+                                <h3 class="overflow-hidden">
+                                    {{ t(`Step.Talents.${capitalizeFirstLetter(talent.id)}.name`) }}
+                                </h3>
                                 <Button
                                     :disabled="adventurer.talents.includes(talent.id)"
                                     @click="onClickAddTalent(talent.id)"
@@ -65,7 +71,7 @@
                                     <span v-else>{{ t('Step.Talents.add') }}</span>
                                 </Button>
                             </header>
-                            <h2>{{ getSourceLabel(talent.source) }}</h2>
+                            <h2 class="-mt-1.5 mb-3">{{ getSourceLabel(talent.source) }}</h2>
                             <p v-html="t(`Step.Talents.${capitalizeFirstLetter(talent.id)}.description`)"></p>
                         </div>
                     </li>
@@ -148,38 +154,21 @@ function onClickRemoveTalent(index: number, talent: string) {
 </script>
 
 <style scoped lang="scss">
-.card.talents {
-    width: 100%;
-}
-
 ul.talents-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-
     > li {
-        width: 100%;
-        padding: 0.8rem;
-
         header {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
+        }
 
-            > h3 {
-                margin-bottom: 0;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
+        header > h3 {
+            margin-bottom: 0;
+            text-overflow: ellipsis;
         }
 
         h2 {
             font-style: italic;
             font-size: 1.4rem;
             color: var(--surface-alt);
-            margin-top: -0.4rem;
-            margin-bottom: 0.8rem;
         }
 
         &:nth-child(odd) {
@@ -204,23 +193,16 @@ ul.talents-list {
             font-size: 1.4rem;
             color: var(--primary);
             font-style: italic;
-            margin-top: -0.4rem;
-            margin-bottom: 0.8rem;
         }
     }
 }
 
 .filters {
     display: flex;
-    width: 100%;
-    gap: 1rem;
-    justify-content: space-between;
-    align-items: center;
+}
 
-    .search-container {
-        flex: 1;
-        width: 100%;
-    }
+.card.filtered-talents ul.talents-list {
+    display: flex;
 }
 
 p.no-results {
@@ -228,43 +210,23 @@ p.no-results {
 }
 
 .card.filtered-talents {
-    width: 100%;
     padding: 0;
 }
 
 .card.added-talents {
-    width: 100%;
-
     ul.talents-list {
-        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
-        gap: 1rem;
-        height: min-content;
         > li {
             padding: 0;
-            height: 100%;
             .card {
-                height: 100%;
-                width: 100%;
-                .talent-info {
-                    width: 100%;
-                }
                 header {
-                    display: flex;
-                    gap: 0.6rem;
                     > i {
-                        position: relative;
-                        top: 0.75rem;
                         color: var(--primary-alt);
                         font-size: 1.4rem;
                         cursor: pointer;
                     }
                     > h3 {
-                        width: 100%;
                         white-space: nowrap;
-                    }
-                    button {
-                        margin-left: auto;
                     }
                 }
             }
@@ -273,32 +235,16 @@ p.no-results {
 }
 
 @media (max-width: 768px) {
-    .filters {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
     // Hide the description from added talents
     .card.added-talents {
         > ul.talents-list {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            overflow: hidden;
             > li {
-                width: 100%;
                 max-width: 100%;
                 > .card {
                     overflow: hidden;
                     > .talent-info {
-                        width: 100%;
-                        overflow: hidden;
                         > header {
-                            width: 100%;
-                            margin-top: 0.2rem;
-                            gap: 1rem;
                             > h3 {
-                                overflow: hidden;
                                 text-overflow: ellipsis;
                                 white-space: nowrap;
                             }

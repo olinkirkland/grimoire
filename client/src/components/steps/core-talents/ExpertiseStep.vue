@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Expertise.title`) }}</h3>
                 <p v-html="t(`Step.Expertise.description`)"></p>
-                <div class="skillset-list">
+                <div class="skillset-list mt-4 grid grid-cols-2 gap-4 max-md:grid-cols-1">
                     <ToggleCard
                         v-for="skillset in skillsetData"
                         @click="adventurer.talentsData[Step.EXPERTISE].skillset = skillset"
@@ -17,7 +17,7 @@
                     </ToggleCard>
                 </div>
 
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Expertise.growth') }}
@@ -115,21 +115,7 @@ function onClickGenerateCrime() {
     color: var(--surface-alt);
 }
 
-.skillset-list {
-    margin-top: 1rem;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-}
-
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
-}
-
-@media (max-width: 768px) {
-    .skillset-list {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

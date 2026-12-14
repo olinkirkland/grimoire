@@ -4,19 +4,20 @@
             <p v-html="t('Step.Path.instructions')"></p>
         </ReferenceCard>
         <Card class="paths">
-            <ul class="paths-list">
+            <ul class="paths-list grid w-full gap-1.5">
                 <li
                     v-for="(path, index) in pathsOrder"
                     :key="index"
                     @click="onClickPath(path)"
+                    class="flex-col py-5 px-6.5"
                     :class="{ selected: path === props.adventurer.path }"
                 >
                     <h3>{{ t(`Step.Path.${capitalizeFirstLetter(path)}.name`) }}</h3>
-                    <p class="also-known-as">
+                    <p class="also-known-as -mt-1.5 mb-3">
                         {{ t(`Step.Path.${capitalizeFirstLetter(path)}.also`) }}
                     </p>
                     <p v-html="t(`Step.Path.${capitalizeFirstLetter(path)}.description`)"></p>
-                    <p class="core-talent" v-html="getCoreTalentLabel(path)"></p>
+                    <p class="core-talent pt-4" v-html="getCoreTalentLabel(path)"></p>
                 </li>
             </ul>
         </Card>
@@ -92,20 +93,14 @@ function onClickPath(path: string) {
 
 <style scoped lang="scss">
 .card.paths {
-    width: 100%;
     ul.paths-list {
-        width: 100%;
-        display: grid;
-        gap: 0.4rem;
         grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
         grid-auto-rows: 1fr;
 
         > li {
             display: flex;
-            flex-direction: column;
             cursor: pointer;
             border: 1px solid transparent;
-            padding: 1.2rem 1.6rem;
             border-radius: 5px;
 
             &.selected {
@@ -128,15 +123,12 @@ function onClickPath(path: string) {
                 color: var(--surface-alt);
                 font-size: 1.4rem;
                 font-style: italic;
-                margin-top: -0.4rem;
-                margin-bottom: 0.8rem;
             }
         }
     }
 }
 
 p.core-talent {
-    padding-top: 1rem;
     font-size: 1.4rem;
 }
 

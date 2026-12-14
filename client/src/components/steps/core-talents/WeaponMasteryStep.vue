@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Weapon-mastery.title`) }}</h3>
                 <p v-html="t(`Step.Weapon-mastery.description`)"></p>
-                <ul class="weapon-style">
+                <ul class="weapon-style mt-4 w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                     <ToggleCard
                         v-for="(style, index) in weaponStylesData"
                         @click="adventurer.talentsData[Step.WEAPON_MASTERY].style = style"
@@ -16,7 +16,7 @@
                         <em>{{ t(`Step.Weapon-mastery.Weapon-style.fighting-style`) }}</em>
                     </ToggleCard>
                 </ul>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Weapon-mastery.growth') }}
@@ -25,7 +25,7 @@
             </div>
         </ReferenceCard>
         <Card class="weapon-origin">
-            <div class="weapon-origin-instructions">
+            <div class="weapon-origin-instructions flex-col gap-4">
                 <p v-html="t(`Step.Weapon-mastery.Origin.instructions`)"></p>
                 <InputGroup
                     :placeholder="t('Step.Weapon-mastery.Origin.placeholder')"
@@ -68,7 +68,6 @@ const props = defineProps({
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
@@ -78,8 +77,6 @@ const props = defineProps({
     > .weapon-origin-instructions {
         grid-column: span 2;
         display: flex;
-        flex-direction: column;
-        gap: 1rem;
     }
 
     .crucible {
@@ -88,24 +85,12 @@ const props = defineProps({
     }
 }
 
-ul.weapon-style {
-    margin-top: 1rem;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
 @media (max-width: 768px) {
     .card.weapon-origin {
         grid-template-columns: 1fr;
         > .weapon-origin-instructions {
             grid-column: span 1;
         }
-    }
-
-    ul.weapon-style {
-        grid-template-columns: 1fr;
     }
 }
 </style>

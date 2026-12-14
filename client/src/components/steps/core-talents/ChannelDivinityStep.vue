@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Channel-divinity.title`) }}</h3>
                 <p v-html="t(`Step.Channel-divinity.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Channel-divinity.growth') }}
@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card class="create-god">
             <p v-html="t('Step.Channel-divinity.God-name.instructions')"></p>
-            <div class="name-inputs">
+            <div class="name-inputs w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.CHANNEL_DIVINITY].god.name"
                     :placeholder="t('Step.Channel-divinity.God-name.placeholder')"
@@ -42,7 +42,7 @@
         </Card>
         <Card>
             <p v-html="t('Step.Channel-divinity.Domains.instructions')"></p>
-            <div class="domains-list">
+            <div class="domains-list w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <DomainCard
                     v-for="(domain, index) in adventurer.talentsData[Step.CHANNEL_DIVINITY].domains"
                     :primary="index === 0"
@@ -53,9 +53,9 @@
         </Card>
         <Card class="holy-symbol">
             <p v-html="t('Step.Channel-divinity.Holy-symbol.instructions')"></p>
-            <ul class="holy-symbols-list">
-                <li v-for="symbol in holySymbolsData" :key="symbol">
-                    <img :src="`${BASE_URL}assets/holy-symbols/${symbol}`" />
+            <ul class="holy-symbols-list flex-wrap justify-center gap-4 max-md:gap-1.5">
+                <li v-for="symbol in holySymbolsData" :key="symbol" class="w-32 h-32 max-md:w-24 max-md:h-24">
+                    <img class="w-full h-full" :src="`${BASE_URL}assets/holy-symbols/${symbol}`" />
                 </li>
             </ul>
         </Card>
@@ -91,64 +91,20 @@ const props = defineProps({
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
-}
-
-.domains-list {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
 }
 
 .holy-symbols-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-
-    > li {
-        width: 8rem;
-        height: 8rem;
-
-        > img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 0.4rem;
-        }
-    }
 }
 
-.name-inputs {
+.holy-symbols-list > li > img {
+    object-fit: contain;
+    border-radius: 0.4rem;
+}
+
+.name-inputs > .input-group {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-
-    > .input-group {
-        width: 100%;
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .domains-list {
-        grid-template-columns: 1fr;
-    }
-
-    .name-inputs {
-        grid-template-columns: 1fr !important;
-    }
-
-    .holy-symbols-list {
-        gap: 0.4rem;
-
-        > li {
-            width: 6rem;
-            height: 6rem;
-        }
-    }
+    max-width: 100%;
 }
 </style>

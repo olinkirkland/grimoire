@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Pact.title`) }}</h3>
                 <p v-html="t(`Step.Pact.description`)"></p>
-                <div class="gifts-obligations">
+                <div class="gifts-obligations grid grid-cols-2 gap-4 mt-4 max-md:grid-cols-1">
                     <Card class="gifts">
                         <p v-html="t('Step.Pact.gifts')"></p>
                     </Card>
@@ -13,7 +13,7 @@
                         <p v-html="t('Step.Pact.obligations')"></p>
                     </Card>
                 </div>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Pact.growth') }}
@@ -37,8 +37,8 @@
             >
                 <p v-html="t('Step.Pact.Name.instructions')"></p>
             </NamePicker>
-            <div class="trappings">
-                <div>
+            <div class="trappings w-full grid grid-cols-3 gap-4 py-4 max-md:grid-cols-1">
+                <div class="w-full flex-col gap-4">
                     <p v-html="t('Step.Pact.Communication.instructions')"></p>
                     <InputGroup
                         v-model="adventurer.talentsData[Step.PACT].patron.communication"
@@ -46,7 +46,7 @@
                     >
                     </InputGroup>
                 </div>
-                <div>
+                <div class="w-full flex-col gap-4">
                     <p v-html="t('Step.Pact.Color.instructions')"></p>
                     <InputGroup
                         v-model="adventurer.talentsData[Step.PACT].patron.color"
@@ -54,7 +54,7 @@
                     >
                     </InputGroup>
                 </div>
-                <div>
+                <div class="w-full flex-col gap-4">
                     <p v-html="t('Step.Pact.Followers.instructions')"></p>
                     <ButtonBar class="followers" full-width>
                         <!-- Many, Some, Just me -->
@@ -87,7 +87,7 @@
             >
                 {{ t('Step.Pact.Details.label') }}
             </TextAreaGroup>
-            <div class="crucibles">
+            <div class="crucibles w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     :title="t('Step.Pact.Patron-creation.Crucibles.Nature.label')"
                     :items="patronTrappingsData.nature"
@@ -128,52 +128,14 @@ const props = defineProps({
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
-.gifts-obligations {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-top: 1rem;
+.trappings > div {
+    display: flex;
 }
 
-.crucibles {
+.crucibles > * {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    > * {
-        width: 100%;
-    }
-}
-
-.trappings {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    padding: 1rem 0;
-    > div {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .gifts-obligations {
-        grid-template-columns: 1fr;
-    }
-
-    .trappings {
-        grid-template-columns: 1fr;
-    }
-
-    .crucibles {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

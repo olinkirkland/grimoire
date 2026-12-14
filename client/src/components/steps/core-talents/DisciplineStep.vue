@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Discipline.title`) }}</h3>
                 <p v-html="t(`Step.Discipline.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Discipline.growth') }}
@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card class="martial-arts-style">
             <p v-html="t(`Step.Discipline.Martial-arts-style.instructions`)"></p>
-            <div class="inputs-and-crucibles">
+            <div class="inputs-and-crucibles grid grid-cols-3 w-full gap-4">
                 <InputGroup
                     :placeholder="t('Step.Discipline.Martial-arts-style.Concepts.placeholder')"
                     v-model="adventurer.talentsData[Step.DISCIPLINE].martialArtsStyle.concepts"
@@ -87,20 +87,15 @@ const props = defineProps({
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
 .inputs-and-crucibles {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(3, 1fr);
     > .input-group {
         // Span whole grid
         grid-column: 1 / -1;
     }
 
-    gap: 1rem;
     > * {
         width: 100%;
     }

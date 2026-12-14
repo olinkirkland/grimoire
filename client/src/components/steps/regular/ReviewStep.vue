@@ -12,14 +12,14 @@
                     @click="onClickChangeColor(color.value)"
                     :pressed="color.value === props.adventurer.options.color"
                 >
-                    <div class="color-box" :style="{ backgroundColor: color.value }"></div>
+                    <div class="color-box w-5 h-5" :style="{ backgroundColor: color.value }"></div>
                     <span class="hide-on-mobile"> {{ t(`Color.${color.name}`) }}</span>
                 </Button>
             </ButtonBar>
 
             <div class="flex wrap full-width">
                 <!-- Export -->
-                <div class="share">
+                <div class="share gap-4 max-md:w-full max-md:flex-col">
                     <Button @click="onClickOpenSheet" :disabled="!adventurer.path">
                         <i class="fas fa-file-lines"></i>
                         {{ $t('Step.Review.Open-sheet.label') }}
@@ -31,10 +31,7 @@
                     <Button @click="onClickCopyURI" :disabled="showCopyNotification">
                         <i
                             class="fas"
-                            :class="{
-                                'fa-check': showCopyNotification,
-                                'fa-copy': !showCopyNotification
-                            }"
+                            :class="{ 'fa-check': showCopyNotification, 'fa-copy': !showCopyNotification }"
                         ></i>
                         {{ $t(showCopyNotification ? 'Step.Review.copied' : 'Step.Review.Share.label') }}
                     </Button>
@@ -44,7 +41,13 @@
                         {{ $t(isShortening ? 'Step.Review.Short-URL.loading' : 'Step.Review.Short-URL.label') }}
                     </Button>
                     <template v-else>
-                        <input class="short-url" type="text" readonly :value="shortURL" @focus="selectInput" />
+                        <input
+                            class="short-url min-w-0 px-3"
+                            type="text"
+                            readonly
+                            :value="shortURL"
+                            @focus="selectInput"
+                        />
                         <Button @click="onClickCopyShortURL" :disabled="showShortCopyNotification">
                             <i class="fas" :class="showShortCopyNotification ? 'fa-check' : 'fa-copy'"></i>
                             {{ $t(showShortCopyNotification ? 'Step.Review.copied' : 'Step.Review.Short-URL.copy') }}
@@ -53,8 +56,12 @@
                 </div>
             </div>
 
-            <Card class="preview-card" v-if="adventurer.path">
-                <div ref="previewFrame" class="preview" :style="{ height: previewHeight }">
+            <Card class="preview-card h-fit" v-if="adventurer.path">
+                <div
+                    ref="previewFrame"
+                    class="preview relative w-full overflow-hidden"
+                    :style="{ height: previewHeight }"
+                >
                     <CharacterSheet
                         class="preview__sheet"
                         :style="{ transform: `scale(${previewScale})` }"
@@ -242,8 +249,6 @@ async function onClickCopyShortURL() {
 <style scoped lang="scss">
 .preview-card {
     display: flex;
-    width: 100%;
-    height: fit-content;
     flex-direction: column;
     align-items: center;
     padding: 0;
@@ -251,10 +256,11 @@ async function onClickCopyShortURL() {
     box-shadow: var(--shadow-sm);
 }
 
+.share {
+    display: flex;
+}
+
 .preview {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
     pointer-events: none;
     user-select: none;
 }
@@ -267,14 +273,7 @@ async function onClickCopyShortURL() {
     transform-origin: top left;
 }
 
-.share {
-    display: flex;
-    gap: 1rem;
-}
-
 .short-url {
-    min-width: 0;
-    padding: 0 0.8rem;
     border: 1px solid var(--surface-border);
     border-radius: 0.4rem;
     background: transparent;
@@ -282,21 +281,15 @@ async function onClickCopyShortURL() {
 }
 
 .color-box {
-    width: 1.2rem;
-    height: 1.2rem;
     border-radius: 100%;
     border: 1px solid var(--surface-border);
 }
 
 @media (max-width: 768px) {
-    .share {
+    .share > * {
         width: 100%;
-        flex-direction: column;
-        > * {
-            width: 100%;
-            :deep(.btn__content) {
-                justify-content: center;
-            }
+        :deep(.btn__content) {
+            justify-content: center;
         }
     }
 }

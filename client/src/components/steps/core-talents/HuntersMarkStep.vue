@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Hunters-mark.title`) }}</h3>
                 <p v-html="t(`Step.Hunters-mark.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Hunters-mark.growth') }}
@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card class="favorite-traps">
             <p v-html="t('Step.Hunters-mark.Traps.instructions')"></p>
-            <div class="favorite-traps-inputs">
+            <div class="favorite-traps-inputs grid grid-cols-2 gap-4 w-full max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.HUNTERS_MARK].traps[0]"
                     :placeholder="t('Step.Hunters-mark.Traps.placeholder-1')"
@@ -91,30 +91,6 @@ function generateRandomTrap() {
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
-}
-
-.favorite-traps {
-    display: flex;
-    flex-direction: column;
-}
-
-.favorite-traps-inputs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    width: 100%;
-}
-
-@media (max-width: 768px) {
-    .favorite-traps {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .favorite-traps-inputs {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

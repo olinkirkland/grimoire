@@ -9,14 +9,14 @@
             </p>
         </Card>
         <Card class="stat">
-            <ul class="stat-list">
+            <ul class="stat-list w-full grid grid-cols-2 gap-4 max-md:grid-cols-1 max-md:gap-0">
                 <li v-for="(statKey, index) in Object.keys(adventurer.stats)" :key="index">
                     <Card class="stat-card">
                         <Button @click="onClickChangeStat(statKey, -1)" :disabled="getStatValue(statKey) <= 1">
                             <i class="fas fa-minus"></i>
                         </Button>
 
-                        <div>
+                        <div class="flex-col">
                             <h2>{{ getStatValue(statKey) }}</h2>
                             <p>{{ getStatName(statKey) }}</p>
                             <p>{{ getStatDescription(statKey) }}</p>
@@ -99,16 +99,7 @@ function onClickChangeStat(statKey: string, change: number) {
 </script>
 
 <style scoped lang="scss">
-.card.stat {
-    width: 100%;
-}
-
 ul.stat-list {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-
     > li .card {
         display: flex;
         flex-direction: row;
@@ -118,7 +109,6 @@ ul.stat-list {
 
         > div {
             display: flex;
-            flex-direction: column;
             text-align: center;
             > h2 {
                 font-size: 4rem;
@@ -142,9 +132,6 @@ ul.stat-list {
     }
 
     ul.stat-list {
-        grid-template-columns: 1fr;
-        gap: 0;
-
         > li .card {
             border: none;
             background-color: none;
