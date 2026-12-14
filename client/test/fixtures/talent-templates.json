@@ -5,7 +5,7 @@
         "spellCrucibles": {
             "style": "",
             "essence": "",
-            "focus": ""
+            "form": ""
         },
         "builder": {
             "theorem": "",
@@ -28,7 +28,7 @@
         "spellCrucibles": {
             "style": "",
             "essence": "",
-            "focus": ""
+            "form": ""
         },
         "builder": {
             "theorem": "",
@@ -221,7 +221,7 @@
         "patron": {
             "name": "",
             "communication": "",
-            "followerSize": "some",
+            "followers": "some",
             "details": "",
             "color": "",
             "patronCrucibles": {
@@ -290,7 +290,7 @@
         "spellCrucibles": {
             "style": "",
             "essence": "",
-            "focus": ""
+            "form": ""
         },
         "builder": {
             "theorem": "",

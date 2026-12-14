@@ -35,9 +35,9 @@ describe('v0 -> v1 migration', () => {
     it('fills talentsData defaults for talents and the core talent without overriding values', () => {
         const migrated = migrate(partial);
         expect(migrated.talentsData.familiar).toEqual({ name: 'Moss', description: '' });
-        expect(migrated.talentsData.spellcraft?.theorems).toEqual(['fire']);
+        expect(migrated.talentsData.spellcraft?.theorems).toEqual([{ name: 'fire', magicSchool: '' }]);
         expect(migrated.talentsData.spellcraft?.builder).toEqual({ theorem: 'x', magicSchool: '' });
-        expect(migrated.talentsData.spellcraft?.spellCrucibles).toEqual({ style: '', essence: '', focus: '' });
+        expect(migrated.talentsData.spellcraft?.spellCrucibles).toEqual({ style: '', essence: '', form: '' });
     });
 
     it('fills the core talent of the path even if it is not listed', () => {
@@ -51,13 +51,73 @@ describe('v0 -> v1 migration', () => {
         expect(migrated.talentsData.spellcraft).toEqual(wizard.talentsData.spellcraft);
         const v0 = migrate({ ...partial, talents: ['spellcraft', 'familiar'] });
         expect(v0.talents).toEqual(['familiar']);
-        expect(v0.talentsData.spellcraft?.theorems).toEqual(['fire']);
+        expect(v0.talentsData.spellcraft?.theorems).toEqual([{ name: 'fire', magicSchool: '' }]);
     });
 
     it('does not mutate its input', () => {
         const copy = structuredClone(partial);
         migrate(copy);
         expect(copy).toEqual(partial);
+    });
+});
+
+describe('v1 -> v2 migration', () => {
+    const v1 = (talentsData: Record<string, unknown>) => ({
+        ...structuredClone(fresh),
+        schemaVersion: 1,
+        talentsData
+    });
+    const pact = (patron: Record<string, unknown>) => ({ pact: { patron } });
+
+    it('keeps a chosen followers value over a stale followerSize', () => {
+        const migrated = migrate(v1(pact({ name: 'X', followers: 'many', followerSize: 'some' })));
+        expect(migrated.schemaVersion).toBe(2);
+        expect(migrated.talentsData.pact?.patron).toEqual({ name: 'X', followers: 'many' });
+    });
+
+    it('moves followerSize to followers when followers is missing', () => {
+        const migrated = migrate(v1(pact({ followerSize: 'just-me' })));
+        expect(migrated.talentsData.pact?.patron).toEqual({ followers: 'just-me' });
+    });
+
+    it('renames spellCrucibles focus to form for all three talents', () => {
+        const crucibles = { style: 's', essence: 'e', focus: 'door' };
+        const data = Object.fromEntries(
+            ['spellcraft', 'arcane-training', 'alchemist'].map((id) => [id, { spellCrucibles: { ...crucibles } }])
+        );
+        const migrated = migrate(v1(data));
+        for (const id of Object.keys(data)) {
+            expect(migrated.talentsData[id as keyof typeof migrated.talentsData]).toEqual({
+                spellCrucibles: { style: 's', essence: 'e', form: 'door' }
+            });
+        }
+        const both = migrate(v1({ spellcraft: { spellCrucibles: { focus: 'old', form: 'new' } } }));
+        expect(both.talentsData.spellcraft?.spellCrucibles).toEqual({ form: 'new' });
+    });
+
+    it('turns string theorems into objects and keeps object theorems', () => {
+        const object = { name: 'b', magicSchool: 'fire' };
+        const migrated = migrate(v1({ spellcraft: { theorems: ['a', object] } }));
+        expect(migrated.talentsData.spellcraft?.theorems).toEqual([{ name: 'a', magicSchool: '' }, object]);
+    });
+
+    it('does not throw on oddly shaped talents', () => {
+        const odd = v1({ pact: 'x', spellcraft: { spellCrucibles: 5, theorems: 'no' }, alchemist: null });
+        expect(() => migrate(odd)).not.toThrow();
+    });
+
+    it('takes a v0 save all the way to v2', () => {
+        const v0 = { ...structuredClone(partial), talentsData: { pact: { patron: { followerSize: 'many' } } } };
+        const migrated = migrate({ ...v0, talents: [], path: 'warlock' });
+        expect(migrated.schemaVersion).toBe(2);
+        expect(migrated.talentsData.pact?.patron.followers).toBe('many');
+        expect('followerSize' in (migrated.talentsData.pact?.patron ?? {})).toBe(false);
+    });
+
+    it('passes a v2 save through unchanged', () => {
+        const v2 = JSON.parse(JSON.stringify(migrate(wizard)));
+        expect(migrate(v2)).toEqual(v2);
+        expect(validate(v2)).toEqual({ ok: true });
     });
 });
 

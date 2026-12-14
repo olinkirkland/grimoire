@@ -7,7 +7,7 @@ const emptyDomain = (): D.Domain => ({ name: '', description: '', tenets: '', ma
 
 /** Shared defaults of spellcraft, arcane training and alchemist. */
 export const theoremBuilderDefaults = (): D.TheoremBuilderData => ({
-    spellCrucibles: { style: '', essence: '', focus: '' },
+    spellCrucibles: { style: '', essence: '', form: '' },
     builder: { theorem: '', magicSchool: '' },
     theorems: []
 });
@@ -110,7 +110,7 @@ export const CORE_TALENTS = {
             patron: {
                 name: '',
                 communication: '',
-                followerSize: 'some',
+                followers: 'some',
                 details: '',
                 color: '',
                 patronCrucibles: { nature: '', desires: '' }
