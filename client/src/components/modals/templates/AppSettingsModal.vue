@@ -6,17 +6,21 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="settings">
+            <div class="settings flex flex-col items-center! max-w-256 w-256 gap-6.5! max-md:max-w-full">
                 <!-- Language -->
-                <ul class="language-list" v-if="languages.length > 1">
+                <ul
+                    class="language-list flex gap-4 items-stretch! max-w-full overflow-x-auto overflow-y-hidden"
+                    v-if="languages.length > 1"
+                >
                     <li
                         v-for="l in languages"
                         :key="l"
+                        class="flex flex-col items-center! justify-center! gap-0!"
                         :class="{ selected: l === useI18n().locale.value }"
                         @click="changeLanguage(l)"
                     >
-                        <img :src="`assets/flags/${l}.png`" :alt="l" />
-                        <span>{{ t(`Language.${l}`) }}</span>
+                        <img class="w-32" :src="`assets/flags/${l}.png`" :alt="l" />
+                        <span class="relative -top-3 w-full">{{ t(`Language.${l}`) }}</span>
                     </li>
                 </ul>
                 <!-- Tracking -->
@@ -111,18 +115,7 @@ function onClickClearStorage() {
 </script>
 
 <style scoped lang="scss">
-.settings {
-    display: flex;
-    align-items: center;
-    max-width: 64rem;
-    width: 64rem;
-    flex-direction: column;
-    gap: 1.6rem;
-}
-
 .card {
-    width: 100%;
-    display: flex;
     flex-direction: row;
     gap: 2rem;
     justify-content: space-between;
@@ -133,42 +126,20 @@ function onClickClearStorage() {
 }
 
 ul.language-list {
-    display: flex;
-    gap: 1rem;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-
     > li {
         cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
         opacity: 0.5;
         &.selected {
             opacity: 1;
         }
 
-        img {
-            width: 8rem;
-        }
-
         span {
-            position: relative;
-            top: -0.8rem;
-            width: 100%;
             text-align: center;
         }
     }
 }
 
 @media (max-width: 768px) {
-    .settings {
-        flex-direction: column;
-        max-width: 100%;
-    }
-
     .card {
         flex-direction: column;
         gap: 1rem;

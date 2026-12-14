@@ -1,8 +1,14 @@
 <template>
-    <ul class="carousel" ref="carousel" :class="{ 'flow-mode': isFlowMode }" @scroll="updateCurrentIndex">
+    <ul
+        class="carousel max-w-full overflow-x-auto overflow-y-hidden flex items-center!"
+        ref="carousel"
+        :class="isFlowMode ? 'flow-mode p-16 gap-0!' : 'p-8 gap-4'"
+        @scroll="updateCurrentIndex"
+    >
         <li
             v-for="(child, index) in slotChildren"
             :key="index"
+            class="h-full"
             :style="getStyleByDeltaToIndex((index as number) - currentIndex)"
         >
             <component :is="child" />
@@ -108,37 +114,25 @@ function getStyleByDeltaToIndex(delta: number): string {
 
 <style scoped lang="scss">
 ul.carousel {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    display: flex;
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
     scroll-snap-align: start;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
-    align-items: center;
-    padding: 2rem;
 
     > * {
         scroll-snap-align: center;
     }
 
     li {
-        height: 100%;
         transition: all 0.2s ease-in-out;
     }
 }
 
 ul.carousel:not(.flow-mode) {
-    gap: 1rem;
     > li {
         transform: scale(1) rotate(0deg) translateY(0rem) !important;
         filter: unset !important;
     }
-}
-
-ul.carousel.flow-mode {
-    padding: 4rem;
 }
 </style>

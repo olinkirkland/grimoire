@@ -1,9 +1,16 @@
 <template>
-    <div ref="tooltip" class="tooltip" :style="{ left: x, top: y }" :class="`tooltip--${position}`">
-        <div class="tooltip__content">
+    <div
+        ref="tooltip"
+        class="tooltip relative w-max flex flex-col items-stretch! gap-0! overflow-hidden"
+        :style="{ left: x, top: y }"
+        :class="`tooltip--${position}`"
+    >
+        <div
+            class="tooltip__content flex flex-col items-stretch! gap-0! w-max py-3 px-5 flex-1 max-w-full overflow-x-hidden overflow-y-auto"
+        >
             <slot name="content"></slot>
         </div>
-        <div class="tooltip__background"></div>
+        <div class="tooltip__background absolute -z-1 top-0 left-0 w-full h-full"></div>
     </div>
 </template>
 
@@ -69,12 +76,7 @@ const y = computed(() => {
 
 <style lang="scss" scoped>
 .tooltip {
-    position: relative;
-    width: max-content;
-    display: flex;
-    flex-direction: column;
     color: var(--surface);
-    overflow: hidden;
     box-shadow: var(--shadow-sm);
     border-radius: 5px;
 
@@ -83,25 +85,8 @@ const y = computed(() => {
     }
 
     .tooltip__background {
-        position: absolute;
         background-color: rgba(0, 0, 0, 0.8);
-        z-index: -1;
         opacity: 0.9;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    .tooltip__content {
-        display: flex;
-        flex-direction: column;
-        width: max-content;
-        padding: 0.8rem 1.2rem;
-        flex: 1;
-        max-width: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
     }
 }
 

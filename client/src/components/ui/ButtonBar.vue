@@ -1,5 +1,5 @@
 <template>
-    <div class="button-bar" :class="{ 'full-width': fullWidth }">
+    <div class="button-bar flex items-stretch! gap-0!" :class="{ 'full-width w-full': fullWidth }">
         <slot></slot>
     </div>
 </template>
@@ -15,8 +15,6 @@ const props = defineProps({
 
 <style scoped lang="scss">
 .button-bar {
-    display: flex;
-
     :deep(button > .btn__content) {
         border-radius: 0;
     }
@@ -47,7 +45,6 @@ const props = defineProps({
 }
 
 .button-bar.full-width {
-    width: 100%;
     :deep(button) {
         flex: 1;
         > .btn__content {

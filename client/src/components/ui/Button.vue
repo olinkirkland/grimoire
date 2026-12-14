@@ -14,8 +14,8 @@
         }"
         :disabled="disabled"
     >
-        <div class="btn__shadow"></div>
-        <div class="btn__content"><slot></slot></div>
+        <div class="btn__shadow absolute w-full h-full"></div>
+        <div class="btn__content relative -top-1 flex gap-4 items-center! px-5"><slot></slot></div>
     </button>
 </template>
 
@@ -47,13 +47,7 @@ button {
 }
 
 .btn__content {
-    position: relative;
-    top: -0.2rem;
-    display: flex;
-    gap: 1rem;
-    align-items: center;
     height: 3.2rem;
-    padding: 0 1.2rem;
     border-radius: 5px;
     background-color: var(--background);
     border: 1px solid var(--surface-border);
@@ -70,9 +64,6 @@ button.pressed > .btn__content,
 }
 
 .btn__shadow {
-    position: absolute;
-    width: 100%;
-    height: 100%;
     border-radius: 5px;
     background-color: var(--surface-border);
 }

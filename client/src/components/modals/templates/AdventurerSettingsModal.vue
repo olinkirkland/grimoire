@@ -6,7 +6,7 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="settings">
+            <div class="settings flex flex-col gap-4 items-stretch!">
                 <Card>
                     <div>
                         <h3>{{ t('Modals.Adventurer-settings.Delete.title') }}</h3>
@@ -92,8 +92,6 @@ function onClickDelete() {
 
 <style scoped lang="scss">
 .card {
-    width: 100%;
-    display: flex;
     max-width: 64rem;
     flex-direction: row;
     gap: 2rem;
@@ -102,12 +100,6 @@ function onClickDelete() {
     h3 {
         font-weight: bold;
     }
-}
-
-.settings {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
 }
 
 @media (max-width: 768px) {

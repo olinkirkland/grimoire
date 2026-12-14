@@ -1,5 +1,5 @@
 <template>
-    <div class="tooltip-container">
+    <div class="tooltip-container absolute w-full top-0 flex flex-col items-stretch! gap-0! z-99">
         <Transition :name="`tooltip-transition--${currentTooltipConfig?.position || 'bottom'}`">
             <component :is="currentTooltip" v-bind="currentTooltipConfig" ref="tooltipRef" />
         </Transition>
@@ -51,18 +51,11 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .tooltip-container {
-    position: absolute;
-    width: 100%;
-
     height: 100vh; // Works everywhere, but buggy on mobile Safari (includes address bar)
     height: 100dvh; // Modern fix, uses the dynamic viewport height. Works properly with iOS Safari and all modern browsers
     min-height: -webkit-fill-available; // Fallback for iOS Safari
 
     -webkit-overflow-scrolling: touch;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    z-index: 99;
     pointer-events: none;
 }
 

@@ -6,9 +6,9 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="info">
-                <div class="info__content" v-html="props.message"></div>
-                <div class="choices">
+            <div class="info flex max-w-128 flex-col gap-6.5! justify-between! h-full items-stretch!">
+                <div class="info__content flex flex-col gap-5! items-stretch!" v-html="props.message"></div>
+                <div class="choices flex gap-4 justify-end! items-stretch! max-md:flex-col">
                     <Button class="btn" @click="ModalController.close()">
                         <span>{{ props.confirmText || t('Modals.Confirm.Controls.confirm') }}</span>
                     </Button>
@@ -33,38 +33,11 @@ const props = defineProps<{
 </script>
 
 <style scoped lang="scss">
-.info {
-    display: flex;
-    max-width: 32rem;
-    flex-direction: column;
-    gap: 1.6rem;
-    justify-content: space-between;
-    height: 100%;
-
-    > .info__content {
-        display: flex;
-        flex-direction: column;
-        gap: 1.2rem;
-    }
-}
-
-.choices {
-    display: flex;
-    gap: 1rem;
-    justify-content: flex-end;
-}
-
 .modal-style--danger :deep(.modal__header) {
     background-color: var(--danger-light);
 }
 
 .modal-style--success :deep(.modal__header) {
     background-color: var(--primary-light);
-}
-
-@media (max-width: 768px) {
-    .choices {
-        flex-direction: column;
-    }
 }
 </style>

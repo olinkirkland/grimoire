@@ -1,7 +1,7 @@
 <template>
-    <div class="modal__header">
+    <div class="modal__header relative flex items-center! h-16 px-6.5 pr-1.5 w-full gap-6.5!">
         <slot></slot>
-        <Button icon class="close" :class="closeButton ? '' : 'close--hidden'" @click="onClickClose">
+        <Button icon class="close ml-auto" :class="closeButton ? '' : 'close--hidden'" @click="onClickClose">
             <i class="fas fa-times"></i>
         </Button>
     </div>
@@ -22,20 +22,8 @@ function onClickClose() {
 
 <style lang="scss" scoped>
 .modal__header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 4rem;
-    padding: 0 1.6rem;
-    padding-right: 0.4rem;
-    width: 100%;
-    gap: 1.6rem;
     background-color: var(--overlay);
     border-bottom: 1px solid var(--surface-border);
-
-    .close {
-        margin-left: auto;
-    }
 }
 
 .close--hidden {

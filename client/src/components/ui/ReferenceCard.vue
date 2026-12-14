@@ -1,5 +1,8 @@
 <template>
-    <Card class="card--reference" :class="{ 'floating-reference-tip': props.floatingReferenceTip }">
+    <Card
+        class="card--reference relative justify-between!"
+        :class="{ 'floating-reference-tip': props.floatingReferenceTip }"
+    >
         <slot></slot>
         <ReferenceTip :page="page" />
     </Card>
@@ -20,11 +23,8 @@ const props = defineProps({
 
 <style lang="scss" scoped>
 .card {
-    position: relative;
-    width: 100%;
     flex-direction: row;
     gap: 1.2rem;
-    justify-content: space-between;
 }
 
 .floating-reference-tip > .reference-tip {

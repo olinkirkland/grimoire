@@ -1,20 +1,25 @@
 <template>
     <Card class="name-picker">
         <slot></slot>
-        <ul class="names-list">
+        <ul class="names-list w-full gap-4 mb-1.5">
             <li
                 v-for="(nameTableKey, index) in Object.keys(nameTables)"
                 :key="index"
+                class="flex items-center! gap-2!"
                 @click="toggleNameTable(nameTableKey)"
             >
                 <i :class="activeNameTables.includes(nameTableKey) ? 'fas fa-check-square' : 'far fa-square'"></i>
                 <span v-html="nameCategoryLabelFunction(nameTableKey)"></span>
             </li>
         </ul>
-        <ul class="custom-names-list" v-if="Object.keys(useCustomNameTablesStore().customNameTables).length > 0">
+        <ul
+            class="custom-names-list w-full flex flex-wrap gap-4 pt-5 mb-1.5"
+            v-if="Object.keys(useCustomNameTablesStore().customNameTables).length > 0"
+        >
             <li
                 v-for="(nameTableKey, index) in Object.keys(useCustomNameTablesStore().customNameTables)"
                 :key="index"
+                class="flex items-center! gap-2!"
                 @click="toggleNameTable(nameTableKey)"
             >
                 <i :class="activeNameTables.includes(nameTableKey) ? 'fas fa-check-square' : 'far fa-square'"></i>
@@ -164,30 +169,16 @@ function onClickManageCustomNameTables() {
 
 <style scoped lang="scss">
 .card {
-    width: 100%;
-
     > ul.names-list {
-        width: 100%;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-        gap: 1rem;
-        margin-bottom: 0.4rem;
     }
 
     > ul.custom-names-list {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
         border-top: 1px dashed var(--surface-border);
-        padding-top: 1.2rem;
-        margin-bottom: 0.4rem;
     }
 
     > ul > li {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
         cursor: pointer;
 
         > * {

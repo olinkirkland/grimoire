@@ -1,5 +1,5 @@
 <template>
-    <div class="combo-box">
+    <div class="combo-box w-full relative flex flex-col items-stretch! gap-0!">
         <InputGroup
             ref="inputGroupRef"
             v-bind="attrs"
@@ -73,13 +73,6 @@ function onClickClear() {
 </script>
 
 <style scoped lang="scss">
-.combo-box {
-    width: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-}
-
 button.clear-button {
     position: absolute;
     right: 0;
