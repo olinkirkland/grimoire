@@ -73,7 +73,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Transcribe each talent's condensed wording from the official sheet PNGs in `client/public/assets/sheets/` (user confirmed copying the official sheet under CC-BY).
   - `TalentEntry` prints the short wording at a readable size; talents with no sheet wording fall back to the full rules text.
   - Done: the Wizard sheet fits one page with talent text noticeably larger than ~6.75pt.
-- [~] #17 **Dynamic sheet for all 15 paths** (L) _(in progress: `feat/sheet-all-paths`)_ — `client/src/components/sheet/**`, `client/src/talents/types.ts` + registry entries (`tracker` field), remove `client/src/components/sheet/trackers.ts`, tests. _Depends on #16 (shares sheet files)._
+- [x] #17 **Dynamic sheet for all 15 paths** (L) — `client/src/components/sheet/**`, `client/src/talents/types.ts` + registry entries (`tracker` field), remove `client/src/components/sheet/trackers.ts`, tests. _Depends on #16 (shares sheet files)._
   - Path panels and trackers for every path, driven by the registry; trackers move from `trackers.ts` into each talent's `tracker` field.
   - Page-overflow rules: long characters flow onto a second landscape page cleanly, nothing cut off.
   - Done: `/dev/sheet/<id>` renders a fixture for each of the 15 paths; user compares with the PNG sheets.
