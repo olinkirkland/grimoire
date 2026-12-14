@@ -1,0 +1,82 @@
+{
+    "schemaVersion": 2,
+    "id": "50000007-0000-4000-8000-000000000007",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#7a5a1e",
+        "font": "Open Sans"
+    },
+    "name": "Brother Kaito",
+    "playerName": "Rin",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "monk",
+    "talents": ["primordial-forces", "tether"],
+    "talentsData": {
+        "discipline": {
+            "martialArtsStyle": {
+                "concepts": "Flowing water",
+                "stances": "Crane",
+                "weapons": "Staff"
+            },
+            "martialArtsCrucibles": {
+                "concepts": "",
+                "stances": "",
+                "weapons": ""
+            }
+        },
+        "primordial-forces": {
+            "takenAgain": true,
+            "forces": ["water", "air"]
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 3,
+        "wits": 2,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

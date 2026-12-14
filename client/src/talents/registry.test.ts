@@ -4,12 +4,14 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@/i18n/locale', () => ({ t: (key: string) => `[${key}]` }));
 
 import talentsJson from '@/assets/data/talents.json';
+import translations from '@/i18n/locales/en/translations.json';
 import { Path } from '@/path';
 import { CoreTalentsByPath, Step, StepDefinitions, StepType } from '@/step';
 import { getTalentTemplate, isTalentInPath } from '@/utils/adventurer-util';
 import oldTemplates from '../../test/fixtures/talent-templates.json';
 import { CORE_TALENTS } from './core-talents';
 import { PATH_TALENTS } from './path-talents';
+import type { TrackerSpec } from './types';
 import { ANY_PATH, CORE_TALENT_BY_PATH, getTalentSpec, Talent, TALENT_IDS, TALENTS, toConstantName } from '.';
 
 describe('talent registry', () => {
@@ -137,5 +139,109 @@ describe('step definitions', () => {
             const module = await step();
             expect(module.default, id).toBeTruthy();
         }
+    });
+});
+
+describe('talent trackers', () => {
+    function describeTracker(tracker: TrackerSpec) {
+        const extra = tracker.extra ? `+${tracker.extra}` : '';
+        return `${tracker.label}:${tracker.shape}:${tracker.boxes}${extra}${tracker.pool ? ':pool' : ''}`;
+    }
+
+    it('gives every talent with a sheet tracker the boxes its official sheet prints', () => {
+        const trackers = Object.fromEntries(
+            TALENT_IDS.flatMap((id) => {
+                const tracker = getTalentSpec(id)?.tracker;
+                return tracker ? [[id, tracker.map(describeTracker)]] : [];
+            })
+        );
+        expect(trackers).toEqual({
+            bardsong: ['bardsongs:square:3+2', 'melodies:square:3+2'],
+            frenzy: ['frenzy:square:1+2'],
+            'channel-divinity': ['major:square:1:pool', 'minor:square:1:pool', 'minor:square:1:pool'],
+            'wild-shape': ['wild-shape:square:1:pool'],
+            discipline: ['flow:square:4+3', 'interrupt:square:1', 'interrupt:square:0+1', 'interrupt:square:0+1'],
+            oathsworn: ['smite:diamond:3+3'],
+            'hunters-mark': ['weakness:square:2+3'],
+            expertise: ['contingency:square:1:pool'],
+            pact: ['patience:square:1:pool', 'gifts:square:2:pool'],
+            spellcraft: ['spells:square:4+3', 'potent-spells:square:2+3'],
+            'awakened-mind': ['power-points:square:8+6'],
+            ingenuity: ['push:square:1'],
+            'bardic-lore': ['story:circle:1'],
+            'forked-tongue': ['push:square:1'],
+            influence: ['influence:square:2'],
+            wordplay: ['goad:square:1'],
+            fearsome: ['push:square:1'],
+            'flesh-wounds': ['wounds:square:5'],
+            mighty: ['push:square:1'],
+            warsongs: ['warsongs:square:2'],
+            blessed: ['used:square:1'],
+            'iron-will': ['iron-will:square:1:pool'],
+            sermons: ['push:square:1', 'ritual:square:1'],
+            awaken: ['awakened:square:1:pool', 'ritual-short:square:1'],
+            herbalism: ['herb-1:square:2', 'herb-2:square:2'],
+            'primordial-bonds': ['air:square:1+1', 'earth:square:1+1', 'fire:square:1+1', 'water:square:1+1'],
+            windcaller: ['push:square:1'],
+            'arcane-training': ['spells:square:3', 'potent:square:1'],
+            bulwark: ['bulwark:square:1:pool'],
+            control: ['push:square:1'],
+            'got-your-back': ['push:square:1'],
+            'measured-tones': ['push:square:1'],
+            tactician: ['push:square:1'],
+            'primordial-forces': [
+                'air-short:square:0+1',
+                'earth-short:square:0+1',
+                'fire-short:square:0+1',
+                'water-short:square:0+1'
+            ],
+            tether: ['tether:square:1', 'push:square:1'],
+            aegis: ['push:square:1'],
+            authority: ['push:square:1'],
+            challenge: ['push:square:1'],
+            'divine-blessing': ['domain:square:1:pool'],
+            'scout-ahead': ['story:circle:1'],
+            'seasoned-hunter': ['look-out:square:1'],
+            sharpshooter: ['push:square:1'],
+            'according-to-plan': ['story:circle:1'],
+            lurker: ['push:square:1'],
+            opportunist: ['push:square:1'],
+            poisoner: ['poisons:square:1:pool'],
+            weasel: ['push:square:1'],
+            spelleater: ['spelleater:square:1:pool', 'essence:square:2'],
+            wisps: ['sacrificed:square:2'],
+            'eldritch-weaponry': ['push:square:1'],
+            'knowing-gaze': ['push:square:1'],
+            wayfarer: ['push:square:1'],
+            alchemist: ['potions:square:1:pool'],
+            familiar: ['push:square:1'],
+            'mastered-theorem': ['potent:square:1'],
+            'prepared-spell': ['story:circle:1'],
+            anchorshot: ['anchor:square:1:pool'],
+            'double-barreled-blunderbuss': [
+                'blast-core:square:1',
+                'drill-shot:square:1',
+                'inferno-shot:square:1',
+                'scatter-shot:square:1',
+                'shrapnel-burst:square:1',
+                'tangler-shot:square:1'
+            ],
+            grenades: ['grenades:square:1:pool'],
+            steamhammer: ['steam:square:1:pool'],
+            swiftwing: ['wing:square:1:pool'],
+            'disturbed-mind': ['vex:square:1'],
+            'mind-seed': ['interrupt:square:1'],
+            reader: ['story:circle:1']
+        });
+    });
+
+    it('labels every tracker with a Sheet.Trackers string and prints at least one box', () => {
+        const labels = translations.Sheet.Trackers as Record<string, string>;
+        for (const id of TALENT_IDS)
+            for (const tracker of getTalentSpec(id)?.tracker ?? []) {
+                expect(labels[tracker.label], `${id} ${tracker.label}`).toBeTypeOf('string');
+                expect(tracker.boxes + (tracker.extra ?? 0), id).toBeGreaterThan(0);
+                expect(Number.isInteger(tracker.boxes) && tracker.boxes >= 0, id).toBe(true);
+            }
     });
 });

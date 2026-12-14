@@ -1,0 +1,71 @@
+{
+    "schemaVersion": 2,
+    "id": "50000000-0000-4000-8000-000000000000",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#5b6e3a",
+        "font": "Open Sans"
+    },
+    "name": "Wren Hollowell",
+    "playerName": "Mika",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "adventurer",
+    "talents": ["keen-senses", "healer", "lurker"],
+    "talentsData": {
+        "custom": {
+            "name": "Lucky Break",
+            "description": "Once per session, when a roll comes up grim, I can turn one die to a 6 as fate nudges things my way. Something always goes wrong later.",
+            "growth": "3 levels/+1 use per session"
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 3,
+        "wits": 1,
+        "presence": 2
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

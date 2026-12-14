@@ -1,0 +1,93 @@
+{
+    "schemaVersion": 2,
+    "id": "50000004-0000-4000-8000-000000000004",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#3a4f7a",
+        "font": "Open Sans"
+    },
+    "name": "Sister Odile",
+    "playerName": "Cass",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "cleric",
+    "talents": ["iron-will", "sermons"],
+    "talentsData": {
+        "channel-divinity": {
+            "god": {
+                "name": "Aurel",
+                "epithet": "the Dawnfather"
+            },
+            "holySymbol": "Golden sunburst",
+            "domains": [
+                {
+                    "name": "Light",
+                    "description": "Revealing truth and banishing darkness",
+                    "tenets": "",
+                    "magic": ""
+                },
+                {
+                    "name": "Healing",
+                    "description": "Mending flesh",
+                    "tenets": "",
+                    "magic": ""
+                },
+                {
+                    "name": "Protection",
+                    "description": "Wards and shields",
+                    "tenets": "",
+                    "magic": ""
+                }
+            ]
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 1,
+        "wits": 2,
+        "presence": 3
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

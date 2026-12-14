@@ -1,0 +1,74 @@
+{
+    "schemaVersion": 2,
+    "id": "50000003-0000-4000-8000-000000000003",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#6b1f1f",
+        "font": "Open Sans"
+    },
+    "name": "Grosk Ironhide",
+    "playerName": "Bo",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "berserker",
+    "talents": ["flesh-wounds", "warsongs"],
+    "talentsData": {
+        "frenzy": {
+            "frenzySources": ["ritualistic-preparation"],
+            "notFrenzySources": [],
+            "scars": ["Burned palm", "Missing ear", "Split lip"]
+        },
+        "warsongs": {
+            "songs": ["Red Dawn", "The Long Night", "Mother's Hammer"]
+        }
+    },
+    "stats": {
+        "brawn": 4,
+        "agility": 2,
+        "wits": 1,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}
