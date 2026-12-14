@@ -1,14 +1,14 @@
 <template>
     <div class="app-layout relative overflow-hidden flex-col">
         <router-view name="page" v-slot="{ Component, route }">
-            <div class="pattern w-full h-full"></div>
+            <div v-if="!route.meta.bare" class="pattern w-full h-full"></div>
             <Transition name="page-transition" mode="out-in">
                 <component :is="Component" />
             </Transition>
         </router-view>
         <the-modal-container />
         <the-tooltip-container />
-        <the-consent-banner />
+        <the-consent-banner v-if="!$route.meta.bare" />
     </div>
 </template>
 

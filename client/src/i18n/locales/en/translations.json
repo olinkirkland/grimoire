@@ -1882,17 +1882,13 @@
                 "button": "Choose a path",
                 "instructions": "<strong>Error:</strong> You must choose a path before generating a sheet."
             },
-            "Open-sheet": { "label": "Open sheet" },
-            "Print": { "label": "Print / Save as PDF" },
-            "Share": { "label": "Share as URL" },
-            "Short-URL": {
-                "copy": "Copy short link",
-                "error": "<p>The short link could not be created. Check your connection and try again.</p>",
-                "error-title": "Short Link Failed",
-                "label": "Create short link",
-                "loading": "Creating..."
+            "Print": { "label": "Print sheet" },
+            "Share": {
+                "label": "Share",
+                "loading": "Sharing...",
+                "short-copied": "Short link copied",
+                "full-copied": "Full link copied (short link unavailable)"
             },
-            "copied": "Copied!",
             "instructions": "Customize and share your character sheet, or print it and save it as a PDF.",
             "title": "Review"
         },
@@ -2873,11 +2869,6 @@
     "Sheet": {
         "not-found": "No adventurer with this ID.",
         "footer": "Grimwild v1.4 sheet layout",
-        "Page": {
-            "back": "Back to character",
-            "hint": "Choose “Save as PDF” in the print dialog to keep a copy. Landscape letter, one page per sheet.",
-            "print": "Print / Save as PDF"
-        },
         "Identity": {
             "name": "Name",
             "player": "Player",

@@ -83,25 +83,33 @@ describe('TheSheetPage', () => {
         unmount();
     });
 
-    it('calls window.print from the print button', async () => {
+    it('shows only the sheet: no toolbar, back or print buttons', async () => {
         storeWith('fighter');
         const { root, unmount } = await mountPage();
-        const buttons = Array.from(root.querySelectorAll<HTMLElement>('.sheet-page__toolbar button'));
-        const printButton = buttons.find((b) => b.textContent?.includes('Print'));
-        printButton?.click();
-        expect(print).toHaveBeenCalledTimes(1);
+        expect(root.querySelector('button')).toBeNull();
+        expect(root.querySelector('.sheet-page__toolbar')).toBeNull();
         unmount();
     });
 
-    it('goes back to the character', async () => {
-        const adventurer = storeWith('fighter');
-        const { root, unmount } = await mountPage();
-        const back = Array.from(root.querySelectorAll<HTMLElement>('.sheet-page__toolbar button')).find((b) =>
-            b.textContent?.includes('Back')
-        );
-        back?.click();
-        expect(routerMock.push).toHaveBeenCalledWith({ name: 'adventurer-page', params: { id: adventurer.id } });
+    it('opens the print dialog once fonts have loaded', async () => {
+        vi.useFakeTimers();
+        storeWith('fighter');
+        const { unmount } = await mountPage();
+        await vi.advanceTimersByTimeAsync(500);
+        expect(print).toHaveBeenCalledTimes(1);
         unmount();
+        vi.useRealTimers();
+    });
+
+    it('does not print an adventurer without a path', async () => {
+        vi.useFakeTimers();
+        const adventurer = storeWith('fighter');
+        adventurer.path = '';
+        const { unmount } = await mountPage();
+        await vi.advanceTimersByTimeAsync(500);
+        expect(print).not.toHaveBeenCalled();
+        unmount();
+        vi.useRealTimers();
     });
 
     it('sends an unknown id to the not-found page', async () => {
