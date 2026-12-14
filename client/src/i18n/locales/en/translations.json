@@ -2754,5 +2754,79 @@
     "off": "Off",
     "on": "On",
     "roll": "Roll",
-    "talent": "Talent"
+    "talent": "Talent",
+    "Sheet": {
+        "not-found": "No adventurer with this ID.",
+        "footer": "Grimwild v1.4 sheet layout",
+        "Dev": {
+            "png-export": "PNG export (current)"
+        },
+        "Identity": {
+            "name": "Name",
+            "player": "Player",
+            "features": "Distinctive Features"
+        },
+        "Stats": {
+            "bloodied": "Bloodied",
+            "rattled": "Rattled",
+            "dropped": "Dropped",
+            "mark-label": "Mark",
+            "mark": "+1t to stat, then clears",
+            "harm-label": "Harm",
+            "harm": "+1t to all rolls",
+            "critical-label": "Critical",
+            "critical": "greater effect (drop 1)—secondary effect—setup"
+        },
+        "Conditions": {
+            "title": "Conditions & Notes",
+            "vex-label": "Vex",
+            "vex": "fight—flight—freeze—freakout",
+            "story": "Story",
+            "spark": "Spark"
+        },
+        "Details": {
+            "title": "Character Details",
+            "rule": "Introduce a tangle: take spark",
+            "backgrounds": "Backgrounds",
+            "wises": "Wises",
+            "traits": "Traits:",
+            "traits-are": "2 you are",
+            "traits-not": "1 you're really not",
+            "desires": "Desires:",
+            "desires-want": "2 you want",
+            "desires-not": "1 you really don't"
+        },
+        "Path": {
+            "trackers": "Trackers",
+            "core-talent": "Core Talent",
+            "path-talents": "Path Talents",
+            "notes": "Notes"
+        },
+        "Trackers": {
+            "spells": "Spells",
+            "potent-spells": "Potent sp.",
+            "potions": "Potions",
+            "push": "Push",
+            "potent": "Potent",
+            "story": "Story"
+        },
+        "Bonds": {
+            "title": "Bonds",
+            "rule-change": "Change a bond: the other PC takes spark",
+            "rule-quarrel": "Quarrel: both take spark",
+            "pc": "PC",
+            "bond": "Bond"
+        },
+        "Arcs": {
+            "title": "Story Arcs",
+            "rule": "Finish or move on from an arc: take spark",
+            "group": "Group Arc",
+            "character": "Character Arc"
+        },
+        "Experience": {
+            "title": "Experience",
+            "each-session": "Each session, take 1 XP.",
+            "new-talent": "At +, take a new talent."
+        }
+    }
 }

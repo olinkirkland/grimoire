@@ -12,7 +12,8 @@ export const PageName = {
     ADVENTURER_STEP: 'adventurer-step-page',
     LOST: 'lost-page',
     IMPORT: 'import-page',
-    SHORT_LINK: 'short-link-page'
+    SHORT_LINK: 'short-link-page',
+    DEV_SHEET: 'dev-sheet-page'
 };
 
 const routes = [
@@ -59,7 +60,19 @@ const routes = [
             page: TheShortLinkPage
         },
         name: PageName.SHORT_LINK
-    }
+    },
+    // Dev only: the dynamic character sheet prototype next to the PNG export (#10). Left out of production builds.
+    ...(import.meta.env.DEV
+        ? [
+              {
+                  path: '/dev/sheet/:id',
+                  components: {
+                      page: () => import('@/components/sheet/DevSheetPage.vue')
+                  },
+                  name: PageName.DEV_SHEET
+              }
+          ]
+        : [])
 ];
 
 export const BASE_URL = '/grimoire/';
