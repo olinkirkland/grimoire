@@ -34,7 +34,7 @@
                     })
                 "
             ></p>
-            <ul class="trait">
+            <ul class="trait w-full grid grid-cols-5 gap-4 max-md:grid-cols-2">
                 <Card
                     v-for="(tricks, index) in animalCompanionData.tricks"
                     @click="onToggleTrait(tricks, 'tricks')"
@@ -46,7 +46,7 @@
                 </Card>
             </ul>
             <p v-html="t('Step.Animal-companion.Flaws.instructions')"></p>
-            <ul class="trait">
+            <ul class="trait w-full grid grid-cols-5 gap-4 max-md:grid-cols-2">
                 <Card
                     v-for="(flaw, index) in animalCompanionData.flaws"
                     @click="onToggleTrait(flaw, 'flaws')"
@@ -123,41 +123,28 @@ function onClickUndoTakeAgain() {
     color: var(--surface-alt);
 }
 
-ul.trait {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
+ul.trait .card {
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    align-items: center;
+    gap: 0;
+    transition: box-shadow 0.2s ease-in-out;
+    padding: 1rem;
 
-    .card {
-        cursor: pointer;
-        box-shadow: var(--shadow-sm);
-        align-items: center;
-        gap: 0;
-        transition: box-shadow 0.2s ease-in-out;
-        padding: 1rem;
-
-        > em {
-            font-size: 1.2rem;
-            color: var(--surface-alt);
-        }
-
-        &.selected {
-            transition: none;
-            box-shadow: none;
-            background-color: var(--primary-light);
-            color: var(--primary-alt);
-            > em {
-                color: var(--primary);
-                opacity: 0.6;
-            }
-        }
+    > em {
+        font-size: 1.2rem;
+        color: var(--surface-alt);
     }
-}
 
-@media (max-width: 768px) {
-    ul.trait {
-        grid-template-columns: repeat(2, 1fr);
+    &.selected {
+        transition: none;
+        box-shadow: none;
+        background-color: var(--primary-light);
+        color: var(--primary-alt);
+        > em {
+            color: var(--primary);
+            opacity: 0.6;
+        }
     }
 }
 </style>

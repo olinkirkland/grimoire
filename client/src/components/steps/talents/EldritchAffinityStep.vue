@@ -10,9 +10,9 @@
                     }}
                 </h2>
                 <h3>⬦ {{ t(`Step.Eldritch-affinity.title`) }}</h3>
-                <p v-html="t(`Step.Talents.Eldritch-affinity.description`)"></p>
-                <p v-html="t(`Step.Eldritch-affinity.instructions`)"></p>
-                <ul class="magic-paths">
+                <p class="mb-1.5" v-html="t(`Step.Talents.Eldritch-affinity.description`)"></p>
+                <p class="mb-1.5" v-html="t(`Step.Eldritch-affinity.instructions`)"></p>
+                <ul class="magic-paths mt-4 grid w-full gap-4">
                     <ToggleCard
                         v-for="(magicPath, index) in magicPathsData"
                         :key="index"
@@ -23,7 +23,7 @@
                         <em class="text-center">{{ t(`Step.Sorcery.Magic-paths.label`) }}</em>
                     </ToggleCard>
                 </ul>
-                <ul class="magic-techniques">
+                <ul class="magic-techniques mt-4 grid w-full gap-4">
                     <ToggleCard
                         v-for="(technique, index) in magicTechniquesData"
                         :key="index"
@@ -76,17 +76,9 @@ function onToggleTechnique(magicTechnique: string) {
     color: var(--surface-alt);
 }
 
-.card--reference p {
-    margin-bottom: 0.4rem;
-}
-
 ul.magic-paths,
 ul.magic-techniques {
-    margin-top: 1rem;
-    width: 100%;
-    display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: 1rem;
 }
 
 @media (max-width: 1024px) {

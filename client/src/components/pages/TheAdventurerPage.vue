@@ -1,10 +1,11 @@
 <template>
     <div v-if="adventurer" class="page">
-        <nav>
-            <ul class="steps-list" ref="stepsEl">
+        <nav class="w-full z-1">
+            <ul class="steps-list w-fit max-w-full mx-auto overflow-x-auto" ref="stepsEl">
                 <li
                     v-for="step in stepsOrder"
                     :data-step-id="step"
+                    class="relative h-16 px-6.5 items-center"
                     :class="{ active: step === currentStep }"
                     :key="step"
                     @click="changeStep(step)"
@@ -14,7 +15,7 @@
             </ul>
         </nav>
 
-        <div class="step-container">
+        <div class="step-container grow overflow-hidden w-full">
             <Transition :name="`step-transition--${direction}`" mode="out-in">
                 <component
                     :is="StepDefinitions[currentStep].component"
@@ -26,7 +27,7 @@
             </Transition>
         </div>
 
-        <footer>
+        <footer class="w-full justify-center gap-1.5 p-4">
             <Button @click="onClickGoHome">
                 <i class="fas fa-door-open"></i>
             </Button>
@@ -193,28 +194,18 @@ function onClickGoHome() {
 }
 
 nav {
-    width: 100%;
     background-color: var(--background);
     box-shadow: var(--shadow-sm);
-    z-index: 1;
 }
 
 ul.steps-list {
     display: flex;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    overflow-x: auto;
 
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 
     > li {
-        position: relative;
-        height: 4rem;
-        padding: 0 1.6rem;
         display: flex;
-        align-items: center;
         cursor: pointer;
         span {
             line-height: 1.2;
@@ -245,18 +236,8 @@ ul.steps-list {
     }
 }
 
-.step-container {
-    flex-grow: 1;
-    overflow: hidden;
-    width: 100%;
-}
-
 footer {
-    width: 100%;
     display: flex;
-    justify-content: center;
-    gap: 0.4rem;
-    padding: 1rem;
     border-top: 0.1rem solid var(--surface-border);
 }
 

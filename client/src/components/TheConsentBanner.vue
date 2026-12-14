@@ -1,6 +1,12 @@
 <template>
     <Transition name="consent-transition">
-        <Card v-if="isVisible" class="consent-banner" shadow role="dialog" :aria-label="t('Consent.message')">
+        <Card
+            v-if="isVisible"
+            class="consent-banner fixed bottom-6.5 left-6.5 right-6.5 max-w-192 z-100"
+            shadow
+            role="dialog"
+            :aria-label="t('Consent.message')"
+        >
             <p>{{ t('Consent.message') }}</p>
             <ButtonBar>
                 <Button primary @click="onChoose(true)">{{ t('Consent.allow') }}</Button>
@@ -28,12 +34,6 @@ function onChoose(consent: boolean) {
 
 <style scoped lang="scss">
 .consent-banner {
-    position: fixed;
-    bottom: 1.6rem;
-    left: 1.6rem;
-    right: 1.6rem;
-    max-width: 48rem;
-    z-index: 100;
     display: flex;
     flex-direction: column;
     gap: 1.2rem;

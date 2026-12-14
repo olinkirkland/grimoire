@@ -14,13 +14,13 @@
             </div>
         </ReferenceCard>
         <Card glass>
-            <ul class="bonds-list">
+            <ul class="bonds-list w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <li v-for="(bond, element) in adventurer.talentsData[Step.PRIMORDIAL_BONDS].bonds" :key="element">
                     <Card class="bond-card">
-                        <div class="force-image">
-                            <div class="force-image__background"></div>
-                            <div class="mask" :style="getMaskStyle('element')">
-                                <div :style="getGradientStyle(element.toString())"></div>
+                        <div class="force-image relative w-13 h-13">
+                            <div class="force-image__background absolute top-1/2 left-1/2 w-16 h-16"></div>
+                            <div class="mask w-full h-full" :style="getMaskStyle('element')">
+                                <div class="w-full h-full" :style="getGradientStyle(element.toString())"></div>
                             </div>
                         </div>
                         <div>
@@ -108,59 +108,28 @@ function getGradientStyle(force: string) {
     color: var(--surface-alt);
 }
 
-.force-image {
-    position: relative;
-    width: 3.2rem;
-    height: 3.2rem;
-
-    > .mask {
-        width: 100%;
-        height: 100%;
-        mask-repeat: no-repeat;
-        mask-size: cover;
-
-        > div {
-            width: 100%;
-            height: 100%;
-            &.no-gradient {
-                background: none !important;
-                background-color: var(--surface-alt) !important;
-            }
-        }
+.force-image > .mask {
+    mask-repeat: no-repeat;
+    mask-size: cover;
+    > div.no-gradient {
+        background: none !important;
+        background-color: var(--surface-alt) !important;
     }
 }
 
-ul.bonds-list {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+ul.bonds-list .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 1rem;
-
-    .card {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 1rem;
-    }
 }
 
 .force-image__background {
-    position: absolute;
-    top: 50%;
-    left: 50%;
     transform: translate(-50%, -50%);
-    width: 4rem;
-    height: 4rem;
     background-color: var(--primary);
     border-radius: 50%;
     opacity: 0.3;
     filter: blur(0.7rem);
-}
-
-@media (max-width: 768px) {
-    ul.bonds-list {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

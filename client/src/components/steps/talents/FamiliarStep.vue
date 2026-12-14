@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card>
             <p v-html="t(`Step.Familiar.Name.instructions`)"></p>
-            <div class="inputs">
+            <div class="inputs w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData.familiar.name"
                     :placeholder="t(`Step.Familiar.Name.placeholder`)"
@@ -64,18 +64,5 @@ const talent = talentDefinitionsData.find((talent) => talent.id === Step.FAMILIA
 :deep(.card--reference h2) {
     font-style: italic;
     color: var(--surface-alt);
-}
-
-.inputs {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-}
-
-@media (max-width: 768px) {
-    .inputs {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

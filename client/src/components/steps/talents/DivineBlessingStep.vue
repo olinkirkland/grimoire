@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card class="create-god">
             <p v-html="t('Step.Channel-divinity.God-name.instructions')"></p>
-            <div class="name-inputs">
+            <div class="name-inputs w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.DIVINE_BLESSING].god.name"
                     :placeholder="t('Step.Channel-divinity.God-name.placeholder')"
@@ -29,7 +29,7 @@
                     <span> {{ t('Step.Channel-divinity.God-epithet.label') }} </span>
                 </InputGroup>
             </div>
-            <div class="name-and-domain">
+            <div class="name-and-domain grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <NamePicker
                     id="god-name"
                     :name-tables="nameTablesData"
@@ -45,9 +45,9 @@
         </Card>
         <Card class="holy-symbol">
             <p v-html="t('Step.Channel-divinity.Holy-symbol.instructions')"></p>
-            <ul class="holy-symbols-list">
-                <li v-for="symbol in holySymbolsData" :key="symbol">
-                    <img :src="`${BASE_URL}assets/holy-symbols/${symbol}`" />
+            <ul class="holy-symbols-list flex-wrap justify-center gap-4">
+                <li v-for="symbol in holySymbolsData" :key="symbol" class="w-32 h-32">
+                    <img class="w-full h-full" :src="`${BASE_URL}assets/holy-symbols/${symbol}`" />
                 </li>
             </ul>
         </Card>
@@ -81,50 +81,17 @@ const talent = talentDefinitionsData.find((talent) => talent.id === Step.DIVINE_
     color: var(--surface-alt);
 }
 
-.name-inputs {
+.name-inputs > .input-group {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-
-    > .input-group {
-        width: 100%;
-        max-width: 100%;
-    }
-}
-
-.name-and-domain {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    max-width: 100%;
 }
 
 .holy-symbols-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
 
-    > li {
-        width: 8rem;
-        height: 8rem;
-
-        > img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 0.4rem;
-        }
-    }
-}
-
-@media (max-width: 768px) {
-    .name-inputs {
-        grid-template-columns: 1fr !important;
-    }
-
-    .name-and-domain {
-        grid-template-columns: 1fr !important;
+    > li > img {
+        object-fit: contain;
+        border-radius: 0.4rem;
     }
 }
 </style>

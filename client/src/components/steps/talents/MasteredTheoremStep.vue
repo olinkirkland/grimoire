@@ -19,6 +19,7 @@
                     adventurer.talentsData[Step.SPELLCRAFT]?.theorems.length ||
                     adventurer.talentsData[Step.ARCANE_TRAINING]?.theorems.length
                 "
+                class="w-full grid grid-cols-3 gap-4 max-md:grid-cols-1"
             >
                 <Card
                     v-for="(theorem, index) in combinedTheoremsList"
@@ -26,9 +27,9 @@
                     @click="onClickTheorem(index)"
                     :class="{ selected: adventurer.talentsData[Step.MASTERED_THEOREM].theorem === index }"
                 >
-                    <div>
+                    <div class="flex-1 overflow-hidden">
                         <h3 class="ellipsis">{{ theorem.name }}</h3>
-                        <p>{{ getMagicSchoolLabel(theorem.magicSchool) }}</p>
+                        <p class="-mt-1.5 mb-0">{{ getMagicSchoolLabel(theorem.magicSchool) }}</p>
                     </div>
                 </Card>
             </ul>
@@ -84,53 +85,37 @@ function onClickTheorem(index: number) {
     color: var(--surface-alt);
 }
 
-.added-theorems-card ul {
+.added-theorems-card ul > .card {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem;
     gap: 1rem;
-    > .card {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 1rem;
-        gap: 1rem;
-        box-shadow: var(--shadow-sm);
-        cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
 
-        > div {
-            flex: 1;
-            overflow: hidden;
-            > h3 {
-                font-size: 1.6rem;
-            }
-            > p {
-                margin-top: -0.4rem;
-                font-style: italic;
-                color: var(--surface-alt);
-                margin-bottom: 0;
-            }
+    > div {
+        > h3 {
+            font-size: 1.6rem;
         }
-
-        &.selected {
-            transition: none;
-            box-shadow: none;
-            background-color: var(--primary-light);
-            * {
-                color: var(--primary-alt);
-            }
-            > em {
-                color: var(--primary);
-                opacity: 0.6;
-            }
+        > p {
+            font-style: italic;
+            color: var(--surface-alt);
         }
     }
-}
 
-@media (max-width: 768px) {
-    .added-theorems-card ul {
-        grid-template-columns: repeat(1, 1fr);
+    &.selected {
+        transition: none;
+        box-shadow: none;
+        background-color: var(--primary-light);
+        * {
+            color: var(--primary-alt);
+        }
+        > em {
+            color: var(--primary);
+            opacity: 0.6;
+        }
     }
 }
 </style>

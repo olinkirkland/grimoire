@@ -20,7 +20,7 @@
             >
                 <span>{{ t('Step.True-shape.Shape.label') }}</span>
             </InputGroup>
-            <div class="inputs">
+            <div class="inputs w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.TRUE_SHAPE].wildTalents[0]"
                     :placeholder="t('Step.True-shape.Wild-talents.placeholder-1')"
@@ -57,16 +57,16 @@
                         <!-- The beast talent exists in the talentsData array -->
                         <div
                             v-if="talentsData.find((t) => t.id === item.talent)"
-                            class="existing-talent"
+                            class="existing-talent items-center gap-4 ml-auto"
                             @click="onClickTalent(item.talent)"
                         >
-                            <p class="talent-name">
+                            <p class="talent-name w-auto ml-auto">
                                 {{ t(`Step.Talents.${capitalizeFirstLetter(item.talent)}.name`) }}
                             </p>
                             <i class="fas fa-info-circle"></i>
                         </div>
                         <!-- The beast talent does not exist in the talentsData array -->
-                        <p class="talent-name" v-else>
+                        <p class="talent-name w-auto ml-auto" v-else>
                             {{ t(`Step.Wild-shape.Wild-talents.Talents.${item.talent}`) }}
                         </p>
                     </template>
@@ -112,19 +112,8 @@ function onClickTalent(talent: string) {
     color: var(--surface-alt);
 }
 
-.inputs {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-}
-
 .existing-talent {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-left: auto;
-
     i {
         cursor: pointer;
         color: var(--surface-alt);
@@ -133,14 +122,6 @@ function onClickTalent(talent: string) {
 }
 
 .talent-name {
-    width: auto;
     text-align: right;
-    margin-left: auto;
-}
-
-@media (max-width: 768px) {
-    .inputs {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

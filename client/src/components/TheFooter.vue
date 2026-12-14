@@ -1,7 +1,7 @@
 <template>
-    <footer>
-        <div class="footer__content glass">
-            <div class="logo-and-olin">
+    <footer class="w-full p-4">
+        <div class="footer__content glass max-w-384 mx-auto p-5 grid grid-cols-3 gap-8 max-md:grid-cols-1">
+            <div class="logo-and-olin flex-col gap-1.5">
                 <h1 class="logo">
                     {{ t('Brand.name') }}
                     <span class="version">v{{ version }}</span>
@@ -17,17 +17,17 @@
                     <a href="https://github.com/olinkirkland/grimoire" target="_blank"> Github </a>
                 </div>
             </div>
-            <div>
+            <div class="flex-col gap-1.5">
                 <p v-html="t('Home.Attribution.license-grimwild')"></p>
             </div>
-            <div>
-                <div class="crafted-for">
+            <div class="flex-col gap-1.5">
+                <div class="crafted-for grid grid-cols-2 gap-4 w-full">
                     <li>
                         <!-- Grimwild license -->
                         <img
                             src="@/assets/images/licensing/crafted-for-grimwild.png"
                             alt="Crafted for Grimwild"
-                            class="crafted-for-grimwild"
+                            class="crafted-for-grimwild w-full h-full"
                         />
                     </li>
                     <li>
@@ -35,7 +35,7 @@
                         <img
                             src="@/assets/images/licensing/made-with-moxie.png"
                             alt="Moxie"
-                            class="crafted-for-grimwild"
+                            class="crafted-for-grimwild w-full h-full"
                         />
                     </li>
                 </div>
@@ -57,20 +57,9 @@ function onClickChangelog() {
 </script>
 
 <style scoped lang="scss">
-footer {
-    width: 100%;
-    padding: 1rem;
-}
-
 .footer__content {
     border-radius: 5px;
     box-shadow: var(--shadow-sm);
-    max-width: 96rem;
-    margin: 0 auto;
-    padding: 1.2rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
 
     p,
     a {
@@ -80,8 +69,6 @@ footer {
 
     > div {
         display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
     }
 }
 
@@ -97,22 +84,12 @@ footer {
     }
 }
 
-.crafted-for {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(2, 1fr);
-    width: 100%;
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
+.crafted-for img {
+    object-fit: contain;
 }
 
 @media (max-width: 768px) {
     .footer__content {
-        grid-template-columns: 1fr;
-
         // Put a divider between the columns
         > div:not(:last-child)::after {
             content: '';

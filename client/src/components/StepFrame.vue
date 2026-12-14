@@ -1,5 +1,7 @@
 <template>
-    <div class="step-frame">
+    <div
+        class="step-frame max-w-384 w-full h-full mx-auto flex-none overflow-y-auto overflow-x-hidden p-4 flex-col items-center gap-4"
+    >
         <slot></slot>
     </div>
 </template>
@@ -8,19 +10,7 @@
 
 <style scoped lang="scss">
 .step-frame {
-    max-width: 96rem;
-    width: 100%;
-    height: 100%;
-    margin: 0 auto;
-    flex: 0 0 auto;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 1rem;
     scrollbar-width: none;
-
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
 }
 </style>
