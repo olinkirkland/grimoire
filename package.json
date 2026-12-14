@@ -1,0 +1,14 @@
+{
+    "name": "grimoire",
+    "private": true,
+    "description": "Launcher scripts only; client/ and server/ are separate npm packages (not a workspace).",
+    "scripts": {
+        "dev": "concurrently -n client,server -c cyan,magenta \"npm --prefix client run dev\" \"npm --prefix server run dev\"",
+        "install:all": "npm install && npm --prefix client install && npm --prefix server install",
+        "test": "npm --prefix client test",
+        "build": "npm --prefix client run build && npm --prefix server run build"
+    },
+    "devDependencies": {
+        "concurrently": "^10.1.0"
+    }
+}
