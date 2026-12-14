@@ -16,5 +16,5 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Done: before/after screenshots of the main pages and every step at desktop and mobile widths, with any differences listed (only the sub-pixel rounding shifts are expected); build, tests and Prettier pass.
 - [x] #24 **Tailwind: convert steps/regular/ and steps/core-talents/** (M) — `client/src/components/steps/regular/**`, `steps/core-talents/**`. _After #22._
   - Same rules and Done as #23.
-- [~] #25 **Tailwind: convert steps/talents/, pages/ and root components** (M) — `client/src/components/steps/talents/**`, `pages/**`, `client/src/components/*.vue`, `client/src/App.vue`. _After #22._ _(in progress: `feat/tw-talents-pages`)_
+- [x] #25 **Tailwind: convert steps/talents/, pages/ and root components** (M) — `client/src/components/steps/talents/**`, `pages/**`, `client/src/components/*.vue`, `client/src/App.vue`. _After #22._
   - Same rules and Done as #23.
