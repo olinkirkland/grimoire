@@ -10,8 +10,8 @@
                     }}
                 </h2>
                 <h3>⬦ {{ t(`Step.Otherworldly-form.title`) }}</h3>
-                <p v-html="t(`Step.Otherworldly-form.description`)"></p>
-                <ul class="effects-list">
+                <p class="mb-4" v-html="t(`Step.Otherworldly-form.description`)"></p>
+                <ul class="effects-list grid grid-cols-3 gap-4">
                     <Card
                         v-for="(effect, index) in otherworldlyFormData"
                         :key="index"
@@ -63,41 +63,26 @@ function isEffectSelected(effect: string) {
     color: var(--surface-alt);
 }
 
-.card--reference p {
-    margin-bottom: 1rem;
-}
-
-ul.effects-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-
-    .card {
-        cursor: pointer;
-        box-shadow: var(--shadow-sm);
-        align-items: center;
-        gap: 0;
-        transition: box-shadow 0.2s ease-in-out;
-        padding: 1rem;
-
+ul.effects-list .card {
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    align-items: center;
+    gap: 0;
+    transition: box-shadow 0.2s ease-in-out;
+    padding: 1rem;
+    > em {
+        font-size: 1.2rem;
+        color: var(--surface-alt);
+    }
+    &.selected {
+        transition: none;
+        box-shadow: none;
+        background-color: var(--primary-light);
+        color: var(--primary-alt);
         > em {
-            font-size: 1.2rem;
-            color: var(--surface-alt);
-        }
-
-        &.selected {
-            transition: none;
-            box-shadow: none;
-            background-color: var(--primary-light);
-            color: var(--primary-alt);
-            > em {
-                color: var(--primary);
-                opacity: 0.6;
-            }
+            color: var(--primary);
+            opacity: 0.6;
         }
     }
-}
-
-@media (max-width: 768px) {
 }
 </style>

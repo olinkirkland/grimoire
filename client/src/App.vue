@@ -1,7 +1,7 @@
 <template>
-    <div class="app-layout">
+    <div class="app-layout relative overflow-hidden flex-col">
         <router-view name="page" v-slot="{ Component, route }">
-            <div class="pattern"></div>
+            <div class="pattern w-full h-full"></div>
             <Transition name="page-transition" mode="out-in">
                 <component :is="Component" />
             </Transition>
@@ -31,10 +31,7 @@ initializeI18nInstance();
     height: 100dvh; // Modern fix, uses the dynamic viewport height. Works properly with iOS Safari and all modern browsers
     min-height: -webkit-fill-available; // Fallback for iOS Safari
 
-    position: relative;
-    overflow: hidden;
     display: flex;
-    flex-direction: column;
     background-color: var(--surface);
 }
 
@@ -47,8 +44,6 @@ initializeI18nInstance();
 }
 
 .pattern {
-    width: 100%;
-    height: 100%;
     background-image: url('@/assets/images/floral.png');
     background-size: 20rem;
     opacity: 0.05;

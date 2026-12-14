@@ -17,7 +17,7 @@
             <h3 class="full-width text-center">{{ combinedCrucibleName }}</h3>
         </Card>
         <Card>
-            <div class="crucibles">
+            <div class="crucibles w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     :items="herbalismData.prefixes"
                     :label-function="(item) => t(`Step.Herbalism.Crucibles.Prefixes.${item}`)"
@@ -75,19 +75,7 @@ const prefixOrSuffix = computed(() => {
     color: var(--surface-alt);
 }
 
-.crucibles {
+.crucibles > .crucible {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    > .crucible {
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .crucibles {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

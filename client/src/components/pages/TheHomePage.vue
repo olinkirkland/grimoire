@@ -1,9 +1,12 @@
 <template>
-    <div class="page">
-        <div class="page__content" :class="{ center: displayedAdventurers.length === 0 }">
+    <div class="page p-0 overflow-y-auto">
+        <div
+            class="page__content w-full min-h-full p-4 flex-col justify-center items-center gap-8 max-md:pt-5"
+            :class="{ center: displayedAdventurers.length === 0 }"
+        >
             <h1 class="logo">{{ t('Brand.name') }}</h1>
             <Card class="hero">
-                <div class="logo-header">
+                <div class="logo-header w-full flex-col justify-center mb-3">
                     <h2
                         v-html="
                             t('Brand.tagline', {
@@ -13,7 +16,7 @@
                     ></h2>
                 </div>
 
-                <div class="controls">
+                <div class="controls w-full justify-center gap-4">
                     <Button primary @click="onClickNewAdventurer">
                         <i class="fas fa-plus-circle"></i>
                         <span> {{ t('Home.new-adventurer') }} </span>
@@ -24,15 +27,16 @@
                 </div>
 
                 <Card class="adventurers" v-if="displayedAdventurers.length > 0">
-                    <ul class="adventurers-list">
+                    <ul class="adventurers-list flex-col w-full max-h-96">
                         <li
                             v-for="adventurer in displayedAdventurers"
                             :key="adventurer.id"
+                            class="w-full items-center gap-4 py-3 px-5"
                             @click="onClickAdventurer(adventurer)"
                         >
                             <i class="fas fa-user"></i>
-                            <span>{{ adventurer.name }}</span>
-                            <em v-if="adventurer.path" class="muted">{{
+                            <span class="max-md:overflow-hidden">{{ adventurer.name }}</span>
+                            <em v-if="adventurer.path" class="muted ml-auto">{{
                                 t(`Step.Path.${capitalizeFirstLetter(adventurer.path)}.name`)
                             }}</em>
                         </li>
@@ -103,27 +107,13 @@ function onClickAdventurer(adventurer: Adventurer) {
 <style lang="scss" scoped>
 .page {
     gap: 0;
-    padding: 0;
     align-items: flex-start;
     justify-content: flex-start;
-    overflow-y: auto;
     scrollbar-width: none;
 }
 
 .page__content {
-    width: 100%;
-    min-height: 100%;
-
-    padding: 1rem;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-
-    &.center {
-        justify-content: center; // Override the default flex-start on mobile
-    }
 }
 
 .card.hero {
@@ -146,16 +136,9 @@ function onClickAdventurer(adventurer: Adventurer) {
 
 ul.adventurers-list {
     display: flex;
-    flex-direction: column;
-    max-height: 24rem;
-    width: 100%;
     > li {
         display: flex;
-        width: 100%;
-        align-items: center;
         cursor: pointer;
-        gap: 1rem;
-        padding: 0.8rem 1.2rem;
         &:nth-of-type(odd) {
             background-color: var(--overlay);
         }
@@ -163,27 +146,16 @@ ul.adventurers-list {
         > i {
             color: var(--surface-alt);
         }
-
-        > em {
-            margin-left: auto;
-        }
     }
 }
 
 .logo-header {
     display: flex;
-    width: 100%;
-    flex-direction: column;
-    justify-content: center;
-    margin-bottom: 0.8rem;
     text-align: center;
 }
 
 .controls {
-    width: 100%;
     display: flex;
-    justify-content: center;
-    gap: 1rem;
 }
 
 h1.logo {
@@ -193,10 +165,6 @@ h1.logo {
 }
 
 @media (max-width: 768px) {
-    .page__content {
-        padding-top: 1.2rem;
-    }
-
     .card.adventurers {
         min-width: unset;
     }
@@ -204,7 +172,6 @@ h1.logo {
     ul.adventurers-list {
         > li {
             > span {
-                overflow: hidden;
                 text-overflow: ellipsis;
             }
             em {

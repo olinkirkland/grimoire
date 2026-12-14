@@ -11,7 +11,7 @@
                 </h2>
                 <h3>⬦ {{ t(`Step.Wisps.title`) }}</h3>
                 <p v-html="t(`Step.Wisps.description`)"></p>
-                <ul class="traits-list">
+                <ul class="traits-list mt-4 grid grid-cols-5 gap-4">
                     <ToggleCard
                         v-for="trait in wispsData"
                         :key="trait"
@@ -54,15 +54,5 @@ function onClickToggleTrait(trait: string) {
 :deep(.card--reference h2) {
     font-style: italic;
     color: var(--surface-alt);
-}
-
-.traits-list {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-@media (max-width: 768px) {
 }
 </style>

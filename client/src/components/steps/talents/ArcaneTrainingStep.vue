@@ -15,14 +15,17 @@
         </ReferenceCard>
 
         <Card glass class="added-theorems-card">
-            <ul v-if="adventurer.talentsData[Step.ARCANE_TRAINING].theorems.length">
+            <ul
+                v-if="adventurer.talentsData[Step.ARCANE_TRAINING].theorems.length"
+                class="w-full grid grid-cols-3 gap-4 max-md:grid-cols-1"
+            >
                 <Card
                     v-for="(theorem, index) in adventurer.talentsData[Step.ARCANE_TRAINING].theorems"
                     class="added-theorem"
                 >
-                    <div>
+                    <div class="flex-1 overflow-hidden">
                         <h3 class="ellipsis">{{ theorem.name }}</h3>
-                        <p>{{ getMagicSchoolLabel(theorem.magicSchool) }}</p>
+                        <p class="-mt-1.5">{{ getMagicSchoolLabel(theorem.magicSchool) }}</p>
                     </div>
                     <Button @click="onClickRemoveTheorem(index)">
                         <i class="fas fa-trash"></i>
@@ -45,7 +48,7 @@
 
         <Card class="theorem-creation">
             <p v-html="t('Step.Spellcraft.Theorems.instructions')"></p>
-            <div class="theorem-inputs">
+            <div class="theorem-inputs w-full gap-4 max-md:flex-col">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.ARCANE_TRAINING].builder.theorem"
                     :placeholder="t('Step.Spellcraft.Theorems.Name.placeholder')"
@@ -63,7 +66,7 @@
                     <span>{{ t('Step.Spellcraft.Theorems.Add.label') }}</span>
                 </Button>
             </div>
-            <div class="crucibles">
+            <div class="crucibles grid w-full grid-cols-3 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     :title="t('Step.Spellcraft.Style.label')"
                     :items="spellcraftData.style"
@@ -87,7 +90,7 @@
             <TableCard :title="t('Step.Spellcraft.Magic-schools.label')" :items="spellcraftData.magicSchools">
                 <template #item="{ item }">
                     <div
-                        class="school-item"
+                        class="school-item justify-between w-full max-md:flex-col max-md:overflow-hidden"
                         @click="
                             adventurer.talentsData[Step.ARCANE_TRAINING].builder.magicSchool = t(
                                 `Step.Spellcraft.Magic-schools.${capitalizeFirstLetter(item)}.label`
@@ -168,57 +171,38 @@ function onClickRemoveTheorem(index: number) {
     background-color: var(--surface);
 }
 
-.crucibles {
-    display: grid;
+.crucibles > * {
     width: 100%;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    > * {
-        width: 100%;
-    }
 }
 
 .school-item {
-    width: 100%;
     display: flex;
-    justify-content: space-between;
     cursor: pointer;
 }
 
 .theorem-inputs {
-    width: 100%;
     display: flex;
-    gap: 1rem;
     > .input-group {
         flex: 1;
     }
 }
 
-.added-theorems-card ul {
+.added-theorems-card ul > .card {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem;
     gap: 1rem;
-    > .card {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 1rem;
-        gap: 1rem;
-        box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm);
 
-        > div {
-            flex: 1;
-            overflow: hidden;
-            > h3 {
-                font-size: 1.6rem;
-            }
-            > p {
-                margin-top: -0.4rem;
-                font-style: italic;
-                color: var(--surface-alt);
-            }
+    > div {
+        > h3 {
+            font-size: 1.6rem;
+        }
+        > p {
+            font-style: italic;
+            color: var(--surface-alt);
         }
     }
 }
@@ -230,10 +214,6 @@ function onClickRemoveTheorem(index: number) {
 
 @media (max-width: 768px) {
     .school-item {
-        display: flex;
-        flex-direction: column;
-
-        overflow: hidden;
         text-overflow: ellipsis;
         * {
             white-space: wrap;
@@ -241,21 +221,12 @@ function onClickRemoveTheorem(index: number) {
     }
 
     .theorem-inputs {
-        flex-direction: column;
         > .input-group {
             flex: unset;
         }
         :deep(button > .btn__content) {
             justify-content: center;
         }
-    }
-
-    .crucibles {
-        grid-template-columns: 1fr;
-    }
-
-    .added-theorems-card ul {
-        grid-template-columns: 1fr;
     }
 }
 </style>

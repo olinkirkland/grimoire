@@ -15,7 +15,7 @@
         </ReferenceCard>
         <Card>
             <p v-html="t('Step.Bardic-lore.Wises.instructions')"></p>
-            <ul class="wises">
+            <ul class="wises w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <li>
                     <InputGroup
                         v-model="adventurer.talentsData[Step.BARDIC_LORE].wises[0]"
@@ -73,21 +73,7 @@ const talent = talentDefinitionsData.find((talent) => talent.id === Step.BARDIC_
     color: var(--surface-alt);
 }
 
-.wises {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
 .wises-crucible {
     width: 100%;
-}
-
-@media (max-width: 768px) {
-    .wises {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
 }
 </style>

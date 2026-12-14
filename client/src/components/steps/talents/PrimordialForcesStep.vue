@@ -11,17 +11,18 @@
                 </h2>
                 <h3>⬦ {{ t(`Step.Primordial-forces.title`) }}</h3>
                 <p v-html="t('Step.Primordial-forces.description')"></p>
-                <ul class="forces-list">
+                <ul class="forces-list w-full grid grid-cols-4 gap-4 max-md:grid-cols-2">
                     <li v-for="force in ['air', 'earth', 'fire', 'water']" :key="force">
                         <ToggleCard
                             @click="onClickToggleForce(force)"
                             :selected="isForceSelected(force)"
                             :class="{ deactivated: adventurer.talentsData[Step.PRIMORDIAL_FORCES].takenAgain }"
                         >
-                            <div class="force-image">
+                            <div class="force-image relative w-13 h-13 mb-4">
                                 <div class="force-image__background"></div>
-                                <div class="mask" :style="getMaskStyle('element')">
+                                <div class="mask w-full h-full" :style="getMaskStyle('element')">
                                     <div
+                                        class="w-full h-full"
                                         :class="{ 'no-gradient': !isForceSelected(force) }"
                                         :style="getGradientStyle(force)"
                                     ></div>
@@ -125,35 +126,22 @@ function onClickUndoTakeAgain() {
     color: var(--surface-alt);
 }
 
-.card--reference > p {
-    margin-bottom: 1rem;
-}
-
-ul.forces-list {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-
-    .card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        box-shadow: var(--shadow-sm);
-        cursor: pointer;
-
-        &.selected {
-            box-shadow: unset;
-            background-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        &.deactivated {
-            cursor: unset;
-            pointer-events: none;
-        }
+ul.forces-list .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    &.selected {
+        box-shadow: unset;
+        background-color: var(--primary-light);
+        color: var(--primary);
+    }
+    &.deactivated {
+        cursor: unset;
+        pointer-events: none;
     }
 }
 
@@ -170,32 +158,12 @@ ul.forces-list {
     filter: blur(0.7rem);
 }
 
-.force-image {
-    position: relative;
-    width: 3.2rem;
-    height: 3.2rem;
-    margin-bottom: 1rem;
-
-    > .mask {
-        width: 100%;
-        height: 100%;
-        mask-repeat: no-repeat;
-        mask-size: cover;
-
-        > div {
-            width: 100%;
-            height: 100%;
-            &.no-gradient {
-                background: none !important;
-                background-color: var(--surface-alt) !important;
-            }
-        }
-    }
-}
-
-@media (max-width: 768px) {
-    ul.forces-list {
-        grid-template-columns: repeat(2, 1fr);
+.force-image > .mask {
+    mask-repeat: no-repeat;
+    mask-size: cover;
+    > div.no-gradient {
+        background: none !important;
+        background-color: var(--surface-alt) !important;
     }
 }
 </style>

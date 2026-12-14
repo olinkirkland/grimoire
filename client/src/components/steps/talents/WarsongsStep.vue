@@ -16,7 +16,7 @@
 
         <Card class="song-composition">
             <p v-html="t('Step.Bardsong.instructions')"></p>
-            <div class="inputs">
+            <div class="inputs w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.WARSONGS].songs[0]"
                     :placeholder="t('Step.Warsongs.placeholder-1')"
@@ -76,18 +76,5 @@ const talent = talentDefinitionsData.find((talent) => talent.id === Step.WARSONG
 :deep(.card--reference h2) {
     font-style: italic;
     color: var(--surface-alt);
-}
-
-.inputs {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
-@media (max-width: 768px) {
-    .inputs {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

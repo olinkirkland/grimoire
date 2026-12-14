@@ -23,7 +23,7 @@
             <TableCard :title="t('Step.Spellcraft.Magic-schools.label')" :items="spellcraftData.magicSchools">
                 <template #item="{ item }">
                     <div
-                        class="school-item"
+                        class="school-item justify-between w-full max-md:flex-col max-md:overflow-hidden"
                         @click="
                             adventurer.talentsData[Step.ARCANE_SPECIALTY].magicSchool = t(
                                 `Step.Spellcraft.Magic-schools.${capitalizeFirstLetter(item)}.label`
@@ -68,18 +68,12 @@ const talent = talentDefinitionsData.find((talent) => talent.id === Step.ARCANE_
 }
 
 .school-item {
-    width: 100%;
     display: flex;
-    justify-content: space-between;
     cursor: pointer;
 }
 
 @media (max-width: 768px) {
     .school-item {
-        display: flex;
-        flex-direction: column;
-
-        overflow: hidden;
         text-overflow: ellipsis;
         * {
             white-space: wrap;

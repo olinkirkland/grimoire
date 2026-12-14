@@ -1,6 +1,6 @@
 <template>
-    <div v-if="adventurer" class="page sheet-page">
-        <div class="sheet-page__toolbar">
+    <div v-if="adventurer" class="page sheet-page overflow-auto">
+        <div class="sheet-page__toolbar flex-wrap justify-center gap-4">
             <Button @click="onClickBack">
                 <i class="fas fa-arrow-left"></i>
                 <span>{{ t('Sheet.Page.back') }}</span>
@@ -11,7 +11,7 @@
             </Button>
         </div>
         <p class="sheet-page__hint">{{ t('Sheet.Page.hint') }}</p>
-        <CharacterSheet class="sheet-page__sheet" :adventurer="adventurer" />
+        <CharacterSheet class="sheet-page__sheet shrink-0" :adventurer="adventurer" />
     </div>
 </template>
 
@@ -57,7 +57,6 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .sheet-page {
-    overflow: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -68,9 +67,6 @@ onMounted(async () => {
 
 .sheet-page__toolbar {
     display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
 }
 
 .sheet-page__hint {
@@ -79,8 +75,6 @@ onMounted(async () => {
 }
 
 .sheet-page__sheet {
-    flex-shrink: 0;
-
     :deep(.character-sheet__page) {
         box-shadow: 0 0.05in 0.3in rgba(0, 0, 0, 0.25);
     }

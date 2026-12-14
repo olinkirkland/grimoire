@@ -14,11 +14,14 @@
             </div>
         </ReferenceCard>
         <Card glass class="added-trophies-card">
-            <ul v-if="adventurer.talentsData[Step.TROPHIES].trophies.length">
+            <ul
+                v-if="adventurer.talentsData[Step.TROPHIES].trophies.length"
+                class="w-full grid grid-cols-2 gap-4 max-md:grid-cols-1"
+            >
                 <Card v-for="(trophy, index) in adventurer.talentsData[Step.TROPHIES].trophies" class="added-trophy">
                     <div>
                         <h3>{{ trophy.name }}</h3>
-                        <p v-html="trophy.description"></p>
+                        <p class="-mt-1.5" v-html="trophy.description"></p>
                     </div>
                     <Button @click="onClickRemoveTrophy(index)">
                         <i class="fas fa-trash"></i>
@@ -92,32 +95,17 @@ function onClickRemoveTrophy(index: number) {
     width: 100%;
 }
 
-.added-trophies-card {
-    ul {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-        > .card {
-            flex-direction: row;
-            justify-content: space-between;
-            div {
-                > h3 {
-                    font-size: 1.6rem;
-                }
-                > p {
-                    margin-top: -0.4rem;
-                    font-style: italic;
-                    color: var(--surface-alt);
-                }
-            }
+.added-trophies-card ul > .card {
+    flex-direction: row;
+    justify-content: space-between;
+    div {
+        > h3 {
+            font-size: 1.6rem;
         }
-    }
-}
-
-@media (max-width: 768px) {
-    :deep(.added-trophies-card ul) {
-        grid-template-columns: 1fr;
+        > p {
+            font-style: italic;
+            color: var(--surface-alt);
+        }
     }
 }
 </style>
