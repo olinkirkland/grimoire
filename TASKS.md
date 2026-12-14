@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #21 -->
+<!-- Next available ID: #22 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -80,13 +80,15 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 - [x] #18 **Print/PDF export from the dynamic sheet** (M) — `client/src/components/steps/regular/ReviewStep.vue`, new user-facing sheet route/page, `client/src/router/index.ts`, `client/src/i18n/locales/en/translations.json`. _Depends on #17._
   - Review step opens the dynamic sheet and offers Print / Save as PDF via the browser print dialog (no new dependency). User chose PDF/print only: PNG export goes away.
   - Done: printing gives a clean landscape PDF for any path.
-- [~] #19 **Remove the PNG sheet painter** (S) _(in progress: `feat/remove-png-painter`)_ — `client/src/sheet-painter.ts`, `client/public/assets/sheets/*.png`, `client/src/assets/data/sheet-data.json`, `DevSheetPage.vue`'s PNG comparison, related tests and the `any` it carries. _Depends on #18 and the user approving the switch._
+- [x] #19 **Remove the PNG sheet painter** (S) — `client/src/sheet-painter.ts`, `client/public/assets/sheets/*.png`, `client/src/assets/data/sheet-data.json`, `DevSheetPage.vue`'s PNG comparison, related tests and the `any` it carries. _Depends on #18 and the user approving the switch._
   - Done: no code references the painter, templates or `sheet-data.json`; build and tests pass.
 
 - [x] #20 **Root `npm run dev` starts client and server** (S) — new root `package.json` + `package-lock.json`, root `.gitignore` (`node_modules/`), `AGENTS.md` (Commands). _User approved `concurrently` as the root's only devDependency._
   - `npm run dev` at the root runs both package dev scripts with prefixed output; Ctrl+C stops both. If the server exits (e.g. no `server/.env`), the client keeps running and the failure is clearly printed.
   - `npm run install:all` installs root, client and server.
   - Done: one command from the root serves http://localhost:5173 and the API on port 3000.
+- [ ] #21 **Root `npm install` installs client and server** (S) — root `package.json` (`postinstall` runs `npm --prefix client install` and `npm --prefix server install`; drop or simplify `install:all`), `AGENTS.md` Commands. _User request._
+  - Done: a fresh clone + `npm install` at the root leaves `node_modules` in root, `client/` and `server/`; `npm run dev` then works.
 
 ## P3 — Features
 
