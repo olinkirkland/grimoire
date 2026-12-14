@@ -8,9 +8,9 @@
         <div class="path-panel__talents">
             <TalentEntry
                 v-if="coreTalent"
-                :name="t(`Step.${capitalizeFirstLetter(coreTalent)}.title`)"
-                :description="t(`Step.${capitalizeFirstLetter(coreTalent)}.description`)"
-                :growth="t(`Step.${capitalizeFirstLetter(coreTalent)}.growth`)"
+                :name="t(`${coreKey}.title`)"
+                :description="wording(coreKey)"
+                :growth="hasSheet(coreKey) ? '' : t(`${coreKey}.growth`)"
                 :growth-label="t('Step.Core-talent.growth')"
                 :marks="1"
                 :trackers="TALENT_TRACKERS[coreTalent]"
@@ -24,7 +24,7 @@
                 v-for="(talent, i) in pathTalents"
                 :key="talent.id"
                 :name="t(`Step.Talents.${capitalizeFirstLetter(talent.id)}.name`)"
-                :description="t(`Step.Talents.${capitalizeFirstLetter(talent.id)}.description`)"
+                :description="wording(`Step.Talents.${capitalizeFirstLetter(talent.id)}`)"
                 :marks="talent.marks"
                 :trackers="TALENT_TRACKERS[talent.id]"
                 :color="color"
@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import type Adventurer from '@/adventurer';
-import { t } from '@/i18n/locale';
+import i18n, { t } from '@/i18n/locale';
 import { CORE_TALENT_BY_PATH, getTalentSpec, TALENT_IDS } from '@/talents';
 import { buildTalentNotes } from '@/talents/notes';
 import { talentBubbleKeys } from '@/utils/adventurer-util';
@@ -54,6 +54,17 @@ const props = defineProps<{ adventurer: Adventurer; color: string }>();
 const path = computed(() => props.adventurer.path ?? '');
 const pathName = computed(() => (path.value ? t(`Step.Path.${capitalizeFirstLetter(path.value)}.name`) : ''));
 const coreTalent = computed(() => CORE_TALENT_BY_PATH[path.value]);
+const coreKey = computed(() => `Step.${capitalizeFirstLetter(coreTalent.value ?? '')}`);
+
+/** Does this talent have the official sheet's condensed wording (`<key>.sheet`)? */
+function hasSheet(key: string) {
+    return i18n.global.te(`${key}.sheet`);
+}
+
+/** The condensed sheet wording when there is one, else the app's full rules text. */
+function wording(key: string) {
+    return t(hasSheet(key) ? `${key}.sheet` : `${key}.description`);
+}
 
 /** The path's non-core talents in registry order, each with how many bubbles the adventurer fills. */
 const pathTalents = computed(() =>
@@ -112,7 +123,7 @@ const notes = computed(() => buildTalentNotes(props.adventurer));
 .path-panel__talents {
     display: flex;
     flex-direction: column;
-    gap: 0.045in;
+    gap: 0.03in;
     padding: 0.05in 0.08in;
 }
 

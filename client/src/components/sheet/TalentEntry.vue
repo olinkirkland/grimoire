@@ -46,7 +46,7 @@ import type { SheetTracker } from './trackers';
 withDefaults(
     defineProps<{
         name: string;
-        /** Rules text from the translations; may hold <strong>/<em>/<br>. Never pass player text here. */
+        /** Sheet wording (or full rules text) from the translations; may hold <strong>/<em>/<br>/<ul>. Never pass player text here. */
         description: string;
         growth?: string;
         growthLabel?: string;
@@ -76,11 +76,12 @@ withDefaults(
 }
 
 .talent-entry__text {
-    // Smaller than the rest of the sheet: the app's rules text is longer than the printed sheet's condensed text
-    font-size: 0.9em;
+    // Larger than the 7.5pt sheet base (talents use the official sheet's condensed wording).
+    // Size and line-height are the most that keep the Wizard on one 11x8.5in page.
+    font-size: 8.25pt;
     text-align: justify;
     hyphens: auto;
-    line-height: 1.2;
+    line-height: 1.1;
 }
 
 .talent-entry__name {
