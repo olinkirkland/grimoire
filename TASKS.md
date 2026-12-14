@@ -6,7 +6,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 ## P2 — Quality & architecture
 
-- [ ] #22 **Tailwind setup, layout utilities only** (S) — `client/package.json` + lockfile (`tailwindcss`, `@tailwindcss/vite`; dependency approved by the user), `client/vite.config.ts`, a new Tailwind CSS entry imported once, `AGENTS.md` Conventions.
+- [~] #22 **Tailwind setup, layout utilities only** (S) _(in progress: `feat/tailwind-setup`)_ — `client/package.json` + lockfile (`tailwindcss`, `@tailwindcss/vite`; dependency approved by the user), `client/vite.config.ts`, a new Tailwind CSS entry imported once, `AGENTS.md` Conventions.
   - Tailwind v4 via `@tailwindcss/vite`. No Preflight (keep `reset.scss`). In `@theme`, clear the color, font-family, text-size, font-weight, letter-spacing and line-height namespaces so those utilities don't exist; set the `md` breakpoint to 768px. Spacing stays the default 0.25rem.
   - AGENTS.md gets the Tailwind rules below.
   - Done: `flex gap-4 max-md:flex-col` works; `text-red-500` and `font-bold` generate nothing; every screen is unchanged (before/after screenshots).
