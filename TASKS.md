@@ -43,7 +43,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Remove `spellcraft` from the wizard fixture's `talents`; add a test for the stripped case.
   - Done: a save listing its core talent in `talents` opens the Talents step without errors.
 
-- [~] #15 **Schema v2: fix talent data keys + string theorems** (M) — `client/src/schema/**`, `client/src/adventurer.ts` (`CURRENT_SCHEMA_VERSION` only), `client/src/talents/core-talents.ts`, `client/src/talents/path-talents.ts`, `client/src/talents/data-types.ts`, `client/src/talents/core-summaries.ts`, `client/src/talents/path-summaries.ts`, `client/src/talents/__snapshots__/**`, `client/test/fixtures/**`, related tests. _User approved the saved-format change._ _(in progress: `feat/schema-v2`)_
+- [x] #15 **Schema v2: fix talent data keys + string theorems** (M) — `client/src/schema/**`, `client/src/adventurer.ts` (`CURRENT_SCHEMA_VERSION` only), `client/src/talents/core-talents.ts`, `client/src/talents/path-talents.ts`, `client/src/talents/data-types.ts`, `client/src/talents/core-summaries.ts`, `client/src/talents/path-summaries.ts`, `client/src/talents/__snapshots__/**`, `client/test/fixtures/**`, related tests. _User approved the saved-format change._
   - v1 → v2 migration: Pact `patron.followerSize` → `followers` (keep a chosen value); `spellCrucibles.focus` → `form` for Spellcraft, Arcane Training and Alchemist; theorem strings → `{ name, magicSchool: '' }`.
   - Defaults and sheet notes use the new keys, so the Pact's Following choice reaches the sheet.
   - Done: a v1 save with `followers: 'many'` exports "followers? many"; old saves keep every choice; the wizard fixture's theorem renders by name.
@@ -71,7 +71,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 ## P3 — Features
 
-- [~] #10 **Dynamic sheet prototype (Wizard)** (M) — new `client/src/components/sheet/**`, a dev-only route in `client/src/router/index.ts`. _Depends on #8. User confirmed: mirror the official v1.4 layout; use the app fonts (Arvo + Oleo Script Swash Caps)._ _(in progress: `feat/sheet-prototype`)_
+- [x] #10 **Dynamic sheet prototype (Wizard)** (M) — new `client/src/components/sheet/**`, a dev-only route in `client/src/router/index.ts`. _Depends on #8. User confirmed: mirror the official v1.4 layout; use the app fonts (Arvo + Oleo Script Swash Caps)._
   - Render the Wizard sheet as Vue/HTML blocks with roughjs SVG marks and a landscape print stylesheet, driven by the registry.
   - Lives beside the existing PNG export; no user-facing change.
   - Done: user reviews the prototype side by side with the PNG sheet.
