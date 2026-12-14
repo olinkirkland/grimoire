@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #16 -->
+<!-- Next available ID: #20 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -68,6 +68,20 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Remove the hardcoded `IMPORT PAGE` heading and the raw encoded data.
   - Show the same localized loading state as `/s/:id` (reuse or extract it into `ui/`).
   - Done: opening an `/i/` link never shows raw data on screen.
+
+- [ ] #16 **Short sheet wording for talents** (M) — `client/src/i18n/locales/en/translations.json` (new `Talents.<id>.sheet` keys), `client/src/components/sheet/TalentEntry.vue`, `client/src/components/sheet/CharacterSheet.test.ts`.
+  - Transcribe each talent's condensed wording from the official sheet PNGs in `client/public/assets/sheets/` (user confirmed copying the official sheet under CC-BY).
+  - `TalentEntry` prints the short wording at a readable size; talents with no sheet wording fall back to the full rules text.
+  - Done: the Wizard sheet fits one page with talent text noticeably larger than ~6.75pt.
+- [ ] #17 **Dynamic sheet for all 15 paths** (L) — `client/src/components/sheet/**`, `client/src/talents/types.ts` + registry entries (`tracker` field), remove `client/src/components/sheet/trackers.ts`, tests. _Depends on #16 (shares sheet files)._
+  - Path panels and trackers for every path, driven by the registry; trackers move from `trackers.ts` into each talent's `tracker` field.
+  - Page-overflow rules: long characters flow onto a second landscape page cleanly, nothing cut off.
+  - Done: `/dev/sheet/<id>` renders a fixture for each of the 15 paths; user compares with the PNG sheets.
+- [ ] #18 **Print/PDF export from the dynamic sheet** (M) — `client/src/components/steps/regular/ReviewStep.vue`, new user-facing sheet route/page, `client/src/router/index.ts`, `client/src/i18n/locales/en/translations.json`. _Depends on #17._
+  - Review step opens the dynamic sheet and offers Print / Save as PDF via the browser print dialog (no new dependency). User chose PDF/print only: PNG export goes away.
+  - Done: printing gives a clean landscape PDF for any path.
+- [ ] #19 **Remove the PNG sheet painter** (S) — `client/src/sheet-painter.ts`, `client/public/assets/sheets/*.png`, `client/src/assets/data/sheet-data.json`, `DevSheetPage.vue`'s PNG comparison, related tests and the `any` it carries. _Depends on #18 and the user approving the switch._
+  - Done: no code references the painter, templates or `sheet-data.json`; build and tests pass.
 
 ## P3 — Features
 
