@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Sorcery.title`) }}</h3>
                 <p v-html="t(`Step.Sorcery.description`)"></p>
-                <ul class="magic-paths">
+                <ul class="magic-paths mt-4 grid w-full gap-4">
                     <ToggleCard
                         v-for="(magicPath, index) in magicPathsData"
                         :key="index"
@@ -16,7 +16,7 @@
                         <em class="text-center">{{ t(`Step.Sorcery.Magic-paths.label`) }}</em>
                     </ToggleCard>
                 </ul>
-                <ul class="magic-techniques">
+                <ul class="magic-techniques mt-4 grid w-full gap-4">
                     <ToggleCard
                         v-for="(magicTechnique, index) in magicTechniquesData"
                         :key="index"
@@ -27,7 +27,7 @@
                         <em class="text-center">{{ t(`Step.Sorcery.Magic-techniques.label`) }}</em>
                     </ToggleCard>
                 </ul>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Sorcery.growth') }}
@@ -37,7 +37,7 @@
         </ReferenceCard>
         <Card class="random-wild-surges">
             <p v-html="t('Step.Sorcery.Wild-surges.instructions')"></p>
-            <div class="crucibles">
+            <div class="crucibles grid w-full grid-cols-2 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     :title="t('Step.Sorcery.Wild-surges.A.title')"
                     :items="wildSurgesData.a"
@@ -90,28 +90,17 @@ function onToggleTechnique(technique: string) {
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
 ul.magic-paths,
 ul.magic-techniques {
-    margin-top: 1rem;
-    width: 100%;
-    display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: 1rem;
 }
 
-.crucibles {
-    display: grid;
+.crucibles > .card {
     width: 100%;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    > .card {
-        width: 100%;
-        grid-column: span 1;
-    }
+    grid-column: span 1;
 }
 
 @media (max-width: 1024px) {
@@ -125,10 +114,6 @@ ul.magic-techniques {
     ul.magic-paths,
     ul.magic-techniques {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .crucibles {
-        grid-template-columns: repeat(1, 1fr);
     }
 }
 </style>

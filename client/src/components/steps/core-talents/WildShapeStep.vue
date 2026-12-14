@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Wild-shape.title`) }}</h3>
                 <p v-html="t(`Step.Wild-shape.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong>
                         : {{ t('Step.Wild-shape.growth') }}
@@ -30,16 +30,16 @@
                         <!-- The beast talent exists in the talentsData array -->
                         <div
                             v-if="talentsData.find((t) => t.id === item.talent)"
-                            class="existing-talent"
+                            class="existing-talent items-center gap-4 ml-auto"
                             @click="onClickTalent(item.talent)"
                         >
-                            <p class="talent-name">
+                            <p class="talent-name w-auto ml-auto">
                                 {{ t(`Step.Talents.${capitalizeFirstLetter(item.talent)}.name`) }}
                             </p>
                             <i class="fas fa-info-circle"></i>
                         </div>
                         <!-- The beast talent does not exist in the talentsData array -->
-                        <p class="talent-name" v-else>
+                        <p class="talent-name w-auto ml-auto" v-else>
                             {{ t(`Step.Wild-shape.Wild-talents.Talents.${item.talent}`) }}
                         </p>
                     </template>
@@ -95,16 +95,11 @@ function onClickTalent(talent: string) {
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 
 .existing-talent {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-left: auto;
-
     i {
         cursor: pointer;
         color: var(--surface-alt);
@@ -113,9 +108,7 @@ function onClickTalent(talent: string) {
 }
 
 .talent-name {
-    width: auto;
     text-align: right;
-    margin-left: auto;
 }
 
 .card.druidic-tells {

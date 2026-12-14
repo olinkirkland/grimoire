@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Frenzy.title`) }}</h3>
                 <p v-html="t(`Step.Frenzy.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Frenzy.growth') }}
@@ -24,7 +24,7 @@
         </Card>
         <Card class="scars">
             <p v-html="t('Step.Frenzy.Scars.instructions')"></p>
-            <ul class="scars-inputs">
+            <ul class="scars-inputs w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <InputGroup
                     v-model="adventurer.talentsData[Step.FRENZY].scars[0]"
                     :placeholder="t('Step.Frenzy.Scars.placeholder-1')"
@@ -92,20 +92,6 @@ function onClickRandomizeScar(index: number) {
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
-}
-
-.scars-inputs {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
-@media (max-width: 768px) {
-    .scars-inputs {
-        grid-template-columns: 1fr;
-    }
 }
 </style>

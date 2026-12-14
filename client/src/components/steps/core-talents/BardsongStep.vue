@@ -5,7 +5,7 @@
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Bardsong.title`) }}</h3>
                 <p v-html="t(`Step.Bardsong.description`)"></p>
-                <Card class="growth">
+                <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
                         >: {{ t('Step.Bardsong.growth') }}
@@ -91,7 +91,6 @@ const props = defineProps({
 }
 
 .card.growth {
-    margin-top: 1rem;
     background-color: var(--surface);
 }
 

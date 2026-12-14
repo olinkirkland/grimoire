@@ -1,7 +1,7 @@
 <template>
     <StepFrame>
         <Card>
-            <div class="talent-block">
+            <div class="talent-block flex-col w-full">
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <Transition name="fade" mode="out-in">
                     <h3 v-if="adventurer.talentsData[Step.CUSTOM].name">
@@ -49,9 +49,7 @@ const props = defineProps({
 
 <style scoped lang="scss">
 .talent-block {
-    width: 100%;
     display: flex;
-    flex-direction: column;
 
     > .input-group:not(:last-child),
     .text-area-group:not(:last-child) {
