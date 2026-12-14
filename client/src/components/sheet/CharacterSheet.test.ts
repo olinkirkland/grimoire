@@ -12,6 +12,7 @@ vi.mock('@/i18n/locale', async (importOriginal) => {
 });
 
 import { createAdventurer } from '@/adventurer';
+import i18n from '@/i18n/locale';
 import { getTalentTemplate } from '@/utils/adventurer-util';
 import { createApp, nextTick } from 'vue';
 import CharacterSheet from './CharacterSheet.vue';
@@ -66,5 +67,44 @@ describe('CharacterSheet', () => {
         // roughjs drew the marks as SVG
         expect(root.querySelectorAll('svg.rough-mark path').length).toBeGreaterThan(0);
         unmount();
+    });
+
+    function entryText(root: HTMLElement, name: string) {
+        const entry = Array.from(root.querySelectorAll('.talent-entry')).find((e) =>
+            e.querySelector('.talent-entry__name')?.textContent?.includes(name)
+        );
+        return entry?.querySelector('.talent-entry__text')?.innerHTML ?? '';
+    }
+
+    it("prints the official sheet's short wording for a talent that has it", async () => {
+        const { root, unmount } = await mountSheet();
+
+        // Familiar's full rules text says "an extension of yourself"; the sheet wording does not
+        const familiar = entryText(root, 'Familiar');
+        expect(familiar).toContain('You manifest a small magical creature. You can communicate telepathically');
+        expect(familiar).not.toContain('extension of yourself');
+
+        // The core talent's sheet wording carries its growth in brackets, so no second growth note is added
+        const spellcraft = entryText(root, 'Spellcraft');
+        expect(spellcraft).toContain('[Growth: 2 levels/1 spell, potent spell, and spell theorem]');
+        expect(spellcraft.match(/Growth/g)).toHaveLength(1);
+        unmount();
+    });
+
+    it('falls back to the full rules text for a talent without sheet wording', async () => {
+        const messages = i18n.global.getLocaleMessage('en') as unknown as {
+            Step: { Talents: { Colleagues: { sheet?: string } } };
+        };
+        const colleagues = messages.Step.Talents.Colleagues;
+        const sheet = colleagues.sheet;
+        delete colleagues.sheet;
+        try {
+            const { root, unmount } = await mountSheet();
+            // Only the full description italicises "powerful, eccentric"
+            expect(entryText(root, 'Colleagues')).toContain('<em>powerful, eccentric</em>');
+            unmount();
+        } finally {
+            colleagues.sheet = sheet;
+        }
     });
 });

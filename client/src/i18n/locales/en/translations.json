@@ -208,7 +208,10 @@
             "remove": "Remove arc",
             "title": "Arcs"
         },
-        "Awakened-mind": { "title": "Awakened Mind" },
+        "Awakened-mind": {
+            "title": "Awakened Mind",
+            "sheet": "You have spellcasting ability. Your bastions act as touchstones for your magic. Each session, you have <strong>8 power points</strong>. Spend 1 power point to cast a spell. You can augment it by spending 1 or more points to: <em>cast a potent spell—take +1d (max once) on the roll—ignore thorns from damage—add another bastion as a touchstone</em>. [Growth: 2 levels/1 bastion, 2 power points per session]"
+        },
         "Background-2": { "title": "Background 2" },
         "Background": {
             "Names": {
@@ -414,6 +417,7 @@
             "description": "Each session, you can sing <strong>3 bardsongs</strong>, rolling Presence.<ul><li>Sing one to pull off a <strong><em>potent feat of emotional influence</em></strong>, like <em>eliciting a vex response in an NPC, buffing a group of allies, or inflicting hindrances on enemies</em>.</li><li>You can also sing one to <strong><em>interrupt</em></strong> an impact move.</li></ul>Each session, you can also sing <strong>3 melodies</strong>, spur of the moment tunes without specific composition. Spend them to: <em>assist without risk—calm or intensify a vex response—clear a mark</em>. These don't require a roll. You cannot affect yourself.",
             "examples": "Below are some example compositions and how potent feats of emotional influence can be brought into play:<ul><li><strong>Haunting Requiem of Fear</strong>: The villagers abandon their homes, terrified of shadows that aren't there.</li><li><strong>Playful Ballad of Joy</strong>: A tense negotiation dissolves into laughter, everyone suddenly sharing joyful stories.</li><li><strong>Whimsical Serenade of Wonder</strong>: The towering golem halts, transfixed by the sudden beauty of a flower.</li></ul>",
             "growth": "Every 3 levels, gain +1 bardsong and +1 melody per session.",
+            "sheet": "You can sing <strong>3 bardsongs</strong> <em>(session)</em>. Choose a <strong>Style + Tune of Impact</strong> and roll Presence. Sing one to pull off a <strong><em>potent feat of emotional influence</em></strong> or <strong><em>interrupt</em></strong> any impact move. You can also sing <strong>3 melodies</strong> <em>(session)</em> without a roll or composition to: <em>assist without risk—calm or intensify a vex response—clear a mark</em>. [Growth: 3 levels/+1 bardsong, +1 melody].",
             "instructions": "A bardsong's effect flows from its composition. Choose a <strong></em>style</em></strong>, <strong><em>tune</em></strong>, and <strong><em>impact</strong></em> that matches the effect.",
             "title": "Bardsong"
         },
@@ -543,6 +547,7 @@
             },
             "description": "Your god grants you spellcasting ability. You roll a domain pool to cast. That domain pool and your god's epithet serve as touchstones.<br />You have <strong>1 major domain</strong>, a 6d power pool, and <strong>2 minor domains</strong>, each a 4d power pool. These pools replenish each session. You can drop 1d and roll the domain to cast a <strong></em>potent spell</em></strong>.",
             "growth": "Every 2 levels, increase one domain pool by 1d (max 8d).",
+            "sheet": "Your god grants you spellcasting ability. You roll a domain pool to cast and that domain pool and your god’s epithet serve as touchstones. Your major domain is a 6d pool and your minor domains are 4d pools. They replenish each session. You can drop 1d and roll the domain to cast a <strong><em>potent spell</em></strong>. [Growth: 2 levels/increase one domain pool by 1d (max 8d).]",
             "title": "Channel Divinity"
         },
         "Core-talent": { "growth": "Growth", "heading": "Core Talent" },
@@ -698,6 +703,7 @@
             },
             "description": "Your body itself is a weapon, and anything in your hands is merely an extension of it.You never suffer thorns due to weapon matchups. Once per session, you can <strong>interrupt</strong> with a: <em>philosophical point—quick reaction—stunning strike</em>. Each scene, you have <strong>4 flow</strong>.<br />You can spend it to:<ul><li>Ignore difficulty thorns from: <em>being outnumbered—a single powerful opponent</em>.</li><li>Attempt a fluid maneuver. Before rolling, declare you want to also: <em>disarm them—redirect momentum—reposition you, them, or both</em>. On a perfect or messy, it happens.</li><li>Pull off a <strong><em>potent feat of mystical grace</em></strong>, like <em>running across water</em> or <em>falling harmlessly from a great height</em>. <em>For 1 more flow</em>, extend this to those you're touching.</li></ul>",
             "growth": "Every 3 levels, increase flow by 1 per scene and interrupts by 1 per session.",
+            "sheet": "Never face a disadvantage due to a weapon matchup. Once per session, you can <strong>interrupt</strong> with a: <em>philosophical point—quick reaction—stunning strike</em>. Each scene, you have <strong>4 flow</strong>. Spend it to:<ul><li>Ignore difficulty thorns from: <em>being outnumbered—a single powerful opponent</em>.</li><li>Attempt a <strong><em>fluid maneuver</em></strong>. Before rolling, declare you want to also: <em>disarm them—redirect momentum—reposition you, them, or both</em>. On a perfect or messy, it happens.</li><li>Pull off a <strong><em>potent feat of mystical grace</em></strong>, like running across water or falling harmlessly from a great height. <em>For 1 more flow,</em> extend this to those you’re touching.</li></ul>[Growth: 3 levels/+1 flow per scene and +1 interrupts per session]",
             "title": "Discipline"
         },
         "Divine-blessing": { "Painter": { "god": "God: {name}" }, "title": "Divine Blessing" },
@@ -808,6 +814,7 @@
             },
             "description": "Each session, you have a <strong><em>3d Contingency</em></strong> resource pool, always planning ahead. You can roll the pool as bonus dice after any roll that falls within your expertise. Choose a skillset below as your expertise.",
             "growth": "Every 2 levels, increase Contingency by 1d.",
+            "sheet": "Choose a skillset below as your expertise:<ul><li><strong><em>Skullduggery</em></strong>: Take +1d at stealth, picking locks, lying, and sleight of hand.</li><li><strong><em>Assassination</em></strong>: Take +1d at stealth, tracking people, opening strikes, and disguises.</li></ul>Each session, you have a <strong><em>3d Contingency</em></strong> pool, always planning ahead. You can roll it as bonus dice after any roll within your expertise. [Growth: 2 levels/+1d Contingency]",
             "title": "Expertise"
         },
         "Familiar": {
@@ -879,6 +886,7 @@
             },
             "description": "Once per session, or when you get bloodied or take vex, you can enter a <strong>frenzy</strong> for a scene. During the frenzy, you can only take aggressive actions. You also:<ul><li>Take +1d for each mark you have and ignore all thorns from harm and marks.</li><li>Inflict <strong><em>collateral damage</em></strong> on each action roll, regardless of the outcome. You must choose one: <em>send something flying—smash mooks—throw insults—wreck something</em>.</li><li>Always get a final action when dropped. On a critical, ignore getting dropped.</li></ul>You can only exit a frenzy when <em>no challenger stands before you</em>, you get dropped, or you <strong>push yourself</strong> to calm down.",
             "growth": "Every 3 levels, gain 1 free activation of this per session.",
+            "sheet": "Once per session, or when you get bloodied or take vex, you can enter a frenzy for a scene. During the frenzy, you can only take aggressive actions. You also:<ul><li>Take +1d for each mark you have and ignore all thorns from harm and marks.</li><li><strong>Collateral damage</strong>: <em>send something flying—smash mooks—throw insults—wreck something</em>.</li><li>Always get a final action when dropped. On a critical, ignore getting dropped.</li></ul>You can only exit a frenzy when: <em>no challenger stands before you—get dropped—push yourself</em>. [Growth: 3 levels/1 free activation of frenzy per session]",
             "title": "Frenzy"
         },
         "Herbalism": {
@@ -1131,6 +1139,7 @@
             },
             "description": "Twice per session, you can declare a weakness in a non-humanoid creature. Describe what you know or see, tagging it with a <strong><em>2d Weakness</em></strong> pool. When anyone targets the weakness specifically, you roll the pool as bonus dice on their roll. As it depletes, the creature learns to hide its weakness, causing it to shift its behavior. <strong>Take spark</strong> when a Weakness die rolls a perfect (not the overall result).<br /><strong><em>Prowess</em></strong>: Take +1d at stealth, traversal, setting traps, and tracking.",
             "growth": "Every 2 levels, you can use Hunter's Mark one more time per session.",
+            "sheet": "Twice per session, you can declare a weakness in a non-humanoid creature. Describe and tag it with a <strong><em>2d Weakness</em></strong> pool. When anyone targets the weakness, roll the pool as bonus dice on their roll. <strong>Take spark</strong> when a Weakness die rolls a perfect (not the overall result). [Growth: 2 levels/+1 use per session]<br /><strong><em>Prowess</em></strong>: Take +1d at stealth, traversal, setting traps, and tracking.",
             "title": "Hunter's Mark"
         },
         "Ingenuity": {
@@ -1257,6 +1266,7 @@
             },
             "description": "You harness the power of creativity. Begin play with <strong><em>1 minor arcana</em></strong> and <strong><em>1 major arcana</em></strong> (you can choose a preset or work with the GM to create your own arcana). You do not have talents—instead choose a <strong>gadget</strong> from your path list or reflavor anon-path talent as a gadget.<br />When given time, you can pull off <strong><em>potent feats of mechanical ingenuity</em></strong> like <em>crafting a temporary device without proper materials</em> or <em>combining arcana and gadgets for wild effects</em>.<br />You can <strong>push yourself</strong> to do it on the spot.<br /><strong><em>Engineering</em></strong>: Take +1d at creating, repairing, or destroying mechanisms and arcana.",
             "growth": "Every 2 levels, gain a new minor and major arcana.",
+            "sheet": "Begin play with 1 minor and 1 major arcana. When given time, you can pull off <strong><em>potent feats of mechanical ingenuity</em></strong>. You can push yourself to do it on the spot. Others can use your gadgets, but take +1t and must always roll to use them. [Growth: 2 levels/1 minor arcana and 1 major arcana]<br /><strong><em>Engineering</em></strong>: Take +1d at creating, repairing, or destroying mechanisms and arcana.",
             "title": "Ingenuity"
         },
         "Mastered-theorem": {
@@ -1316,6 +1326,7 @@
             },
             "description": "You draw power from an oath you swear to uphold until you die. Your oath is comprised of <strong>three core tenets</strong> which dictate your behavior. You don't take thorns from bloodied or rattled, instead taking +1d on rolls with the related physical or mental stats. Each session, you also have <strong>3 smite</strong>. When attacking someone in combat or argument, you can spend it 1-for-1 to drop dice from a task pool <strong><em>after</em></strong> rolling it.<br /><strong>Affirmation</strong>: Each session, you can <strong><em>give spark to one player</em></strong> who joined a scene involving your tenets, whether they followed them or tried leading you astray. When a tenet is in violation, discuss the toll that has had on you and think on a chance for atonement. <strong>Take 1 less smite</strong> for each tenet in violation. When you atone, <strong>take spark</strong>.",
             "growth": "Every 2 levels, increase smite by 1.",
+            "sheet": "You draw power from your three tenets. You don’t take thorns from bloodied or rattled, instead taking +1d on rolls with the related physical or mental stats. Each session, you have <strong>3 smite</strong>. When attacking in combat or argument, spend it 1-for-1 to drop dice from a task pool <strong><em>after</em></strong> rolling it.<br /><strong>Affirmation</strong>: Before each session, state your tenets and discuss how they came up last session. <strong><em>Give spark to one player</em></strong> who joined a scene involving your tenets. <strong>Take 1 less smite</strong> for each tenet in violation. [Growth: 2 level/increase smite by 1]",
             "oathbreaker": "<strong>Oathbreaker</strong>: You lose your Oathsworn core talent, but gain hidden potential. You may choose a new non-core talent or the Warlock's Pact core talent in its place.",
             "redemption": "<strong>Redemption</strong> requires an appropriately epic Ritual of Atonement at a sacred place or a mythic deed to atone for your transgressions. Success restores your core talent while allowing you to keep the talent gained from breaking your oath. Redemption is possible only once.",
             "title": "Oathsworn"
@@ -1452,6 +1463,7 @@
             "description": "Create your patron, a powerful otherworldly being you've made a pact with to gain <strong>gifts</strong> in exchange for <strong>obligations</strong>.",
             "gifts": "<strong>Gifts</strong>: Your patron actively or passively meddles in your affairs. Before each session, roll 2d and write these results down as Gifts. During the session, you can replace <strong><em>any</em></strong> rolled d6 <em>(by anyone)</em> with one of your gift results, then erase the Gift.<br /><ul><li>You can cast cantrips with your patron's trappings as touchstones, useful as <em>set dressing</em> and <em>cantrip utility</em>.</li><li><strong><em>You gain a bonus talent</em></strong>, and each of your talents is infused with their trappings.</li></ul>",
             "growth": "Every 3 levels, gain a bonus talent, but decrease max Patience by 2d.",
+            "sheet": "Your patron gives you gifts in exchange for obligations. Before each session, <strong>roll 2d</strong> and write these results down as <strong>Gifts</strong>. During the session, you can replace any rolled d6 <em>(by anyone)</em> with a gift result, then erase it. You can also cast cantrips with your patron’s trappings as touchstones, useful as <em>set dressing</em> and <em>magic utility</em>. Gain a bonus talent and each talent is infused with your patron’s trappings. Your obligation is an <strong><em>8d Patience</em></strong> pool. [Growth: 3 levels/gain a bonus talent, -2d max <strong><em>Patience</em></strong>.]",
             "obligations": "<strong>Obligations</strong>: Each patron has different demands. You have an extra story arc to rep- resent their demands. Some patrons expect meaningful progress, while others ask only for the lightest of service. You define what this means.<br />Before each session, discuss this story arc. Your patron has an <strong><em>8d Patience</em></strong> pool. Roll it if your patron was not satisfied with last session's progress. At 0d, your patron will give you a visit in some form to <strong><em>clear up the issue</em></strong>, replenishing the pool.",
             "title": "Pact"
         },
@@ -1990,6 +2002,7 @@
             },
             "description": "You have spellcasting ability. You roll Presence to cast and your magic paths and tech-niques serve as touchstones.<br />You can cast spells at-will, though they always carry risk and require a roll. When you cast, each spell must combine at least one magic path and one technique as touchstones. You can <strong>push yourself</strong> to cast a <strong><em>potent spell</em></strong>, but gain no free activation of it.<br />When casting, rolling two or more 1s (including thorns) triggers a secondary <strong>wild surge</strong>—raw magic spirals out of your control. <strong><em>Make a 2d story roll</em></strong> to see what happens.The effect might stem from your touchstones, raw magical essence, or somethingchaotically random. Use the GM crucible or ask around your group for ideas.<br />Choose any 4 with at least 1 magic path and 1 technique.",
             "growth": "Every 2 levels, gain a new technique or magic path.",
+            "sheet": "You have spellcasting ability. You roll Presence to cast and your magic paths and techniques serve as touchstones. You can cast spells at-will, though they always carry risk and require a roll. You can <strong>push yourself</strong> to cast a potent spell, but gain no free activation of it. When casting, rolling two or more 1s triggers a secondary <strong><em>wild surge</em></strong>—raw magic spirals out of your control. Make a 2d story roll to see what happens. Use the GM crucible or ask your group for ideas. [Growth: 2 levels/gain a new technique or magic path]",
             "title": "Sorcery"
         },
         "Spellcraft": {
@@ -2139,6 +2152,7 @@
             },
             "description": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are cast- ing serves as its touchstone. You know 4 spell theorems inscribed in your spellbook, created using the Spell Crucible. Each session, you can cast 4 spells and 2 potent spells. You choose which spell theorem to use when you cast.<br />You can learn new spell theorems from studying and experimenting with scrolls, which you might find as treasure or obtain from other wizards. This consumes the scroll.",
             "growth": "Every 2 levels, increase the castings of spells and potent spells per session by 1 and create 1 new spell theorem with the Spell Crucible.",
+            "sheet": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. Each session, you can cast 4 spells and 2 potent spells. You choose which spell theorem to use when you cast. You can learn new spell theorems from studying and experimenting with scrolls. This consumes the scroll. [Growth: 2 levels/1 spell, potent spell, and spell theorem]",
             "specialty": "<strong>Arcane Specialty</strong>: On a critical with {school}, <strong>take spark</strong>.",
             "title": "Spellcraft"
         },
@@ -2154,395 +2168,493 @@
         "Talents": {
             "According-to-plan": {
                 "description": "You gain 1 story per session and can spend story to flashback to utilizing subterfuge in a way that's immediately relevant, like swiping some keys, paying off a guard, or preparing an escape route. Make a montage roll, taking +1d for Expertise. The GM always takes suspense in place of an impact move.",
+                "sheet": "You gain 1 story per session and can spend story to flashback to utilizing subterfuge in a way that’s immediately relevant, like swiping some keys, paying off a guard, or preparing an escape route. Make a montage roll, taking +1d for Expertise. The GM always takes suspense in place of an impact move.",
                 "name": "According to Plan"
             },
             "Aegis": {
                 "description": "You take +1d when defending with a shield and can use it to make a defense roll in a near- by ally's place. You can <strong>push yourself</strong> to defend multiple allies from a single attack, like <em>blocking dragonfire</em>. On a perfect, everyone you protected takes spark.",
+                "sheet": "You take +1d when defending with a shield and can use it to make a defense roll in a nearby ally’s place. You can <strong>push yourself</strong> to defend multiple allies from a single attack, like blocking dragonfire. On a perfect, everyone you protected <strong>takes spark</strong>.",
                 "name": "Aegis"
             },
             "Alchemist": {
                 "description": "Each session, you have a <strong><em>4d Potions</em></strong> resource pool. You can have a minor potion and roll the pool, or drop 1 and roll for a major potion. You know recipes for your spell theorems, plus two more rolled on the Spell Crucible.<br />You can learn new recipes by sacrificing potions you find in the world.",
+                "sheet": "Each session, you have a <strong><em>4d Potions</em></strong> resource pool. You can have a minor potion and roll the pool, or drop 1 and roll for a major potion. You know recipes for your spell theorems, plus two more. Learn new recipes by sacrificing potions.",
                 "name": "Alchemist"
             },
             "Anchorshot": {
                 "description": "You have a hook, harpoon, and rope contraption that anchors large monsters to the ground. With it, you have <strong><em>potency</em></strong> to hinder the movement of anything elephant-sized or larger. When hit, the target becomes <strong><em>4d Tethered</em></strong>. It anchors to the ground so you can leave it.",
+                "sheet": "You have <strong><em>potency</em></strong> to hinder the movement of anything elephant-size or larger. When hit, the target becomes <strong><em>4d Tethered</em></strong>. It anchors to the ground so you can leave it.",
                 "name": "Anchorshot"
             },
             "Animal-companion": {
                 "description": "You're accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> that it knows and <strong><em>2 flaws</em></strong> that it has:<br /><strong>Tricks</strong>: <em>distract—fight—guard—perform—rescue—retrieve—scout—search—track—warn.</em><br /><strong>Flaws</strong>: <em>aggressive—clumsy—grumpy—insatiable—jumpy—noisy—overprotective—scary—unruly.</em><br />You roll 3d for anything it knows a trick for and 1d on everything else. It has only two damage boxes, <strong><em>marked</em></strong> (for any mark) and <strong><em>hurt</em></strong> (for bloodied or rattled). You can always have it exit a scene when hurt. If lost, you can bond with a new animal or select a new talent.<br /><em>Special: You can take this talent again to grant it 3 more tricks and another marked box.</em>",
+                "sheet": "You’re accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> and <strong><em>2 flaws</em></strong>. You roll 3d for its tricks and 1d otherwise. It has only two damage boxes, marked and hurt (for harm). It can always exit a scene when hurt.",
                 "name": "Animal Companion"
             },
             "Arcane-specialty": {
                 "description": "Choose your specialty school. All of your spell theorems now have it plus another school. When casting, choose which school to use. On a critical with your specialty school, <strong>take spark</strong>.",
+                "sheet": "Choose your specialty school. All of your spell theorems now have it plus another school. When casting, choose which school to use. On a critical with your specialty school, <strong>take spark</strong>.",
                 "name": "Arcane Specialty"
             },
             "Arcane-training": {
                 "description": "You have spellcasting as the Spellcraft talent. You roll Wits and can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls.",
+                "sheet": "You have spellcasting as the Spellcraft talent. You roll Wits and can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls.",
                 "name": "Arcane Training"
             },
             "Arcanist": {
                 "description": "You take +1d when rolling an arcana's pool and ignore the first die that would be dropped. You also gain 3 <em>minor arcana</em> and 1 <em>major arcana</em> that you've either created or found.",
+                "sheet": "Take +1d when rolling an arcana’s pool and ignore the first die that would be dropped. You also gain <strong><em>3 minor arcana</em></strong> and <strong><em>1 major arcana</em></strong> that you’ve either created or found.",
                 "name": "Arcanist"
             },
             "Authority": {
                 "description": "Your presence fills the air with authority. The GM judges an NPC's response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>, like <em>ordering a demon to kneel or silencing a riot with a word</em>.",
+                "sheet": "Your presence fills the air with authority. The GM judges an NPC’s response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>.",
                 "name": "Authority"
             },
             "Automatons": {
                 "description": "You have three small helpers you created. Each has a different descriptor, an adjective that determines what tasks they can do. Each session, each has a <strong><em>2d power pool</em></strong> you roll to perform tasks. When assisting, they roll 1d of their pool. They can follow simple commands, without which they will simply search for you.",
+                "sheet": "You have three small helpers you created. Each session, each has a <strong><em>2d power pool</em></strong> you roll to perform tasks. When assisting, they roll 1d of their pool. [Read full book description.]",
                 "name": "Automatons"
             },
             "Awaken": {
                 "description": "Once per scene, you may awaken a living natural feature—plants, animals, insects, fungi, or the like—within or nearby the scene. It gains awareness and purpose, forming a <strong><em>3d power pool</em></strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
+                "sheet": "Once per scene, you may awaken a living natural feature—plants, animals, insects, fungi—within or nearby the scene. It gains awareness and purpose, forming a <strong><em>3d power pool</em></strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
                 "name": "Awaken"
             },
             "Bardic-lore": {
                 "description": "You gain any 3 wises and 1 extra story per session. You take +1d on any story rolls pertaining to what you know or story details you add.",
+                "sheet": "You gain any 3 wises and 1 extra story per session. You take +1d on any story rolls pertaining to what you know or story details you add.",
                 "name": "Bardic Lore"
             },
             "Blessed": {
                 "description": "Once per session, you can re-roll a roll you just made as your god attempts to intervene. The re-roll is made without any thorns on it. On a perfect, <strong>take spark</strong>.",
+                "sheet": "Once per session, you can re-roll a roll you just made as your god attempts to intervene. The re-roll is made without any thorns on it. On a perfect, <strong>take spark</strong>.",
                 "name": "Blessed"
             },
             "Bulwark": {
                 "description": "Each session, you have a <strong><em>3d Bulwark</em></strong> resource pool from armor or other defenses. When you get bloodied or dropped from physical damage, roll the pool. If dice remain, ignore the damage",
+                "sheet": "Each session, you have a <strong><em>3d Bulwark pool</em></strong> from armor or other defenses. When you get bloodied or dropped from physical damage, roll the pool. If dice remain, ignore the damage.",
                 "name": "Bulwark"
             },
             "Challenge": {
                 "description": "You can <strong>push yourself</strong> to challenge a foe. You take +1d on all rolls against them, but give them 1 suspense. If they do anything besides confront you, you can <strong><em>interrupt</em></strong> it. On a perfect, the challenge continues. If an ally engages your foe, the challenge ends.",
+                "sheet": "<strong>Push yourself</strong> to challenge a foe, taking +1d on all rolls against them, but give them 1 suspense. If they do anything besides confront you, you can <strong><em>interrupt</em></strong> it—only on a perfect, the challenge continues. If an ally engages your foe, the challenge ends.",
                 "name": "Challenge"
             },
             "Colleagues": {
                 "description": "In every city, some towns, and the occasional dungeon, you can find a <em>powerful, eccentric</em> wizardly colleague who owes you a favor—or maybe you owe them one. If you go out of your way to meet and catch up, <strong>take spark</strong>.",
+                "sheet": "In every city, some towns, and the occasional dungeon, you can find a powerful, eccentric wizardly colleague who owes you a favor—or maybe you owe them one. If you go out of your way to meet and catch up, <strong>take spark</strong>.",
                 "name": "Colleagues"
             },
             "Control": {
                 "description": "You can <strong>push yourself</strong> to declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can <strong><em>interrupt</em></strong> them. On a perfect, take spark.",
+                "sheet": "You can <strong>push yourself</strong> to declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can <strong><em>interrupt</em></strong> them. On a perfect, <strong>take spark</strong>.",
                 "name": "Control"
             },
             "Dauntless": {
                 "description": "<strong>Take spark</strong> when one of your rolls is cut. You also take +1d on the story roll when dropped. On a perfect, ignore getting dropped.",
+                "sheet": "<strong>Take spark</strong> when your roll is cut. Take +1d on story rolls if dropped. On a perfect, ignore it.",
                 "name": "Dauntless"
             },
             "Devout": {
                 "description": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. You are never serious- ly injured or killed by an enemy, unless they have no choice. Any creature with speech will always hear you out. This aura is upheld by your unwavering commitment—you must <strong>push yourself</strong> to act in bad faith <em>(no free activation)</em>.",
+                "sheet": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. This aura is upheld by your unwavering commitment—you must <strong>push yourself</strong> to act in bad faith <em>(no free activation)</em>.",
                 "name": "Devout"
             },
             "Disturbed-mind": {
                 "description": "Your presence is highly disturbing to others. The GM judges an NPC's response, or you can spend story to set it: <em>agitated—fractured—paranoid—repulsed</em>. Once per session when you would take vex, a nearby sentient creature—even an ally—must instead take a vex response.",
+                "sheet": "Your presence is highly disturbing. The GM judges an NPC’s response, or you can spend story to set it: <em>agitated—fractured—paranoid—repulsed</em>. Once per session when you would take vex, a nearby sentient creature must instead take a vex response.",
                 "name": "Disturbed Mind"
             },
             "Divine-blessing": {
                 "description": "You have spellcasting as the Channel Divinity talent. Detail your god and choose one minor domain, a <strong><em>4d power pool</em></strong>. You can drop 1 and roll the pool to cast a potent spell. It replenishes each session.",
+                "sheet": "You have spellcasting as the Channel Divinity talent. Detail your god and choose 1 minor domain, a <strong><em>4d power pool</em></strong> <em>(per session)</em>. You can drop 1 and roll the pool to cast a potent spell.",
                 "name": "Divine Blessing"
             },
             "Double-barreled-blunderbuss": {
                 "description": "You have a firearm that fires specialized, crafted ammo. You get one shot of each per session. When you shoot, choose the ammo: <em>blast core—drill shot—inferno shot—scatter shot—shrapnel burst—tangler shot</em>. Each shot has a secondary or <strong><em>collateral effect</em></strong> related to the type. You can fire two ammo types at the same time for a <strong><em>potent shot</em></strong>.",
+                "sheet": "You can fire each type of specialized ammo once per session. When you shoot, choose the ammo: <em>blast core—drill shot—inferno shot—scatter shot—shrapnel burst—tangler shot</em>. Each shot has a secondary or <strong><em>collateral effect</em></strong> related to the type. You can fire two ammo types at the same time for a <strong><em>potent shot</em></strong>.",
                 "name": "Double-barreled Blunderbuss"
             },
             "Dynamic-entrance": {
                 "description": "You can always appear in a scene anywhere and anytime, limited only by your physical capabilities. Make a 3d story roll to Set the Scene for your entrance.",
+                "sheet": "You can always appear in a scene exactly where and when you want, limited only by your physical capabilities. Make a 3d story roll to see if you’re engaged as you enter.",
                 "name": "Dynamic Entrance"
             },
             "Eldritch-affinity": {
                 "description": "You have spellcasting, as the Sorcery talent. You roll Presence to cast and choose 3 from magic paths and techniques that serve as touchstones. You can't cast potent spells, nor do you risk a wild surge.",
+                "sheet": "You have spellcasting, as the Sorcery talent. You roll Presence to cast and choose 3 from magic paths and techniques. You can’t cast potent spells, nor do you risk a wild surge.",
                 "name": "Eldritch Affinity"
             },
             "Eldritch-growth": {
                 "description": "The maelstrom of magic has twisted your body. You gain a permanent physical feature like <em>metal-rending claws</em>, <em>venomous fangs</em>, <em>leathery wings</em>, or <em>thrashing tentacles</em>. In addition to its obvious benefits, it now serves as a touchstone.",
+                "sheet": "The maelstrom of magic has twisted your body. You gain a permanent physical feature. In addition to its obvious benefits, it now serves as a touchstone.",
                 "name": "Eldritch Growth"
             },
             "Eldritch-weaponry": {
                 "description": "On a perfect when using <em>cantrip utility</em> as a weapon, you can <strong>push yourself</strong> to also inflict a spell-level effect with your patron's trappings as the touchstone. This effect can't deal more damage—the cantrip already covers that.",
+                "sheet": "On a perfect when using cantrip utility as a weapon, you can <strong>push yourself</strong> to also inflict a spell-level effect with your patron’s trappings as the touchstone. It can’t deal more damage.",
                 "name": "Eldritch Weaponry"
             },
             "Familiar": {
                 "description": "You manifest a small magical creature, an extension of yourself. You can communicate telepathically and send it on simple tasks, making a story roll to see how it goes.<br />By entering a trance, you can use its senses. You can also <strong>push yourself</strong> to cast a spell through it. If your familiar takes damage, it vanishes and reappears at the start of the next session.",
+                "sheet": "You manifest a small magical creature. You can communicate telepathically and send it on simple tasks, making a story roll to see how it goes. By entering a trance, you can use its senses. You can also <strong>push yourself</strong> to cast a spell through it. If your familiar takes damage, it vanishes and reappears at the start of the next session.",
                 "name": "Familiar"
             },
             "Fearsome": {
                 "description": "Your presence instills fear in others. The GM judges an NPC's response, or you can spend story to set it: <em>hostile—nervous—respectful—scared</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of intimidation</em></strong>, like <em>staring down a dragon</em> or <em>demanding to see the king</em>.",
+                "sheet": "Your presence instills fear in others. The GM judges an NPC’s response, or you can spend story to set it: <em>hostile—nervous—respectful—scared</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of intimidation</em></strong>.",
                 "name": "Fearsome"
             },
             "Flesh-wounds": {
                 "description": "When you take physical damage, only a disaster can drop you. You can get bloodied multiple times. Each extra time inflicts +1t on rolls. These extra thorns can never be ignored <em>(e.g., Frenzy and Oathsworn talents)</em> and they also apply thorns to any attempt to heal you.",
+                "sheet": "When you take physical damage, only a disaster can drop you. You can get bloodied multiple times. Each extra time inflicts +1t on rolls. These extra thorns can never be ignored and they also apply thorns to any attempt to heal you.",
                 "name": "Flesh Wounds"
             },
             "Flow-state": {
                 "description": "After an action or defense roll, you can always keep the spotlight to prevent the GM from spending suspense. This continues as long as you keep taking action and don't roll a grim.",
+                "sheet": "You can keep taking action to keep the spotlight, even if the GM wants to spend suspense.",
                 "name": "Flow State"
             },
             "Forked-tongue": {
                 "description": "When given time, you can tell <strong><em>potent lies</em></strong> like <em>telling the king you're their bastard</em> or <em>a prophecy foretelling the fall of the capital</em>. You can <strong>push yourself</strong> to do it on the spot.",
+                "sheet": "When given time, you can tell <strong><em>potent lies</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
                 "name": "Forked Tongue"
             },
             "Friendly-face": {
                 "description": "In any new town or district of a city you go to, you can always: <em>get recognized by a fan—know someone useful—quickly make a friend</em>. They'll gladly do you a reasonable favor. <strong>Take spark</strong> if you promise to pay them back.",
+                "sheet": "In any new town or district of a city you go to, you can always: <em>know someone useful—quickly make a friend—be recognized by a fan</em>. They’ll gladly do you a reasonable favor. <strong>Take spark</strong> if you promise to pay them back.",
                 "name": "Friendly Face"
             },
             "Got-your-back": {
                 "description": "You can <strong>push yourself</strong> to assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both <strong>take spark</strong>.",
+                "sheet": "You can <strong>push yourself</strong> to assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both <strong>take spark</strong>.",
                 "name": "Got Your Back"
             },
             "Grenades": {
                 "description": "Each session, you have a <strong><em>4d Grenades</em></strong> resource pool. You have access to the following bombs: <em>choking—flashbang—glue—smoke—stink</em>. Bombs can affect multiple targets or an area even without <strong><em>potency</em></strong>. You can drop 1 and roll the pool to have a <strong><em>potent grenade</em></strong>.",
+                "sheet": "Each session, you have a <strong><em>4d Grenades</em></strong> resource pool. You have access to the following bombs: <em>choking—flashbang—glue—smoke—stink</em>. Bombs can affect multiple targets or an area even without potency. You can drop 1 and roll the pool to have a <strong><em>potent grenade</em></strong>.",
                 "name": "Grenades"
             },
             "Guardian": {
                 "description": "You take +1d when you assist on a defense roll. If your own roll comes up as a 6, you both <strong>take spark</strong>.",
+                "sheet": "Take +1d when you assist on a defense roll. If your dice come up as a 6, you both <strong>take spark</strong>.",
                 "name": "Guardian"
             },
             "Healer": {
                 "description": "You take +1d when you heal someone, with magic or treatment. On a critical, both of you <strong>take spark</strong>.",
+                "sheet": "You take +1d when you heal someone, with magic or treatment. On a critical, both of you <strong>take spark</strong>.",
                 "name": "Healer"
             },
             "Healing-hands": {
                 "description": "You can heal an ally that is bloodied. This automatically works, but you must make a Presence defense roll against being bloodied—you take their pain onto yourself and must fend it off.",
+                "sheet": "You can heal an ally that is bloodied. This automatically works, but you must make a Presence defense roll against being bloodied—you take their pain onto yourself and must fend it off.",
                 "name": "Healing Hands"
             },
             "Herbalism": {
                 "description": "Before each session, use the Herbalism Crucible to make two herb names <em>(snakeberry, blastbane)</em>. You have <strong><em>1 minor potion of one and 1 major potion of the other</em></strong>. The name is the touchstone. They lose effect after the session. One time only, you can have 1 mythic potion <em>(choose after rolling)</em>.",
+                "sheet": "Before each session, use the Herbalism Crucible to make two herb names. You have <strong><em>1 minor potion of one and 1 major potion of the other</em></strong>. The name serves as its touchstone. They lose effect after this session. One time only, you can also have 1 mythic potion.",
                 "name": "Herbalism"
             },
             "Hex": {
                 "description": "You can roll Presence to hex someone with: <em>dread—clumsiness—confusion—forgetfulness—misfortune—sleepiness</em>. Decide when it takes effect: <em>now—soon—much later—specific trigger</em>. This is a cosmic effect. It's magic, but not fully under your control.",
+                "sheet": "You can roll Presence to hex someone with: <em>dread—clumsiness—confusion—forgetfulness—misfortune—sleepiness</em>. Decide when it takes effect: <em>now—soon—much later—specific trigger</em>. This is a cosmic effect. It’s magic, but not fully under your control.",
                 "name": "Hex"
             },
             "Influence": {
                 "description": "Twice per session, you can <strong><em>invoke an ally's bond with you</em></strong> to increase their die roll result by 1 <em>(3→4)</em>. You don't have to be in the same scene—they might recall a memory.",
+                "sheet": "Twice per session, you can <strong><em>invoke an ally’s bond with you</em></strong> to increase their die roll result by 1. You don’t have to be in the same scene—they might recall a memory.",
                 "name": "Influence"
             },
             "Into-the-fray": {
                 "description": "When you're the first into an intense situation, <strong><em>5s count as 6s, but 4s count as 1s</em></strong> on your first roll. You also <strong>setup</strong> the first person following you regardless of your roll outcome.",
+                "sheet": "When you’re the first into an intense situation, <strong><em>5s count as 6s, but 4s count as 1s</em></strong> on your first roll. You also <strong>setup</strong> the first person following you regardless of your roll outcome.",
                 "name": "Into the Fray"
             },
             "Iron-will": {
                 "description": "Each session, you have a <strong><em>3d Iron Will</em></strong> resource pool. When you get rattled or take vex, roll the pool. If dice remain, ignore the damage. If the situation allows for it, you can also lash out at the cause or a bystander and: <em>instill dread in their heart—sow doubt in their mind</em>.",
+                "sheet": "Each session, you have a <strong><em>3d Iron Will</em></strong> pool. When you get rattled or take vex, roll the pool. If dice remain, ignore the damage. If possible, you can also lash out at the cause or a bystander and: <em>instill dread in their heart—sow doubt in their mind</em>.",
                 "name": "Iron Will"
             },
             "Jack-of-all-trades": {
                 "description": "Increase one of your stats that's a 1 to a 2. You also take +1d on montage rolls.",
+                "sheet": "Increase one of your stats that’s a 1 to a 2. You also take +1d on montage rolls.",
                 "name": "Jack of All Trades"
             },
             "Joyful-warrior": {
                 "description": "On a critical or when bloodied in battle, you <strong>take spark</strong> and can: <em>clear one mark from each ally—bring a dropped (not dead) ally back into the scene.</em>",
+                "sheet": "On a critical or when bloodied in battle, you <strong>take spark</strong> and can: <em>clear one mark from each ally—bring a dropped (not dead) ally back into the scene</em>.",
                 "name": "Joyful Warrior"
             },
             "Keen-senses": {
                 "description": "Your senses are twice as sharp as normal. You can pull off <strong><em>potent feats of tracking</em></strong> and can always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance against living creatures.",
+                "sheet": "Your senses are twice as sharp as normal. You can pull off <strong><em>potent feats of tracking</em></strong> and can always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance against living creatures.",
                 "name": "Keen Senses"
             },
             "Kindred-spirits": {
                 "description": "You can speak with animals and spirits of the wild, their personalities shaped by their instincts. <strong><em>You are known to them</em></strong>—when you meet, roll their bond with you or spend story to establish it. When you call, those nearby will answer.",
+                "sheet": "You can speak with animals and spirits of the wild. When you meet, <strong><em>they know of you</em></strong>. Roll their bond with you or spend story to establish it. When you call, those nearby will answer.",
                 "name": "Kindred Spirits"
             },
             "Knowing-gaze": {
                 "description": "When given time, you can stare into someone's eyes and learn: <em>their greatest desire—what they're hiding—what they want to protect—who they serve</em>. This is <strong><em>highly disconcerting</em></strong> and only works on someone once. You can <strong>push yourself</strong> to do this on the spot.",
+                "sheet": "When given time, you can learn: <em>their greatest desire—what they’re hiding—what they want to protect—who they serve</em>. This gaze is <strong><em>highly disconcerting</em></strong> and only works on someone once. You can <strong>push yourself</strong> to do this on the spot.",
                 "name": "Knowing Gaze"
             },
             "Lightning-reflexes": {
                 "description": "You can always act first, unless completely surprised. You also ignore difficulty thorns on Agility defense rolls.",
+                "sheet": "You can always act first, unless completely surprised. You also ignore difficulty thorns on Agility defense rolls.",
                 "name": "Lightning Reflexes"
             },
             "Lurker": {
                 "description": "On a perfect sneaking past or secretly observing sentient creatures, they: <em>let a secret slip—give you a golden opportunity</em>. If caught sneaking, you can <strong>push yourself</strong> to stay completely still and avoid detection, but must leave the area immediately after.",
+                "sheet": "On a perfect sneaking past or secretly observing sentient creatures, they: <em>let a secret slip—give you a golden opportunity</em>. If caught sneaking, you can <strong>push yourself</strong> to stay completely still and avoid detection, but must leave the area immediately after.",
                 "name": "Lurker"
             },
             "Maelstrom": {
                 "description": "You open yourself fully to the maelstrom of raw magic. When you cast a <strong><em>potent spell</em></strong>, 5s count as 6s, but 4s count as 1s. These 4s also count as 1s towards wild surge.",
+                "sheet": "You open yourself fully to the maelstrom of raw magic. When you cast a <strong><em>potent spell</em></strong>, 5s count as 6s, but 4s count as 1s. These 4s also count as 1s towards wild surge.",
                 "name": "Maelstrom"
             },
             "Magic-sense": {
                 "description": "You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance involving magic. When you avoid or disrupt it, <strong>take spark</strong>.",
+                "sheet": "You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance involving magic. When you avoid or disrupt it, <strong>take spark</strong>.",
                 "name": "Magic Sense"
             },
             "Mastered-theorem": {
                 "description": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra <strong><em>potent spell</em></strong> casting of it per session. Your name becomes linked to it and it begins to spread in popularity throughout wizardry—track its spread with campaign pools.",
+                "sheet": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra <em>potent spell</em> casting of it per session. Your name becomes linked to it and it begins to spread in popularity throughout wizardry—track it with campaign pools.",
                 "name": "Mastered Theorem"
             },
             "Measured-tones": {
                 "description": "When you speak in measured tones, people always stop and listen—you can declare <strong><em>tame stakes</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
+                "sheet": "When you speak in measured tones, people always stop and listen—declare <strong><em>low risk</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
                 "name": "Measured Tones"
             },
             "Mechanical-mount": {
                 "description": "You have a small mechanical vehicle, like a <em>steamwork spider</em> or <em>smoke-belching cart</em>. It has three features: <em>all-terrain—armored—burrowing—grappling hook—submergible—turbo boost</em>. You can activate each perk once per session to pull off a <strong><em>potent feat of piloting</em></strong>. It also has one drawback: <em>conspicuous—horrifying—slow—unreliable</em>.",
+                "sheet": "You have a small mechanical vehicle. It has three features: <em>all-terrain—armored—burrowing—grappling hook—submergible—turbo boost</em>. You can activate each perk once per session to pull off a <strong><em>potent feat of piloting</em></strong>. It also has one drawback: <em>conspicuous—horrifying—slow—unreliable</em>.",
                 "name": "Mechanical Mount"
             },
             "Mighty": {
                 "description": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>, like <em>uprooting a tree</em> or <em>breaking through a castle gate</em>. You can <strong>push yourself</strong> to do it on the spot.",
+                "sheet": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
                 "name": "Mighty"
             },
             "Mind-over-matter": {
                 "description": "When you take a physical mark, you can instead choose to take a mental mark. When you clear any mark by rolling it, <strong>take spark</strong>.",
+                "sheet": "When you take a physical mark, you can instead choose to take a mental mark. When you clear any mark by rolling it, <strong>take spark</strong>.",
                 "name": "Mind Over Matter"
             },
             "Mind-seed": {
                 "description": "When you plant thoughts or alter memories in someone's head, you can always choose to have them take effect exactly when you want them to. You can decide this at any time later. Once per session, you can use this for an <strong><em>interrupt</em></strong>.",
+                "sheet": "When you plant thoughts or alter memories in someone’s head, you can always choose to have them take effect exactly when you want them to. You can decide this at any time later. Once per session, you can use this for an <strong><em>interrupt</em></strong>.",
                 "name": "Mind Seed"
             },
             "Mind-thief": {
                 "description": "On a critical on a bastion roll, refund the power points spent and gain 3 power points. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles.",
+                "sheet": "On a critical on a bastion roll, refund the power points spent and gain 3 power points. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles.",
                 "name": "Mind Thief"
             },
             "Opportunist": {
                 "description": "When someone nearby rolls defense, you take +1d on an immediate follow-up. On a crit- ical by a nearby ally, you can <strong>push yourself</strong> to add another critical bonus.",
+                "sheet": "When someone nearby rolls defense, you take +1d on an immediate follow-up. On a critical by a nearby ally, you can <strong>push yourself</strong> to add a critical bonus.",
                 "name": "Opportunist"
             },
             "Otherworldly-form": {
                 "description": "You can turn into a floating, dispersed form, flavored after your patron's trappings <em>(swarm of bats, blowing leaves)</em>. Choose three things you can do in this form: <em>appear barely visible—fly high in the sky—interact with objects—move swiftly—slip through small gaps—speak</em>.",
+                "sheet": "You can turn into a floating, dispersed form, flavored after your patron’s trappings. Choose three things you can do in this form: <em>appear barely visible—fly high in the sky—interact with objects—move swiftly—slip through small gaps—speak</em>.",
                 "name": "Otherworldly Form"
             },
             "Overkill": {
                 "description": "On a critical when bringing violence, threats, or destruction to bear, you can: <em>cause an extra secondary effect—roll a task pool twice.</em>",
+                "sheet": "On a critical when bringing violence, threats, or destruction to bear, you can: <em>cause an extra secondary effect—roll a task pool twice</em>.",
                 "name": "Overkill"
             },
             "Painter": { "non-path-talents": "Talents (non-path): {talents}" },
             "Poisoner": {
                 "description": "Each session, you have a <strong><em>4d Poisons</em></strong> resource pool. You have access to the following poisons: <em>hallucinations—knockout—memory loss—nausea—paralysis—truth serum</em>. They each take a bit of time to work and are most effective if ingested.",
+                "sheet": "Each session, you have a <strong><em>4d Poisons</em></strong> resource pool. You have access to the following poisons: <em>hallucinations—knockout—memory loss—nausea—paralytic—truth serum</em>. They each take a bit of time to work and are most effective if ingested.",
                 "name": "Poisoner"
             },
             "Prepared-spell": {
                 "description": "You gain 1 story per session and can spend story to flashback to casting a spell with specific triggers. If you need to roll a montage to get access to a place, the GM always takes suspense in place of an impact move. Roll for the spell's effectiveness now.",
+                "sheet": "You gain 1 story per session and can spend story to flashback to casting a spell with specific triggers. If a montage to get access to a place is needed, the GM always takes suspense in place of an impact move. Roll for the spell’s effectiveness now.",
                 "name": "Prepared Spell"
             },
             "Primordial-bonds": {
                 "description": "You have a bond with each of the primordial elements, <strong><em>Air</em></strong>, <strong><em>Earth</em></strong>, <strong><em>Fire</em></strong>, and <strong><em>Water</em></strong>. Roll the bonds, then change one to <strong><em>deep</em></strong>. You have spellcasting, rolling Presence to call on an element, which serves as the touchstone.<ul><li>You can call on each element once per session, or twice if your bond is <strong><em>deep</em></strong>.</li><li>You can mark two usages of a single element to cast a potent spell.</li><li>You can combine usages of two elements to take +1d and use both as a touchstone.</li></ul>Bonds change, <em>for better or worse</em>—pursue great deeds and rituals to <strong><em>deepen</em></strong> them.",
+                "sheet": "You have bonds with the elements: <strong><em>Air</em></strong>, <strong><em>Earth</em></strong>, <strong><em>Fire</em></strong>, and <strong><em>Water</em></strong>. You have spellcasting, rolling Presence to call on an element, which serves as the touchstone. You can call on each element once per session, or twice if your bond is <strong><em>deep</em></strong>. Mark two usages of a single element to cast a potent spell. Combine usages of two elements to take +1d and both touchstones on the roll.",
                 "name": "Primordial Bonds"
             },
             "Primordial-forces": {
                 "description": "Choose an element: <em>Air—Earth—Fire—Water</em>. You can cast cantrips with that element, useful as <em>set dressing</em> and <em>cantrip utility</em>. On a critical using your element, charge it (mark its box). Spend it to pull off a <strong><em>potent feat of force or movement</em></strong> empowered by the element.<br /><em>Special: You can take this again, gaining all elements. On a critical, charge two elements.</em>",
+                "sheet": "Choose an element: <em>Air—Earth—Fire—Water</em>. You can cast cantrips with it, useful as <em>set dressing</em> and <em>magic utility</em>. On a critical, charge it <em>(mark its box)</em>. Spend it to pull off a <strong><em>potent feat of force or movement</em></strong> empowered by the element.",
                 "name": "Primordial Forces"
             },
             "Psychic-warrior": {
                 "description": "On a perfect with a feat of martial prowess, spend no power points and take +1d on an immediate follow-up with a bastion. You can't follow-up with a bastion you just used.",
+                "sheet": "On a perfect with a feat of martial prowess, spend no power points and take +1d on an immediate follow-up with a bastion. You can’t follow-up with a bastion you just used.",
                 "name": "Psychic Warrior"
             },
             "Reader": {
                 "description": "You gain 1 story per session and can spend story when you first meet someone to know their foremost surface thought—they are like an open book to you. If you follow-up on it, it counts as a <strong>setup</strong>.",
+                "sheet": "You gain 1 story per session and can spend story when you first meet someone to know their foremost surface thought—they are like an open book to you. If you follow-up on it, it counts as a <strong>setup</strong>.",
                 "name": "Reader"
             },
             "Rebuke": {
                 "description": "When the GM spends suspense to prompt an impact move, you take +1d on any follow-up action against the source. On a critical, <strong>take spark</strong>.",
+                "sheet": "When the GM spends suspense to prompt an impact move, you take +1d on any follow-up action against the source. On a critical, <strong>take spark</strong>.",
                 "name": "Rebuke"
             },
             "Relentless": {
                 "description": "You can pull off <strong><em>potent feats of traversal</em></strong> and can always move at full speed, unhindered by what's in your way.",
+                "sheet": "You can pull off <strong><em>potent feats of traversal</em></strong> and can always move at full speed, unhindered by what’s in your way.",
                 "name": "Relentless"
             },
             "Rings-false": {
                 "description": "You always know when someone is lying, though not necessarily the truth. You take +1d on a follow-up if you reveal you know they're lying.",
+                "sheet": "You always know when someone is lying, though not necessarily the truth. You take +1d on a follow-up if you reveal you know they’re lying.",
                 "name": "Rings False"
             },
             "Ritualist": {
                 "description": "You take +1d when working towards overcoming a ritual's challenge and can replace any one of a ritual's anchors with yourself.",
+                "sheet": "Take +1d on a ritual’s rites and replace any one of its anchors with yourself.",
                 "name": "Ritualist"
             },
             "Scout-ahead": {
                 "description": "You gain 1 story per session and can spend story to flashback to scouting ahead and: <em>sabotage something—set a trap—set up an <strong>interrupt</strong>—survey the area (ask 2 questions)—take out a danger</em>. Make a montage roll, taking +1d for prowess. The GM always takes suspense in place of an impact move.",
+                "sheet": "You gain 1 story per session and can spend story to flashback to scouting ahead and: <em>sabotage something—set a trap—survey the area (ask 2 questions)—take out a danger—set up an </em><strong><em>interrupt</em></strong>. Make a montage roll, taking +1d for prowess. The GM always takes suspense in place of an impact move.",
                 "name": "Scout Ahead"
             },
             "Seasoned-hunter": {
                 "description": "You always know where a monster's lair will be. Once per session, you can tell all to Look Out! and declare how a monstrous challenge spends 1 of its suspense on a move to attack your party. Anyone involved takes +1d on a defense roll and follow-up action rolls.",
+                "sheet": "You always know where a monster’s lair will be. Once per session, you can tell all to <strong><em>Look Out!</em></strong> and declare how a monster spends 1 suspense on a move to attack your party. Everyone takes +1d on the defense roll and follow-up action rolls.",
                 "name": "Seasoned Hunter"
             },
             "Sermons": {
                 "description": "When given time, <strong><em>you can pull off potent feats of persuasion in the name of your beliefs</em></strong>, like <em>commanding a crowd to bring the duke for judgment</em> or <em>showing the goblins the glory of your god</em>. You can also <strong>push yourself</strong> to do it on the spot. One time only, you can make this a ritual-level effect",
+                "sheet": "When given time, you can pull off <strong><em>potent feats of persuasion in the name of your beliefs</em></strong>. You can also <strong>push yourself</strong> to do it on the spot. One time only, you can make this a ritual-level effect.",
                 "name": "Sermons"
             },
             "Sharpshooter": {
                 "description": "When given time, you can pull off <strong><em>potent feats of ranged precision</em></strong>, like shooting just beyond maximum range or into near complete cover. You can also <strong>push yourself</strong> to do it on the spot.",
+                "sheet": "When given time, you can pull off <strong><em>potent feats of ranged precision</em></strong>. You can also <strong>push yourself</strong> to do it on the spot.",
                 "name": "Sharpshooter"
             },
             "Shepherd": {
                 "description": "When you assist an ally on a defense roll that would leave them rattled or with vex, you can <strong><em>invoke your bond</em></strong> to take +1d on the roll. On a perfect, you both <strong>take spark</strong>.",
+                "sheet": "When you assist an ally on a defense roll that would leave them rattled or with vex, you can <strong><em>invoke your bond</em></strong> to take +1d on the roll. On a perfect, you both <strong>take spark</strong>.",
                 "name": "Shepherd"
             },
             "Spelleater": {
                 "description": "Each session, you have a <strong><em>3d Spelleater</em></strong> resource pool. When you suffer from magic, roll the pool. If dice remain, ignore the effect and bank <strong><em>essence</em></strong> (max 2). You can spend essence to increase a spellcasting die result by 1, but it triggers <strong><em>wild surge</em></strong>.",
+                "sheet": "You have a <strong><em>3d Spelleater pool</em></strong> <em>(per session)</em>. When you suffer from magic, roll the pool. If dice remain, ignore the effect and bank essence (max 2). Spend it to increase a spellcasting die result by 1, but it triggers wild surge.",
                 "name": "Spelleater"
             },
             "Steamhammer": {
                 "description": "You have a large steam-infused warhammer. Each session, you have a <strong><em>6d Steamhammer</em></strong> power pool. You can roll the pool to pull off <strong><em>potent feats of pulverizing force</em></strong>. You can also not expend its steam to use it as a normal warhammer.",
+                "sheet": "Each session, you have a <strong><em>6d power pool</em></strong>. You can roll the pool to pull off <strong><em>potent feats of pulverizing force</em></strong>. You can also not expend its steam to use it as a normal warhammer",
                 "name": "Steamhammer"
             },
             "Subtle-casting": {
                 "description": "You can always cast spells subtly, able to conceal that you were the one that cast it. This doesn't defeat common sense, of course.",
+                "sheet": "You can always cast spells subtly, able to conceal that you were the one that cast it. This doesn’t defeat common sense, of course.",
                 "name": "Subtle Casting"
             },
             "Swift-recovery": {
                 "description": "On a perfect roll with an unmarked stat, clear a mark on another stat.",
+                "sheet": "On a perfect roll with an unmarked stat, clear a mark on another stat.",
                 "name": "Swift Recovery"
             },
             "Swiftwing": {
                 "description": "You have <em>highly maneuverable</em> wings that allow you to glide (<em>not fly</em>). You gain a <strong><em>3d resource pool</em></strong> while aloft, or <strong><em>4d</em></strong> if you have extreme height or speed. You must roll the pool as bonus dice with any physical roll made while aloft, including defenses. At 0d, you coast back to the ground.",
+                "sheet": "You can glide <em>(not fly)</em>. You gain a <strong><em>3d power pool</em></strong> while aloft, or <strong><em>4d</em></strong> if you have extreme height or speed. You must roll the pool as bonus dice with any physical roll made while aloft, including defenses. At 0d, you coast back to the ground.",
                 "name": "Swiftwing"
             },
             "Tactician": {
                 "description": "During an intense action sequence, you can <strong>push yourself</strong> to tag 3 scene elements right away and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>.",
+                "sheet": "During an intense action sequence, you can <strong>push yourself</strong> to tag 3 scene elements right away and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>.",
                 "name": "Tactician"
             },
             "Tether": {
                 "description": "Once per session, you can touch someone to link your spirits. You can sense their feelings and always know where they are. You can <strong>push yourself</strong> to: <em>assist them—speak into their mind—take mental damage for them—teleport to them</em>. If they get dropped, so do you. You must touch again or rest for the link to end. When it does, change <em>(or create)</em> your bond with them.",
+                "sheet": "Once per session, touch someone to link spirits. You can sense their feelings and know where they are. You can <strong>push yourself</strong> to: <em>assist them—speak into their mind—take mental damage for them—teleport to them</em>. If they get dropped, so do you. You must touch again or rest for the link to end. When it does, change your bond.",
                 "name": "Tether"
             },
             "There-is-no-try": {
                 "description": "When putting your life or something you hold equally dear on the line, <strong><em>5s count as 6s, but 4s count as 1s</em></strong>. This generally occurs with dire stakes or after being bloodied in battle.",
+                "sheet": "When putting your life or something you hold equally dear on the line, <strong><em>5s count as 6s, but 4s count as 1s</em></strong>. This generally occurs with high risk or after being bloodied in battle.",
                 "name": "There is No Try"
             },
             "Trap-sense": {
                 "description": "You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance against traps. When you avoid or disable a trap, <strong>take spark</strong>.",
+                "sheet": "You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance with traps. If avoided or disabled, <strong>take spark</strong>.",
                 "name": "Trap Sense"
             },
             "Trophies": {
                 "description": "When you play a key part in slaying a <em>powerful monster</em>, you can harvest a <strong><em>trophy</em></strong> from it. This acts as a wand that only you can use. <em>Minor trophies</em> require no roll to harvest. <em>Major trophies</em> require a Wits action roll. The monster's name, ability, and body part are the touchstone. You also gain one major trophy when you take this—detail it.",
+                "sheet": "When you play a key part in slaying a powerful monster, you can take a trophy from it. This acts as a wand. A minor wand requires no roll. A major wand requires a Wits roll. The monster’s name, ability, and body part are the touchstone. Only you can use it.",
                 "name": "Trophies"
             },
             "True-shape": {
                 "description": "Choose 1 beast form. If it has no wild talents, you can shift into it without rolling wild shape, even at 0d. If it has wild talents, you drop 1d less than normal when you shift.",
+                "sheet": "Choose 1 beast form. If it has no wild talents, you can shift into it without rolling wild shape, even at 0d. If it has wild talents, you drop 1d less than normal when you shift.",
                 "name": "True Shape"
             },
             "Tumultuous-mind": {
                 "description": "You can spend 2 power points to gain potency on any Wits or Presence defense roll. Regardless of the roll, if the attacker is sentient, you can <strong><em>interrupt</em></strong> their next impact move.",
+                "sheet": "You can spend 2 power points to gain potency on any Wits or Presence defense roll. Regardless of the roll, if the attacker is sentient, you can <strong><em>interrupt</em></strong> their next impact move.",
                 "name": "Tumultuous Mind"
             },
             "Verdant-whispers": {
                 "description": "You can commune with plants, their personalities as odd and unique as their forms. <strong><em>Roll Wits to decipher their messages</em></strong>, as they remember all but speak in ways truly hard to understand. You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance in places teeming with plant life.",
+                "sheet": "You can commune with plants. Roll Wits to decipher their messages, as they are truly hard to understand. You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance in places teeming with plant life.",
                 "name": "Verdant Whispers"
             },
             "Visions": {
                 "description": "You can roll Presence to ask your patron for forbidden knowledge, like <em>tightly held secrets</em> or <em>that which should not be known</em>. Ask the GM a specific question. The answer may be cryptic or twisted to suit your patron's desires, but it will never be an outright lie. On a messy or grim, roll the Patience pool.",
+                "sheet": "You can roll Presence to ask your patron for forbidden knowledge. Ask the GM a specific question. The answer may be cryptic or twisted to suit your patron’s desires, but it will never be an outright lie. On a messy or grim, roll the Patience pool.",
                 "name": "Visions"
             },
             "Warsongs": {
                 "description": "Each session, you can sing 2 bardsongs. Write down the composition of the only 3 songs you know.",
+                "sheet": "Each session, you can sing <strong>2 bardsongs</strong>. Write down the composition of the only 3 songs you know.",
                 "name": "Warsongs"
             },
             "Wayfarer": {
                 "description": "You can <strong>push yourself</strong> to teleport. The further or less familiar the destination, the less precise the teleport is. The maximum range is two days' ride away. Anything within clear eyesight with no obstruction requires no roll, otherwise make a story roll. You can bring others, taking +1t per person.",
+                "sheet": "You can <strong>push yourself</strong> to teleport. The further or less familiar, the less precise. Max range is two days’ ride away. Clear eyesight and no obstruction requires no roll, otherwise make a story roll. You can bring others, taking +1t per person.",
                 "name": "Wayfarer"
             },
             "Weasel": {
                 "description": "If caught in a lie or red-handed, you can <strong>push yourself</strong> to weasel your way out of the situation—for now. You get an exit, but they definitely realize what happened soon after.",
+                "sheet": "If caught in a lie or red-handed, you can <strong>push yourself</strong> to weasel your way out—for now. You get an exit, but they definitely realize what happened soon after.",
                 "name": "Weasel"
             },
             "Wilder": {
                 "description": "Your powers are inherently chaotic, either by nature or nurture, and you struggle to control them. Take +1d, but also +1t, on all psionic bastion rolls. You can never ignore thorns from any source, including by using your core talent. On a critical, regain the power points you just spent.",
+                "sheet": "Your powers are inherently chaotic, either by nature or nurture, and you struggle to control them. Take +1d, but also +1t, on all psionic bastion rolls. You can never ignore thorns from any source, including by using your core talent. On a critical, regain the power points you just spent.",
                 "name": "Wilder"
             },
             "Windcaller": {
                 "description": "Your voice carries on the winds over great distances. You can <strong>push yourself</strong> to summon or dismiss, but not control: <em>dense fog—diving temperatures—heavy rain—snowfall—strong winds— thunder</em>. You can perform weather rituals without ritual anchors.",
+                "sheet": "Your voice carries on the winds over great distances. You can <strong>push yourself</strong> to summon or dismiss, but not control: <em>dense fog—diving temperatures—heavy rain—snowfall—strong winds—thunder</em>. You don’t need anchors on weather rituals.",
                 "name": "Windcaller"
             },
             "Wisps": {
                 "description": "Two small spheres of your magic path float around you. Give them 2 traits: <em>annoying—capricious—malevolent—mesmerizing—whimsical</em>. They serve as touchstones. You can sacrifice one to: <em>assist without risk—distract someone—send a brief message far away—suffer vex in your stead</em>. Make story rolls to determine effects if sacrificed. They return each session.",
+                "sheet": "Two small spheres of your magic path float around you. Give them 2 traits: <em>annoying—capricious—malevolent—mesmerizing—whimsical</em>. They serve as touchstones. You can sacrifice one to: <em>assist without risk—distract someone—suffer vex in your stead</em>. Make story rolls to determine effects if sacrificed. They return each session.",
                 "name": "Wisps"
             },
             "Wordplay": {
                 "description": "On a perfect defense roll when the situation allows for verbal quips, you make them: <em>embarrass themself—let a secret slip—focus on or lose track of you</em>. Once per session, you can goad the GM into spending suspense on conversation.",
+                "sheet": "On a perfect defense roll when the situation allows for verbal quips, you make them: <em>embarrass themself—let a secret slip—focus on or lose track of you</em>. Once per session, you can <strong><em>goad</em></strong> the GM into spending suspense on conversation.",
                 "name": "Wordplay"
             },
             "Wrath": {
                 "description": "When you or a nearby ally gets bloodied, rattled, or dropped, you take +1d and <strong><em>potency</em></strong> on your next spell if you immediately lash out.",
+                "sheet": "When you or a nearby ally gets bloodied, rattled, or dropped, you take +1d and <strong><em>potency</em></strong> on your next spell if you immediately lash out.",
                 "name": "Wrath"
             },
             "add": "Add",
@@ -2657,6 +2769,7 @@
             },
             "description": "Choose a fighting style that you have mastered. You have a <strong>mastery die</strong>, a special d6. When you fight in your chosen fighting style, take +1d <em>(the mastery die)</em> on the roll. If the mastery die is a 6, it counts as a critical. If it's already a critical, <strong>take spark</strong>.",
             "growth": "Every 3 levels, your mastery die increases by +1d.",
+            "sheet": "Choose a fighting style that you have mastered: <em>brawling—dual-wielding—one-handed weapons—ranged weapons—thrown weapons—two-handed weapons</em>. You have a <strong><em>mastery die</em></strong>, a special d6. When you fight in your style, take +1d <em>(the mastery die)</em> on the roll. If the mastery die is a 6, it counts as a critical. If it’s already a critical, <strong>take spark</strong>. [Growth: 3 levels/+1d mastery die]",
             "title": "Weapon Mastery"
         },
         "Wild-shape": {
@@ -2731,6 +2844,7 @@
             },
             "description": "You can shift into the form of any beast you're familiar with. You have a <strong><em>4d Wild Shape</em></strong> resource pool, rolled when you shift—at 0d, you fail to turn into that form. The pool replenishes after each scene.<br />You take on the form's physical qualities and feral instincts. Move your stat points around to represent this, with a min. of 1 and max. of 3 in a stat. You lose access to any talent related to your own physical form.<br />Some forms are more difficult to shift into. For each <strong><em>wild talent</em></strong> (max 2) a form has, drop 1d from the pool before rolling it. These are things like <em>aquatic</em>, <em>smaller than a cat</em>, <em>bigger than a bear</em>, and <em>flight</em>. It can also be a specific talent from a path, or anything that would require a heritage talent. The GM judges the <strong><em>gray zone</em></strong>.",
             "growth": "Every 2 levels, increase your Wild Shape pool by 1d.",
+            "sheet": "Shift into any familiar beast form, rolling a 4d Wild Shape pool. At 0d, you fail to shift. It replenishes after each scene. You take on the form’s physical qualities and feral instincts, moving stat points to represent this <em>(min 1, max 3)</em>. You lose access to your own physical talents. Drop 1d for each <strong><em>wild talent</em></strong> (max 2), like <em>aquatic, smaller than a cat, bigger than a bear, venomous</em>, and <em>flight</em>. This can also be a specific talent from any path or a talent you make. [Growth: 2 levels/Wild Shape +1d]",
             "title": "Wild Shape"
         },
         "Wisps": {
