@@ -12,6 +12,7 @@ vi.mock('@/i18n/locale', async (importOriginal) => {
 });
 
 import { createAdventurer } from '@/adventurer';
+import { getTalentTemplate } from '@/utils/adventurer-util';
 import { createApp, nextTick } from 'vue';
 import CharacterSheet from './CharacterSheet.vue';
 
@@ -19,12 +20,11 @@ function makeWizard() {
     const adventurer = createAdventurer('Zéphyrine of the Long Library');
     adventurer.path = 'wizard';
     adventurer.talents = ['familiar'];
+    // Start from the registry default so the test doesn't depend on the crucible fields' names
+    const spellcraft = getTalentTemplate('spellcraft');
+    spellcraft.theorems = [{ name: 'Flame Kisses the Wick', magicSchool: 'evocation' }];
     adventurer.talentsData = {
-        spellcraft: {
-            spellCrucibles: { style: '', essence: '', focus: '' },
-            builder: { theorem: '', magicSchool: '' },
-            theorems: [{ name: 'Flame Kisses the Wick', magicSchool: 'evocation' }]
-        },
+        spellcraft,
         familiar: { name: 'Pipkin', description: 'A one-eared jackdaw' }
     };
     adventurer.traits = ['curious', 'quiet'];
