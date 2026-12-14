@@ -1882,7 +1882,8 @@
                 "button": "Choose a path",
                 "instructions": "<strong>Error:</strong> You must choose a path before generating a sheet."
             },
-            "Save": { "label": "Save Image" },
+            "Open-sheet": { "label": "Open sheet" },
+            "Print": { "label": "Print / Save as PDF" },
             "Share": { "label": "Share as URL" },
             "Short-URL": {
                 "copy": "Copy short link",
@@ -1892,7 +1893,7 @@
                 "loading": "Creating..."
             },
             "copied": "Copied!",
-            "instructions": "Customize and share your character sheet.",
+            "instructions": "Customize and share your character sheet, or print it and save it as a PDF.",
             "title": "Review"
         },
         "Sorcery": {
@@ -2872,6 +2873,11 @@
     "Sheet": {
         "not-found": "No adventurer with this ID.",
         "footer": "Grimwild v1.4 sheet layout",
+        "Page": {
+            "back": "Back to character",
+            "hint": "Choose “Save as PDF” in the print dialog to keep a copy. Landscape letter, one page per sheet.",
+            "print": "Print / Save as PDF"
+        },
         "Dev": {
             "png-export": "PNG export (current)"
         },
