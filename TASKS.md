@@ -77,7 +77,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Path panels and trackers for every path, driven by the registry; trackers move from `trackers.ts` into each talent's `tracker` field.
   - Page-overflow rules: long characters flow onto a second landscape page cleanly, nothing cut off.
   - Done: `/dev/sheet/<id>` renders a fixture for each of the 15 paths; user compares with the PNG sheets.
-- [ ] #18 **Print/PDF export from the dynamic sheet** (M) — `client/src/components/steps/regular/ReviewStep.vue`, new user-facing sheet route/page, `client/src/router/index.ts`, `client/src/i18n/locales/en/translations.json`. _Depends on #17._
+- [~] #18 **Print/PDF export from the dynamic sheet** (M) _(in progress: `feat/sheet-print`)_ — `client/src/components/steps/regular/ReviewStep.vue`, new user-facing sheet route/page, `client/src/router/index.ts`, `client/src/i18n/locales/en/translations.json`. _Depends on #17._
   - Review step opens the dynamic sheet and offers Print / Save as PDF via the browser print dialog (no new dependency). User chose PDF/print only: PNG export goes away.
   - Done: printing gives a clean landscape PDF for any path.
 - [ ] #19 **Remove the PNG sheet painter** (S) — `client/src/sheet-painter.ts`, `client/public/assets/sheets/*.png`, `client/src/assets/data/sheet-data.json`, `DevSheetPage.vue`'s PNG comparison, related tests and the `any` it carries. _Depends on #18 and the user approving the switch._
