@@ -87,7 +87,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - `npm run dev` at the root runs both package dev scripts with prefixed output; Ctrl+C stops both. If the server exits (e.g. no `server/.env`), the client keeps running and the failure is clearly printed.
   - `npm run install:all` installs root, client and server.
   - Done: one command from the root serves http://localhost:5173 and the API on port 3000.
-- [~] #21 **Root `npm install` installs client and server** (S) _(in progress: `feat/root-install`)_ — root `package.json` (`postinstall` runs `npm --prefix client install` and `npm --prefix server install`; drop or simplify `install:all`), `AGENTS.md` Commands. _User request._
+- [x] #21 **Root `npm install` installs client and server** (S) — root `package.json` (`postinstall` runs `npm --prefix client install` and `npm --prefix server install`; drop or simplify `install:all`), `AGENTS.md` Commands. _User request._
   - Done: a fresh clone + `npm install` at the root leaves `node_modules` in root, `client/` and `server/`; `npm run dev` then works.
 
 ## P3 — Features
