@@ -10,8 +10,8 @@ Grimoire is a character keeper for the Grimwild TTRPG: a client-first Vue 3 SPA 
 
 `client/` and `server/` are separate npm packages (no root workspace; the root `package.json` is only a launcher that provides `concurrently`). Run commands from the package directory.
 
-- **Root shortcuts:** `npm run install:all` installs root, client and server dependencies. `npm run dev` starts both dev servers with `client`/`server` prefixes; if the server exits (e.g. no `server/.env`), the client keeps running.
-- **Install:** `cd client && npm install` / `cd server && npm install`
+- **Root shortcuts:** `npm install` at the root installs root, client and server dependencies in one step (a `postinstall` script runs the per-package installs). `npm run dev` starts both dev servers with `client`/`server` prefixes; if the server exits (e.g. no `server/.env`), the client keeps running.
+- **Install:** `npm install` at the root (installs everything), or per package: `cd client && npm install` / `cd server && npm install`
 - **Dev:** `cd client && npm run dev` (Vite, http://localhost:5173) / `cd server && npm run dev` (nodemon + ts-node, port 3000)
 - **Test:** `cd client && npm test` (Vitest, jsdom). Single test: `cd client && npx vitest run <path>`. The server has no test runner yet.
 - **Verify (required before completion):** run for every package you touched:
