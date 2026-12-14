@@ -12,6 +12,7 @@ vi.mock('@/i18n/locale', async (importOriginal) => {
 });
 
 import { createAdventurer, type Adventurer } from '@/adventurer';
+import { migrate } from '@/schema';
 import { buildTalentNotes } from './notes';
 
 const theorems = [
@@ -24,7 +25,7 @@ const domain = (name: string) => ({
     tenets: `${name} tenets`,
     magic: `${name} magic`
 });
-const crucibles = { style: 'quick', essence: 'fire', focus: '', form: 'lance' };
+const crucibles = { style: 'quick', essence: 'fire', form: 'lance' };
 
 function make(path: string, talents: string[], talentsData: Record<string, unknown>): Adventurer {
     const adventurer = createAdventurer('Fixture');
@@ -237,7 +238,6 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
                 patron: {
                     name: 'The Hollow',
                     communication: 'dreams',
-                    followerSize: '',
                     followers: 'a few',
                     details: 'old',
                     color: 'violet',
@@ -314,5 +314,17 @@ describe('buildTalentNotes', () => {
 
     it.each(GUARD_FIXTURES)('%s', (_label, path, talents, talentsData) => {
         expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
+    });
+});
+
+describe('pact note after migration', () => {
+    it('prints the followers choice of a v1 save', () => {
+        const v1 = {
+            ...createAdventurer('Old'),
+            schemaVersion: 1,
+            path: 'warlock',
+            talentsData: { pact: { patron: { name: 'N', followers: 'many', followerSize: 'some' } } }
+        };
+        expect(buildTalentNotes(migrate(v1))[0]).toContain('followers? many');
     });
 });

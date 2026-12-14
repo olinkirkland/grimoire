@@ -67,14 +67,17 @@
             "spellCrucibles": {
                 "style": "whispered",
                 "essence": "ember",
-                "focus": "door"
+                "form": "door"
             },
             "builder": {
                 "theorem": "Flame kisses the wick",
                 "magicSchool": "evocation"
             },
             "theorems": [
-                "Flame kisses the wick"
+                {
+                    "name": "Flame kisses the wick",
+                    "magicSchool": "evocation"
+                }
             ]
         },
         "familiar": {

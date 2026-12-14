@@ -29,8 +29,7 @@ export interface TheoremBuilderData {
     spellCrucibles: {
         style: string;
         essence: string;
-        focus: string;
-        form?: string; // Written by the step's "form" table; the defaults use `focus`
+        form: string;
     };
     builder: {
         theorem: string;
@@ -115,8 +114,7 @@ export interface PactData {
     patron: {
         name: string;
         communication: string;
-        followerSize: string;
-        followers?: string; // Written by the step's follower buttons; the defaults use `followerSize`
+        followers: string;
         details: string;
         color: string;
         patronCrucibles: {

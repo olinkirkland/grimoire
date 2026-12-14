@@ -100,9 +100,8 @@ export function summarizeExpertise(data: D.ExpertiseData): string[] {
 }
 
 export function summarizePact(data: D.PactData): string[] {
-    // Reads `followerSize` (the defaults' key), not the `followers` the step writes: see data-types.ts
-    const { name, followerSize, communication, color, details } = data.patron;
-    return [t(`Step.Pact.Painter.patron`, { name, followerSize, communication, color, details })];
+    const { name, followers, communication, color, details } = data.patron;
+    return [t(`Step.Pact.Painter.patron`, { name, followerSize: followers, communication, color, details })];
 }
 
 export function summarizeSpellcraft(data: D.SpellcraftData): string[] {

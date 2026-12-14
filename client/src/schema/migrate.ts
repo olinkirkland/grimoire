@@ -27,7 +27,10 @@ function dropCoreTalents(data: PlainObject): PlainObject {
 }
 
 /** v0 (unversioned) -> v1: add schemaVersion, fill every missing field and talent data with defaults. */
-function migrateV0ToV1(data: PlainObject): PlainObject {
+function migrateV0ToV1(input: PlainObject): PlainObject {
+    // Rename stale keys first so the v2 defaults merged below don't shadow the player's old values
+    const data = structuredClone(input);
+    if (isPlainObject(data.talentsData)) renameTalentKeys(data.talentsData);
     const merged = mergeDefaults(createAdventurer(''), data) as PlainObject;
     merged.schemaVersion = 1;
 
@@ -43,9 +46,45 @@ function migrateV0ToV1(data: PlainObject): PlainObject {
     return dropCoreTalents(merged);
 }
 
+/** Move `from` to `to` inside `obj`: a value already under `to` wins; `from` is always removed. */
+function renameKey(obj: PlainObject, from: string, to: string): void {
+    if (!(from in obj)) return;
+    if (!(to in obj) && obj[from] !== undefined) obj[to] = obj[from];
+    delete obj[from];
+}
+
+/** Rename the stale talent data keys in place (also used before v0 defaults are merged in). */
+function renameTalentKeys(talentsData: PlainObject): void {
+    const patron = isPlainObject(talentsData.pact) ? talentsData.pact.patron : null;
+    if (isPlainObject(patron)) renameKey(patron, 'followerSize', 'followers');
+
+    for (const id of ['spellcraft', 'arcane-training', 'alchemist']) {
+        const talent = talentsData[id];
+        if (!isPlainObject(talent)) continue;
+        if (isPlainObject(talent.spellCrucibles)) renameKey(talent.spellCrucibles, 'focus', 'form');
+        if (Array.isArray(talent.theorems)) {
+            talent.theorems = talent.theorems.map((theorem: unknown) =>
+                typeof theorem === 'string' ? { name: theorem, magicSchool: '' } : theorem
+            );
+        }
+    }
+}
+
+/**
+ * v1 -> v2: talent data keys now match what the step components write.
+ * pact `patron.followerSize` -> `followers`; spellCrucibles `focus` -> `form`; string theorems -> `{ name, magicSchool }`.
+ */
+function migrateV1ToV2(data: PlainObject): PlainObject {
+    const result = structuredClone(data);
+    result.schemaVersion = 2;
+    if (isPlainObject(result.talentsData)) renameTalentKeys(result.talentsData);
+    return result;
+}
+
 // MIGRATIONS[n] upgrades schema version n to n + 1
 const MIGRATIONS: Record<number, (data: PlainObject) => PlainObject> = {
-    0: migrateV0ToV1
+    0: migrateV0ToV1,
+    1: migrateV1ToV2
 };
 
 /**
