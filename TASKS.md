@@ -1,20 +1,46 @@
 # Tasks
 
-<!-- Next available ID: #26 -->
+<!-- Next available ID: #35 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
-## P2 — Quality & architecture
+## P2 — Features & polish
 
-- [x] #22 **Tailwind setup, layout utilities only** (S) — `client/package.json` + lockfile (`tailwindcss`, `@tailwindcss/vite`; dependency approved by the user), `client/vite.config.ts`, a new Tailwind CSS entry imported once, `AGENTS.md` Conventions.
-  - Tailwind v4 via `@tailwindcss/vite`. No Preflight (keep `reset.scss`). In `@theme`, clear the color, font-family, text-size, font-weight, letter-spacing and line-height namespaces so those utilities don't exist; set the `md` breakpoint to 768px. Spacing stays the default 0.25rem.
-  - AGENTS.md gets the Tailwind rules below.
-  - Done: `flex gap-4 max-md:flex-col` works; `text-red-500` and `font-bold` generate nothing; every screen is unchanged (before/after screenshots).
-  - Tailwind rules (user decisions): use utilities for padding, margin (incl. negatives and auto), gap, flex (display, direction, wrap, grow/shrink/basis, items/justify/self), simple grids (display:grid, equal-column grid-cols-N; custom templates stay SCSS), sizing, position/inset/z-index and overflow. Never for fonts, colors or anything a semantic element (`<strong>`, `<em>`, headings) should express. **No arbitrary `[…]` classes anywhere**: a value with no scale class stays in SCSS. Default spacing scale (1 step = 0.25rem = 2.5px, since `html` is 62.5%); off-scale spacing rounds to the nearest step (0.4rem→1.5, 0.8rem→3, 1.2rem→5, 1.6rem→6.5, 0.6rem→2.5, 0.2rem→1). Mobile overrides `@media (max-width: 768px)` become `max-md:` (md = 768px). `components/sheet/` stays SCSS.
-- [x] #23 **Tailwind: convert ui/, modals/, tooltips/** (M) — `client/src/components/ui/**`, `modals/**`, `tooltips/**`. _After #22._
-  - Move the covered declarations from scoped SCSS to utility classes per the #22 rules; fonts, colors, borders, shadows, effects and off-rule values stay in SCSS. Drop `<style>` blocks left empty.
-  - Done: before/after screenshots of the main pages and every step at desktop and mobile widths, with any differences listed (only the sub-pixel rounding shifts are expected); build, tests and Prettier pass.
-- [x] #24 **Tailwind: convert steps/regular/ and steps/core-talents/** (M) — `client/src/components/steps/regular/**`, `steps/core-talents/**`. _After #22._
-  - Same rules and Done as #23.
-- [x] #25 **Tailwind: convert steps/talents/, pages/ and root components** (M) — `client/src/components/steps/talents/**`, `pages/**`, `client/src/components/*.vue`, `client/src/App.vue`. _After #22._
-  - Same rules and Done as #23.
+- [ ] #26 **Small UI fixes: version, consent buttons, one Share button** (S) — `client/package.json` (+ lockfile version field), `client/src/components/TheConsentBanner.vue`, `client/src/components/steps/regular/ReviewStep.vue`, `client/src/i18n/locales/en/translations.json`.
+  - Client version → 2.0.0 (server stays 1.0.0).
+  - Consent banner: two standalone buttons (Allow primary, Decline) instead of a `ButtonBar`.
+  - Review step: "Share as URL" and "Create Short Link" become one Share button. It creates a short link and copies it; if the server call fails it copies the full `/i/` link instead. A short note says which kind was copied. No error modal on fallback.
+  - Done: tests/build/Prettier pass; screenshots of the banner and the Review step; short-link success and fallback both checked (server down → full URL copied).
+- [ ] #27 **Printable sheet in a new tab, no UI** (S) — `client/src/components/pages/TheSheetPage.vue`, `client/src/components/steps/regular/ReviewStep.vue`, translations. _Bundle with #26 (same Review step)._
+  - Review step: "Open Sheet" and "Print" become one "Print sheet" button that opens the sheet page in a new tab (`target=_blank` / `window.open` with the router-resolved URL).
+  - The sheet page shows only the sheet: no back button, no print button, no header, footer, consent banner or other app UI on screen or in print. The print dialog opens automatically once fonts have loaded (current `?print=1` behaviour, now always).
+  - Done: new tab shows only sheet pages at full size; the print PDF is unchanged (1 page per sheet page); remove now-unused strings.
+- [ ] #28 **Home page rework** (M) — `client/src/components/pages/TheHomePage.vue`, App Settings and a new Attribution modal under `client/src/components/modals/templates/`, `client/src/controllers/` as needed, translations.
+  - Rename "New Adventurer" → "New Character" everywhere in the UI; App Settings text "Adventurers are stored locally…" → "Data is stored locally…".
+  - New Character becomes a large XL call-to-action button with no "+" icon.
+  - A "Settings" button (icon + word) floats bottom right on desktop; on mobile it sits in the flow at the bottom, under the character list.
+  - An "Attribution" button under Settings opens a new Attribution modal holding the current attribution block (moved, not duplicated). _Extra Community Edition attribution text: waits for the user to supply it; leave a clearly marked spot._
+  - Done: screenshots at 1280 and 375; tests/build/Prettier pass.
+- [ ] #29 **Sheet heading font comparison** (S) — `client/src/components/sheet/DevSheetPage.vue` (dev-only), sheet font variables, font imports.
+  - On the dev sheet page, render the Wizard sheet with 4 open-licence heading fonts replacing Oleo Script Swash Caps (e.g. Cinzel, Alegreya SC, IM Fell English SC, Spectral SC); body stays Arvo. Screenshot each.
+  - Done: four screenshots for the user to choose from; no change to the production sheet yet. _Then the user picks one for #30._
+- [ ] #30 **Sheet rework: chosen talents, legibility, chosen font** (M) — `client/src/components/sheet/**`, its tests and fixtures. _After #29 (needs the user's font choice)._
+  - Print only the core talent and the talents the character has, with their trackers (not every talent in the path). Use the freed space for larger type.
+  - Small caps noticeably larger; increase line height for legibility. Apply the chosen heading font; remove the Swash font from the sheet.
+  - Done: every path's fixture still fits its pages; before/after screenshots and print PDFs; tests updated.
+- [ ] #31 **Sheet Bubble component** (M) — `client/src/components/sheet/**`. _After #30 (same files; same worker)._
+  - One `Bubble.vue` in `components/sheet/` with `shape: round | square | diamond` and `state: empty | filled | marked` (filled = solid black; marked = an X inside). Modelled on `references/ui-components/bubble.astro` and `xp-box.astro` (diamond = xp-box). Clean, not hand-drawn.
+  - Replace `RoughMark` and every hand-drawn bubble/box on the sheet; delete `RoughMark` (the hand-drawn style is reserved for a later Play Mode).
+  - Done: screenshots of all three shapes × three states and of every path's sheet; print PDFs still fit.
+- [ ] #32 **Retire the global .flex, .center and .page helpers** (M) — `client/src/assets/scss/styles.scss` and every component using `flex`, `center` or `page` classes (incl. `ui/Card.vue`). _After #28; run alone (touches many components)._
+  - Replace those helper classes with Tailwind utilities (per the AGENTS.md rules), delete the helpers, and remove all important-suffix utilities (`items-center!`, `gap-0!`, …) added in #23. Move page-level gap/align/justify left in SCSS by #25 to utilities.
+  - Done: no `.flex`/`.center`/`.page` helper and no `!` utility left; before/after screenshots of every page and step show only sub-pixel changes.
+
+## P2 — Tooling & server
+
+- [ ] #33 **Local Postgres via Docker Compose** (S) — new root `docker-compose.yml`, root `package.json` scripts, `server/.env.example`, `AGENTS.md` Commands.
+  - Compose file with a Postgres service and a named volume; root `npm run dev` runs `docker compose up -d` first when Docker is available (skips with a clear message when it isn't), then starts client and server. `server/.env.example` gets the matching local `DATABASE_URL`. The table already creates itself on server start.
+  - Done: fresh clone + `npm install` + copy `.env.example` → `npm run dev` gives a working short link end to end; AGENTS.md documents it.
+- [ ] #34 **Community Edition PDF split (analysis prep)** (S) — writes only to the untracked `references/paths/` in the main checkout; nothing committed.
+  - Scratch Python script (pypdf installed outside the repo) finds each path's pages in `references/Character Sheets.pdf` and writes `references/paths/{path-name}/{path-name}_sheet.pdf` (lower-case, hyphen-separated). From `references/Grimwild Community Edition (Pages).pdf` (Paths & Talents start on p.53; Artificer 55–56, Bard 57–58, …) writes `references/paths/{path-name}/{path-name}_rules.pdf`.
+  - Done: a table of path → sheet pages → rules pages for the user to check. The CE implementation itself stays in IDEAS.md.
