@@ -1,0 +1,115 @@
+{
+    "schemaVersion": 2,
+    "id": "50000014-0000-4000-8000-000000000014",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#4a3b6b",
+        "font": "Open Sans"
+    },
+    "name": "Zéphyrine d'Ávila",
+    "playerName": "Søren",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "wizard",
+    "talents": ["familiar", "alchemist", "mastered-theorem"],
+    "talentsData": {
+        "spellcraft": {
+            "spellCrucibles": {
+                "style": "",
+                "essence": "",
+                "form": ""
+            },
+            "builder": {
+                "theorem": "",
+                "magicSchool": ""
+            },
+            "theorems": [
+                {
+                    "name": "Flame Kisses the Wick",
+                    "magicSchool": "evocation"
+                },
+                {
+                    "name": "Doors Remember",
+                    "magicSchool": "divination"
+                },
+                {
+                    "name": "Silent Feet",
+                    "magicSchool": "illusion"
+                }
+            ]
+        },
+        "familiar": {
+            "name": "Pipkin",
+            "description": "A one-eared jackdaw"
+        },
+        "alchemist": {
+            "spellCrucibles": {
+                "style": "",
+                "essence": "",
+                "form": ""
+            },
+            "builder": {
+                "theorem": "",
+                "magicSchool": ""
+            },
+            "theorems": [
+                {
+                    "name": "Draught of Dawn",
+                    "magicSchool": "evocation"
+                }
+            ]
+        },
+        "mastered-theorem": {
+            "theorem": 0
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 3,
+        "presence": 2
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

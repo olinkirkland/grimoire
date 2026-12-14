@@ -83,16 +83,18 @@ const writeIns = computed(() => {
     display: grid;
     grid-template-rows: repeat(4, auto);
     grid-auto-flow: column;
-    gap: 0.02in 0.06in;
+    gap: 0.02in 0.04in;
     list-style: none;
     margin: 0;
-    padding: 0 0.04in;
+    padding: 0 0.02in;
 
     li {
         display: flex;
         align-items: center;
-        gap: 0.04in;
-        font-size: 1.05em;
+        gap: 0.02in;
+        white-space: nowrap;
+        // Small enough that traits and desires sit side by side in the narrower left column
+        font-size: 0.92em;
     }
 }
 

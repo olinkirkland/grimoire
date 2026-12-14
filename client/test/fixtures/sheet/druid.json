@@ -1,0 +1,103 @@
+{
+    "schemaVersion": 2,
+    "id": "50000005-0000-4000-8000-000000000005",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#2f5e3a",
+        "font": "Open Sans"
+    },
+    "name": "Fenna Mossbrook",
+    "playerName": "Ivo",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "druid",
+    "talents": ["herbalism", "primordial-bonds"],
+    "talentsData": {
+        "wild-shape": {
+            "druidicTells": "Moss grows on my boots"
+        },
+        "herbalism": {
+            "crucibles": {
+                "prefix": "",
+                "suffix": ""
+            }
+        },
+        "primordial-bonds": {
+            "bonds": {
+                "fire": {
+                    "name": "Fire",
+                    "intensity": "lowkey",
+                    "nature": "respect",
+                    "description": ""
+                },
+                "water": {
+                    "name": "Water",
+                    "intensity": "deep",
+                    "nature": "affection",
+                    "description": "The river raised me"
+                },
+                "earth": {
+                    "name": "Earth",
+                    "intensity": "growing",
+                    "nature": "curiosity",
+                    "description": ""
+                },
+                "air": {
+                    "name": "Air",
+                    "intensity": "complex",
+                    "nature": "rivalry",
+                    "description": ""
+                }
+            }
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 3,
+        "presence": 2
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

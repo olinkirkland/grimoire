@@ -62,7 +62,10 @@ watch(
 
 .sheet-page__sheet {
     flex-shrink: 0;
-    box-shadow: 0 0.05in 0.3in rgba(0, 0, 0, 0.25);
+
+    :deep(.character-sheet__page) {
+        box-shadow: 0 0.05in 0.3in rgba(0, 0, 0, 0.25);
+    }
 }
 
 .sheet-page__compare {
@@ -112,7 +115,7 @@ watch(
         display: block !important;
     }
 
-    .sheet-page__sheet {
+    .sheet-page__sheet .character-sheet__page {
         box-shadow: none !important;
     }
 

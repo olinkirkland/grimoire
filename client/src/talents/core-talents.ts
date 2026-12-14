@@ -1,7 +1,7 @@
 import { Path } from '@/path';
 import type * as D from './data-types';
 import * as S from './core-summaries';
-import type { StepModule, TalentSpec } from './types';
+import type { StepModule, TalentSpec, TrackerSpec } from './types';
 
 const emptyDomain = (): D.Domain => ({ name: '', description: '', tenets: '', magic: '' });
 
@@ -10,6 +10,24 @@ export const theoremBuilderDefaults = (): D.TheoremBuilderData => ({
     spellCrucibles: { style: '', essence: '', form: '' },
     builder: { theorem: '', magicSchool: '' },
     theorems: []
+});
+
+/** A single box ticked when you push yourself to use the talent. */
+export const PUSH: TrackerSpec = { label: 'push', shape: 'square', boxes: 1, inline: true };
+/** One-box tracker with its label beside it, e.g. a once-per-session use. */
+export const checkbox = (label: string, shape: TrackerSpec['shape'] = 'square'): TrackerSpec => ({
+    label,
+    shape,
+    boxes: 1,
+    inline: true
+});
+/** A big box to write a die pool's current size in. */
+export const pool = (label: string, extra: Partial<TrackerSpec> = {}): TrackerSpec => ({
+    label,
+    shape: 'square',
+    boxes: 1,
+    pool: true,
+    ...extra
 });
 
 /** Each path's core talent, keyed by talent id. */
@@ -24,6 +42,10 @@ export const CORE_TALENTS = {
     bardsong: {
         path: Path.BARD,
         core: true,
+        tracker: [
+            { label: 'bardsongs', shape: 'square', boxes: 3, extra: 2 },
+            { label: 'melodies', shape: 'square', boxes: 3, extra: 2 }
+        ],
         step: (): StepModule => import('@/components/steps/core-talents/BardsongStep.vue'),
         defaults: (): D.BardsongData => ({ bardicInstrument: '' }),
         summarize: S.summarizeBardsong
@@ -31,6 +53,7 @@ export const CORE_TALENTS = {
     frenzy: {
         path: Path.BERSERKER,
         core: true,
+        tracker: [{ label: 'frenzy', shape: 'square', boxes: 1, extra: 2 }],
         step: (): StepModule => import('@/components/steps/core-talents/FrenzyStep.vue'),
         defaults: (): D.FrenzyData => ({ frenzySources: [], notFrenzySources: [], scars: ['', '', ''] }),
         summarize: S.summarizeFrenzy
@@ -38,6 +61,7 @@ export const CORE_TALENTS = {
     'channel-divinity': {
         path: Path.CLERIC,
         core: true,
+        tracker: [pool('major', { field: true }), pool('minor', { field: true }), pool('minor', { field: true })],
         step: (): StepModule => import('@/components/steps/core-talents/ChannelDivinityStep.vue'),
         defaults: (): D.ChannelDivinityData => ({
             god: { name: '', epithet: '' },
@@ -49,6 +73,7 @@ export const CORE_TALENTS = {
     'wild-shape': {
         path: Path.DRUID,
         core: true,
+        tracker: [pool('wild-shape')],
         step: (): StepModule => import('@/components/steps/core-talents/WildShapeStep.vue'),
         defaults: (): D.WildShapeData => ({ druidicTells: '' }),
         summarize: S.summarizeWildShape
@@ -63,6 +88,12 @@ export const CORE_TALENTS = {
     discipline: {
         path: Path.MONK,
         core: true,
+        tracker: [
+            { label: 'flow', shape: 'square', boxes: 4, extra: 3, perRow: 4 },
+            checkbox('interrupt'),
+            { ...checkbox('interrupt'), boxes: 0, extra: 1 },
+            { ...checkbox('interrupt'), boxes: 0, extra: 1 }
+        ],
         step: (): StepModule => import('@/components/steps/core-talents/DisciplineStep.vue'),
         defaults: (): D.DisciplineData => ({
             martialArtsStyle: { concepts: '', stances: '', weapons: '' },
@@ -73,12 +104,14 @@ export const CORE_TALENTS = {
     oathsworn: {
         path: Path.PALADIN,
         core: true,
+        tracker: [{ label: 'smite', shape: 'diamond', boxes: 3, extra: 3, perRow: 3 }],
         step: (): StepModule => import('@/components/steps/core-talents/OathswornStep.vue'),
         defaults: (): D.OathswornData => ({ builder: '', tenets: ['', '', ''] })
     },
     'hunters-mark': {
         path: Path.RANGER,
         core: true,
+        tracker: [{ label: 'weakness', shape: 'square', boxes: 2, extra: 3 }],
         step: (): StepModule => import('@/components/steps/core-talents/HuntersMarkStep.vue'),
         defaults: (): D.HuntersMarkData => ({ traps: ['', ''] }),
         summarize: S.summarizeHuntersMark
@@ -86,6 +119,7 @@ export const CORE_TALENTS = {
     expertise: {
         path: Path.ROGUE,
         core: true,
+        tracker: [pool('contingency')],
         step: (): StepModule => import('@/components/steps/core-talents/ExpertiseStep.vue'),
         defaults: (): D.ExpertiseData => ({
             skillset: '',
@@ -105,6 +139,7 @@ export const CORE_TALENTS = {
     pact: {
         path: Path.WARLOCK,
         core: true,
+        tracker: [pool('patience', { cell: true }), pool('gifts', { boxes: 2, perRow: 1, cell: true })],
         step: (): StepModule => import('@/components/steps/core-talents/PactStep.vue'),
         defaults: (): D.PactData => ({
             patron: {
@@ -121,6 +156,10 @@ export const CORE_TALENTS = {
     spellcraft: {
         path: Path.WIZARD,
         core: true,
+        tracker: [
+            { label: 'spells', shape: 'square', boxes: 4, extra: 3, perRow: 4 },
+            { label: 'potent-spells', shape: 'square', boxes: 2, extra: 3 }
+        ],
         step: (): StepModule => import('@/components/steps/core-talents/SpellcraftStep.vue'),
         defaults: (): D.SpellcraftData => theoremBuilderDefaults(),
         summarize: S.summarizeSpellcraft
@@ -128,11 +167,13 @@ export const CORE_TALENTS = {
     'awakened-mind': {
         path: Path.PSION,
         core: true,
+        tracker: [{ label: 'power-points', shape: 'square', boxes: 8, extra: 6, perRow: 4 }],
         step: (): StepModule => import('@/components/steps/core-talents/AwakenedMindStep.vue')
     },
     ingenuity: {
         path: Path.ARTIFICER,
         core: true,
+        tracker: [PUSH],
         step: (): StepModule => import('@/components/steps/core-talents/IngenuityStep.vue'),
         defaults: (): D.IngenuityData => ({ babble: '', babbleCrucibles: { prefix: '', suffix: '' } })
     }

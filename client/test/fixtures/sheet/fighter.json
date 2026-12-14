@@ -1,0 +1,96 @@
+{
+    "schemaVersion": 2,
+    "id": "50000006-0000-4000-8000-000000000006",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#444444",
+        "font": "Open Sans"
+    },
+    "name": "Captain Rhea Vance",
+    "playerName": "Dee",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "fighter",
+    "talents": ["arcane-training", "bulwark", "tactician"],
+    "talentsData": {
+        "weapon-mastery": {
+            "origin": "given-by-your-father",
+            "originCrucible": "",
+            "style": "one-handed weapons"
+        },
+        "arcane-training": {
+            "spellCrucibles": {
+                "style": "",
+                "essence": "",
+                "form": ""
+            },
+            "builder": {
+                "theorem": "",
+                "magicSchool": ""
+            },
+            "theorems": [
+                {
+                    "name": "Steel Sings True",
+                    "magicSchool": "evocation"
+                },
+                {
+                    "name": "Ward of the Shield",
+                    "magicSchool": "abjuration"
+                },
+                {
+                    "name": "Quickstep",
+                    "magicSchool": "transmutation"
+                }
+            ]
+        }
+    },
+    "stats": {
+        "brawn": 3,
+        "agility": 2,
+        "wits": 2,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

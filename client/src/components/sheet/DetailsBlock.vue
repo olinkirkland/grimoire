@@ -77,7 +77,8 @@ const desireOptions = computed(() => desires.map((id) => ({ id, label: t(`Step.P
 
 .details-block__choices {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.12in;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 0.06in;
 }
 </style>

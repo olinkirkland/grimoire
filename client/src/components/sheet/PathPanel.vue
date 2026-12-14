@@ -1,39 +1,39 @@
 <template>
-    <section class="path-panel">
+    <section class="path-panel" :class="{ 'path-panel--continued': continued }">
         <header class="path-panel__bar">
             <h2>{{ pathName }}</h2>
-            <span>{{ t('Sheet.Path.trackers') }}</span>
+            <span v-if="continued">{{ t('Sheet.Path.continued', { name: adventurer.name }) }}</span>
+            <div v-else-if="path === Path.CLERIC" class="path-panel__god">
+                <span class="path-panel__god-label">{{ t('Sheet.Path.god') }}</span>
+                <span class="path-panel__god-value">{{ god }}</span>
+            </div>
+            <span v-else-if="path !== Path.ADVENTURER">{{ t('Sheet.Path.trackers') }}</span>
         </header>
-        <h3 class="path-panel__subhead">{{ t('Sheet.Path.core-talent') }}</h3>
-        <div class="path-panel__talents">
-            <TalentEntry
-                v-if="coreTalent"
-                :name="t(`${coreKey}.title`)"
-                :description="wording(coreKey)"
-                :growth="hasSheet(coreKey) ? '' : t(`${coreKey}.growth`)"
-                :growth-label="t('Step.Core-talent.growth')"
-                :marks="1"
-                :trackers="TALENT_TRACKERS[coreTalent]"
-                :color="color"
-                :seed="300"
-            />
-        </div>
-        <h3 class="path-panel__subhead">{{ t('Sheet.Path.path-talents') }}</h3>
-        <div class="path-panel__talents">
-            <TalentEntry
-                v-for="(talent, i) in pathTalents"
-                :key="talent.id"
-                :name="t(`Step.Talents.${capitalizeFirstLetter(talent.id)}.name`)"
-                :description="wording(`Step.Talents.${capitalizeFirstLetter(talent.id)}`)"
-                :marks="talent.marks"
-                :trackers="TALENT_TRACKERS[talent.id]"
-                :color="color"
-                :seed="400 + 20 * i"
-            />
-        </div>
-        <div class="path-panel__notes">
-            <span class="path-panel__notes-label">{{ t('Sheet.Path.notes') }}</span>
-            <p v-for="(line, i) in notes" :key="i">{{ line }}</p>
+        <div ref="body" class="path-panel__body">
+            <div
+                v-for="{ item, index } in shown"
+                :key="index"
+                data-sheet-item
+                class="path-panel__item"
+                :class="[
+                    `path-panel__item--${item.kind}`,
+                    {
+                        'path-panel__item--boxed': boxed && item.kind === 'talent',
+                        'path-panel__item--first': items[index - 1]?.kind === 'subhead',
+                        'path-panel__item--last': items[index + 1]?.kind !== 'talent'
+                    }
+                ]"
+            >
+                <h3 v-if="item.kind === 'subhead'" class="path-panel__subhead">{{ t(`Sheet.Path.${item.label}`) }}</h3>
+                <CustomTalent v-else-if="item.kind === 'custom'" :adventurer="adventurer" :color="color" />
+                <TalentEntry
+                    v-else-if="item.kind === 'talent'"
+                    v-bind="talentProps(item.id, item.core)"
+                    :color="color"
+                    :seed="300 + 20 * index"
+                />
+                <PathBottom v-else :adventurer="adventurer" />
+            </div>
         </div>
     </section>
 </template>
@@ -41,20 +41,43 @@
 <script setup lang="ts">
 import type Adventurer from '@/adventurer';
 import i18n, { t } from '@/i18n/locale';
-import { CORE_TALENT_BY_PATH, getTalentSpec, TALENT_IDS } from '@/talents';
-import { buildTalentNotes } from '@/talents/notes';
+import { Path } from '@/path';
+import { getTalentSpec } from '@/talents';
 import { talentBubbleKeys } from '@/utils/adventurer-util';
 import { capitalizeFirstLetter } from '@/utils/string-util';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import CustomTalent from './CustomTalent.vue';
+import type { PathItem } from './path-items';
+import PathBottom from './PathBottom.vue';
+import { clericGod, fieldValues, TALENT_WRITE_INS } from './talent-fields';
 import TalentEntry from './TalentEntry.vue';
-import { TALENT_TRACKERS } from './trackers';
 
-const props = defineProps<{ adventurer: Adventurer; color: string }>();
+const props = withDefaults(
+    defineProps<{
+        adventurer: Adventurer;
+        color: string;
+        /** The whole panel's items; this panel shows `items[from, to)`. */
+        items: PathItem[];
+        from?: number;
+        to?: number;
+        /** Page 2: the bar says "continued" instead of "Trackers". */
+        continued?: boolean;
+    }>(),
+    { from: 0, to: Infinity, continued: false }
+);
+
+const body = ref<HTMLElement | null>(null);
+defineExpose({ body });
 
 const path = computed(() => props.adventurer.path ?? '');
 const pathName = computed(() => (path.value ? t(`Step.Path.${capitalizeFirstLetter(path.value)}.name`) : ''));
-const coreTalent = computed(() => CORE_TALENT_BY_PATH[path.value]);
-const coreKey = computed(() => `Step.${capitalizeFirstLetter(coreTalent.value ?? '')}`);
+const god = computed(() => clericGod(props.adventurer));
+/** The adventurer sheet prints its talents in a white box. */
+const boxed = computed(() => path.value === Path.ADVENTURER);
+
+const shown = computed(() =>
+    props.items.map((item, index) => ({ item, index })).filter(({ index }) => index >= props.from && index < props.to)
+);
 
 /** Does this talent have the official sheet's condensed wording (`<key>.sheet`)? */
 function hasSheet(key: string) {
@@ -66,18 +89,23 @@ function wording(key: string) {
     return t(hasSheet(key) ? `${key}.sheet` : `${key}.description`);
 }
 
-/** The path's non-core talents in registry order, each with how many bubbles the adventurer fills. */
-const pathTalents = computed(() =>
-    TALENT_IDS.filter((id) => {
-        const spec = getTalentSpec(id);
-        return spec?.path === path.value && !spec.core;
-    }).map((id) => ({
-        id,
-        marks: props.adventurer.talents.includes(id) ? talentBubbleKeys(id, props.adventurer.talentsData).length : 0
-    }))
-);
-
-const notes = computed(() => buildTalentNotes(props.adventurer));
+function talentProps(id: string, core: boolean) {
+    const key = core ? `Step.${capitalizeFirstLetter(id)}` : `Step.Talents.${capitalizeFirstLetter(id)}`;
+    const taken = core || props.adventurer.talents.includes(id);
+    return {
+        name: t(core ? `${key}.title` : `${key}.name`),
+        description: wording(key),
+        growth: core && !hasSheet(key) ? t(`${key}.growth`) : '',
+        growthLabel: t('Step.Core-talent.growth'),
+        marks: core ? 1 : taken ? talentBubbleKeys(id, props.adventurer.talentsData).length : 0,
+        trackers: getTalentSpec(id)?.tracker,
+        fieldValues: taken ? fieldValues(id, props.adventurer) : [],
+        writeIns: (TALENT_WRITE_INS[id] ?? []).map((field) => ({
+            label: t(`Sheet.Fields.${field.label}`),
+            value: taken ? field.value(props.adventurer) : ''
+        }))
+    };
+}
 </script>
 
 <style scoped lang="scss">
@@ -93,23 +121,84 @@ const notes = computed(() => buildTalentNotes(props.adventurer));
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.3in;
     background: var(--sheet-black);
     color: white;
     padding: 0.03in 0.1in;
+    min-height: 0.36in;
 
     h2 {
         font-family: var(--sheet-heading);
         font-size: 2.3em;
         line-height: 1;
         text-transform: uppercase;
+        white-space: nowrap;
     }
 
-    span {
+    > span {
         font-family: var(--sheet-bar);
         font-weight: 700;
         font-size: 1.3em;
         text-transform: uppercase;
     }
+}
+
+.path-panel__god {
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: var(--sheet-text);
+    border-radius: 0.04in;
+    padding: 0.03in 0.06in;
+}
+
+.path-panel__god-label {
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.path-panel__god-value {
+    color: var(--sheet-ink);
+}
+
+.path-panel__body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.path-panel__item--talent,
+.path-panel__item--custom {
+    padding: 0.015in 0.08in;
+}
+
+.path-panel__item--first {
+    padding-top: 0.05in;
+}
+
+.path-panel__item--last {
+    padding-bottom: 0.05in;
+}
+
+.path-panel__item--boxed {
+    margin: 0 0.08in;
+    padding: 0.03in 0.06in;
+    background: white;
+
+    &.path-panel__item--first {
+        margin-top: 0.06in;
+        border-radius: 0.04in 0.04in 0 0;
+    }
+}
+
+.path-panel__item--bottom {
+    flex: 1;
+    display: flex;
 }
 
 .path-panel__subhead {
@@ -120,33 +209,21 @@ const notes = computed(() => buildTalentNotes(props.adventurer));
     text-transform: uppercase;
 }
 
-.path-panel__talents {
-    display: flex;
-    flex-direction: column;
-    gap: 0.03in;
-    padding: 0.05in 0.08in;
-}
-
-.path-panel__notes {
-    flex: 1;
-    margin: 0 0.08in 0.08in;
-    padding: 0.05in 0.06in;
-    min-height: 0.45in;
-    background: white;
-    border-radius: 0.04in;
-    color: var(--sheet-ink);
-    overflow-wrap: anywhere;
-
-    p {
-        line-height: 1.25;
-    }
-}
-
-.path-panel__notes-label {
+// Page 2 lays the continued items out in two columns
+.path-panel--continued .path-panel__body {
+    flex: 1 0 auto;
     display: block;
-    color: var(--sheet-text);
-    font-size: 0.8em;
-    font-weight: bold;
-    text-transform: uppercase;
+    column-count: 2;
+    column-gap: 0.2in;
+    column-fill: balance;
+    padding-bottom: 0.08in;
+}
+
+.path-panel--continued .path-panel__item {
+    break-inside: avoid;
+}
+
+.path-panel--continued .path-panel__item--subhead {
+    break-after: avoid;
 }
 </style>

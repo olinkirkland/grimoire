@@ -1,0 +1,82 @@
+{
+    "schemaVersion": 2,
+    "id": "50000013-0000-4000-8000-000000000013",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#3b1e4a",
+        "font": "Open Sans"
+    },
+    "name": "Mordecai Vane",
+    "playerName": "Pat",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "warlock",
+    "talents": ["hex", "otherworldly-form"],
+    "talentsData": {
+        "pact": {
+            "patron": {
+                "name": "The Hollow Queen",
+                "communication": "whispers in mirrors",
+                "followers": "some",
+                "details": "Wants a crown of bone",
+                "color": "violet",
+                "patronCrucibles": {
+                    "nature": "",
+                    "desires": ""
+                }
+            }
+        },
+        "otherworldly-form": {
+            "effects": ["fly-high-in-the-sky", "slip-through-small-gaps", "speak"]
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 2,
+        "presence": 3
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

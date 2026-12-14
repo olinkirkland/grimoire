@@ -1,0 +1,136 @@
+{
+    "schemaVersion": 2,
+    "id": "59999999-0000-4000-8000-999999999999",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#2f5e3a",
+        "font": "Open Sans"
+    },
+    "name": "Old Mother Thistlewood of the Seven Hollows",
+    "playerName": "Ivo",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "druid",
+    "talents": ["herbalism", "primordial-bonds", "true-shape", "windcaller", "animal-companion", "trophies", "wisps"],
+    "talentsData": {
+        "wild-shape": {
+            "druidicTells": "Moss grows on my boots"
+        },
+        "herbalism": {
+            "crucibles": {
+                "prefix": "",
+                "suffix": ""
+            }
+        },
+        "primordial-bonds": {
+            "bonds": {
+                "fire": {
+                    "name": "Fire",
+                    "intensity": "complex",
+                    "nature": "rivalry",
+                    "description": "The hearth-spirit of the burned mill still blames me for the night the wardens came; it answers, but only grudgingly and always too hot."
+                },
+                "water": {
+                    "name": "Water",
+                    "intensity": "deep",
+                    "nature": "affection",
+                    "description": "The river raised me after the flood took my village; I hear it humming under every bridge and it always finds me."
+                },
+                "earth": {
+                    "name": "Earth",
+                    "intensity": "growing",
+                    "nature": "curiosity",
+                    "description": "The barrow-stones on Hob's Hill have started whispering back. They want something buried returned."
+                },
+                "air": {
+                    "name": "Air",
+                    "intensity": "lowkey",
+                    "nature": "respect",
+                    "description": "The north wind and I keep a wary truce; I never whistle at night and it never steals my hat."
+                }
+            }
+        },
+        "true-shape": {
+            "shape": "Great grey owl",
+            "wildTalents": ["flight", "silent"]
+        },
+        "animal-companion": {
+            "name": "Burdock",
+            "description": "an ancient one-eyed badger who hates everyone except children",
+            "takenAgain": true,
+            "tricks": ["track", "guard", "warn", "search", "rescue"],
+            "flaws": ["grumpy", "aggressive"]
+        },
+        "trophies": {
+            "trophies": [
+                {
+                    "name": "Wyrm tooth",
+                    "description": "from the Marsh Wyrm of Lowfen; it hums near water and burns cold to the touch"
+                },
+                {
+                    "name": "Basilisk eye",
+                    "description": "a glass-hard eye that still blinks when danger is near"
+                },
+                {
+                    "name": "Troll knuckle",
+                    "description": "regrows a little each full moon and must be trimmed"
+                }
+            ]
+        },
+        "wisps": {
+            "traits": ["whimsical", "annoying"]
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 3,
+        "presence": 2
+    },
+    "arcs": [
+        {
+            "description": "Return the stolen barrow-stone before the solstice"
+        },
+        {
+            "description": "Teach the village children the old songs of the river"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}
