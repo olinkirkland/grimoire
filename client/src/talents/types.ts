@@ -34,6 +34,33 @@ export interface TalentSpec<D = unknown> {
      * Method syntax on purpose: it makes `data` bivariant, so specs with a concrete `D` satisfy `TalentSpec`.
      */
     summarize?(data: D, adventurer: Adventurer): string[];
-    // Reserved for later tasks, not implemented yet:
-    // tracker?: TrackerSpec; // what the dynamic sheet lets players tick off during play
+    /** What the character sheet prints beside the talent for players to tick off during play, in print order. */
+    tracker?: TrackerSpec[];
+}
+
+/** How a tracker's boxes are drawn. Diamonds are the paladin's smite. */
+export type TrackerShape = 'square' | 'circle' | 'diamond';
+
+/**
+ * One tracker printed in the sheet's trackers column beside a talent: castings, pools, push boxes, growth boxes.
+ * Mirrors the official Grimwild v1.4 path sheets.
+ */
+export interface TrackerSpec {
+    /** Key under `Sheet.Trackers` in the translations. */
+    label: string;
+    shape: TrackerShape;
+    /** Boxes available from the start, drawn in black. */
+    boxes: number;
+    /** Boxes unlocked later (growth), drawn in gray after the black ones. */
+    extra?: number;
+    /** Big boxes for a die pool (e.g. Alchemist's potions), written in rather than ticked. */
+    pool?: boolean;
+    /** Label beside the boxes instead of above them. */
+    inline?: boolean;
+    /** Boxes per row; all on one row when omitted. */
+    perRow?: number;
+    /** Shares a row with neighbouring `cell` trackers instead of taking a row of its own. */
+    cell?: boolean;
+    /** Printed under the talent text as a pool box with a labelled write-in field beside it (e.g. cleric domains). */
+    field?: boolean;
 }
