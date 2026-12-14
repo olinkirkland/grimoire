@@ -89,24 +89,24 @@ const POOL_SIZE = 2;
 .conditions-block__pools {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0.1in;
+    gap: 0.06in;
 }
 
 .conditions-block__pool {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.04in;
+    gap: 0.03in;
     background: var(--sheet-panel);
     border-radius: 0.04in;
-    padding: 0.03in 0.06in;
+    padding: 0.03in 0.04in;
 
     span {
         font-family: var(--sheet-bar);
         font-weight: 700;
-        font-size: 1.2em;
+        font-size: 1.1em;
         text-transform: uppercase;
-        margin-right: 0.03in;
+        margin-right: 0.01in;
     }
 }
 </style>

@@ -123,7 +123,8 @@ onMounted(() => {
     height: 8.5in;
     padding: 0.3in 0.24in 0.24in;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    // The path panel takes 59% of the width: the narrowest that fits every path's talents on page 1 at 8.25pt
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 0.18in 0.2in;
     background: white;

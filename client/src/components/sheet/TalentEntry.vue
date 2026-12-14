@@ -89,7 +89,7 @@ const fieldTrackers = computed(() => props.trackers.filter((tracker) => tracker.
 
 .talent-entry__text {
     // Larger than the 7.5pt sheet base (talents use the official sheet's condensed wording).
-    // Size and line-height are the most that keep the Wizard on one 11x8.5in page.
+    // Fixed at 8.25pt / 1.1: the sheet widens the path panel (not shrinks this) to keep every path on one page.
     font-size: 8.25pt;
     text-align: justify;
     hyphens: auto;
