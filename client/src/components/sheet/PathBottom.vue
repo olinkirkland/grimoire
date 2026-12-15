@@ -6,7 +6,7 @@
                 >: {{ t('Sheet.Path.tenets-rule') }}
             </span>
             <div v-for="(tenet, i) in tenets" :key="i" class="path-bottom__tenet">
-                <RoughMark shape="square" :size="13" :seed="900 + i" />
+                <Bubble shape="square" :size="13" />
                 <span>{{ tenet }}</span>
             </div>
         </div>
@@ -44,7 +44,7 @@ import { t } from '@/i18n/locale';
 import { Path } from '@/path';
 import { buildTalentNotes } from '@/talents/notes';
 import { computed } from 'vue';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 import { paladinTenets, SHOWN_IN_WRITE_INS } from './talent-fields';
 
 const props = defineProps<{ adventurer: Adventurer }>();
@@ -113,7 +113,7 @@ const notes = computed(() => {
     overflow-wrap: anywhere;
 
     p {
-        line-height: 1.25;
+        line-height: 1.35;
     }
 
     .path-bottom__label {

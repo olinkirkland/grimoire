@@ -18,12 +18,11 @@
                 <span class="talent-trackers__label">{{ t(`Sheet.Trackers.${tracker.label}`) }}</span>
                 <div class="talent-trackers__boxes">
                     <div v-for="(line, l) in boxLines(tracker)" :key="l" class="talent-trackers__line">
-                        <RoughMark
+                        <Bubble
                             v-for="box in line"
                             :key="box"
-                            :shape="tracker.shape"
+                            :shape="tracker.shape === 'circle' ? 'round' : tracker.shape"
                             :size="markSize(tracker)"
-                            :seed="seed + 10 * (index + 1) + box"
                             :faded="box > tracker.boxes"
                         />
                     </div>
@@ -37,9 +36,9 @@
 import { t } from '@/i18n/locale';
 import type { TrackerSpec } from '@/talents';
 import { computed } from 'vue';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 
-const props = defineProps<{ trackers: TrackerSpec[]; seed: number }>();
+const props = defineProps<{ trackers: TrackerSpec[] }>();
 
 /** Trackers in print order, consecutive `cell` trackers sharing a row. */
 const rows = computed(() => {

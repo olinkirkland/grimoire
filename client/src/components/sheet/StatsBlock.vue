@@ -1,16 +1,16 @@
 <template>
     <section class="stats-block">
         <div class="stats-block__stats">
-            <div v-for="(stat, i) in STATS" :key="stat" class="stats-block__stat">
+            <div v-for="stat in STATS" :key="stat" class="stats-block__stat">
                 <h3>{{ t(`Step.Stats.${capitalizeFirstLetter(stat)}.name`) }}</h3>
                 <div class="stats-block__box">{{ adventurer.stats[stat] }}</div>
-                <RoughMark class="stats-block__mark" shape="diamond" :size="13" :seed="i + 1" />
+                <Bubble class="stats-block__mark" shape="diamond" :size="14" />
             </div>
         </div>
         <div class="stats-block__harms">
-            <div v-for="(harm, i) in HARMS" :key="harm" class="stats-block__harm">
+            <div v-for="harm in HARMS" :key="harm" class="stats-block__harm">
                 <span class="stats-block__bracket"></span>
-                <RoughMark shape="diamond" :size="13" :seed="i + 11" />
+                <Bubble shape="diamond" :size="14" />
                 <span class="stats-block__harm-label">{{ t(`Sheet.Stats.${harm}`) }}</span>
             </div>
         </div>
@@ -30,7 +30,7 @@
 import type Adventurer from '@/adventurer';
 import { t } from '@/i18n/locale';
 import { capitalizeFirstLetter } from '@/utils/string-util';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 
 defineProps<{ adventurer: Adventurer }>();
 
@@ -61,7 +61,8 @@ const HARMS = ['bloodied', 'rattled'] as const;
 
     h3 {
         font-family: var(--sheet-heading);
-        font-size: 1.5em;
+        // Alegreya SC's small caps run wide: 1.4em keeps 5px+ between Brawn and Agility
+        font-size: 1.4em;
         line-height: 1.1;
     }
 }

@@ -17,7 +17,6 @@
                 :chosen="adventurer.traits"
                 :rejected="adventurer.notTraits"
                 :color="color"
-                :seed="100"
             />
             <PersonalityChoices
                 :heading="t('Sheet.Details.desires')"
@@ -27,7 +26,6 @@
                 :chosen="adventurer.desires"
                 :rejected="adventurer.notDesires"
                 :color="color"
-                :seed="200"
             />
         </div>
     </SheetSection>

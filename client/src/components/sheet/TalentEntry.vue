@@ -1,13 +1,12 @@
 <template>
     <div class="talent-entry" :class="{ 'talent-entry--chosen': marks > 0 }">
         <div class="talent-entry__marks">
-            <RoughMark
+            <Bubble
                 v-for="i in Math.max(1, marks)"
                 :key="i"
-                :size="12"
-                :seed="seed + i"
+                :size="13"
                 :color="color"
-                :filled="i <= marks"
+                :state="i <= marks ? 'filled' : 'empty'"
             />
         </div>
         <p class="talent-entry__text">
@@ -15,15 +14,10 @@
             >: <span v-html="description"></span>
             <span v-if="growth" class="talent-entry__growth"> [{{ growthLabel }}: <span v-html="growth"></span>] </span>
         </p>
-        <TalentTrackers
-            v-if="columnTrackers.length > 0"
-            class="talent-entry__trackers"
-            :trackers="columnTrackers"
-            :seed="seed"
-        />
+        <TalentTrackers v-if="columnTrackers.length > 0" class="talent-entry__trackers" :trackers="columnTrackers" />
         <div v-if="writeIns.length > 0 || fieldTrackers.length > 0" class="talent-entry__extras">
             <div v-for="(field, i) in fieldTrackers" :key="`pool-${i}`" class="talent-entry__pool">
-                <RoughMark shape="square" :size="34" :seed="seed + 70 + i" />
+                <Bubble shape="square" :size="34" />
                 <SheetField :label="t(`Sheet.Trackers.${field.label}`)">{{ fieldValues[i] ?? '' }}</SheetField>
             </div>
             <SheetField
@@ -42,7 +36,7 @@
 import { t } from '@/i18n/locale';
 import type { TrackerSpec } from '@/talents';
 import { computed } from 'vue';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 import SheetField from './SheetField.vue';
 import TalentTrackers from './TalentTrackers.vue';
 
@@ -62,7 +56,6 @@ const props = withDefaults(
         /** Write-in boxes printed under the text (label already translated). */
         writeIns?: { label: string; value: string }[];
         color: string;
-        seed: number;
     }>(),
     { growth: '', growthLabel: '', trackers: () => [], fieldValues: () => [], writeIns: () => [] }
 );
@@ -88,17 +81,17 @@ const fieldTrackers = computed(() => props.trackers.filter((tracker) => tracker.
 }
 
 .talent-entry__text {
-    // Larger than the 7.5pt sheet base (talents use the official sheet's condensed wording).
-    // Fixed at 8.25pt / 1.1: the sheet widens the path panel (not shrinks this) to keep every path on one page.
-    font-size: 8.25pt;
+    // Larger than the 7.5pt sheet base: the panel prints only the talents the character has, so they get the room
+    font-size: 9.5pt;
     text-align: justify;
     hyphens: auto;
-    line-height: 1.1;
+    line-height: 1.3;
 }
 
 .talent-entry__name {
     font-variant: small-caps;
-    font-size: 1.1em;
+    font-size: 1.3em;
+    line-height: 1;
 }
 
 .talent-entry__trackers {

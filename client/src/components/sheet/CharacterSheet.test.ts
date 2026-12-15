@@ -17,10 +17,10 @@ import { getTalentTemplate } from '@/utils/adventurer-util';
 import { createApp, nextTick } from 'vue';
 import CharacterSheet from './CharacterSheet.vue';
 
-function makeWizard() {
+function makeWizard(talents = ['familiar']) {
     const adventurer = createAdventurer('Zéphyrine of the Long Library');
     adventurer.path = 'wizard';
-    adventurer.talents = ['familiar'];
+    adventurer.talents = talents;
     // Start from the registry default so the test doesn't depend on the crucible fields' names
     const spellcraft = getTalentTemplate('spellcraft');
     spellcraft.theorems = [{ name: 'Flame Kisses the Wick', magicSchool: 'evocation' }];
@@ -33,10 +33,10 @@ function makeWizard() {
     return adventurer;
 }
 
-async function mountSheet() {
+async function mountSheet(talents?: string[]) {
     const root = document.createElement('div');
     document.body.appendChild(root);
-    const app = createApp(CharacterSheet, { adventurer: makeWizard() });
+    const app = createApp(CharacterSheet, { adventurer: makeWizard(talents) });
     app.mount(root);
     await nextTick();
     return { root, unmount: () => app.unmount() };
@@ -55,17 +55,16 @@ describe('CharacterSheet', () => {
             entry.textContent?.includes('Familiar')
         );
         expect(familiar?.classList.contains('talent-entry--chosen')).toBe(true);
-        const colleagues = Array.from(root.querySelectorAll('.talent-entry')).find((entry) =>
-            entry.textContent?.includes('Colleagues')
-        );
-        expect(colleagues?.classList.contains('talent-entry--chosen')).toBe(false);
+        // Only the core talent and the chosen talents print: an untaken path talent is left out
+        const names = Array.from(root.querySelectorAll('.talent-entry__name')).map((el) => el.textContent);
+        expect(names).toEqual(['Spellcraft', 'Familiar']);
 
         // Notes come from buildTalentNotes
         expect(text).toContain('Familiar: Pipkin (A one-eared jackdaw)');
         expect(text).toContain('Flame Kisses the Wick');
 
-        // roughjs drew the marks as SVG
-        expect(root.querySelectorAll('svg.rough-mark path').length).toBeGreaterThan(0);
+        // Marks are Bubbles: the taken talent's bubble is filled
+        expect(familiar?.querySelector('.bubble--round.bubble--filled')).not.toBeNull();
         unmount();
     });
 
@@ -99,7 +98,7 @@ describe('CharacterSheet', () => {
         const sheet = colleagues.sheet;
         delete colleagues.sheet;
         try {
-            const { root, unmount } = await mountSheet();
+            const { root, unmount } = await mountSheet(['familiar', 'colleagues']);
             // Only the full description italicises "powerful, eccentric"
             expect(entryText(root, 'Colleagues')).toContain('<em>powerful, eccentric</em>');
             unmount();

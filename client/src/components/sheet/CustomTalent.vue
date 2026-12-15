@@ -30,14 +30,15 @@ const data = computed(() => props.adventurer.talentsData.custom ?? { name: '', d
 }
 
 .custom-talent__text {
-    font-size: 8.25pt;
-    line-height: 1.1;
+    font-size: 9.5pt;
+    line-height: 1.3;
     text-align: justify;
     white-space: pre-line;
 }
 
 .custom-talent__name {
     font-variant: small-caps;
-    font-size: 1.1em;
+    font-size: 1.3em;
+    line-height: 1;
 }
 </style>

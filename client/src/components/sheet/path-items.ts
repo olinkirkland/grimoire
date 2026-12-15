@@ -31,16 +31,16 @@ export function buildPathItems(adventurer: Adventurer): PathItem[] {
             { kind: 'bottom' }
         ];
 
+    // Only the talents the character has, in registry order, so the freed space goes to larger type
     const core = CORE_TALENT_BY_PATH[path];
-    const pathTalents = TALENT_IDS.filter((id) => {
-        const spec = getTalentSpec(id);
-        return spec?.path === path && !spec.core;
-    });
+    const taken = TALENT_IDS.filter((id) => adventurer.talents.includes(id) && !getTalentSpec(id)?.core);
     return [
         { kind: 'subhead', label: 'core-talent' },
         ...(core ? [{ kind: 'talent', id: core, core: true } as const] : []),
-        { kind: 'subhead', label: path === Path.ARTIFICER ? 'path-gadgets' : 'path-talents' },
-        ...pathTalents.map((id): PathItem => ({ kind: 'talent', id, core: false })),
+        ...(taken.length > 0
+            ? [{ kind: 'subhead', label: path === Path.ARTIFICER ? 'path-gadgets' : 'path-talents' } as const]
+            : []),
+        ...taken.map((id): PathItem => ({ kind: 'talent', id, core: false })),
         { kind: 'bottom' }
     ];
 }

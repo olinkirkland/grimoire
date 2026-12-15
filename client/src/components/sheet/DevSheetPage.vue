@@ -1,18 +1,19 @@
 <template>
     <div class="page sheet-page">
-        <label class="sheet-page__fonts">
-            Heading font
-            <select :value="fontKey" @change="selectFont(($event.target as HTMLSelectElement).value)">
-                <option v-for="(font, key) in HEADING_FONTS" :key="key" :value="key">{{ font.label }}</option>
-            </select>
-        </label>
-        <p v-if="!adventurer" class="sheet-page__missing">{{ t('Sheet.not-found') }}</p>
+        <!-- `/dev/sheet/bubbles`: every Bubble shape and state, at sheet size and enlarged (#31) -->
+        <table v-if="route.params.id === 'bubbles'" class="sheet-page__bubbles">
+            <tr v-for="shape in BUBBLE_SHAPES" :key="shape">
+                <th>{{ shape }}</th>
+                <td v-for="state in BUBBLE_STATES" :key="state">
+                    <Bubble :shape="shape" :state="state" :size="13" />
+                    <Bubble :shape="shape" :state="state" :size="40" />
+                    <span>{{ state }}</span>
+                </td>
+            </tr>
+        </table>
+        <p v-else-if="!adventurer" class="sheet-page__missing">{{ t('Sheet.not-found') }}</p>
         <template v-else>
-            <CharacterSheet
-                class="sheet-page__sheet"
-                :style="{ '--sheet-heading': HEADING_FONTS[fontKey].css }"
-                :adventurer="adventurer"
-            />
+            <CharacterSheet class="sheet-page__sheet" :adventurer="adventurer" />
         </template>
     </div>
 </template>
@@ -22,48 +23,21 @@ import { t } from '@/i18n/locale';
 import { useAdventurersStore } from '@/store/adventurers-store';
 import { loadAdventurer } from '@/schema';
 import type Adventurer from '@/adventurer';
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import Bubble, { type BubbleShape, type BubbleState } from './Bubble.vue';
 import CharacterSheet from './CharacterSheet.vue';
 
 // Dev-only page (#10): the dynamic sheet on its own, for design review.
-// `/dev/sheet/fixture-wizard` previews a test fixture; `?font=cinzel` swaps the heading font (#29).
+// `/dev/sheet/fixture-wizard` previews a test fixture.
 const route = useRoute();
-const router = useRouter();
 const store = useAdventurersStore();
 
-const HEADING_FONTS: Record<string, { label: string; css: string; family?: string }> = {
-    oleo: { label: 'Oleo Script Swash Caps (current)', css: 'var(--display)' },
-    cinzel: { label: 'Cinzel', css: "'Cinzel', serif", family: 'Cinzel:wght@400;700' },
-    alegreya: { label: 'Alegreya SC', css: "'Alegreya SC', serif", family: 'Alegreya+SC:wght@400;700' },
-    'im-fell': { label: 'IM Fell English SC', css: "'IM Fell English SC', serif", family: 'IM+Fell+English+SC' },
-    spectral: { label: 'Spectral SC', css: "'Spectral SC', serif", family: 'Spectral+SC:wght@400;700' }
-};
+const BUBBLE_SHAPES: BubbleShape[] = ['round', 'square', 'diamond'];
+const BUBBLE_STATES: BubbleState[] = ['empty', 'filled', 'marked'];
 
 const fixtures = import.meta.glob<{ default: unknown }>('../../../test/fixtures/sheet/*.json');
 const fixtureAdventurer = ref<Adventurer>();
-
-const fontKey = computed(() => {
-    const key = route.query.font;
-    return typeof key === 'string' && key in HEADING_FONTS ? key : 'oleo';
-});
-
-function selectFont(key: string) {
-    router.replace({ query: { ...route.query, font: key } });
-}
-
-// Candidate fonts load only on this page, from a runtime <link>, so the production bundle never carries them
-onMounted(() => {
-    const families = Object.values(HEADING_FONTS)
-        .filter((f) => f.family)
-        .map((f) => `family=${f.family}`)
-        .join('&');
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = `https://fonts.googleapis.com/css2?${families}&display=swap`;
-    link.dataset.devFonts = 'true';
-    document.head.appendChild(link);
-});
 
 watch(
     () => route.params.id,
@@ -103,9 +77,27 @@ const adventurer = computed(() => {
     }
 }
 
-.sheet-page__fonts {
+.sheet-page__bubbles {
+    background: white;
     font-family: sans-serif;
     font-size: 14px;
+
+    th,
+    td {
+        padding: 0.15in 0.25in;
+        text-align: left;
+    }
+
+    td {
+        display: flex;
+        align-items: center;
+        gap: 0.15in;
+    }
+
+    tr {
+        display: flex;
+        align-items: center;
+    }
 }
 
 .sheet-page__missing {
@@ -139,10 +131,6 @@ const adventurer = computed(() => {
         overflow: visible !important;
         padding: 0 !important;
         display: block !important;
-    }
-
-    .sheet-page__fonts {
-        display: none !important;
     }
 
     .sheet-page__sheet .character-sheet__page {

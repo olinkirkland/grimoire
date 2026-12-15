@@ -2,41 +2,29 @@
     <div class="personality-choices">
         <p class="personality-choices__heading">
             <strong>{{ heading }}</strong> {{ chosenHint }}
-            <RoughMark :size="11" :seed="seed" filled color="#111111" />
+            <Bubble :size="11" state="filled" />
             &nbsp;|&nbsp; {{ rejectedHint }}
-            <RoughMark :size="11" :seed="seed + 1" slashed color="#111111" />
+            <Bubble :size="11" state="marked" />
         </p>
         <ul class="personality-choices__grid">
-            <li v-for="(option, i) in options" :key="option.id">
-                <RoughMark
-                    :size="11"
-                    :seed="seed + 2 + i"
-                    :color="color"
-                    :filled="chosen.includes(option.id)"
-                    :slashed="rejected.includes(option.id)"
-                />
+            <li v-for="option in options" :key="option.id">
+                <Bubble :size="11" :color="color" :state="stateOf(option.id)" />
                 <span>{{ option.label }}</span>
             </li>
         </ul>
         <div class="personality-choices__write-in">
             <div v-for="(custom, i) in writeIns" :key="i" class="personality-choices__custom">
-                <RoughMark
-                    :size="11"
-                    :seed="seed + 40 + i"
-                    :color="color"
-                    :filled="custom.chosen"
-                    :slashed="!custom.chosen"
-                />
+                <Bubble :size="11" :color="color" :state="custom.chosen ? 'filled' : 'marked'" />
                 <span>{{ custom.value }}</span>
             </div>
-            <RoughMark v-if="writeIns.length === 0" :size="11" :seed="seed + 40" />
+            <Bubble v-if="writeIns.length === 0" :size="11" />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import RoughMark from './RoughMark.vue';
+import Bubble, { type BubbleState } from './Bubble.vue';
 
 const props = defineProps<{
     heading: string;
@@ -47,8 +35,13 @@ const props = defineProps<{
     chosen: string[];
     rejected: string[];
     color: string;
-    seed: number;
 }>();
+
+/** Chosen fills the bubble, rejected ("really not") crosses it out. */
+function stateOf(id: string): BubbleState {
+    if (props.chosen.includes(id)) return 'filled';
+    return props.rejected.includes(id) ? 'marked' : 'empty';
+}
 
 /** Choices that are not on the printed list go in the write-in box below it. */
 const writeIns = computed(() => {
