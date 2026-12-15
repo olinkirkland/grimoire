@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #36 -->
+<!-- Next available ID: #46 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -41,6 +41,25 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - The shape is SVG-based (e.g. SVG `mask-image` over `background-color`), so its colour is one CSS variable (default: today's `--surface-alt`); the notches keep their shape at any label width (no stretching).
   - Text stays centred and clear of the notches; height and baseline offset next to the following text stay as now. Leave `ui/Badge.vue` (unused) and `components/sheet/` alone; no translation changes.
   - Done: before/after screenshots of the 4 badge kinds at desktop and mobile; verify passes.
+
+## P1 — Community Edition
+
+Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition choice. Source text is in the untracked `references/paths/{path}/{path}_rules.pdf` and `_sheet.pdf` (main checkout; the user confirmed the CE text may be copied). Old saves: renamed talents keep their data under the new id, removed talents are dropped (approved saved-format change, schema v3). The CE adds "Growth" lines to core talents and uses new terms (e.g. "thread" for story). Path tasks edit `translations.json` and `talents.json`, so they run one at a time unless the Hub confirms the edits don't overlap.
+
+- [ ] #36 **Schema v3: CE talent id mapping** (M) — `client/src/schema/**`, `client/src/talents/registry.ts` (ids only), tests.
+  - Bump `schemaVersion` to 3; `migrate()` maps renamed ids (core: `bardsong`→`inspiration`, `hunters-mark`→`quarry`, `ingenuity`→`infusion`; path talents per a table the worker builds from the PDFs, e.g. `subtle-casting`→`metamagic` if it's a rename) and drops removed ids, moving their `talentsData` with them or deleting it.
+  - Done: a fixture per path with v1.4 talents loads without errors; tests cover every mapping and drop. Old v2 saves still load.
+- [ ] #37 **CE text: Bard, Berserker, Cleric, Druid** (M) — talent data, translations, talent steps and sheet summaries for these paths. _After #36._
+  - Core talent and all path talents match the CE wording and talent list (new talents added with any choices they need, removed ones deleted, Growth lines, page numbers). Sheet wording updated.
+  - Done: each path's steps and sheet screenshot checked; tests and print still fit one page.
+- [ ] #38 **CE text: Fighter, Monk, Paladin, Ranger** (M) — same as #37 for these paths. _After #37._
+- [ ] #39 **CE text: Rogue, Sorcerer, Warlock, Wizard** (M) — same as #37 for these paths (Wizard loses Familiar to the Witch). _After #38._
+- [ ] #40 **CE Artificer rework** (M) — Infusion core talent and the rewritten talent list (6 of 7 change), steps, sheet. _After #36._
+- [ ] #41 **CE Psion rework** (M) — Awakened Mind and the rewritten talent list (4 of 7 change), steps, sheet. _After #36._
+- [ ] #42 **New path: Witch** (L) — Hidden Magic core talent, 7 path talents (incl. Familiar and Herbalism, reusing the existing step code), path data, steps, sheet panel, tests. _After #39 (Familiar/Herbalism move)._
+- [ ] #43 **New path: Swashbuckler** (M) — Panache core talent, path talents, data, steps, sheet panel, tests. _After #36._
+- [ ] #44 **New path: Summoner** (L) — Vassal core talent, path talents, data, steps, sheet panel, tests. _After #36._
+- [ ] #45 **CE wording pass and attribution** (S) — remaining general UI text with old terms (e.g. story → thread), `Attribution.community-edition` text (the user supplies it), any leftover v1.4 page numbers. _Last._
 
 ## P2 — Tooling & server
 
