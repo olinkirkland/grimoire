@@ -18,6 +18,7 @@
     --surface: #ded9cf; // For cards, modals, or containers
     --surface-border: #c4bfb2; // For borders, dividers, or outlines
     --surface-alt: #a5998d; // For cards, modals, or containers that need to be more prominent
+    --badge-color: var(--surface-alt); // Fill colour of the ribbon badges (h5)
     --text: #000000; // Text color
     --overlay: rgba(0, 0, 0, 0.05); // For overlays, modals, or dark backgrounds
 
