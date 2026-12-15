@@ -1,6 +1,6 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="60" floating-reference-tip>
+        <ReferenceCard :page="63" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Wild-shape.title`) }}</h3>

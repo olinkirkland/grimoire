@@ -103,6 +103,12 @@
             "save": "Save",
             "title": "Edit Domain"
         },
+        "Edit-rite": {
+            "cancel": "Cancel",
+            "instructions": "Customize this <strong>rite</strong> by entering its name and the magic it can do.",
+            "save": "Save",
+            "title": "Edit Rite"
+        },
         "Import-error": { "message": "<p>There was a problem importing the URI.</p>", "title": "Import Unsuccessful" },
         "Import": {
             "message": "<p>Imported <strong>{name}</strong> successfully. You can now edit your copy of the Adventurer.</p>",
@@ -343,45 +349,34 @@
             "title": "Bardic Lore"
         },
         "Inspiration": {
-            "Bardic-instrument": {
-                "bagpipes": "Bagpipes",
-                "bongos": "Bongos",
-                "brass": "Brass",
-                "bugle": "Bugle",
-                "chanting": "Chanting",
-                "cornett": "Cornett",
-                "cymbals": "Cymbals",
-                "dancing": "Dancing",
-                "fiddle": "Fiddle",
+            "Method": {
+                "accordion": "Accordion",
+                "aesops": "Aesops",
+                "cutting-wit": "Cutting Wit",
+                "dance": "Dance",
+                "drums": "Drums",
                 "flute": "Flute",
-                "french horn": "French Horn",
-                "hand drum": "Hand Drum",
-                "harp": "Harp",
-                "instructions": "<h5>advice</h5> <strong>Bardic instrument(s)</strong>: Your instrument or instruments are an important part of what makes you a bard. Weave them into scenes when you can. Try to find an instrument that both matches your PC's personality and can work in many scenes.",
-                "label": "Bardic Instrument",
+                "harmonica": "Harmonica",
+                "instructions": "<h5>Optional</h5> <strong>Inspiration Method</strong>: Where does your power to influence others come from? Choose any <strong>2</strong> from the following that you know, and <strong>1</strong> that you're learning. <em>Click a method once if you know it, twice if you're learning it.</em>",
+                "label": "Your Own",
+                "limericks": "Limericks",
                 "lute": "Lute",
                 "lyre": "Lyre",
-                "mandolin": "Mandolin",
-                "oboe": "Oboe",
-                "other": "Other",
-                "pan flute": "Pan Flute",
-                "percussion": "Percussion",
-                "placeholder": "Describe your bardic instrument(s)",
-                "recorder": "Recorder",
+                "martial-ability": "Martial Ability",
+                "ocarina": "Ocarina",
+                "oratory": "Oratory",
+                "panpipes": "Panpipes",
+                "placeholder": "Describe your own inspiration method(s)",
+                "proverbs": "Proverbs",
                 "singing": "Singing",
-                "storytelling": "Storytelling",
-                "string": "String",
-                "tabor": "Tabor",
-                "tambourine": "Tambourine",
-                "trombone": "Trombone",
-                "trumpet": "Trumpet",
-                "whistling": "Whistling",
-                "wind": "Wind"
+                "style": "Style",
+                "violin": "Violin"
             },
             "Impact": {
                 "affection": "Affection",
                 "awe": "Awe",
                 "calm": "Calm",
+                "courage": "Courage",
                 "despair": "Despair",
                 "fear": "Fear",
                 "fury": "Fury",
@@ -389,15 +384,22 @@
                 "joy": "Joy",
                 "mockery": "Mockery",
                 "name": "Impact",
+                "panic": "Panic",
                 "wonder": "Wonder"
             },
-            "Painter": { "bardic-instrument": "Bardic Instrument: {instrument}" },
+            "Painter": {
+                "learning": "Learning: {methods}",
+                "methods": "Inspiration methods: {methods}",
+                "own-method": "Inspiration method: {method}"
+            },
             "Style": {
                 "chaotic": "Chaotic",
                 "dire": "Dire",
                 "fiery": "Fiery",
                 "gentle": "Gentle",
                 "haunting": "Haunting",
+                "insightful": "Insightful",
+                "jolly": "Jolly",
                 "name": "Style",
                 "nostalgic": "Nostalgic",
                 "playful": "Playful",
@@ -410,20 +412,21 @@
                 "aria": "Aria",
                 "ballad": "Ballad",
                 "chant": "Chant",
+                "dance": "Dance",
                 "ditty": "Ditty",
                 "hymn": "Hymn",
                 "name": "Tune",
                 "ode": "Ode",
                 "requiem": "Requiem",
                 "rhapsody": "Rhapsody",
-                "serenade": "Serenade"
+                "serenade": "Serenade",
+                "story": "Story"
             },
-            "description": "Each session, you can sing <strong>3 bardsongs</strong>, rolling Presence.<ul><li>Sing one to pull off a <strong><em>potent feat of emotional influence</em></strong>, like <em>eliciting a vex response in an NPC, buffing a group of allies, or inflicting hindrances on enemies</em>.</li><li>You can also sing one to <strong><em>interrupt</em></strong> an impact move.</li></ul>Each session, you can also sing <strong>3 melodies</strong>, spur of the moment tunes without specific composition. Spend them to: <em>assist without risk—calm or intensify a vex response—clear a mark</em>. These don't require a roll. You cannot affect yourself.",
-            "examples": "Below are some example compositions and how potent feats of emotional influence can be brought into play:<ul><li><strong>Haunting Requiem of Fear</strong>: The villagers abandon their homes, terrified of shadows that aren't there.</li><li><strong>Playful Ballad of Joy</strong>: A tense negotiation dissolves into laughter, everyone suddenly sharing joyful stories.</li><li><strong>Whimsical Serenade of Wonder</strong>: The towering golem halts, transfixed by the sudden beauty of a flower.</li></ul>",
-            "growth": "Every 3 levels, gain +1 bardsong and +1 melody per session.",
-            "sheet": "You can sing <strong>3 bardsongs</strong> <em>(session)</em>. Choose a <strong>Style + Tune of Impact</strong> and roll Presence. Sing one to pull off a <strong><em>potent feat of emotional influence</em></strong> or <strong><em>interrupt</em></strong> any impact move. You can also sing <strong>3 melodies</strong> <em>(session)</em> without a roll or composition to: <em>assist without risk—calm or intensify a vex response—clear a mark</em>. [Growth: 3 levels/+1 bardsong, +1 melody].",
-            "instructions": "A bardsong's effect flows from its composition. Choose a <strong></em>style</em></strong>, <strong><em>tune</em></strong>, and <strong><em>impact</strong></em> that matches the effect.",
-            "title": "Bardsong"
+            "description": "Each session, you have <strong>3 inspiration</strong> you can use to bolster the spirits of those around you and influence your foes.<br />You can spend inspiration to: <em>increase an ally's die result by 1 (3→4)—calm or intensify a vex response—clear a mark from an ally</em>.<br />You can also spend inspiration and roll Presence to: <em>pull off a <strong>potent feat of emotional influence</strong>—<strong>interrupt</strong> an impact move—clear rattled from an ally</em>.",
+            "growth": "At levels 2, 4, and 6, gain +1 inspiration per session.",
+            "sheet": "Each session, you have <strong>3 inspiration</strong> you can use to bolster the spirits of those around you, and influence your foes. You can spend inspiration to: <em>increase an ally's die result by 1 (3→4)—calm or intensify a <strong>vex</strong> response—clear a <strong>mark</strong> from an ally</em>. You can also spend inspiration and roll Presence to: <em>pull off a <strong>potent feat of emotional influence</strong>—<strong>interrupt</strong> an impact move—clear <strong>rattled</strong> from an ally</em>. [Growth: At levels 2, 4, and 6, gain +1 inspiration per session.]",
+            "instructions": "<h5>Optional</h5> <strong>Song Composition</strong>: Many bards use music or tell stories to channel their innate power to inspire and influence others. Use the crucible below to build the bardic songs you know.<ul><li><strong><em>Style</em></strong>: This is how you feel when you're performing.</li><li><strong><em>Tune</em></strong>: This is the familiar form that anyone will recognize.</li><li><strong><em>Impact</em></strong>: This is how the performance magically influences others.</li></ul>",
+            "title": "Inspiration"
         },
         "Bonds": {
             "Description": {
@@ -496,6 +499,32 @@
                 "name": "Dominion",
                 "tenets": "Enforce peace and stability. Inspire others through your actions."
             },
+            "God-domain": {
+                "Options": {
+                    "crafting": "Crafting",
+                    "death": "Death",
+                    "hunt": "Hunt",
+                    "justice": "Justice",
+                    "knowledge": "Knowledge",
+                    "life": "Life",
+                    "luck": "Luck",
+                    "magic": "Magic",
+                    "mercy": "Mercy",
+                    "moon": "Moon",
+                    "nature": "Nature",
+                    "radiance": "Radiance",
+                    "revelry": "Revelry",
+                    "sea": "Sea",
+                    "storms": "Storms",
+                    "travel": "Travel",
+                    "trickery": "Trickery",
+                    "war": "War"
+                },
+                "instructions": "Choose <strong>1</strong> of the following to create their <strong>domain of influence</strong>, or make your own.",
+                "label": "Domain",
+                "placeholder": "e.g., Storms, Mercy, Revelry",
+                "title": "Domains"
+            },
             "God-epithet": {
                 "label": "Epithet",
                 "placeholder": "e.g., the Eternal Flame, of the Deep, the Silent Watcher"
@@ -514,7 +543,7 @@
                     "instructions": "<h5>Name Generator</h5> Generate your god's name from name tables using <a href=\"https://en.wikipedia.org/wiki/Markov_chain\" target=\"_blank\">markov chains</a> or roll for a random name from the selected tables. <em>This does not use generative AI.</em>",
                     "label": "Generate"
                 },
-                "instructions": "Create your god by naming them and giving them a thematic epithet.",
+                "instructions": "<strong>Create your god</strong> by naming them and giving them a thematic title—their epithet <em>(e.g. Zerenda, Goddess of Storms)</em>.",
                 "label": "Name",
                 "placeholder": "e.g., Ra, Odin, Shiva"
             },
@@ -528,14 +557,64 @@
                 "instructions": "<h5>Advice</h5> <strong>Holy Symbol</strong>: Deities and the religions that grow around them will almost universally express their following with a recognizable symbol. Draw your own on your sheet, or choose one of these!"
             },
             "Painter": {
+                "god-domain": "Domain: {domain}",
                 "major-domain": "Major Domain: {name} • {description}",
-                "minor-domain": "Minor Domain: {name} • {description}"
+                "major-rite": "Major Rite: {name} • {magic}",
+                "major-rite-name": "Major Rite: {name}",
+                "minor-domain": "Minor Domain: {name} • {description}",
+                "minor-rite": "Minor Rite: {name} • {magic}",
+                "minor-rite-name": "Minor Rite: {name}",
+                "tenets": "Tenets: {tenets}"
             },
             "Radiance": {
                 "description": "Dispel darkness with light and purge evil with holy fire.",
                 "magic": "Cauterize a wound. Destroy a skeleton. Reveal an invisible enemy.",
                 "name": "Radiance",
                 "tenets": "Burn out corruption at its source. Point out the error in someone's ways."
+            },
+            "Rites": {
+                "Blessing": {
+                    "magic": "Bless a warhammer. Walk on water. Fill the forlorn duke's heart with hope.",
+                    "name": "Blessing"
+                },
+                "Divination": {
+                    "magic": "Find a safe path. Reveal where the thief is hiding. Know tomorrow's weather.",
+                    "name": "Divination"
+                },
+                "Dominion": {
+                    "magic": "Convince someone to help. Make someone forget. Calm an angry mob.",
+                    "name": "Dominion"
+                },
+                "Healing": {
+                    "magic": "Heal a broken bone. Relieve someone of stress. Stop the bleeding.",
+                    "name": "Healing"
+                },
+                "Magic": {
+                    "label": "Magic",
+                    "placeholder": "e.g., bless a warhammer, walk on water"
+                },
+                "Name": {
+                    "label": "Name",
+                    "placeholder": "e.g., blessing, dominion, wrath"
+                },
+                "Warding": {
+                    "magic": "Shield an ally from harm. Block a doorway. Create sentries.",
+                    "name": "Warding"
+                },
+                "Wrath": {
+                    "magic": "Shatter a foe's weapon. Blind a traitor. Curse a heretic with misfortune.",
+                    "name": "Wrath"
+                },
+                "empty": "Roll or edit this rite to start.",
+                "instructions": "<strong>Learn your rites</strong>: Decide your place in your god's flock. What is your mission, and what rites have you learned to help you achieve your goal? Choose <strong>1 major rite</strong> and <strong>2 minor rites</strong> from the following, or make your own.",
+                "major": "Major Rite",
+                "minor": "Minor Rite"
+            },
+            "Tenets": {
+                "instructions": "Write down <strong>3 tenets</strong>, the guidance from your god that you are expected to follow while spreading their word.",
+                "placeholder-1": "e.g., Never refuse shelter to a traveler",
+                "placeholder-2": "e.g., Let no storm pass unwitnessed",
+                "placeholder-3": "e.g., Repay every kindness twice"
             },
             "Warding": {
                 "description": "Provide protection and defense for those in need.",
@@ -549,9 +628,9 @@
                 "name": "Wrath",
                 "tenets": "Deliver punishment to those deserving it, keeping your mercy for the rare few worth saving."
             },
-            "description": "Your god grants you spellcasting ability. You roll a domain pool to cast. That domain pool and your god's epithet serve as touchstones.<br />You have <strong>1 major domain</strong>, a 6d power pool, and <strong>2 minor domains</strong>, each a 4d power pool. These pools replenish each session. You can drop 1d and roll the domain to cast a <strong></em>potent spell</em></strong>.",
-            "growth": "Every 2 levels, increase one domain pool by 1d (max 8d).",
-            "sheet": "Your god grants you spellcasting ability. You roll a domain pool to cast and that domain pool and your god’s epithet serve as touchstones. Your major domain is a 6d pool and your minor domains are 4d pools. They replenish each session. You can drop 1d and roll the domain to cast a <strong><em>potent spell</em></strong>. [Growth: 2 levels/increase one domain pool by 1d (max 8d).]",
+            "description": "You have spellcasting ability, calling upon your deity to channel their magic. You roll a <strong>rite pool</strong> to cast spells, and that pool and your <strong>god's title</strong> serve as touchstones. Your <strong>major rite</strong> is a <strong><em>6d power pool</em></strong>, and your <strong>2 minor rites</strong> are <strong><em>4d power pools</em></strong>. They replenish each session. You can drop 1d and roll to cast a <strong><em>potent spell</em></strong>. Spells cast without risk are automatically successful, but still roll the pool.",
+            "growth": "At levels 3 and 6, gain +1d to each rite pool.",
+            "sheet": "You can call upon your deity to channel their magic. You roll a <strong>rite pool</strong> to cast spells, and that pool and your <strong>god's title</strong> serve as touchstones. Your major rite is a <strong>6d power pool</strong>, and your minor rites are <strong>4d power pools</strong>. They replenish each session. You can drop 1d and roll to cast a potent spell. Spells cast without <strong><em>risk</em></strong> are automatically successful, but still roll the pool. [Growth: At levels 3 and 6, gain +1d each rite power pool.]",
             "title": "Channel Divinity"
         },
         "Core-talent": { "growth": "Growth", "heading": "Core Talent" },
@@ -843,6 +922,7 @@
         "Features": { "title": "Features" },
         "Frenzy": {
             "Frenzy-source": {
+                "a-suppressed-entity-overtakes-you": "A suppressed entity overtakes you",
                 "binding-your-spirit-to-a-physical-totem": "Binding your spirit to a physical totem",
                 "blood-pact-with-a-kindred-force": "Blood pact with a kindred force",
                 "channeling-memories-youll-never-forget": "Channeling memories you'll never forget",
@@ -850,12 +930,12 @@
                 "deep-meditative-focus": "Deep meditative focus",
                 "drawing-power-from-ancestral-spirits": "Drawing power from ancestral spirits",
                 "drawing-primal-power-from-the-wild": "Drawing primal power from the wild",
-                "instructions": "<h5>Optional</h5> <strong>Frenzy Source</strong>: Where does your wild power and ability to withstand pain come from? Choose 2 and smash them together to form the source and 1 that you have disdain for.",
+                "instructions": "<h5>Optional</h5> <strong>Frenzy Source</strong>: Where does your wild power and ability to withstand pain come from? Choose 2 and smash them together to form the source, and 1 that you have a disdain for.",
                 "long-consumption-of-strange-substances": "Long consumption of strange substances",
                 "ritualistic-preparation": "Ritualistic preparation",
                 "trained-tolerance-to-pain": "Trained tolerance to pain",
                 "visions-of-horrific-or-heroic-scenes": "Visions of horrific or heroic scenes",
-                "you-really-dont-know-why-youre-like-this": "You really don't know why you're like this"
+                "you-really-dont-know-why-youre-like-this": "Your abilities are a strange mystery"
             },
             "Painter": {
                 "scars": "Scars: {scars}",
@@ -872,25 +952,25 @@
                 "deep-cauterized-wound": "Deep, cauterized wound",
                 "empty-eye-socket": "Empty eye socket",
                 "gouged-claw-marks": "Gouged claw marks",
-                "instructions": "<h5>Optional</h5> <strong>Scars</strong>: Your ability to ignore pain has led you to take far more damage than most warriors. What scars do you bear that show your reckless nature? Choose 3 that you can show off.",
+                "instructions": "<h5>Optional</h5> <strong>Scars</strong>: Your ability to ignore pain has led you to take far more damage than most warriors. What scars do you bear that show your reckless nature? Choose 3 that you show off.",
                 "jagged-burn-lines": "Jagged burn lines",
                 "muscles-knotted-like-iron": "Muscles knotted like iron",
-                "not-a-scratch-on-you": "Not a scratch on you",
+                "not-a-scratch-on-you": "Not even a scratch on you",
                 "permanently-split-knuckles": "Permanently split knuckles",
-                "placeholder-1": "e.g., permanently split kunckles",
-                "placeholder-2": "e.g., empty eyesocket",
-                "placeholder-3": "e.g., torn earlobe or eartips",
+                "placeholder-1": "e.g., permanently split knuckles",
+                "placeholder-2": "e.g., empty eye socket",
+                "placeholder-3": "e.g., torn earlobe or ear tips",
                 "runic-scarring-from-magic": "Runic scarring from magic",
                 "several-missing-fingers": "Several missing fingers",
                 "smashed-teeth": "Smashed teeth",
                 "title": "Scars",
-                "torn-earlobe-or-eartips": "Torn earlobe or eartips",
+                "torn-earlobe-or-eartips": "Torn earlobe or ear tips",
                 "web-of-deep-cut-scars": "Web of deep cut scars",
                 "wild-ripped-hair": "Wild, ripped hair"
             },
-            "description": "Once per session, or when you get bloodied or take vex, you can enter a <strong>frenzy</strong> for a scene. During the frenzy, you can only take aggressive actions. You also:<ul><li>Take +1d for each mark you have and ignore all thorns from harm and marks.</li><li>Inflict <strong><em>collateral damage</em></strong> on each action roll, regardless of the outcome. You must choose one: <em>send something flying—smash mooks—throw insults—wreck something</em>.</li><li>Always get a final action when dropped. On a critical, ignore getting dropped.</li></ul>You can only exit a frenzy when <em>no challenger stands before you</em>, you get dropped, or you <strong>push yourself</strong> to calm down.",
-            "growth": "Every 3 levels, gain 1 free activation of this per session.",
-            "sheet": "Once per session, or when you get bloodied or take vex, you can enter a frenzy for a scene. During the frenzy, you can only take aggressive actions. You also:<ul><li>Take +1d for each mark you have and ignore all thorns from harm and marks.</li><li><strong>Collateral damage</strong>: <em>send something flying—smash mooks—throw insults—wreck something</em>.</li><li>Always get a final action when dropped. On a critical, ignore getting dropped.</li></ul>You can only exit a frenzy when: <em>no challenger stands before you—get dropped—push yourself</em>. [Growth: 3 levels/1 free activation of frenzy per session]",
+            "description": "Once per session, or when you get bloodied or take vex, you can enter a <strong>frenzy</strong> for a scene. During the frenzy, you can only take aggressive actions. You also:<ul><li>take +1d for each mark you have and ignore all thorns from harm and marks.</li><li>always add <strong><em>collateral damage</em></strong>: <em>send something flying—smash mooks—throw insults—wreck something</em>.</li><li>always get a final action when dropped. On a critical, ignore getting dropped.</li></ul>You can only exit a frenzy when you: <em>see no other challenger—get dropped—<strong>push yourself</strong></em>.",
+            "growth": "At levels 3 and 6, gain 1 free activation of frenzy per session.",
+            "sheet": "Once per session, or when you get <strong><em>bloodied</em></strong> or take <strong><em>vex</em></strong>, you can enter a frenzy for the scene. During the frenzy, you can only take aggressive actions. You:<ul><li>Take +1d for each <strong><em>mark</em></strong> you have and ignore all thorns from <strong><em>harm</em></strong> and <strong><em>marks</em></strong>.</li><li><strong>Collateral damage:</strong> <em>send something flying—smash mooks—throw insults—wreck something</em>.</li><li>Always get a final action when dropped. On a critical, ignore getting dropped.</li></ul>You can only exit a frenzy when: <em>no challenger stands before you—get dropped—<strong>push yourself</strong></em>. [Growth: At levels 3 and 6, gain +1 free activation of frenzy per session.]",
             "title": "Frenzy"
         },
         "Herbalism": {
@@ -1483,7 +1563,7 @@
                 "name": "Artificer"
             },
             "Bard": {
-                "also": "Minstrel, Orator, Warlord",
+                "also": "Orator, Warlord, Chronicler",
                 "description": "You spin tales and songs that stir emotions, inspire bravery, and turn simple deeds into legends.",
                 "name": "Bard"
             },
@@ -1493,7 +1573,7 @@
                 "name": "Berserker"
             },
             "Cleric": {
-                "also": "Priest, Zealot, Chosen One",
+                "also": "Priest, Zealot, Chosen",
                 "description": "You serve as a conduit for the divine, channeling holy power to safeguard the faithful and do your god's bidding.",
                 "name": "Cleric"
             },
@@ -2207,6 +2287,11 @@
                 "sheet": "Take +1d when rolling an arcana’s pool and ignore the first die that would be dropped. You also gain <strong><em>3 minor arcana</em></strong> and <strong><em>1 major arcana</em></strong> that you’ve either created or found.",
                 "name": "Arcanist"
             },
+            "Augury": {
+                "description": "You can read the world around you and interpret its signs. Before each session, roll 2d and record the results. These are your <strong>Omens</strong>. During the session, you can replace any rolled d6 <em>(by anyone)</em> with an omen result, then erase it.",
+                "sheet": "You can read the world around you and interpret its signs. Before each session, roll 2d and record the results. These are your <strong>Omens</strong>. During the session, you can replace any rolled d6 (by anyone) with an <strong>omen</strong> result, then erase it.",
+                "name": "Augury"
+            },
             "Authority": {
                 "description": "Your presence fills the air with authority. The GM judges an NPC's response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>, like <em>ordering a demon to kneel or silencing a riot with a word</em>.",
                 "sheet": "Your presence fills the air with authority. The GM judges an NPC’s response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>.",
@@ -2218,18 +2303,18 @@
                 "name": "Automatons"
             },
             "Awaken": {
-                "description": "Once per scene, you may awaken a living natural feature—plants, animals, insects, fungi, or the like—within or nearby the scene. It gains awareness and purpose, forming a <strong><em>3d power pool</em></strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
-                "sheet": "Once per scene, you may awaken a living natural feature—plants, animals, insects, fungi—within or nearby the scene. It gains awareness and purpose, forming a <strong><em>3d power pool</em></strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
+                "description": "Once per scene, you may awaken a living natural feature—plants, animals, fungi, or the like—within or nearby the scene. It gains awareness and purpose, forming a <strong><em>3d power pool</em></strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
+                "sheet": "Once per scene, you may awaken a living natural feature—plants, animals, fungi, or the like—within or nearby the scene. It gains awareness and purpose, forming a <strong>3d power pool</strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
                 "name": "Awaken"
             },
             "Bardic-lore": {
-                "description": "You gain any 3 wises and 1 extra story per session. You take +1d on any story rolls pertaining to what you know or story details you add.",
-                "sheet": "You gain any 3 wises and 1 extra story per session. You take +1d on any story rolls pertaining to what you know or story details you add.",
+                "description": "You gain any 3 wises. You also gain 1 extra thread per session, and take +1d on any story rolls pertaining to what you know or story details you add.",
+                "sheet": "You gain any 3 wises. You also gain 1 extra <strong><em>thread</em></strong> per session, and take +1d on any story rolls pertaining to what you know or story details you add.",
                 "name": "Bardic Lore"
             },
             "Blessed": {
                 "description": "Once per session, you can re-roll a roll you just made as your god attempts to intervene. The re-roll is made without any thorns on it. On a perfect, <strong>take spark</strong>.",
-                "sheet": "Once per session, you can re-roll a roll you just made as your god attempts to intervene. The re-roll is made without any thorns on it. On a perfect, <strong>take spark</strong>.",
+                "sheet": "Once per session, you can re-roll a roll you just made as your god attempts to intervene. The re-roll is made without any thorns on it. On a perfect, <strong><em>take spark</em></strong>.",
                 "name": "Blessed"
             },
             "Bulwark": {
@@ -2258,8 +2343,8 @@
                 "name": "Dauntless"
             },
             "Devout": {
-                "description": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. You are never serious- ly injured or killed by an enemy, unless they have no choice. Any creature with speech will always hear you out. This aura is upheld by your unwavering commitment—you must <strong>push yourself</strong> to act in bad faith <em>(no free activation)</em>.",
-                "sheet": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. This aura is upheld by your unwavering commitment—you must <strong>push yourself</strong> to act in bad faith <em>(no free activation)</em>.",
+                "description": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. You are never seriously injured or killed by an enemy, unless they have no choice. Any creature with speech will always hear you out. This aura is upheld by your unwavering commitment—you must <strong>push yourself</strong> to act in bad faith.",
+                "sheet": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. You are never seriously injured or killed by an enemy, unless they have no choice. Any creature with speech will always hear you out. This aura is upheld by your unwavering commitment—you must <strong><em>push yourself</em></strong> to act in bad faith.",
                 "name": "Devout"
             },
             "Tumultuous-mind": {
@@ -2278,8 +2363,8 @@
                 "name": "Double-barreled Blunderbuss"
             },
             "Dynamic-entrance": {
-                "description": "You can always appear in a scene anywhere and anytime, limited only by your physical capabilities. Make a 3d story roll to Set the Scene for your entrance.",
-                "sheet": "You can always appear in a scene exactly where and when you want, limited only by your physical capabilities. Make a 3d story roll to see if you’re engaged as you enter.",
+                "description": "You can always appear in a scene exactly where and when you want, limited only by your physical capabilities. Make a 3d story roll to describe your entrance and its effect.",
+                "sheet": "You can always appear in a scene exactly where and when you want, limited only by your physical capabilities. Make a 3d story roll to describe your entrance and its effect.",
                 "name": "Dynamic Entrance"
             },
             "Eldritch-affinity": {
@@ -2303,13 +2388,13 @@
                 "name": "Familiar"
             },
             "Fearsome": {
-                "description": "Your presence instills fear in others. The GM judges an NPC's response, or you can spend story to set it: <em>hostile—nervous—respectful—scared</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of intimidation</em></strong>, like <em>staring down a dragon</em> or <em>demanding to see the king</em>.",
-                "sheet": "Your presence instills fear in others. The GM judges an NPC’s response, or you can spend story to set it: <em>hostile—nervous—respectful—scared</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of intimidation</em></strong>.",
+                "description": "Your presence instills fear in others. The GM judges an NPC's response, or you can spend thread to set it: <em>hostile—nervous—respectful—scared</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of intimidation</em></strong>, such as <em>staring down a dragon</em> or <em>demanding to see the king</em>.",
+                "sheet": "Your presence instills fear in others. The GM judges an NPC’s response, or you can spend <strong><em>thread</em></strong> to set it: <em>hostile—nervous—respectful—scared</em>. You can <strong><em>push yourself</em></strong> to pull off a <strong><em>potent feat of intimidation</em></strong>.",
                 "name": "Fearsome"
             },
             "Flesh-wounds": {
-                "description": "When you take physical damage, only a disaster can drop you. You can get bloodied multiple times. Each extra time inflicts +1t on rolls. These extra thorns can never be ignored <em>(e.g., Frenzy and Oathsworn talents)</em> and they also apply thorns to any attempt to heal you.",
-                "sheet": "When you take physical damage, only a disaster can drop you. You can get bloodied multiple times. Each extra time inflicts +1t on rolls. These extra thorns can never be ignored and they also apply thorns to any attempt to heal you.",
+                "description": "When you would get bloodied, you can instead take a <strong>Flesh Wound</strong>, a condition that inflicts +1t on all rolls, and is cleared when the scene ends. On a disaster, you cannot take a Flesh Wound.",
+                "sheet": "When you would get <strong><em>bloodied</em></strong>, you can instead take a <strong>Flesh Wound</strong>, a <strong><em>condition</em></strong> that inflicts +1t on all rolls, and is cleared when the scene ends. On a disaster, you cannot take a Flesh Wound.",
                 "name": "Flesh Wounds"
             },
             "Flow-state": {
@@ -2317,14 +2402,19 @@
                 "sheet": "You can keep taking action to keep the spotlight, even if the GM wants to spend suspense.",
                 "name": "Flow State"
             },
+            "Folk-hero": {
+                "description": "You can spend <strong>inspiration</strong> and <strong>spark</strong> interchangeably. If your spark die comes up as a 6, you regain it. Tales of your heroism are told throughout the area; track their spread with campaign pools. [Bard Only]",
+                "sheet": "You can spend <strong>inspiration</strong> and <strong><em>spark</em></strong> interchangeably. If your <strong><em>spark</em></strong> die comes up as a 6, you regain it. Tales of your heroism are told throughout the area; track their spread with campaign pools. [Bard Only]",
+                "name": "Folk Hero"
+            },
             "Forked-tongue": {
-                "description": "When given time, you can tell <strong><em>potent lies</em></strong> like <em>telling the king you're their bastard</em> or <em>a prophecy foretelling the fall of the capital</em>. You can <strong>push yourself</strong> to do it on the spot.",
-                "sheet": "When given time, you can tell <strong><em>potent lies</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
+                "description": "When given time, you can tell <strong><em>potent lies</em></strong>, such as <em>telling the king you're their bastard</em> or <em>a prophecy foretelling the fall of the capital</em>. You can <strong>push yourself</strong> to do it on the spot.",
+                "sheet": "When given time, you can tell <strong><em>potent lies</em></strong>. You can <strong><em>push yourself</em></strong> to do it on the spot.",
                 "name": "Forked Tongue"
             },
             "Friendly-face": {
-                "description": "In any new town or district of a city you go to, you can always: <em>get recognized by a fan—know someone useful—quickly make a friend</em>. They'll gladly do you a reasonable favor. <strong>Take spark</strong> if you promise to pay them back.",
-                "sheet": "In any new town or district of a city you go to, you can always: <em>know someone useful—quickly make a friend—be recognized by a fan</em>. They’ll gladly do you a reasonable favor. <strong>Take spark</strong> if you promise to pay them back.",
+                "description": "In any new town or district of a city you go to, you can always: <em>know someone useful—quickly make a friend—be recognized by a fan</em>. They'll gladly do you a reasonable favor. <strong>Take spark</strong> if you promise to pay them back.",
+                "sheet": "In any new town or district of a city you go to, you can always: <em>know someone useful—quickly make a friend—be recognized by a fan</em>. They’ll gladly do you a reasonable favor. <strong><em>Take spark</em></strong> if you promise to pay them back.",
                 "name": "Friendly Face"
             },
             "Got-your-back": {
@@ -2343,8 +2433,8 @@
                 "name": "Guardian"
             },
             "Healer": {
-                "description": "You take +1d when you heal someone, with magic or treatment. On a critical, both of you <strong>take spark</strong>.",
-                "sheet": "You take +1d when you heal someone, with magic or treatment. On a critical, both of you <strong>take spark</strong>.",
+                "description": "You take +1d when you heal someone, with magic or treatment. On a critical, both of you <strong>take spark</strong>. One time only, you can bring back the recently dead. Common sense takes precedent.",
+                "sheet": "You take +1d when you heal someone, with magic or treatment. On a critical, both of you <strong><em>take spark</em></strong>. One time only, you can bring back the recently dead. Common sense takes precedent.",
                 "name": "Healer"
             },
             "Healing-hands": {
@@ -2362,29 +2452,24 @@
                 "sheet": "You can roll Presence to hex someone with: <em>dread—clumsiness—confusion—forgetfulness—misfortune—sleepiness</em>. Decide when it takes effect: <em>now—soon—much later—specific trigger</em>. This is a cosmic effect. It’s magic, but not fully under your control.",
                 "name": "Hex"
             },
-            "Influence": {
-                "description": "Twice per session, you can <strong><em>invoke an ally's bond with you</em></strong> to increase their die roll result by 1 <em>(3→4)</em>. You don't have to be in the same scene—they might recall a memory.",
-                "sheet": "Twice per session, you can <strong><em>invoke an ally’s bond with you</em></strong> to increase their die roll result by 1. You don’t have to be in the same scene—they might recall a memory.",
-                "name": "Influence"
-            },
             "Into-the-fray": {
                 "description": "When you're the first into an intense situation, <strong><em>5s count as 6s, but 4s count as 1s</em></strong> on your first roll. You also <strong>setup</strong> the first person following you regardless of your roll outcome.",
-                "sheet": "When you’re the first into an intense situation, <strong><em>5s count as 6s, but 4s count as 1s</em></strong> on your first roll. You also <strong>setup</strong> the first person following you regardless of your roll outcome.",
+                "sheet": "When you’re the first into an intense situation, <strong>5s count as 6s, but 4s count as 1s</strong> on your first roll. You also <strong><em>setup</em></strong> the first person following you regardless of your outcome.",
                 "name": "Into the Fray"
             },
             "Iron-will": {
-                "description": "Each session, you have a <strong><em>3d Iron Will</em></strong> resource pool. When you get rattled or take vex, roll the pool. If dice remain, ignore the damage. If the situation allows for it, you can also lash out at the cause or a bystander and: <em>instill dread in their heart—sow doubt in their mind</em>.",
-                "sheet": "Each session, you have a <strong><em>3d Iron Will</em></strong> pool. When you get rattled or take vex, roll the pool. If dice remain, ignore the damage. If possible, you can also lash out at the cause or a bystander and: <em>instill dread in their heart—sow doubt in their mind</em>.",
+                "description": "Each session, you have a <strong><em>2d Iron Will</em></strong> resource pool. When you get rattled or take vex, you can roll the pool to ignore it. If the situation allows for it, you can also lash out at the cause or a bystander and: <em>instill dread in their heart—sow doubt in their mind</em>.",
+                "sheet": "Each session, you have a <strong>2d Iron Will</strong> resource pool. When you get <strong><em>rattled</em></strong> or take <strong><em>vex</em></strong>, roll the pool to ignore it. If the situation allows for it, you can also lash out at the cause or a bystander and: <em>instill dread in their heart—sow doubt in their mind</em>.",
                 "name": "Iron Will"
             },
             "Jack-of-all-trades": {
-                "description": "Increase one of your stats that's a 1 to a 2. You also take +1d on montage rolls.",
-                "sheet": "Increase one of your stats that’s a 1 to a 2. You also take +1d on montage rolls.",
+                "description": "You take +1d on montage rolls and have a <strong><em>3d power pool</em></strong> to represent the smattering of knowledge from your travels.",
+                "sheet": "You take +1d on montage rolls and have a <strong>3d power pool</strong> to represent the smattering of knowledge from your travels.",
                 "name": "Jack of All Trades"
             },
             "Joyful-warrior": {
-                "description": "On a critical or when bloodied in battle, you <strong>take spark</strong> and can: <em>clear one mark from each ally—bring a dropped (not dead) ally back into the scene.</em>",
-                "sheet": "On a critical or when bloodied in battle, you <strong>take spark</strong> and can: <em>clear one mark from each ally—bring a dropped (not dead) ally back into the scene</em>.",
+                "description": "On a critical or when bloodied in battle, you <strong>take spark</strong> and can: <em>clear one mark from each ally—bring a dropped (not dead) ally back into the scene</em>.",
+                "sheet": "On a critical or when <strong><em>bloodied</em></strong> in battle, you take <strong><em>spark</em></strong> and can: <em>clear one mark from each ally—bring a dropped (not dead) ally back into the scene</em>.",
                 "name": "Joyful Warrior"
             },
             "Keen-senses": {
@@ -2393,8 +2478,8 @@
                 "name": "Keen Senses"
             },
             "Kindred-spirits": {
-                "description": "You can speak with animals and spirits of the wild, their personalities shaped by their instincts. <strong><em>You are known to them</em></strong>—when you meet, roll their bond with you or spend story to establish it. When you call, those nearby will answer.",
-                "sheet": "You can speak with animals and spirits of the wild. When you meet, <strong><em>they know of you</em></strong>. Roll their bond with you or spend story to establish it. When you call, those nearby will answer.",
+                "description": "You can speak with all manner of wild things—animals, plants, and spirits. When you meet, they know of you. Make a story roll for their attitude, or spend thread to establish a bond. When you call, those nearby will answer. You always sense the presence of hidden dangers in places teeming with wildlife.",
+                "sheet": "You can speak with all manner of wild things. When you meet, they know of you. Make a story roll for their attitude, or spend <strong><em>thread</em></strong> to establish a <strong><em>bond</em></strong>. When you call, those nearby will answer. You always sense the presence of hidden dangers in places teeming with wildlife.",
                 "name": "Kindred Spirits"
             },
             "Knowing-gaze": {
@@ -2438,8 +2523,8 @@
                 "name": "Mechanical Mount"
             },
             "Mighty": {
-                "description": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>, like <em>uprooting a tree</em> or <em>breaking through a castle gate</em>. You can <strong>push yourself</strong> to do it on the spot.",
-                "sheet": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
+                "description": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
+                "sheet": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>. You can <strong><em>push yourself</em></strong> to do it on the spot.",
                 "name": "Mighty"
             },
             "Mind-over-matter": {
@@ -2468,8 +2553,8 @@
                 "name": "Otherworldly Form"
             },
             "Overkill": {
-                "description": "On a critical when bringing violence, threats, or destruction to bear, you can: <em>cause an extra secondary effect—roll a task pool twice.</em>",
-                "sheet": "On a critical when bringing violence, threats, or destruction to bear, you can: <em>cause an extra secondary effect—roll a task pool twice</em>.",
+                "description": "On a critical when bringing violence, threats, or destruction to bear, you can: <em>cause an extra secondary effect—roll the related task pool twice</em>.",
+                "sheet": "On a critical when bringing violence, threats, or destruction to bear, you can: <em>cause an extra secondary effect—roll the related task pool twice</em>.",
                 "name": "Overkill"
             },
             "Painter": { "non-path-talents": "Talents (non-path): {talents}" },
@@ -2483,9 +2568,14 @@
                 "sheet": "You gain 1 story per session and can spend story to flashback to casting a spell with specific triggers. If a montage to get access to a place is needed, the GM always takes suspense in place of an impact move. Roll for the spell’s effectiveness now.",
                 "name": "Prepared Spell"
             },
+            "Primal-growth": {
+                "description": "You can move through any natural terrain quickly and without issue. Once per session you can grow, wither, or shape: <em>crops—dense foliage—entangling vines—fungi—poisonous spores</em>. You can <strong>push yourself</strong> to do it again. You can perform plant or harvest rituals without anchors.",
+                "sheet": "You can move through any natural terrain quickly and without issue. Once per session you can grow, wither, or shape: <em>crops—dense foliage—entangling vines—fungi—poisonous spores</em>. You can <strong><em>push yourself</em></strong> to do it again. You don't need anchors on plant or harvest rituals.",
+                "name": "Primal Growth"
+            },
             "Primordial-bonds": {
-                "description": "You have a bond with each of the primordial elements, <strong><em>Air</em></strong>, <strong><em>Earth</em></strong>, <strong><em>Fire</em></strong>, and <strong><em>Water</em></strong>. Roll the bonds, then change one to <strong><em>deep</em></strong>. You have spellcasting, rolling Presence to call on an element, which serves as the touchstone.<ul><li>You can call on each element once per session, or twice if your bond is <strong><em>deep</em></strong>.</li><li>You can mark two usages of a single element to cast a potent spell.</li><li>You can combine usages of two elements to take +1d and use both as a touchstone.</li></ul>Bonds change, <em>for better or worse</em>—pursue great deeds and rituals to <strong><em>deepen</em></strong> them.",
-                "sheet": "You have bonds with the elements: <strong><em>Air</em></strong>, <strong><em>Earth</em></strong>, <strong><em>Fire</em></strong>, and <strong><em>Water</em></strong>. You have spellcasting, rolling Presence to call on an element, which serves as the touchstone. You can call on each element once per session, or twice if your bond is <strong><em>deep</em></strong>. Mark two usages of a single element to cast a potent spell. Combine usages of two elements to take +1d and both touchstones on the roll.",
+                "description": "You have spellcasting ability, using raw elemental power (<strong>Fire</strong>, <strong>Earth</strong>, <strong>Air</strong>, or <strong>Water</strong>) as the touchstone, and casting spells with Presence. On a critical using an element, <strong><em>charge</em></strong> it. Spend it to cast a <strong><em>potent spell</em></strong> with that element.",
+                "sheet": "You have spellcasting ability, using raw elemental power (<strong>Fire</strong>, <strong>Earth</strong>, <strong>Air</strong>, or <strong>Water</strong>) as the touchstone, and casting spells with Presence. On a critical using an element, charge it. Spend it to cast a potent spell with that element.",
                 "name": "Primordial Bonds"
             },
             "Primordial-forces": {
@@ -2534,8 +2624,8 @@
                 "name": "Seasoned Hunter"
             },
             "Sermons": {
-                "description": "When given time, <strong><em>you can pull off potent feats of persuasion in the name of your beliefs</em></strong>, like <em>commanding a crowd to bring the duke for judgment</em> or <em>showing the goblins the glory of your god</em>. You can also <strong>push yourself</strong> to do it on the spot. One time only, you can make this a ritual-level effect",
-                "sheet": "When given time, you can pull off <strong><em>potent feats of persuasion in the name of your beliefs</em></strong>. You can also <strong>push yourself</strong> to do it on the spot. One time only, you can make this a ritual-level effect.",
+                "description": "When given time, you can pull off <strong><em>potent feats of persuasion</em></strong> in the name of your beliefs, like <em>commanding a crowd to bring the duke for judgment</em> or <em>showing the goblins the glory of your god</em>. You can <strong>push yourself</strong> to do it on the spot. One time only, you can make this a ritual-level effect.",
+                "sheet": "When given time, you can pull off a <strong><em>potent feat of persuasion</em></strong> in the name of your beliefs, like <em>commanding a crowd to bring the duke for judgment</em> or <em>showing the goblins the glory of your god</em>. You can also <strong><em>push yourself</em></strong> to do it on the spot. One time only, you can make this a ritual-level effect.",
                 "name": "Sermons"
             },
             "Sharpshooter": {
@@ -2544,8 +2634,8 @@
                 "name": "Sharpshooter"
             },
             "Shepherd": {
-                "description": "When you assist an ally on a defense roll that would leave them rattled or with vex, you can <strong><em>invoke your bond</em></strong> to take +1d on the roll. On a perfect, you both <strong>take spark</strong>.",
-                "sheet": "When you assist an ally on a defense roll that would leave them rattled or with vex, you can <strong><em>invoke your bond</em></strong> to take +1d on the roll. On a perfect, you both <strong>take spark</strong>.",
+                "description": "When you assist an ally on a defense roll that would leave them rattled or with vex, you can invoke your bond to take +1d on the roll. On a perfect, you both <strong>take spark</strong>.",
+                "sheet": "When you assist an ally on a defense roll that would leave them <strong><em>rattled</em></strong> or with <strong><em>vex</em></strong>, you can invoke your bond to take +1d on the roll. On a perfect, you both <strong><em>take spark</em></strong>.",
                 "name": "Shepherd"
             },
             "Spelleater": {
@@ -2599,14 +2689,9 @@
                 "name": "Trophies"
             },
             "True-shape": {
-                "description": "Choose 1 beast form. If it has no wild talents, you can shift into it without rolling wild shape, even at 0d. If it has wild talents, you drop 1d less than normal when you shift.",
-                "sheet": "Choose 1 beast form. If it has no wild talents, you can shift into it without rolling wild shape, even at 0d. If it has wild talents, you drop 1d less than normal when you shift.",
+                "description": "Choose 1 beast form. If it has no <strong>wild talents</strong>, you can shift into the form freely. If it has <strong>wild talents</strong>, you drop 1d less than normal when you shift into it.",
+                "sheet": "Choose 1 beast form. If it has no <strong>wild talents</strong>, you can shift into it without using a wild shape pool. If it has <strong>wild talents</strong>, you drop 1d less than normal when you shift into it.",
                 "name": "True Shape"
-            },
-            "Verdant-whispers": {
-                "description": "You can commune with plants, their personalities as odd and unique as their forms. <strong><em>Roll Wits to decipher their messages</em></strong>, as they remember all but speak in ways truly hard to understand. You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance in places teeming with plant life.",
-                "sheet": "You can commune with plants. Roll Wits to decipher their messages, as they are truly hard to understand. You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance in places teeming with plant life.",
-                "name": "Verdant Whispers"
             },
             "Visions": {
                 "description": "You can roll Presence to ask your patron for forbidden knowledge, like <em>tightly held secrets</em> or <em>that which should not be known</em>. Ask the GM a specific question. The answer may be cryptic or twisted to suit your patron's desires, but it will never be an outright lie. On a messy or grim, roll the Patience pool.",
@@ -2614,9 +2699,9 @@
                 "name": "Visions"
             },
             "Warcry": {
-                "description": "Each session, you can sing 2 bardsongs. Write down the composition of the only 3 songs you know.",
-                "sheet": "Each session, you can sing <strong>2 bardsongs</strong>. Write down the composition of the only 3 songs you know.",
-                "name": "Warsongs"
+                "description": "Twice per session, you can bolster your allies or strike fear in your foes with an inspiring battle cry, letting you: <em>increase an ally's die result by 1 (3 → 4)—calm or intensify a vex response—clear a mark from an ally</em>. [Prohibited: Bard]",
+                "sheet": "Each session, you have <strong>2 inspiration</strong>, as the talent. You can spend one to: <em>increase an ally’s die result by 1 (3 → 4)—calm or intensify a vex response—clear a mark from an ally</em>. [Prohibited: Bard]",
+                "name": "Warcry"
             },
             "Wayfarer": {
                 "description": "You can <strong>push yourself</strong> to teleport. The further or less familiar the destination, the less precise the teleport is. The maximum range is two days' ride away. Anything within clear eyesight with no obstruction requires no roll, otherwise make a story roll. You can bring others, taking +1t per person.",
@@ -2634,8 +2719,8 @@
                 "name": "Wilder"
             },
             "Windcaller": {
-                "description": "Your voice carries on the winds over great distances. You can <strong>push yourself</strong> to summon or dismiss, but not control: <em>dense fog—diving temperatures—heavy rain—snowfall—strong winds— thunder</em>. You can perform weather rituals without ritual anchors.",
-                "sheet": "Your voice carries on the winds over great distances. You can <strong>push yourself</strong> to summon or dismiss, but not control: <em>dense fog—diving temperatures—heavy rain—snowfall—strong winds—thunder</em>. You don’t need anchors on weather rituals.",
+                "description": "Your voice carries on the winds over great distances. Once per session, you can summon or dismiss, but not control: <em>dense fog—extreme temperatures—heavy rain—snowfall—storms—strong winds</em>. You can <strong>push yourself</strong> to do it again. You can perform weather rituals without anchors.",
+                "sheet": "Your voice carries on the winds over great distances. Once per session, you can summon or dismiss, but not control: <em>dense fog—extreme temperatures—heavy rain—snowfall—storms—strong winds</em>. You can <strong><em>push yourself</em></strong> to do it again. You can perform weather rituals without anchors.",
                 "name": "Windcaller"
             },
             "Wisps": {
@@ -2644,8 +2729,8 @@
                 "name": "Wisps"
             },
             "Wordplay": {
-                "description": "On a perfect defense roll when the situation allows for verbal quips, you make them: <em>embarrass themself—let a secret slip—focus on or lose track of you</em>. Once per session, you can goad the GM into spending suspense on conversation.",
-                "sheet": "On a perfect defense roll when the situation allows for verbal quips, you make them: <em>embarrass themself—let a secret slip—focus on or lose track of you</em>. Once per session, you can <strong><em>goad</em></strong> the GM into spending suspense on conversation.",
+                "description": "On a perfect defense roll when the situation allows for verbal quips, you make them: <em>embarrass themselves—let a secret slip—focus on or lose track of you</em>. Once per session, you can goad the GM into spending suspense on conversation.",
+                "sheet": "On a perfect defense roll when the situation allows for verbal quips, you make them: <em>embarrass themselves—let a secret slip—focus on or lose track of you</em>. Once per session, you can goad the GM into spending <strong><em>suspense</em></strong> on conversation.",
                 "name": "Wordplay"
             },
             "Wrath": {
@@ -2697,13 +2782,6 @@
                 "placeholder-2": "e.g., keen senses, poisoner"
             },
             "title": "True Shape"
-        },
-        "Warcry": {
-            "Painter": { "warsongs": "Warsongs: {warsongs}" },
-            "placeholder-1": "e.g., Chaotic Chant of Fury",
-            "placeholder-2": "e.g., Gentle Ballad of Calm",
-            "placeholder-3": "e.g., Whimsical Ode to Joy",
-            "title": "Warsongs"
         },
         "Weapon-mastery": {
             "Origin": {
@@ -2809,38 +2887,44 @@
                     "vines": "vines",
                     "willowy": "willowy"
                 },
-                "instructions": "<h5>Optional</h5> <strong>Druidic Tells</strong>: Druids often exhibit tells—sometimes several—that reflect their deep connection with nature, such as animalistic traits or plant-like appearances. Even in a fantasy world, someone so attuned to nature is bound to attract attention, offering potential new vantage, outside assistance, or even opportunities for tangles.",
+                "instructions": "<h5>Optional</h5> <strong>Druidic Tells</strong>: Druids often exhibit tells—sometimes several—that reflect their deep connection with nature, such as animalistic traits or plant-like appearances. Even in a fantasy world, someone so attuned to nature is bound to attract attention, offering potential new vantage, outside assistance, or even opportunities for tangles. Below are some ideas for features.",
                 "label": "Druidic tell(s)",
                 "placeholder": "e.g., antlers, feathered, fragrant"
             },
             "Painter": { "druidic-tells": "Druidic tells: {tells}" },
             "Wild-talents": {
                 "Beasts": {
+                    "ape": "Ape",
                     "bear": "Bear",
                     "cheetah": "Cheetah",
                     "chimpanzee": "Chimpanzee",
-                    "crocodile": "Crocodile",
-                    "dolphin": "Dolphin",
                     "eagle": "Eagle",
+                    "fox": "Fox",
                     "honey-badger": "Honey badger",
                     "lion": "Lion",
                     "octopus": "Octopus",
+                    "rabbit": "Rabbit",
                     "rhino": "Rhino",
+                    "shark": "Shark",
                     "snake": "Snake",
+                    "spider": "Spider",
+                    "turtle": "Turtle",
                     "wolf": "Wolf"
                 },
                 "Talents": {
-                    "fast-swimmer": "Fast swimmer",
+                    "aquatic": "Aquatic",
+                    "bigger-than-a-bear": "Bigger than a bear",
                     "flight": "Flight",
                     "incredibly-fast-sprinting": "Incredibly fast sprinting",
+                    "lucky": "Lucky",
                     "shape-and-color-mimicking": "Shape & color mimicking",
-                    "swamp-camouflage": "Swamp camouflage"
+                    "wall-climbing": "Wall climbing"
                 },
-                "instructions": "<h5>Example</h5> <strong>Wild Talents</strong>: Below are some examples of beasts that have wild talents. Some are existing talents, others are made for that beast."
+                "instructions": "<h5>Examples</h5> <strong>Wild Talents</strong>: Below are some examples of beasts that have wild talents. Already existing talents are listed with their details. Others are made for that beast. If a wild talent feels more like set dressing in the current scene, just include it as flavor, instead."
             },
-            "description": "You can shift into the form of any beast you're familiar with. You have a <strong><em>4d Wild Shape</em></strong> resource pool, rolled when you shift—at 0d, you fail to turn into that form. The pool replenishes after each scene.<br />You take on the form's physical qualities and feral instincts. Move your stat points around to represent this, with a min. of 1 and max. of 3 in a stat. You lose access to any talent related to your own physical form.<br />Some forms are more difficult to shift into. For each <strong><em>wild talent</em></strong> (max 2) a form has, drop 1d from the pool before rolling it. These are things like <em>aquatic</em>, <em>smaller than a cat</em>, <em>bigger than a bear</em>, and <em>flight</em>. It can also be a specific talent from a path, or anything that would require a heritage talent. The GM judges the <strong><em>gray zone</em></strong>.",
-            "growth": "Every 2 levels, increase your Wild Shape pool by 1d.",
-            "sheet": "Shift into any familiar beast form, rolling a 4d Wild Shape pool. At 0d, you fail to shift. It replenishes after each scene. You take on the form’s physical qualities and feral instincts, moving stat points to represent this <em>(min 1, max 3)</em>. You lose access to your own physical talents. Drop 1d for each <strong><em>wild talent</em></strong> (max 2), like <em>aquatic, smaller than a cat, bigger than a bear, venomous</em>, and <em>flight</em>. This can also be a specific talent from any path or a talent you make. [Growth: 2 levels/Wild Shape +1d]",
+            "description": "Shift into any familiar beast form by using a <strong><em>2d Wild Shape</em></strong> resource pool, replenishing each scene. You take on the form's physical qualities and feral instincts, moving stat points to represent this <em>(min 1, max 3)</em>. You lose access to your own physical talents. Drop 1d before rolling for each <strong><em>wild talent</em></strong>, such as: <em>aquatic—smaller than a cat—bigger than a bear—flying—a thematic path talent</em>.",
+            "growth": "At levels 3 and 6, gain +1d to your Wild Shape pool.",
+            "sheet": "Shift into any familiar beast form by using a <strong>2d Wild Shape</strong> resource pool, replenishing each scene. You take on the form's physical qualities and feral instincts, moving stat points to represent this <em>(min 1, max 3)</em>. You lose access to your own physical talents. Drop 1d before rolling for each <strong>wild talent</strong>, such as: <em>aquatic—smaller than a cat—bigger than a bear—flight—a thematic path talent</em>. [Growth: At levels 3 and 6, gain +1d to your Wild Shape pool per scene.]",
             "title": "Wild Shape"
         },
         "Wisps": {
@@ -2928,9 +3012,13 @@
             "push": "Push",
             "potent": "Potent",
             "story": "Story",
-            "bardsongs": "Bardsongs",
-            "melodies": "Melodies",
             "frenzy": "Frenzy",
+            "inspiration": "Inspiration",
+            "thread": "Thread",
+            "jack": "Jack",
+            "use": "Use",
+            "uses": "Uses",
+            "omens": "Omens",
             "major": "Major",
             "minor": "Minor",
             "domain": "Domain",
@@ -2943,21 +3031,8 @@
             "patience": "Patience",
             "gifts": "Gifts",
             "power-points": "Power pts.",
-            "influence": "Influence",
-            "goad": "Goad",
             "wounds": "Wounds",
-            "warsongs": "Warsongs",
-            "used": "Used",
             "iron-will": "Iron will",
-            "ritual": "Ritual",
-            "awakened": "Awakened",
-            "ritual-short": "Rit.",
-            "herb-1": "Herb 1",
-            "herb-2": "Herb 2",
-            "air": "Air",
-            "earth": "Earth",
-            "fire": "Fire",
-            "water": "Water",
             "air-short": "A",
             "earth-short": "E",
             "fire-short": "F",

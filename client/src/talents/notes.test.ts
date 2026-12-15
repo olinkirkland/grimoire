@@ -44,13 +44,16 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
         { custom: { name: 'Lucky', description: 'Rolls well', growth: 'More luck' } }
     ],
     [
-        'bard bardsong + bardic lore + warsongs (non-path)',
+        'bard inspiration + bardic lore + warcry (non-path)',
         'bard',
         ['inspiration', 'bardic-lore', 'warcry'],
         {
-            inspiration: { bardicInstrument: 'lute' },
-            'bardic-lore': { wises: ['old kings', 'sea shanties', ''] },
-            warcry: { songs: ['Iron Hymn', 'Red Dawn', ''] }
+            inspiration: {
+                bardicInstrument: 'whistling',
+                methods: ['lute', 'cutting-wit'],
+                learningMethods: ['dance']
+            },
+            'bardic-lore': { wises: ['old kings', 'sea shanties', ''] }
         }
     ],
     [
@@ -90,8 +93,10 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
         {
             'channel-divinity': {
                 god: { name: 'Aure', epithet: 'the Bright' },
-                holySymbol: 'sun',
-                domains: [domain('Light'), domain('Healing'), domain('Storms')]
+                holySymbol: '',
+                godDomain: 'Storms',
+                tenets: ['Shelter travelers', '', 'Repay kindness'],
+                domains: [domain('Wrath'), { name: 'Healing', description: '', tenets: '', magic: '' }, domain('')]
             }
         }
     ],

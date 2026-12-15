@@ -42,7 +42,7 @@ describe('v0 -> v1 migration', () => {
 
     it('fills the core talent of the path even if it is not listed', () => {
         const migrated = migrate({ ...bard, talents: [], talentsData: {} });
-        expect(migrated.talentsData.inspiration).toEqual({ bardicInstrument: '' });
+        expect(migrated.talentsData.inspiration).toEqual({ bardicInstrument: '', methods: [], learningMethods: [] });
     });
 
     it('drops core talents from talents but keeps their talentsData', () => {

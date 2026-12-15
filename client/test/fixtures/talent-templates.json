@@ -40,6 +40,7 @@
     "arcs": null,
     "authority": null,
     "animate-objects": null,
+    "augury": null,
     "awaken": null,
     "awakened-mind": null,
     "background": null,
@@ -52,7 +53,9 @@
         ]
     },
     "inspiration": {
-        "bardicInstrument": ""
+        "bardicInstrument": "",
+        "methods": [],
+        "learningMethods": []
     },
     "blessed": null,
     "bonds": null,
@@ -83,6 +86,12 @@
                 "tenets": "",
                 "magic": ""
             }
+        ],
+        "godDomain": "",
+        "tenets": [
+            "",
+            "",
+            ""
         ]
     },
     "colleagues": null,
@@ -144,6 +153,7 @@
     "fearsome": null,
     "flesh-wounds": null,
     "flow-state": null,
+    "folk-hero": null,
     "forked-tongue": null,
     "frenzy": {
         "frenzySources": [],
@@ -160,12 +170,6 @@
     "guardian": null,
     "healer": null,
     "healing-hands": null,
-    "herbalism": {
-        "crucibles": {
-            "prefix": "",
-            "suffix": ""
-        }
-    },
     "heritage": null,
     "hex": null,
     "quarry": {
@@ -174,7 +178,6 @@
             ""
         ]
     },
-    "influence": null,
     "infusion": {
         "babble": "",
         "babbleCrucibles": {
@@ -184,9 +187,7 @@
     },
     "into-the-fray": null,
     "iron-will": null,
-    "jack-of-all-trades": {
-        "modify-stats": 1
-    },
+    "jack-of-all-trades": null,
     "joyful-warrior": null,
     "keen-senses": null,
     "kindred-spirits": null,
@@ -234,6 +235,7 @@
     "personality": null,
     "poisoner": null,
     "prepared-spell": null,
+    "primal-growth": null,
     "primordial-bonds": {
         "bonds": {
             "fire": {
@@ -319,15 +321,8 @@
             ""
         ]
     },
-    "verdant-whispers": null,
     "visions": null,
-    "warcry": {
-        "songs": [
-            "",
-            "",
-            ""
-        ]
-    },
+    "warcry": null,
     "wayfarer": null,
     "weapon-mastery": {
         "origin": "",

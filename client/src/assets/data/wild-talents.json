@@ -8,7 +8,11 @@
         "talent": "keen-senses"
     },
     {
-        "beast": "rhino",
+        "beast": "spider",
+        "talent": "wall-climbing"
+    },
+    {
+        "beast": "turtle",
         "talent": "bulwark"
     },
     {
@@ -21,7 +25,7 @@
     },
     {
         "beast": "bear",
-        "talent": "mighty"
+        "talent": "flesh-wounds"
     },
     {
         "beast": "eagle",
@@ -36,15 +40,27 @@
         "talent": "fearsome"
     },
     {
-        "beast": "dolphin",
-        "talent": "fast-swimmer"
+        "beast": "rabbit",
+        "talent": "lucky"
     },
     {
-        "beast": "crocodile",
-        "talent": "swamp-camouflage"
+        "beast": "fox",
+        "talent": "lurker"
+    },
+    {
+        "beast": "shark",
+        "talent": "aquatic"
+    },
+    {
+        "beast": "ape",
+        "talent": "mighty"
     },
     {
         "beast": "honey-badger",
         "talent": "iron-will"
+    },
+    {
+        "beast": "rhino",
+        "talent": "bigger-than-a-bear"
     }
 ]

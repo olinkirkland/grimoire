@@ -4,13 +4,41 @@
         "dire",
         "fiery",
         "gentle",
+        "jolly",
         "haunting",
         "playful",
         "nostalgic",
         "rousing",
         "vicious",
+        "insightful",
         "whimsical"
     ],
-    "tune": ["anthem", "aria", "ballad", "chant", "ditty", "hymn", "ode", "requiem", "rhapsody", "serenade"],
-    "impact": ["affection", "awe", "calm", "despair", "fear", "fury", "hope", "joy", "mockery", "wonder"]
+    "tune": [
+        "anthem",
+        "aria",
+        "ballad",
+        "chant",
+        "story",
+        "ditty",
+        "hymn",
+        "ode",
+        "requiem",
+        "rhapsody",
+        "dance",
+        "serenade"
+    ],
+    "impact": [
+        "affection",
+        "awe",
+        "calm",
+        "despair",
+        "panic",
+        "fear",
+        "fury",
+        "hope",
+        "joy",
+        "mockery",
+        "courage",
+        "wonder"
+    ]
 }

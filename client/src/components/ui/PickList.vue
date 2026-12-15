@@ -22,6 +22,8 @@ const props = defineProps<{
     selectedItems: string[];
     notSelectedItems: string[];
     labelFunction?: (item: string) => string;
+    /** Icon class of a not-selected (second click) item; a ban icon by default. */
+    notSelectedIcon?: string;
 }>();
 
 const emit = defineEmits<{
@@ -39,7 +41,7 @@ const averageItemLength = computed(() => {
 
 function getItemSelectionClass(item: string): string {
     if (props.selectedItems.includes(item)) return 'fas fa-circle';
-    return props.notSelectedItems.includes(item) ? 'fas fa-ban' : 'far fa-circle';
+    return props.notSelectedItems.includes(item) ? (props.notSelectedIcon ?? 'fas fa-ban') : 'far fa-circle';
 }
 
 function onClickCycleItem(item: string) {

@@ -2,38 +2,47 @@
     <ModalFrame class="edit-domain-modal max-w-384">
         <template v-slot:header>
             <ModalHeader close-button>
-                <h2>{{ t('Modals.Edit-domain.title') }}</h2>
+                <h2>{{ t(`${modal}.title`) }}</h2>
             </ModalHeader>
         </template>
         <template v-slot:content>
             <div class="edit-domain-modal__content flex flex-col w-full items-stretch gap-4">
-                <p v-html="t('Modals.Edit-domain.instructions')"></p>
-                <InputGroup
-                    v-model="localValue.name"
-                    :placeholder="t('Step.Channel-divinity.Domains.Name.placeholder')"
-                >
-                    <span> {{ t('Step.Channel-divinity.Domains.Name.label') }} </span>
+                <p v-html="t(`${modal}.instructions`)"></p>
+                <InputGroup v-model="localValue.name" :placeholder="t(`${labels}.Name.placeholder`)">
+                    <span> {{ t(`${labels}.Name.label`) }} </span>
                 </InputGroup>
                 <InputGroup
+                    v-if="!rite"
                     v-model="localValue.description"
                     :placeholder="t('Step.Channel-divinity.Domains.Utility.placeholder')"
                 >
                     <span> {{ t('Step.Channel-divinity.Domains.Utility.label') }} </span>
                 </InputGroup>
                 <InputGroup
+                    v-if="!rite"
                     v-model="localValue.tenets"
                     :placeholder="t('Step.Channel-divinity.Domains.Tenets.placeholder')"
                 >
                     <span> {{ t('Step.Channel-divinity.Domains.Tenets.label') }} </span>
                 </InputGroup>
-                <InputGroup
-                    v-model="localValue.magic"
-                    :placeholder="t('Step.Channel-divinity.Domains.Magic.placeholder')"
-                >
-                    <span> {{ t('Step.Channel-divinity.Domains.Magic.label') }} </span>
+                <InputGroup v-model="localValue.magic" :placeholder="t(`${labels}.Magic.placeholder`)">
+                    <span> {{ t(`${labels}.Magic.label`) }} </span>
                 </InputGroup>
             </div>
-            <Card class="preset-domains table-card mt-4">
+            <Card v-if="rite" class="preset-domains table-card mt-4">
+                <ul class="domain-list">
+                    <li
+                        v-for="(riteId, index) in ritesData"
+                        :key="index"
+                        class="flex flex-col p-4 gap-0 items-stretch"
+                        @click="onClickApplyRite(riteId)"
+                    >
+                        <h3 v-html="t(`Step.Channel-divinity.Rites.${capitalizeFirstLetter(riteId)}.name`)"></h3>
+                        <p v-html="t(`Step.Channel-divinity.Rites.${capitalizeFirstLetter(riteId)}.magic`)"></p>
+                    </li>
+                </ul>
+            </Card>
+            <Card v-else class="preset-domains table-card mt-4">
                 <ul class="domain-list">
                     <li
                         v-for="(domain, index) in domainsData"
@@ -63,11 +72,11 @@
         </template>
         <template v-slot:footer>
             <Button @click="onClickCancel">
-                <span>{{ t('Modals.Edit-domain.cancel') }}</span>
+                <span>{{ t(`${modal}.cancel`) }}</span>
             </Button>
             <Button @click="onClickSave" primary>
                 <i class="fas fa-save"></i>
-                <span>{{ t('Modals.Edit-domain.save') }}</span>
+                <span>{{ t(`${modal}.save`) }}</span>
             </Button>
         </template>
     </ModalFrame>
@@ -75,13 +84,14 @@
 
 <script setup lang="ts">
 import domainsData from '@/assets/data/domains.json';
+import ritesData from '@/assets/data/rites.json';
 import ModalFrame from '@/components/modals/ModalFrame.vue';
 import ModalHeader from '@/components/modals/ModalHeader.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import ModalController from '@/controllers/modal-controller';
 import { t } from '@/i18n/locale';
 import { capitalizeFirstLetter } from '@/utils/string-util';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 type Domain = {
     name: string;
@@ -92,7 +102,12 @@ type Domain = {
 
 const props = defineProps<{
     modelValue: Domain;
+    /** Edit a cleric's rite (name and magic only) instead of a domain. */
+    rite?: boolean;
 }>();
+
+const modal = computed(() => (props.rite ? 'Modals.Edit-rite' : 'Modals.Edit-domain'));
+const labels = computed(() => `Step.Channel-divinity.${props.rite ? 'Rites' : 'Domains'}`);
 
 const localValue = ref<Domain>({
     name: props.modelValue.name,
@@ -108,6 +123,12 @@ function onClickApplyDomain(domain: string) {
     localValue.value.description = t(`Step.Channel-divinity.${domainKey}.description`);
     localValue.value.tenets = t(`Step.Channel-divinity.${domainKey}.tenets`);
     localValue.value.magic = t(`Step.Channel-divinity.${domainKey}.magic`);
+}
+
+function onClickApplyRite(rite: string) {
+    const riteKey = capitalizeFirstLetter(rite);
+    localValue.value.name = t(`Step.Channel-divinity.Rites.${riteKey}.name`);
+    localValue.value.magic = t(`Step.Channel-divinity.Rites.${riteKey}.magic`);
 }
 
 function onClickSave() {

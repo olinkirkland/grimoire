@@ -28,8 +28,21 @@ export function summarizeCustom(_data: D.CustomData, adventurer: Adventurer): st
     ];
 }
 
+const methodList = (methods: string[]): string =>
+    joinStrings(
+        methods.map((m) => t(`Step.Inspiration.Method.${m}`)),
+        ` ${t('and')} `
+    );
+
 export function summarizeInspiration(data: D.InspirationData): string[] {
-    return [t(`Step.Inspiration.Painter.bardic-instrument`, { instrument: data.bardicInstrument })];
+    const notes: string[] = [];
+    const methods = data.methods ?? [];
+    const learning = data.learningMethods ?? [];
+    if (methods.length > 0) notes.push(t('Step.Inspiration.Painter.methods', { methods: methodList(methods) }));
+    if (learning.length > 0) notes.push(t('Step.Inspiration.Painter.learning', { methods: methodList(learning) }));
+    if (data.bardicInstrument.length > 0)
+        notes.push(t('Step.Inspiration.Painter.own-method', { method: data.bardicInstrument }));
+    return notes;
 }
 
 const frenzySourceList = (sources: string[]): string =>
@@ -58,7 +71,20 @@ export function summarizeFrenzy(data: D.FrenzyData): string[] {
 }
 
 export function summarizeChannelDivinity(data: D.ChannelDivinityData): string[] {
-    return data.domains.map((domain, index) => domainNote(domain, index === 0 ? 'major' : 'minor'));
+    const notes: string[] = [];
+    if (data.godDomain) notes.push(t('Step.Channel-divinity.Painter.god-domain', { domain: data.godDomain }));
+    const tenets = (data.tenets ?? []).filter(Boolean);
+    if (tenets.length > 0) notes.push(t('Step.Channel-divinity.Painter.tenets', { tenets: joinStrings(tenets) }));
+    data.domains.forEach((rite, index) => {
+        if (!rite.name) return;
+        const kind = index === 0 ? 'major' : 'minor';
+        notes.push(
+            rite.magic
+                ? t(`Step.Channel-divinity.Painter.${kind}-rite`, { name: rite.name, magic: rite.magic })
+                : t(`Step.Channel-divinity.Painter.${kind}-rite-name`, { name: rite.name })
+        );
+    });
+    return notes;
 }
 
 export function summarizeWildShape(data: D.WildShapeData): string[] {

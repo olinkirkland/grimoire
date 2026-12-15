@@ -12,6 +12,9 @@ const v2ByPath: Record<string, Adventurer> = Object.fromEntries(
     Object.values(v2Saves).map(({ default: save }) => [save.path, save])
 );
 
+/** v1.4 talents the Community Edition dropped: normalize leaves them out of migrated saves. */
+const TALENTS_DROPPED_CE = ['influence', 'herbalism', 'verdant-whispers'];
+
 /** A minimal v2 save. */
 function v2(path: string, talents: string[], talentsData: Record<string, unknown> = {}): unknown {
     return { ...createAdventurer('V2'), schemaVersion: 2, path, talents, talentsData };
@@ -32,7 +35,7 @@ describe('v2 -> v3 fixtures', () => {
             for (const id of migrated.talents) expect(isTalentId(id), id).toBe(true);
             for (const id of Object.keys(migrated.talentsData)) expect(isTalentId(id), id).toBe(true);
             for (const id of save.talents) {
-                const replaced = TALENT_IDS_REPLACED_V3.includes(id);
+                const replaced = TALENT_IDS_REPLACED_V3.includes(id) || TALENTS_DROPPED_CE.includes(id);
                 const expected = replaced ? undefined : (TALENT_RENAMES_V3[id] ?? id);
                 if (expected !== undefined) expect(migrated.talents, `${id} -> ${expected}`).toContain(expected);
             }
@@ -82,7 +85,11 @@ describe('v2 -> v3 renames', () => {
     it('keeps a v0 core talent value over the defaults filled in for its new id', () => {
         const v0 = { ...structuredClone(bard), talents: [], talentsData: { bardsong: { bardicInstrument: 'Lute' } } };
         const migrated = migrate(v0);
-        expect(migrated.talentsData.inspiration).toEqual({ bardicInstrument: 'Lute' });
+        expect(migrated.talentsData.inspiration).toEqual({
+            bardicInstrument: 'Lute',
+            methods: [],
+            learningMethods: []
+        });
         expect(migrated.talentsData).not.toHaveProperty('bardsong');
     });
 

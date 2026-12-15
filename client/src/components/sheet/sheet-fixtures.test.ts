@@ -51,7 +51,7 @@ async function mountSheet(adventurer: Adventurer) {
 const TRACKER_BY_PATH: Record<string, string> = {
     adventurer: 'push',
     artificer: 'grenades',
-    bard: 'bardsongs',
+    bard: 'inspiration',
     berserker: 'wounds',
     cleric: 'major',
     druid: 'wild-shape',
