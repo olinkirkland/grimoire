@@ -6,10 +6,10 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="custom-name-tables flex flex-col gap-4 items-stretch!">
+            <div class="custom-name-tables flex flex-col items-stretch gap-4">
                 <Card>
                     <p v-html="t('Modals.Custom-name-tables.instructions')"></p>
-                    <div class="flex wrap">
+                    <div class="flex items-start gap-4 flex-wrap">
                         <Button @click="onClickChooseFile" primary>
                             <span>{{ t('Modals.Custom-name-tables.import') }}</span>
                         </Button>
@@ -25,7 +25,7 @@
                         v-if="customNameTablesArray.length > 0"
                     >
                         <template #item="{ item }">
-                            <div class="table-item w-full flex justify-between! items-center! gap-0!">
+                            <div class="table-item w-full flex justify-between items-center gap-0">
                                 <span>{{ item.id }}</span>
                                 <Button @click="onClickRemoveTable(item.id)" icon mini>
                                     <i class="fas fa-trash"></i>

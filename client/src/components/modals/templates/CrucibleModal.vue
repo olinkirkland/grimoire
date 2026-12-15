@@ -9,7 +9,7 @@
             <ReferenceCard :page="6">
                 <p class="crucible-description" v-html="t('Crucible.description')"></p>
             </ReferenceCard>
-            <div class="crucible-choice flex justify-center! items-center! gap-0! p-6.5">
+            <div class="crucible-choice flex justify-center items-center gap-0 p-6.5">
                 <Button @click="onClickRoll">
                     <i class="fas fa-random"></i>
                     <span v-if="currentValue">

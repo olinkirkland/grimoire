@@ -1,5 +1,5 @@
 <template>
-    <div class="page">
+    <div class="page flex flex-col items-center justify-center gap-5">
         <p class="title">{{ t('Lost-page.title') }}</p>
         <p class="description" v-html="t('Lost-page.description')"></p>
         <Button @click="onClickGoHome()">
@@ -20,10 +20,6 @@ function onClickGoHome() {
 
 <style lang="scss" scoped>
 .page {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-
     p.title {
         font-weight: bold;
     }

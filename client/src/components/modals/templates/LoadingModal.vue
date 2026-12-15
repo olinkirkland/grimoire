@@ -1,7 +1,7 @@
 <template>
     <ModalFrame>
         <template v-slot:content>
-            <div class="loader flex w-full h-full justify-center! items-center! gap-0!">
+            <div class="loader flex w-full h-full justify-center items-center gap-0">
                 <i class="fas fa-spinner fa-spin"></i>
             </div>
         </template>

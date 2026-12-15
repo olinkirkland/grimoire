@@ -1,6 +1,6 @@
 <template>
     <div
-        class="modal-container w-full absolute top-0 flex flex-col justify-center! items-center! gap-0! z-99 p-4 max-md:p-0"
+        class="modal-container w-full absolute top-0 flex flex-col justify-center items-center gap-0 z-99 p-4 max-md:p-0"
         :class="{ active: !!currentModal }"
     >
         <div class="modal-container__background w-full h-full absolute top-0 -z-1" @click="onClickBackground()"></div>

@@ -36,6 +36,7 @@ initializeI18nInstance();
 }
 
 .page {
+    min-height: -webkit-fill-available; // Fallback for iOS Safari (height itself follows .app-layout's 100dvh)
     position: absolute;
     top: 0;
     left: 0;

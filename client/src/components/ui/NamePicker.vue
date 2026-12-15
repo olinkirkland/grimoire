@@ -5,7 +5,7 @@
             <li
                 v-for="(nameTableKey, index) in Object.keys(nameTables)"
                 :key="index"
-                class="flex items-center! gap-2!"
+                class="flex items-center gap-2"
                 @click="toggleNameTable(nameTableKey)"
             >
                 <i :class="activeNameTables.includes(nameTableKey) ? 'fas fa-check-square' : 'far fa-square'"></i>
@@ -13,20 +13,20 @@
             </li>
         </ul>
         <ul
-            class="custom-names-list w-full flex flex-wrap gap-4 pt-5 mb-1.5"
+            class="custom-names-list w-full flex flex-wrap pt-5 mb-1.5 items-start gap-4"
             v-if="Object.keys(useCustomNameTablesStore().customNameTables).length > 0"
         >
             <li
                 v-for="(nameTableKey, index) in Object.keys(useCustomNameTablesStore().customNameTables)"
                 :key="index"
-                class="flex items-center! gap-2!"
+                class="flex items-center gap-2"
                 @click="toggleNameTable(nameTableKey)"
             >
                 <i :class="activeNameTables.includes(nameTableKey) ? 'fas fa-check-square' : 'far fa-square'"></i>
                 <span v-html="nameTableKey"></span>
             </li>
         </ul>
-        <div class="flex wrap">
+        <div class="flex items-start gap-4 flex-wrap">
             <Button @click="onClickGenerateName" :disabled="activeNameTables.length === 0">
                 <i class="fas fa-magic"></i>
                 <span>{{ t('generate') }}</span>

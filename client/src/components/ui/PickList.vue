@@ -4,7 +4,7 @@
             <li
                 v-for="(item, index) in items"
                 :key="index"
-                class="flex items-center! gap-4 py-1.5 px-3"
+                class="flex items-center py-1.5 px-3 gap-4"
                 @click="onClickCycleItem(item)"
             >
                 <i :class="getItemSelectionClass(item)"></i>

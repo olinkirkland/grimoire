@@ -1,5 +1,5 @@
 <template>
-    <LoadingState class="page page--import" :text="t('Import.loading')" />
+    <LoadingState class="page page--import justify-center" :text="t('Import.loading')" />
 </template>
 
 <script setup lang="ts">

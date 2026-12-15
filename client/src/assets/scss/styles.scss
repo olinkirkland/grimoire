@@ -125,48 +125,9 @@ pre {
     user-select: none;
 }
 
-.flex {
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 1rem;
-
-    &.wrap {
-        flex-wrap: wrap;
-    }
-
-    &.spread {
-        justify-content: space-between;
-        gap: 2rem;
-    }
-
-    &.center {
-        justify-content: center;
-        align-items: center;
-    }
-}
-
-.page {
-    height: 100vh; // Works everywhere, but buggy on mobile Safari (includes address bar)
-    height: 100dvh; // Modern fix, uses the dynamic viewport height. Works properly with iOS Safari and all modern browsers
-    min-height: -webkit-fill-available; // Fallback for iOS Safari
-
-    gap: 1rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
 .glass {
     background-color: rgb(255, 255, 255, 0.1);
     backdrop-filter: blur(2px);
-}
-
-.center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 i {

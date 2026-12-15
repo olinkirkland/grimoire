@@ -1,12 +1,12 @@
 <template>
     <div
         ref="tooltip"
-        class="tooltip relative w-max flex flex-col items-stretch! gap-0! overflow-hidden"
+        class="tooltip relative w-max flex flex-col items-stretch gap-0 overflow-hidden"
         :style="{ left: x, top: y }"
         :class="`tooltip--${position}`"
     >
         <div
-            class="tooltip__content flex flex-col items-stretch! gap-0! w-max py-3 px-5 flex-1 max-w-full overflow-x-hidden overflow-y-auto"
+            class="tooltip__content flex flex-col items-stretch gap-0 w-max py-3 px-5 flex-1 max-w-full overflow-x-hidden overflow-y-auto"
         >
             <slot name="content"></slot>
         </div>

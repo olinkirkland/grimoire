@@ -1,8 +1,7 @@
 <template>
-    <div class="page p-0 overflow-y-auto">
+    <div class="page flex flex-col items-start justify-start gap-0 p-0 overflow-y-auto">
         <div
-            class="page__content w-full min-h-full p-4 pb-20 flex-col justify-center items-center gap-8 max-md:pt-5 max-md:pb-4"
-            :class="{ center: displayedAdventurers.length === 0 }"
+            class="page__content w-full min-h-full p-4 pb-20 flex flex-col justify-center items-center gap-8 max-md:pt-5 max-md:pb-4"
         >
             <h1 class="logo">{{ t('Brand.name') }}</h1>
             <Card class="hero">
@@ -115,14 +114,7 @@ function onClickAdventurer(adventurer: Adventurer) {
 
 <style lang="scss" scoped>
 .page {
-    gap: 0;
-    align-items: flex-start;
-    justify-content: flex-start;
     scrollbar-width: none;
-}
-
-.page__content {
-    display: flex;
 }
 
 .card.hero {

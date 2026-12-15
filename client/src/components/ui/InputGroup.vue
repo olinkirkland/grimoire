@@ -1,10 +1,10 @@
 <template>
     <div
-        class="input-group relative flex items-center! gap-0! w-full"
+        class="input-group relative flex items-center gap-0 w-full"
         :class="{ 'is-append-slot-empty': isAppendSlotEmpty }"
     >
         <div
-            class="prepend flex shrink-0 gap-4 items-center! px-5 mr-2.5 h-full"
+            class="prepend flex shrink-0 items-center px-5 mr-2.5 h-full gap-4"
             :class="{ 'is-prepend-slot-empty': isPrependSlotEmpty }"
         >
             <slot></slot>

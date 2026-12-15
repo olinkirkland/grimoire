@@ -6,16 +6,16 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="settings flex flex-col items-center! max-w-256 w-256 gap-6.5! max-md:max-w-full">
+            <div class="settings flex flex-col items-center max-w-256 w-256 gap-6.5 max-md:max-w-full">
                 <!-- Language -->
                 <ul
-                    class="language-list flex gap-4 items-stretch! max-w-full overflow-x-auto overflow-y-hidden"
+                    class="language-list flex items-stretch max-w-full overflow-x-auto overflow-y-hidden gap-4"
                     v-if="languages.length > 1"
                 >
                     <li
                         v-for="l in languages"
                         :key="l"
-                        class="flex flex-col items-center! justify-center! gap-0!"
+                        class="flex flex-col items-center justify-center gap-0"
                         :class="{ selected: l === useI18n().locale.value }"
                         @click="changeLanguage(l)"
                     >

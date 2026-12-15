@@ -6,7 +6,7 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="settings flex flex-col gap-4 items-stretch!">
+            <div class="settings flex flex-col items-stretch gap-4">
                 <Card>
                     <div>
                         <h3>{{ t('Modals.Adventurer-settings.Delete.title') }}</h3>
