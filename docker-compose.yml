@@ -1,0 +1,21 @@
+# Local development database only. Credentials are fixed and not for production.
+services:
+    db:
+        image: postgres:17
+        container_name: grimoire-db
+        environment:
+            POSTGRES_USER: grimoire
+            POSTGRES_PASSWORD: grimoire
+            POSTGRES_DB: grimoire
+        ports:
+            - '127.0.0.1:5432:5432'
+        volumes:
+            - grimoire-db-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U grimoire -d grimoire']
+            interval: 2s
+            timeout: 3s
+            retries: 30
+
+volumes:
+    grimoire-db-data:
