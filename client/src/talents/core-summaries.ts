@@ -28,8 +28,8 @@ export function summarizeCustom(_data: D.CustomData, adventurer: Adventurer): st
     ];
 }
 
-export function summarizeBardsong(data: D.BardsongData): string[] {
-    return [t(`Step.Bardsong.Painter.bardic-instrument`, { instrument: data.bardicInstrument })];
+export function summarizeInspiration(data: D.InspirationData): string[] {
+    return [t(`Step.Inspiration.Painter.bardic-instrument`, { instrument: data.bardicInstrument })];
 }
 
 const frenzySourceList = (sources: string[]): string =>
@@ -81,8 +81,8 @@ export function summarizeDiscipline(data: D.DisciplineData): string[] {
     return [t(`Step.Discipline.Painter.martial-arts-style`, { style: joinStrings(parts) })];
 }
 
-export function summarizeHuntersMark(data: D.HuntersMarkData): string[] {
-    return data.traps.length > 0 ? [t(`Step.Hunters-mark.Painter.traps`, { traps: joinStrings(data.traps) })] : [];
+export function summarizeQuarry(data: D.QuarryData): string[] {
+    return data.traps.length > 0 ? [t(`Step.Quarry.Painter.traps`, { traps: joinStrings(data.traps) })] : [];
 }
 
 const guildTraitList = (traits: string[]): string =>

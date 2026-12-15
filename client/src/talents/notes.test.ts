@@ -46,18 +46,18 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     [
         'bard bardsong + bardic lore + warsongs (non-path)',
         'bard',
-        ['bardsong', 'bardic-lore', 'warsongs'],
+        ['inspiration', 'bardic-lore', 'warcry'],
         {
-            bardsong: { bardicInstrument: 'lute' },
+            inspiration: { bardicInstrument: 'lute' },
             'bardic-lore': { wises: ['old kings', 'sea shanties', ''] },
-            warsongs: { songs: ['Iron Hymn', 'Red Dawn', ''] }
+            warcry: { songs: ['Iron Hymn', 'Red Dawn', ''] }
         }
     ],
     [
         'bard empty bardic lore',
         'bard',
-        ['bardsong', 'bardic-lore'],
-        { bardsong: { bardicInstrument: '' }, 'bardic-lore': { wises: [] } }
+        ['inspiration', 'bardic-lore'],
+        { inspiration: { bardicInstrument: '' }, 'bardic-lore': { wises: [] } }
     ],
     [
         'berserker frenzy both',
@@ -180,9 +180,9 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     [
         'ranger hunters mark + trophies',
         'ranger',
-        ['hunters-mark', 'trophies'],
+        ['quarry', 'trophies'],
         {
-            'hunters-mark': { traps: ['snare', 'pit'] },
+            quarry: { traps: ['snare', 'pit'] },
             trophies: {
                 trophies: [
                     { name: 'wolf fang', description: 'from the alpha' },
@@ -191,7 +191,7 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
             }
         }
     ],
-    ['ranger empty traps', 'ranger', ['hunters-mark'], { 'hunters-mark': { traps: [] } }],
+    ['ranger empty traps', 'ranger', ['quarry'], { quarry: { traps: [] } }],
     [
         'rogue expertise + eldritch affinity',
         'rogue',
@@ -250,19 +250,19 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     [
         'bard with otherworldly form (non-path)',
         'bard',
-        ['bardsong', 'otherworldly-form'],
+        ['inspiration', 'otherworldly-form'],
         {
-            bardsong: { bardicInstrument: 'harp' },
+            inspiration: { bardicInstrument: 'harp' },
             'otherworldly-form': { effects: ['horns'] }
         }
     ],
     [
         'wizard spellcraft + arcane specialty + alchemist + familiar + mastered theorem',
         'wizard',
-        ['spellcraft', 'arcane-specialty', 'alchemist', 'familiar', 'mastered-theorem'],
+        ['spellcraft', 'specialty-school', 'alchemist', 'familiar', 'mastered-theorem'],
         {
             spellcraft: { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems },
-            'arcane-specialty': { magicSchool: 'evocation' },
+            'specialty-school': { magicSchool: 'evocation' },
             alchemist: {
                 spellCrucibles: crucibles,
                 builder: { theorem: '', magicSchool: '' },

@@ -64,7 +64,7 @@ const combinedTheoremsList = computed(() => {
 });
 
 function getMagicSchoolLabel(magicSchool: string) {
-    const specialty = props.adventurer.talentsData[Step.ARCANE_SPECIALTY]?.magicSchool;
+    const specialty = props.adventurer.talentsData[Step.SPECIALTY_SCHOOL]?.magicSchool;
     if (!specialty || magicSchool === specialty) return `${magicSchool}`;
     return `${magicSchool}, ${specialty}`;
 }

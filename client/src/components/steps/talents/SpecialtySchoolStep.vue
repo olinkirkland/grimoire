@@ -9,23 +9,23 @@
                         })
                     }}
                 </h2>
-                <h3>⬦ {{ t(`Step.Arcane-specialty.title`) }}</h3>
-                <p v-html="t(`Step.Arcane-specialty.description`)"></p>
+                <h3>⬦ {{ t(`Step.Specialty-school.title`) }}</h3>
+                <p v-html="t(`Step.Specialty-school.description`)"></p>
             </div>
         </ReferenceCard>
         <Card>
             <InputGroup
-                v-model="adventurer.talentsData[Step.ARCANE_SPECIALTY].magicSchool"
-                :placeholder="t('Step.Arcane-specialty.Magic-school.placeholder')"
+                v-model="adventurer.talentsData[Step.SPECIALTY_SCHOOL].magicSchool"
+                :placeholder="t('Step.Specialty-school.Magic-school.placeholder')"
             >
-                {{ t('Step.Arcane-specialty.Magic-school.label') }}
+                {{ t('Step.Specialty-school.Magic-school.label') }}
             </InputGroup>
             <TableCard :title="t('Step.Spellcraft.Magic-schools.label')" :items="spellcraftData.magicSchools">
                 <template #item="{ item }">
                     <div
                         class="school-item justify-between w-full max-md:flex-col max-md:overflow-hidden"
                         @click="
-                            adventurer.talentsData[Step.ARCANE_SPECIALTY].magicSchool = t(
+                            adventurer.talentsData[Step.SPECIALTY_SCHOOL].magicSchool = t(
                                 `Step.Spellcraft.Magic-schools.${capitalizeFirstLetter(item)}.label`
                             )
                         "
@@ -53,12 +53,12 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => AdventurerWithTalent<'arcane-specialty'>,
+        type: Object as () => AdventurerWithTalent<'specialty-school'>,
         required: true
     }
 });
 
-const talent = talentDefinitionsData.find((talent) => talent.id === Step.ARCANE_SPECIALTY)!;
+const talent = talentDefinitionsData.find((talent) => talent.id === Step.SPECIALTY_SCHOOL)!;
 </script>
 
 <style scoped lang="scss">

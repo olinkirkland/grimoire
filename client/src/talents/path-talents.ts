@@ -37,12 +37,12 @@ export const PATH_TALENTS = {
     'joyful-warrior': { path: Path.BERSERKER },
     mighty: { path: Path.BERSERKER, tracker: [PUSH] },
     overkill: { path: Path.BERSERKER },
-    warsongs: {
+    warcry: {
         path: Path.BERSERKER,
         tracker: [{ label: 'warsongs', shape: 'square', boxes: 2 }],
-        step: (): StepModule => import('@/components/steps/talents/WarsongsStep.vue'),
-        defaults: (): D.WarsongsData => ({ songs: ['', '', ''] }),
-        summarize: S.summarizeWarsongs
+        step: (): StepModule => import('@/components/steps/talents/WarcryStep.vue'),
+        defaults: (): D.WarcryData => ({ songs: ['', '', ''] }),
+        summarize: S.summarizeWarcry
     },
 
     blessed: { path: Path.CLERIC, tracker: [checkbox('used')] },
@@ -167,7 +167,7 @@ export const PATH_TALENTS = {
         summarize: S.summarizeTrophies
     },
 
-    'according-to-plan': { path: Path.ROGUE, tracker: [checkbox('story', 'circle')] },
+    mastermind: { path: Path.ROGUE, tracker: [checkbox('story', 'circle')] },
     'eldritch-affinity': {
         path: Path.ROGUE,
         step: (): StepModule => import('@/components/steps/talents/EldritchAffinityStep.vue'),
@@ -194,7 +194,7 @@ export const PATH_TALENTS = {
             { label: 'essence', shape: 'square', boxes: 2, perRow: 1, cell: true }
         ]
     },
-    'subtle-casting': { path: Path.SORCERER },
+    metamagic: { path: Path.SORCERER },
     wisps: {
         path: Path.SORCERER,
         tracker: [{ label: 'sacrificed', shape: 'square', boxes: 2 }],
@@ -204,7 +204,7 @@ export const PATH_TALENTS = {
     },
     wrath: { path: Path.SORCERER },
 
-    'eldritch-weaponry': { path: Path.WARLOCK, tracker: [PUSH] },
+    magus: { path: Path.WARLOCK, tracker: [PUSH] },
     hex: { path: Path.WARLOCK },
     'knowing-gaze': { path: Path.WARLOCK, tracker: [PUSH] },
     'otherworldly-form': {
@@ -213,7 +213,7 @@ export const PATH_TALENTS = {
         defaults: (): D.OtherworldlyFormData => ({ effects: [] }),
         summarize: S.summarizeOtherworldlyForm
     },
-    ritualist: { path: Path.WARLOCK },
+    'blood-rituals': { path: Path.WARLOCK },
     visions: { path: Path.WARLOCK },
     wayfarer: { path: Path.WARLOCK, tracker: [PUSH] },
 
@@ -224,13 +224,13 @@ export const PATH_TALENTS = {
         defaults: (): D.AlchemistData => theoremBuilderDefaults(),
         summarize: S.summarizeAlchemist
     },
-    'arcane-specialty': {
+    'specialty-school': {
         path: Path.WIZARD,
-        step: (): StepModule => import('@/components/steps/talents/ArcaneSpecialtyStep.vue'),
-        defaults: (): D.ArcaneSpecialtyData => ({ magicSchool: '' }),
-        summarize: S.summarizeArcaneSpecialty
+        step: (): StepModule => import('@/components/steps/talents/SpecialtySchoolStep.vue'),
+        defaults: (): D.SpecialtySchoolData => ({ magicSchool: '' }),
+        summarize: S.summarizeSpecialtySchool
     },
-    arcanist: { path: Path.WIZARD },
+    archivist: { path: Path.WIZARD },
     colleagues: { path: Path.WIZARD },
     familiar: {
         path: Path.WIZARD,
@@ -249,8 +249,8 @@ export const PATH_TALENTS = {
     'prepared-spell': { path: Path.WIZARD, tracker: [checkbox('story', 'circle')] },
 
     anchorshot: { path: Path.ARTIFICER, tracker: [pool('anchor')] },
-    automatons: { path: Path.ARTIFICER },
-    'double-barreled-blunderbuss': {
+    'animate-objects': { path: Path.ARTIFICER },
+    wandslinger: {
         path: Path.ARTIFICER,
         tracker: ['blast-core', 'drill-shot', 'inferno-shot', 'scatter-shot', 'shrapnel-burst', 'tangler-shot'].map(
             (ammo) => ({ ...checkbox(ammo), cell: true })
@@ -261,11 +261,10 @@ export const PATH_TALENTS = {
     steamhammer: { path: Path.ARTIFICER, tracker: [pool('steam')] },
     swiftwing: { path: Path.ARTIFICER, tracker: [pool('wing')] },
 
-    'disturbed-mind': { path: Path.PSION, tracker: [checkbox('vex')] },
+    'tumultuous-mind': { path: Path.PSION, tracker: [checkbox('vex')] },
     'mind-seed': { path: Path.PSION, tracker: [checkbox('interrupt')] },
-    'mind-thief': { path: Path.PSION },
+    'mind-blast': { path: Path.PSION },
     'psychic-warrior': { path: Path.PSION },
     reader: { path: Path.PSION, tracker: [checkbox('story', 'circle')] },
-    'tumultuous-mind': { path: Path.PSION },
     wilder: { path: Path.PSION }
 } satisfies Record<string, TalentSpec>;

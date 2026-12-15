@@ -9,46 +9,46 @@
                         })
                     }}
                 </h2>
-                <h3>⬦ {{ t(`Step.Warsongs.title`) }}</h3>
-                <p v-html="t('Step.Talents.Warsongs.description')"></p>
+                <h3>⬦ {{ t(`Step.Warcry.title`) }}</h3>
+                <p v-html="t('Step.Talents.Warcry.description')"></p>
             </div>
         </ReferenceCard>
 
         <Card class="song-composition">
-            <p v-html="t('Step.Bardsong.instructions')"></p>
+            <p v-html="t('Step.Inspiration.instructions')"></p>
             <div class="inputs w-full grid grid-cols-3 gap-4 max-md:grid-cols-1">
                 <InputGroup
-                    v-model="adventurer.talentsData[Step.WARSONGS].songs[0]"
-                    :placeholder="t('Step.Warsongs.placeholder-1')"
+                    v-model="adventurer.talentsData[Step.WARCRY].songs[0]"
+                    :placeholder="t('Step.Warcry.placeholder-1')"
                 />
                 <InputGroup
-                    v-model="adventurer.talentsData[Step.WARSONGS].songs[1]"
-                    :placeholder="t('Step.Warsongs.placeholder-2')"
+                    v-model="adventurer.talentsData[Step.WARCRY].songs[1]"
+                    :placeholder="t('Step.Warcry.placeholder-2')"
                 />
                 <InputGroup
-                    v-model="adventurer.talentsData[Step.WARSONGS].songs[2]"
-                    :placeholder="t('Step.Warsongs.placeholder-3')"
+                    v-model="adventurer.talentsData[Step.WARCRY].songs[2]"
+                    :placeholder="t('Step.Warcry.placeholder-3')"
                 />
             </div>
 
             <TableGroup>
-                <TableCard :title="t('Step.Bardsong.Style.name')" :items="bardsongData.style">
+                <TableCard :title="t('Step.Inspiration.Style.name')" :items="bardsongData.style">
                     <template #item="{ item }">
-                        <span class="ellipsis text-center">{{ t(`Step.Bardsong.Style.${item}`) }}</span>
+                        <span class="ellipsis text-center">{{ t(`Step.Inspiration.Style.${item}`) }}</span>
                     </template>
                 </TableCard>
-                <TableCard :title="t('Step.Bardsong.Tune.name')" :items="bardsongData.tune">
+                <TableCard :title="t('Step.Inspiration.Tune.name')" :items="bardsongData.tune">
                     <template #item="{ item }">
-                        <span class="ellipsis text-center">{{ t(`Step.Bardsong.Tune.${item}`) }}</span>
+                        <span class="ellipsis text-center">{{ t(`Step.Inspiration.Tune.${item}`) }}</span>
                     </template>
                 </TableCard>
-                <TableCard :title="t('Step.Bardsong.Impact.name')" :items="bardsongData.impact">
+                <TableCard :title="t('Step.Inspiration.Impact.name')" :items="bardsongData.impact">
                     <template #item="{ item }">
-                        <span class="ellipsis text-center">{{ t(`Step.Bardsong.Impact.${item}`) }}</span>
+                        <span class="ellipsis text-center">{{ t(`Step.Inspiration.Impact.${item}`) }}</span>
                     </template>
                 </TableCard>
             </TableGroup>
-            <p class="song-examples" v-html="t('Step.Bardsong.examples')"></p>
+            <p class="song-examples" v-html="t('Step.Inspiration.examples')"></p>
         </Card>
     </StepFrame>
 </template>
@@ -64,12 +64,12 @@ import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => AdventurerWithTalent<'warsongs'>,
+        type: Object as () => AdventurerWithTalent<'warcry'>,
         required: true
     }
 });
 
-const talent = talentDefinitionsData.find((talent) => talent.id === Step.WARSONGS)!;
+const talent = talentDefinitionsData.find((talent) => talent.id === Step.WARCRY)!;
 </script>
 
 <style scoped lang="scss">

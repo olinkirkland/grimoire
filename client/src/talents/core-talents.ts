@@ -39,16 +39,16 @@ export const CORE_TALENTS = {
         defaults: (): D.CustomData => ({ name: '', description: '', growth: '' }),
         summarize: S.summarizeCustom
     },
-    bardsong: {
+    inspiration: {
         path: Path.BARD,
         core: true,
         tracker: [
             { label: 'bardsongs', shape: 'square', boxes: 3, extra: 2 },
             { label: 'melodies', shape: 'square', boxes: 3, extra: 2 }
         ],
-        step: (): StepModule => import('@/components/steps/core-talents/BardsongStep.vue'),
-        defaults: (): D.BardsongData => ({ bardicInstrument: '' }),
-        summarize: S.summarizeBardsong
+        step: (): StepModule => import('@/components/steps/core-talents/InspirationStep.vue'),
+        defaults: (): D.InspirationData => ({ bardicInstrument: '' }),
+        summarize: S.summarizeInspiration
     },
     frenzy: {
         path: Path.BERSERKER,
@@ -108,13 +108,13 @@ export const CORE_TALENTS = {
         step: (): StepModule => import('@/components/steps/core-talents/OathswornStep.vue'),
         defaults: (): D.OathswornData => ({ builder: '', tenets: ['', '', ''] })
     },
-    'hunters-mark': {
+    quarry: {
         path: Path.RANGER,
         core: true,
         tracker: [{ label: 'weakness', shape: 'square', boxes: 2, extra: 3 }],
-        step: (): StepModule => import('@/components/steps/core-talents/HuntersMarkStep.vue'),
-        defaults: (): D.HuntersMarkData => ({ traps: ['', ''] }),
-        summarize: S.summarizeHuntersMark
+        step: (): StepModule => import('@/components/steps/core-talents/QuarryStep.vue'),
+        defaults: (): D.QuarryData => ({ traps: ['', ''] }),
+        summarize: S.summarizeQuarry
     },
     expertise: {
         path: Path.ROGUE,
@@ -170,11 +170,11 @@ export const CORE_TALENTS = {
         tracker: [{ label: 'power-points', shape: 'square', boxes: 8, extra: 6, perRow: 4 }],
         step: (): StepModule => import('@/components/steps/core-talents/AwakenedMindStep.vue')
     },
-    ingenuity: {
+    infusion: {
         path: Path.ARTIFICER,
         core: true,
         tracker: [PUSH],
-        step: (): StepModule => import('@/components/steps/core-talents/IngenuityStep.vue'),
-        defaults: (): D.IngenuityData => ({ babble: '', babbleCrucibles: { prefix: '', suffix: '' } })
+        step: (): StepModule => import('@/components/steps/core-talents/InfusionStep.vue'),
+        defaults: (): D.InfusionData => ({ babble: '', babbleCrucibles: { prefix: '', suffix: '' } })
     }
 } satisfies Record<string, TalentSpec>;

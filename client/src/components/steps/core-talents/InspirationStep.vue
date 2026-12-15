@@ -3,67 +3,67 @@
         <ReferenceCard :page="54" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
-                <h3>◈ {{ t(`Step.Bardsong.title`) }}</h3>
-                <p v-html="t(`Step.Bardsong.description`)"></p>
+                <h3>◈ {{ t(`Step.Inspiration.title`) }}</h3>
+                <p v-html="t(`Step.Inspiration.description`)"></p>
                 <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
-                        >: {{ t('Step.Bardsong.growth') }}
+                        >: {{ t('Step.Inspiration.growth') }}
                     </p>
                 </Card>
             </div>
         </ReferenceCard>
         <Card class="song-composition">
-            <p v-html="t('Step.Bardsong.instructions')"></p>
+            <p v-html="t('Step.Inspiration.instructions')"></p>
             <TableGroup>
-                <TableCard :title="t('Step.Bardsong.Style.name')" :items="bardsongData.style">
+                <TableCard :title="t('Step.Inspiration.Style.name')" :items="bardsongData.style">
                     <template #item="{ item }">
-                        <span class="ellipsis text-center">{{ t(`Step.Bardsong.Style.${item}`) }}</span>
+                        <span class="ellipsis text-center">{{ t(`Step.Inspiration.Style.${item}`) }}</span>
                     </template>
                 </TableCard>
-                <TableCard :title="t('Step.Bardsong.Tune.name')" :items="bardsongData.tune">
+                <TableCard :title="t('Step.Inspiration.Tune.name')" :items="bardsongData.tune">
                     <template #item="{ item }">
-                        <span class="ellipsis text-center">{{ t(`Step.Bardsong.Tune.${item}`) }}</span>
+                        <span class="ellipsis text-center">{{ t(`Step.Inspiration.Tune.${item}`) }}</span>
                     </template>
                 </TableCard>
-                <TableCard :title="t('Step.Bardsong.Impact.name')" :items="bardsongData.impact">
+                <TableCard :title="t('Step.Inspiration.Impact.name')" :items="bardsongData.impact">
                     <template #item="{ item }">
-                        <span class="ellipsis text-center">{{ t(`Step.Bardsong.Impact.${item}`) }}</span>
+                        <span class="ellipsis text-center">{{ t(`Step.Inspiration.Impact.${item}`) }}</span>
                     </template>
                 </TableCard>
             </TableGroup>
-            <p class="song-examples" v-html="t('Step.Bardsong.examples')"></p>
+            <p class="song-examples" v-html="t('Step.Inspiration.examples')"></p>
         </Card>
         <Card>
-            <p v-html="t('Step.Bardsong.Bardic-instrument.instructions')"></p>
+            <p v-html="t('Step.Inspiration.Bardic-instrument.instructions')"></p>
             <TableGroup>
                 <TableCard
                     v-for="(category, categoryKey) in bardicInstrumentsData"
                     :key="categoryKey"
-                    :title="t(`Step.Bardsong.Bardic-instrument.${categoryKey}`)"
+                    :title="t(`Step.Inspiration.Bardic-instrument.${categoryKey}`)"
                     :items="category"
                 >
                     <template #item="{ item }">
                         <span
                             class="ellipsis text-center instrument-item"
                             @click="
-                                adventurer.talentsData[Step.BARDSONG].bardicInstrument = t(
-                                    `Step.Bardsong.Bardic-instrument.${item}`
+                                adventurer.talentsData[Step.INSPIRATION].bardicInstrument = t(
+                                    `Step.Inspiration.Bardic-instrument.${item}`
                                 )
                             "
                         >
-                            {{ t(`Step.Bardsong.Bardic-instrument.${item}`) }}
+                            {{ t(`Step.Inspiration.Bardic-instrument.${item}`) }}
                         </span>
                     </template>
                 </TableCard>
             </TableGroup>
             <InputGroup
-                v-model="adventurer.talentsData[Step.BARDSONG].bardicInstrument"
+                v-model="adventurer.talentsData[Step.INSPIRATION].bardicInstrument"
                 class="bardic-instrument-input"
-                :placeholder="t('Step.Bardsong.Bardic-instrument.placeholder')"
+                :placeholder="t('Step.Inspiration.Bardic-instrument.placeholder')"
             >
                 <i class="fas fa-music"></i>
-                <span>{{ t('Step.Bardsong.Bardic-instrument.label') }}</span>
+                <span>{{ t('Step.Inspiration.Bardic-instrument.label') }}</span>
             </InputGroup>
         </Card>
     </StepFrame>
@@ -78,7 +78,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => AdventurerWithTalent<'bardsong'>,
+        type: Object as () => AdventurerWithTalent<'inspiration'>,
         required: true
     }
 });

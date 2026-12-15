@@ -42,7 +42,7 @@ describe('v0 -> v1 migration', () => {
 
     it('fills the core talent of the path even if it is not listed', () => {
         const migrated = migrate({ ...bard, talents: [], talentsData: {} });
-        expect(migrated.talentsData.bardsong).toEqual({ bardicInstrument: '' });
+        expect(migrated.talentsData.inspiration).toEqual({ bardicInstrument: '' });
     });
 
     it('drops core talents from talents but keeps their talentsData', () => {
@@ -71,7 +71,7 @@ describe('v1 -> v2 migration', () => {
 
     it('keeps a chosen followers value over a stale followerSize', () => {
         const migrated = migrate(v1(pact({ name: 'X', followers: 'many', followerSize: 'some' })));
-        expect(migrated.schemaVersion).toBe(2);
+        expect(migrated.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
         expect(migrated.talentsData.pact?.patron).toEqual({ name: 'X', followers: 'many' });
     });
 
@@ -106,18 +106,18 @@ describe('v1 -> v2 migration', () => {
         expect(() => migrate(odd)).not.toThrow();
     });
 
-    it('takes a v0 save all the way to v2', () => {
+    it('takes a v0 save all the way to the current version', () => {
         const v0 = { ...structuredClone(partial), talentsData: { pact: { patron: { followerSize: 'many' } } } };
         const migrated = migrate({ ...v0, talents: [], path: 'warlock' });
-        expect(migrated.schemaVersion).toBe(2);
+        expect(migrated.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
         expect(migrated.talentsData.pact?.patron.followers).toBe('many');
         expect('followerSize' in (migrated.talentsData.pact?.patron ?? {})).toBe(false);
     });
 
-    it('passes a v2 save through unchanged', () => {
-        const v2 = JSON.parse(JSON.stringify(migrate(wizard)));
-        expect(migrate(v2)).toEqual(v2);
-        expect(validate(v2)).toEqual({ ok: true });
+    it('passes a current save through unchanged', () => {
+        const current = JSON.parse(JSON.stringify(migrate(wizard)));
+        expect(migrate(current)).toEqual(current);
+        expect(validate(current)).toEqual({ ok: true });
     });
 });
 

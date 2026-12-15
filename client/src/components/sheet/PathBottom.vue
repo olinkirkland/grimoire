@@ -26,11 +26,11 @@
             </thead>
             <tbody>
                 <tr v-for="(style, i) in bardsong.style" :key="style">
-                    <td>{{ t(`Step.Bardsong.Style.${style}`) }}</td>
+                    <td>{{ t(`Step.Inspiration.Style.${style}`) }}</td>
                     <td></td>
-                    <td>{{ t(`Step.Bardsong.Tune.${bardsong.tune[i]}`) }}</td>
+                    <td>{{ t(`Step.Inspiration.Tune.${bardsong.tune[i]}`) }}</td>
                     <td></td>
-                    <td>{{ t(`Step.Bardsong.Impact.${bardsong.impact[i]}`) }}</td>
+                    <td>{{ t(`Step.Inspiration.Impact.${bardsong.impact[i]}`) }}</td>
                 </tr>
             </tbody>
         </table>

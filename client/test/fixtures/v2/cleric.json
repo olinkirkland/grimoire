@@ -1,0 +1,93 @@
+{
+    "schemaVersion": 2,
+    "id": "60000003-0000-4000-8000-000000000003",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#3d5a2a",
+        "font": "Open Sans"
+    },
+    "name": "V2 Cleric",
+    "playerName": "Tam",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "cleric",
+    "talents": ["blessed", "devout", "healer", "iron-will", "rings-false", "sermons", "shepherd"],
+    "talentsData": {
+        "channel-divinity": {
+            "god": {
+                "name": "",
+                "epithet": ""
+            },
+            "holySymbol": "",
+            "domains": [
+                {
+                    "name": "",
+                    "description": "",
+                    "tenets": "",
+                    "magic": ""
+                },
+                {
+                    "name": "",
+                    "description": "",
+                    "tenets": "",
+                    "magic": ""
+                },
+                {
+                    "name": "",
+                    "description": "",
+                    "tenets": "",
+                    "magic": ""
+                }
+            ]
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 3,
+        "wits": 2,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

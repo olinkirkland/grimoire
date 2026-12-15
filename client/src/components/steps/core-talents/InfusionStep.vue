@@ -3,24 +3,24 @@
         <ReferenceCard :page="146" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
-                <h3>◈ {{ t(`Step.Ingenuity.title`) }}</h3>
-                <p v-html="t(`Step.Ingenuity.description`)"></p>
+                <h3>◈ {{ t(`Step.Infusion.title`) }}</h3>
+                <p v-html="t(`Step.Infusion.description`)"></p>
                 <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong>
-                        : {{ t('Step.Ingenuity.growth') }}
+                        : {{ t('Step.Infusion.growth') }}
                     </p>
                 </Card>
             </div>
         </ReferenceCard>
         <Card class="arcana">TODO: ARCANA</Card>
         <Card class="making-up-gadgets">
-            <p v-html="t('Step.Ingenuity.Making-up-gadgets.instructions')"></p>
+            <p v-html="t('Step.Infusion.Making-up-gadgets.instructions')"></p>
             <InputGroup
-                v-model="adventurer.talentsData.ingenuity.babble"
-                :placeholder="t('Step.Ingenuity.Making-up-gadgets.placeholder')"
+                v-model="adventurer.talentsData.infusion.babble"
+                :placeholder="t('Step.Infusion.Making-up-gadgets.placeholder')"
             >
-                <span>{{ t('Step.Ingenuity.Making-up-gadgets.label') }}</span>
+                <span>{{ t('Step.Infusion.Making-up-gadgets.label') }}</span>
                 <template #append>
                     <Button @click="generateGadgetDescription">
                         <i class="fas fa-magic"></i>
@@ -29,75 +29,75 @@
             </InputGroup>
             <p
                 class="text-center"
-                v-html="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.template-instructions')"
+                v-html="t('Step.Infusion.Making-up-gadgets.Gadget-description.template-instructions')"
             ></p>
             <div class="crucibles w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <CrucibleCard
                     ref="prefixesCrucible"
-                    :title="t('Step.Ingenuity.Making-up-gadgets.Babble-crucibles.prefixes')"
+                    :title="t('Step.Infusion.Making-up-gadgets.Babble-crucibles.prefixes')"
                     :items="prefixesData"
                     :label-function="
-                        (item: string) => t(`Step.Ingenuity.Making-up-gadgets.Babble-crucibles.Prefixes.${item}`) + '-'
+                        (item: string) => t(`Step.Infusion.Making-up-gadgets.Babble-crucibles.Prefixes.${item}`) + '-'
                     "
-                    v-model="adventurer.talentsData.ingenuity.babbleCrucibles.prefix"
+                    v-model="adventurer.talentsData.infusion.babbleCrucibles.prefix"
                 ></CrucibleCard>
                 <CrucibleCard
                     ref="suffixesCrucible"
-                    :title="t('Step.Ingenuity.Making-up-gadgets.Babble-crucibles.suffixes')"
+                    :title="t('Step.Infusion.Making-up-gadgets.Babble-crucibles.suffixes')"
                     :items="suffixesData"
                     :label-function="
-                        (item: string) => '-' + t(`Step.Ingenuity.Making-up-gadgets.Babble-crucibles.Suffixes.${item}`)
+                        (item: string) => '-' + t(`Step.Infusion.Making-up-gadgets.Babble-crucibles.Suffixes.${item}`)
                     "
-                    v-model="adventurer.talentsData.ingenuity.babbleCrucibles.suffix"
+                    v-model="adventurer.talentsData.infusion.babbleCrucibles.suffix"
                 ></CrucibleCard>
             </div>
             <TableGroup>
                 <!-- Material -->
                 <TableCard
-                    :title="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.material')"
+                    :title="t('Step.Infusion.Making-up-gadgets.Gadget-description.material')"
                     :items="gadgetData.material"
                 >
                     <template #item="{ item }">
                         <span class="ellipsis text-center">{{
-                            t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Material.${item}`)
+                            t(`Step.Infusion.Making-up-gadgets.Gadget-description.Material.${item}`)
                         }}</span>
                     </template>
                 </TableCard>
                 <!-- Power -->
                 <TableCard
-                    :title="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.power')"
+                    :title="t('Step.Infusion.Making-up-gadgets.Gadget-description.power')"
                     :items="gadgetData.power"
                 >
                     <template #item="{ item }">
                         <span class="ellipsis text-center">{{
-                            t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Power.${item}`)
+                            t(`Step.Infusion.Making-up-gadgets.Gadget-description.Power.${item}`)
                         }}</span>
                     </template>
                 </TableCard>
                 <!-- Action -->
                 <TableCard
-                    :title="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.action')"
+                    :title="t('Step.Infusion.Making-up-gadgets.Gadget-description.action')"
                     :items="gadgetData.action"
                 >
                     <template #item="{ item }">
                         <span class="ellipsis text-center">{{
-                            t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Action.${item}`)
+                            t(`Step.Infusion.Making-up-gadgets.Gadget-description.Action.${item}`)
                         }}</span>
                     </template>
                 </TableCard>
                 <!-- Flaw -->
                 <TableCard
-                    :title="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.flaw')"
+                    :title="t('Step.Infusion.Making-up-gadgets.Gadget-description.flaw')"
                     :items="gadgetData.flaw"
                 >
                     <template #item="{ item }">
                         <span class="ellipsis text-center">{{
-                            t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Flaw.${item}`)
+                            t(`Step.Infusion.Making-up-gadgets.Gadget-description.Flaw.${item}`)
                         }}</span>
                     </template>
                 </TableCard>
             </TableGroup>
-            <p class="gadget-examples" v-html="t('Step.Ingenuity.Making-up-gadgets.Gadget-description.examples')"></p>
+            <p class="gadget-examples" v-html="t('Step.Infusion.Making-up-gadgets.Gadget-description.examples')"></p>
         </Card>
     </StepFrame>
 </template>
@@ -112,21 +112,21 @@ import gadgetData from '@/assets/data/gadget.json';
 import { capitalizeFirstLetter } from '@/utils/string-util';
 const props = defineProps({
     adventurer: {
-        type: Object as () => AdventurerWithTalent<'ingenuity'>,
+        type: Object as () => AdventurerWithTalent<'infusion'>,
         required: true
     }
 });
 
 function generateGadgetDescription() {
     // Randomize the prefix and suffix from the adventurer's talents data
-    const prefix = (props.adventurer.talentsData.ingenuity.babbleCrucibles.prefix =
+    const prefix = (props.adventurer.talentsData.infusion.babbleCrucibles.prefix =
         prefixesData[Math.floor(Math.random() * prefixesData.length)]);
-    const suffix = (props.adventurer.talentsData.ingenuity.babbleCrucibles.suffix =
+    const suffix = (props.adventurer.talentsData.infusion.babbleCrucibles.suffix =
         suffixesData[Math.floor(Math.random() * suffixesData.length)]);
 
     const gadgetName = capitalizeFirstLetter(
-        t(`Step.Ingenuity.Making-up-gadgets.Babble-crucibles.Prefixes.${prefix}`) +
-            t(`Step.Ingenuity.Making-up-gadgets.Babble-crucibles.Suffixes.${suffix}`)
+        t(`Step.Infusion.Making-up-gadgets.Babble-crucibles.Prefixes.${prefix}`) +
+            t(`Step.Infusion.Making-up-gadgets.Babble-crucibles.Suffixes.${suffix}`)
     );
 
     const material = gadgetData.material[Math.floor(Math.random() * gadgetData.material.length)];
@@ -134,12 +134,12 @@ function generateGadgetDescription() {
     const action = gadgetData.action[Math.floor(Math.random() * gadgetData.action.length)];
     const flaw = gadgetData.flaw[Math.floor(Math.random() * gadgetData.flaw.length)];
 
-    props.adventurer.talentsData.ingenuity.babble = t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.template`, {
+    props.adventurer.talentsData.infusion.babble = t(`Step.Infusion.Making-up-gadgets.Gadget-description.template`, {
         name: gadgetName,
-        material: t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Material.${material}`),
-        power: t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Power.${power}`),
-        action: t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Action.${action}`),
-        flaw: t(`Step.Ingenuity.Making-up-gadgets.Gadget-description.Flaw.${flaw}`)
+        material: t(`Step.Infusion.Making-up-gadgets.Gadget-description.Material.${material}`),
+        power: t(`Step.Infusion.Making-up-gadgets.Gadget-description.Power.${power}`),
+        action: t(`Step.Infusion.Making-up-gadgets.Gadget-description.Action.${action}`),
+        flaw: t(`Step.Infusion.Making-up-gadgets.Gadget-description.Flaw.${flaw}`)
     });
 }
 </script>

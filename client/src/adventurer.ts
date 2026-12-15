@@ -1,7 +1,7 @@
 import type { DataTalentId, TalentDataMap, TalentsData } from '@/talents';
 import { v4 as uuid } from 'uuid';
 
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;
 
 export type Background = {
     name: string;
