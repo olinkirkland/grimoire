@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #35 -->
+<!-- Next available ID: #36 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -35,6 +35,12 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 - [x] #32 **Retire the global .flex, .center and .page helpers** (M) — `client/src/assets/scss/styles.scss` and every component using `flex`, `center` or `page` classes (incl. `ui/Card.vue`). _After #28; run alone (touches many components)._
   - Replace those helper classes with Tailwind utilities (per the AGENTS.md rules), delete the helpers, and remove all important-suffix utilities (`items-center!`, `gap-0!`, …) added in #23. Move page-level gap/align/justify left in SCSS by #25 to utilities.
   - Done: no `.flex`/`.center`/`.page` helper and no `!` utility left; before/after screenshots of every page and step show only sub-pixel changes.
+
+- [~] #35 **Badge ribbon style** (S) — `client/src/assets/scss/styles.scss` (the global `h5` badge rule), plus a new SVG asset under `client/src/assets/` if used. _(in progress: `feat/badge-ribbon`)_
+  - All 23 badges (`<h5>` inside i18n instruction strings: Advice, Optional, Name Generator, Example) get a ribbon background like `references/graphics/badge.png`: a horizontal band with a V notch cut into **both** ends.
+  - The shape is SVG-based (e.g. SVG `mask-image` over `background-color`), so its colour is one CSS variable (default: today's `--surface-alt`); the notches keep their shape at any label width (no stretching).
+  - Text stays centred and clear of the notches; height and baseline offset next to the following text stay as now. Leave `ui/Badge.vue` (unused) and `components/sheet/` alone; no translation changes.
+  - Done: before/after screenshots of the 4 badge kinds at desktop and mobile; verify passes.
 
 ## P2 — Tooling & server
 
