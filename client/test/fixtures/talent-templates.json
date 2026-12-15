@@ -1,5 +1,5 @@
 {
-    "according-to-plan": null,
+    "mastermind": null,
     "aegis": null,
     "alchemist": {
         "spellCrucibles": {
@@ -21,7 +21,7 @@
         "tricks": [],
         "flaws": []
     },
-    "arcane-specialty": {
+    "specialty-school": {
         "magicSchool": ""
     },
     "arcane-training": {
@@ -36,10 +36,10 @@
         },
         "theorems": []
     },
-    "arcanist": null,
+    "archivist": null,
     "arcs": null,
     "authority": null,
-    "automatons": null,
+    "animate-objects": null,
     "awaken": null,
     "awakened-mind": null,
     "background": null,
@@ -51,7 +51,7 @@
             ""
         ]
     },
-    "bardsong": {
+    "inspiration": {
         "bardicInstrument": ""
     },
     "blessed": null,
@@ -106,7 +106,7 @@
             "weapons": ""
         }
     },
-    "disturbed-mind": null,
+    "tumultuous-mind": null,
     "divine-blessing": {
         "god": {
             "name": "",
@@ -120,7 +120,7 @@
             "magic": ""
         }
     },
-    "double-barreled-blunderbuss": null,
+    "wandslinger": null,
     "dynamic-entrance": null,
     "eldritch-affinity": {
         "magicPaths": [],
@@ -129,7 +129,7 @@
     "eldritch-growth": {
         "name": ""
     },
-    "eldritch-weaponry": null,
+    "magus": null,
     "expertise": {
         "skillset": "",
         "guildTraits": [],
@@ -168,14 +168,14 @@
     },
     "heritage": null,
     "hex": null,
-    "hunters-mark": {
+    "quarry": {
         "traps": [
             "",
             ""
         ]
     },
     "influence": null,
-    "ingenuity": {
+    "infusion": {
         "babble": "",
         "babbleCrucibles": {
             "prefix": "",
@@ -203,7 +203,7 @@
     "mighty": null,
     "mind-over-matter": null,
     "mind-seed": null,
-    "mind-thief": null,
+    "mind-blast": null,
     "oathsworn": {
         "builder": "",
         "tenets": [
@@ -272,7 +272,7 @@
     "relentless": null,
     "review": null,
     "rings-false": null,
-    "ritualist": null,
+    "blood-rituals": null,
     "scout-ahead": null,
     "seasoned-hunter": null,
     "sermons": null,
@@ -301,7 +301,7 @@
     "spelleater": null,
     "stats": null,
     "steamhammer": null,
-    "subtle-casting": null,
+    "metamagic": null,
     "swift-recovery": null,
     "swiftwing": null,
     "tactician": null,
@@ -319,10 +319,9 @@
             ""
         ]
     },
-    "tumultuous-mind": null,
     "verdant-whispers": null,
     "visions": null,
-    "warsongs": {
+    "warcry": {
         "songs": [
             "",
             "",

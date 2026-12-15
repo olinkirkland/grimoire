@@ -13,8 +13,8 @@ export function summarizeBardicLore(data: D.BardicLoreData): string[] {
     return data.wises.length > 0 ? [t('Step.Bardic-lore.Painter.wises', { wises: joinStrings(data.wises) })] : [];
 }
 
-export function summarizeWarsongs(data: D.WarsongsData): string[] {
-    return [t('Step.Warsongs.Painter.warsongs', { warsongs: joinStrings(data.songs) })];
+export function summarizeWarcry(data: D.WarcryData): string[] {
+    return [t('Step.Warcry.Painter.warsongs', { warsongs: joinStrings(data.songs) })];
 }
 
 export function summarizeTrueShape(data: D.TrueShapeData): string[] {
@@ -88,8 +88,8 @@ export function summarizeOtherworldlyForm(data: D.OtherworldlyFormData, adventur
     return [t(`Step.Otherworldly-form.Painter.otherworldly-form`, { effects: joinStrings(data.effects) })];
 }
 
-export function summarizeArcaneSpecialty(data: D.ArcaneSpecialtyData): string[] {
-    return [t(`Step.Arcane-specialty.Painter.arcane-specialty`, { magicSchool: magicSchoolLabel(data.magicSchool) })];
+export function summarizeSpecialtySchool(data: D.SpecialtySchoolData): string[] {
+    return [t(`Step.Specialty-school.Painter.arcane-specialty`, { magicSchool: magicSchoolLabel(data.magicSchool) })];
 }
 
 export function summarizeAlchemist(data: D.AlchemistData): string[] {

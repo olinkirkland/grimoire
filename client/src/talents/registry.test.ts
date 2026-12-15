@@ -106,7 +106,7 @@ describe('step definitions', () => {
     const coreSteps = Object.keys(CORE_TALENTS);
     const talentSteps = [
         'bardic-lore',
-        'warsongs',
+        'warcry',
         'herbalism',
         'primordial-forces',
         'animal-companion',
@@ -120,7 +120,7 @@ describe('step definitions', () => {
         'wisps',
         'otherworldly-form',
         'alchemist',
-        'arcane-specialty',
+        'specialty-school',
         'familiar',
         'mastered-theorem'
     ];
@@ -156,18 +156,18 @@ describe('talent trackers', () => {
             })
         );
         expect(trackers).toEqual({
-            bardsong: ['bardsongs:square:3+2', 'melodies:square:3+2'],
+            inspiration: ['bardsongs:square:3+2', 'melodies:square:3+2'],
             frenzy: ['frenzy:square:1+2'],
             'channel-divinity': ['major:square:1:pool', 'minor:square:1:pool', 'minor:square:1:pool'],
             'wild-shape': ['wild-shape:square:1:pool'],
             discipline: ['flow:square:4+3', 'interrupt:square:1', 'interrupt:square:0+1', 'interrupt:square:0+1'],
             oathsworn: ['smite:diamond:3+3'],
-            'hunters-mark': ['weakness:square:2+3'],
+            quarry: ['weakness:square:2+3'],
             expertise: ['contingency:square:1:pool'],
             pact: ['patience:square:1:pool', 'gifts:square:2:pool'],
             spellcraft: ['spells:square:4+3', 'potent-spells:square:2+3'],
             'awakened-mind': ['power-points:square:8+6'],
-            ingenuity: ['push:square:1'],
+            infusion: ['push:square:1'],
             'bardic-lore': ['story:circle:1'],
             'forked-tongue': ['push:square:1'],
             influence: ['influence:square:2'],
@@ -175,7 +175,7 @@ describe('talent trackers', () => {
             fearsome: ['push:square:1'],
             'flesh-wounds': ['wounds:square:5'],
             mighty: ['push:square:1'],
-            warsongs: ['warsongs:square:2'],
+            warcry: ['warsongs:square:2'],
             blessed: ['used:square:1'],
             'iron-will': ['iron-will:square:1:pool'],
             sermons: ['push:square:1', 'ritual:square:1'],
@@ -203,14 +203,14 @@ describe('talent trackers', () => {
             'scout-ahead': ['story:circle:1'],
             'seasoned-hunter': ['look-out:square:1'],
             sharpshooter: ['push:square:1'],
-            'according-to-plan': ['story:circle:1'],
+            mastermind: ['story:circle:1'],
             lurker: ['push:square:1'],
             opportunist: ['push:square:1'],
             poisoner: ['poisons:square:1:pool'],
             weasel: ['push:square:1'],
             spelleater: ['spelleater:square:1:pool', 'essence:square:2'],
             wisps: ['sacrificed:square:2'],
-            'eldritch-weaponry': ['push:square:1'],
+            magus: ['push:square:1'],
             'knowing-gaze': ['push:square:1'],
             wayfarer: ['push:square:1'],
             alchemist: ['potions:square:1:pool'],
@@ -218,7 +218,7 @@ describe('talent trackers', () => {
             'mastered-theorem': ['potent:square:1'],
             'prepared-spell': ['story:circle:1'],
             anchorshot: ['anchor:square:1:pool'],
-            'double-barreled-blunderbuss': [
+            wandslinger: [
                 'blast-core:square:1',
                 'drill-shot:square:1',
                 'inferno-shot:square:1',
@@ -229,7 +229,7 @@ describe('talent trackers', () => {
             grenades: ['grenades:square:1:pool'],
             steamhammer: ['steam:square:1:pool'],
             swiftwing: ['wing:square:1:pool'],
-            'disturbed-mind': ['vex:square:1'],
+            'tumultuous-mind': ['vex:square:1'],
             'mind-seed': ['interrupt:square:1'],
             reader: ['story:circle:1']
         });

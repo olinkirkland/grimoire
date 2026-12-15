@@ -3,37 +3,37 @@
         <ReferenceCard :page="68" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
-                <h3>◈ {{ t(`Step.Hunters-mark.title`) }}</h3>
-                <p v-html="t(`Step.Hunters-mark.description`)"></p>
+                <h3>◈ {{ t(`Step.Quarry.title`) }}</h3>
+                <p v-html="t(`Step.Quarry.description`)"></p>
                 <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
-                        >: {{ t('Step.Hunters-mark.growth') }}
+                        >: {{ t('Step.Quarry.growth') }}
                     </p>
                 </Card>
             </div>
         </ReferenceCard>
         <Card class="favorite-traps">
-            <p v-html="t('Step.Hunters-mark.Traps.instructions')"></p>
+            <p v-html="t('Step.Quarry.Traps.instructions')"></p>
             <div class="favorite-traps-inputs grid grid-cols-2 gap-4 w-full max-md:grid-cols-1">
                 <InputGroup
-                    v-model="adventurer.talentsData[Step.HUNTERS_MARK].traps[0]"
-                    :placeholder="t('Step.Hunters-mark.Traps.placeholder-1')"
+                    v-model="adventurer.talentsData[Step.QUARRY].traps[0]"
+                    :placeholder="t('Step.Quarry.Traps.placeholder-1')"
                 >
-                    {{ t('Step.Hunters-mark.Traps.label') }} #1
+                    {{ t('Step.Quarry.Traps.label') }} #1
                     <template #append>
-                        <Button @click="adventurer.talentsData[Step.HUNTERS_MARK].traps[0] = generateRandomTrap()">
+                        <Button @click="adventurer.talentsData[Step.QUARRY].traps[0] = generateRandomTrap()">
                             <i class="fas fa-magic"></i>
                         </Button>
                     </template>
                 </InputGroup>
                 <InputGroup
-                    v-model="adventurer.talentsData[Step.HUNTERS_MARK].traps[1]"
-                    :placeholder="t('Step.Hunters-mark.Traps.placeholder-2')"
+                    v-model="adventurer.talentsData[Step.QUARRY].traps[1]"
+                    :placeholder="t('Step.Quarry.Traps.placeholder-2')"
                 >
-                    {{ t('Step.Hunters-mark.Traps.label') }} #2
+                    {{ t('Step.Quarry.Traps.label') }} #2
                     <template #append>
-                        <Button @click="adventurer.talentsData[Step.HUNTERS_MARK].traps[1] = generateRandomTrap()">
+                        <Button @click="adventurer.talentsData[Step.QUARRY].traps[1] = generateRandomTrap()">
                             <i class="fas fa-magic"></i>
                         </Button>
                     </template>
@@ -41,7 +41,7 @@
             </div>
         </Card>
         <Card class="signs-of-weakness">
-            <p v-html="t('Step.Hunters-mark.Signs-of-weakness.instructions')"></p>
+            <p v-html="t('Step.Quarry.Signs-of-weakness.instructions')"></p>
         </Card>
     </StepFrame>
 </template>
@@ -54,7 +54,7 @@ import { Step } from '@/step';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => AdventurerWithTalent<'hunters-mark'>,
+        type: Object as () => AdventurerWithTalent<'quarry'>,
         required: true
     }
 });
@@ -77,9 +77,9 @@ function generateRandomTrap() {
         }
     });
 
-    return t('Step.Hunters-mark.Traps.template', {
-        effect: t(`Step.Hunters-mark.Traps.Effects.${effect}`),
-        trigger: t(`Step.Hunters-mark.Traps.Triggers.${trigger}`)
+    return t('Step.Quarry.Traps.template', {
+        effect: t(`Step.Quarry.Traps.Effects.${effect}`),
+        trigger: t(`Step.Quarry.Traps.Triggers.${trigger}`)
     });
 }
 </script>

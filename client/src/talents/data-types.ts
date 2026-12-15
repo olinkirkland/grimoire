@@ -46,7 +46,7 @@ export interface CustomData {
     growth: string;
 }
 
-export interface BardsongData {
+export interface InspirationData {
     bardicInstrument: string;
 }
 
@@ -89,7 +89,7 @@ export interface OathswornData {
     tenets: string[];
 }
 
-export interface HuntersMarkData {
+export interface QuarryData {
     traps: string[];
 }
 
@@ -126,7 +126,7 @@ export interface PactData {
 
 export type SpellcraftData = TheoremBuilderData;
 
-export interface IngenuityData {
+export interface InfusionData {
     babble: string;
     babbleCrucibles: Crucibles;
 }
@@ -141,7 +141,7 @@ export interface JackOfAllTradesData {
     'modify-stats': number; // Extra stat points; key is `Modify.STATS`
 }
 
-export interface WarsongsData {
+export interface WarcryData {
     songs: string[];
 }
 
@@ -214,7 +214,7 @@ export interface OtherworldlyFormData {
 
 export type AlchemistData = TheoremBuilderData;
 
-export interface ArcaneSpecialtyData {
+export interface SpecialtySchoolData {
     magicSchool: string;
 }
 

@@ -1,0 +1,82 @@
+{
+    "schemaVersion": 2,
+    "id": "60000012-0000-4000-8000-000000000012",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#3d5a2a",
+        "font": "Open Sans"
+    },
+    "name": "V2 Warlock",
+    "playerName": "Tam",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "River folk",
+        "wises": ["Boats", "Weather", "Fish markets"]
+    },
+    "background": {
+        "name": "Wanderer",
+        "wises": ["Roads", "Inns", "Rumors"]
+    },
+    "traits": ["curious", "brave"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "thrills"],
+    "notDesires": ["power"],
+    "features": ["scarred knuckles", "bright eyes", "a low hum"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "warlock",
+    "talents": ["eldritch-weaponry", "hex", "knowing-gaze", "otherworldly-form", "ritualist", "visions", "wayfarer"],
+    "talentsData": {
+        "pact": {
+            "patron": {
+                "name": "",
+                "communication": "",
+                "followers": "some",
+                "details": "",
+                "color": "",
+                "patronCrucibles": {
+                    "nature": "",
+                    "desires": ""
+                }
+            }
+        },
+        "otherworldly-form": {
+            "effects": []
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 3,
+        "wits": 2,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Find out who burned the old mill"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "curiosity",
+            "description": "Owes me a favour"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

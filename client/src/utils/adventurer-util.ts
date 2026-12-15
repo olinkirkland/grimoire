@@ -115,7 +115,7 @@ export function generateMarkovName(names: string[]): string | null {
 
 /**
  * Return a fresh copy of a talent's default data, if it stores any.
- * @param key - The talent id (e.g., bardsong, frenzy)
+ * @param key - The talent id (e.g., inspiration, frenzy)
  * @returns The default data, or null for talents without data and unknown ids.
  */
 export function getTalentTemplate<K extends DataTalentId>(key: K): TalentDataMap[K];

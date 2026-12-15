@@ -168,7 +168,7 @@
             "title": "Animal Companion",
             "tricks": "Trick"
         },
-        "Arcane-specialty": {
+        "Specialty-school": {
             "Magic-school": { "label": "Magic School", "placeholder": "e.g., Abjuration, Enchantment, Illusion" },
             "Painter": {
                 "arcane-specialty": "All your spells can also be cast with {magicSchool} (Arcane Specialty)."
@@ -342,7 +342,7 @@
             },
             "title": "Bardic Lore"
         },
-        "Bardsong": {
+        "Inspiration": {
             "Bardic-instrument": {
                 "bagpipes": "Bagpipes",
                 "bongos": "Bongos",
@@ -1111,7 +1111,7 @@
             "placeholder": "e.g., Elves of Boomtown, Cityfolk of the Serene Kingdom, Vagrants of the Burning Barrens",
             "title": "Heritage"
         },
-        "Hunters-mark": {
+        "Quarry": {
             "Painter": { "traps": "Favorite traps: {traps}" },
             "Signs-of-weakness": {
                 "instructions": "<h5>Advice</h5> <strong>Tell-tale Signs of Weakness</strong>: When you use your hunter's mark, detail a weakness, how you notice it, and how you can exploit it. This increases your ranger's competency and adds a level of detail to the hunt.<ul><li><strong>Fire Sensitivity</strong>: Flinches near flames, avoids heat, dry or cracked skin.</li><li><strong>Bright Light Weakness</strong>: Cloudy eyes, avoids light, panics near flashes.</li><li><strong>Vulnerable Anatomy</strong>: Exposed weak points, awkward movement, protects soft areas.</li><li><strong>Poison Susceptibility</strong>: Sluggish breathing, avoids carrion, soft or delicate skin.</li><li><strong>Tunnel Vision</strong>: Fixates on a single target, oblivious to surroundings, struggles to adapt.</li><li><strong>Poor Mobility</strong>: Heavy tracks, slow movement, struggles on uneven terrain.</li><li><strong>Sound Sensitivity</strong>: Wince at noises, large twitching ears, avoids loud terrain.</li><li><strong>Slow-minded</strong>: Delayed reactions, struggles to recognize threats, easily tricked by decoys.</li><li><strong>Predictable Instincts</strong>: Easily baited or lured, reacts predictably to threats, overcommits.</li></ul>"
@@ -1146,7 +1146,7 @@
             "sheet": "Twice per session, you can declare a weakness in a non-humanoid creature. Describe and tag it with a <strong><em>2d Weakness</em></strong> pool. When anyone targets the weakness, roll the pool as bonus dice on their roll. <strong>Take spark</strong> when a Weakness die rolls a perfect (not the overall result). [Growth: 2 levels/+1 use per session]<br /><strong><em>Prowess</em></strong>: Take +1d at stealth, traversal, setting traps, and tracking.",
             "title": "Hunter's Mark"
         },
-        "Ingenuity": {
+        "Infusion": {
             "Making-up-gadgets": {
                 "Babble-crucibles": {
                     "Prefixes": {
@@ -2167,7 +2167,7 @@
             "title": "Stats"
         },
         "Talents": {
-            "According-to-plan": {
+            "Mastermind": {
                 "description": "You gain 1 story per session and can spend story to flashback to utilizing subterfuge in a way that's immediately relevant, like swiping some keys, paying off a guard, or preparing an escape route. Make a montage roll, taking +1d for Expertise. The GM always takes suspense in place of an impact move.",
                 "sheet": "You gain 1 story per session and can spend story to flashback to utilizing subterfuge in a way that’s immediately relevant, like swiping some keys, paying off a guard, or preparing an escape route. Make a montage roll, taking +1d for Expertise. The GM always takes suspense in place of an impact move.",
                 "name": "According to Plan"
@@ -2192,7 +2192,7 @@
                 "sheet": "You’re accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> and <strong><em>2 flaws</em></strong>. You roll 3d for its tricks and 1d otherwise. It has only two damage boxes, marked and hurt (for harm). It can always exit a scene when hurt.",
                 "name": "Animal Companion"
             },
-            "Arcane-specialty": {
+            "Specialty-school": {
                 "description": "Choose your specialty school. All of your spell theorems now have it plus another school. When casting, choose which school to use. On a critical with your specialty school, <strong>take spark</strong>.",
                 "sheet": "Choose your specialty school. All of your spell theorems now have it plus another school. When casting, choose which school to use. On a critical with your specialty school, <strong>take spark</strong>.",
                 "name": "Arcane Specialty"
@@ -2202,7 +2202,7 @@
                 "sheet": "You have spellcasting as the Spellcraft talent. You roll Wits and can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls.",
                 "name": "Arcane Training"
             },
-            "Arcanist": {
+            "Archivist": {
                 "description": "You take +1d when rolling an arcana's pool and ignore the first die that would be dropped. You also gain 3 <em>minor arcana</em> and 1 <em>major arcana</em> that you've either created or found.",
                 "sheet": "Take +1d when rolling an arcana’s pool and ignore the first die that would be dropped. You also gain <strong><em>3 minor arcana</em></strong> and <strong><em>1 major arcana</em></strong> that you’ve either created or found.",
                 "name": "Arcanist"
@@ -2212,7 +2212,7 @@
                 "sheet": "Your presence fills the air with authority. The GM judges an NPC’s response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>.",
                 "name": "Authority"
             },
-            "Automatons": {
+            "Animate-objects": {
                 "description": "You have three small helpers you created. Each has a different descriptor, an adjective that determines what tasks they can do. Each session, each has a <strong><em>2d power pool</em></strong> you roll to perform tasks. When assisting, they roll 1d of their pool. They can follow simple commands, without which they will simply search for you.",
                 "sheet": "You have three small helpers you created. Each session, each has a <strong><em>2d power pool</em></strong> you roll to perform tasks. When assisting, they roll 1d of their pool. [Read full book description.]",
                 "name": "Automatons"
@@ -2262,7 +2262,7 @@
                 "sheet": "Intelligent creatures recognize you as a person of deep honesty and only your most hated enemies would treat you with a lack of respect or doubt your word. This aura is upheld by your unwavering commitment—you must <strong>push yourself</strong> to act in bad faith <em>(no free activation)</em>.",
                 "name": "Devout"
             },
-            "Disturbed-mind": {
+            "Tumultuous-mind": {
                 "description": "Your presence is highly disturbing to others. The GM judges an NPC's response, or you can spend story to set it: <em>agitated—fractured—paranoid—repulsed</em>. Once per session when you would take vex, a nearby sentient creature—even an ally—must instead take a vex response.",
                 "sheet": "Your presence is highly disturbing. The GM judges an NPC’s response, or you can spend story to set it: <em>agitated—fractured—paranoid—repulsed</em>. Once per session when you would take vex, a nearby sentient creature must instead take a vex response.",
                 "name": "Disturbed Mind"
@@ -2272,7 +2272,7 @@
                 "sheet": "You have spellcasting as the Channel Divinity talent. Detail your god and choose 1 minor domain, a <strong><em>4d power pool</em></strong> <em>(per session)</em>. You can drop 1 and roll the pool to cast a potent spell.",
                 "name": "Divine Blessing"
             },
-            "Double-barreled-blunderbuss": {
+            "Wandslinger": {
                 "description": "You have a firearm that fires specialized, crafted ammo. You get one shot of each per session. When you shoot, choose the ammo: <em>blast core—drill shot—inferno shot—scatter shot—shrapnel burst—tangler shot</em>. Each shot has a secondary or <strong><em>collateral effect</em></strong> related to the type. You can fire two ammo types at the same time for a <strong><em>potent shot</em></strong>.",
                 "sheet": "You can fire each type of specialized ammo once per session. When you shoot, choose the ammo: <em>blast core—drill shot—inferno shot—scatter shot—shrapnel burst—tangler shot</em>. Each shot has a secondary or <strong><em>collateral effect</em></strong> related to the type. You can fire two ammo types at the same time for a <strong><em>potent shot</em></strong>.",
                 "name": "Double-barreled Blunderbuss"
@@ -2292,7 +2292,7 @@
                 "sheet": "The maelstrom of magic has twisted your body. You gain a permanent physical feature. In addition to its obvious benefits, it now serves as a touchstone.",
                 "name": "Eldritch Growth"
             },
-            "Eldritch-weaponry": {
+            "Magus": {
                 "description": "On a perfect when using <em>cantrip utility</em> as a weapon, you can <strong>push yourself</strong> to also inflict a spell-level effect with your patron's trappings as the touchstone. This effect can't deal more damage—the cantrip already covers that.",
                 "sheet": "On a perfect when using cantrip utility as a weapon, you can <strong>push yourself</strong> to also inflict a spell-level effect with your patron’s trappings as the touchstone. It can’t deal more damage.",
                 "name": "Eldritch Weaponry"
@@ -2452,7 +2452,7 @@
                 "sheet": "When you plant thoughts or alter memories in someone’s head, you can always choose to have them take effect exactly when you want them to. You can decide this at any time later. Once per session, you can use this for an <strong><em>interrupt</em></strong>.",
                 "name": "Mind Seed"
             },
-            "Mind-thief": {
+            "Mind-blast": {
                 "description": "On a critical on a bastion roll, refund the power points spent and gain 3 power points. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles.",
                 "sheet": "On a critical on a bastion roll, refund the power points spent and gain 3 power points. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles.",
                 "name": "Mind Thief"
@@ -2518,7 +2518,7 @@
                 "sheet": "You always know when someone is lying, though not necessarily the truth. You take +1d on a follow-up if you reveal you know they’re lying.",
                 "name": "Rings False"
             },
-            "Ritualist": {
+            "Blood-rituals": {
                 "description": "You take +1d when working towards overcoming a ritual's challenge and can replace any one of a ritual's anchors with yourself.",
                 "sheet": "Take +1d on a ritual’s rites and replace any one of its anchors with yourself.",
                 "name": "Ritualist"
@@ -2558,7 +2558,7 @@
                 "sheet": "Each session, you have a <strong><em>6d power pool</em></strong>. You can roll the pool to pull off <strong><em>potent feats of pulverizing force</em></strong>. You can also not expend its steam to use it as a normal warhammer",
                 "name": "Steamhammer"
             },
-            "Subtle-casting": {
+            "Metamagic": {
                 "description": "You can always cast spells subtly, able to conceal that you were the one that cast it. This doesn't defeat common sense, of course.",
                 "sheet": "You can always cast spells subtly, able to conceal that you were the one that cast it. This doesn’t defeat common sense, of course.",
                 "name": "Subtle Casting"
@@ -2603,11 +2603,6 @@
                 "sheet": "Choose 1 beast form. If it has no wild talents, you can shift into it without rolling wild shape, even at 0d. If it has wild talents, you drop 1d less than normal when you shift.",
                 "name": "True Shape"
             },
-            "Tumultuous-mind": {
-                "description": "You can spend 2 power points to gain potency on any Wits or Presence defense roll. Regardless of the roll, if the attacker is sentient, you can <strong><em>interrupt</em></strong> their next impact move.",
-                "sheet": "You can spend 2 power points to gain potency on any Wits or Presence defense roll. Regardless of the roll, if the attacker is sentient, you can <strong><em>interrupt</em></strong> their next impact move.",
-                "name": "Tumultuous Mind"
-            },
             "Verdant-whispers": {
                 "description": "You can commune with plants, their personalities as odd and unique as their forms. <strong><em>Roll Wits to decipher their messages</em></strong>, as they remember all but speak in ways truly hard to understand. You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance in places teeming with plant life.",
                 "sheet": "You can commune with plants. Roll Wits to decipher their messages, as they are truly hard to understand. You always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance in places teeming with plant life.",
@@ -2618,7 +2613,7 @@
                 "sheet": "You can roll Presence to ask your patron for forbidden knowledge. Ask the GM a specific question. The answer may be cryptic or twisted to suit your patron’s desires, but it will never be an outright lie. On a messy or grim, roll the Patience pool.",
                 "name": "Visions"
             },
-            "Warsongs": {
+            "Warcry": {
                 "description": "Each session, you can sing 2 bardsongs. Write down the composition of the only 3 songs you know.",
                 "sheet": "Each session, you can sing <strong>2 bardsongs</strong>. Write down the composition of the only 3 songs you know.",
                 "name": "Warsongs"
@@ -2703,7 +2698,7 @@
             },
             "title": "True Shape"
         },
-        "Warsongs": {
+        "Warcry": {
             "Painter": { "warsongs": "Warsongs: {warsongs}" },
             "placeholder-1": "e.g., Chaotic Chant of Fury",
             "placeholder-2": "e.g., Gentle Ballad of Calm",

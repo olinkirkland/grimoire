@@ -36,11 +36,11 @@
                 <em>{{ t('Step.Spellcraft.Theorems.empty') }}</em>
             </p>
             <p
-                v-if="adventurer.talentsData[Step.ARCANE_SPECIALTY]?.magicSchool"
+                v-if="adventurer.talentsData[Step.SPECIALTY_SCHOOL]?.magicSchool"
                 class="specialty-note"
                 v-html="
                     t('Step.Spellcraft.specialty', {
-                        school: adventurer.talentsData[Step.ARCANE_SPECIALTY]?.magicSchool ?? ''
+                        school: adventurer.talentsData[Step.SPECIALTY_SCHOOL]?.magicSchool ?? ''
                     })
                 "
             ></p>
@@ -140,7 +140,7 @@ const isValidTheorem = computed(() => {
 });
 
 function getMagicSchoolLabel(magicSchool: string) {
-    const specialty = props.adventurer.talentsData[Step.ARCANE_SPECIALTY]?.magicSchool;
+    const specialty = props.adventurer.talentsData[Step.SPECIALTY_SCHOOL]?.magicSchool;
     if (!specialty || magicSchool === specialty) return `${magicSchool}`;
     return `${magicSchool}, ${specialty}`;
 }

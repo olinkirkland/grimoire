@@ -1,6 +1,8 @@
 import { Adventurer, CURRENT_SCHEMA_VERSION, createAdventurer } from '@/adventurer';
 import { CoreTalentsByPath } from '@/step';
+import { isTalentId } from '@/talents';
 import { getTalentTemplate } from '@/utils/adventurer-util';
+import { TALENT_IDS_REPLACED_V3, TALENT_RENAMES_V3 } from './talent-renames-v3';
 import { isPlainObject, validate } from './validate';
 
 type PlainObject = Record<string, unknown>;
@@ -24,6 +26,23 @@ function dropCoreTalents(data: PlainObject): PlainObject {
     if (!Array.isArray(data.talents)) return data;
     const coreIds = new Set<string>(Object.values(CoreTalentsByPath)); // lazy: avoids an import cycle with '@/step'
     return { ...data, talents: data.talents.filter((id) => typeof id !== 'string' || !coreIds.has(id)) };
+}
+
+/** Drop talents the registry no longer knows, e.g. ones a later edition removed, along with their `talentsData`. */
+function dropUnregisteredTalents(data: PlainObject): PlainObject {
+    const result = { ...data };
+    if (Array.isArray(data.talents)) {
+        result.talents = data.talents.filter((id) => typeof id !== 'string' || isTalentId(id));
+    }
+    if (isPlainObject(data.talentsData)) {
+        result.talentsData = Object.fromEntries(Object.entries(data.talentsData).filter(([id]) => isTalentId(id)));
+    }
+    return result;
+}
+
+/** Rules applied on every load, whatever the saved version. */
+function normalize(data: PlainObject): PlainObject {
+    return dropUnregisteredTalents(dropCoreTalents(data));
 }
 
 /** v0 (unversioned) -> v1: add schemaVersion, fill every missing field and talent data with defaults. */
@@ -81,10 +100,40 @@ function migrateV1ToV2(data: PlainObject): PlainObject {
     return result;
 }
 
+/**
+ * v2 -> v3: Community Edition talent ids (table in `./talent-renames-v3`).
+ * Renamed talents move to their new id in `talents` and `talentsData`, topped up with the new id's defaults.
+ * The old id's data wins over anything under the new id: no v2 talent used the new ids, so a value there can only be
+ * defaults that v0 -> v1 filled in for the renamed core talent.
+ */
+function migrateV2ToV3(data: PlainObject): PlainObject {
+    const result = structuredClone(data);
+    result.schemaVersion = 3;
+    const replaced = new Set(TALENT_IDS_REPLACED_V3);
+    const rename = (id: string): string => TALENT_RENAMES_V3[id] ?? id;
+
+    if (Array.isArray(result.talents)) {
+        const kept = result.talents.filter((id: unknown) => typeof id !== 'string' || !replaced.has(id));
+        result.talents = [...new Set(kept.map((id: unknown) => (typeof id === 'string' ? rename(id) : id)))];
+    }
+    if (isPlainObject(result.talentsData)) {
+        const talentsData = result.talentsData;
+        for (const id of replaced) delete talentsData[id];
+        for (const [from, to] of Object.entries(TALENT_RENAMES_V3)) {
+            if (!(from in talentsData)) continue;
+            const template = getTalentTemplate(to);
+            talentsData[to] = template === null ? talentsData[from] : mergeDefaults(template, talentsData[from]);
+            delete talentsData[from];
+        }
+    }
+    return result;
+}
+
 // MIGRATIONS[n] upgrades schema version n to n + 1
 const MIGRATIONS: Record<number, (data: PlainObject) => PlainObject> = {
     0: migrateV0ToV1,
-    1: migrateV1ToV2
+    1: migrateV1ToV2,
+    2: migrateV2ToV3
 };
 
 /**
@@ -97,10 +146,10 @@ export function migrate(raw: unknown): Adventurer {
 
     let data = raw as PlainObject;
     let version = typeof data.schemaVersion === 'number' ? data.schemaVersion : 0;
-    if (version === CURRENT_SCHEMA_VERSION) return dropCoreTalents(structuredClone(data)) as unknown as Adventurer;
+    if (version === CURRENT_SCHEMA_VERSION) data = structuredClone(data);
     while (version < CURRENT_SCHEMA_VERSION) {
         data = MIGRATIONS[version](data);
         version++;
     }
-    return data as unknown as Adventurer;
+    return normalize(data) as unknown as Adventurer;
 }
