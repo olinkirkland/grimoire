@@ -50,12 +50,26 @@ h5 {
     font-size: 1rem;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
-    border-radius: 5px;
-    background-color: var(--surface-alt);
+    // Ribbon: the colour fills the box, a mask of three SVG pieces (notched left end, flat middle,
+    // notched right end) cuts the V notches so they never stretch with the label width.
+    background-color: var(--badge-color);
     color: var(--background);
     height: 2rem;
-    padding: 0 0.6rem;
+    padding: 0 1rem;
     margin-right: 0.4rem;
+    mask-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 20'%3E%3Cpath d='M0 0H5V20H0L5 10Z'/%3E%3C/svg%3E"),
+        linear-gradient(#000, #000),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 20'%3E%3Cpath d='M0 0H5L0 10L5 20H0Z'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-size:
+        0.5rem 100%,
+        calc(100% - 1rem) 100%,
+        0.5rem 100%;
+    mask-position:
+        left center,
+        center,
+        right center;
 }
 
 p {
