@@ -50,7 +50,7 @@ Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition 
   - Bump `schemaVersion` to 3; `migrate()` maps renamed ids (core: `bardsong`→`inspiration`, `hunters-mark`→`quarry`, `ingenuity`→`infusion`; path-talent renames from a table the worker builds from the PDFs) and moves their `talentsData`. Any talent id not registered for the character's path is dropped on load (with its data), so later path tasks drop removed talents just by removing them from the registry.
   - Renamed ids change everywhere in the app (registry, data, translation keys, steps, routes); wording stays v1.4 until the path tasks.
   - Done: a fixture per path with v1.4 talents loads without errors; tests cover every rename and the drop rule. Old v1/v2 saves still load.
-- [~] #37 **CE text: Bard, Berserker, Cleric, Druid** (M) — talent data, translations, talent steps and sheet summaries for these paths. _After #36._ _(in progress: `feat/ce-paths-1`)_
+- [x] #37 **CE text: Bard, Berserker, Cleric, Druid** (M) — talent data, translations, talent steps and sheet summaries for these paths. _After #36._
   - Core talent and all path talents match the CE wording and talent list (new talents added with any choices they need, removed ones deleted, Growth lines, page numbers). Sheet wording updated.
   - Done: each path's steps and sheet screenshot checked; tests and print still fit one page.
 - [ ] #38 **CE text: Fighter, Monk, Paladin, Ranger** (M) — same as #37 for these paths. _After #37._
@@ -58,7 +58,7 @@ Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition 
 - [ ] #40 **CE Artificer rework** (M) — Infusion core talent and the rewritten talent list (6 of 7 change), steps, sheet. _After #36._
 - [ ] #41 **CE Psion rework** (M) — Awakened Mind and the rewritten talent list (4 of 7 change), steps, sheet. _After #36._
 - [ ] #42 **New path: Witch** (L) — Hidden Magic core talent, 7 path talents (incl. Familiar and Herbalism, reusing the existing step code), path data, steps, sheet panel, tests. _After #39 (Familiar/Herbalism move)._
-- [~] #43 **New path: Swashbuckler** (M) — Panache core talent, path talents, data, steps, sheet panel, tests. _After #36._ _(in progress: `feat/swashbuckler`)_
+- [x] #43 **New path: Swashbuckler** (M) — Panache core talent, path talents, data, steps, sheet panel, tests. _After #36._
 - [ ] #44 **New path: Summoner** (L) — Vassal core talent, path talents, data, steps, sheet panel, tests. _After #36._
 - [ ] #45 **CE wording pass and attribution** (S) — remaining general UI text with old terms (e.g. story → thread), `Attribution.community-edition` text (the user supplies it), any leftover v1.4 page numbers. _Last._
 
