@@ -32,13 +32,13 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - One `Bubble.vue` in `components/sheet/` with `shape: round | square | diamond` and `state: empty | filled | marked` (filled = solid black; marked = an X inside). Modelled on `references/ui-components/bubble.astro` and `xp-box.astro` (diamond = xp-box). Clean, not hand-drawn.
   - Replace `RoughMark` and every hand-drawn bubble/box on the sheet; delete `RoughMark` (the hand-drawn style is reserved for a later Play Mode).
   - Done: screenshots of all three shapes × three states and of every path's sheet; print PDFs still fit.
-- [ ] #32 **Retire the global .flex, .center and .page helpers** (M) — `client/src/assets/scss/styles.scss` and every component using `flex`, `center` or `page` classes (incl. `ui/Card.vue`). _After #28; run alone (touches many components)._
+- [~] #32 **Retire the global .flex, .center and .page helpers** (M) — `client/src/assets/scss/styles.scss` and every component using `flex`, `center` or `page` classes (incl. `ui/Card.vue`). _After #28; run alone (touches many components)._ _(in progress: `feat/retire-helpers`)_
   - Replace those helper classes with Tailwind utilities (per the AGENTS.md rules), delete the helpers, and remove all important-suffix utilities (`items-center!`, `gap-0!`, …) added in #23. Move page-level gap/align/justify left in SCSS by #25 to utilities.
   - Done: no `.flex`/`.center`/`.page` helper and no `!` utility left; before/after screenshots of every page and step show only sub-pixel changes.
 
 ## P2 — Tooling & server
 
-- [ ] #33 **Local Postgres via Docker Compose** (S) — new root `docker-compose.yml`, root `package.json` scripts, `server/.env.example`, `AGENTS.md` Commands.
+- [~] #33 **Local Postgres via Docker Compose** (S) — new root `docker-compose.yml`, root `package.json` scripts, `server/.env.example`, `AGENTS.md` Commands. _(in progress: `feat/local-postgres`)_
   - Compose file with a Postgres service and a named volume; root `npm run dev` runs `docker compose up -d` first when Docker is available (skips with a clear message when it isn't), then starts client and server. `server/.env.example` gets the matching local `DATABASE_URL`. The table already creates itself on server start.
   - Done: fresh clone + `npm install` + copy `.env.example` → `npm run dev` gives a working short link end to end; AGENTS.md documents it.
 - [ ] #34 **Community Edition PDF split (analysis prep)** (S) — writes only to the untracked `references/paths/` in the main checkout; nothing committed.
