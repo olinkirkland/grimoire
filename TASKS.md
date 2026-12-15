@@ -46,9 +46,10 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition choice. Source text is in the untracked `references/paths/{path}/{path}_rules.pdf` and `_sheet.pdf` (main checkout; the user confirmed the CE text may be copied). Old saves: renamed talents keep their data under the new id, removed talents are dropped (approved saved-format change, schema v3). The CE adds "Growth" lines to core talents and uses new terms (e.g. "thread" for story). Path tasks edit `translations.json` and `talents.json`, so they run one at a time unless the Hub confirms the edits don't overlap.
 
-- [~] #36 **Schema v3: CE talent id mapping** (M) — `client/src/schema/**`, `client/src/talents/registry.ts` (ids only), tests. _(in progress: `feat/schema-v3`)_
-  - Bump `schemaVersion` to 3; `migrate()` maps renamed ids (core: `bardsong`→`inspiration`, `hunters-mark`→`quarry`, `ingenuity`→`infusion`; path talents per a table the worker builds from the PDFs, e.g. `subtle-casting`→`metamagic` if it's a rename) and drops removed ids, moving their `talentsData` with them or deleting it.
-  - Done: a fixture per path with v1.4 talents loads without errors; tests cover every mapping and drop. Old v2 saves still load.
+- [~] #36 **Schema v3: CE talent id mapping** (M) — `client/src/schema/**`, talent ids in `client/src/talents/**`, `client/src/assets/data/talents.json`, translation keys and step components/routes of renamed talents, tests. _(in progress: `feat/schema-v3`)_
+  - Bump `schemaVersion` to 3; `migrate()` maps renamed ids (core: `bardsong`→`inspiration`, `hunters-mark`→`quarry`, `ingenuity`→`infusion`; path-talent renames from a table the worker builds from the PDFs) and moves their `talentsData`. Any talent id not registered for the character's path is dropped on load (with its data), so later path tasks drop removed talents just by removing them from the registry.
+  - Renamed ids change everywhere in the app (registry, data, translation keys, steps, routes); wording stays v1.4 until the path tasks.
+  - Done: a fixture per path with v1.4 talents loads without errors; tests cover every rename and the drop rule. Old v1/v2 saves still load.
 - [ ] #37 **CE text: Bard, Berserker, Cleric, Druid** (M) — talent data, translations, talent steps and sheet summaries for these paths. _After #36._
   - Core talent and all path talents match the CE wording and talent list (new talents added with any choices they need, removed ones deleted, Growth lines, page numbers). Sheet wording updated.
   - Done: each path's steps and sheet screenshot checked; tests and print still fit one page.
