@@ -1,7 +1,7 @@
 <template>
     <div class="page p-0 overflow-y-auto">
         <div
-            class="page__content w-full min-h-full p-4 flex-col justify-center items-center gap-8 max-md:pt-5"
+            class="page__content w-full min-h-full p-4 pb-20 flex-col justify-center items-center gap-8 max-md:pt-5 max-md:pb-4"
             :class="{ center: displayedAdventurers.length === 0 }"
         >
             <h1 class="logo">{{ t('Brand.name') }}</h1>
@@ -16,13 +16,9 @@
                     ></h2>
                 </div>
 
-                <div class="controls w-full justify-center gap-4">
-                    <Button primary @click="onClickNewAdventurer">
-                        <i class="fas fa-plus-circle"></i>
+                <div class="controls w-full justify-center">
+                    <Button primary class="btn-xl" @click="onClickNewAdventurer">
                         <span> {{ t('Home.new-adventurer') }} </span>
-                    </Button>
-                    <Button @click="onClickSettings">
-                        <i class="fas fa-cog"></i>
                     </Button>
                 </div>
 
@@ -43,8 +39,17 @@
                     </ul>
                 </Card>
             </Card>
+            <div class="home-actions fixed bottom-4 right-4 z-10 max-md:static max-md:mt-4">
+                <Button @click="onClickSettings">
+                    <i class="fas fa-cog"></i>
+                    <span>{{ t('Home.settings-button') }}</span>
+                </Button>
+                <Button @click="onClickAttribution">
+                    <i class="fas fa-info-circle"></i>
+                    <span>{{ t('Home.attribution-button') }}</span>
+                </Button>
+            </div>
         </div>
-        <TheFooter />
     </div>
 </template>
 
@@ -58,7 +63,7 @@ import { trackEvent } from '@/tracker';
 import { capitalizeFirstLetter, getUniqueName } from '@/utils/string-util';
 import { onMounted, ref } from 'vue';
 import AppSettingsModal from '../modals/templates/AppSettingsModal.vue';
-import TheFooter from '../TheFooter.vue';
+import AttributionModal from '../modals/templates/AttributionModal.vue';
 
 const adventurersStore = useAdventurersStore();
 const displayedAdventurers = ref<Adventurer[]>([]);
@@ -94,6 +99,10 @@ function onClickNewAdventurer() {
 
 function onClickSettings() {
     ModalController.open(AppSettingsModal);
+}
+
+function onClickAttribution() {
+    ModalController.open(AttributionModal);
 }
 
 function onClickAdventurer(adventurer: Adventurer) {
@@ -158,6 +167,20 @@ ul.adventurers-list {
     display: flex;
 }
 
+// Extra-large call-to-action: the most prominent element on the page
+.btn-xl :deep(.btn__content) {
+    height: 7.2rem;
+    padding: 0 6.4rem;
+    font-size: 3.2rem;
+}
+
+.home-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.2rem;
+}
+
 h1.logo {
     font-weight: normal;
     font-size: 6.4rem;
@@ -165,6 +188,17 @@ h1.logo {
 }
 
 @media (max-width: 768px) {
+    .home-actions {
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .btn-xl,
+    .btn-xl :deep(.btn__content) {
+        width: 100%;
+        justify-content: center;
+    }
+
     .card.adventurers {
         min-width: unset;
     }

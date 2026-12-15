@@ -36,12 +36,15 @@
         "Attribution": {
             "changelog": "See the roadmap on the <a href=\"https://trello.com/b/lk3Ndm7V/grimoire\" target=\"_blank\">Trello board</a>",
             "code-and-design": "Code & Design by <a href=\"https://olinkirk.land\" target=\"_blank\">Olin Kirkland</a>",
+            "community-edition": "",
             "license": "MIT License",
             "license-grimwild": "Grimwild © 2025 by J.D. Maxwell and <a href=\"https://www.odditypress.com/\" target=\"_blank\">Oddity&nbsp;Press</a>, licensed under CC BY 4.0<br />Grimwild is based on Moxie © 2025 by J.D. Maxwell and Oddity Press, licensed under CC BY 4.0",
             "license-icons": "Icons are from <a href=\"https://icons8.com\" target=\"_blank\">Icons8.com</a> and <a href=\"https://fontawesome.com/\" target=\"_blank\">Fontawesome.com</a>"
         },
-        "new-adventurer": "New Adventurer",
-        "new-adventurer-name": "Nameless"
+        "attribution-button": "Attribution",
+        "new-adventurer": "New Character",
+        "new-adventurer-name": "Nameless",
+        "settings-button": "Settings"
     },
     "Language": { "de": "German", "en": "English", "es": "Spanish", "fr": "French", "it": "Italian" },
     "Lost-page": {
@@ -50,6 +53,7 @@
         "title": "Page Not Found (404)"
     },
     "Modals": {
+        "Attribution": { "title": "Attribution" },
         "Adventurer-settings": {
             "Delete": {
                 "description": "Permanently delete this adventurer.",
@@ -74,7 +78,7 @@
                     "title": "Delete All"
                 },
                 "delete-all": "Delete All",
-                "description": "Adventurers are stored locally in your browser. You currently have <strong>{count}</strong> adventurers stored, taking up <strong>{bytes}</strong>.",
+                "description": "Data is stored locally in your browser. You currently have <strong>{count}</strong> adventurers stored, taking up <strong>{bytes}</strong>.",
                 "title": "Manage Storage"
             },
             "Tracking": {
