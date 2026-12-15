@@ -1,6 +1,6 @@
 <template>
-    <div class="text-area-group relative flex flex-col items-center! gap-0! w-full overflow-hidden">
-        <div class="prepend flex gap-4 items-center! px-5 w-full" :class="{ 'is-slot-empty': isSlotEmpty }">
+    <div class="text-area-group relative flex flex-col items-center gap-0 w-full overflow-hidden">
+        <div class="prepend flex items-center px-5 w-full gap-4" :class="{ 'is-slot-empty': isSlotEmpty }">
             <slot></slot>
         </div>
 

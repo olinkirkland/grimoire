@@ -1,5 +1,5 @@
 <template>
-    <div class="storage-meter flex items-center!">
+    <div class="storage-meter flex items-center gap-4">
         <i class="muted fas fa-hdd"></i>
         <p class="percentage muted ml-2">{{ percentageText }}%</p>
         <div class="progress-bar grow h-4 relative w-32 overflow-hidden">

@@ -1,6 +1,6 @@
 <template>
     <ul
-        class="carousel max-w-full overflow-x-auto overflow-y-hidden flex items-center!"
+        class="carousel max-w-full overflow-x-auto overflow-y-hidden flex items-center gap-4"
         ref="carousel"
         :class="isFlowMode ? 'flow-mode p-16 gap-0!' : 'p-8 gap-4'"
         @scroll="updateCurrentIndex"

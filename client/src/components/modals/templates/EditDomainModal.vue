@@ -6,7 +6,7 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="edit-domain-modal__content flex flex-col gap-4 w-full items-stretch!">
+            <div class="edit-domain-modal__content flex flex-col w-full items-stretch gap-4">
                 <p v-html="t('Modals.Edit-domain.instructions')"></p>
                 <InputGroup
                     v-model="localValue.name"
@@ -38,7 +38,7 @@
                     <li
                         v-for="(domain, index) in domainsData"
                         :key="index"
-                        class="flex flex-col p-4 gap-0! items-stretch!"
+                        class="flex flex-col p-4 gap-0 items-stretch"
                         @click="onClickApplyDomain(domain)"
                     >
                         <!-- Domain card to pick from -->

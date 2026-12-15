@@ -1,5 +1,5 @@
 <template>
-    <LoadingState class="page page--short-link" :text="t('Short-link.loading')" />
+    <LoadingState class="page page--short-link justify-center" :text="t('Short-link.loading')" />
 </template>
 
 <script setup lang="ts">

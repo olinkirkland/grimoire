@@ -1,5 +1,5 @@
 <template>
-    <div class="combo-box w-full relative flex flex-col items-stretch! gap-0!">
+    <div class="combo-box w-full relative flex flex-col items-stretch gap-0">
         <InputGroup
             ref="inputGroupRef"
             v-bind="attrs"

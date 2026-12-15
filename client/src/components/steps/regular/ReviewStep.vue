@@ -17,7 +17,7 @@
                 </Button>
             </ButtonBar>
 
-            <div class="flex wrap full-width">
+            <div class="flex full-width items-start gap-4 flex-wrap">
                 <!-- Export -->
                 <div class="share gap-4 max-md:w-full max-md:flex-col">
                     <Button @click="onClickPrint" :disabled="!adventurer.path">

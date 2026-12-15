@@ -6,9 +6,9 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="info flex max-w-128 flex-col gap-6.5! justify-between! h-full items-stretch!">
-                <div class="info__content flex flex-col gap-5! items-stretch!" v-html="props.message"></div>
-                <div class="choices flex gap-4 justify-end! items-stretch! max-md:flex-col">
+            <div class="info flex max-w-128 flex-col gap-6.5 justify-between h-full items-stretch">
+                <div class="info__content flex flex-col gap-5 items-stretch" v-html="props.message"></div>
+                <div class="choices flex justify-end items-stretch max-md:flex-col gap-4">
                     <Button class="btn" @click="ModalController.close()">
                         <span>{{ props.confirmText || t('Modals.Confirm.Controls.confirm') }}</span>
                     </Button>

@@ -1,6 +1,6 @@
 <template>
     <Card
-        class="card--reference relative justify-between!"
+        class="card--reference relative justify-between"
         :class="{ 'floating-reference-tip': props.floatingReferenceTip }"
     >
         <slot></slot>

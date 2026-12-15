@@ -1,7 +1,7 @@
 <template>
     <TooltipFrame :target="target" :position="'bottom'">
         <template v-slot:content>
-            <div class="reference flex max-w-96 flex-col gap-6.5! h-full items-stretch!">
+            <div class="reference flex max-w-96 flex-col gap-6.5 h-full items-stretch">
                 <p>{{ t('Reference.page', { page: page.toString() }) }}</p>
             </div>
         </template>

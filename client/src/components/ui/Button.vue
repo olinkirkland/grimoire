@@ -15,7 +15,7 @@
         :disabled="disabled"
     >
         <div class="btn__shadow absolute w-full h-full"></div>
-        <div class="btn__content relative -top-1 flex gap-4 items-center! px-5"><slot></slot></div>
+        <div class="btn__content relative -top-1 flex items-center px-5 gap-4"><slot></slot></div>
     </button>
 </template>
 

@@ -7,7 +7,7 @@
         <p v-if="!domain.name" class="no-domain w-full">
             {{ t('Step.Channel-divinity.Domains.empty') }}
         </p>
-        <div class="domain__content flex flex-col gap-1.5! items-stretch!" v-if="domain.name">
+        <div class="domain__content flex flex-col gap-1.5 items-stretch" v-if="domain.name">
             <p v-if="domain.description">
                 <em>{{ domain.description }}</em>
             </p>
@@ -20,7 +20,7 @@
                 v-html="t(`Step.Channel-divinity.Domains.magic-phrase`, { magic: domain.magic })"
             ></p>
         </div>
-        <div class="controls flex justify-center! w-full pt-3 mt-auto gap-4">
+        <div class="controls flex justify-center w-full pt-3 mt-auto items-start gap-4">
             <Button @click="onClickRoll">
                 <i class="fas fa-random"></i>
                 <span>{{ t('roll') }}</span>

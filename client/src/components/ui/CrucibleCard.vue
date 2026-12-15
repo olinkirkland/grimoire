@@ -4,14 +4,14 @@
             {{ t('Crucible.heading', { title }) }}
         </header>
 
-        <div class="card-content w-full p-6.5 pt-3 flex flex-col items-center! gap-4">
+        <div class="card-content w-full p-6.5 pt-3 flex flex-col items-center gap-4">
             <p v-if="props.modelValue" class="crucible-value">
                 {{ props.labelFunction(props.modelValue) }}
             </p>
             <p v-else class="crucible-value-empty">
                 <em>{{ t('Crucible.no-data') }}</em>
             </p>
-            <div class="flex">
+            <div class="flex items-start gap-4">
                 <Button @click="onClickRoll">
                     <i class="fas fa-random"></i>
                     <span class="hide-on-tablet">{{ t('Crucible.roll') }}</span>

@@ -6,10 +6,10 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="confirm flex max-w-256 flex-col gap-6.5! justify-between! h-full items-stretch!">
+            <div class="confirm flex max-w-256 flex-col gap-6.5 justify-between h-full items-stretch">
                 <p v-html="props.message"></p>
 
-                <div class="choices flex gap-4 justify-end! items-stretch! max-md:flex-col">
+                <div class="choices flex justify-end items-stretch max-md:flex-col gap-4">
                     <Button @click="onClickCancel" :fullWidthMobile="true">
                         <span>{{ props.cancelText || useI18n().t('Modals.Confirm.Controls.cancel') }}</span>
                     </Button>

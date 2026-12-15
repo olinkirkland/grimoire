@@ -1,5 +1,5 @@
 <template>
-    <div class="tooltip-container absolute w-full top-0 flex flex-col items-stretch! gap-0! z-99">
+    <div class="tooltip-container absolute w-full top-0 flex flex-col items-stretch gap-0 z-99">
         <Transition :name="`tooltip-transition--${currentTooltipConfig?.position || 'bottom'}`">
             <component :is="currentTooltip" v-bind="currentTooltipConfig" ref="tooltipRef" />
         </Transition>

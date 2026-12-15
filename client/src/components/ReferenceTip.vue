@@ -1,5 +1,5 @@
 <template>
-    <div class="reference-tip flex center">
+    <div class="reference-tip flex items-center justify-center gap-4">
         <i
             class="fas fa-book-open"
             @mouseover="

@@ -1,5 +1,5 @@
 <template>
-    <div v-if="adventurer" class="page">
+    <div v-if="adventurer" class="page flex flex-col items-center justify-center gap-0">
         <nav class="w-full z-1">
             <ul class="steps-list w-fit max-w-full mx-auto overflow-x-auto" ref="stepsEl">
                 <li
@@ -189,10 +189,6 @@ function onClickGoHome() {
 </script>
 
 <style scoped lang="scss">
-.page {
-    gap: 0;
-}
-
 nav {
     background-color: var(--background);
     box-shadow: var(--shadow-sm);

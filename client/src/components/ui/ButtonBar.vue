@@ -1,5 +1,5 @@
 <template>
-    <div class="button-bar flex items-stretch! gap-0!" :class="{ 'full-width w-full': fullWidth }">
+    <div class="button-bar flex items-stretch gap-0" :class="{ 'full-width w-full': fullWidth }">
         <slot></slot>
     </div>
 </template>

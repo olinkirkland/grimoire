@@ -7,8 +7,8 @@
             <li
                 v-for="(item, index) in items"
                 :key="index"
-                class="w-full py-1.5 px-3 flex gap-0! overflow-hidden"
-                :class="props.many ? 'items-center!' : 'items-stretch!'"
+                class="w-full py-1.5 px-3 flex gap-0 overflow-hidden items-start"
+                :class="props.many ? 'items-center' : 'items-stretch'"
             >
                 <slot name="item" :item="item"></slot>
             </li>

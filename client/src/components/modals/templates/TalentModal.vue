@@ -6,7 +6,7 @@
             </ModalHeader>
         </template>
         <template v-slot:content>
-            <div class="talent-info flex flex-col w-full max-w-192 items-stretch! gap-0!">
+            <div class="talent-info flex flex-col w-full max-w-192 items-stretch gap-0">
                 <h3>{{ talentTitle }}</h3>
                 <h2 v-if="talentSource" class="-mt-1 mb-3">{{ getSourceLabel(talentSource) }}</h2>
                 <p v-html="talentDescription"></p>

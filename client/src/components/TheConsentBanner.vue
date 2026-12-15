@@ -8,7 +8,7 @@
             :aria-label="t('Consent.message')"
         >
             <p>{{ t('Consent.message') }}</p>
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-wrap items-start gap-4">
                 <Button primary @click="onChoose(true)">{{ t('Consent.allow') }}</Button>
                 <Button @click="onChoose(false)">{{ t('Consent.decline') }}</Button>
             </div>

@@ -1,5 +1,5 @@
 <template>
-    <div class="modal__header relative flex items-center! h-16 px-6.5 pr-1.5 w-full gap-6.5!">
+    <div class="modal__header relative flex items-center h-16 px-6.5 pr-1.5 w-full gap-6.5">
         <slot></slot>
         <Button icon class="close ml-auto" :class="closeButton ? '' : 'close--hidden'" @click="onClickClose">
             <i class="fas fa-times"></i>
