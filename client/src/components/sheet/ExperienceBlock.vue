@@ -2,15 +2,14 @@
     <SheetSection class="experience-block" :title="t('Sheet.Experience.title')">
         <p class="experience-block__hint">{{ t('Sheet.Experience.each-session') }}</p>
         <div v-for="(row, r) in rows" :key="r" class="experience-block__row">
-            <RoughMark
+            <span
                 v-for="box in row"
                 :key="box.index"
-                :shape="box.talent ? 'plus' : 'square'"
-                :size="13"
-                :seed="500 + box.index"
-                :color="color"
-                :filled="box.index < experience"
-            />
+                class="experience-block__box"
+                :class="{ 'experience-block__box--talent': box.talent && box.index >= experience }"
+            >
+                <Bubble shape="square" :size="14" :color="color" :state="box.index < experience ? 'filled' : 'empty'" />
+            </span>
         </div>
         <p class="experience-block__hint">{{ t('Sheet.Experience.new-talent') }}</p>
     </SheetSection>
@@ -19,7 +18,7 @@
 <script setup lang="ts">
 import { t } from '@/i18n/locale';
 import { computed } from 'vue';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 import SheetSection from './SheetSection.vue';
 
 const props = defineProps<{ experience: number; color: string }>();
@@ -44,6 +43,25 @@ const experience = computed(() => Math.max(0, props.experience));
 
 .experience-block__hint {
     font-weight: bold;
+}
+
+// The last box of each row, where the adventurer takes a new talent, carries a printed "+"
+.experience-block__box {
+    position: relative;
+    display: inline-flex;
+}
+
+.experience-block__box--talent::after {
+    content: '+';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 11px;
+    line-height: 1;
+    padding-bottom: 1px;
 }
 
 .experience-block__row {

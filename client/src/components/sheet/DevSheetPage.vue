@@ -1,6 +1,17 @@
 <template>
     <div class="page sheet-page">
-        <p v-if="!adventurer" class="sheet-page__missing">{{ t('Sheet.not-found') }}</p>
+        <!-- `/dev/sheet/bubbles`: every Bubble shape and state, at sheet size and enlarged (#31) -->
+        <table v-if="route.params.id === 'bubbles'" class="sheet-page__bubbles">
+            <tr v-for="shape in BUBBLE_SHAPES" :key="shape">
+                <th>{{ shape }}</th>
+                <td v-for="state in BUBBLE_STATES" :key="state">
+                    <Bubble :shape="shape" :state="state" :size="13" />
+                    <Bubble :shape="shape" :state="state" :size="40" />
+                    <span>{{ state }}</span>
+                </td>
+            </tr>
+        </table>
+        <p v-else-if="!adventurer" class="sheet-page__missing">{{ t('Sheet.not-found') }}</p>
         <template v-else>
             <CharacterSheet class="sheet-page__sheet" :adventurer="adventurer" />
         </template>
@@ -14,12 +25,16 @@ import { loadAdventurer } from '@/schema';
 import type Adventurer from '@/adventurer';
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import Bubble, { type BubbleShape, type BubbleState } from './Bubble.vue';
 import CharacterSheet from './CharacterSheet.vue';
 
 // Dev-only page (#10): the dynamic sheet on its own, for design review.
 // `/dev/sheet/fixture-wizard` previews a test fixture.
 const route = useRoute();
 const store = useAdventurersStore();
+
+const BUBBLE_SHAPES: BubbleShape[] = ['round', 'square', 'diamond'];
+const BUBBLE_STATES: BubbleState[] = ['empty', 'filled', 'marked'];
 
 const fixtures = import.meta.glob<{ default: unknown }>('../../../test/fixtures/sheet/*.json');
 const fixtureAdventurer = ref<Adventurer>();
@@ -59,6 +74,29 @@ const adventurer = computed(() => {
 
     :deep(.character-sheet__page) {
         box-shadow: 0 0.05in 0.3in rgba(0, 0, 0, 0.25);
+    }
+}
+
+.sheet-page__bubbles {
+    background: white;
+    font-family: sans-serif;
+    font-size: 14px;
+
+    th,
+    td {
+        padding: 0.15in 0.25in;
+        text-align: left;
+    }
+
+    td {
+        display: flex;
+        align-items: center;
+        gap: 0.15in;
+    }
+
+    tr {
+        display: flex;
+        align-items: center;
     }
 }
 

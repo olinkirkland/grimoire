@@ -30,7 +30,6 @@
                     v-else-if="item.kind === 'talent'"
                     v-bind="talentProps(item.id, item.core)"
                     :color="color"
-                    :seed="300 + 20 * index"
                 />
                 <PathBottom v-else :adventurer="adventurer" />
             </div>

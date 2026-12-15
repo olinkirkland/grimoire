@@ -1,13 +1,12 @@
 <template>
     <div class="talent-entry" :class="{ 'talent-entry--chosen': marks > 0 }">
         <div class="talent-entry__marks">
-            <RoughMark
+            <Bubble
                 v-for="i in Math.max(1, marks)"
                 :key="i"
-                :size="12"
-                :seed="seed + i"
+                :size="13"
                 :color="color"
-                :filled="i <= marks"
+                :state="i <= marks ? 'filled' : 'empty'"
             />
         </div>
         <p class="talent-entry__text">
@@ -15,15 +14,10 @@
             >: <span v-html="description"></span>
             <span v-if="growth" class="talent-entry__growth"> [{{ growthLabel }}: <span v-html="growth"></span>] </span>
         </p>
-        <TalentTrackers
-            v-if="columnTrackers.length > 0"
-            class="talent-entry__trackers"
-            :trackers="columnTrackers"
-            :seed="seed"
-        />
+        <TalentTrackers v-if="columnTrackers.length > 0" class="talent-entry__trackers" :trackers="columnTrackers" />
         <div v-if="writeIns.length > 0 || fieldTrackers.length > 0" class="talent-entry__extras">
             <div v-for="(field, i) in fieldTrackers" :key="`pool-${i}`" class="talent-entry__pool">
-                <RoughMark shape="square" :size="34" :seed="seed + 70 + i" />
+                <Bubble shape="square" :size="34" />
                 <SheetField :label="t(`Sheet.Trackers.${field.label}`)">{{ fieldValues[i] ?? '' }}</SheetField>
             </div>
             <SheetField
@@ -42,7 +36,7 @@
 import { t } from '@/i18n/locale';
 import type { TrackerSpec } from '@/talents';
 import { computed } from 'vue';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 import SheetField from './SheetField.vue';
 import TalentTrackers from './TalentTrackers.vue';
 
@@ -62,7 +56,6 @@ const props = withDefaults(
         /** Write-in boxes printed under the text (label already translated). */
         writeIns?: { label: string; value: string }[];
         color: string;
-        seed: number;
     }>(),
     { growth: '', growthLabel: '', trackers: () => [], fieldValues: () => [], writeIns: () => [] }
 );

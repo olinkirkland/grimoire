@@ -12,26 +12,24 @@
         <div class="conditions-block__pools">
             <div class="conditions-block__pool">
                 <span>{{ t('Sheet.Conditions.story') }}</span>
-                <RoughMark
+                <Bubble
                     v-for="i in POOL_SIZE"
                     :key="i"
-                    shape="circle"
+                    shape="round"
                     :size="15"
-                    :seed="20 + i"
                     :color="color"
-                    :filled="i <= adventurer.storyPoints"
+                    :state="i <= adventurer.storyPoints ? 'filled' : 'empty'"
                 />
             </div>
             <div class="conditions-block__pool">
                 <span>{{ t('Sheet.Conditions.spark') }}</span>
-                <RoughMark
+                <Bubble
                     v-for="i in POOL_SIZE"
                     :key="i"
                     shape="square"
                     :size="15"
-                    :seed="30 + i"
                     :color="color"
-                    :filled="i <= adventurer.sparkPoints"
+                    :state="i <= adventurer.sparkPoints ? 'filled' : 'empty'"
                 />
             </div>
         </div>
@@ -41,7 +39,7 @@
 <script setup lang="ts">
 import type Adventurer from '@/adventurer';
 import { t } from '@/i18n/locale';
-import RoughMark from './RoughMark.vue';
+import Bubble from './Bubble.vue';
 import SheetSection from './SheetSection.vue';
 
 defineProps<{ adventurer: Adventurer; color: string }>();

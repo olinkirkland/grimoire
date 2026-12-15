@@ -63,8 +63,8 @@ describe('CharacterSheet', () => {
         expect(text).toContain('Familiar: Pipkin (A one-eared jackdaw)');
         expect(text).toContain('Flame Kisses the Wick');
 
-        // roughjs drew the marks as SVG
-        expect(root.querySelectorAll('svg.rough-mark path').length).toBeGreaterThan(0);
+        // Marks are Bubbles: the taken talent's bubble is filled
+        expect(familiar?.querySelector('.bubble--round.bubble--filled')).not.toBeNull();
         unmount();
     });
 
