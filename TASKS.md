@@ -36,7 +36,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Replace those helper classes with Tailwind utilities (per the AGENTS.md rules), delete the helpers, and remove all important-suffix utilities (`items-center!`, `gap-0!`, …) added in #23. Move page-level gap/align/justify left in SCSS by #25 to utilities.
   - Done: no `.flex`/`.center`/`.page` helper and no `!` utility left; before/after screenshots of every page and step show only sub-pixel changes.
 
-- [~] #35 **Badge ribbon style** (S) — `client/src/assets/scss/styles.scss` (the global `h5` badge rule), plus a new SVG asset under `client/src/assets/` if used. _(in progress: `feat/badge-ribbon`)_
+- [x] #35 **Badge ribbon style** (S) — `client/src/assets/scss/styles.scss` (the global `h5` badge rule), plus a new SVG asset under `client/src/assets/` if used.
   - All 23 badges (`<h5>` inside i18n instruction strings: Advice, Optional, Name Generator, Example) get a ribbon background like `references/graphics/badge.png`: a horizontal band with a V notch cut into **both** ends.
   - The shape is SVG-based (e.g. SVG `mask-image` over `background-color`), so its colour is one CSS variable (default: today's `--surface-alt`); the notches keep their shape at any label width (no stretching).
   - Text stays centred and clear of the notches; height and baseline offset next to the following text stay as now. Leave `ui/Badge.vue` (unused) and `components/sheet/` alone; no translation changes.
@@ -46,7 +46,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition choice. Source text is in the untracked `references/paths/{path}/{path}_rules.pdf` and `_sheet.pdf` (main checkout; the user confirmed the CE text may be copied). Old saves: renamed talents keep their data under the new id, removed talents are dropped (approved saved-format change, schema v3). The CE adds "Growth" lines to core talents and uses new terms (e.g. "thread" for story). Path tasks edit `translations.json` and `talents.json`, so they run one at a time unless the Hub confirms the edits don't overlap.
 
-- [ ] #36 **Schema v3: CE talent id mapping** (M) — `client/src/schema/**`, `client/src/talents/registry.ts` (ids only), tests.
+- [~] #36 **Schema v3: CE talent id mapping** (M) — `client/src/schema/**`, `client/src/talents/registry.ts` (ids only), tests. _(in progress: `feat/schema-v3`)_
   - Bump `schemaVersion` to 3; `migrate()` maps renamed ids (core: `bardsong`→`inspiration`, `hunters-mark`→`quarry`, `ingenuity`→`infusion`; path talents per a table the worker builds from the PDFs, e.g. `subtle-casting`→`metamagic` if it's a rename) and drops removed ids, moving their `talentsData` with them or deleting it.
   - Done: a fixture per path with v1.4 talents loads without errors; tests cover every mapping and drop. Old v2 saves still load.
 - [ ] #37 **CE text: Bard, Berserker, Cleric, Druid** (M) — talent data, translations, talent steps and sheet summaries for these paths. _After #36._
