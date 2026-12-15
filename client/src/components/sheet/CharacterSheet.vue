@@ -99,8 +99,8 @@ onMounted(() => {
     --sheet-panel: #e8e6e3;
     --sheet-subhead: #b3b3b3;
     --sheet-text: #111111;
-    // Oleo for the path title and stat names; bold Arvo caps for every section bar, like the official sheet
-    --sheet-heading: var(--display);
+    // Alegreya SC for the path title, stat names and footer; bold Arvo caps for every section bar, like the official sheet
+    --sheet-heading: 'Alegreya SC', serif;
     --sheet-bar: var(--body);
 
     color: var(--sheet-text);
@@ -175,7 +175,7 @@ onMounted(() => {
 }
 
 .character-sheet__footer {
-    font-family: var(--display);
+    font-family: var(--sheet-heading);
     font-size: 1.1em;
     text-align: right;
     color: #555555;

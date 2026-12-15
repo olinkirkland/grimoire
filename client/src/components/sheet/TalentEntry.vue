@@ -88,17 +88,17 @@ const fieldTrackers = computed(() => props.trackers.filter((tracker) => tracker.
 }
 
 .talent-entry__text {
-    // Larger than the 7.5pt sheet base (talents use the official sheet's condensed wording).
-    // Fixed at 8.25pt / 1.1: the sheet widens the path panel (not shrinks this) to keep every path on one page.
-    font-size: 8.25pt;
+    // Larger than the 7.5pt sheet base: the panel prints only the talents the character has, so they get the room
+    font-size: 9.5pt;
     text-align: justify;
     hyphens: auto;
-    line-height: 1.1;
+    line-height: 1.3;
 }
 
 .talent-entry__name {
     font-variant: small-caps;
-    font-size: 1.1em;
+    font-size: 1.3em;
+    line-height: 1;
 }
 
 .talent-entry__trackers {

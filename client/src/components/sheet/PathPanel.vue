@@ -129,6 +129,7 @@ function talentProps(id: string, core: boolean) {
 
     h2 {
         font-family: var(--sheet-heading);
+        font-weight: 700;
         font-size: 2.3em;
         line-height: 1;
         text-transform: uppercase;
@@ -174,7 +175,7 @@ function talentProps(id: string, core: boolean) {
 
 .path-panel__item--talent,
 .path-panel__item--custom {
-    padding: 0.015in 0.08in;
+    padding: 0.03in 0.08in;
 }
 
 .path-panel__item--first {

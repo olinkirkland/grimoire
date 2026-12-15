@@ -113,7 +113,7 @@ const notes = computed(() => {
     overflow-wrap: anywhere;
 
     p {
-        line-height: 1.25;
+        line-height: 1.35;
     }
 
     .path-bottom__label {

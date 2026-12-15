@@ -61,7 +61,8 @@ const HARMS = ['bloodied', 'rattled'] as const;
 
     h3 {
         font-family: var(--sheet-heading);
-        font-size: 1.5em;
+        // Alegreya SC's small caps run wide: 1.4em keeps 5px+ between Brawn and Agility
+        font-size: 1.4em;
         line-height: 1.1;
     }
 }
