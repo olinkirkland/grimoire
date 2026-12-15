@@ -1,0 +1,8 @@
+{
+    "playful": ["smiling", "red", "infallible", "dashing", "fantastic", "wondrous"],
+    "witty": ["gallant", "artful", "sly", "silver", "azure", "gilded"],
+    "mysterious": ["steel", "crimson", "gray", "silent", "midnight", "masked"],
+    "abstract": ["phantom", "marvel", "one", "justice", "enigma", "mirage"],
+    "animal": ["robin", "hawk", "butterfly", "fox", "phoenix", "viper"],
+    "trade": ["baron", "wanderer", "knight", "rake", "thief", "avenger"]
+}

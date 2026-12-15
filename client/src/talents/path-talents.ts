@@ -266,5 +266,23 @@ export const PATH_TALENTS = {
     'mind-blast': { path: Path.PSION },
     'psychic-warrior': { path: Path.PSION },
     reader: { path: Path.PSION, tracker: [checkbox('story', 'circle')] },
-    wilder: { path: Path.PSION }
+    wilder: { path: Path.PSION },
+
+    audacity: { path: Path.SWASHBUCKLER },
+    'fancy-footwork': { path: Path.SWASHBUCKLER },
+    improvise: { path: Path.SWASHBUCKLER, tracker: [checkbox('use')] },
+    lucky: { path: Path.SWASHBUCKLER, tracker: [checkbox('use')] },
+    'natural-moxie': {
+        path: Path.SWASHBUCKLER,
+        step: (): StepModule => import('@/components/steps/talents/NaturalMoxieStep.vue'),
+        defaults: (): D.NaturalMoxieData => ({ skills: [] }),
+        summarize: S.summarizeNaturalMoxie
+    },
+    provoke: { path: Path.SWASHBUCKLER, tracker: [checkbox('use')] },
+    'the-legend-of': {
+        path: Path.SWASHBUCKLER,
+        step: (): StepModule => import('@/components/steps/talents/TheLegendOfStep.vue'),
+        defaults: (): D.TheLegendOfData => ({ name: '' }),
+        summarize: S.summarizeTheLegendOf
+    }
 } satisfies Record<string, TalentSpec>;

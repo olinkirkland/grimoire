@@ -344,5 +344,25 @@
         "traits": []
     },
     "wordplay": null,
-    "wrath": null
+    "wrath": null,
+    "panache": {
+        "entanglements": [
+            "",
+            "",
+            ""
+        ],
+        "creeds": [],
+        "customCreed": ""
+    },
+    "audacity": null,
+    "fancy-footwork": null,
+    "improvise": null,
+    "lucky": null,
+    "natural-moxie": {
+        "skills": []
+    },
+    "provoke": null,
+    "the-legend-of": {
+        "name": ""
+    }
 }

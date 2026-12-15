@@ -107,3 +107,16 @@ export function summarizePact(data: D.PactData): string[] {
 export function summarizeSpellcraft(data: D.SpellcraftData): string[] {
     return [t(`Step.Spellcraft.Painter.theorems`, { theorems: theoremList(data.theorems) })];
 }
+
+export function summarizePanache(data: D.PanacheData): string[] {
+    const notes: string[] = [];
+    const entanglements = data.entanglements.filter((e) => e.trim().length > 0);
+    if (entanglements.length > 0)
+        notes.push(t('Step.Panache.Painter.entanglements', { entanglements: joinStrings(entanglements) }));
+    const creeds = [
+        ...data.creeds.map((creed) => t(`Step.Panache.Creed.Table.${creed}`)),
+        ...(data.customCreed.trim() ? [data.customCreed.trim()] : [])
+    ];
+    if (creeds.length > 0) notes.push(t('Step.Panache.Painter.creeds', { creeds: joinStrings(creeds) }));
+    return notes;
+}

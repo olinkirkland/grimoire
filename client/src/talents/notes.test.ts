@@ -307,12 +307,44 @@ const GUARD_FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     ]
 ];
 
+// Community Edition paths
+const CE_FIXTURES: [string, string, string[], Record<string, unknown>][] = [
+    [
+        'swashbuckler panache + natural moxie + the legend of',
+        'swashbuckler',
+        ['natural-moxie', 'the-legend-of'],
+        {
+            panache: {
+                entanglements: ['spurned patron', 'bitter rival', ''],
+                creeds: ['accept-every-challenge', 'a-good-story'],
+                customCreed: 'never leave a debt unpaid'
+            },
+            'natural-moxie': { skills: ['charm', 'parkour'] },
+            'the-legend-of': { name: 'The Crimson Phantom' }
+        }
+    ],
+    [
+        'swashbuckler empty panache + empty talents',
+        'swashbuckler',
+        ['natural-moxie', 'the-legend-of'],
+        {
+            panache: { entanglements: ['', '', ''], creeds: [], customCreed: '' },
+            'natural-moxie': { skills: [] },
+            'the-legend-of': { name: '' }
+        }
+    ]
+];
+
 describe('buildTalentNotes', () => {
     it.each(FIXTURES)('%s', (_label, path, talents, talentsData) => {
         expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
     });
 
     it.each(GUARD_FIXTURES)('%s', (_label, path, talents, talentsData) => {
+        expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
+    });
+
+    it.each(CE_FIXTURES)('%s', (_label, path, talents, talentsData) => {
         expect(buildTalentNotes(make(path, talents, talentsData))).toMatchSnapshot();
     });
 });

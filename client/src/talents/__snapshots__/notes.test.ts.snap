@@ -162,6 +162,17 @@ exports[`buildTalentNotes > sorcerer sorcery + eldritch growth + wisps 1`] = `
 ]
 `;
 
+exports[`buildTalentNotes > swashbuckler empty panache + empty talents 1`] = `[]`;
+
+exports[`buildTalentNotes > swashbuckler panache + natural moxie + the legend of 1`] = `
+[
+  "Past entanglements: spurned patron • bitter rival",
+  "Creed: accept every challenge • a good story beats any reward • never leave a debt unpaid",
+  "Natural moxie: Charm • Parkour",
+  "Known as The Crimson Phantom",
+]
+`;
+
 exports[`buildTalentNotes > warlock pact + otherworldly form on warlock 1`] = `
 [
   "Pact with The Hollow: followers? a few • communicates with dreams • distinct signature: violet • old",

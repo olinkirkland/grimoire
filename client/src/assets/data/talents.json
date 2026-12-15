@@ -108,5 +108,13 @@
     { "id": "mind-blast", "source": "psion", "page": 149 },
     { "id": "psychic-warrior", "source": "psion", "page": 149 },
     { "id": "reader", "source": "psion", "page": 149 },
-    { "id": "wilder", "source": "psion", "page": 149 }
+    { "id": "wilder", "source": "psion", "page": 149 },
+
+    { "id": "audacity", "source": "swashbuckler", "page": 82 },
+    { "id": "fancy-footwork", "source": "swashbuckler", "page": 82 },
+    { "id": "improvise", "source": "swashbuckler", "page": 82 },
+    { "id": "lucky", "source": "swashbuckler", "page": 82 },
+    { "id": "natural-moxie", "source": "swashbuckler", "page": 82 },
+    { "id": "provoke", "source": "swashbuckler", "page": 82 },
+    { "id": "the-legend-of", "source": "swashbuckler", "page": 82 }
 ]
