@@ -42,12 +42,9 @@ export const CORE_TALENTS = {
     inspiration: {
         path: Path.BARD,
         core: true,
-        tracker: [
-            { label: 'bardsongs', shape: 'square', boxes: 3, extra: 2 },
-            { label: 'melodies', shape: 'square', boxes: 3, extra: 2 }
-        ],
+        tracker: [{ label: 'inspiration', shape: 'square', boxes: 3, extra: 3, perRow: 3 }],
         step: (): StepModule => import('@/components/steps/core-talents/InspirationStep.vue'),
-        defaults: (): D.InspirationData => ({ bardicInstrument: '' }),
+        defaults: (): D.InspirationData => ({ bardicInstrument: '', methods: [], learningMethods: [] }),
         summarize: S.summarizeInspiration
     },
     frenzy: {
@@ -66,7 +63,9 @@ export const CORE_TALENTS = {
         defaults: (): D.ChannelDivinityData => ({
             god: { name: '', epithet: '' },
             holySymbol: '',
-            domains: [emptyDomain(), emptyDomain(), emptyDomain()]
+            domains: [emptyDomain(), emptyDomain(), emptyDomain()],
+            godDomain: '',
+            tenets: ['', '', '']
         }),
         summarize: S.summarizeChannelDivinity
     },

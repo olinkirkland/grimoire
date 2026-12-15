@@ -47,7 +47,13 @@ export interface CustomData {
 }
 
 export interface InspirationData {
+    /** Free text: the player's own inspiration method(s). */
     bardicInstrument: string;
+    // Optional: Community Edition picks, missing from earlier saves
+    /** Inspiration methods you know (keys of `inspiration-methods.json`). */
+    methods?: string[];
+    /** The inspiration method you're learning. */
+    learningMethods?: string[];
 }
 
 export interface FrenzyData {
@@ -58,8 +64,15 @@ export interface FrenzyData {
 
 export interface ChannelDivinityData {
     god: God;
+    /** No longer offered by the step (the Community Edition has no holy symbol); kept for saved data. */
     holySymbol: string;
+    /** The god's rites: the major rite first, then the two minor ones. Named after v1.4's domains. */
     domains: Domain[];
+    // Optional: Community Edition fields, missing from earlier saves
+    /** The god's domain of influence, e.g. "Storms". */
+    godDomain?: string;
+    /** The god's 3 tenets. */
+    tenets?: string[];
 }
 
 export interface WildShapeData {
@@ -137,14 +150,7 @@ export interface BardicLoreData {
     wises: string[];
 }
 
-export interface JackOfAllTradesData {
-    'modify-stats': number; // Extra stat points; key is `Modify.STATS`
-}
-
-export interface WarcryData {
-    songs: string[];
-}
-
+/** Not registered since the Community Edition took herbalism off the druid; kept for its step (see HerbalismStep). */
 export interface HerbalismData {
     crucibles: Crucibles;
 }

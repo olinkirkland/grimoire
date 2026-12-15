@@ -5,31 +5,28 @@ exports[`buildTalentNotes > adventurer custom 1`] = `
   "Talents (non-path): Mighty",
   "Talents",
   "[STEP.TALENTS.CUSTOM.NAME]: [Step.Talents.Custom.description]
-MIGHTY: When given time, you can pull off potent feats of raw strength, like uprooting a tree or breaking through a castle gate. You can push yourself to do it on the spot.",
+MIGHTY: When given time, you can pull off potent feats of raw strength. You can push yourself to do it on the spot.",
   "   ",
   "Notes",
 ]
 `;
 
-exports[`buildTalentNotes > bard bardsong + bardic lore + warsongs (non-path) 1`] = `
-[
-  "Talents (non-path): Warsongs",
-  "Bardic Instrument: lute",
-  "Bardic Lore: old kings • sea shanties",
-  "Warsongs: Iron Hymn • Red Dawn",
-]
-`;
+exports[`buildTalentNotes > bard empty bardic lore 1`] = `[]`;
 
-exports[`buildTalentNotes > bard empty bardic lore 1`] = `
+exports[`buildTalentNotes > bard inspiration + bardic lore + warcry (non-path) 1`] = `
 [
-  "Bardic Instrument: ",
+  "Talents (non-path): Warcry",
+  "Inspiration methods: Lute and Cutting Wit",
+  "Learning: Dance",
+  "Inspiration method: whistling",
+  "Bardic Lore: old kings • sea shanties",
 ]
 `;
 
 exports[`buildTalentNotes > bard with otherworldly form (non-path) 1`] = `
 [
   "Talents (non-path): Otherworldly Form",
-  "Bardic Instrument: harp",
+  "Inspiration method: harp",
   "Otherworldly form is characterized by horns",
 ]
 `;
@@ -63,9 +60,10 @@ exports[`buildTalentNotes > berserker frenzy yes only 1`] = `
 
 exports[`buildTalentNotes > cleric channel divinity 1`] = `
 [
-  "Major Domain: Light • Light desc",
-  "Minor Domain: Healing • Healing desc",
-  "Minor Domain: Storms • Storms desc",
+  "Domain: Storms",
+  "Tenets: Shelter travelers • Repay kindness",
+  "Major Rite: Wrath • Wrath magic",
+  "Minor Rite: Healing",
 ]
 `;
 

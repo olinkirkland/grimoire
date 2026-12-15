@@ -13,10 +13,6 @@ export function summarizeBardicLore(data: D.BardicLoreData): string[] {
     return data.wises.length > 0 ? [t('Step.Bardic-lore.Painter.wises', { wises: joinStrings(data.wises) })] : [];
 }
 
-export function summarizeWarcry(data: D.WarcryData): string[] {
-    return [t('Step.Warcry.Painter.warsongs', { warsongs: joinStrings(data.songs) })];
-}
-
 export function summarizeTrueShape(data: D.TrueShapeData): string[] {
     const { shape, wildTalents } = data;
     if (shape.length === 0) return [];

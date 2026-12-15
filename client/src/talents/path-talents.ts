@@ -16,65 +16,46 @@ const bond = (element: keyof D.PrimordialBondsData['bonds']): D.PrimordialBond =
 export const PATH_TALENTS = {
     'bardic-lore': {
         path: Path.BARD,
-        tracker: [checkbox('story', 'circle')],
+        tracker: [checkbox('thread', 'circle')],
         step: (): StepModule => import('@/components/steps/talents/BardicLoreStep.vue'),
         defaults: (): D.BardicLoreData => ({ wises: ['', '', ''] }),
         summarize: S.summarizeBardicLore
     },
     'dynamic-entrance': { path: Path.BARD },
-    'forked-tongue': { path: Path.BARD, tracker: [PUSH] },
+    'folk-hero': { path: Path.BARD },
+    'forked-tongue': { path: Path.BARD },
     'friendly-face': { path: Path.BARD },
-    influence: { path: Path.BARD, tracker: [{ label: 'influence', shape: 'square', boxes: 2 }] },
-    'jack-of-all-trades': {
-        path: Path.BARD,
-        defaults: (): D.JackOfAllTradesData => ({ 'modify-stats': 1 })
-    },
-    wordplay: { path: Path.BARD, tracker: [checkbox('goad')] },
+    'jack-of-all-trades': { path: Path.BARD, tracker: [pool('jack')] },
+    wordplay: { path: Path.BARD, tracker: [checkbox('use')] },
 
-    fearsome: { path: Path.BERSERKER, tracker: [PUSH] },
-    'flesh-wounds': { path: Path.BERSERKER, tracker: [{ label: 'wounds', shape: 'square', boxes: 5 }] },
+    fearsome: { path: Path.BERSERKER },
+    'flesh-wounds': { path: Path.BERSERKER, tracker: [{ label: 'wounds', shape: 'square', boxes: 3 }] },
     'into-the-fray': { path: Path.BERSERKER },
     'joyful-warrior': { path: Path.BERSERKER },
-    mighty: { path: Path.BERSERKER, tracker: [PUSH] },
+    mighty: { path: Path.BERSERKER },
     overkill: { path: Path.BERSERKER },
-    warcry: {
-        path: Path.BERSERKER,
-        tracker: [{ label: 'warsongs', shape: 'square', boxes: 2 }],
-        step: (): StepModule => import('@/components/steps/talents/WarcryStep.vue'),
-        defaults: (): D.WarcryData => ({ songs: ['', '', ''] }),
-        summarize: S.summarizeWarcry
-    },
+    warcry: { path: Path.BERSERKER, tracker: [{ label: 'uses', shape: 'square', boxes: 2 }] },
 
-    blessed: { path: Path.CLERIC, tracker: [checkbox('used')] },
+    blessed: { path: Path.CLERIC, tracker: [checkbox('use')] },
     devout: { path: Path.CLERIC },
     healer: { path: Path.CLERIC },
     'iron-will': { path: Path.CLERIC, tracker: [pool('iron-will')] },
     'rings-false': { path: Path.CLERIC },
-    sermons: { path: Path.CLERIC, tracker: [PUSH, checkbox('ritual')] },
+    sermons: { path: Path.CLERIC },
     shepherd: { path: Path.CLERIC },
 
-    awaken: {
-        path: Path.DRUID,
-        tracker: [pool('awakened', { cell: true }), { label: 'ritual-short', shape: 'square', boxes: 1, cell: true }]
-    },
-    herbalism: {
-        path: Path.DRUID,
-        tracker: [
-            { label: 'herb-1', shape: 'square', boxes: 2, inline: true },
-            { label: 'herb-2', shape: 'square', boxes: 2, inline: true }
-        ],
-        step: (): StepModule => import('@/components/steps/talents/HerbalismStep.vue'),
-        defaults: (): D.HerbalismData => ({ crucibles: { prefix: '', suffix: '' } })
-    },
+    augury: { path: Path.DRUID, tracker: [{ label: 'omens', shape: 'square', boxes: 2, pool: true }] },
+    awaken: { path: Path.DRUID },
     'kindred-spirits': { path: Path.DRUID },
+    'primal-growth': { path: Path.DRUID, tracker: [checkbox('use')] },
     'primordial-bonds': {
         path: Path.DRUID,
+        // One charge per element, as the sheet's A. E. F. W. boxes
         tracker: (['air', 'earth', 'fire', 'water'] as const).map((element) => ({
-            label: element,
+            label: `${element}-short`,
             shape: 'square' as const,
             boxes: 1,
-            extra: 1,
-            inline: true
+            cell: true
         })),
         step: (): StepModule => import('@/components/steps/talents/PrimordialBondsStep.vue'),
         defaults: (): D.PrimordialBondsData => ({
@@ -88,8 +69,7 @@ export const PATH_TALENTS = {
         defaults: (): D.TrueShapeData => ({ shape: '', wildTalents: ['', ''] }),
         summarize: S.summarizeTrueShape
     },
-    'verdant-whispers': { path: Path.DRUID },
-    windcaller: { path: Path.DRUID, tracker: [PUSH] },
+    windcaller: { path: Path.DRUID, tracker: [checkbox('use')] },
 
     'arcane-training': {
         path: Path.FIGHTER,

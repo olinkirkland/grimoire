@@ -56,13 +56,9 @@ const maxPoints = computed(() => {
     props.adventurer.talents.forEach((talent) => {
         // Get the talent template
         const template = getTalentTemplate(talent);
-        if (template) {
-            // Check if the talent has a Modify.STATS value
-            if (Modify.STATS in template && template[Modify.STATS]) {
-                // Add the value to the starting max points
-                points += template[Modify.STATS];
-            }
-        }
+        // Add the talent's Modify.STATS value, if any, to the starting max points (no CE talent has one today)
+        const bonus: unknown = template ? Reflect.get(template, Modify.STATS) : undefined;
+        if (typeof bonus === 'number') points += bonus;
     });
 
     return points;
