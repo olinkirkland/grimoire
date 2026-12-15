@@ -15,7 +15,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
   - Review step: "Open Sheet" and "Print" become one "Print sheet" button that opens the sheet page in a new tab (`target=_blank` / `window.open` with the router-resolved URL).
   - The sheet page shows only the sheet: no back button, no print button, no header, footer, consent banner or other app UI on screen or in print. The print dialog opens automatically once fonts have loaded (current `?print=1` behaviour, now always).
   - Done: new tab shows only sheet pages at full size; the print PDF is unchanged (1 page per sheet page); remove now-unused strings.
-- [~] #28 **Home page rework** (M) — `client/src/components/pages/TheHomePage.vue`, App Settings and a new Attribution modal under `client/src/components/modals/templates/`, `client/src/controllers/` as needed, translations. _(in progress: `feat/home-rework`)_
+- [x] #28 **Home page rework** (M) — `client/src/components/pages/TheHomePage.vue`, App Settings and a new Attribution modal under `client/src/components/modals/templates/`, `client/src/controllers/` as needed, translations.
   - Rename "New Adventurer" → "New Character" everywhere in the UI; App Settings text "Adventurers are stored locally…" → "Data is stored locally…".
   - New Character becomes a large XL call-to-action button with no "+" icon.
   - A "Settings" button (icon + word) floats bottom right on desktop; on mobile it sits in the flow at the bottom, under the character list.
