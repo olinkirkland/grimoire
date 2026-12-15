@@ -175,5 +175,13 @@ export const CORE_TALENTS = {
         tracker: [PUSH],
         step: (): StepModule => import('@/components/steps/core-talents/InfusionStep.vue'),
         defaults: (): D.InfusionData => ({ babble: '', babbleCrucibles: { prefix: '', suffix: '' } })
+    },
+    panache: {
+        path: Path.SWASHBUCKLER,
+        core: true,
+        tracker: [{ label: 'panache', shape: 'square', boxes: 2, extra: 3, perRow: 2 }, checkbox('interrupt')],
+        step: (): StepModule => import('@/components/steps/core-talents/PanacheStep.vue'),
+        defaults: (): D.PanacheData => ({ entanglements: ['', '', ''], creeds: [], customCreed: '' }),
+        summarize: S.summarizePanache
     }
 } satisfies Record<string, TalentSpec>;

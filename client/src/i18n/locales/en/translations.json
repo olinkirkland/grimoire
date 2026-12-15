@@ -1358,6 +1358,65 @@
             "empty": "No spell theorems found.",
             "title": "Mastered Theorem"
         },
+        "Natural-moxie": {
+            "Painter": {
+                "skills": "Natural moxie: {skills}"
+            },
+            "Skills": {
+                "blend-in": {
+                    "description": "Keep a low profile.",
+                    "name": "Blend in"
+                },
+                "charm": {
+                    "description": "Persuade with personality.",
+                    "name": "Charm"
+                },
+                "investigate": {
+                    "description": "Study, observe, connect dots.",
+                    "name": "Investigate"
+                },
+                "negotiate": {
+                    "description": "Bargain and settle terms.",
+                    "name": "Negotiate"
+                },
+                "network": {
+                    "description": "Use contacts and resources.",
+                    "name": "Network"
+                },
+                "parkour": {
+                    "description": "Run, climb, leap efficiently.",
+                    "name": "Parkour"
+                },
+                "ambush": {
+                    "description": "Plan and attack unseen.",
+                    "name": "Ambush"
+                },
+                "deception": {
+                    "description": "Lie, disguise, and act.",
+                    "name": "Deception"
+                },
+                "dismantle": {
+                    "description": "Sabotage, pick locks, disable.",
+                    "name": "Dismantle"
+                },
+                "provoke": {
+                    "description": "Manipulate, incite emotions.",
+                    "name": "Provoke"
+                },
+                "sleight-of-hand": {
+                    "description": "Pickpocket, filch, steal.",
+                    "name": "Sleight of hand"
+                },
+                "stealth": {
+                    "description": "Hide, move unseen.",
+                    "name": "Stealth"
+                }
+            },
+            "above-board": "Above Board",
+            "below-table": "Below Table",
+            "instructions": "Choose two skills from the Expertise talent. Take +1d when using these skills.",
+            "title": "Natural Moxie"
+        },
         "Oathsworn": {
             "Oath": {
                 "Tenet": {
@@ -1551,6 +1610,74 @@
             "obligations": "<strong>Obligations</strong>: Each patron has different demands. You have an extra story arc to rep- resent their demands. Some patrons expect meaningful progress, while others ask only for the lightest of service. You define what this means.<br />Before each session, discuss this story arc. Your patron has an <strong><em>8d Patience</em></strong> pool. Roll it if your patron was not satisfied with last session's progress. At 0d, your patron will give you a visit in some form to <strong><em>clear up the issue</em></strong>, replenishing the pool.",
             "title": "Pact"
         },
+        "Panache": {
+            "Creed": {
+                "Table": {
+                    "alls-fair": "all's fair in love and war",
+                    "sword-of-justice": "wield the sword of justice",
+                    "accept-every-challenge": "accept every challenge",
+                    "coin-is-meant-to-be-spent": "coin is meant to be spent",
+                    "infamous-is-still-famous": "infamous is still famous",
+                    "well-mannered": "well-mannered even in dire times",
+                    "honor-is-only-for-the-dead": "honor is only for the dead",
+                    "a-good-story": "a good story beats any reward",
+                    "never-kill-the-helpless": "never kill the helpless",
+                    "death-before-dishonor": "death before dishonor",
+                    "no-plan-at-all": "the best plan is no plan at all",
+                    "only-a-fair-fight": "only a fair fight measures skill"
+                },
+                "custom-label": "Your own creed",
+                "custom-placeholder": "e.g., never leave a debt unpaid",
+                "instructions": "<h5>Optional</h5> <strong>Creed</strong>: Many thrilling duelists have a code, a rule they never break, a line they will never cross, or a proverb they live their life by. How devoted to it are you? Choose up to 2 below, or create your own."
+            },
+            "Entanglements": {
+                "Adjectives": {
+                    "spurned": "spurned",
+                    "lifelong": "lifelong",
+                    "obsessed": "obsessed",
+                    "bitter": "bitter",
+                    "vengeful": "vengeful",
+                    "adoring": "adoring",
+                    "treacherous": "treacherous",
+                    "innocent": "innocent",
+                    "jealous": "jealous",
+                    "ambitious": "ambitious",
+                    "mysterious": "mysterious",
+                    "secret": "secret"
+                },
+                "People": {
+                    "patron": "patron",
+                    "partner": "partner",
+                    "investigator": "investigator",
+                    "rival": "rival",
+                    "paramour": "paramour",
+                    "fan": "fan",
+                    "mentor": "mentor",
+                    "friend": "friend",
+                    "faction": "faction",
+                    "muse": "muse",
+                    "relative": "relative",
+                    "protege": "protégé"
+                },
+                "adjectives-title": "Who they are",
+                "people-title": "Who they were to you",
+                "instructions": "<h5>Optional</h5> <strong>Past Entanglements</strong>: A Swashbuckler is known by their past. Whose life is intertwined with the story of your deeds? Choose 2 people important in your tales by picking 1 from each side and smashing them together, and 1 more vital to your story that you don't know yet.",
+                "label": "Entanglement",
+                "placeholder-1": "e.g., spurned patron",
+                "placeholder-2": "e.g., bitter rival",
+                "placeholder-3": "someone vital to your story you don't know yet",
+                "template": "{adjective} {person}",
+                "unknown-label": "Not yet known"
+            },
+            "Painter": {
+                "creeds": "Creed: {creeds}",
+                "entanglements": "Past entanglements: {entanglements}"
+            },
+            "description": "You wield the spotlight as well as any blade, allowing great feats of charm and skill. Each scene, you have <strong>2 panache</strong> to fuel your derring-do. Before making a roll, you can spend <strong>panache</strong>, removing that many thorns. If you remove all thorns, they become <strong>panache dice</strong> instead, <em>increasing</em> the final result level on a 7 or 8. When one of your rolls is <strong><em>cut</em></strong> by a thorn, you gain 1 panache (ignoring your max).<br /><strong>Quick Wit</strong>: Once per session, you can <strong><em>interrupt</em></strong> an impact move with a: <em>humorous quip—quick flourish—timely distraction</em>.",
+            "growth": "At levels 2, 4, and 6, you gain +1 panache per scene.",
+            "sheet": "You wield the spotlight as well as any blade, allowing great feats of charm and skill. Each scene, you have <strong>2 panache</strong> to fuel your derring-do. Before making a roll, you can spend <strong>panache</strong>, removing that many thorns. If you remove all thorns, they become <strong>panache dice</strong> instead, <em>increasing</em> the final result level on a 7 or 8. When one of your rolls is <strong><em>cut</em></strong> by a thorn, you gain 1 panache (ignoring your max).<br /><strong>Quick Wit</strong>: Once per session, you can <strong><em>interrupt</em></strong> an impact move with a: <em>humorous quip—quick flourish—timely distraction</em>.<br />[Growth: At levels 2, 4, and 6, gain +1 panache per scene.]",
+            "title": "Panache"
+        },
         "Path": {
             "Adventurer": {
                 "also": "Custom Path",
@@ -1616,6 +1743,11 @@
                 "also": "Channeler, Elementalist, Stormcaller",
                 "description": "You are a conduit for ancient and unpredictable forces, shaping spells out of the raw magic that flows through you.",
                 "name": "Sorcerer"
+            },
+            "Swashbuckler": {
+                "also": "Fencer, Duelist, Buccaneer",
+                "description": "You fight with swagger, skill, and a smile, turning every clash into a daring performance, with luck ever by your side.",
+                "name": "Swashbuckler"
             },
             "Warlock": {
                 "also": "Blessed One, Cursed One, Occultist",
@@ -2663,6 +2795,41 @@
                 "sheet": "You can glide <em>(not fly)</em>. You gain a <strong><em>3d power pool</em></strong> while aloft, or <strong><em>4d</em></strong> if you have extreme height or speed. You must roll the pool as bonus dice with any physical roll made while aloft, including defenses. At 0d, you coast back to the ground.",
                 "name": "Swiftwing"
             },
+            "Audacity": {
+                "description": "When you act with pure reckless abandon, <strong>5s count as 6s, but 4s count as 1s</strong>. Regardless of the outcome, those around you are briefly struck by: <em>awe—bewilderment—panic—excitement</em>.<br /><em>These are the kinds of ideas that you alone have the gall to attempt, consequences be damned—potentially as a <strong>tangle</strong> with voluntarily increased stakes.</em>",
+                "sheet": "When you act with pure reckless abandon, <strong>5s count as 6s, but 4s count as 1s</strong> on a follow-up. Regardless of the outcome, those around you are briefly struck by: <em>awe—bewilderment—panic—excitement</em>.",
+                "name": "Audacity"
+            },
+            "Fancy-footwork": {
+                "description": "On a perfect when you fight to <strong><em>setup</em></strong> an advantage or otherwise improve your positioning, you can roll a related task pool by: <em>seizing an opening—unnerving your foe</em>.",
+                "sheet": "On a perfect when you fight to <strong><em>setup</em></strong> an advantage or otherwise improve your positioning, you can roll a related task pool by: <em>seizing an opening—unnerving your foe</em>.",
+                "name": "Fancy Footwork"
+            },
+            "Improvise": {
+                "description": "You can <strong><em>push yourself</em></strong> and describe your creative use of your surroundings to take +1d. These improvised weapons and tools often stretch the bounds of reality with their use.",
+                "sheet": "Once per session, you can describe your creative use of your surroundings to take +1d. These improvised weapons and tools often stretch the bounds of reality with their use. You can <strong><em>push yourself</em></strong> to do it again.",
+                "name": "Improvise"
+            },
+            "Lucky": {
+                "description": "Each session you have a <strong>1d Luck</strong> pool. You can roll it as a bonus die after any roll you make and story rolls related to you. On a grim, <strong><em>take spark</em></strong>.",
+                "sheet": "Each session you have a <strong>1d Luck</strong> pool. You can roll it as a bonus die after any roll you make and story rolls related to you. On a grim, <strong><em>take spark</em></strong>.",
+                "name": "Lucky"
+            },
+            "Natural-moxie": {
+                "description": "Choose two skills from the Expertise talent (pg. 75). Take +1d when using these skills. [Prohibited: Rogue]",
+                "sheet": "Choose two skills from the Expertise talent (pg. 74). Take +1d when using these skills. [Prohibited: Rogue]",
+                "name": "Natural Moxie"
+            },
+            "Provoke": {
+                "description": "Once per session, through insult, boast, or challenge, you can goad the GM into spending <strong><em>suspense</em></strong> on an impact move targeting only you. You take +1d on the defense roll, and on a perfect, your foe: <em>is compelled to keep lashing out—leaves an opening—is utterly embarrassed</em>.",
+                "sheet": "Once per session, through insult, boast, or challenge, you can goad the GM into spending suspense on an impact move targeting only you. You take +1d on the defense roll, and on a perfect, they: <em>are compelled to keep lashing out—leave an opening—are utterly embarrassed</em>.",
+                "name": "Provoke"
+            },
+            "The-legend-of": {
+                "description": "Many recognize you as a hero, others as a cad and ne'er-do-well. Track tales of your exploits with campaign pools. <strong><em>Take spark</em></strong> when you play into it by: <em>leaving a calling card—saying your catchphrase in a dramatic moment—indulging a fan</em>. Use the crucible to discover what people have taken to calling you.",
+                "sheet": "Many recognize you as a hero, others as a cad and ne’er-do-well. Track tales of your exploits with campaign pools. When you play into it by: <em>leaving a calling card—saying your catchphrase in a dramatic moment—indulging a fan</em>, <strong><em>take spark</em></strong>.",
+                "name": "The Legend Of..."
+            },
             "Tactician": {
                 "description": "During an intense action sequence, you can <strong>push yourself</strong> to tag 3 scene elements right away and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>.",
                 "sheet": "During an intense action sequence, you can <strong>push yourself</strong> to tag 3 scene elements right away and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>.",
@@ -2751,6 +2918,64 @@
             "take-again": "Take again",
             "talent-by-path": "{path} Talent",
             "title": "Talents"
+        },
+        "The-legend-of": {
+            "Columns": {
+                "playful": "Playful",
+                "witty": "Witty",
+                "mysterious": "Mysterious",
+                "abstract": "Abstract",
+                "animal": "Animal",
+                "trade": "Trade"
+            },
+            "Name": {
+                "label": "Known as",
+                "placeholder": "e.g., The Crimson Phantom"
+            },
+            "Painter": {
+                "name": "Known as {name}"
+            },
+            "Words": {
+                "smiling": "smiling",
+                "red": "red",
+                "infallible": "infallible",
+                "dashing": "dashing",
+                "fantastic": "fantastic",
+                "wondrous": "wondrous",
+                "gallant": "gallant",
+                "artful": "artful",
+                "sly": "sly",
+                "silver": "silver",
+                "azure": "azure",
+                "gilded": "gilded",
+                "steel": "steel",
+                "crimson": "crimson",
+                "gray": "gray",
+                "silent": "silent",
+                "midnight": "midnight",
+                "masked": "masked",
+                "phantom": "phantom",
+                "marvel": "marvel",
+                "one": "one",
+                "justice": "justice",
+                "enigma": "enigma",
+                "mirage": "mirage",
+                "robin": "robin",
+                "hawk": "hawk",
+                "butterfly": "butterfly",
+                "fox": "fox",
+                "phoenix": "phoenix",
+                "viper": "viper",
+                "baron": "baron",
+                "wanderer": "wanderer",
+                "knight": "knight",
+                "rake": "rake",
+                "thief": "thief",
+                "avenger": "avenger"
+            },
+            "instructions": "Use the crucible below to discover what people have taken to calling you: smash a word from the left side together with one from the right.",
+            "template": "The {left} {right}",
+            "title": "The Legend Of..."
         },
         "Thieves-cant": {
             "description": "Every rogue worth their salt knows Thieves' Cant—a secret language of symbols used to share plans, warnings, and secrets right under everyone else's nose.",
@@ -3054,7 +3279,9 @@
             "grenades": "Grenades",
             "steam": "Steam",
             "wing": "Wing",
-            "vex": "Vex"
+            "vex": "Vex",
+            "panache": "Panache",
+            "use": "Use"
         },
         "Fields": {
             "bastions": "Bastions",

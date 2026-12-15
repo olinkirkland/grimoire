@@ -1,0 +1,77 @@
+{
+    "schemaVersion": 3,
+    "id": "50000016-0000-4000-8000-000000000016",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#8a2433",
+        "font": "Open Sans"
+    },
+    "name": "Rosalind Vane",
+    "playerName": "Tam",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "Harbor folk",
+        "wises": ["Ships", "Taverns", "Tides"]
+    },
+    "background": {
+        "name": "Fencing master's apprentice",
+        "wises": ["Blades", "Nobles", "Duels"]
+    },
+    "traits": ["confident", "rash"],
+    "notTraits": ["quiet"],
+    "desires": ["glory", "thrills"],
+    "notDesires": ["wealth"],
+    "features": ["a rakish grin", "a scarlet sash", "a scar along the jaw"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "swashbuckler",
+    "talents": ["natural-moxie", "the-legend-of", "lucky", "improvise"],
+    "talentsData": {
+        "panache": {
+            "entanglements": ["spurned patron", "bitter rival", ""],
+            "creeds": ["accept-every-challenge", "a-good-story"],
+            "customCreed": ""
+        },
+        "natural-moxie": {
+            "skills": ["charm", "parkour"]
+        },
+        "the-legend-of": {
+            "name": "The Crimson Phantom"
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 3,
+        "wits": 2,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Win back the family rapier"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "rivalry",
+            "description": "Still owes me a rematch"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

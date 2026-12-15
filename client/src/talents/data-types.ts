@@ -232,3 +232,22 @@ export interface FamiliarData {
 export interface MasteredTheoremData {
     theorem: number; // Index into the combined spellcraft + arcane training theorems, -1 for none
 }
+
+export interface PanacheData {
+    /** Past entanglements: two smashed from the crucible, then one you don't know yet. */
+    entanglements: string[];
+    /** Chosen creed ids (up to 2), from `assets/data/creeds.json`. */
+    creeds: string[];
+    /** A creed of the player's own. */
+    customCreed: string;
+}
+
+export interface NaturalMoxieData {
+    /** Two Expertise skill ids, from `assets/data/expertise-skills.json`. */
+    skills: string[];
+}
+
+export interface TheLegendOfData {
+    /** What people have taken to calling you. */
+    name: string;
+}

@@ -110,3 +110,13 @@ export function summarizeMasteredTheorem(data: D.MasteredTheoremData, adventurer
         })
     ];
 }
+
+export function summarizeNaturalMoxie(data: D.NaturalMoxieData): string[] {
+    if (data.skills.length === 0) return [];
+    const skills = data.skills.map((skill) => t(`Step.Natural-moxie.Skills.${skill}.name`));
+    return [t('Step.Natural-moxie.Painter.skills', { skills: joinStrings(skills) })];
+}
+
+export function summarizeTheLegendOf(data: D.TheLegendOfData): string[] {
+    return data.name.trim() ? [t('Step.The-legend-of.Painter.name', { name: data.name.trim() })] : [];
+}

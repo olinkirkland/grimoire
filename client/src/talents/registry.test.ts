@@ -120,7 +120,10 @@ describe('step definitions', () => {
         'alchemist',
         'specialty-school',
         'familiar',
-        'mastered-theorem'
+        'mastered-theorem',
+        // Community Edition paths
+        'natural-moxie',
+        'the-legend-of'
     ];
 
     it('has a step for the same talents as before, with the same types', () => {
@@ -230,7 +233,11 @@ describe('talent trackers', () => {
             swiftwing: ['wing:square:1:pool'],
             'tumultuous-mind': ['vex:square:1'],
             'mind-seed': ['interrupt:square:1'],
-            reader: ['story:circle:1']
+            reader: ['story:circle:1'],
+            panache: ['panache:square:2+3', 'interrupt:square:1'],
+            improvise: ['use:square:1'],
+            lucky: ['use:square:1'],
+            provoke: ['use:square:1']
         });
     });
 
