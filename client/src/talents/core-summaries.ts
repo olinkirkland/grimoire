@@ -113,12 +113,29 @@ const guildTraitList = (traits: string[]): string =>
 export function summarizeExpertise(data: D.ExpertiseData): string[] {
     const notes: string[] = [];
     const { guildTraits, notGuildTraits, crime } = data;
+    const skills = data.skills ?? [];
+    if (skills.length > 0)
+        notes.push(
+            t('Step.Expertise.Painter.skills', {
+                skills: joinStrings(skills.map((skill) => t(`Step.Natural-moxie.Skills.${skill}.name`)))
+            })
+        );
     if (guildTraits.length > 0)
         notes.push(t(`Step.Expertise.Painter.guild-traits`, { traits: guildTraitList(guildTraits) }));
     if (notGuildTraits.length > 0)
         notes.push(t(`Step.Expertise.Painter.not-guild-traits`, { traits: guildTraitList(notGuildTraits) }));
     if (crime.length > 0) notes.push(t(`Step.Expertise.Painter.criminal-history`, { crime }));
     return notes;
+}
+
+export function summarizeSorcery(data: D.SorceryData): string[] {
+    const twists = data.twists ?? [];
+    if (twists.length === 0) return [];
+    return [
+        t('Step.Sorcery.Painter.twists', {
+            twists: joinStrings(twists.map((twist) => t(`Step.Sorcery.Twists.${twist}`)))
+        })
+    ];
 }
 
 export function summarizePact(data: D.PactData): string[] {

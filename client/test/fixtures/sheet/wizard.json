@@ -38,7 +38,7 @@
         "hair": ""
     },
     "path": "wizard",
-    "talents": ["familiar", "alchemist", "mastered-theorem"],
+    "talents": ["specialty-school", "alchemist", "mastered-theorem"],
     "talentsData": {
         "spellcraft": {
             "spellCrucibles": {
@@ -65,9 +65,8 @@
                 }
             ]
         },
-        "familiar": {
-            "name": "Pipkin",
-            "description": "A one-eared jackdaw"
+        "specialty-school": {
+            "magicSchool": "evocation"
         },
         "alchemist": {
             "spellCrucibles": {

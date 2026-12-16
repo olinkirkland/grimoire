@@ -22,7 +22,12 @@ const TALENTS_DROPPED_CE = [
     'anchorshot',
     'mechanical-mount',
     'steamhammer',
-    'swiftwing'
+    'swiftwing',
+    // Rogue, Sorcerer, Warlock and Wizard (CE)
+    'trap-sense',
+    'hex',
+    'familiar',
+    'prepared-spell'
 ];
 
 /** A minimal v2 save. */
@@ -122,11 +127,11 @@ describe('dropping unregistered talents on load', () => {
     it('drops unknown talents and their talentsData from a current save', () => {
         const save = createAdventurer('Drop');
         save.path = 'wizard';
-        save.talents = ['familiar', 'no-such-talent'];
-        save.talentsData = { familiar: { name: 'Pip', description: '' }, 'no-such-talent': { a: 1 } };
+        save.talents = ['specialty-school', 'no-such-talent'];
+        save.talentsData = { 'specialty-school': { magicSchool: 'evocation' }, 'no-such-talent': { a: 1 } };
         const migrated = migrate(JSON.parse(JSON.stringify(save)));
-        expect(migrated.talents).toEqual(['familiar']);
-        expect(migrated.talentsData).toEqual({ familiar: { name: 'Pip', description: '' } });
+        expect(migrated.talents).toEqual(['specialty-school']);
+        expect(migrated.talentsData).toEqual({ 'specialty-school': { magicSchool: 'evocation' } });
     });
 
     it('drops unknown talents from older saves too', () => {

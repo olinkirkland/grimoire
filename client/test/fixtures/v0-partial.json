@@ -15,10 +15,10 @@
     "desires": [],
     "features": ["", "", ""],
     "path": "wizard",
-    "talents": ["spellcraft", "familiar"],
+    "talents": ["spellcraft", "specialty-school"],
     "talentsData": {
-        "familiar": {
-            "name": "Moss"
+        "specialty-school": {
+            "magicSchool": "evocation"
         },
         "spellcraft": {
             "theorems": ["fire"],

@@ -1,20 +1,25 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="70" floating-reference-tip>
+        <ReferenceCard :page="75" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Expertise.title`) }}</h3>
                 <p v-html="t(`Step.Expertise.description`)"></p>
-                <div class="skillset-list mt-4 grid grid-cols-2 gap-4 max-md:grid-cols-1">
-                    <ToggleCard
-                        v-for="skillset in skillsetData"
-                        @click="adventurer.talentsData[Step.EXPERTISE].skillset = skillset"
-                        :selected="adventurer.talentsData[Step.EXPERTISE].skillset === skillset"
-                        :key="skillset"
-                    >
-                        <p>{{ t(`Step.Expertise.Skillset.${capitalizeFirstLetter(skillset)}.name`) }}</p>
-                        <em>{{ t(`Step.Expertise.Skillset.${capitalizeFirstLetter(skillset)}.description`) }}</em>
-                    </ToggleCard>
+                <div class="skills mt-4 grid grid-cols-2 gap-4 max-md:grid-cols-1">
+                    <section v-for="(skills, group) in expertiseSkillsData" :key="group" class="flex flex-col gap-2.5">
+                        <h4>{{ t(`Step.Natural-moxie.${group}`) }}</h4>
+                        <ul class="grid grid-cols-2 gap-2.5">
+                            <ToggleCard
+                                v-for="skill in skills"
+                                :key="skill"
+                                @click="onClickToggleSkill(skill)"
+                                :selected="expertise.skills?.includes(skill) ?? false"
+                            >
+                                <p>{{ t(`Step.Natural-moxie.Skills.${skill}.name`) }}</p>
+                                <em>{{ t(`Step.Natural-moxie.Skills.${skill}.description`) }}</em>
+                            </ToggleCard>
+                        </ul>
+                    </section>
                 </div>
 
                 <Card class="growth mt-4">
@@ -77,11 +82,11 @@
 <script setup lang="ts">
 import type { AdventurerWithTalent } from '@/adventurer';
 import crimeData from '@/assets/data/crime.json';
+import expertiseSkillsData from '@/assets/data/expertise-skills.json';
 import guildTraitsData from '@/assets/data/guild-traits.json';
-import skillsetData from '@/assets/data/skillset.json';
 import { t } from '@/i18n/locale';
 import { Step } from '@/step';
-import { capitalizeFirstLetter } from '@/utils/string-util';
+import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
@@ -89,6 +94,25 @@ const props = defineProps({
         required: true
     }
 });
+
+const expertise = computed(() => props.adventurer.talentsData[Step.EXPERTISE]);
+// Saves made before the Community Edition text have no chosen skills yet
+expertise.value.skills ??= [];
+
+/** Expertise grants exactly three skills. */
+const MAX_SKILLS = 3;
+
+/** Toggles a skill; picking a fourth drops the oldest. */
+function onClickToggleSkill(skill: string) {
+    const skills = (expertise.value.skills ??= []);
+    const index = skills.indexOf(skill);
+    if (index !== -1) {
+        skills.splice(index, 1);
+        return;
+    }
+    skills.push(skill);
+    if (skills.length > MAX_SKILLS) skills.shift();
+}
 
 function onClickGenerateCrime() {
     const severity = crimeData.severity[Math.floor(Math.random() * crimeData.severity.length)];

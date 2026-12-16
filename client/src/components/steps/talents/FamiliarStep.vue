@@ -1,6 +1,6 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="talent.page" floating-reference-tip>
+        <ReferenceCard v-if="talent" :page="talent.page" floating-reference-tip>
             <div>
                 <h2>
                     {{
@@ -42,22 +42,24 @@
 </template>
 
 <script setup lang="ts">
-import type { AdventurerWithTalent } from '@/adventurer';
+import type Adventurer from '@/adventurer';
 import nameTablesData from '@/assets/data/familiar-name-tables.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import NamePicker from '@/components/ui/NamePicker.vue';
 import { t } from '@/i18n/locale';
-import { Step } from '@/step';
+import type { FamiliarData } from '@/talents/data-types';
 import { capitalizeFirstLetter } from '@/utils/string-util';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => AdventurerWithTalent<'familiar'>,
+        type: Object as () => Adventurer & { talentsData: { familiar: FamiliarData } },
         required: true
     }
 });
 
-const talent = talentDefinitionsData.find((talent) => talent.id === Step.FAMILIAR)!;
+// Familiar left the Wizard list in the Community Edition: this step is kept (unregistered) for the Witch path.
+const FAMILIAR = 'familiar';
+const talent = talentDefinitionsData.find((talent) => talent.id === FAMILIAR);
 </script>
 
 <style scoped lang="scss">

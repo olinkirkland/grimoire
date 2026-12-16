@@ -17,39 +17,17 @@
     },
     "heritage": {
         "name": "Sage",
-        "wises": [
-            "Libraries",
-            "Old tongues",
-            "Footnotes"
-        ]
+        "wises": ["Libraries", "Old tongues", "Footnotes"]
     },
     "background": {
         "name": "Apprentice",
-        "wises": [
-            "Cantrips",
-            "Cellars",
-            "Gossip"
-        ]
+        "wises": ["Cantrips", "Cellars", "Gossip"]
     },
-    "traits": [
-        "curious",
-        "quiet"
-    ],
-    "notTraits": [
-        "rash"
-    ],
-    "desires": [
-        "knowledge",
-        "wisdom"
-    ],
-    "notDesires": [
-        "glory"
-    ],
-    "features": [
-        "ink-stained fingers",
-        "silver streak in hair",
-        "soft laugh"
-    ],
+    "traits": ["curious", "quiet"],
+    "notTraits": ["rash"],
+    "desires": ["knowledge", "wisdom"],
+    "notDesires": ["glory"],
+    "features": ["ink-stained fingers", "silver streak in hair", "soft laugh"],
     "featuresCrucibles": {
         "age": "",
         "clothing": "",
@@ -59,9 +37,7 @@
         "hair": ""
     },
     "path": "wizard",
-    "talents": [
-        "familiar"
-    ],
+    "talents": ["specialty-school"],
     "talentsData": {
         "spellcraft": {
             "spellCrucibles": {
@@ -80,9 +56,8 @@
                 }
             ]
         },
-        "familiar": {
-            "name": "Pipkin",
-            "description": "A one-eared jackdaw"
+        "specialty-school": {
+            "magicSchool": "evocation"
         }
     },
     "stats": {
