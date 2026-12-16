@@ -53,9 +53,9 @@ Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition 
 - [x] #37 **CE text: Bard, Berserker, Cleric, Druid** (M) — talent data, translations, talent steps and sheet summaries for these paths. _After #36._
   - Core talent and all path talents match the CE wording and talent list (new talents added with any choices they need, removed ones deleted, Growth lines, page numbers). Sheet wording updated.
   - Done: each path's steps and sheet screenshot checked; tests and print still fit one page.
-- [~] #38 **CE text: Fighter, Monk, Paladin, Ranger** (M) — same as #37 for these paths. _After #37._ _(in progress: `feat/ce-paths-2`)_
+- [~] #38 **CE text: Fighter, Monk, Paladin, Ranger** (M) — same as #37 for these paths. _After #37._ _(in progress: `claude/ce-paths-2-be44ae`)_
 - [ ] #39 **CE text: Rogue, Sorcerer, Warlock, Wizard** (M) — same as #37 for these paths (Wizard loses Familiar to the Witch). _After #38._
-- [~] #40 **CE Artificer rework** (M) — Infusion core talent and the rewritten talent list (6 of 7 change), steps, sheet. Unhide the Artificer in the path picker (`PathStep.vue`). _After #36._ _(in progress: `feat/artificer`)_
+- [~] #40 **CE Artificer rework** (M) — Infusion core talent and the rewritten talent list (6 of 7 change), steps, sheet. Unhide the Artificer in the path picker (`PathStep.vue`). _After #36._ _(in progress: `claude/artificer-d9040c`)_
 - [ ] #41 **CE Psion rework** (M) — Awakened Mind and the rewritten talent list (4 of 7 change), steps, sheet. _After #36._
 - [ ] #42 **New path: Witch** (L) — Hidden Magic core talent, 7 path talents (incl. Familiar and Herbalism, reusing the existing step code), path data, steps, sheet panel, tests. _After #39 (Familiar/Herbalism move)._
 - [x] #43 **New path: Swashbuckler** (M) — Panache core talent, path talents, data, steps, sheet panel, tests. _After #36._
