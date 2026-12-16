@@ -49,13 +49,13 @@ const pathsOrder = [
     Path.FIGHTER,
     Path.MONK,
     Path.PALADIN,
+    Path.PSION,
     Path.RANGER,
     Path.ROGUE,
     Path.SORCERER,
     Path.SWASHBUCKLER,
     Path.WARLOCK,
     Path.WIZARD
-    // Path.PSION,
     // Path.ADVENTURER
 ];
 

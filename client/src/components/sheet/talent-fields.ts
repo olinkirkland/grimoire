@@ -22,7 +22,15 @@ function magicPathsAndTechniques(data: { magicPaths?: string[]; techniques?: str
 }
 
 export const TALENT_WRITE_INS: Record<string, WriteIn[]> = {
-    'awakened-mind': [{ label: 'bastions', value: () => '' }],
+    'awakened-mind': [
+        {
+            label: 'bastions',
+            value: (a) =>
+                joinStrings(
+                    (a.talentsData['awakened-mind']?.bastions ?? []).map((b) => t(`Step.Awakened-mind.Bastions.${b}`))
+                )
+        }
+    ],
     sorcery: [{ label: 'magic-paths', value: (a) => magicPathsAndTechniques(a.talentsData.sorcery) }],
     'eldritch-affinity': [
         { label: 'magic-paths', value: (a) => magicPathsAndTechniques(a.talentsData['eldritch-affinity']) }
@@ -33,7 +41,7 @@ export const TALENT_WRITE_INS: Record<string, WriteIn[]> = {
 };
 
 /** Talents whose notes line would repeat what a write-in box already shows. */
-export const SHOWN_IN_WRITE_INS = ['arcane-training'];
+export const SHOWN_IN_WRITE_INS = ['arcane-training', 'awakened-mind'];
 
 /** Player text for a talent's `field` trackers (pool boxes with a write-in beside them), in tracker order. */
 export function fieldValues(id: string, adventurer: Adventurer): string[] {

@@ -27,7 +27,10 @@ const TALENTS_DROPPED_CE = [
     'trap-sense',
     'hex',
     'familiar',
-    'prepared-spell'
+    'prepared-spell',
+    // Psion (CE)
+    'mind-seed',
+    'wilder'
 ];
 
 /** A minimal v2 save. */

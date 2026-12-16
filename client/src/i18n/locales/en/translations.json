@@ -218,8 +218,31 @@
             "title": "Arcs"
         },
         "Awakened-mind": {
-            "title": "Awakened Mind",
-            "sheet": "You have spellcasting ability. Your bastions act as touchstones for your magic. Each session, you have <strong>8 power points</strong>. Spend 1 power point to cast a spell. You can augment it by spending 1 or more points to: <em>cast a potent spell—take +1d (max once) on the roll—ignore thorns from damage—add another bastion as a touchstone</em>. [Growth: 2 levels/1 bastion, 2 power points per session]"
+            "Bastions": {
+                "biodynamics": "Biodynamics",
+                "clairsentience": "Clairsentience",
+                "metacreation": "Metacreation",
+                "psychokinesis": "Psychokinesis",
+                "telepathy": "Telepathy",
+                "transposition": "Transposition",
+                "instructions": "Choose <strong><em>two bastions</em></strong> that act as the touchstone for your psionic magic.",
+                "label": "Bastion",
+                "power": {
+                    "biodynamics": "Heal your broken arm. Hold your breath for hours. Run faster than a horse.",
+                    "clairsentience": "Sense a hidden truth. See into someone's dreams. Find the way home.",
+                    "metacreation": "Forge a glowing sword. Build a bridge of thought. Shape armor from pure will.",
+                    "psychokinesis": "Shatter a boulder. Push an enemy back. Lift a heavy object with your mind.",
+                    "telepathy": "Read someone's thoughts. Calm an angry mob. Implant a fleeting suggestion.",
+                    "transposition": "Teleport across a room. Switch places with an ally. Freeze someone in place."
+                }
+            },
+            "Painter": {
+                "bastions": "Bastions: {bastions}"
+            },
+            "description": "You have spellcasting ability. Choose <strong><em>two bastions</em></strong> which act as the touchstone for your psionic magic. You can cast spells using <strong>Wits</strong>, and can make them <strong><em>potent</em></strong> by adding <strong>instability</strong> afterward, eventually adding increasing thorns to your future spellcasting rolls. You can't cast potent spells once adding <strong>+2t</strong> from instability. Thorns from instability can't be ignored and reset at the beginning of each session. You gain more slots that don't add instability with growth.<br /><em>Each potent spell pulls at the threads in your mind, making your magic harder to control. You add thorns to all psionic spellcasting based on your instability, tracked by looking at the thorns on the lowest line you have marked. Consider what this progressive unraveling of your psyche looks like.</em>",
+            "growth": "At levels 3 and 6, you gain +1 instability slot at 0t, and +1 bastion.",
+            "sheet": "You have spellcasting ability. Choose two bastions which act as the touchstone for your psionic magic. You can cast spells using Wits, and can make them potent by adding instability afterward, eventually adding increasing thorns to your future spellcasting rolls. You can't cast potent spells once adding +2t from instability. Thorns from instability can't be ignored and reset at the beginning of each session. You gain more slots that don't add instability with growth. [Growth: At levels 3 and 6, gain +1 instability slot at 0t, and +1 bastion.]",
+            "title": "Awakened Mind"
         },
         "Background-2": { "title": "Background 2" },
         "Background": {
@@ -2543,9 +2566,9 @@
                 "name": "Distraction"
             },
             "Tumultuous-mind": {
-                "description": "Your presence is highly disturbing to others. The GM judges an NPC's response, or you can spend story to set it: <em>agitated—fractured—paranoid—repulsed</em>. Once per session when you would take vex, a nearby sentient creature—even an ally—must instead take a vex response.",
-                "sheet": "Your presence is highly disturbing. The GM judges an NPC’s response, or you can spend story to set it: <em>agitated—fractured—paranoid—repulsed</em>. Once per session when you would take vex, a nearby sentient creature must instead take a vex response.",
-                "name": "Disturbed Mind"
+                "description": "Your fractured mind bleeds into the consciousness of others. The GM judges an NPC's response, or you can spend <strong>thread</strong> to set it: <em>agitated—confused—paranoid—forgetful</em>. Once per session, when you would take vex, a nearby creature must take it instead.",
+                "sheet": "Your fractured mind bleeds into the consciousness of others. The GM judges an NPC's response, or you can spend <strong>thread</strong> to set it: <em>agitated—confused—paranoid—forgetful</em>. Once per session, when you would take vex, a nearby creature must take it instead.",
+                "name": "Tumultuous Mind"
             },
             "Divine-blessing": {
                 "description": "You have spellcasting as the Channel Divinity talent. Detail your god and choose 1 rite, a <strong><em>4d power pool</em></strong> <em>(per session)</em>. You can drop 1d and roll the pool to cast a potent spell. [Prohibited: Cleric]",
@@ -2717,15 +2740,20 @@
                 "sheet": "When you take a physical mark, you can instead choose to take a mental mark. When you clear a mark by rolling it, <strong>take spark</strong>.",
                 "name": "Mind Over Matter"
             },
-            "Mind-seed": {
-                "description": "When you plant thoughts or alter memories in someone's head, you can always choose to have them take effect exactly when you want them to. You can decide this at any time later. Once per session, you can use this for an <strong><em>interrupt</em></strong>.",
-                "sheet": "When you plant thoughts or alter memories in someone’s head, you can always choose to have them take effect exactly when you want them to. You can decide this at any time later. Once per session, you can use this for an <strong><em>interrupt</em></strong>.",
-                "name": "Mind Seed"
+            "Echo": {
+                "description": "Once per session, you can create a duplicate as a <strong><em>3d power pool</em></strong>. It is a second version of you, acting as you with shared knowledge, ability, and resources. You can roll 1d of its pool to have it: <em>assist you—trade places with you</em>.<br /><em>This isn't an interrupt: if you're targeted by an impact move, it's too late to switch. Harm isn't shared. If they're targeted, roll the pool (power pools, pg. 20).</em>",
+                "sheet": "Once per session, you can create a duplicate as a <strong><em>3d power pool</em></strong>. It is a second version of you, acting as you with shared knowledge, ability, and resources. You can roll 1d of its pool to have it: <em>assist you—trade places with you</em>.",
+                "name": "Echo"
+            },
+            "Foresight": {
+                "description": "You can catch small glimpses of the future. Once per session, you can describe a brief course of action while in a calm situation, and the GM will tell you the result. If there's risk, make a <strong>montage</strong> roll to see how it would play out. Afterward, you can decide whether to take the action.",
+                "sheet": "You can catch small glimpses of the future. Once per session, you can describe a brief course of action while in a calm situation, and the GM will tell you the result. If there's risk, make a <strong>montage</strong> roll to see how it would play out. Afterward, you can decide whether to take the action.",
+                "name": "Foresight"
             },
             "Mind-blast": {
-                "description": "On a critical on a bastion roll, refund the power points spent and gain 3 power points. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles.",
-                "sheet": "On a critical on a bastion roll, refund the power points spent and gain 3 power points. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles.",
-                "name": "Mind Thief"
+                "description": "On a critical bastion roll, <strong>ignore any increases to instability, and lower it by 1</strong>. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles. <em>[Psion Only]</em>",
+                "sheet": "On a critical bastion roll, <strong>ignore any increases to instability, and lower it by 1</strong>. This causes mental <strong><em>collateral damage</em></strong> around you: <em>confusion—hallucinations—headaches—panic</em>. One time only, you can make this a ritual-level effect, affecting all within miles. <em>[Psion Only]</em>",
+                "name": "Mind Blast"
             },
             "Opportunist": {
                 "description": "When someone nearby rolls defense, you take +1d on an immediate follow-up. On a critical by a nearby ally, you can <strong>push yourself</strong> to add a <strong><em>critical bonus</em></strong>.",
@@ -2759,13 +2787,13 @@
                 "name": "Primordial Bonds"
             },
             "Psychic-warrior": {
-                "description": "On a perfect with a feat of martial prowess, spend no power points and take +1d on an immediate follow-up with a bastion. You can't follow-up with a bastion you just used.",
-                "sheet": "On a perfect with a feat of martial prowess, spend no power points and take +1d on an immediate follow-up with a bastion. You can’t follow-up with a bastion you just used.",
+                "description": "You're able to turn your psychic volatility against others. You can freely create weapons made from pure willpower, using them with Wits. You take <strong>+1d</strong> to follow up with them when you: <em>take vex or rattled—increase your instability level</em>.<br /><em>This talent can be poached by any spellcaster. Flavor the weapons with your magical trappings.</em>",
+                "sheet": "You're able to turn your psychic volatility against others. You can create weapons made from pure willpower, using them with Wits. You take <strong>+1d</strong> to follow up with them when you: <em>take vex or rattled—increase your instability level</em>.",
                 "name": "Psychic Warrior"
             },
             "Reader": {
-                "description": "You gain 1 story per session and can spend story when you first meet someone to know their foremost surface thought—they are like an open book to you. If you follow-up on it, it counts as a <strong>setup</strong>.",
-                "sheet": "You gain 1 story per session and can spend story when you first meet someone to know their foremost surface thought—they are like an open book to you. If you follow-up on it, it counts as a <strong>setup</strong>.",
+                "description": "You gain <strong>1 thread</strong> per session and can spend thread when you first meet someone to know their foremost surface thought—they are like an open book to you. If you follow-up on it, it counts as a <strong>setup</strong>.",
+                "sheet": "You gain <strong>1 thread</strong> per session and can spend thread when you first meet someone to know their foremost surface thought—they are like an open book to you. If you follow-up on it, it counts as a <strong>setup</strong>.",
                 "name": "Reader"
             },
             "Rebuke": {
@@ -2928,10 +2956,10 @@
                 "sheet": "Once per session, if caught in a lie or red-handed, you can weasel your way out—for now. Make a story roll to see if they realize their mistake later. You can <strong>push yourself</strong> to do it again.",
                 "name": "Weasel"
             },
-            "Wilder": {
-                "description": "Your powers are inherently chaotic, either by nature or nurture, and you struggle to control them. Take +1d, but also +1t, on all psionic bastion rolls. You can never ignore thorns from any source, including by using your core talent. On a critical, regain the power points you just spent.",
-                "sheet": "Your powers are inherently chaotic, either by nature or nurture, and you struggle to control them. Take +1d, but also +1t, on all psionic bastion rolls. You can never ignore thorns from any source, including by using your core talent. On a critical, regain the power points you just spent.",
-                "name": "Wilder"
+            "Shift-form": {
+                "description": "Each session, you have a <strong><em>2d Shifter resource pool</em></strong>. You can roll the pool to alter your features and appearance, though you keep the same basic shape.<br /><em>This allows you to change your basic physical features. You might disguise yourself to infiltrate or blend in, but you're still clearly humanoid, and have the same capabilities.</em>",
+                "sheet": "Each session, you have a <strong><em>2d Shifter resource pool</em></strong>. You can roll the pool to alter your features and appearance, though you keep the same basic shape.",
+                "name": "Shift Form"
             },
             "Windcaller": {
                 "description": "Your voice carries on the winds over great distances. Once per session, you can summon or dismiss, but not control: <em>dense fog—extreme temperatures—heavy rain—snowfall—storms—strong winds</em>. You can <strong>push yourself</strong> to do it again. You can perform weather rituals without anchors.",
@@ -3308,6 +3336,10 @@
             "sacrificed": "Sacrificed",
             "grenades": "Grenades",
             "mischief": "Mischief",
+            "instability-0": "+0t",
+            "instability-1": "+1t",
+            "instability-2": "+2t",
+            "shift": "Shift",
             "vex": "Vex",
             "panache": "Panache",
             "use": "Use"

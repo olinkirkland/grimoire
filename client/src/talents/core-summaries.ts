@@ -167,3 +167,8 @@ export function summarizeInfusion(data: D.InfusionData): string[] {
         notes.push(t('Step.Infusion.Painter.touchstones', { touchstones: data.touchstones.trim() }));
     return notes;
 }
+
+export function summarizeAwakenedMind(data: D.AwakenedMindData): string[] {
+    const bastions = (data.bastions ?? []).map((bastion) => t(`Step.Awakened-mind.Bastions.${bastion}`));
+    return bastions.length > 0 ? [t('Step.Awakened-mind.Painter.bastions', { bastions: joinStrings(bastions) })] : [];
+}

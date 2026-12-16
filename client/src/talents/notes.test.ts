@@ -38,6 +38,13 @@ function make(path: string, talents: string[], talentsData: Record<string, unkno
 // Each fixture: [label, path, talents, talentsData]. Together they reach every case of the old painter switch.
 const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     [
+        'psion awakened mind',
+        'psion',
+        ['awakened-mind', 'echo'],
+        { 'awakened-mind': { bastions: ['telepathy', 'transposition'] } }
+    ],
+    ['psion empty awakened mind', 'psion', ['awakened-mind'], { 'awakened-mind': { bastions: [] } }],
+    [
         'artificer infusion',
         'artificer',
         ['infusion', 'grenades'],

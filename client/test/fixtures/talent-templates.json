@@ -45,7 +45,12 @@
     "animate-objects": null,
     "augury": null,
     "awaken": null,
-    "awakened-mind": null,
+    "awakened-mind": {
+        "bastions": []
+    },
+    "echo": null,
+    "foresight": null,
+    "shift-form": null,
     "background": null,
     "background-2": null,
     "bardic-lore": {
@@ -188,7 +193,6 @@
     "measured-tones": null,
     "mighty": null,
     "mind-over-matter": null,
-    "mind-seed": null,
     "mind-blast": null,
     "oathsworn": {
         "builder": "",
@@ -306,7 +310,6 @@
     "wild-shape": {
         "druidicTells": ""
     },
-    "wilder": null,
     "windcaller": null,
     "wisps": {
         "traits": []

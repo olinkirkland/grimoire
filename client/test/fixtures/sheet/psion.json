@@ -1,5 +1,5 @@
 {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "50000009-0000-4000-8000-000000000009",
     "createdAt": 1735689600000,
     "updatedAt": 1735776000000,
@@ -38,8 +38,12 @@
         "hair": ""
     },
     "path": "psion",
-    "talents": ["disturbed-mind", "reader"],
-    "talentsData": {},
+    "talents": ["echo", "foresight", "mind-blast", "psychic-warrior", "reader", "shift-form", "tumultuous-mind"],
+    "talentsData": {
+        "awakened-mind": {
+            "bastions": ["telepathy", "transposition"]
+        }
+    },
     "stats": {
         "brawn": 1,
         "agility": 1,
