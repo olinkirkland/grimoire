@@ -38,6 +38,25 @@ function make(path: string, talents: string[], talentsData: Record<string, unkno
 // Each fixture: [label, path, talents, talentsData]. Together they reach every case of the old painter switch.
 const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
     [
+        'artificer infusion',
+        'artificer',
+        ['infusion', 'grenades'],
+        {
+            infusion: {
+                touchstones: 'bellows, quicksilver, lens',
+                arcana: 'Skyhook',
+                babble: 'Boondspire',
+                babbleCrucibles: { prefix: '', suffix: '' }
+            }
+        }
+    ],
+    [
+        'artificer empty infusion',
+        'artificer',
+        ['infusion'],
+        { infusion: { touchstones: '', arcana: '', babble: '', babbleCrucibles: { prefix: '', suffix: '' } } }
+    ],
+    [
         'adventurer custom',
         'adventurer',
         ['custom', 'mighty'],

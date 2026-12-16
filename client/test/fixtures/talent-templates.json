@@ -13,7 +13,10 @@
         },
         "theorems": []
     },
-    "anchorshot": null,
+    "artificial-parts": null,
+    "magnum-opus": null,
+    "mischief-maker": null,
+    "trap-making": null,
     "animal-companion": {
         "name": "",
         "description": "",
@@ -179,6 +182,8 @@
         ]
     },
     "infusion": {
+        "touchstones": "",
+        "arcana": "",
         "babble": "",
         "babbleCrucibles": {
             "prefix": "",
@@ -200,7 +205,6 @@
         "theorem": -1
     },
     "measured-tones": null,
-    "mechanical-mount": null,
     "mighty": null,
     "mind-over-matter": null,
     "mind-seed": null,
@@ -300,10 +304,8 @@
     },
     "spelleater": null,
     "stats": null,
-    "steamhammer": null,
     "metamagic": null,
     "swift-recovery": null,
-    "swiftwing": null,
     "tactician": null,
     "talents": null,
     "tether": null,

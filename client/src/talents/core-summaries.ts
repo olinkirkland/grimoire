@@ -142,3 +142,11 @@ export function summarizePanache(data: D.PanacheData): string[] {
     if (creeds.length > 0) notes.push(t('Step.Panache.Painter.creeds', { creeds: joinStrings(creeds) }));
     return notes;
 }
+
+export function summarizeInfusion(data: D.InfusionData): string[] {
+    const notes: string[] = [];
+    if (data.arcana?.trim()) notes.push(t('Step.Infusion.Painter.arcana', { arcana: data.arcana.trim() }));
+    if (data.touchstones?.trim())
+        notes.push(t('Step.Infusion.Painter.touchstones', { touchstones: data.touchstones.trim() }));
+    return notes;
+}

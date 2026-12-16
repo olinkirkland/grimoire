@@ -41,6 +41,7 @@ const props = defineProps({
 });
 
 const pathsOrder = [
+    Path.ARTIFICER,
     Path.BARD,
     Path.BERSERKER,
     Path.CLERIC,
@@ -54,7 +55,6 @@ const pathsOrder = [
     Path.SWASHBUCKLER,
     Path.WARLOCK,
     Path.WIZARD
-    // Path.ARTIFICER,
     // Path.PSION,
     // Path.ADVENTURER
 ];

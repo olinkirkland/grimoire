@@ -173,9 +173,14 @@ export const CORE_TALENTS = {
     infusion: {
         path: Path.ARTIFICER,
         core: true,
-        tracker: [PUSH],
         step: (): StepModule => import('@/components/steps/core-talents/InfusionStep.vue'),
-        defaults: (): D.InfusionData => ({ babble: '', babbleCrucibles: { prefix: '', suffix: '' } })
+        defaults: (): D.InfusionData => ({
+            touchstones: '',
+            arcana: '',
+            babble: '',
+            babbleCrucibles: { prefix: '', suffix: '' }
+        }),
+        summarize: S.summarizeInfusion
     },
     panache: {
         path: Path.SWASHBUCKLER,

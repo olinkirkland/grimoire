@@ -217,18 +217,13 @@ export const PATH_TALENTS = {
     },
     'prepared-spell': { path: Path.WIZARD, tracker: [checkbox('story', 'circle')] },
 
-    anchorshot: { path: Path.ARTIFICER, tracker: [pool('anchor')] },
     'animate-objects': { path: Path.ARTIFICER },
-    wandslinger: {
-        path: Path.ARTIFICER,
-        tracker: ['blast-core', 'drill-shot', 'inferno-shot', 'scatter-shot', 'shrapnel-burst', 'tangler-shot'].map(
-            (ammo) => ({ ...checkbox(ammo), cell: true })
-        )
-    },
+    'artificial-parts': { path: Path.ARTIFICER },
     grenades: { path: Path.ARTIFICER, tracker: [pool('grenades')] },
-    'mechanical-mount': { path: Path.ARTIFICER },
-    steamhammer: { path: Path.ARTIFICER, tracker: [pool('steam')] },
-    swiftwing: { path: Path.ARTIFICER, tracker: [pool('wing')] },
+    'magnum-opus': { path: Path.ARTIFICER },
+    'mischief-maker': { path: Path.ARTIFICER, tracker: [checkbox('mischief')] },
+    'trap-making': { path: Path.ARTIFICER },
+    wandslinger: { path: Path.ARTIFICER, tracker: [checkbox('use')] },
 
     'tumultuous-mind': { path: Path.PSION, tracker: [checkbox('vex')] },
     'mind-seed': { path: Path.PSION, tracker: [checkbox('interrupt')] },
