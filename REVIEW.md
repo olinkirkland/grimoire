@@ -23,6 +23,11 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] Ranger: Quarry takes 2 traps, but the CE says 3.
 - [ ] Witch: the sheet heading says "Hidden Magic" where the CE sheet says "Words of Power".
 
+### Community Edition core content (see `analysis/ce-core-content.md`)
+
+- [ ] Crafter wise: the CE prints "trade contracts"; the app has "trade contacts". A CE typo, or a real change?
+- [ ] Arcs: the CE lists 6 extra arcs (spread the word … take charge) in a 4th column whose heading didn't extract. Check its heading on p.27.
+
 ## Not yet checked in the app
 
 - [ ] Summoner: the Monster Menagerie and Portal Network steps were never opened in the browser (they pass type check, build and tests).
