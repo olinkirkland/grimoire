@@ -1,5 +1,5 @@
 {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "id": "50000001-0000-4000-8000-000000000001",
     "createdAt": 1735689600000,
     "updatedAt": 1735776000000,
@@ -38,9 +38,19 @@
         "hair": ""
     },
     "path": "artificer",
-    "talents": ["grenades", "double-barreled-blunderbuss"],
+    "talents": [
+        "animate-objects",
+        "artificial-parts",
+        "grenades",
+        "magnum-opus",
+        "mischief-maker",
+        "trap-making",
+        "wandslinger"
+    ],
     "talentsData": {
-        "ingenuity": {
+        "infusion": {
+            "touchstones": "bellows, quicksilver, resonance, tether, lens, hinge",
+            "arcana": "Skyhook, Pocket Forge, Whisperbox",
             "babble": "Thermo-Gyroscopic Flux Inverter",
             "babbleCrucibles": {
                 "prefix": "",

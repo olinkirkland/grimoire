@@ -37,9 +37,7 @@ export function buildPathItems(adventurer: Adventurer): PathItem[] {
     return [
         { kind: 'subhead', label: 'core-talent' },
         ...(core ? [{ kind: 'talent', id: core, core: true } as const] : []),
-        ...(taken.length > 0
-            ? [{ kind: 'subhead', label: path === Path.ARTIFICER ? 'path-gadgets' : 'path-talents' } as const]
-            : []),
+        ...(taken.length > 0 ? [{ kind: 'subhead', label: 'path-talents' } as const] : []),
         ...taken.map((id): PathItem => ({ kind: 'talent', id, core: false })),
         { kind: 'bottom' }
     ];

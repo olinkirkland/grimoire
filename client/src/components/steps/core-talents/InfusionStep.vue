@@ -1,6 +1,6 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="146" floating-reference-tip>
+        <ReferenceCard :page="55" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Infusion.title`) }}</h3>
@@ -13,7 +13,21 @@
                 </Card>
             </div>
         </ReferenceCard>
-        <Card class="arcana">TODO: ARCANA</Card>
+        <Card class="arcana">
+            <p v-html="t('Step.Infusion.Arcana.instructions')"></p>
+            <InputGroup
+                v-model="adventurer.talentsData.infusion.touchstones"
+                :placeholder="t('Step.Infusion.Arcana.touchstones-placeholder')"
+            >
+                <span>{{ t('Step.Infusion.Arcana.touchstones-label') }}</span>
+            </InputGroup>
+            <InputGroup
+                v-model="adventurer.talentsData.infusion.arcana"
+                :placeholder="t('Step.Infusion.Arcana.arcana-placeholder')"
+            >
+                <span>{{ t('Step.Infusion.Arcana.arcana-label') }}</span>
+            </InputGroup>
+        </Card>
         <Card class="making-up-gadgets">
             <p v-html="t('Step.Infusion.Making-up-gadgets.instructions')"></p>
             <InputGroup

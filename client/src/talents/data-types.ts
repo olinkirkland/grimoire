@@ -140,6 +140,10 @@ export interface PactData {
 export type SpellcraftData = TheoremBuilderData;
 
 export interface InfusionData {
+    /** The touchstones you know (6 to start, +2 at levels 2, 4 and 6), as free text. */
+    touchstones: string;
+    /** The major arcana you have created (3 to start, +1 at levels 2, 4 and 6), as free text. */
+    arcana: string;
     babble: string;
     babbleCrucibles: Crucibles;
 }

@@ -13,7 +13,15 @@ const v2ByPath: Record<string, Adventurer> = Object.fromEntries(
 );
 
 /** v1.4 talents the Community Edition dropped: normalize leaves them out of migrated saves. */
-const TALENTS_DROPPED_CE = ['influence', 'herbalism', 'verdant-whispers'];
+const TALENTS_DROPPED_CE = [
+    'influence',
+    'herbalism',
+    'verdant-whispers',
+    'anchorshot',
+    'mechanical-mount',
+    'steamhammer',
+    'swiftwing'
+];
 
 /** A minimal v2 save. */
 function v2(path: string, talents: string[], talentsData: Record<string, unknown> = {}): unknown {
@@ -70,6 +78,8 @@ describe('v2 -> v3 renames', () => {
         expect(migrated.talentsData['specialty-school']).toEqual({ magicSchool: 'evocation' });
         expect(migrated.talentsData.warcry).toEqual({ songs: ['Iron Hymn'] });
         expect(migrated.talentsData.infusion).toEqual({
+            touchstones: '',
+            arcana: '',
             babble: 'Whirligig',
             babbleCrucibles: { prefix: '', suffix: '' }
         });

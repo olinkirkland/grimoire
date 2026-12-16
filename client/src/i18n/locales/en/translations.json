@@ -1227,6 +1227,17 @@
             "title": "Hunter's Mark"
         },
         "Infusion": {
+            "Painter": {
+                "arcana": "Major arcana: {arcana}",
+                "touchstones": "Touchstones: {touchstones}"
+            },
+            "Arcana": {
+                "arcana-label": "Major arcana",
+                "arcana-placeholder": "e.g., Skyhook, Pocket Forge, Whisperbox",
+                "instructions": "<h5>Arcana</h5> Note the touchstones you know and the major arcana you have built from them.",
+                "touchstones-label": "Touchstones",
+                "touchstones-placeholder": "e.g., bellows, quicksilver, resonance, tether, lens, hinge"
+            },
             "Making-up-gadgets": {
                 "Babble-crucibles": {
                     "Prefixes": {
@@ -1240,7 +1251,7 @@
                         "cogg": "cogg",
                         "cran": "cran",
                         "dab": "dab",
-                        "fib": "fib",
+                        "flib": "flib",
                         "fizzi": "fizzi",
                         "fum": "fum",
                         "glim": "glim",
@@ -1271,15 +1282,19 @@
                         "al": "al",
                         "ator": "ator",
                         "bolt": "bolt",
+                        "cog": "cog",
                         "con": "con",
                         "craft": "craft",
                         "crank": "crank",
                         "drum": "drum",
                         "flux": "flux",
                         "fuse": "fuse",
+                        "gear": "gear",
+                        "gram": "gram",
                         "hinge": "hinge",
                         "knob": "knob",
                         "lash": "lash",
+                        "lock": "lock",
                         "lume": "lume",
                         "mage": "mage",
                         "matic": "matic",
@@ -1288,6 +1303,7 @@
                         "nic": "nic",
                         "nox": "nox",
                         "phage": "phage",
+                        "plex": "plex",
                         "press": "press",
                         "ring": "ring",
                         "scope": "scope",
@@ -1348,10 +1364,10 @@
                 "label": "Gadget",
                 "placeholder": "e.g., Boondspire is a metal gadget, powered by steam, that protects but is noisy"
             },
-            "description": "You harness the power of creativity. Begin play with <strong><em>1 minor arcana</em></strong> and <strong><em>1 major arcana</em></strong> (you can choose a preset or work with the GM to create your own arcana). You do not have talents—instead choose a <strong>gadget</strong> from your path list or reflavor anon-path talent as a gadget.<br />When given time, you can pull off <strong><em>potent feats of mechanical ingenuity</em></strong> like <em>crafting a temporary device without proper materials</em> or <em>combining arcana and gadgets for wild effects</em>.<br />You can <strong>push yourself</strong> to do it on the spot.<br /><strong><em>Engineering</em></strong>: Take +1d at creating, repairing, or destroying mechanisms and arcana.",
-            "growth": "Every 2 levels, gain a new minor and major arcana.",
-            "sheet": "Begin play with 1 minor and 1 major arcana. When given time, you can pull off <strong><em>potent feats of mechanical ingenuity</em></strong>. You can push yourself to do it on the spot. Others can use your gadgets, but take +1t and must always roll to use them. [Growth: 2 levels/1 minor arcana and 1 major arcana]<br /><strong><em>Engineering</em></strong>: Take +1d at creating, repairing, or destroying mechanisms and arcana.",
-            "title": "Ingenuity"
+            "description": "You harness the power of creativity. You know <strong><em>6 touchstones</em></strong> from the arcana crucibles (and all functions), and have created <strong><em>3 major arcana</em></strong> using them. Anyone can use them with the most relevant stat (as arcana), though it always carries risk for those other than you. Given time, you can: disassemble and rebuild them using any touchstones you know—pull off a <strong><em>potent feat of mechanical ingenuity</em></strong>. You can <strong>push yourself</strong> to do it on the spot.<br /><strong><em>Engineer</em></strong>: Take +1d at creating, repairing, or destroying mechanisms and arcana. You can also deconstruct arcana to learn their touchstones, destroying them in the process.<br /><em>Arcana doesn’t regain uses when rebuilt, but those that expand vantage can still do so.</em>",
+            "growth": "At levels 2, 4, and 6, you can create +1 major arcana, and learn 2 touchstones.",
+            "sheet": "You harness the power of creativity. You know <strong><em>6 touchstones</em></strong> from the arcana crucibles, and have created <strong><em>3 major arcana</em></strong> using them. Anyone can use them with the most relevant stat (as arcana), though it always carries risk for those other than you. Given time, you can: disassemble and rebuild them using any touchstones you know—pull off a <strong><em>potent feat of mechanical ingenuity</em></strong>. You can push yourself to do it on the spot.<br /><strong><em>Engineer</em></strong>: Take +1d at creating, repairing, or destroying mechanisms and arcana. You can also deconstruct arcana to learn their touchstones, destroying them in the process. [Growth: At levels 2, 4, and 6, gain +1 major arcana and +2 learned touchstones.]",
+            "title": "Infusion"
         },
         "Mastered-theorem": {
             "Painter": { "mastered-theorem": "Mastered Theorem: {theorem} ({magicSchool})" },
@@ -1685,8 +1701,8 @@
                 "name": "Adventurer"
             },
             "Artificer": {
-                "also": "Inventory, Mechanist, Tinker",
-                "description": "You shape the world with your creations, blending ingenuity, technology, and just a touch of magic to forge wonders from the mundane.",
+                "also": "Enchanter, Tinkerer, Inventor",
+                "description": "You shape the world with your creations, blending ingenuity, craftsmanship, and magic to forge and enchant wonders.",
                 "name": "Artificer"
             },
             "Bard": {
@@ -2394,10 +2410,10 @@
                 "sheet": "Each session, you have a <strong><em>4d Potions</em></strong> resource pool. You can have a minor potion and roll the pool, or drop 1 and roll for a major potion. You know recipes for your spell theorems, plus two more. Learn new recipes by sacrificing potions.",
                 "name": "Alchemist"
             },
-            "Anchorshot": {
-                "description": "You have a hook, harpoon, and rope contraption that anchors large monsters to the ground. With it, you have <strong><em>potency</em></strong> to hinder the movement of anything elephant-sized or larger. When hit, the target becomes <strong><em>4d Tethered</em></strong>. It anchors to the ground so you can leave it.",
-                "sheet": "You have <strong><em>potency</em></strong> to hinder the movement of anything elephant-size or larger. When hit, the target becomes <strong><em>4d Tethered</em></strong>. It anchors to the ground so you can leave it.",
-                "name": "Anchorshot"
+            "Artificial-parts": {
+                "description": "You have enhanced replacement body parts. Choose <strong><em>3 benefits</em></strong> for them: <em>built-in weapon—detachable—independent—keen sense—storage—strong</em>. Each perk can be activated once per session to take +1d on a related roll. They also have a drawback: <em>noisy—horrifying—unreliable—power source</em>.",
+                "sheet": "You have enhanced replacement body parts. Choose <strong><em>3 benefits</em></strong> for them: <em>built-in weapon—detachable—independent—keen sense—storage—strong</em>. Each perk can be activated once per session to take +1d on a related roll. They also have a drawback: <em>noisy—horrifying—unreliable—power source</em>.",
+                "name": "Artificial Parts"
             },
             "Animal-companion": {
                 "description": "You're accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> that it knows and <strong><em>2 flaws</em></strong> that it has:<br /><strong>Tricks</strong>: <em>distract—fight—guard—perform—rescue—retrieve—scout—search—track—warn.</em><br /><strong>Flaws</strong>: <em>aggressive—clumsy—grumpy—insatiable—jumpy—noisy—overprotective—scary—unruly.</em><br />You roll 3d for anything it knows a trick for and 1d on everything else. It has only two damage boxes, <strong><em>marked</em></strong> (for any mark) and <strong><em>hurt</em></strong> (for bloodied or rattled). You can always have it exit a scene when hurt. If lost, you can bond with a new animal or select a new talent.<br /><em>Special: You can take this talent again to grant it 3 more tricks and another marked box.</em>",
@@ -2430,9 +2446,9 @@
                 "name": "Authority"
             },
             "Animate-objects": {
-                "description": "You have three small helpers you created. Each has a different descriptor, an adjective that determines what tasks they can do. Each session, each has a <strong><em>2d power pool</em></strong> you roll to perform tasks. When assisting, they roll 1d of their pool. They can follow simple commands, without which they will simply search for you.",
-                "sheet": "You have three small helpers you created. Each session, each has a <strong><em>2d power pool</em></strong> you roll to perform tasks. When assisting, they roll 1d of their pool. [Read full book description.]",
-                "name": "Automatons"
+                "description": "Given time, you can bestow a semblance of life into objects, giving them a <strong><em>2d Animated</em></strong> power pool, and controlling them with simple one-word commands. They can roll 1d of their power pool to assist you. You can reliably command up to three of these at a time, with others following their nature.<br /><em>“Following their nature” means they mindlessly do what they were created to do. Brooms sweep, wrenches crank bolts, daggers attack—all without direction from you.</em>",
+                "sheet": "Given time, you can bestow a semblance of life into objects, giving them a <strong><em>2d Animated</em></strong> power pool. They can only act within their nature or with simple one-word commands. They can roll 1d of their power pool to assist you. You can reliably command up to three of these at a time, with others following their nature.",
+                "name": "Animate Objects"
             },
             "Awaken": {
                 "description": "Once per scene, you may awaken a living natural feature—plants, animals, fungi, or the like—within or nearby the scene. It gains awareness and purpose, forming a <strong><em>3d power pool</em></strong> you can direct, guided by its nature. One time only, you can make this a ritual-level effect.",
@@ -2490,9 +2506,9 @@
                 "name": "Divine Blessing"
             },
             "Wandslinger": {
-                "description": "You have a firearm that fires specialized, crafted ammo. You get one shot of each per session. When you shoot, choose the ammo: <em>blast core—drill shot—inferno shot—scatter shot—shrapnel burst—tangler shot</em>. Each shot has a secondary or <strong><em>collateral effect</em></strong> related to the type. You can fire two ammo types at the same time for a <strong><em>potent shot</em></strong>.",
-                "sheet": "You can fire each type of specialized ammo once per session. When you shoot, choose the ammo: <em>blast core—drill shot—inferno shot—scatter shot—shrapnel burst—tangler shot</em>. Each shot has a secondary or <strong><em>collateral effect</em></strong> related to the type. You can fire two ammo types at the same time for a <strong><em>potent shot</em></strong>.",
-                "name": "Double-barreled Blunderbuss"
+                "description": "You have a specialized wand and can use it to fire the following bolts of magic using Wits: <em>acid burst—force blast—ice shard—inferno bolt—static charge—stun beam</em>. Once per session, you can cause a secondary effect (as a critical) related to the type.",
+                "sheet": "You have a specialized wand and can use it to fire the following bolts of magic using Wits: <em>acid burst—force blast—ice shard—inferno bolt—static charge—stun beam</em>. Once per session, you can cause a secondary effect (as a critical) related to the type.",
+                "name": "Wandslinger"
             },
             "Dynamic-entrance": {
                 "description": "You can always appear in a scene exactly where and when you want, limited only by your physical capabilities. Make a 3d story roll to describe your entrance and its effect.",
@@ -2555,8 +2571,8 @@
                 "name": "Got Your Back"
             },
             "Grenades": {
-                "description": "Each session, you have a <strong><em>4d Grenades</em></strong> resource pool. You have access to the following bombs: <em>choking—flashbang—glue—smoke—stink</em>. Bombs can affect multiple targets or an area even without <strong><em>potency</em></strong>. You can drop 1 and roll the pool to have a <strong><em>potent grenade</em></strong>.",
-                "sheet": "Each session, you have a <strong><em>4d Grenades</em></strong> resource pool. You have access to the following bombs: <em>choking—flashbang—glue—smoke—stink</em>. Bombs can affect multiple targets or an area even without potency. You can drop 1 and roll the pool to have a <strong><em>potent grenade</em></strong>.",
+                "description": "Each session, you have a <strong><em>3d Grenades</em></strong> resource pool. You have access to the following bombs: <em>entangle—force—fiery—gravity—obscuring—stun</em>. These grenades affect multiple targets or an area.",
+                "sheet": "Each session, you have a <strong><em>3d Grenades</em></strong> resource pool. You have access to the following bombs: <em>entangle—force—fiery—gravity—obscuring—stun</em>. These grenades affect multiple targets or an area.",
                 "name": "Grenades"
             },
             "Guardian": {
@@ -2649,10 +2665,10 @@
                 "sheet": "When you speak in measured tones, people always stop and listen—declare <strong><em>low risk</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
                 "name": "Measured Tones"
             },
-            "Mechanical-mount": {
-                "description": "You have a small mechanical vehicle, like a <em>steamwork spider</em> or <em>smoke-belching cart</em>. It has three features: <em>all-terrain—armored—burrowing—grappling hook—submergible—turbo boost</em>. You can activate each perk once per session to pull off a <strong><em>potent feat of piloting</em></strong>. It also has one drawback: <em>conspicuous—horrifying—slow—unreliable</em>.",
-                "sheet": "You have a small mechanical vehicle. It has three features: <em>all-terrain—armored—burrowing—grappling hook—submergible—turbo boost</em>. You can activate each perk once per session to pull off a <strong><em>potent feat of piloting</em></strong>. It also has one drawback: <em>conspicuous—horrifying—slow—unreliable</em>.",
-                "name": "Mechanical Mount"
+            "Mischief-maker": {
+                "description": "You can overload arcana to create a potent effect with it. Make a <strong><em>2d story roll</em></strong> as the magic goes haywire. Add +1t to the story roll each time you use this after the first, clearing them each session.",
+                "sheet": "You can overload arcana to create a potent effect with it. Make a <strong><em>2d story roll</em></strong> as the magic goes haywire. Add +1t to the story roll each time you’ve used this before, clearing them each session.",
+                "name": "Mischief Maker"
             },
             "Mighty": {
                 "description": "When given time, you can pull off <strong><em>potent feats of raw strength</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
@@ -2775,10 +2791,10 @@
                 "sheet": "You have a <strong><em>3d Spelleater pool</em></strong> <em>(per session)</em>. When you suffer from magic, roll the pool. If dice remain, ignore the effect and bank essence (max 2). Spend it to increase a spellcasting die result by 1, but it triggers wild surge.",
                 "name": "Spelleater"
             },
-            "Steamhammer": {
-                "description": "You have a large steam-infused warhammer. Each session, you have a <strong><em>6d Steamhammer</em></strong> power pool. You can roll the pool to pull off <strong><em>potent feats of pulverizing force</em></strong>. You can also not expend its steam to use it as a normal warhammer.",
-                "sheet": "Each session, you have a <strong><em>6d power pool</em></strong>. You can roll the pool to pull off <strong><em>potent feats of pulverizing force</em></strong>. You can also not expend its steam to use it as a normal warhammer",
-                "name": "Steamhammer"
+            "Magnum-opus": {
+                "description": "You’re in the process of creating a <strong><em>mythic arcana</em></strong>. Before each session, roll 3 random touchstones. Each time, you can choose 1 touchstone to lock in, never rolling for it again. Work with your GM to determine the arcana’s effects.<br /><em>If you’re unsure of what mechanics to use, consider the following: Each session, you have a 6d power pool for spell effects. You can drop 1d before rolling to make the effect potent.</em>",
+                "sheet": "You’re in the process of creating a <strong><em>mythic arcana</em></strong>. Before each session, roll 3 random touchstones. Each time, you can choose 1 touchstone to lock in, never rolling for it again. Work with your GM to determine the arcana’s effects.",
+                "name": "Magnum Opus"
             },
             "Metamagic": {
                 "description": "You can always cast spells subtly, able to conceal that you were the one that cast it. This doesn't defeat common sense, of course.",
@@ -2790,10 +2806,10 @@
                 "sheet": "On a perfect roll with an unmarked stat, clear a mark on another stat.",
                 "name": "Swift Recovery"
             },
-            "Swiftwing": {
-                "description": "You have <em>highly maneuverable</em> wings that allow you to glide (<em>not fly</em>). You gain a <strong><em>3d resource pool</em></strong> while aloft, or <strong><em>4d</em></strong> if you have extreme height or speed. You must roll the pool as bonus dice with any physical roll made while aloft, including defenses. At 0d, you coast back to the ground.",
-                "sheet": "You can glide <em>(not fly)</em>. You gain a <strong><em>3d power pool</em></strong> while aloft, or <strong><em>4d</em></strong> if you have extreme height or speed. You must roll the pool as bonus dice with any physical roll made while aloft, including defenses. At 0d, you coast back to the ground.",
-                "name": "Swiftwing"
+            "Trap-making": {
+                "description": "Given time, you can set <strong><em>potent traps</em></strong>, with an effect based on the style: <em>blade—collapse—entangle—fire—poison—alarm</em>. <strong>Push yourself</strong> to deploy a trap on the spot.",
+                "sheet": "Given time, you can set <strong><em>potent traps</em></strong>, with an effect based on the style: <em>blade—collapse—entangle—fire—poison—alarm</em>. <strong>Push yourself</strong> to deploy a trap on the spot.",
+                "name": "Trap Making"
             },
             "Audacity": {
                 "description": "When you act with pure reckless abandon, <strong>5s count as 6s, but 4s count as 1s</strong>. Regardless of the outcome, those around you are briefly struck by: <em>awe—bewilderment—panic—excitement</em>.<br /><em>These are the kinds of ideas that you alone have the gall to attempt, consequences be damned—potentially as a <strong>tangle</strong> with voluntarily increased stakes.</em>",
@@ -3217,7 +3233,6 @@
             "core-talent": "Core Talent",
             "path-talents": "Path Talents",
             "notes": "Notes",
-            "path-gadgets": "Path Gadgets",
             "talents": "Talents",
             "continued": "{name}, continued",
             "god": "God",
@@ -3269,16 +3284,8 @@
             "spelleater": "Spell.",
             "essence": "Ess.",
             "sacrificed": "Sacrificed",
-            "anchor": "Anchor",
-            "blast-core": "B",
-            "drill-shot": "D",
-            "inferno-shot": "I",
-            "scatter-shot": "SC",
-            "shrapnel-burst": "SH",
-            "tangler-shot": "T",
             "grenades": "Grenades",
-            "steam": "Steam",
-            "wing": "Wing",
+            "mischief": "Mischief",
             "vex": "Vex",
             "panache": "Panache",
             "use": "Use"

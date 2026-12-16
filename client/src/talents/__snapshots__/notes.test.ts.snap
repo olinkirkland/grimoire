@@ -11,6 +11,15 @@ MIGHTY: When given time, you can pull off potent feats of raw strength. You can 
 ]
 `;
 
+exports[`buildTalentNotes > artificer empty infusion 1`] = `[]`;
+
+exports[`buildTalentNotes > artificer infusion 1`] = `
+[
+  "Major arcana: Skyhook",
+  "Touchstones: bellows, quicksilver, lens",
+]
+`;
+
 exports[`buildTalentNotes > bard empty bardic lore 1`] = `[]`;
 
 exports[`buildTalentNotes > bard inspiration + bardic lore + warcry (non-path) 1`] = `
