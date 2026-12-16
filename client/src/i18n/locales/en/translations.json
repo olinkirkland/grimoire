@@ -141,7 +141,6 @@
                 "noisy": "Noisy",
                 "overprotective": "Overprotective",
                 "scary": "Scary",
-                "unfocused": "Unfocused",
                 "unruly": "Unruly"
             },
             "Name": { "label": "Name", "placeholder": "What do you call your companion?" },
@@ -153,7 +152,7 @@
             },
             "Special": {
                 "button": "Upgrade talent",
-                "instructions": "You can spend an additional talent to grant your animal companion 3 more tricks and another marked box.",
+                "instructions": "The GM may let you take this again to grant your animal companion 3 more tricks and another hurt damage box.",
                 "undo": "Undo talent upgrade"
             },
             "Tricks": {
@@ -169,7 +168,7 @@
                 "track": "Track",
                 "warn": "Warn"
             },
-            "description": "You're accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it.<br />You roll 3d for anything it knows a trick for and 1d on everything else. It has only two damage boxes, <strong><em>marked</em></strong> (for any mark) and <strong><em>hurt</em></strong> (for bloodied or rattled). You can always have it exit a scene when hurt. If lost, you can bond with a new animal or select a new talent.",
+            "description": "You're accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it.<br />You roll 3d for its tricks and 1d otherwise. It has only two damage boxes, <strong><em>marked</em></strong> (for any mark) and <strong><em>hurt</em></strong> (for any harm). It can always exit a scene when hurt. If lost, you can bond with a new animal.",
             "flaws": "Flaw",
             "title": "Animal Companion",
             "tricks": "Trick"
@@ -649,7 +648,7 @@
             "Martial-arts-style": {
                 "Concepts": {
                     "Crucible": {
-                        "adaptation": "adaptation",
+                        "adaptation": "adaption",
                         "air": "air",
                         "avalanche": "avalanche",
                         "brutality": "brutality",
@@ -784,9 +783,9 @@
                 "stances": "stances: {stances}",
                 "weapons": "weapons: {weapons}"
             },
-            "description": "Your body itself is a weapon, and anything in your hands is merely an extension of it.You never suffer thorns due to weapon matchups. Once per session, you can <strong>interrupt</strong> with a: <em>philosophical point—quick reaction—stunning strike</em>. Each scene, you have <strong>4 flow</strong>.<br />You can spend it to:<ul><li>Ignore difficulty thorns from: <em>being outnumbered—a single powerful opponent</em>.</li><li>Attempt a fluid maneuver. Before rolling, declare you want to also: <em>disarm them—redirect momentum—reposition you, them, or both</em>. On a perfect or messy, it happens.</li><li>Pull off a <strong><em>potent feat of mystical grace</em></strong>, like <em>running across water</em> or <em>falling harmlessly from a great height</em>. <em>For 1 more flow</em>, extend this to those you're touching.</li></ul>",
-            "growth": "Every 3 levels, increase flow by 1 per scene and interrupts by 1 per session.",
-            "sheet": "Never face a disadvantage due to a weapon matchup. Once per session, you can <strong>interrupt</strong> with a: <em>philosophical point—quick reaction—stunning strike</em>. Each scene, you have <strong>4 flow</strong>. Spend it to:<ul><li>Ignore difficulty thorns from: <em>being outnumbered—a single powerful opponent</em>.</li><li>Attempt a <strong><em>fluid maneuver</em></strong>. Before rolling, declare you want to also: <em>disarm them—redirect momentum—reposition you, them, or both</em>. On a perfect or messy, it happens.</li><li>Pull off a <strong><em>potent feat of mystical grace</em></strong>, like running across water or falling harmlessly from a great height. <em>For 1 more flow,</em> extend this to those you’re touching.</li></ul>[Growth: 3 levels/+1 flow per scene and +1 interrupts per session]",
+            "description": "Never face a disadvantage due to a weapon matchup. Once per session, you can <strong>interrupt</strong> with a: <em>philosophical point—quick reaction—stunning strike</em>. Each scene, you have <strong>4 flow</strong>.<br />Spend it to:<ul><li>Ignore thorns from: <em>being outnumbered—a single imposing opponent</em>.</li><li>Attempt a <strong><em>fluid maneuver</em></strong>. Before rolling, declare you want to also: <em>disarm them—redirect momentum—reposition you, them, or both</em>. On a perfect or messy, it happens.</li><li>Pull off a <strong><em>potent feat of mystical grace</em></strong>, like <em>running across water or falling harmlessly from a great height</em>. <em>For 1 more flow</em>, extend this to those you're touching.</li></ul>",
+            "growth": "At levels 3 and 6, gain +1 flow per scene and +1 interrupts per session.",
+            "sheet": "Never face a disadvantage due to a weapon matchup. Once per session, you can <strong>interrupt</strong> with a: <em>philosophical point—quick reaction—stunning strike</em>. Each scene, you have <strong>4 flow</strong>. Spend it to:<ul><li>Ignore thorns from: <em>being outnumbered—a single imposing opponent</em>.</li><li>Attempt a <strong><em>fluid maneuver</em></strong>. Before rolling, declare you want to also: <em>disarm them—redirect momentum—reposition you, them, or both</em>. On a perfect or messy, it happens.</li><li>Pull off a <strong><em>potent feat of mystical grace</em></strong>, like running across water or falling harmlessly from a great height. <em>For 1 more flow,</em> extend this to those you’re touching.</li></ul>[Growth: At levels 3 and 6, gain +1 flow per scene and +1 interrupt per session.]",
             "title": "Discipline"
         },
         "Divine-blessing": { "Painter": { "god": "God: {name}" }, "title": "Divine Blessing" },
@@ -1194,7 +1193,7 @@
         "Quarry": {
             "Painter": { "traps": "Favorite traps: {traps}" },
             "Signs-of-weakness": {
-                "instructions": "<h5>Advice</h5> <strong>Tell-tale Signs of Weakness</strong>: When you use your hunter's mark, detail a weakness, how you notice it, and how you can exploit it. This increases your ranger's competency and adds a level of detail to the hunt.<ul><li><strong>Fire Sensitivity</strong>: Flinches near flames, avoids heat, dry or cracked skin.</li><li><strong>Bright Light Weakness</strong>: Cloudy eyes, avoids light, panics near flashes.</li><li><strong>Vulnerable Anatomy</strong>: Exposed weak points, awkward movement, protects soft areas.</li><li><strong>Poison Susceptibility</strong>: Sluggish breathing, avoids carrion, soft or delicate skin.</li><li><strong>Tunnel Vision</strong>: Fixates on a single target, oblivious to surroundings, struggles to adapt.</li><li><strong>Poor Mobility</strong>: Heavy tracks, slow movement, struggles on uneven terrain.</li><li><strong>Sound Sensitivity</strong>: Wince at noises, large twitching ears, avoids loud terrain.</li><li><strong>Slow-minded</strong>: Delayed reactions, struggles to recognize threats, easily tricked by decoys.</li><li><strong>Predictable Instincts</strong>: Easily baited or lured, reacts predictably to threats, overcommits.</li></ul>"
+                "instructions": "<h5>Advice</h5> <strong>Tell-tale Signs of Weakness</strong>: When you tag a powerful quarry, use your resources to find a weakness, figure out how you can exploit it. These are some vulnerabilities you may discover:<ul><li><strong>Fire Sensitivity</strong>: Flinches near flames, avoids heat, dry or cracked skin.</li><li><strong>Bright Light Weakness</strong>: Cloudy eyes, avoids light, panics near flashes.</li><li><strong>Vulnerable Anatomy</strong>: Exposed weak points, protects soft areas.</li><li><strong>Poison Susceptibility</strong>: Sluggish breathing, avoids carrion, soft or delicate skin.</li><li><strong>Tunnel Vision</strong>: Fixates on a target, oblivious to surroundings, struggles to adapt.</li><li><strong>Poor Mobility</strong>: Heavy tracks, slow movement, struggles on uneven terrain.</li><li><strong>Sound Sensitivity</strong>: Wince at noises, large twitching ears, avoids loud terrain.</li><li><strong>Slow-minded</strong>: Delayed reactions, struggles to recognize threats, easily tricked.</li><li><strong>Predictable Instincts</strong>: Easily baited or lured, overcommits.</li></ul>"
             },
             "Traps": {
                 "Effects": {
@@ -1214,17 +1213,17 @@
                     "tripwire": "tripwire"
                 },
                 "builder": "Traps Builder",
-                "instructions": "<h5>Optional</h5> <strong>Favorite Traps</strong>: Combine an effect, trigger, and the word \"trap\" to make three traps you commonly use while hunting or scouting. These aren't limitations, just options ready to use when you need to lay a trap.",
+                "instructions": "<h5>Optional</h5> <strong>Favorite Traps</strong>: Combine and interpret an effect, trigger, and the word \"trap\" (poisonous bait trap) to make three traps you commonly use while hunting or scouting. These aren't limitations, just options ready to use when you need to lay a trap.",
                 "label": "Trap",
                 "placeholder-1": "e.g., noisy bait trap",
                 "placeholder-2": "e.g., poisonous bait trap",
                 "placeholder-3": "e.g., stunning hidden trap",
                 "template": "{effect} {trigger} trap"
             },
-            "description": "Twice per session, you can declare a weakness in a non-humanoid creature. Describe what you know or see, tagging it with a <strong><em>2d Weakness</em></strong> pool. When anyone targets the weakness specifically, you roll the pool as bonus dice on their roll. As it depletes, the creature learns to hide its weakness, causing it to shift its behavior. <strong>Take spark</strong> when a Weakness die rolls a perfect (not the overall result).<br /><strong><em>Prowess</em></strong>: Take +1d at stealth, traversal, setting traps, and tracking.",
-            "growth": "Every 2 levels, you can use Hunter's Mark one more time per session.",
-            "sheet": "Twice per session, you can declare a weakness in a non-humanoid creature. Describe and tag it with a <strong><em>2d Weakness</em></strong> pool. When anyone targets the weakness, roll the pool as bonus dice on their roll. <strong>Take spark</strong> when a Weakness die rolls a perfect (not the overall result). [Growth: 2 levels/+1 use per session]<br /><strong><em>Prowess</em></strong>: Take +1d at stealth, traversal, setting traps, and tracking.",
-            "title": "Hunter's Mark"
+            "description": "Once per session, you can choose a foe as your Quarry—the focus of your hunt. You have a <strong><em>Quarry die</em></strong>, a special d6. When you or an ally attempts to research, locate, or attack your quarry, add your quarry die to the roll. If a quarry die rolls a ‘6’, you can add a critical effect.<br /><strong><em>Survivalist</em></strong>: You take +1d when scouting, wrangling animals, placing traps, and on defense rolls against environmental hazards.",
+            "growth": "At levels 3 and 6, choose +1 Quarry per session.",
+            "sheet": "Once per session, you can choose a foe as your Quarry—the focus of your hunt. You have a <strong><em>Quarry die</em></strong>, a special d6. When you or an ally attempts to research, locate, or attack your quarry, add your quarry die to the roll. If a quarry die rolls a ‘6’, you can add a critical effect.<br /><strong><em>Survivalist</em></strong>: You take +1d when scouting, wrangling animals, placing traps, and on defense rolls against environmental hazards. [Growth: At levels 3 and 6, choose +1 Quarry per session.]",
+            "title": "Quarry"
         },
         "Infusion": {
             "Making-up-gadgets": {
@@ -1449,7 +1448,7 @@
                         "doubt": "doubt",
                         "faith": "faith",
                         "honor": "honor",
-                        "judgement": "judgement",
+                        "judgement": "judgment",
                         "justice": "justice",
                         "mercy": "mercy",
                         "revenge": "revenge",
@@ -1465,13 +1464,13 @@
                     "placeholder-3": "e.g., I swear to bring valor to the devout because of my arc to ...",
                     "template": "I swear to bring {virtue} {connector} {subject} {relation} {motivation} ..."
                 },
-                "instructions": "At character creation, or over the first few sessions, detail the <strong>three tenets</strong>  that form the core of your oath. Write your own specific tenets, or use the table to create flexible ones that you can refine and explore through play.<ul><li><strong>Rank the tenets in order of importance.</strong> If they conflict, following a higher one avoids violating a lower one.</li><li>When you violate a tenet, slash its box. For a second or severe violation, fill in the box—it is in heavy violation.</li><li>You break a tenet when you violate it again while in heavy violation <em>(filled box)</em>. You can no longer atone for that tenet. Breaking two tenets makes you an Oathbreaker.</li></ul>"
+                "instructions": "At character creation, or over the first few sessions, detail the <strong>three tenets</strong> that form the core of your oath. Write your own specific tenets, or use the table to create ones that you can explore through play. To write your own:<ul><li>Choose a character detail or two, such as a trait, bond, or background.</li><li>Link it to a short, actionable phrase. It should naturally arise from the fiction occasionally and present you with dilemmas. Work with the GM to ensure this as you write it.</li><li><strong>Rank the tenets in order of importance.</strong> If they ever conflict, following a higher one avoids violating a lower one.</li></ul>You must uphold your tenets, or risk violation. They are absolutes, but they can evolve as it makes sense or best serves the fiction. When you violate a tenet, slash its box. For a second or severe violation, fill in the box—it is in heavy violation. You break a tenet when you violate it again while in heavy violation <em>(filled box)</em>. You can no longer atone for that tenet. Atonement for tenets in violation requires great deeds that outweigh the severity of the violation—ask the other players if unsure. Once completed, clear the box."
             },
-            "description": "You draw power from an oath you swear to uphold until you die. Your oath is comprised of <strong>three core tenets</strong> which dictate your behavior. You don't take thorns from bloodied or rattled, instead taking +1d on rolls with the related physical or mental stats. Each session, you also have <strong>3 smite</strong>. When attacking someone in combat or argument, you can spend it 1-for-1 to drop dice from a task pool <strong><em>after</em></strong> rolling it.<br /><strong>Affirmation</strong>: Each session, you can <strong><em>give spark to one player</em></strong> who joined a scene involving your tenets, whether they followed them or tried leading you astray. When a tenet is in violation, discuss the toll that has had on you and think on a chance for atonement. <strong>Take 1 less smite</strong> for each tenet in violation. When you atone, <strong>take spark</strong>.",
-            "growth": "Every 2 levels, increase smite by 1.",
-            "sheet": "You draw power from your three tenets. You don’t take thorns from bloodied or rattled, instead taking +1d on rolls with the related physical or mental stats. Each session, you have <strong>3 smite</strong>. When attacking in combat or argument, spend it 1-for-1 to drop dice from a task pool <strong><em>after</em></strong> rolling it.<br /><strong>Affirmation</strong>: Before each session, state your tenets and discuss how they came up last session. <strong><em>Give spark to one player</em></strong> who joined a scene involving your tenets. <strong>Take 1 less smite</strong> for each tenet in violation. [Growth: 2 level/increase smite by 1]",
-            "oathbreaker": "<strong>Oathbreaker</strong>: You lose your Oathsworn core talent, but gain hidden potential. You may choose a new non-core talent or the Warlock's Pact core talent in its place.",
-            "redemption": "<strong>Redemption</strong> requires an appropriately epic Ritual of Atonement at a sacred place or a mythic deed to atone for your transgressions. Success restores your core talent while allowing you to keep the talent gained from breaking your oath. Redemption is possible only once.",
+            "description": "You draw power from your three tenets. When you add a thorn from bloodied, rattled, or desperate you also take +1d. Each session, you have <strong>3 smite</strong>. When acting with total conviction, spend it 1-for-1 to drop dice from a task pool <strong><em>after</em></strong> rolling it.<br /><strong>Affirmation</strong>: Before each session, state your tenets and discuss how they came up last session. Give spark to one player who joined a scene involving your tenets. <strong>Take 1 less smite</strong> for each tenet in violation.",
+            "growth": "At levels 2, 4, and 6, gain +1 smite per session.",
+            "sheet": "You draw power from your three tenets. When you add a thorn from bloodied, rattled, or desperate, you also take +1d. Each session, you have <strong>3 smite</strong>. When acting with total conviction, spend it 1-for-1 to drop dice from a task pool <strong><em>after</em></strong> rolling it.<br /><strong>Affirmation</strong>: Before each session, state your tenets and discuss how they came up last session. Give spark to one player who joined a scene involving your tenets. <strong>Take 1 less smite</strong> for each tenet in violation. [Growth: At levels 2, 4, and 6, gain +1 smite per session.]",
+            "oathbreaker": "<strong>Oathbreaker</strong>: Breaking two tenets makes you an Oathbreaker. You lose the Paladin's Oathsworn talent, but gain the Adventurer's Talented core talent in its place.",
+            "redemption": "<strong>Redemption</strong> requires an appropriate ritual or mythic deed. Success restores your core talent while allowing you to keep one path talent gained from breaking your oath. Redemption is possible only once.",
             "title": "Oathsworn"
         },
         "Otherworldly-form": {
@@ -1710,18 +1709,18 @@
                 "name": "Druid"
             },
             "Fighter": {
-                "also": "Blademaster, Duelist, Sergeant",
+                "also": "Blademaster, Warrior, Sergeant",
                 "description": "You become one with your weapon, and through it, you find your real purpose in this life.",
                 "name": "Fighter"
             },
             "Monk": {
                 "also": "Martial Artist, Mystic, Wanderer",
-                "description": "Your body is a vessel through which you channel your discipline into grace, precision, and the never-ending journey towards perfection.",
+                "description": "You channel your discipline into grace, and precision, as you follow your never-ending journey towards perfection.",
                 "name": "Monk"
             },
             "Paladin": {
                 "also": "Crusader, Champion, Justiciar",
-                "description": "You have sworn an oath and your unwavering dedication gives you powerful conviction, which you can wield to better this world.",
+                "description": "You have unwavering dedication to your oath, which you can wield to shape the world.",
                 "name": "Paladin"
             },
             "Psion": {
@@ -1731,7 +1730,7 @@
             },
             "Ranger": {
                 "also": "Beastmaster, Pathfinder, Trapper",
-                "description": "You stalk relentlessly, moving unseen through the wilderness, tracking your prey with deadly precision, and striking them at their weakest point.",
+                "description": "You stalk unseen through the terrain, tracking prey with deadly precision and striking them when they're weakest.",
                 "name": "Ranger"
             },
             "Rogue": {
@@ -2079,20 +2078,6 @@
             "title": "Primordial Bonds",
             "water": "water"
         },
-        "Primordial-forces": {
-            "Painter": { "primordial-forces": "Primordial Forces: {forces}" },
-            "Special": {
-                "button": "Upgrade talent",
-                "instructions": "You can spend an additional talent to gain all elements. On a critical, charge <em>two</em> elements.",
-                "undo": "Undo talent upgrade"
-            },
-            "air": "Air",
-            "description": "You can cast cantrips with an element of your choice, useful as <em>set dressing</em> and <em>cantrip utility</em>. On a critical using your element, charge it (mark its box). Spend it to pull off a <strong><em>potent feat of force or movement</em></strong> empowered by the element.",
-            "earth": "Earth",
-            "fire": "Fire",
-            "title": "Primordial Forces",
-            "water": "Water"
-        },
         "Review": {
             "Error": {
                 "button": "Choose a path",
@@ -2385,8 +2370,8 @@
                 "name": "According to Plan"
             },
             "Aegis": {
-                "description": "You take +1d when defending with a shield and can use it to make a defense roll in a near- by ally's place. You can <strong>push yourself</strong> to defend multiple allies from a single attack, like <em>blocking dragonfire</em>. On a perfect, everyone you protected takes spark.",
-                "sheet": "You take +1d when defending with a shield and can use it to make a defense roll in a nearby ally’s place. You can <strong>push yourself</strong> to defend multiple allies from a single attack, like blocking dragonfire. On a perfect, everyone you protected <strong>takes spark</strong>.",
+                "description": "You take +1d when making a defense roll to protect yourself from physical harm. On a perfect, you can also: <em>keep their attention on you—rekindle hope in an ally—inspire action in a bystander</em>.",
+                "sheet": "You take +1d when making a defense roll to protect yourself from physical harm. On a perfect, you can also: <em>keep their attention on you—rekindle hope in an ally—inspire action in a bystander</em>.",
                 "name": "Aegis"
             },
             "Alchemist": {
@@ -2400,8 +2385,8 @@
                 "name": "Anchorshot"
             },
             "Animal-companion": {
-                "description": "You're accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> that it knows and <strong><em>2 flaws</em></strong> that it has:<br /><strong>Tricks</strong>: <em>distract—fight—guard—perform—rescue—retrieve—scout—search—track—warn.</em><br /><strong>Flaws</strong>: <em>aggressive—clumsy—grumpy—insatiable—jumpy—noisy—overprotective—scary—unruly.</em><br />You roll 3d for anything it knows a trick for and 1d on everything else. It has only two damage boxes, <strong><em>marked</em></strong> (for any mark) and <strong><em>hurt</em></strong> (for bloodied or rattled). You can always have it exit a scene when hurt. If lost, you can bond with a new animal or select a new talent.<br /><em>Special: You can take this talent again to grant it 3 more tricks and another marked box.</em>",
-                "sheet": "You’re accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> and <strong><em>2 flaws</em></strong>. You roll 3d for its tricks and 1d otherwise. It has only two damage boxes, marked and hurt (for harm). It can always exit a scene when hurt.",
+                "description": "You're accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> and <strong><em>2 flaws</em></strong>:<br /><strong>Tricks</strong>: <em>distract—fight—guard—perform—rescue—retrieve—scout—search—track—warn.</em><br /><strong>Flaws</strong>: <em>aggressive—clumsy—grumpy—insatiable—jumpy—noisy—overprotective—scary—unruly.</em><br />You roll 3d for its tricks and 1d otherwise. It has only two damage boxes, <strong><em>marked</em></strong> (for any mark) and <strong><em>hurt</em></strong> (for any harm). It can always exit a scene when hurt. If lost, you can bond with a new animal.<br /><em>Come up with your own tricks & flaws for other companions such as hired bodyguards or homunculi. The GM may let you take this again for 3 extra tricks and another hurt damage box.</em>",
+                "sheet": "You’re accompanied by a fiercely loyal animal. Each PC adds a reciprocal bond with it. Choose <strong><em>3 tricks</em></strong> and <strong><em>2 flaws</em></strong>. You roll 3d for its tricks and 1d otherwise. It has only two damage boxes, marked (for any mark) and hurt (for any harm). It can always exit a scene when hurt. If lost, you can bond with a new animal.",
                 "name": "Animal Companion"
             },
             "Specialty-school": {
@@ -2410,8 +2395,8 @@
                 "name": "Arcane Specialty"
             },
             "Arcane-training": {
-                "description": "You have spellcasting as the Spellcraft talent. You roll Wits and can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls.",
-                "sheet": "You have spellcasting as the Spellcraft talent. You roll Wits and can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls.",
+                "description": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
+                "sheet": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
                 "name": "Arcane Training"
             },
             "Archivist": {
@@ -2425,8 +2410,8 @@
                 "name": "Augury"
             },
             "Authority": {
-                "description": "Your presence fills the air with authority. The GM judges an NPC's response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>, like <em>ordering a demon to kneel or silencing a riot with a word</em>.",
-                "sheet": "Your presence fills the air with authority. The GM judges an NPC’s response, or you can spend story to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>.",
+                "description": "Your presence fills the air with authority. The GM judges an NPC's response, or you can spend thread to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>, such as <em>ordering a demon to kneel or silencing a riot with a word</em>.",
+                "sheet": "Your presence fills the air with authority. The GM judges an NPC’s response, or you can spend thread to set it: <em>admiration—obedience—respect—defiance</em>. You can <strong>push yourself</strong> to pull off a <strong><em>potent feat of righteous command</em></strong>.",
                 "name": "Authority"
             },
             "Animate-objects": {
@@ -2450,13 +2435,13 @@
                 "name": "Blessed"
             },
             "Bulwark": {
-                "description": "Each session, you have a <strong><em>3d Bulwark</em></strong> resource pool from armor or other defenses. When you get bloodied or dropped from physical damage, roll the pool. If dice remain, ignore the damage",
-                "sheet": "Each session, you have a <strong><em>3d Bulwark pool</em></strong> from armor or other defenses. When you get bloodied or dropped from physical damage, roll the pool. If dice remain, ignore the damage.",
+                "description": "Each session, you have a <strong><em>2d Bulwark</em></strong> resource pool from armor or other defenses. When you take physical harm, you can roll the pool to ignore the damage.",
+                "sheet": "Each session, you have a <strong><em>2d Bulwark</em></strong> resource pool from armor or other defenses. When you take physical harm, you can roll the pool to ignore the damage.",
                 "name": "Bulwark"
             },
             "Challenge": {
-                "description": "You can <strong>push yourself</strong> to challenge a foe. You take +1d on all rolls against them, but give them 1 suspense. If they do anything besides confront you, you can <strong><em>interrupt</em></strong> it. On a perfect, the challenge continues. If an ally engages your foe, the challenge ends.",
-                "sheet": "<strong>Push yourself</strong> to challenge a foe, taking +1d on all rolls against them, but give them 1 suspense. If they do anything besides confront you, you can <strong><em>interrupt</em></strong> it—only on a perfect, the challenge continues. If an ally engages your foe, the challenge ends.",
+                "description": "Once per session, you can challenge a foe, taking +1d on all rolls against them, but give them 1 suspense. If they do anything besides confront you, you can <strong><em>interrupt</em></strong> it. The challenge ends if an ally engages your foe, or your interrupt result is less than a perfect. You can <strong>push yourself</strong> to do it again.",
+                "sheet": "Once per session, you can challenge a foe, taking +1d on all rolls against them, but give them 1 suspense. If they do anything besides confront you, you can <strong><em>interrupt</em></strong> it. The challenge ends if an ally engages your foe, or your interrupt result is less than a perfect. You can <strong>push yourself</strong> to do it again.",
                 "name": "Challenge"
             },
             "Colleagues": {
@@ -2465,12 +2450,12 @@
                 "name": "Colleagues"
             },
             "Control": {
-                "description": "You can <strong>push yourself</strong> to declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can <strong><em>interrupt</em></strong> them. On a perfect, take spark.",
-                "sheet": "You can <strong>push yourself</strong> to declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can <strong><em>interrupt</em></strong> them. On a perfect, <strong>take spark</strong>.",
+                "description": "Once per session, you can declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can <strong><em>interrupt</em></strong> them. On a perfect, <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.<br /><em>Some foes are too large to control. Even an experienced warrior with control over an area won't stop a dragon—consider a secondary effect instead. This could be getting a parting shot (roll a task pool), moving with them, or hindering them in another way.</em>",
+                "sheet": "Once per session, you can declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can <strong><em>interrupt</em></strong> them. On a perfect, <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.",
                 "name": "Control"
             },
             "Dauntless": {
-                "description": "<strong>Take spark</strong> when one of your rolls is cut. You also take +1d on the story roll when dropped. On a perfect, ignore getting dropped.",
+                "description": "<strong>Take spark</strong> when your roll is cut. Take +1d on story rolls if dropped. On a perfect, you don't get dropped.",
                 "sheet": "<strong>Take spark</strong> when your roll is cut. Take +1d on story rolls if dropped. On a perfect, ignore it.",
                 "name": "Dauntless"
             },
@@ -2485,8 +2470,8 @@
                 "name": "Disturbed Mind"
             },
             "Divine-blessing": {
-                "description": "You have spellcasting as the Channel Divinity talent. Detail your god and choose one minor domain, a <strong><em>4d power pool</em></strong>. You can drop 1 and roll the pool to cast a potent spell. It replenishes each session.",
-                "sheet": "You have spellcasting as the Channel Divinity talent. Detail your god and choose 1 minor domain, a <strong><em>4d power pool</em></strong> <em>(per session)</em>. You can drop 1 and roll the pool to cast a potent spell.",
+                "description": "You have spellcasting as the Channel Divinity talent. Detail your god and choose 1 rite, a <strong><em>4d power pool</em></strong> <em>(per session)</em>. You can drop 1d and roll the pool to cast a potent spell. [Prohibited: Cleric]",
+                "sheet": "You have spellcasting as the Channel Divinity talent. Detail your god and choose 1 rite, a <strong><em>4d power pool</em></strong> <em>(per session)</em>. You can drop 1d and roll the pool to cast a potent spell. [Prohibited: Cleric]",
                 "name": "Divine Blessing"
             },
             "Wandslinger": {
@@ -2529,11 +2514,6 @@
                 "sheet": "When you would get <strong><em>bloodied</em></strong>, you can instead take a <strong>Flesh Wound</strong>, a <strong><em>condition</em></strong> that inflicts +1t on all rolls, and is cleared when the scene ends. On a disaster, you cannot take a Flesh Wound.",
                 "name": "Flesh Wounds"
             },
-            "Flow-state": {
-                "description": "After an action or defense roll, you can always keep the spotlight to prevent the GM from spending suspense. This continues as long as you keep taking action and don't roll a grim.",
-                "sheet": "You can keep taking action to keep the spotlight, even if the GM wants to spend suspense.",
-                "name": "Flow State"
-            },
             "Folk-hero": {
                 "description": "You can spend <strong>inspiration</strong> and <strong>spark</strong> interchangeably. If your spark die comes up as a 6, you regain it. Tales of your heroism are told throughout the area; track their spread with campaign pools. [Bard Only]",
                 "sheet": "You can spend <strong>inspiration</strong> and <strong><em>spark</em></strong> interchangeably. If your <strong><em>spark</em></strong> die comes up as a 6, you regain it. Tales of your heroism are told throughout the area; track their spread with campaign pools. [Bard Only]",
@@ -2550,8 +2530,8 @@
                 "name": "Friendly Face"
             },
             "Got-your-back": {
-                "description": "You can <strong>push yourself</strong> to assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both <strong>take spark</strong>.",
-                "sheet": "You can <strong>push yourself</strong> to assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both <strong>take spark</strong>.",
+                "description": "Once per session, you can assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.",
+                "sheet": "Once per session, you can assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.",
                 "name": "Got Your Back"
             },
             "Grenades": {
@@ -2560,8 +2540,8 @@
                 "name": "Grenades"
             },
             "Guardian": {
-                "description": "You take +1d when you assist on a defense roll. If your own roll comes up as a 6, you both <strong>take spark</strong>.",
-                "sheet": "Take +1d when you assist on a defense roll. If your dice come up as a 6, you both <strong>take spark</strong>.",
+                "description": "Take +1d when you assist on a defense roll. You can also make a defense roll for an ally when they would be affected by an impact move, or <strong>push yourself</strong> to defend multiple nearby allies from a single attack, like <em>blocking dragon fire</em>.<br /><em>When you \"make a defense roll for an ally,\" you're not assisting—the impact move is instead now targeting you, and they're no longer at risk.</em>",
+                "sheet": "Take +1d when you assist on a defense roll. You can also make a defense roll for an ally when they would be affected by an impact move, or <strong>push yourself</strong> to defend multiple nearby allies from a single attack.",
                 "name": "Guardian"
             },
             "Healer": {
@@ -2571,7 +2551,7 @@
             },
             "Healing-hands": {
                 "description": "You can heal an ally that is bloodied. This automatically works, but you must make a Presence defense roll against being bloodied—you take their pain onto yourself and must fend it off.",
-                "sheet": "You can heal an ally that is bloodied. This automatically works, but you must make a Presence defense roll against being bloodied—you take their pain onto yourself and must fend it off.",
+                "sheet": "You can heal a bloodied ally. It clears, but you must make a Presence defense roll against being bloodied—you take their pain onto yourself and must fend it off.",
                 "name": "Healing Hands"
             },
             "Herbalism": {
@@ -2605,8 +2585,8 @@
                 "name": "Joyful Warrior"
             },
             "Keen-senses": {
-                "description": "Your senses are twice as sharp as normal. You can pull off <strong><em>potent feats of tracking</em></strong> and can always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance against living creatures.",
-                "sheet": "Your senses are twice as sharp as normal. You can pull off <strong><em>potent feats of tracking</em></strong> and can always get a <strong>hint</strong> or <strong>reveal</strong> on vigilance against living creatures.",
+                "description": "Your senses are twice as sharp as normal. You can pull off <strong><em>potent feats of tracking</em></strong> and you always notice the presence of living creatures near you, though details are unclear.",
+                "sheet": "Your senses are twice as sharp as normal. You can pull off <strong><em>potent feats of tracking</em></strong> and you always notice the presence of living creatures near you, though details are unclear.",
                 "name": "Keen Senses"
             },
             "Kindred-spirits": {
@@ -2620,8 +2600,8 @@
                 "name": "Knowing Gaze"
             },
             "Lightning-reflexes": {
-                "description": "You can always act first, unless completely surprised. You also ignore difficulty thorns on Agility defense rolls.",
-                "sheet": "You can always act first, unless completely surprised. You also ignore difficulty thorns on Agility defense rolls.",
+                "description": "You can always act first, unless completely surprised. You also ignore thorns on Agility defense rolls, except for those from damage.",
+                "sheet": "You can always act first, unless completely surprised. You also ignore thorns on Agility defense rolls, except for those from marks, harm, and conditions.",
                 "name": "Lightning Reflexes"
             },
             "Lurker": {
@@ -2645,8 +2625,8 @@
                 "name": "Mastered Theorem"
             },
             "Measured-tones": {
-                "description": "When you speak in measured tones, people always stop and listen—you can declare <strong><em>tame stakes</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
-                "sheet": "When you speak in measured tones, people always stop and listen—declare <strong><em>low risk</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
+                "description": "When you speak in measured tones, people always stop and listen—you can declare <strong><em>low stakes</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
+                "sheet": "When you speak in measured tones, people always stop and listen—you can declare <strong><em>low stakes</em></strong> if desired. Unless completely surprised, you can <strong>push yourself</strong> to <strong><em>interrupt</em></strong> an impact move initiating aggression. If you change their mind, <strong>take spark</strong>.",
                 "name": "Measured Tones"
             },
             "Mechanical-mount": {
@@ -2660,8 +2640,8 @@
                 "name": "Mighty"
             },
             "Mind-over-matter": {
-                "description": "When you take a physical mark, you can instead choose to take a mental mark. When you clear any mark by rolling it, <strong>take spark</strong>.",
-                "sheet": "When you take a physical mark, you can instead choose to take a mental mark. When you clear any mark by rolling it, <strong>take spark</strong>.",
+                "description": "When you take a physical mark, you can instead choose to take a mental mark. When you clear a mark by rolling it, <strong>take spark</strong>.",
+                "sheet": "When you take a physical mark, you can instead choose to take a mental mark. When you clear a mark by rolling it, <strong>take spark</strong>.",
                 "name": "Mind Over Matter"
             },
             "Mind-seed": {
@@ -2710,11 +2690,6 @@
                 "sheet": "You have spellcasting ability, using raw elemental power (<strong>Fire</strong>, <strong>Earth</strong>, <strong>Air</strong>, or <strong>Water</strong>) as the touchstone, and casting spells with Presence. On a critical using an element, charge it. Spend it to cast a potent spell with that element.",
                 "name": "Primordial Bonds"
             },
-            "Primordial-forces": {
-                "description": "Choose an element: <em>Air—Earth—Fire—Water</em>. You can cast cantrips with that element, useful as <em>set dressing</em> and <em>cantrip utility</em>. On a critical using your element, charge it (mark its box). Spend it to pull off a <strong><em>potent feat of force or movement</em></strong> empowered by the element.<br /><em>Special: You can take this again, gaining all elements. On a critical, charge two elements.</em>",
-                "sheet": "Choose an element: <em>Air—Earth—Fire—Water</em>. You can cast cantrips with it, useful as <em>set dressing</em> and <em>magic utility</em>. On a critical, charge it <em>(mark its box)</em>. Spend it to pull off a <strong><em>potent feat of force or movement</em></strong> empowered by the element.",
-                "name": "Primordial Forces"
-            },
             "Psychic-warrior": {
                 "description": "On a perfect with a feat of martial prowess, spend no power points and take +1d on an immediate follow-up with a bastion. You can't follow-up with a bastion you just used.",
                 "sheet": "On a perfect with a feat of martial prowess, spend no power points and take +1d on an immediate follow-up with a bastion. You can’t follow-up with a bastion you just used.",
@@ -2730,10 +2705,20 @@
                 "sheet": "When the GM spends suspense to prompt an impact move, you take +1d on any follow-up action against the source. On a critical, <strong>take spark</strong>.",
                 "name": "Rebuke"
             },
+            "Redirect": {
+                "description": "On a perfect defense against a physical attack, you can <strong>push yourself</strong> to turn it back on your foe.<br /><em>Keep vantage in mind when redirecting attacks. If you're quick, you could very well deflect arrows and bolts. If you're also strong, you could catch and return spears and larger weapons, too.</em>",
+                "sheet": "On a perfect defense against a physical attack, you can <strong>push yourself</strong> to turn it back on your foe.",
+                "name": "Redirect"
+            },
             "Relentless": {
                 "description": "You can pull off <strong><em>potent feats of traversal</em></strong> and can always move at full speed, unhindered by what's in your way.",
-                "sheet": "You can pull off <strong><em>potent feats of traversal</em></strong> and can always move at full speed, unhindered by what’s in your way.",
+                "sheet": "You can pull off <strong><em>potent feats of traversal</em></strong> and can always move at full speed, unhindered by what's in your way.",
                 "name": "Relentless"
+            },
+            "Resonance": {
+                "description": "When you would drop a foe, you can instead keep their lifeforce. They know you hold their fate. In the near future, you can decide to let go, and: <em>drop them instantly—take spark and release them</em>. One time only on a perfect, you can immediately drop a foe you strike.",
+                "sheet": "When you would drop a foe, you can instead keep their lifeforce. They know you hold their fate. In the near future, you can decide to let go, and: <em>drop them instantly—take spark and release them</em>. One time only on a perfect, you can immediately drop a foe you strike.",
+                "name": "Resonance"
             },
             "Rings-false": {
                 "description": "You always know when someone is lying, though not necessarily the truth. You take +1d on a follow-up if you reveal you know they're lying.",
@@ -2746,13 +2731,13 @@
                 "name": "Ritualist"
             },
             "Scout-ahead": {
-                "description": "You gain 1 story per session and can spend story to flashback to scouting ahead and: <em>sabotage something—set a trap—set up an <strong>interrupt</strong>—survey the area (ask 2 questions)—take out a danger</em>. Make a montage roll, taking +1d for prowess. The GM always takes suspense in place of an impact move.",
-                "sheet": "You gain 1 story per session and can spend story to flashback to scouting ahead and: <em>sabotage something—set a trap—survey the area (ask 2 questions)—take out a danger—set up an </em><strong><em>interrupt</em></strong>. Make a montage roll, taking +1d for prowess. The GM always takes suspense in place of an impact move.",
+                "description": "You gain 1 thread per session and can spend thread to flashback to scouting ahead and: <em>find an escape route—sabotage something—set a trap—survey the area (ask 2 questions)—take out a danger</em>. Make a 3d montage roll. The GM always takes suspense in place of an impact move.",
+                "sheet": "You gain 1 thread per session and can spend thread to flashback to scouting ahead and: <em>find an escape route—sabotage something—set a trap—survey the area (ask 2 questions)—take out a danger</em>. Make a 3d montage roll. The GM always takes suspense in place of an impact move.",
                 "name": "Scout Ahead"
             },
             "Seasoned-hunter": {
-                "description": "You always know where a monster's lair will be. Once per session, you can tell all to Look Out! and declare how a monstrous challenge spends 1 of its suspense on a move to attack your party. Anyone involved takes +1d on a defense roll and follow-up action rolls.",
-                "sheet": "You always know where a monster’s lair will be. Once per session, you can tell all to <strong><em>Look Out!</em></strong> and declare how a monster spends 1 suspense on a move to attack your party. Everyone takes +1d on the defense roll and follow-up action rolls.",
+                "description": "You can <strong>push yourself</strong> to tell your allies to <strong><em>Look Out!</em></strong> and goad the GM into spending suspense on a move you declare to attack your party. Anyone involved takes +1d on a defense roll and follow-up action rolls.",
+                "sheet": "You can <strong>push yourself</strong> to tell your allies to <strong><em>Look Out!</em></strong> and goad the GM into spending suspense on a move you declare to attack your party. Anyone involved takes +1d on a defense roll and follow-up action rolls.",
                 "name": "Seasoned Hunter"
             },
             "Sermons": {
@@ -2761,8 +2746,8 @@
                 "name": "Sermons"
             },
             "Sharpshooter": {
-                "description": "When given time, you can pull off <strong><em>potent feats of ranged precision</em></strong>, like shooting just beyond maximum range or into near complete cover. You can also <strong>push yourself</strong> to do it on the spot.",
-                "sheet": "When given time, you can pull off <strong><em>potent feats of ranged precision</em></strong>. You can also <strong>push yourself</strong> to do it on the spot.",
+                "description": "When given time, you can pull off <strong><em>potent feats of ranged precision</em></strong>, such as <em>shooting just beyond maximum range or into near complete cover</em>. You can <strong>push yourself</strong> to do it on the spot.",
+                "sheet": "When given time, you can pull off <strong><em>potent feats of ranged precision</em></strong>. You can <strong>push yourself</strong> to do it on the spot.",
                 "name": "Sharpshooter"
             },
             "Shepherd": {
@@ -2831,18 +2816,18 @@
                 "name": "The Legend Of..."
             },
             "Tactician": {
-                "description": "During an intense action sequence, you can <strong>push yourself</strong> to tag 3 scene elements right away and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>.",
-                "sheet": "During an intense action sequence, you can <strong>push yourself</strong> to tag 3 scene elements right away and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>.",
+                "description": "Once per session during an intense action sequence, you tag 3 scene elements right away, and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.<br /><em>Scene elements may come from the GM's description, or they could be things that would logically be there. Establish details if needed, the GM will step in if it's too far.</em>",
+                "sheet": "Once per session during an intense action sequence, you tag 3 scene elements right away, and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.",
                 "name": "Tactician"
             },
             "Tether": {
-                "description": "Once per session, you can touch someone to link your spirits. You can sense their feelings and always know where they are. You can <strong>push yourself</strong> to: <em>assist them—speak into their mind—take mental damage for them—teleport to them</em>. If they get dropped, so do you. You must touch again or rest for the link to end. When it does, change <em>(or create)</em> your bond with them.",
-                "sheet": "Once per session, touch someone to link spirits. You can sense their feelings and know where they are. You can <strong>push yourself</strong> to: <em>assist them—speak into their mind—take mental damage for them—teleport to them</em>. If they get dropped, so do you. You must touch again or rest for the link to end. When it does, change your bond.",
+                "description": "Once per session, touch someone to link spirits. You can sense their feelings, speak in their mind, and know where they are. You can <strong>push yourself</strong> to: <em>assist them without risk—take mental damage for them—teleport to them</em>. If they get dropped, so do you.<br /><em>Linking spirits can give you new insight on an ally. Do either of you catch any fleeting memories or thoughts from the other? Consider changing your bond afterward.</em>",
+                "sheet": "Once per session, touch someone to link spirits. You can sense their feelings, speak in their mind, and know where they are. You can <strong>push yourself</strong> to: <em>assist them without risk—take mental damage for them—teleport to them</em>. If they get dropped, so do you.",
                 "name": "Tether"
             },
             "There-is-no-try": {
-                "description": "When putting your life or something you hold equally dear on the line, <strong><em>5s count as 6s, but 4s count as 1s</em></strong>. This generally occurs with dire stakes or after being bloodied in battle.",
-                "sheet": "When putting your life or something you hold equally dear on the line, <strong><em>5s count as 6s, but 4s count as 1s</em></strong>. This generally occurs with high risk or after being bloodied in battle.",
+                "description": "When putting your life or something you hold equally dear on the line, <strong><em>5s count as 6s, and 4s count as 1s</em></strong>. This generally occurs with high stakes or after being bloodied in battle.",
+                "sheet": "When putting your life or something you hold equally dear on the line, <strong><em>5s count as 6s, and 4s count as 1s</em></strong>. This generally occurs with high risk or after being bloodied.",
                 "name": "There is No Try"
             },
             "Trap-sense": {
@@ -2851,8 +2836,8 @@
                 "name": "Trap Sense"
             },
             "Trophies": {
-                "description": "When you play a key part in slaying a <em>powerful monster</em>, you can harvest a <strong><em>trophy</em></strong> from it. This acts as a wand that only you can use. <em>Minor trophies</em> require no roll to harvest. <em>Major trophies</em> require a Wits action roll. The monster's name, ability, and body part are the touchstone. You also gain one major trophy when you take this—detail it.",
-                "sheet": "When you play a key part in slaying a powerful monster, you can take a trophy from it. This acts as a wand. A minor wand requires no roll. A major wand requires a Wits roll. The monster’s name, ability, and body part are the touchstone. Only you can use it.",
+                "description": "When you play a key part in slaying a powerful monster, you can take a trophy from it. This acts as a <strong>major expendable arcana</strong>. Use the monster's name, ability, and a function as the touchstones. You also gain 1 major expendable arcana when you take this talent—detail it.<br /><em>Major expendable arcana allows you to produce the effects of a ritual.</em>",
+                "sheet": "When you play a key part in slaying a powerful monster, you can take a trophy from it. This acts as a major expendable arcana. Use the monster’s name, ability, and a function as the touchstones. You also gain 1 major expendable arcana—detail it.",
                 "name": "Trophies"
             },
             "True-shape": {
@@ -2984,13 +2969,13 @@
         "Trophies": {
             "Description": {
                 "label": "Description",
-                "placeholder": "e.g., A minor wand slows someone and major wand turns them to a statue"
+                "placeholder": "e.g., Turn someone to stone, like a statue"
             },
             "Name": { "label": "Name", "placeholder": "e.g., Eye of the Basilisk, Horns of a Minotaur" },
             "Painter": { "trophies": "Trophies: {trophies}" },
-            "description": "When you play a key part in slaying a <em>powerful monster</em>, you can harvest a <strong><em>trophy</em></strong> from it. This acts as a wand that only you can use. <em>Minor trophies</em> require no roll to harvest. <em>Major trophies</em> require a Wits action roll. You also gain one major trophy when you take this.",
+            "description": "When you play a key part in slaying a <em>powerful monster</em>, you can take a <strong><em>trophy</em></strong> from it. This acts as a <strong>major expendable arcana</strong>. Use the monster's name, ability, and a function as the touchstones. You also gain 1 major expendable arcana when you take this talent—detail it.",
             "empty": "Add a Trophy below.",
-            "instructions": "<h5>Example</h5> The monster's name, ability, and body part are the touchstone. <ul><li><strong>Eye of the Basilisk</strong>: 4d Stoneflesh wand. A minor wand slows someone. A major wand turns them to a statue.</li><li><strong>Horns of a Minotaur</strong>: 4d Powerful Charge wand. A minor wand is a speed boost. A major wand gives potency.</li><li><strong>Heart of a Troll</strong>: 4d Regeneration wand. A minor wand removes small ailments. A major wand removes marks.</li></ul>",
+            "instructions": "<h5>Example</h5> A major expendable arcana allows you to produce the effects of a ritual.<ul><li><strong>Eye of the Basilisk</strong>: Turn someone to stone, like a statue.</li><li><strong>Horns of a Minotaur</strong>: Charge through a wall with unstoppable force.</li><li><strong>Heart of a Troll</strong>: Regenerate a limb or remove a lingering ailment.</li></ul>",
             "title": "Trophies"
         },
         "True-shape": {
@@ -3012,63 +2997,44 @@
             "Origin": {
                 "Crucible": {
                     "belonged-to-a-gambler": "belonged to a gambler",
-                    "carved-with-lovers-initials": "carved with lover's initials",
+                    "blade-marred-with-nicks": "blade marred with nicks",
+                    "carved-with-friends-initials": "carved with friend's initials",
                     "covered-in-burn-marks": "covered in burn marks",
-                    "embedded-with-an-arrow": "embedded with an arrow",
-                    "etched-with-a-battle-prayer": "etched with a battle prayer",
                     "etched-with-words-of-loss": "etched with words of loss",
-                    "found-in-your-first-dungeon": "found in your first dungeon",
                     "gift-from-a-childhood-mentor": "gift from a childhood mentor",
-                    "given-by-your-father": "given by your father",
-                    "inscribed-with-book-quote": "inscribed with book quote",
-                    "made-from-rare-material": "made from rare material",
-                    "marked-by-secret-society": "marked by secret society",
-                    "marked-for-each-village-visited": "marked for each village visited",
-                    "marked-from-a-lucky-escape": "marked from a lucky escape",
-                    "marred-with-blade-nicks": "marred with blade nicks",
-                    "notched-each-time-it-saved-you": "notched each time it saved you",
+                    "given-as-a-peace-offering": "given as a peace offering",
+                    "given-by-your-father": "given to you by your father",
+                    "inscribed-with-a-quote": "inscribed with a quote",
+                    "made-from-a-rare-material": "made from a rare material",
+                    "marked-by-secret-society": "marked by a secret society",
                     "patched-many-times": "patched many times",
-                    "peace-offering-gift": "peace offering gift",
-                    "picked-up-during-a-storm": "picked up during a storm",
                     "scratched-from-fierce-battle": "scratched from fierce battle",
-                    "stained-with-coal-from-a-mine": "stained with coal from a mine",
-                    "stamped-with-employers-logo": "stamped with employer's logo",
-                    "stitched-with-parents-pattern": "stitched with parent's pattern",
                     "stolen-from-a-family-member": "stolen from a family member",
-                    "stolen-from-your-first-job": "stolen from your first job",
                     "taken-as-spoils-of-war": "taken as spoils of war",
-                    "taken-off-a-dead-body": "taken off a dead body",
-                    "telling-why-you-cant-return": "telling why you can't return",
-                    "torn-by-an-animal-attack": "torn by an animal attack",
-                    "with-a-best-friends-initials": "with a best friend's initials",
+                    "taken-from-a-dead-body": "taken from a dead body",
                     "with-a-faded-family-crest": "with a faded family crest",
-                    "with-a-scratched-out-insignia": "with a scratched out insignia",
-                    "with-an-odd-word-etched-into-it": "with an odd word etched into it",
-                    "with-directions-to-a-special-place": "with directions to a special place",
-                    "with-hidden-compartment": "with hidden compartment",
-                    "worn-from-long-usage": "worn from long usage"
+                    "with-hidden-compartment": "with a hidden compartment"
                 },
-                "instructions": "<h5>Optional</h5> <strong>Weapon Origin</strong>: For many fighters, their weapon is an important part of their past. Give your weapon some character and it will become a character itself in the story.<br />Roll the weapon origin crucible twice to give your weapon, or each of your weapons, its own small story. You can also choose, or make up your own.",
+                "instructions": "<h5>Optional</h5> <strong>Weapon Origin</strong>: For many fighters, their weapon is an important part of their past. Give your weapon some character and it will become a character itself in the story.<br />Roll the weapon origin table twice to give your weapon, or each of your weapons, its own small story. You can also choose, or make up your own.",
                 "label": "Origin",
-                "placeholder": "e.g., with an odd word etched into it",
+                "placeholder": "e.g., etched with words of loss",
                 "title": "Weapon Origin"
             },
-            "Painter": { "weapon-origin": "Origin: {origin}", "weapon-style": "Fighting style: {style}" },
-            "Weapon-knowledge": {
-                "instructions": "<h5>Advice</h5> <strong>Weapon Knowledge</strong>: As a fighter, bring your mastery of battle into play. You've likely trained in various weapons and understand their matchups. Weapons don't have specific rules differentiating them,but they do carry fictional weight which can impact vantage.<ul><li>Highlight favorable matchups or embrace bad ones for interesting tangles.</li><li><Strong>Take spark</strong> by accepting the risks or retreating from a likely loss.</li></ul>You don't need to be a weapon expert—lean into the cinematic. Basic details <em>(spears in a narrow hall, flails wrapping around shields)</em> can add a lot to the scene. Use your wises creatively, and remember, combat is freeform, so stretch your imagination."
+            "Combat-maneuvers": {
+                "instructions": "<h5>Advice</h5> <strong>Combat Maneuvers</strong>: Action rolls let you flavor combat however you like—don't just swing a sword or jab a spear. Lean into the dramatic flowing nature of combat. Use mastery for setups and secondary effects to remove thorns or shift the fight. Don't tunnel vision on the kill, either—use your actions to change the battle to end it faster! Of course, anyone can try these, but as a fighter, you should master them.<ul><li><strong>Blind</strong>: Cloud their vision to leave them vulnerable.</li><li><strong>Disarm</strong>: Take their weapon to stop their advance.</li><li><strong>Knockdown</strong>: Put them on the ground to gain the upper hand.</li><li><strong>Pin down</strong>: Trap them in a position to keep them from acting or escaping.</li><li><strong>Pull</strong>: Drag them into danger or out of position.</li><li><strong>Push</strong>: Shove them away to protect allies or disrupt their own lines.</li><li><strong>Sunder</strong>: Break their gear to limit their options or get around their defenses.</li><li><strong>Unnerve</strong>: Leave them shaken and questioning their choices.</li></ul>"
             },
+            "Painter": { "weapon-origin": "Origin: {origin}", "weapon-style": "Fighting style: {style}" },
             "Weapon-style": {
                 "brawling": "Brawling",
                 "dual-wielding": "Dual Wielding",
                 "fighting-style": "Fighting Style",
-                "one-handed-weapons": "One-Handed Weapons",
-                "ranged-weapons": "Ranged Weapons",
-                "thrown-weapons": "Thrown Weapons",
-                "two-handed-weapons": "Two-Handed Weapons"
+                "one-handed-weapons": "One-Handed",
+                "ranged-weapons": "Ranged",
+                "two-handed-weapons": "Two-Handed"
             },
-            "description": "Choose a fighting style that you have mastered. You have a <strong>mastery die</strong>, a special d6. When you fight in your chosen fighting style, take +1d <em>(the mastery die)</em> on the roll. If the mastery die is a 6, it counts as a critical. If it's already a critical, <strong>take spark</strong>.",
-            "growth": "Every 3 levels, your mastery die increases by +1d.",
-            "sheet": "Choose a fighting style that you have mastered: <em>brawling—dual-wielding—one-handed weapons—ranged weapons—thrown weapons—two-handed weapons</em>. You have a <strong><em>mastery die</em></strong>, a special d6. When you fight in your style, take +1d <em>(the mastery die)</em> on the roll. If the mastery die is a 6, it counts as a critical. If it’s already a critical, <strong>take spark</strong>. [Growth: 3 levels/+1d mastery die]",
+            "description": "Choose a fighting style you have mastered: <em>brawling—dual-wielding—one-handed—ranged—two-handed</em>. When you fight, defend, or assist in your style, take +1d. Each scene, you have <strong>2 mastery</strong> to spend when using this style to add a critical effect.",
+            "growth": "At levels 3 and 6, gain +1 mastery per scene.",
+            "sheet": "Choose a fighting style you have mastered: <em>brawling—dual-wielding—one-handed—ranged—two-handed</em>. When you fight, defend, or assist in your style, take +1d. Each scene, you have <strong>2 mastery</strong> to spend when using this style to add a critical effect.<br />Example maneuvers: <em>blind—disarm—knockdown—pin down—pull—push—sunder—unnerve</em>. [Growth: At levels 3 and 6, gain +1 mastery per scene]",
             "title": "Weapon Mastery"
         },
         "Wild-shape": {
@@ -3246,12 +3212,15 @@
             "omens": "Omens",
             "major": "Major",
             "minor": "Minor",
-            "domain": "Domain",
             "wild-shape": "Wild shape",
             "flow": "Flow",
             "interrupt": "Inter.",
             "smite": "Smite",
-            "weakness": "Weakness",
+            "mastery": "Mastery",
+            "quarry": "Quarry",
+            "rite": "Rite",
+            "mark": "Mark",
+            "hurt": "Hurt",
             "contingency": "Contingency",
             "patience": "Patience",
             "gifts": "Gifts",

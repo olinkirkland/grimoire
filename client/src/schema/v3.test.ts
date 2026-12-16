@@ -13,7 +13,7 @@ const v2ByPath: Record<string, Adventurer> = Object.fromEntries(
 );
 
 /** v1.4 talents the Community Edition dropped: normalize leaves them out of migrated saves. */
-const TALENTS_DROPPED_CE = ['influence', 'herbalism', 'verdant-whispers'];
+const TALENTS_DROPPED_CE = ['influence', 'herbalism', 'verdant-whispers', 'flow-state', 'primordial-forces'];
 
 /** A minimal v2 save. */
 function v2(path: string, talents: string[], talentsData: Record<string, unknown> = {}): unknown {

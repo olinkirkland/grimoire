@@ -8,10 +8,6 @@ import type * as D from './data-types';
 export const theoremList = (theorems: D.Theorem[]): string =>
     joinStrings(theorems.map(({ name, magicSchool }) => `${name} (${magicSchool})`));
 
-/** One domain's line, shared with divine blessing. */
-export const domainNote = (domain: D.Domain, kind: 'major' | 'minor'): string =>
-    t(`Step.Channel-divinity.Painter.${kind}-domain`, { name: domain.name, description: domain.description });
-
 /** The adventurer path lists every chosen talent in the notes, since its sheet has no talent bubbles. */
 export function summarizeCustom(_data: D.CustomData, adventurer: Adventurer): string[] {
     const talentNamesAndDescriptions = adventurer.talents.map(

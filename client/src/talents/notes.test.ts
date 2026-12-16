@@ -101,9 +101,9 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
         }
     ],
     [
-        'druid wild shape + animal companion + true shape + primordial forces/bonds',
+        'druid wild shape + animal companion + true shape + primordial bonds',
         'druid',
-        ['wild-shape', 'animal-companion', 'true-shape', 'primordial-forces', 'primordial-bonds'],
+        ['wild-shape', 'animal-companion', 'true-shape', 'primordial-bonds'],
         {
             'wild-shape': { druidicTells: 'mossy hair' },
             'animal-companion': {
@@ -114,7 +114,6 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
                 flaws: ['greedy']
             },
             'true-shape': { shape: 'wolf', wildTalents: ['keen nose', 'pack tactics'] },
-            'primordial-forces': { takenAgain: false, forces: ['fire', 'water'] },
             'primordial-bonds': {
                 bonds: {
                     fire: { name: 'Fire', intensity: 'deep', nature: 'awe', description: '' },
@@ -151,15 +150,14 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
         { 'weapon-mastery': { origin: '', originCrucible: '', style: '' } }
     ],
     [
-        'monk discipline + primordial forces on monk',
+        'monk discipline',
         'monk',
-        ['discipline', 'primordial-forces'],
+        ['discipline'],
         {
             discipline: {
                 martialArtsStyle: { concepts: 'flow', stances: 'crane', weapons: 'staff' },
                 martialArtsCrucibles: { concepts: '', stances: '', weapons: '' }
-            },
-            'primordial-forces': { takenAgain: true, forces: ['air'] }
+            }
         }
     ],
     [
@@ -183,7 +181,7 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
         }
     ],
     [
-        'ranger hunters mark + trophies',
+        'ranger quarry + trophies',
         'ranger',
         ['quarry', 'trophies'],
         {

@@ -29,7 +29,7 @@
                     <span> {{ t('Step.Channel-divinity.God-epithet.label') }} </span>
                 </InputGroup>
             </div>
-            <div class="name-and-domain grid grid-cols-2 gap-4 max-md:grid-cols-1">
+            <div class="name-and-rite grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <NamePicker
                     id="god-name"
                     :name-tables="nameTablesData"
@@ -40,16 +40,8 @@
                 >
                     <p v-html="t('Step.Channel-divinity.God-name.Generator.instructions')"></p>
                 </NamePicker>
-                <DomainCard :domain="adventurer.talentsData[Step.DIVINE_BLESSING].domain"></DomainCard>
+                <DomainCard :domain="adventurer.talentsData[Step.DIVINE_BLESSING].domain" rite></DomainCard>
             </div>
-        </Card>
-        <Card class="holy-symbol">
-            <p v-html="t('Step.Channel-divinity.Holy-symbol.instructions')"></p>
-            <ul class="holy-symbols-list flex-wrap justify-center gap-4">
-                <li v-for="symbol in holySymbolsData" :key="symbol" class="w-32 h-32">
-                    <img class="w-full h-full" :src="`${BASE_URL}assets/holy-symbols/${symbol}`" />
-                </li>
-            </ul>
         </Card>
     </StepFrame>
 </template>
@@ -57,11 +49,9 @@
 <script setup lang="ts">
 import type { AdventurerWithTalent } from '@/adventurer';
 import nameTablesData from '@/assets/data/god-name-tables.json';
-import holySymbolsData from '@/assets/data/holy-symbols.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import DomainCard from '@/components/ui/DomainCard.vue';
 import { t } from '@/i18n/locale';
-import { BASE_URL } from '@/router';
 import { Step } from '@/step';
 import { capitalizeFirstLetter } from '@/utils/string-util';
 
@@ -84,14 +74,5 @@ const talent = talentDefinitionsData.find((talent) => talent.id === Step.DIVINE_
 .name-inputs > .input-group {
     width: 100%;
     max-width: 100%;
-}
-
-.holy-symbols-list {
-    display: flex;
-
-    > li > img {
-        object-fit: contain;
-        border-radius: 0.4rem;
-    }
 }
 </style>

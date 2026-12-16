@@ -81,14 +81,13 @@ exports[`buildTalentNotes > druid empty companion + true shape without wild tale
 ]
 `;
 
-exports[`buildTalentNotes > druid wild shape + animal companion + true shape + primordial forces/bonds 1`] = `
+exports[`buildTalentNotes > druid wild shape + animal companion + true shape + primordial bonds 1`] = `
 [
-  "Talents (non-path): Animal Companion • Primordial Forces",
+  "Talents (non-path): Animal Companion",
   "Druidic tells: mossy hair",
   "Animal companion: Bramble • a badger",
   "(tricks) fetch • guard ... (flaws) greedy",
   "True Shape: wolf (keen nose, pack tactics)",
-  "Primordial Forces: Fire • Water",
   "Primordial bonds: Fire (deep awe) • Water • Earth (lowkey) • Air (curiosity)",
 ]
 `;
@@ -113,7 +112,7 @@ exports[`buildTalentNotes > mastered theorem without spellcraft theorem 1`] = `
 ]
 `;
 
-exports[`buildTalentNotes > monk discipline + primordial forces on monk 1`] = `
+exports[`buildTalentNotes > monk discipline 1`] = `
 [
   "Martial arts style: concepts: flow • stances: crane • weapons: staff",
 ]
@@ -128,13 +127,13 @@ exports[`buildTalentNotes > monk empty discipline 1`] = `
 exports[`buildTalentNotes > paladin oathsworn + divine blessing 1`] = `
 [
   "God: Tor",
-  "Minor Domain: War • War desc",
+  "Minor Rite: War • War magic",
 ]
 `;
 
 exports[`buildTalentNotes > ranger empty traps 1`] = `[]`;
 
-exports[`buildTalentNotes > ranger hunters mark + trophies 1`] = `
+exports[`buildTalentNotes > ranger quarry + trophies 1`] = `
 [
   "Favorite traps: snare • pit",
   "Trophies: wolf fang (from the alpha) • antler",

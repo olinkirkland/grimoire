@@ -63,11 +63,9 @@ describe('generateMarkovName', () => {
 describe('talentBubbleKeys', () => {
     it('adds the second bubble only for talents taken again', () => {
         const talentsData = {
-            'animal-companion': { name: '', description: '', takenAgain: true, tricks: [], flaws: [] },
-            'primordial-forces': { takenAgain: false, forces: [] }
+            'animal-companion': { name: '', description: '', takenAgain: true, tricks: [], flaws: [] }
         };
         expect(talentBubbleKeys('animal-companion', talentsData)).toEqual(['animal-companion', 'animal-companion-2']);
-        expect(talentBubbleKeys('primordial-forces', talentsData)).toEqual(['primordial-forces']);
         expect(talentBubbleKeys('mighty', talentsData)).toEqual(['mighty']);
         expect(talentBubbleKeys('odd', { odd: 'not an object' })).toEqual(['odd']);
     });

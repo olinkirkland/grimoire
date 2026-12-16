@@ -3,7 +3,7 @@ import type Adventurer from '@/adventurer';
 import { t } from '@/i18n/locale';
 import { Path } from '@/path';
 import { capitalizeFirstLetter, joinStrings } from '@/utils/string-util';
-import { domainNote, theoremList } from './core-summaries';
+import { theoremList } from './core-summaries';
 import type * as D from './data-types';
 
 const magicSchoolLabel = (magicSchool: string): string =>
@@ -27,13 +27,6 @@ export function summarizeArcaneTraining(data: D.ArcaneTrainingData, adventurer: 
     return [t('Step.Arcane-training.Painter.theorems', { theorems: theoremList(data.theorems) })];
 }
 
-export function summarizePrimordialForces(data: D.PrimordialForcesData, adventurer: Adventurer): string[] {
-    // Monk sheets list the forces, which the painter circles instead
-    if (adventurer.path === Path.MONK) return [];
-    const forces = data.forces.map((force) => t(`Step.Primordial-forces.${force}`));
-    return [t(`Step.Primordial-forces.Painter.primordial-forces`, { forces: joinStrings(forces) })];
-}
-
 export function summarizePrimordialBonds(data: D.PrimordialBondsData): string[] {
     const bonds = Object.values(data.bonds).map(({ name, intensity, nature }) =>
         intensity || nature ? `${name} (${joinStrings([intensity, nature], ' ')})` : name
@@ -44,7 +37,12 @@ export function summarizePrimordialBonds(data: D.PrimordialBondsData): string[] 
 export function summarizeDivineBlessing(data: D.DivineBlessingData): string[] {
     const { god, domain } = data;
     const notes = [t('Step.Divine-blessing.Painter.god', { name: joinStrings([god.name, god.epithet], ', ') })];
-    if (domain) notes.push(domainNote(domain, 'minor'));
+    if (domain?.name)
+        notes.push(
+            domain.magic
+                ? t('Step.Channel-divinity.Painter.minor-rite', { name: domain.name, magic: domain.magic })
+                : t('Step.Channel-divinity.Painter.minor-rite-name', { name: domain.name })
+        );
     return notes;
 }
 

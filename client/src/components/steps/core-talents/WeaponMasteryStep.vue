@@ -1,6 +1,6 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="62" floating-reference-tip>
+        <ReferenceCard :page="65" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Weapon-mastery.title`) }}</h3>
@@ -40,8 +40,8 @@
                 v-model="adventurer.talentsData[Step.WEAPON_MASTERY].originCrucible"
             ></CrucibleCard>
         </Card>
-        <Card class="weapon-knowledge">
-            <p v-html="t(`Step.Weapon-mastery.Weapon-knowledge.instructions`)"></p>
+        <Card class="combat-maneuvers">
+            <p v-html="t(`Step.Weapon-mastery.Combat-maneuvers.instructions`)"></p>
         </Card>
     </StepFrame>
 </template>
