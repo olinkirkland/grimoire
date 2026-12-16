@@ -209,5 +209,13 @@ export const CORE_TALENTS = {
         step: (): StepModule => import('@/components/steps/core-talents/HiddenMagicStep.vue'),
         defaults: (): D.HiddenMagicData => ({ words: [], customWords: '', affliction: '', customAffliction: '' }),
         summarize: S.summarizeHiddenMagic
+    },
+    vassal: {
+        path: Path.SUMMONER,
+        core: true,
+        tracker: [pool('vassal'), checkbox('mark'), checkbox('harm')],
+        step: (): StepModule => import('@/components/steps/core-talents/VassalStep.vue'),
+        defaults: (): D.VassalData => ({ form: '', aspects: ['', '', '', ''] }),
+        summarize: S.summarizeVassal
     }
 } satisfies Record<string, TalentSpec>;

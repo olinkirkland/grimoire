@@ -360,5 +360,24 @@
     "distraction": null,
     "affliction": null,
     "component-pouch": null,
-    "countermagic": null
+    "countermagic": null,
+    "vassal": {
+        "form": "",
+        "aspects": ["", "", "", ""]
+    },
+    "binding-word": null,
+    "fierce-protector": null,
+    "ley-magic": null,
+    "monster-menagerie": {
+        "creatures": [
+            { "form": "", "aspects": "" },
+            { "form": "", "aspects": "" }
+        ]
+    },
+    "pocket-plane": null,
+    "portal-network": {
+        "travel": "",
+        "customTravel": ""
+    },
+    "shared-soul": null
 }

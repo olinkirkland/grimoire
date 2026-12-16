@@ -186,3 +186,12 @@ export function summarizeHiddenMagic(data: D.HiddenMagicData): string[] {
     if (affliction) notes.push(t('Step.Hidden-magic.Painter.affliction', { affliction }));
     return notes;
 }
+
+export function summarizeVassal(data: D.VassalData): string[] {
+    const notes: string[] = [];
+    const form = data.form.trim();
+    if (form) notes.push(t('Step.Vassal.Painter.form', { form }));
+    const aspects = data.aspects.map((aspect) => aspect.trim()).filter((aspect) => aspect.length > 0);
+    if (aspects.length > 0) notes.push(t('Step.Vassal.Painter.aspects', { aspects: joinStrings(aspects) }));
+    return notes;
+}

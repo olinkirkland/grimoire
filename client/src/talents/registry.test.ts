@@ -125,7 +125,9 @@ describe('step definitions', () => {
         'bailiwick',
         'familiar',
         'herbalism',
-        'homely-hovel'
+        'homely-hovel',
+        'monster-menagerie',
+        'portal-network'
     ];
 
     it('has a step for the same talents as before, with the same types', () => {
@@ -228,7 +230,10 @@ describe('talent trackers', () => {
             lucky: ['use:square:1'],
             provoke: ['use:square:1'],
             herbalism: ['trivial:square:1', 'minor:square:1'],
-            soothsayer: ['spirits:square:1:pool']
+            soothsayer: ['spirits:square:1:pool'],
+            vassal: ['vassal:square:1:pool', 'mark:square:1', 'harm:square:1'],
+            'fierce-protector': ['use:square:1'],
+            'ley-magic': ['use:square:1']
         });
     });
 

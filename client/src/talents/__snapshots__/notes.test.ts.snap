@@ -176,6 +176,25 @@ exports[`buildTalentNotes > sorcerer sorcery + eldritch growth + wisps 1`] = `
 ]
 `;
 
+exports[`buildTalentNotes > summoner empty vassal + empty talents 1`] = `[]`;
+
+exports[`buildTalentNotes > summoner partial vassal + custom travel 1`] = `
+[
+  "Aspects: big enough to ride",
+  "Menagerie: creature (Bulwark)",
+  "Portal network: travels by mirrors",
+]
+`;
+
+exports[`buildTalentNotes > summoner vassal + monster menagerie + portal network 1`] = `
+[
+  "Vassal: gangly frog-like creature that leaps",
+  "Aspects: telepathic • Lurker",
+  "Menagerie: sleek squid-like creature that floats (Windcaller) • ember wisp",
+  "Portal network: travels by shadows",
+]
+`;
+
 exports[`buildTalentNotes > swashbuckler empty panache + empty talents 1`] = `[]`;
 
 exports[`buildTalentNotes > swashbuckler panache + natural moxie + the legend of 1`] = `

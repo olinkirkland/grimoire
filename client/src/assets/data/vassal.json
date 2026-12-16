@@ -1,0 +1,58 @@
+{
+    "shapes": [
+        "squat",
+        "gangly",
+        "robust",
+        "lithe",
+        "sleek",
+        "imposing",
+        "tall",
+        "angular",
+        "bulky",
+        "rounded",
+        "hunched",
+        "gaunt"
+    ],
+    "creatures": [
+        "frog",
+        "bull",
+        "turtle",
+        "squid",
+        "cat",
+        "spider",
+        "chicken",
+        "snake",
+        "insect",
+        "jellyfish",
+        "ape",
+        "blob"
+    ],
+    "movements": [
+        "prowl",
+        "slither",
+        "leap",
+        "crawl",
+        "bound",
+        "gallop",
+        "glide",
+        "dash",
+        "skitter",
+        "lumber",
+        "charge",
+        "float"
+    ],
+    "aspects": [
+        { "creature": "dragon", "talent": "eldritch-growth" },
+        { "creature": "ghost", "talent": "otherworldly-form" },
+        { "creature": "demon", "talent": "knowing-gaze" },
+        { "creature": "pixie", "talent": "arcane-training" },
+        { "creature": "air-elemental", "talent": "windcaller" },
+        { "creature": "oozeling", "talent": "shift-form" },
+        { "creature": "unicorn", "talent": "healing-hands" },
+        { "creature": "shadow", "talent": "lurker" },
+        { "creature": "zombie-swarm", "talent": "bulwark" },
+        { "creature": "warrior-spirit", "talent": "guardian" },
+        { "creature": "treant", "talent": "primal-growth" },
+        { "creature": "tentacles", "talent": "fearsome" }
+    ]
+}
