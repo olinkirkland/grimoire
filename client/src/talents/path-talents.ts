@@ -225,12 +225,13 @@ export const PATH_TALENTS = {
     'trap-making': { path: Path.ARTIFICER },
     wandslinger: { path: Path.ARTIFICER, tracker: [checkbox('use')] },
 
-    'tumultuous-mind': { path: Path.PSION, tracker: [checkbox('vex')] },
-    'mind-seed': { path: Path.PSION, tracker: [checkbox('interrupt')] },
+    echo: { path: Path.PSION, tracker: [checkbox('use')] },
+    foresight: { path: Path.PSION, tracker: [checkbox('use')] },
     'mind-blast': { path: Path.PSION },
     'psychic-warrior': { path: Path.PSION },
-    reader: { path: Path.PSION, tracker: [checkbox('story', 'circle')] },
-    wilder: { path: Path.PSION },
+    reader: { path: Path.PSION, tracker: [checkbox('thread', 'circle')] },
+    'shift-form': { path: Path.PSION, tracker: [pool('shift')] },
+    'tumultuous-mind': { path: Path.PSION, tracker: [checkbox('vex')] },
 
     audacity: { path: Path.SWASHBUCKLER },
     'fancy-footwork': { path: Path.SWASHBUCKLER },

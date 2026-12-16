@@ -139,6 +139,11 @@ export interface PactData {
 
 export type SpellcraftData = TheoremBuilderData;
 
+export interface AwakenedMindData {
+    /** The bastions chosen as touchstones (2 to start, +1 at levels 3 and 6). Optional: older saves have none. */
+    bastions: string[];
+}
+
 export interface InfusionData {
     /** The touchstones you know (6 to start, +2 at levels 2, 4 and 6), as free text. */
     touchstones: string;

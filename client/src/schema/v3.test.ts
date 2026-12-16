@@ -22,7 +22,9 @@ const TALENTS_DROPPED_CE = [
     'anchorshot',
     'mechanical-mount',
     'steamhammer',
-    'swiftwing'
+    'swiftwing',
+    'mind-seed',
+    'wilder'
 ];
 
 /** A minimal v2 save. */

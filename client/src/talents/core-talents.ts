@@ -167,8 +167,14 @@ export const CORE_TALENTS = {
     'awakened-mind': {
         path: Path.PSION,
         core: true,
-        tracker: [{ label: 'power-points', shape: 'square', boxes: 8, extra: 6, perRow: 4 }],
-        step: (): StepModule => import('@/components/steps/core-talents/AwakenedMindStep.vue')
+        tracker: [
+            { label: 'instability-0', shape: 'square', boxes: 2, extra: 2, inline: true },
+            { label: 'instability-1', shape: 'square', boxes: 2, inline: true },
+            { label: 'instability-2', shape: 'square', boxes: 1, inline: true }
+        ],
+        step: (): StepModule => import('@/components/steps/core-talents/AwakenedMindStep.vue'),
+        defaults: (): D.AwakenedMindData => ({ bastions: [] }),
+        summarize: S.summarizeAwakenedMind
     },
     infusion: {
         path: Path.ARTIFICER,

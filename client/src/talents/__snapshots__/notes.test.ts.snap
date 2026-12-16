@@ -140,6 +140,14 @@ exports[`buildTalentNotes > paladin oathsworn + divine blessing 1`] = `
 ]
 `;
 
+exports[`buildTalentNotes > psion awakened mind 1`] = `
+[
+  "Bastions: Telepathy • Transposition",
+]
+`;
+
+exports[`buildTalentNotes > psion empty awakened mind 1`] = `[]`;
+
 exports[`buildTalentNotes > ranger empty traps 1`] = `[]`;
 
 exports[`buildTalentNotes > ranger quarry + trophies 1`] = `
