@@ -363,6 +363,21 @@
             "placeholder": "e.g., Charlatan, Herbalist, Diplomat, Merchant",
             "title": "Background"
         },
+        "Bailiwick": {
+            "Painter": {
+                "bailiwick": "Bailiwick: {bailiwick}",
+                "word-and-title": "Bailiwick: {word}, {title}"
+            },
+            "Title": {
+                "instructions": "<h5>Optional</h5> What title do other witches know you by? This isn't just a specialty: it means you have the responsibility of upholding it, as well.",
+                "label": "Title",
+                "placeholder": "e.g., The Witch of Sacred Stars"
+            },
+            "Word": {
+                "instructions": "Choose 1 <strong>word of power</strong> as your Bailiwick, the magical domain other witches know you by."
+            },
+            "title": "Bailiwick"
+        },
         "Bardic-lore": {
             "Painter": { "wises": "Bardic Lore: {wises}" },
             "Wises": {
@@ -929,7 +944,7 @@
                 "label": "Name",
                 "placeholder": "e.g., Eidra, Flustle, Brimpsy"
             },
-            "Painter": { "familiar": "Familiar: {name} ({description})" },
+            "Painter": { "familiar": "Familiar: {name} ({description})", "familiar-short": "Familiar: {familiar}" },
             "title": "Familiar"
         },
         "Features": { "title": "Features" },
@@ -1067,6 +1082,13 @@
                     "wort": "wort"
                 }
             },
+            "Painter": {
+                "herbs": "Herbs: {herbs}"
+            },
+            "instructions": "Before each session, use the herbalism crucible to make two herb names: pick 1 from each side and smash them together <em>(snakeberry, blastbane)</em>.",
+            "label": "Herb",
+            "placeholder-1": "e.g., Snakeberry",
+            "placeholder-2": "e.g., Blastbane",
             "title": "Herbalism"
         },
         "Heritage": {
@@ -1203,6 +1225,150 @@
             "mood": "Mood",
             "placeholder": "e.g., Elves of Boomtown, Cityfolk of the Serene Kingdom, Vagrants of the Burning Barrens",
             "title": "Heritage"
+        },
+        "Hidden-magic": {
+            "Afflictions": {
+                "Table": {
+                    "plagued-by-shadow": "plagued by your own shadow",
+                    "empty-eye-sockets": "empty eye sockets",
+                    "skeletal-body": "skeletal body wasting away",
+                    "special-diet": "special diet, such as only raw meat",
+                    "ancestral-ghosts": "haunted by ancestral ghosts",
+                    "putrid-smell": "putrid smell that follows everywhere"
+                },
+                "custom-label": "Your own affliction",
+                "custom-placeholder": "e.g., your reflection always lags a moment behind",
+                "instructions": "<h5>Optional</h5> <strong>Afflictions</strong>: Witches are odd and mysterious spellcasters, some with strange maladies. This affliction is something you've grown accustomed to, and while it can inflict thorns and introduce <strong><em>tangles</em></strong>, it shouldn't be debilitating. What is your strange affliction and how did you get it? Choose 1 or make up your own."
+            },
+            "Painter": {
+                "affliction": "Affliction: {affliction}",
+                "words": "Words of power: {words}"
+            },
+            "Words": {
+                "spirit": "spirit",
+                "grace": "grace",
+                "wither": "wither",
+                "path": "path",
+                "star": "star",
+                "color": "color",
+                "wall": "wall",
+                "sleep": "sleep",
+                "fire": "fire",
+                "gate": "gate",
+                "storm": "storm",
+                "wind": "wind",
+                "absorb": "absorb",
+                "pain": "pain",
+                "adapt": "adapt",
+                "break": "break",
+                "dream": "dream",
+                "sun": "sun",
+                "ward": "ward",
+                "luck": "luck",
+                "shape": "shape",
+                "reduce": "reduce",
+                "compel": "compel",
+                "silence": "silence",
+                "might": "might",
+                "vigor": "vigor",
+                "vex": "vex",
+                "open": "open",
+                "obscure": "obscure",
+                "cloud": "cloud",
+                "blood": "blood",
+                "grave": "grave",
+                "time": "time",
+                "move": "move",
+                "ask": "ask",
+                "ice": "ice",
+                "read": "read",
+                "puzzle": "puzzle",
+                "call": "call",
+                "lost": "lost",
+                "plant": "plant",
+                "life": "life",
+                "reveal": "reveal",
+                "guide": "guide",
+                "shackle": "shackle",
+                "bind": "bind",
+                "sea": "sea",
+                "hunt": "hunt",
+                "secret": "secret",
+                "stone": "stone",
+                "trick": "trick",
+                "voice": "voice",
+                "growth": "growth",
+                "travel": "travel",
+                "message": "message",
+                "fable": "fable",
+                "speak": "speak",
+                "kindred": "kindred",
+                "weather": "weather",
+                "beast": "beast",
+                "memory": "memory",
+                "know": "know",
+                "aid": "aid",
+                "sanctum": "sanctum",
+                "food": "food",
+                "instinct": "instinct",
+                "light": "light",
+                "truth": "truth",
+                "rebuke": "rebuke",
+                "blend": "blend",
+                "bird": "bird",
+                "poison": "poison"
+            },
+            "Words-of-power": {
+                "count": "{count} chosen: you begin with 6",
+                "custom-label": "Your own words",
+                "custom-placeholder": "e.g., hearth, thimble",
+                "instructions": "<strong>The Language</strong>: The language of the universe is more than words as we know them. Feelings, thoughts, and reagents also form the syllables. Pick from the crucible below or come up with your own <strong>words of power</strong> to fit your witch."
+            },
+            "description": "You understand the ancient magic inherent in the world. You have spellcasting ability, rolling Presence to cast using any 2 <strong>words of power</strong> as the touchstones. When you use a word, <strong>burn it</strong>—you can't use it again until the next session. Given time, you can make this spell potent. You begin with 6 words of power from the crucible. Spells cast without <strong><em>risk</em></strong> require no roll, and don't burn words, unless potent.<br /><strong>Ritualist</strong>: Take +1d when completing ritual <strong><em>invocations</em></strong>, and you can use relevant words of power as anchors.",
+            "growth": "At levels 2, 4, and 6, you gain +2 words of power.",
+            "sheet": "You understand the ancient magic inherent in the world. You have spellcasting ability, rolling Presence to cast using any 2 <strong>words of power</strong> as the touchstones. When you use a word, <strong>burn it</strong>—you can't use it again until the next session. Given time, you can make this spell potent. You begin with 6 words of power from the crucible. Spells cast without <strong><em>risk</em></strong> require no roll, and don't burn words, unless potent.<br /><strong>Ritualist</strong>: Take +1d when completing ritual <strong><em>invocations</em></strong>, and you can use relevant words of power as anchors.<br />[Growth: At levels 2, 4, and 6, gain +2 words of power.]",
+            "title": "Hidden Magic"
+        },
+        "Homely-hovel": {
+            "Adjectives": {
+                "charming": "charming",
+                "mysterious": "mysterious",
+                "rickety": "rickety",
+                "unsettling": "unsettling",
+                "vibrant": "vibrant",
+                "whimsical": "whimsical"
+            },
+            "Hovel": {
+                "adjectives-title": "What it's like",
+                "instructions": "<h5>Optional</h5> Use the crucible for ideas on your hovel: pick 1 from each side and smash them together.",
+                "label": "Homestead",
+                "placeholder": "e.g., whimsical cottage",
+                "places-title": "What it is",
+                "template": "{adjective} {place}"
+            },
+            "Painter": {
+                "hovel": "Homely hovel: {hovel}",
+                "hovel-and-traits": "Homely hovel: {hovel} ({traits})",
+                "unnamed": "homestead"
+            },
+            "Places": {
+                "castle": "castle",
+                "cottage": "cottage",
+                "glade": "glade",
+                "manor": "manor",
+                "shack": "shack",
+                "temple": "temple"
+            },
+            "Traits": {
+                "caretaker": "caretaker",
+                "custom-label": "Your own trait",
+                "custom-placeholder": "e.g., the hearth never goes out",
+                "healing": "healing",
+                "instructions": "Choose two <strong>wondrous traits</strong> to give your homestead, or make up your own.",
+                "ritual-anchor": "ritual anchor",
+                "traveling": "traveling"
+            },
+            "title": "Homely Hovel"
         },
         "Quarry": {
             "Painter": { "traps": "Favorite traps: {traps}" },
@@ -1785,6 +1951,11 @@
                 "also": "Magus, Occultist, Pactmaker",
                 "description": "You have made a pact—power in exchange for service, a pact that may prove to be a double-edged sword.",
                 "name": "Warlock"
+            },
+            "Witch": {
+                "also": "Sibyl, Oracle, Shaman",
+                "description": "You are blessed with the knowledge of old magic, wielding the ability to speak the language of the universe.",
+                "name": "Witch"
             },
             "Wizard": {
                 "also": "Diviner, Evoker, Abjurer",
@@ -2601,8 +2772,8 @@
                 "name": "Magus"
             },
             "Familiar": {
-                "description": "You manifest a small magical creature, an extension of yourself. You can communicate telepathically and send it on simple tasks, making a story roll to see how it goes.<br />By entering a trance, you can use its senses. You can also <strong>push yourself</strong> to cast a spell through it. If your familiar takes damage, it vanishes and reappears at the start of the next session.",
-                "sheet": "You manifest a small magical creature. You can communicate telepathically and send it on simple tasks, making a story roll to see how it goes. By entering a trance, you can use its senses. You can also <strong>push yourself</strong> to cast a spell through it. If your familiar takes damage, it vanishes and reappears at the start of the next session.",
+                "description": "You manifest a small magical creature. You can communicate telepathically, use its senses, and send it on simple tasks, making a story roll to see how it goes. You can also <strong><em>push yourself</em></strong> to cast a spell through it. If your familiar takes damage, it vanishes and reappears at the start of the next scene.",
+                "sheet": "You manifest a small magical creature. You can communicate telepathically, use its senses, and send it on simple tasks, making a story roll to see how it goes. You can also <strong><em>push yourself</em></strong> to cast a spell through it. If your familiar takes damage, it vanishes and reappears at the start of the next scene.",
                 "name": "Familiar"
             },
             "Fearsome": {
@@ -2656,8 +2827,8 @@
                 "name": "Healing Hands"
             },
             "Herbalism": {
-                "description": "Before each session, use the Herbalism Crucible to make two herb names <em>(snakeberry, blastbane)</em>. You have <strong><em>1 minor potion of one and 1 major potion of the other</em></strong>. The name is the touchstone. They lose effect after the session. One time only, you can have 1 mythic potion <em>(choose after rolling)</em>.",
-                "sheet": "Before each session, use the Herbalism Crucible to make two herb names. You have <strong><em>1 minor potion of one and 1 major potion of the other</em></strong>. The name serves as its touchstone. They lose effect after this session. One time only, you can also have 1 mythic potion.",
+                "description": "Before each session, use the herbalism crucible to make two herb names. Each session, you have <strong>1 trivial</strong> and <strong>1 minor potion</strong>, chosen when they're used. The name is the touchstone. One time only, you can have <strong>1 major potion</strong>.",
+                "sheet": "Before each session, use the herbalism crucible (pg. 86) to make two herb names. Each session, you have <strong>1 trivial</strong> and <strong>1 minor potion</strong>, chosen when they're used. The name is the touchstone. One time only, you can have <strong>1 major potion</strong>.",
                 "name": "Herbalism"
             },
             "Into-the-fray": {
@@ -2910,6 +3081,31 @@
                 "description": "Many recognize you as a hero, others as a cad and ne'er-do-well. Track tales of your exploits with campaign pools. <strong><em>Take spark</em></strong> when you play into it by: <em>leaving a calling card—saying your catchphrase in a dramatic moment—indulging a fan</em>. Use the crucible to discover what people have taken to calling you.",
                 "sheet": "Many recognize you as a hero, others as a cad and ne’er-do-well. Track tales of your exploits with campaign pools. When you play into it by: <em>leaving a calling card—saying your catchphrase in a dramatic moment—indulging a fan</em>, <strong><em>take spark</em></strong>.",
                 "name": "The Legend Of..."
+            },
+            "Bailiwick": {
+                "description": "You are known to other witches by a title and the power inherent in your magical domain—your Bailiwick. Choose 1 <strong>word of power</strong>. You can burn any other word to use it, and on a critical, you regain the use of all words. [Witch Only]<br /><em>This isn't just a specialty. You're not just a witch that knows the word for Star, you're <strong>The Witch of Sacred Stars</strong>. This means you have the responsibility of upholding it, as well.</em>",
+                "sheet": "You are known to other witches by a title and the power inherent in your magical domain—your Bailiwick. Choose 1 <strong>word of power</strong>. You can burn any other word to use it, and on a critical, you regain the use of all words. [Witch Only]",
+                "name": "Bailiwick"
+            },
+            "Evil-eye": {
+                "description": "You can roll Presence to hex someone with: <em>dread—clumsiness—confusion—forgetfulness—misfortune—sleepiness</em>. Decide when it takes effect: <em>now—soon—much later—specific trigger</em>. This magic only works on someone once.",
+                "sheet": "You can roll Presence to hex someone with: <em>dread—clumsiness—confusion—forgetfulness—misfortune—sleepiness</em>. Decide when it takes effect: <em>now—soon—much later—specific trigger</em>. This magic only works on someone once.",
+                "name": "Evil Eye"
+            },
+            "Homely-hovel": {
+                "description": "Given time, you can bless a homestead to overflow with power. You get <strong><em>outside help</em></strong> on all rolls while on its grounds. Choose two <strong>wondrous traits</strong> to give it such as: <em>traveling—ritual anchor—healing—caretaker</em>. You can only have one homestead like this at a time. Use the crucible for ideas on your hovel.",
+                "sheet": "Given time, you can bless a homestead to overflow with power. You get <strong><em>outside help</em></strong> on all rolls while on its grounds. Choose two <strong>wondrous traits</strong> to give it such as: <em>traveling—ritual anchor—healing—caretaker</em>. You can only have one homestead like this at a time.",
+                "name": "Homely Hovel"
+            },
+            "Soothsayer": {
+                "description": "Once per session, you can tag a spirit in the local area. They offer a <strong>3d Spirit</strong> pool rolled as bonus dice when you or an ally invokes their domain. They may ask for aid in return. Spirit domains include things such as: <em>rivers—the night sky—art—furry critters</em>.",
+                "sheet": "Once per session, you can tag a spirit in the local area. They offer a <strong>3d Spirit</strong> pool rolled as bonus dice when you or an ally invokes their domain. They may ask for aid in return. Spirit domains include things such as: <em>rivers—the night sky—art—furry critters</em>.",
+                "name": "Soothsayer"
+            },
+            "Wonder-magnet": {
+                "description": "You can cause <strong>wild surges</strong> on <em>any</em> action, as the magical twist in Sorcery. When it triggers, make a 3d story roll for the results. On a perfect, <strong><em>take spark</em></strong>. When strange things happen, they happen to you.",
+                "sheet": "You can cause <strong>wild surges</strong> on <em>any</em> action, as the magical twist in Sorcery. When it triggers, make a 3d story roll for the results. On a perfect, <strong><em>take spark</em></strong>. When strange things happen, they happen to you.",
+                "name": "Wonder Magnet"
             },
             "Tactician": {
                 "description": "Once per session during an intense action sequence, you tag 3 scene elements right away, and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they <strong>take spark</strong>. You can <strong>push yourself</strong> to do it again.<br /><em>Scene elements may come from the GM's description, or they could be things that would logically be there. Establish details if needed, the GM will step in if it's too far.</em>",
@@ -3342,7 +3538,9 @@
             "shift": "Shift",
             "vex": "Vex",
             "panache": "Panache",
-            "use": "Use"
+            "use": "Use",
+            "trivial": "Trivial",
+            "spirits": "Spirits"
         },
         "Fields": {
             "bastions": "Bastions",

@@ -28,5 +28,8 @@ export const TALENT_RENAMES_V3: Readonly<Record<string, string>> = {
  * v1.4 ids whose name the CE reuses for a different talent, dropped before the renames above run.
  * v1.4 Tumultuous Mind (spend power points for potency on defense) has no CE counterpart; the CE gives its name to
  * Disturbed Mind.
+ * v1.4 Familiar (Wizard) and Herbalism (Druid) left their paths; the CE gives both names to Witch talents with new
+ * rules (Herbalism: trivial and minor potions instead of minor and major). The registry knows the ids again, so they
+ * are dropped here rather than on load.
  */
-export const TALENT_IDS_REPLACED_V3: readonly string[] = ['tumultuous-mind'];
+export const TALENT_IDS_REPLACED_V3: readonly string[] = ['tumultuous-mind', 'familiar', 'herbalism'];

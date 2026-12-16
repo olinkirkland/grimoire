@@ -1,83 +1,78 @@
 <template>
     <StepFrame>
-        <ReferenceCard v-if="talent" :page="talent.page" floating-reference-tip>
+        <ReferenceCard :page="talent?.page" floating-reference-tip>
             <div>
-                <h2>
-                    {{
-                        t(`Step.Talents.talent-by-path`, {
-                            path: t(`Step.Path.${capitalizeFirstLetter(talent.source)}.name`)
-                        })
-                    }}
-                </h2>
-                <h3>⬦ {{ t(`Step.Herbalism.title`) }}</h3>
+                <h2>{{ t('Step.Talents.talent-by-path', { path: t('Step.Path.Witch.name') }) }}</h2>
+                <h3>⬦ {{ t('Step.Herbalism.title') }}</h3>
                 <p v-html="t('Step.Talents.Herbalism.description')"></p>
             </div>
         </ReferenceCard>
-        <Card glass v-if="prefixOrSuffix">
-            <h3 class="full-width text-center">{{ combinedCrucibleName }}</h3>
-        </Card>
         <Card>
-            <div class="crucibles w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
-                <CrucibleCard
-                    :items="herbalismData.prefixes"
-                    :label-function="(item) => t(`Step.Herbalism.Crucibles.Prefixes.${item}`)"
-                    :title="t('Step.Herbalism.Crucibles.Prefixes.title')"
-                    v-model="adventurer.talentsData.herbalism.crucibles.prefix"
-                />
-                <CrucibleCard
-                    :items="herbalismData.suffixes"
-                    :label-function="(item) => t(`Step.Herbalism.Crucibles.Suffixes.${item}`)"
-                    :title="t('Step.Herbalism.Crucibles.Suffixes.title')"
-                    v-model="adventurer.talentsData.herbalism.crucibles.suffix"
-                ></CrucibleCard>
+            <p v-html="t('Step.Herbalism.instructions')"></p>
+            <div class="w-full grid grid-cols-2 gap-4 max-md:grid-cols-1">
+                <InputGroup
+                    v-for="i in [0, 1]"
+                    :key="i"
+                    v-model="data.herbs[i]"
+                    :placeholder="t(`Step.Herbalism.placeholder-${i + 1}`)"
+                >
+                    {{ t('Step.Herbalism.label') }} #{{ i + 1 }}
+                    <template #append>
+                        <Button @click="data.herbs[i] = randomHerb()">
+                            <i class="fas fa-magic"></i>
+                        </Button>
+                    </template>
+                </InputGroup>
             </div>
+            <TableGroup>
+                <TableCard :title="t('Step.Herbalism.Crucibles.Prefixes.title')" :items="herbalismData.prefixes">
+                    <template #item="{ item }">
+                        <span class="ellipsis text-center">{{ t(`Step.Herbalism.Crucibles.Prefixes.${item}`) }}</span>
+                    </template>
+                </TableCard>
+                <TableCard :title="t('Step.Herbalism.Crucibles.Suffixes.title')" :items="herbalismData.suffixes">
+                    <template #item="{ item }">
+                        <span class="ellipsis text-center">{{ t(`Step.Herbalism.Crucibles.Suffixes.${item}`) }}</span>
+                    </template>
+                </TableCard>
+            </TableGroup>
         </Card>
     </StepFrame>
 </template>
 
 <script setup lang="ts">
-import type Adventurer from '@/adventurer';
+import type { AdventurerWithTalent } from '@/adventurer';
 import herbalismData from '@/assets/data/herbalism.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
-import CrucibleCard from '@/components/ui/CrucibleCard.vue';
 import { t } from '@/i18n/locale';
-import type { HerbalismData } from '@/talents/data-types';
+import { Step } from '@/step';
 import { capitalizeFirstLetter } from '@/utils/string-util';
 import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
-        type: Object as () => Adventurer & { talentsData: { herbalism: HerbalismData } },
+        type: Object as () => AdventurerWithTalent<'herbalism'>,
         required: true
     }
 });
 
-// Herbalism left the Druid list in the Community Edition: this step is kept (unregistered) for the Witch path.
-const HERBALISM = 'herbalism';
-const talent = talentDefinitionsData.find((talent) => talent.id === HERBALISM);
+const talent = talentDefinitionsData.find((talent) => talent.id === Step.HERBALISM);
+const data = computed(() => props.adventurer.talentsData[Step.HERBALISM]);
 
-const combinedCrucibleName = computed(() => {
-    const prefix = props.adventurer.talentsData.herbalism.crucibles.prefix;
-    const suffix = props.adventurer.talentsData.herbalism.crucibles.suffix;
+const pick = (items: string[]): string => items[Math.floor(Math.random() * items.length)];
+
+/** One word from each side of the herbalism crucible, smashed together (e.g. snakeberry). */
+function randomHerb(): string {
     return capitalizeFirstLetter(
-        `${prefix && t(`Step.Herbalism.Crucibles.Prefixes.${prefix}`)}${suffix && t(`Step.Herbalism.Crucibles.Suffixes.${suffix}`)}`
+        t(`Step.Herbalism.Crucibles.Prefixes.${pick(herbalismData.prefixes)}`) +
+            t(`Step.Herbalism.Crucibles.Suffixes.${pick(herbalismData.suffixes)}`)
     );
-});
-
-const prefixOrSuffix = computed(() => {
-    const prefix = props.adventurer.talentsData.herbalism.crucibles.prefix;
-    const suffix = props.adventurer.talentsData.herbalism.crucibles.suffix;
-    return prefix || suffix;
-});
+}
 </script>
 
 <style scoped lang="scss">
 :deep(.card--reference h2) {
     font-style: italic;
     color: var(--surface-alt);
-}
-
-.crucibles > .crucible {
-    width: 100%;
 }
 </style>

@@ -14,5 +14,6 @@ export const Path = {
     WIZARD: 'wizard',
     PSION: 'psion',
     ARTIFICER: 'artificer',
-    SWASHBUCKLER: 'swashbuckler'
+    SWASHBUCKLER: 'swashbuckler',
+    WITCH: 'witch'
 };

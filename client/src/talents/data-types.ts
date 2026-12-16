@@ -165,9 +165,9 @@ export interface BardicLoreData {
     wises: string[];
 }
 
-/** Not registered since the Community Edition took herbalism off the druid; kept for its step (see HerbalismStep). */
+/** The Witch's two herb names for the session, smashed from the herbalism crucible (free text). */
 export interface HerbalismData {
-    crucibles: Crucibles;
+    herbs: string[];
 }
 
 export interface AnimalCompanionData {
@@ -236,7 +236,6 @@ export interface SpecialtySchoolData {
     magicSchool: string;
 }
 
-/** Not registered for any path since the Community Edition moved Familiar off the Wizard; the Witch will reuse it. */
 export interface FamiliarData {
     name: string;
     description: string;
@@ -263,4 +262,31 @@ export interface NaturalMoxieData {
 export interface TheLegendOfData {
     /** What people have taken to calling you. */
     name: string;
+}
+
+export interface HiddenMagicData {
+    /** Chosen words of power, from `assets/data/words-of-power.json` (6 to start, +2 at levels 2, 4 and 6). */
+    words: string[];
+    /** Words of power of the player's own, as free text. */
+    customWords: string;
+    /** Optional strange affliction id, from `assets/data/afflictions.json`; '' for none. */
+    affliction: string;
+    /** An affliction of the player's own; printed instead of the chosen one when set. */
+    customAffliction: string;
+}
+
+export interface BailiwickData {
+    /** The word of power of your magical domain, from `assets/data/words-of-power.json`; '' for none. */
+    word: string;
+    /** The title other witches know you by, e.g. "The Witch of Sacred Stars". */
+    title: string;
+}
+
+export interface HomelyHovelData {
+    /** The homestead, e.g. "whimsical cottage". */
+    hovel: string;
+    /** Up to two wondrous trait ids, from `assets/data/homely-hovel.json`. */
+    traits: string[];
+    /** A wondrous trait of the player's own. */
+    customTrait: string;
 }

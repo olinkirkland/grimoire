@@ -121,7 +121,11 @@ describe('step definitions', () => {
         'mastered-theorem',
         // Community Edition paths
         'natural-moxie',
-        'the-legend-of'
+        'the-legend-of',
+        'bailiwick',
+        'familiar',
+        'herbalism',
+        'homely-hovel'
     ];
 
     it('has a step for the same talents as before, with the same types', () => {
@@ -222,7 +226,9 @@ describe('talent trackers', () => {
             panache: ['panache:square:2+3', 'interrupt:square:1'],
             improvise: ['use:square:1'],
             lucky: ['use:square:1'],
-            provoke: ['use:square:1']
+            provoke: ['use:square:1'],
+            herbalism: ['trivial:square:1', 'minor:square:1'],
+            soothsayer: ['spirits:square:1:pool']
         });
     });
 

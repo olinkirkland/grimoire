@@ -93,7 +93,11 @@ export function summarizeAlchemist(data: D.AlchemistData): string[] {
 }
 
 export function summarizeFamiliar(data: D.FamiliarData): string[] {
-    return [t(`Step.Familiar.Painter.familiar`, { name: data.name, description: data.description })];
+    const name = data.name.trim();
+    const description = data.description.trim();
+    if (name && description) return [t('Step.Familiar.Painter.familiar', { name, description })];
+    if (name || description) return [t('Step.Familiar.Painter.familiar-short', { familiar: name || description })];
+    return [];
 }
 
 /** Reads the chosen theorem from spellcraft; no line when spellcraft or that theorem is missing. */
@@ -117,4 +121,29 @@ export function summarizeNaturalMoxie(data: D.NaturalMoxieData): string[] {
 
 export function summarizeTheLegendOf(data: D.TheLegendOfData): string[] {
     return data.name.trim() ? [t('Step.The-legend-of.Painter.name', { name: data.name.trim() })] : [];
+}
+
+export function summarizeBailiwick(data: D.BailiwickData): string[] {
+    const word = data.word ? capitalizeFirstLetter(t(`Step.Hidden-magic.Words.${data.word}`)) : '';
+    const title = data.title.trim();
+    if (word && title) return [t('Step.Bailiwick.Painter.word-and-title', { word, title })];
+    if (word || title) return [t('Step.Bailiwick.Painter.bailiwick', { bailiwick: word || title })];
+    return [];
+}
+
+export function summarizeHerbalism(data: D.HerbalismData): string[] {
+    const herbs = data.herbs.map((herb) => herb.trim()).filter((herb) => herb.length > 0);
+    return herbs.length > 0 ? [t('Step.Herbalism.Painter.herbs', { herbs: joinStrings(herbs) })] : [];
+}
+
+export function summarizeHomelyHovel(data: D.HomelyHovelData): string[] {
+    const hovel = data.hovel.trim();
+    const traits = [
+        ...data.traits.map((trait) => t(`Step.Homely-hovel.Traits.${trait}`)),
+        ...(data.customTrait.trim() ? [data.customTrait.trim()] : [])
+    ];
+    if (!hovel && traits.length === 0) return [];
+    const name = hovel || t('Step.Homely-hovel.Painter.unnamed');
+    if (traits.length === 0) return [t('Step.Homely-hovel.Painter.hovel', { hovel: name })];
+    return [t('Step.Homely-hovel.Painter.hovel-and-traits', { hovel: name, traits: joinStrings(traits) })];
 }

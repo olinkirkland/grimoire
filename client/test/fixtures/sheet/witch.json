@@ -1,0 +1,83 @@
+{
+    "schemaVersion": 3,
+    "id": "50000017-0000-4000-8000-000000000017",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#4b3a6b",
+        "font": "Open Sans"
+    },
+    "name": "Old Mother Hesk",
+    "playerName": "Tam",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "Fen folk",
+        "wises": ["Bogs", "Herbs", "Old tales"]
+    },
+    "background": {
+        "name": "Village midwife",
+        "wises": ["Births", "Remedies", "Gossip"]
+    },
+    "traits": ["caring", "persistent"],
+    "notTraits": ["honest"],
+    "desires": ["knowledge", "harmony"],
+    "notDesires": ["glory"],
+    "features": ["crooked fingers", "one milky eye", "smells of smoke"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "witch",
+    "talents": ["bailiwick", "familiar", "herbalism", "soothsayer"],
+    "talentsData": {
+        "hidden-magic": {
+            "words": ["spirit", "sleep", "adapt", "reduce", "obscure", "ice"],
+            "customWords": "hearth",
+            "affliction": "",
+            "customAffliction": "never casts a shadow at noon"
+        },
+        "bailiwick": {
+            "word": "dream",
+            "title": "The Witch of Waking Dreams"
+        },
+        "familiar": {
+            "name": "Eidra",
+            "description": "moth with a lantern glow"
+        },
+        "herbalism": {
+            "herbs": ["Moonpetal", "Gigglethistle"]
+        }
+    },
+    "stats": {
+        "brawn": 2,
+        "agility": 3,
+        "wits": 2,
+        "presence": 1
+    },
+    "arcs": [
+        {
+            "description": "Lift the curse on the miller's well"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Brann",
+            "intensity": "growing",
+            "nature": "trust",
+            "description": "Brings me herbs from the far bank"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}

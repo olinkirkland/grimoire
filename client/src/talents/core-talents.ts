@@ -202,5 +202,12 @@ export const CORE_TALENTS = {
         step: (): StepModule => import('@/components/steps/core-talents/PanacheStep.vue'),
         defaults: (): D.PanacheData => ({ entanglements: ['', '', ''], creeds: [], customCreed: '' }),
         summarize: S.summarizePanache
+    },
+    'hidden-magic': {
+        path: Path.WITCH,
+        core: true,
+        step: (): StepModule => import('@/components/steps/core-talents/HiddenMagicStep.vue'),
+        defaults: (): D.HiddenMagicData => ({ words: [], customWords: '', affliction: '', customAffliction: '' }),
+        summarize: S.summarizeHiddenMagic
     }
 } satisfies Record<string, TalentSpec>;

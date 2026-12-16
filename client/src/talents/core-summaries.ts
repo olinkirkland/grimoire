@@ -172,3 +172,17 @@ export function summarizeAwakenedMind(data: D.AwakenedMindData): string[] {
     const bastions = (data.bastions ?? []).map((bastion) => t(`Step.Awakened-mind.Bastions.${bastion}`));
     return bastions.length > 0 ? [t('Step.Awakened-mind.Painter.bastions', { bastions: joinStrings(bastions) })] : [];
 }
+
+export function summarizeHiddenMagic(data: D.HiddenMagicData): string[] {
+    const notes: string[] = [];
+    const words = [
+        ...data.words.map((word) => t(`Step.Hidden-magic.Words.${word}`)),
+        ...(data.customWords.trim() ? [data.customWords.trim()] : [])
+    ];
+    if (words.length > 0) notes.push(t('Step.Hidden-magic.Painter.words', { words: joinStrings(words) }));
+    const affliction =
+        data.customAffliction.trim() ||
+        (data.affliction ? t(`Step.Hidden-magic.Afflictions.Table.${data.affliction}`) : '');
+    if (affliction) notes.push(t('Step.Hidden-magic.Painter.affliction', { affliction }));
+    return notes;
+}

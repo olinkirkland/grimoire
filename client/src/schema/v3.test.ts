@@ -15,7 +15,6 @@ const v2ByPath: Record<string, Adventurer> = Object.fromEntries(
 /** v1.4 talents the Community Edition dropped: normalize leaves them out of migrated saves. */
 const TALENTS_DROPPED_CE = [
     'influence',
-    'herbalism',
     'verdant-whispers',
     'flow-state',
     'primordial-forces',
@@ -26,7 +25,6 @@ const TALENTS_DROPPED_CE = [
     // Rogue, Sorcerer, Warlock and Wizard (CE)
     'trap-sense',
     'hex',
-    'familiar',
     'prepared-spell',
     // Psion (CE)
     'mind-seed',
@@ -100,6 +98,32 @@ describe('v2 -> v3 renames', () => {
         expect(both.talents).toEqual(['tumultuous-mind', 'reader']);
         const oldOnly = migrate(v2('psion', ['tumultuous-mind', 'reader']));
         expect(oldOnly.talents).toEqual(['reader']);
+    });
+
+    it('drops v1.4 Familiar and Herbalism, whose names the CE gives to Witch talents', () => {
+        const wizard = migrate(
+            v2('wizard', ['familiar', 'archivist'], { familiar: { name: 'Eidra', description: 'imp' } })
+        );
+        expect(wizard.talents).toEqual(['archivist']);
+        expect(wizard.talentsData).not.toHaveProperty('familiar');
+        const druid = migrate(
+            v2('druid', ['herbalism', 'awaken'], { herbalism: { crucibles: { prefix: 'snake', suffix: 'berry' } } })
+        );
+        expect(druid.talents).toEqual(['awaken']);
+        expect(druid.talentsData).not.toHaveProperty('herbalism');
+    });
+
+    it('keeps Familiar and Herbalism on a v3 save', () => {
+        const save = createAdventurer('Witch');
+        save.path = 'witch';
+        save.talents = ['familiar', 'herbalism'];
+        save.talentsData = {
+            familiar: { name: 'Eidra', description: 'imp' },
+            herbalism: { herbs: ['Snakeberry', 'Blastbane'] }
+        };
+        const migrated = migrate(JSON.parse(JSON.stringify(save)));
+        expect(migrated.talents).toEqual(['familiar', 'herbalism']);
+        expect(migrated.talentsData).toEqual(save.talentsData);
     });
 
     it('keeps a v0 core talent value over the defaults filled in for its new id', () => {

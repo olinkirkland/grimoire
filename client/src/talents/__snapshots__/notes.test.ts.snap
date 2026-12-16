@@ -193,6 +193,29 @@ exports[`buildTalentNotes > warlock pact + otherworldly form on warlock 1`] = `
 ]
 `;
 
+exports[`buildTalentNotes > witch custom affliction + partial talents 1`] = `
+[
+  "Affliction: no shadow",
+  "Bailiwick: The Witch of Howling Gales",
+  "Familiar: paper pixie",
+  "Herbs: Moonpetal",
+  "Homely hovel: homestead (the hearth never goes out)",
+]
+`;
+
+exports[`buildTalentNotes > witch empty hidden magic + empty talents 1`] = `[]`;
+
+exports[`buildTalentNotes > witch hidden magic + bailiwick + familiar + herbalism + homely hovel 1`] = `
+[
+  "Words of power: star • storm • dream • hearth",
+  "Affliction: haunted by ancestral ghosts",
+  "Bailiwick: Star, The Witch of Sacred Stars",
+  "Familiar: Brimpsy (soot toad)",
+  "Herbs: Snakeberry • Blastbane",
+  "Homely hovel: whimsical cottage (traveling • healing)",
+]
+`;
+
 exports[`buildTalentNotes > wizard empty alchemist + unknown key 1`] = `
 [
   "Spell theorems: ",

@@ -191,7 +191,6 @@ export const PATH_TALENTS = {
     'component-pouch': { path: Path.WIZARD, tracker: [pool('comp')] },
     colleagues: { path: Path.WIZARD },
     countermagic: { path: Path.WIZARD, tracker: [pool('counter')] },
-    // `familiar` left the Wizard in the CE (the Witch gets it): FamiliarStep.vue, FamiliarData and the summary stay
     'mastered-theorem': {
         path: Path.WIZARD,
         tracker: [checkbox('use')],
@@ -238,5 +237,34 @@ export const PATH_TALENTS = {
         step: (): StepModule => import('@/components/steps/talents/TheLegendOfStep.vue'),
         defaults: (): D.TheLegendOfData => ({ name: '' }),
         summarize: S.summarizeTheLegendOf
-    }
+    },
+
+    bailiwick: {
+        path: Path.WITCH,
+        step: (): StepModule => import('@/components/steps/talents/BailiwickStep.vue'),
+        defaults: (): D.BailiwickData => ({ word: '', title: '' }),
+        summarize: S.summarizeBailiwick
+    },
+    'evil-eye': { path: Path.WITCH },
+    familiar: {
+        path: Path.WITCH,
+        step: (): StepModule => import('@/components/steps/talents/FamiliarStep.vue'),
+        defaults: (): D.FamiliarData => ({ name: '', description: '' }),
+        summarize: S.summarizeFamiliar
+    },
+    herbalism: {
+        path: Path.WITCH,
+        tracker: [checkbox('trivial'), checkbox('minor')],
+        step: (): StepModule => import('@/components/steps/talents/HerbalismStep.vue'),
+        defaults: (): D.HerbalismData => ({ herbs: ['', ''] }),
+        summarize: S.summarizeHerbalism
+    },
+    'homely-hovel': {
+        path: Path.WITCH,
+        step: (): StepModule => import('@/components/steps/talents/HomelyHovelStep.vue'),
+        defaults: (): D.HomelyHovelData => ({ hovel: '', traits: [], customTrait: '' }),
+        summarize: S.summarizeHomelyHovel
+    },
+    soothsayer: { path: Path.WITCH, tracker: [pool('spirits')] },
+    'wonder-magnet': { path: Path.WITCH }
 } satisfies Record<string, TalentSpec>;
