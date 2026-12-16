@@ -290,3 +290,30 @@ export interface HomelyHovelData {
     /** A wondrous trait of the player's own. */
     customTrait: string;
 }
+
+export interface VassalData {
+    /** The vassal's basic form, smashed from the build-a-vassal crucible, e.g. "gangly frog-like creature, leaping". */
+    form: string;
+    /** Its aspects as free text: 2 to start, +1 at levels 3 and 6 (four slots, blanks left out of the sheet). */
+    aspects: string[];
+}
+
+/** One more creature bound by Monster Menagerie. */
+export interface MenagerieCreature {
+    /** Its basic form, as the vassal's. */
+    form: string;
+    /** Its own aspects, as free text. */
+    aspects: string;
+}
+
+export interface MonsterMenagerieData {
+    /** The two creatures bound besides the core vassal (three in all). */
+    creatures: MenagerieCreature[];
+}
+
+export interface PortalNetworkData {
+    /** How you travel, from `assets/data/portal-network.json`; '' for none. */
+    travel: string;
+    /** A way of travel of the player's own; printed instead of the chosen one when set. */
+    customTravel: string;
+}

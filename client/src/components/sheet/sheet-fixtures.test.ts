@@ -62,6 +62,7 @@ const TRACKER_BY_PATH: Record<string, string> = {
     ranger: 'quarry',
     rogue: 'comp',
     sorcerer: 'spelleater',
+    summoner: 'vassal',
     swashbuckler: 'panache',
     warlock: 'patience',
     witch: 'trivial',

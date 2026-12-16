@@ -266,5 +266,28 @@ export const PATH_TALENTS = {
         summarize: S.summarizeHomelyHovel
     },
     soothsayer: { path: Path.WITCH, tracker: [pool('spirits')] },
-    'wonder-magnet': { path: Path.WITCH }
+    'wonder-magnet': { path: Path.WITCH },
+
+    'binding-word': { path: Path.SUMMONER },
+    'fierce-protector': { path: Path.SUMMONER, tracker: [checkbox('use')] },
+    'ley-magic': { path: Path.SUMMONER, tracker: [checkbox('use')] },
+    'monster-menagerie': {
+        path: Path.SUMMONER,
+        step: (): StepModule => import('@/components/steps/talents/MonsterMenagerieStep.vue'),
+        defaults: (): D.MonsterMenagerieData => ({
+            creatures: [
+                { form: '', aspects: '' },
+                { form: '', aspects: '' }
+            ]
+        }),
+        summarize: S.summarizeMonsterMenagerie
+    },
+    'pocket-plane': { path: Path.SUMMONER },
+    'portal-network': {
+        path: Path.SUMMONER,
+        step: (): StepModule => import('@/components/steps/talents/PortalNetworkStep.vue'),
+        defaults: (): D.PortalNetworkData => ({ travel: '', customTravel: '' }),
+        summarize: S.summarizePortalNetwork
+    },
+    'shared-soul': { path: Path.SUMMONER }
 } satisfies Record<string, TalentSpec>;

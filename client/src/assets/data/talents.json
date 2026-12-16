@@ -125,5 +125,13 @@
     { "id": "herbalism", "source": "witch", "page": 86 },
     { "id": "homely-hovel", "source": "witch", "page": 86 },
     { "id": "soothsayer", "source": "witch", "page": 86 },
-    { "id": "wonder-magnet", "source": "witch", "page": 86 }
+    { "id": "wonder-magnet", "source": "witch", "page": 86 },
+
+    { "id": "binding-word", "source": "summoner", "page": 80 },
+    { "id": "fierce-protector", "source": "summoner", "page": 80 },
+    { "id": "ley-magic", "source": "summoner", "page": 80 },
+    { "id": "monster-menagerie", "source": "summoner", "page": 80 },
+    { "id": "pocket-plane", "source": "summoner", "page": 80 },
+    { "id": "portal-network", "source": "summoner", "page": 80 },
+    { "id": "shared-soul", "source": "summoner", "page": 80 }
 ]

@@ -53,6 +53,7 @@ const pathsOrder = [
     Path.RANGER,
     Path.ROGUE,
     Path.SORCERER,
+    Path.SUMMONER,
     Path.SWASHBUCKLER,
     Path.WARLOCK,
     Path.WITCH,

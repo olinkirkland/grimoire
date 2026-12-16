@@ -401,6 +401,51 @@ const CE_FIXTURES: [string, string, string[], Record<string, unknown>][] = [
             herbalism: { herbs: ['', ''] },
             'homely-hovel': { hovel: '', traits: [], customTrait: '' }
         }
+    ],
+    [
+        'summoner vassal + monster menagerie + portal network',
+        'summoner',
+        ['monster-menagerie', 'portal-network', 'shared-soul'],
+        {
+            vassal: { form: 'gangly frog-like creature that leaps', aspects: ['telepathic', ' Lurker ', '', ''] },
+            'monster-menagerie': {
+                creatures: [
+                    { form: 'sleek squid-like creature that floats', aspects: 'Windcaller' },
+                    { form: 'ember wisp', aspects: '' }
+                ]
+            },
+            'portal-network': { travel: 'shadows', customTravel: '' }
+        }
+    ],
+    [
+        'summoner partial vassal + custom travel',
+        'summoner',
+        ['monster-menagerie', 'portal-network'],
+        {
+            vassal: { form: '', aspects: ['', '', 'big enough to ride', ''] },
+            'monster-menagerie': {
+                creatures: [
+                    { form: '', aspects: 'Bulwark' },
+                    { form: '', aspects: '' }
+                ]
+            },
+            'portal-network': { travel: 'trees', customTravel: 'mirrors' }
+        }
+    ],
+    [
+        'summoner empty vassal + empty talents',
+        'summoner',
+        ['monster-menagerie', 'portal-network'],
+        {
+            vassal: { form: '', aspects: ['', '', '', ''] },
+            'monster-menagerie': {
+                creatures: [
+                    { form: '', aspects: '' },
+                    { form: '', aspects: '' }
+                ]
+            },
+            'portal-network': { travel: '', customTravel: '' }
+        }
     ]
 ];
 

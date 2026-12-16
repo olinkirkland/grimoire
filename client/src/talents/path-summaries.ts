@@ -147,3 +147,27 @@ export function summarizeHomelyHovel(data: D.HomelyHovelData): string[] {
     if (traits.length === 0) return [t('Step.Homely-hovel.Painter.hovel', { hovel: name })];
     return [t('Step.Homely-hovel.Painter.hovel-and-traits', { hovel: name, traits: joinStrings(traits) })];
 }
+
+export function summarizeMonsterMenagerie(data: D.MonsterMenagerieData): string[] {
+    const creatures = data.creatures
+        .map(({ form, aspects }) => {
+            const name = form.trim();
+            const traits = aspects.trim();
+            if (!name && !traits) return '';
+            if (!traits) return name;
+            return t('Step.Monster-menagerie.Painter.creature', {
+                form: name || t('Step.Monster-menagerie.Painter.unnamed'),
+                aspects: traits
+            });
+        })
+        .filter((creature) => creature.length > 0);
+    return creatures.length > 0
+        ? [t('Step.Monster-menagerie.Painter.creatures', { creatures: joinStrings(creatures) })]
+        : [];
+}
+
+export function summarizePortalNetwork(data: D.PortalNetworkData): string[] {
+    const travel =
+        data.customTravel.trim() || (data.travel ? t(`Step.Portal-network.Travel.Table.${data.travel}`) : '');
+    return travel ? [t('Step.Portal-network.Painter.travel', { travel })] : [];
+}

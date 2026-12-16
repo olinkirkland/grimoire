@@ -1,0 +1,86 @@
+{
+    "schemaVersion": 3,
+    "id": "50000018-0000-4000-8000-000000000018",
+    "createdAt": 1735689600000,
+    "updatedAt": 1735776000000,
+    "options": {
+        "useHeritage": true,
+        "color": "#2f4a6b",
+        "font": "Open Sans"
+    },
+    "name": "Ilsa of the Ninth Gate",
+    "playerName": "Rook",
+    "heritageCrucibles": {
+        "folk": "",
+        "mood": "",
+        "land": "",
+        "wises": ""
+    },
+    "heritage": {
+        "name": "Gatewardens",
+        "wises": ["Old doors", "Planar lore", "Oaths"]
+    },
+    "background": {
+        "name": "Temple acolyte",
+        "wises": ["Rituals", "Relics", "Prayers"]
+    },
+    "traits": ["curious", "protective"],
+    "notTraits": ["gentle"],
+    "desires": ["knowledge", "power"],
+    "notDesires": ["wealth"],
+    "features": ["ink-stained hands", "a voice like two voices", "eyes that glow when angry"],
+    "featuresCrucibles": {
+        "age": "",
+        "clothing": "",
+        "voice": "",
+        "body": "",
+        "eyes": "",
+        "hair": ""
+    },
+    "path": "summoner",
+    "talents": ["fierce-protector", "ley-magic", "monster-menagerie", "portal-network"],
+    "talentsData": {
+        "vassal": {
+            "form": "gangly frog-like creature that leaps",
+            "aspects": ["big enough to ride", "telepathic", "", ""]
+        },
+        "monster-menagerie": {
+            "creatures": [
+                {
+                    "form": "sleek squid-like creature that floats",
+                    "aspects": "Windcaller, Lurker"
+                },
+                {
+                    "form": "imposing ape-like creature that charges",
+                    "aspects": "Bulwark, Fearsome"
+                }
+            ]
+        },
+        "portal-network": {
+            "travel": "doorways",
+            "customTravel": ""
+        }
+    },
+    "stats": {
+        "brawn": 1,
+        "agility": 2,
+        "wits": 3,
+        "presence": 2
+    },
+    "arcs": [
+        {
+            "description": "Learn what my vassal fled from"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "Corin",
+            "intensity": "growing",
+            "nature": "trust",
+            "description": "Keeps my summoning circle chalked"
+        }
+    ],
+    "experience": 2,
+    "storyPoints": 1,
+    "sparkPoints": 1
+}
