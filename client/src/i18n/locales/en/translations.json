@@ -939,8 +939,8 @@
             },
             "Painter": {
                 "scars": "Scars: {scars}",
-                "sources": "Your power comes from {sources} but I feel disdain for {notSources}",
-                "sources-only-no": "I feel disdain for {notSources}",
+                "sources": "Your power comes from {sources}, but you feel disdain for {notSources}",
+                "sources-only-no": "You feel disdain for {notSources}",
                 "sources-only-yes": "Your power comes from {sources}"
             },
             "Scars": {

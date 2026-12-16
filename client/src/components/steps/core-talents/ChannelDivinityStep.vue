@@ -42,7 +42,7 @@
         </Card>
         <Card>
             <p v-html="t('Step.Channel-divinity.God-domain.instructions')"></p>
-            <TableCard :title="t('Step.Channel-divinity.God-domain.title')" :items="godDomainsData">
+            <TableCard :title="t('Step.Channel-divinity.God-domain.title')" :items="godDomainsData" :many="true">
                 <template #item="{ item }">
                     <span
                         class="ellipsis text-center pickable"

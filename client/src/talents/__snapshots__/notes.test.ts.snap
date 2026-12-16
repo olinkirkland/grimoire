@@ -33,7 +33,7 @@ exports[`buildTalentNotes > bard with otherworldly form (non-path) 1`] = `
 
 exports[`buildTalentNotes > berserker frenzy both 1`] = `
 [
-  "Your power comes from [step.frenzy.frenzy-source.pain] and [step.frenzy.frenzy-source.fear] but I feel disdain for [step.frenzy.frenzy-source.anger]",
+  "Your power comes from [step.frenzy.frenzy-source.pain] and [step.frenzy.frenzy-source.fear], but you feel disdain for [step.frenzy.frenzy-source.anger]",
   "Scars: left eye • back",
 ]
 `;
@@ -46,14 +46,14 @@ exports[`buildTalentNotes > berserker frenzy none 1`] = `
 
 exports[`buildTalentNotes > berserker frenzy not only 1`] = `
 [
-  "Your power comes from ",
+  "You feel disdain for [step.frenzy.frenzy-source.anger]",
   "Scars: ",
 ]
 `;
 
 exports[`buildTalentNotes > berserker frenzy yes only 1`] = `
 [
-  "I feel disdain for ",
+  "Your power comes from [step.frenzy.frenzy-source.pain]",
   "Scars: jaw",
 ]
 `;

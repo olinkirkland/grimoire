@@ -62,9 +62,9 @@ export function summarizeFrenzy(data: D.FrenzyData): string[] {
             })
         );
     } else if (notFrenzySources.length > 0) {
-        notes.push(t(`Step.Frenzy.Painter.sources-only-yes`, { notSources: frenzySourceList(notFrenzySources) }));
+        notes.push(t(`Step.Frenzy.Painter.sources-only-no`, { notSources: frenzySourceList(notFrenzySources) }));
     } else if (frenzySources.length > 0) {
-        notes.push(t(`Step.Frenzy.Painter.sources-only-no`, { sources: frenzySourceList(frenzySources) }));
+        notes.push(t(`Step.Frenzy.Painter.sources-only-yes`, { sources: frenzySourceList(frenzySources) }));
     }
     notes.push(t(`Step.Frenzy.Painter.scars`, { scars: joinStrings(data.scars) }));
     return notes;
