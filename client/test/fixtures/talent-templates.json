@@ -264,14 +264,12 @@
             }
         }
     },
-    "primordial-forces": {
-        "takenAgain": false,
-        "forces": []
-    },
     "psychic-warrior": null,
     "reader": null,
     "rebuke": null,
+    "redirect": null,
     "relentless": null,
+    "resonance": null,
     "review": null,
     "rings-false": null,
     "blood-rituals": null,

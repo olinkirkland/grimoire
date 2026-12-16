@@ -80,6 +80,7 @@ export const CORE_TALENTS = {
     'weapon-mastery': {
         path: Path.FIGHTER,
         core: true,
+        tracker: [{ label: 'mastery', shape: 'square', boxes: 2, extra: 2 }],
         step: (): StepModule => import('@/components/steps/core-talents/WeaponMasteryStep.vue'),
         defaults: (): D.WeaponMasteryData => ({ origin: '', originCrucible: '', style: '' }),
         summarize: S.summarizeWeaponMastery
@@ -88,7 +89,7 @@ export const CORE_TALENTS = {
         path: Path.MONK,
         core: true,
         tracker: [
-            { label: 'flow', shape: 'square', boxes: 4, extra: 3, perRow: 4 },
+            { label: 'flow', shape: 'square', boxes: 4, extra: 2, perRow: 4 },
             checkbox('interrupt'),
             { ...checkbox('interrupt'), boxes: 0, extra: 1 },
             { ...checkbox('interrupt'), boxes: 0, extra: 1 }
@@ -110,7 +111,7 @@ export const CORE_TALENTS = {
     quarry: {
         path: Path.RANGER,
         core: true,
-        tracker: [{ label: 'weakness', shape: 'square', boxes: 2, extra: 3 }],
+        tracker: [{ label: 'quarry', shape: 'square', boxes: 1, extra: 2 }],
         step: (): StepModule => import('@/components/steps/core-talents/QuarryStep.vue'),
         defaults: (): D.QuarryData => ({ traps: ['', ''] }),
         summarize: S.summarizeQuarry

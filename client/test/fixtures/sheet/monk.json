@@ -38,7 +38,7 @@
         "hair": ""
     },
     "path": "monk",
-    "talents": ["primordial-forces", "tether"],
+    "talents": ["resonance", "tether"],
     "talentsData": {
         "discipline": {
             "martialArtsStyle": {
@@ -51,10 +51,6 @@
                 "stances": "",
                 "weapons": ""
             }
-        },
-        "primordial-forces": {
-            "takenAgain": true,
-            "forces": ["water", "air"]
         }
     },
     "stats": {

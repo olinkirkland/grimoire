@@ -79,39 +79,27 @@ export const PATH_TALENTS = {
         summarize: S.summarizeArcaneTraining
     },
     bulwark: { path: Path.FIGHTER, tracker: [pool('bulwark')] },
-    control: { path: Path.FIGHTER, tracker: [PUSH] },
-    'got-your-back': { path: Path.FIGHTER, tracker: [PUSH] },
+    control: { path: Path.FIGHTER, tracker: [checkbox('use')] },
+    'got-your-back': { path: Path.FIGHTER, tracker: [checkbox('use')] },
     'measured-tones': { path: Path.FIGHTER, tracker: [PUSH] },
     'swift-recovery': { path: Path.FIGHTER },
-    tactician: { path: Path.FIGHTER, tracker: [PUSH] },
+    tactician: { path: Path.FIGHTER, tracker: [checkbox('use')] },
 
-    'flow-state': { path: Path.MONK },
     'healing-hands': { path: Path.MONK },
     'lightning-reflexes': { path: Path.MONK },
     'mind-over-matter': { path: Path.MONK },
-    'primordial-forces': {
-        path: Path.MONK,
-        tracker: (['air', 'earth', 'fire', 'water'] as const).map((element) => ({
-            label: `${element}-short`,
-            shape: 'square' as const,
-            boxes: 0,
-            extra: 1,
-            cell: true
-        })),
-        step: (): StepModule => import('@/components/steps/talents/PrimordialForcesStep.vue'),
-        defaults: (): D.PrimordialForcesData => ({ takenAgain: false, forces: [] }),
-        summarize: S.summarizePrimordialForces
-    },
+    redirect: { path: Path.MONK, tracker: [PUSH] },
+    resonance: { path: Path.MONK },
     tether: { path: Path.MONK, tracker: [checkbox('tether'), PUSH] },
     'there-is-no-try': { path: Path.MONK },
 
-    aegis: { path: Path.PALADIN, tracker: [PUSH] },
+    aegis: { path: Path.PALADIN },
     authority: { path: Path.PALADIN, tracker: [PUSH] },
-    challenge: { path: Path.PALADIN, tracker: [PUSH] },
+    challenge: { path: Path.PALADIN, tracker: [checkbox('use')] },
     dauntless: { path: Path.PALADIN },
     'divine-blessing': {
         path: Path.PALADIN,
-        tracker: [pool('domain', { field: true })],
+        tracker: [pool('rite', { field: true })],
         step: (): StepModule => import('@/components/steps/talents/DivineBlessingStep.vue'),
         defaults: (): D.DivineBlessingData => ({
             god: { name: '', epithet: '' },
@@ -120,11 +108,12 @@ export const PATH_TALENTS = {
         }),
         summarize: S.summarizeDivineBlessing
     },
-    guardian: { path: Path.PALADIN },
+    guardian: { path: Path.PALADIN, tracker: [PUSH] },
     rebuke: { path: Path.PALADIN },
 
     'animal-companion': {
         path: Path.RANGER,
+        tracker: [checkbox('mark'), checkbox('hurt')],
         step: (): StepModule => import('@/components/steps/talents/AnimalCompanionStep.vue'),
         defaults: (): D.AnimalCompanionData => ({
             name: '',
@@ -137,7 +126,7 @@ export const PATH_TALENTS = {
     },
     'keen-senses': { path: Path.RANGER },
     relentless: { path: Path.RANGER },
-    'scout-ahead': { path: Path.RANGER, tracker: [checkbox('story', 'circle')] },
+    'scout-ahead': { path: Path.RANGER, tracker: [checkbox('thread', 'circle')] },
     'seasoned-hunter': { path: Path.RANGER, tracker: [checkbox('look-out')] },
     sharpshooter: { path: Path.RANGER, tracker: [PUSH] },
     trophies: {

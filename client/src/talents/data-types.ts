@@ -155,11 +155,6 @@ export interface HerbalismData {
     crucibles: Crucibles;
 }
 
-export interface PrimordialForcesData {
-    takenAgain: boolean;
-    forces: string[]; // fire, water, earth, air
-}
-
 export interface AnimalCompanionData {
     name: string;
     description: string;
@@ -193,7 +188,9 @@ export type ArcaneTrainingData = TheoremBuilderData;
 
 export interface DivineBlessingData {
     god: God;
+    /** No longer offered by the step (the Community Edition has no holy symbol); kept for saved data. */
     holySymbol: string;
+    /** The paladin's one rite: name and magic only. Named after v1.4's minor domain. */
     domain: Domain;
 }
 
