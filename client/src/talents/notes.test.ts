@@ -360,6 +360,47 @@ const CE_FIXTURES: [string, string, string[], Record<string, unknown>][] = [
             'natural-moxie': { skills: [] },
             'the-legend-of': { name: '' }
         }
+    ],
+    [
+        'witch hidden magic + bailiwick + familiar + herbalism + homely hovel',
+        'witch',
+        ['bailiwick', 'familiar', 'herbalism', 'homely-hovel', 'evil-eye'],
+        {
+            'hidden-magic': {
+                words: ['star', 'storm', 'dream'],
+                customWords: 'hearth',
+                affliction: 'ancestral-ghosts',
+                customAffliction: ''
+            },
+            bailiwick: { word: 'star', title: 'The Witch of Sacred Stars' },
+            familiar: { name: 'Brimpsy', description: 'soot toad' },
+            herbalism: { herbs: ['Snakeberry', ' Blastbane '] },
+            'homely-hovel': { hovel: 'whimsical cottage', traits: ['traveling', 'healing'], customTrait: '' }
+        }
+    ],
+    [
+        'witch custom affliction + partial talents',
+        'witch',
+        ['bailiwick', 'familiar', 'herbalism', 'homely-hovel'],
+        {
+            'hidden-magic': { words: [], customWords: '', affliction: 'putrid-smell', customAffliction: 'no shadow' },
+            bailiwick: { word: '', title: 'The Witch of Howling Gales' },
+            familiar: { name: '', description: 'paper pixie' },
+            herbalism: { herbs: ['', 'Moonpetal'] },
+            'homely-hovel': { hovel: '', traits: [], customTrait: 'the hearth never goes out' }
+        }
+    ],
+    [
+        'witch empty hidden magic + empty talents',
+        'witch',
+        ['bailiwick', 'familiar', 'herbalism', 'homely-hovel'],
+        {
+            'hidden-magic': { words: [], customWords: '', affliction: '', customAffliction: '' },
+            bailiwick: { word: '', title: '' },
+            familiar: { name: '', description: '' },
+            herbalism: { herbs: ['', ''] },
+            'homely-hovel': { hovel: '', traits: [], customTrait: '' }
+        }
     ]
 ];
 

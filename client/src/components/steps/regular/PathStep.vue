@@ -55,6 +55,7 @@ const pathsOrder = [
     Path.SORCERER,
     Path.SWASHBUCKLER,
     Path.WARLOCK,
+    Path.WITCH,
     Path.WIZARD
     // Path.ADVENTURER
 ];

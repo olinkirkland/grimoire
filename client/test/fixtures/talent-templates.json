@@ -332,6 +332,31 @@
     "the-legend-of": {
         "name": ""
     },
+    "hidden-magic": {
+        "words": [],
+        "customWords": "",
+        "affliction": "",
+        "customAffliction": ""
+    },
+    "bailiwick": {
+        "word": "",
+        "title": ""
+    },
+    "evil-eye": null,
+    "familiar": {
+        "name": "",
+        "description": ""
+    },
+    "herbalism": {
+        "herbs": ["", ""]
+    },
+    "homely-hovel": {
+        "hovel": "",
+        "traits": [],
+        "customTrait": ""
+    },
+    "soothsayer": null,
+    "wonder-magnet": null,
     "distraction": null,
     "affliction": null,
     "component-pouch": null,

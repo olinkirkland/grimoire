@@ -47,6 +47,7 @@ import nameTablesData from '@/assets/data/familiar-name-tables.json';
 import talentDefinitionsData from '@/assets/data/talents.json';
 import NamePicker from '@/components/ui/NamePicker.vue';
 import { t } from '@/i18n/locale';
+import { Step } from '@/step';
 import type { FamiliarData } from '@/talents/data-types';
 import { capitalizeFirstLetter } from '@/utils/string-util';
 
@@ -57,9 +58,7 @@ const props = defineProps({
     }
 });
 
-// Familiar left the Wizard list in the Community Edition: this step is kept (unregistered) for the Witch path.
-const FAMILIAR = 'familiar';
-const talent = talentDefinitionsData.find((talent) => talent.id === FAMILIAR);
+const talent = talentDefinitionsData.find((talent) => talent.id === Step.FAMILIAR);
 </script>
 
 <style scoped lang="scss">

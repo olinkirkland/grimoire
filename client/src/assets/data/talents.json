@@ -117,5 +117,13 @@
     { "id": "lucky", "source": "swashbuckler", "page": 82 },
     { "id": "natural-moxie", "source": "swashbuckler", "page": 82 },
     { "id": "provoke", "source": "swashbuckler", "page": 82 },
-    { "id": "the-legend-of", "source": "swashbuckler", "page": 82 }
+    { "id": "the-legend-of", "source": "swashbuckler", "page": 82 },
+
+    { "id": "bailiwick", "source": "witch", "page": 86 },
+    { "id": "evil-eye", "source": "witch", "page": 86 },
+    { "id": "familiar", "source": "witch", "page": 86 },
+    { "id": "herbalism", "source": "witch", "page": 86 },
+    { "id": "homely-hovel", "source": "witch", "page": 86 },
+    { "id": "soothsayer", "source": "witch", "page": 86 },
+    { "id": "wonder-magnet", "source": "witch", "page": 86 }
 ]
