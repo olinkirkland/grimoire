@@ -59,7 +59,7 @@ Decisions: the app replaces v1.4 with the Community Edition (CE) — no edition 
 - [x] #41 **CE Psion rework** (M) — Awakened Mind and the rewritten talent list (4 of 7 change), steps, sheet. Unhide the Psion in the path picker (`PathStep.vue`). _After #36._
 - [x] #42 **New path: Witch** (L) — Hidden Magic core talent, 7 path talents (incl. Familiar and Herbalism, reusing the existing step code), path data, steps, sheet panel, tests. _After #39 (Familiar/Herbalism move)._
 - [x] #43 **New path: Swashbuckler** (M) — Panache core talent, path talents, data, steps, sheet panel, tests. _After #36._
-- [ ] #44 **New path: Summoner** (L) — Vassal core talent, path talents, data, steps, sheet panel, tests. _After #36._
+- [~] #44 **New path: Summoner** (L) — Vassal core talent, path talents, data, steps, sheet panel, tests. _After #36._ _(in progress)_
 - [ ] #45 **CE wording pass and attribution** (S) — remaining general UI text with old terms (e.g. story → thread), `Attribution.community-edition` text (the user supplies it), any leftover v1.4 page numbers. _Last._
 
 ## P2 — Tooling & server
