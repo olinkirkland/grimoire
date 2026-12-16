@@ -34,7 +34,7 @@ describe('v0 -> v1 migration', () => {
 
     it('fills talentsData defaults for talents and the core talent without overriding values', () => {
         const migrated = migrate(partial);
-        expect(migrated.talentsData.familiar).toEqual({ name: 'Moss', description: '' });
+        expect(migrated.talentsData['specialty-school']).toEqual({ magicSchool: 'evocation' });
         expect(migrated.talentsData.spellcraft?.theorems).toEqual([{ name: 'fire', magicSchool: '' }]);
         expect(migrated.talentsData.spellcraft?.builder).toEqual({ theorem: 'x', magicSchool: '' });
         expect(migrated.talentsData.spellcraft?.spellCrucibles).toEqual({ style: '', essence: '', form: '' });
@@ -46,11 +46,11 @@ describe('v0 -> v1 migration', () => {
     });
 
     it('drops core talents from talents but keeps their talentsData', () => {
-        const migrated = migrate({ ...wizard, talents: ['spellcraft', 'familiar'] });
-        expect(migrated.talents).toEqual(['familiar']);
+        const migrated = migrate({ ...wizard, talents: ['spellcraft', 'specialty-school'] });
+        expect(migrated.talents).toEqual(['specialty-school']);
         expect(migrated.talentsData.spellcraft).toEqual(wizard.talentsData.spellcraft);
-        const v0 = migrate({ ...partial, talents: ['spellcraft', 'familiar'] });
-        expect(v0.talents).toEqual(['familiar']);
+        const v0 = migrate({ ...partial, talents: ['spellcraft', 'specialty-school'] });
+        expect(v0.talents).toEqual(['specialty-school']);
         expect(v0.talentsData.spellcraft?.theorems).toEqual([{ name: 'fire', magicSchool: '' }]);
     });
 
@@ -124,7 +124,9 @@ describe('v1 -> v2 migration', () => {
 describe('v1 round trip', () => {
     it('leaves a current save unchanged', () => {
         const v1 = createAdventurer('Roundtrip');
-        v1.talentsData = { familiar: { name: 'Pip', description: '' } };
+        v1.path = 'wizard';
+        v1.talents = ['specialty-school'];
+        v1.talentsData = { 'specialty-school': { magicSchool: 'evocation' } };
         const migrated = migrate(JSON.parse(JSON.stringify(v1)));
         expect(migrated).toEqual(v1);
     });

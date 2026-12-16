@@ -11,7 +11,7 @@
                 </h2>
                 <h3>⬦ {{ t(`Step.Wisps.title`) }}</h3>
                 <p v-html="t(`Step.Wisps.description`)"></p>
-                <ul class="traits-list mt-4 grid grid-cols-5 gap-4">
+                <ul class="traits-list mt-4 grid grid-cols-3 max-md:grid-cols-2 gap-4">
                     <ToggleCard
                         v-for="trait in wispsData"
                         :key="trait"

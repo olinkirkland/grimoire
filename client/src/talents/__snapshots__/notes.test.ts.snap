@@ -191,12 +191,11 @@ exports[`buildTalentNotes > wizard empty alchemist + unknown key 1`] = `
 ]
 `;
 
-exports[`buildTalentNotes > wizard spellcraft + arcane specialty + alchemist + familiar + mastered theorem 1`] = `
+exports[`buildTalentNotes > wizard spellcraft + arcane specialty + alchemist + mastered theorem 1`] = `
 [
   "Spell theorems: Ember Lance (evocation) • Veil of Ash (illusion)",
   "All your spells can also be cast with Evocation (Arcane Specialty).",
   "Recipes (+known Spell Theorems): Veil of Ash (illusion)",
-  "Familiar: Pip (a clever owl)",
   "Mastered Theorem: Veil of Ash (Illusion)",
 ]
 `;

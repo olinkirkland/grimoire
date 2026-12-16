@@ -136,17 +136,17 @@ export const PATH_TALENTS = {
         summarize: S.summarizeTrophies
     },
 
-    mastermind: { path: Path.ROGUE, tracker: [checkbox('story', 'circle')] },
+    distraction: { path: Path.ROGUE },
     'eldritch-affinity': {
         path: Path.ROGUE,
         step: (): StepModule => import('@/components/steps/talents/EldritchAffinityStep.vue'),
         defaults: (): D.EldritchAffinityData => ({ magicPaths: [], techniques: [] })
     },
-    lurker: { path: Path.ROGUE, tracker: [PUSH] },
-    opportunist: { path: Path.ROGUE, tracker: [PUSH] },
+    lurker: { path: Path.ROGUE },
+    mastermind: { path: Path.ROGUE, tracker: [checkbox('thread', 'circle')] },
+    opportunist: { path: Path.ROGUE },
     poisoner: { path: Path.ROGUE, tracker: [pool('poisons')] },
-    'trap-sense': { path: Path.ROGUE },
-    weasel: { path: Path.ROGUE, tracker: [PUSH] },
+    weasel: { path: Path.ROGUE, tracker: [checkbox('use')] },
 
     'eldritch-growth': {
         path: Path.SORCERER,
@@ -156,35 +156,29 @@ export const PATH_TALENTS = {
     },
     maelstrom: { path: Path.SORCERER },
     'magic-sense': { path: Path.SORCERER },
-    spelleater: {
-        path: Path.SORCERER,
-        tracker: [
-            pool('spelleater', { cell: true }),
-            { label: 'essence', shape: 'square', boxes: 2, perRow: 1, cell: true }
-        ]
-    },
-    metamagic: { path: Path.SORCERER },
+    metamagic: { path: Path.SORCERER, tracker: [{ label: 'uses', shape: 'square', boxes: 2 }] },
+    spelleater: { path: Path.SORCERER, tracker: [pool('spelleater', { cell: true })] },
     wisps: {
         path: Path.SORCERER,
-        tracker: [{ label: 'sacrificed', shape: 'square', boxes: 2 }],
+        tracker: [{ label: 'wisps', shape: 'square', boxes: 2 }],
         step: (): StepModule => import('@/components/steps/talents/WispsStep.vue'),
         defaults: (): D.WispsData => ({ traits: [] }),
         summarize: S.summarizeWisps
     },
     wrath: { path: Path.SORCERER },
 
-    magus: { path: Path.WARLOCK, tracker: [PUSH] },
-    hex: { path: Path.WARLOCK },
-    'knowing-gaze': { path: Path.WARLOCK, tracker: [PUSH] },
+    affliction: { path: Path.WARLOCK, tracker: [checkbox('use')] },
+    'blood-rituals': { path: Path.WARLOCK },
+    'knowing-gaze': { path: Path.WARLOCK },
+    magus: { path: Path.WARLOCK, tracker: [checkbox('use')] },
     'otherworldly-form': {
         path: Path.WARLOCK,
         step: (): StepModule => import('@/components/steps/talents/OtherworldlyFormStep.vue'),
         defaults: (): D.OtherworldlyFormData => ({ effects: [] }),
         summarize: S.summarizeOtherworldlyForm
     },
-    'blood-rituals': { path: Path.WARLOCK },
     visions: { path: Path.WARLOCK },
-    wayfarer: { path: Path.WARLOCK, tracker: [PUSH] },
+    wayfarer: { path: Path.WARLOCK },
 
     alchemist: {
         path: Path.WIZARD,
@@ -193,29 +187,24 @@ export const PATH_TALENTS = {
         defaults: (): D.AlchemistData => theoremBuilderDefaults(),
         summarize: S.summarizeAlchemist
     },
+    archivist: { path: Path.WIZARD },
+    'component-pouch': { path: Path.WIZARD, tracker: [pool('comp')] },
+    colleagues: { path: Path.WIZARD },
+    countermagic: { path: Path.WIZARD, tracker: [pool('counter')] },
+    // `familiar` left the Wizard in the CE (the Witch gets it): FamiliarStep.vue, FamiliarData and the summary stay
+    'mastered-theorem': {
+        path: Path.WIZARD,
+        tracker: [checkbox('use')],
+        step: (): StepModule => import('@/components/steps/talents/MasteredTheoremStep.vue'),
+        defaults: (): D.MasteredTheoremData => ({ theorem: -1 }),
+        summarize: S.summarizeMasteredTheorem
+    },
     'specialty-school': {
         path: Path.WIZARD,
         step: (): StepModule => import('@/components/steps/talents/SpecialtySchoolStep.vue'),
         defaults: (): D.SpecialtySchoolData => ({ magicSchool: '' }),
         summarize: S.summarizeSpecialtySchool
     },
-    archivist: { path: Path.WIZARD },
-    colleagues: { path: Path.WIZARD },
-    familiar: {
-        path: Path.WIZARD,
-        tracker: [PUSH],
-        step: (): StepModule => import('@/components/steps/talents/FamiliarStep.vue'),
-        defaults: (): D.FamiliarData => ({ name: '', description: '' }),
-        summarize: S.summarizeFamiliar
-    },
-    'mastered-theorem': {
-        path: Path.WIZARD,
-        tracker: [checkbox('potent')],
-        step: (): StepModule => import('@/components/steps/talents/MasteredTheoremStep.vue'),
-        defaults: (): D.MasteredTheoremData => ({ theorem: -1 }),
-        summarize: S.summarizeMasteredTheorem
-    },
-    'prepared-spell': { path: Path.WIZARD, tracker: [checkbox('story', 'circle')] },
 
     'animate-objects': { path: Path.ARTIFICER },
     'artificial-parts': { path: Path.ARTIFICER },

@@ -119,10 +119,11 @@ export const CORE_TALENTS = {
     expertise: {
         path: Path.ROGUE,
         core: true,
-        tracker: [pool('contingency')],
+        tracker: [{ label: 'comp', shape: 'square', boxes: 2, extra: 2, perRow: 2 }],
         step: (): StepModule => import('@/components/steps/core-talents/ExpertiseStep.vue'),
         defaults: (): D.ExpertiseData => ({
             skillset: '',
+            skills: [],
             guildTraits: [],
             notGuildTraits: [],
             crimeBuilder: '',
@@ -134,12 +135,18 @@ export const CORE_TALENTS = {
         path: Path.SORCERER,
         core: true,
         step: (): StepModule => import('@/components/steps/core-talents/SorceryStep.vue'),
-        defaults: (): D.SorceryData => ({ magicPaths: [], techniques: [], wildSurgeCrucibles: { a: '', b: '' } })
+        defaults: (): D.SorceryData => ({
+            magicPaths: [],
+            techniques: [],
+            twists: [],
+            wildSurgeCrucibles: { a: '', b: '' }
+        }),
+        summarize: S.summarizeSorcery
     },
     pact: {
         path: Path.WARLOCK,
         core: true,
-        tracker: [pool('patience', { cell: true }), pool('gifts', { boxes: 2, perRow: 1, cell: true })],
+        tracker: [pool('patience', { cell: true })],
         step: (): StepModule => import('@/components/steps/core-talents/PactStep.vue'),
         defaults: (): D.PactData => ({
             patron: {

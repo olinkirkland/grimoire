@@ -38,7 +38,7 @@
         "hair": ""
     },
     "path": "warlock",
-    "talents": ["hex", "otherworldly-form"],
+    "talents": ["affliction", "otherworldly-form"],
     "talentsData": {
         "pact": {
             "patron": {

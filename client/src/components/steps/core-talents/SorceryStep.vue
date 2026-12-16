@@ -1,6 +1,6 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="72" floating-reference-tip>
+        <ReferenceCard :page="77" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Sorcery.title`) }}</h3>
@@ -27,6 +27,20 @@
                         <em class="text-center">{{ t(`Step.Sorcery.Magic-techniques.label`) }}</em>
                     </ToggleCard>
                 </ul>
+                <Card class="twists mt-4">
+                    <p v-html="t('Step.Sorcery.Twists.instructions')"></p>
+                    <ul class="grid w-full grid-cols-3 gap-4 max-md:grid-cols-1">
+                        <ToggleCard
+                            v-for="twist in twistsData"
+                            :key="twist"
+                            @click="onToggleTwist(twist)"
+                            :selected="sorcery.twists?.includes(twist) ?? false"
+                        >
+                            <span>{{ t(`Step.Sorcery.Twists.${twist}`) }}</span>
+                        </ToggleCard>
+                    </ul>
+                    <p v-html="t('Step.Sorcery.Twists.other')"></p>
+                </Card>
                 <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong
@@ -62,6 +76,7 @@ import magicTechniquesData from '@/assets/data/magic-techniques.json';
 import wildSurgesData from '@/assets/data/wild-surges.json';
 import { t } from '@/i18n/locale';
 import { Step } from '@/step';
+import { computed } from 'vue';
 
 const props = defineProps({
     adventurer: {
@@ -69,6 +84,20 @@ const props = defineProps({
         required: true
     }
 });
+
+/** The twists a sorcerer can pick from (`Step.Sorcery.Twists`). */
+const twistsData = ['wild-surge', 'vex', 'curse'];
+
+const sorcery = computed(() => props.adventurer.talentsData[Step.SORCERY]);
+// Saves made before the Community Edition text have no chosen twists yet
+sorcery.value.twists ??= [];
+
+function onToggleTwist(twist: string) {
+    const twists = (sorcery.value.twists ??= []);
+    const index = twists.indexOf(twist);
+    if (index === -1) twists.push(twist);
+    else twists.splice(index, 1);
+}
 
 function onToggleMagicPath(magicPath: string) {
     const index = props.adventurer.talentsData[Step.SORCERY].magicPaths.indexOf(magicPath);

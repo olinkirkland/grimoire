@@ -17,7 +17,7 @@ import { getTalentTemplate } from '@/utils/adventurer-util';
 import { createApp, nextTick } from 'vue';
 import CharacterSheet from './CharacterSheet.vue';
 
-function makeWizard(talents = ['familiar']) {
+function makeWizard(talents = ['specialty-school']) {
     const adventurer = createAdventurer('Zéphyrine of the Long Library');
     adventurer.path = 'wizard';
     adventurer.talents = talents;
@@ -26,7 +26,7 @@ function makeWizard(talents = ['familiar']) {
     spellcraft.theorems = [{ name: 'Flame Kisses the Wick', magicSchool: 'evocation' }];
     adventurer.talentsData = {
         spellcraft,
-        familiar: { name: 'Pipkin', description: 'A one-eared jackdaw' }
+        'specialty-school': { magicSchool: 'evocation' }
     };
     adventurer.traits = ['curious', 'quiet'];
     adventurer.notTraits = ['rash'];
@@ -50,21 +50,21 @@ describe('CharacterSheet', () => {
         expect(text).toContain('Zéphyrine of the Long Library');
         expect(text).toContain('Spellcraft');
 
-        // Familiar is a chosen path talent: its bubble carries a filled mark
-        const familiar = Array.from(root.querySelectorAll('.talent-entry')).find((entry) =>
-            entry.textContent?.includes('Familiar')
+        // Specialty School is a chosen path talent: its bubble carries a filled mark
+        const specialty = Array.from(root.querySelectorAll('.talent-entry')).find((entry) =>
+            entry.textContent?.includes('Specialty School')
         );
-        expect(familiar?.classList.contains('talent-entry--chosen')).toBe(true);
+        expect(specialty?.classList.contains('talent-entry--chosen')).toBe(true);
         // Only the core talent and the chosen talents print: an untaken path talent is left out
         const names = Array.from(root.querySelectorAll('.talent-entry__name')).map((el) => el.textContent);
-        expect(names).toEqual(['Spellcraft', 'Familiar']);
+        expect(names).toEqual(['Spellcraft', 'Specialty School']);
 
         // Notes come from buildTalentNotes
-        expect(text).toContain('Familiar: Pipkin (A one-eared jackdaw)');
+        expect(text).toContain('All your spells can also be cast with Evocation (Arcane Specialty).');
         expect(text).toContain('Flame Kisses the Wick');
 
         // Marks are Bubbles: the taken talent's bubble is filled
-        expect(familiar?.querySelector('.bubble--round.bubble--filled')).not.toBeNull();
+        expect(specialty?.querySelector('.bubble--round.bubble--filled')).not.toBeNull();
         unmount();
     });
 
@@ -78,14 +78,11 @@ describe('CharacterSheet', () => {
     it("prints the official sheet's short wording for a talent that has it", async () => {
         const { root, unmount } = await mountSheet();
 
-        // Familiar's full rules text says "an extension of yourself"; the sheet wording does not
-        const familiar = entryText(root, 'Familiar');
-        expect(familiar).toContain('You manifest a small magical creature. You can communicate telepathically');
-        expect(familiar).not.toContain('extension of yourself');
-
         // The core talent's sheet wording carries its growth in brackets, so no second growth note is added
         const spellcraft = entryText(root, 'Spellcraft');
-        expect(spellcraft).toContain('[Growth: 2 levels/1 spell, potent spell, and spell theorem]');
+        expect(spellcraft).toContain(
+            '[Growth: At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.]'
+        );
         expect(spellcraft.match(/Growth/g)).toHaveLength(1);
         unmount();
     });
@@ -96,11 +93,15 @@ describe('CharacterSheet', () => {
         };
         const colleagues = messages.Step.Talents.Colleagues;
         const sheet = colleagues.sheet;
-        delete colleagues.sheet;
         try {
-            const { root, unmount } = await mountSheet(['familiar', 'colleagues']);
-            // Only the full description italicises "powerful, eccentric"
-            expect(entryText(root, 'Colleagues')).toContain('<em>powerful, eccentric</em>');
+            colleagues.sheet = 'The short sheet wording';
+            const printed = await mountSheet(['colleagues']);
+            expect(entryText(printed.root, 'Colleagues')).toContain('The short sheet wording');
+            printed.unmount();
+
+            delete colleagues.sheet;
+            const { root, unmount } = await mountSheet(['colleagues']);
+            expect(entryText(root, 'Colleagues')).toContain('eccentric wizardly colleague');
             unmount();
         } finally {
             colleagues.sheet = sheet;

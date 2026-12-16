@@ -1,18 +1,13 @@
 <template>
     <StepFrame>
-        <ReferenceCard :page="74" floating-reference-tip>
+        <ReferenceCard :page="83" floating-reference-tip>
             <div>
                 <h2>{{ t('Step.Core-talent.heading') }}</h2>
                 <h3>◈ {{ t(`Step.Pact.title`) }}</h3>
                 <p v-html="t(`Step.Pact.description`)"></p>
-                <div class="gifts-obligations grid grid-cols-2 gap-4 mt-4 max-md:grid-cols-1">
-                    <Card class="gifts">
-                        <p v-html="t('Step.Pact.gifts')"></p>
-                    </Card>
-                    <Card class="obligations">
-                        <p v-html="t('Step.Pact.obligations')"></p>
-                    </Card>
-                </div>
+                <Card class="eldritch-magic mt-4">
+                    <p v-html="t('Step.Pact.eldritch-magic')"></p>
+                </Card>
                 <Card class="growth mt-4">
                     <p>
                         <strong>{{ t('Step.Core-talent.growth') }}</strong

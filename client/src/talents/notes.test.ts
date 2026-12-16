@@ -279,9 +279,9 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
         }
     ],
     [
-        'wizard spellcraft + arcane specialty + alchemist + familiar + mastered theorem',
+        'wizard spellcraft + arcane specialty + alchemist + mastered theorem',
         'wizard',
-        ['spellcraft', 'specialty-school', 'alchemist', 'familiar', 'mastered-theorem'],
+        ['spellcraft', 'specialty-school', 'alchemist', 'mastered-theorem'],
         {
             spellcraft: { spellCrucibles: crucibles, builder: { theorem: '', magicSchool: '' }, theorems },
             'specialty-school': { magicSchool: 'evocation' },
@@ -290,7 +290,6 @@ const FIXTURES: [string, string, string[], Record<string, unknown>][] = [
                 builder: { theorem: '', magicSchool: '' },
                 theorems: [theorems[1]]
             },
-            familiar: { name: 'Pip', description: 'a clever owl' },
             'mastered-theorem': { theorem: 1 }
         }
     ],

@@ -38,7 +38,7 @@
         "hair": ""
     },
     "path": "adventurer",
-    "talents": ["keen-senses", "healer", "lurker"],
+    "talents": ["keen-senses", "healer", "sharpshooter"],
     "talentsData": {
         "custom": {
             "name": "Lucky Break",

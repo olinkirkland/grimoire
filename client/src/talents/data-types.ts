@@ -107,7 +107,10 @@ export interface QuarryData {
 }
 
 export interface ExpertiseData {
+    /** v1.4 skillset; the Community Edition picks `skills` instead. Kept so old saves still load. */
     skillset: string;
+    /** Three skill ids from `assets/data/expertise-skills.json`; missing in saves made before the CE text. */
+    skills?: string[];
     guildTraits: string[];
     notGuildTraits: string[];
     crimeBuilder: string;
@@ -115,8 +118,11 @@ export interface ExpertiseData {
 }
 
 export interface SorceryData {
+    /** The chosen sources (`magicPaths` in saves; the CE calls them sources). */
     magicPaths: string[];
     techniques: string[];
+    /** How your magical twists manifest (`wild-surge`, `vex`, `curse`); missing in saves made before the CE text. */
+    twists?: string[];
     wildSurgeCrucibles: {
         a: string;
         b: string;
@@ -225,6 +231,7 @@ export interface SpecialtySchoolData {
     magicSchool: string;
 }
 
+/** Not registered for any path since the Community Edition moved Familiar off the Wizard; the Witch will reuse it. */
 export interface FamiliarData {
     name: string;
     description: string;

@@ -49,11 +49,7 @@
     "background": null,
     "background-2": null,
     "bardic-lore": {
-        "wises": [
-            "",
-            "",
-            ""
-        ]
+        "wises": ["", "", ""]
     },
     "inspiration": {
         "bardicInstrument": "",
@@ -91,11 +87,7 @@
             }
         ],
         "godDomain": "",
-        "tenets": [
-            "",
-            "",
-            ""
-        ]
+        "tenets": ["", "", ""]
     },
     "colleagues": null,
     "control": null,
@@ -147,11 +139,8 @@
         "guildTraits": [],
         "notGuildTraits": [],
         "crimeBuilder": "",
-        "crime": ""
-    },
-    "familiar": {
-        "name": "",
-        "description": ""
+        "crime": "",
+        "skills": []
     },
     "fearsome": null,
     "flesh-wounds": null,
@@ -161,11 +150,7 @@
     "frenzy": {
         "frenzySources": [],
         "notFrenzySources": [],
-        "scars": [
-            "",
-            "",
-            ""
-        ]
+        "scars": ["", "", ""]
     },
     "friendly-face": null,
     "got-your-back": null,
@@ -174,12 +159,8 @@
     "healer": null,
     "healing-hands": null,
     "heritage": null,
-    "hex": null,
     "quarry": {
-        "traps": [
-            "",
-            ""
-        ]
+        "traps": ["", ""]
     },
     "infusion": {
         "touchstones": "",
@@ -211,11 +192,7 @@
     "mind-blast": null,
     "oathsworn": {
         "builder": "",
-        "tenets": [
-            "",
-            "",
-            ""
-        ]
+        "tenets": ["", "", ""]
     },
     "opportunist": null,
     "otherworldly-form": {
@@ -238,7 +215,6 @@
     "path": null,
     "personality": null,
     "poisoner": null,
-    "prepared-spell": null,
     "primal-growth": null,
     "primordial-bonds": {
         "bonds": {
@@ -288,7 +264,8 @@
         "wildSurgeCrucibles": {
             "a": "",
             "b": ""
-        }
+        },
+        "twists": []
     },
     "spellcraft": {
         "spellCrucibles": {
@@ -310,16 +287,12 @@
     "talents": null,
     "tether": null,
     "there-is-no-try": null,
-    "trap-sense": null,
     "trophies": {
         "trophies": []
     },
     "true-shape": {
         "shape": "",
-        "wildTalents": [
-            "",
-            ""
-        ]
+        "wildTalents": ["", ""]
     },
     "visions": null,
     "warcry": null,
@@ -341,11 +314,7 @@
     "wordplay": null,
     "wrath": null,
     "panache": {
-        "entanglements": [
-            "",
-            "",
-            ""
-        ],
+        "entanglements": ["", "", ""],
         "creeds": [],
         "customCreed": ""
     },
@@ -359,5 +328,9 @@
     "provoke": null,
     "the-legend-of": {
         "name": ""
-    }
+    },
+    "distraction": null,
+    "affliction": null,
+    "component-pouch": null,
+    "countermagic": null
 }
