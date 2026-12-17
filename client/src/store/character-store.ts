@@ -6,8 +6,10 @@ import {
     readCharacters,
     readCurrentCharacterId,
     readDraftCharacter,
+    readLastPages,
     writeCharacters,
     writeCurrentCharacterId,
+    writeLastPages,
     type StoredRead
 } from '@/utils/storage-util';
 import { defineStore } from 'pinia';
@@ -17,6 +19,21 @@ import { useWorldStore } from './world-store';
 
 /** Something about saving the player should hear about. */
 export type CharacterNotice = 'invalid-save' | 'save-failed';
+
+/** A creation page a character was last on. `done` has no id of its own. */
+export type LastPage = { kind: 'step' | 'talent' | 'done'; id: string };
+
+function parseLastPages(stored: StoredRead): Record<string, LastPage> {
+    const pages: Record<string, LastPage> = {};
+    if (stored.status !== 'ok' || typeof stored.value !== 'object' || stored.value === null) return pages;
+    for (const [characterId, page] of Object.entries(stored.value)) {
+        if (typeof page !== 'object' || page === null) continue;
+        const { kind, id } = page as Record<string, unknown>;
+        if ((kind === 'step' || kind === 'talent' || kind === 'done') && typeof id === 'string')
+            pages[characterId] = { kind, id };
+    }
+    return pages;
+}
 
 /**
  * The saved characters, kept in localStorage, and the one being made or edited. A new character
@@ -83,8 +100,18 @@ export const useCharacterStore = defineStore('character', () => {
         characters.value = list;
         const savedId = readCurrentCharacterId();
         currentId.value = list.some((entry) => entry.id === savedId) ? savedId : null;
+        const pages = parseLastPages(readLastPages());
+        for (const id of Object.keys(pages)) if (!list.some((entry) => entry.id === id)) delete pages[id];
+        lastPages.value = pages;
         if (dropped) notice.value = 'invalid-save';
         if (dropped || stored.status === 'empty') save();
+    }
+
+    /** The page each saved character was last on. Not part of the saved character. */
+    const lastPages = ref<Record<string, LastPage>>({});
+
+    function saveLastPages() {
+        writeLastPages(lastPages.value);
     }
 
     function save() {
@@ -140,7 +167,26 @@ export const useCharacterStore = defineStore('character', () => {
         return true;
     }
 
+    /** Remembers the page a saved character is on, so reopening it resumes there. Unsaved characters are skipped. */
+    function rememberPage(id: string, page: LastPage) {
+        if (!isListed(id)) return;
+        const known = lastPages.value[id];
+        if (known?.kind === page.kind && known.id === page.id) return;
+        lastPages.value = { ...lastPages.value, [id]: page };
+        saveLastPages();
+    }
+
+    /** The page a saved character was last on, if any. */
+    function lastPage(id: string): LastPage | null {
+        return lastPages.value[id] ?? null;
+    }
+
     function remove(id: string) {
+        if (id in lastPages.value) {
+            const { [id]: _gone, ...rest } = lastPages.value;
+            lastPages.value = rest;
+            saveLastPages();
+        }
         characters.value = characters.value.filter((entry) => entry.id !== id);
         if (currentId.value === id) startNew();
     }
@@ -167,6 +213,8 @@ export const useCharacterStore = defineStore('character', () => {
         clearField,
         startNew,
         select,
+        rememberPage,
+        lastPage,
         remove,
         add,
         isListed,

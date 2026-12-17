@@ -11,6 +11,9 @@ export const CURRENT_CHARACTER_KEY = 'grimoire-worlds.current-character';
 /** The single draft the app kept before it kept a list. Read once, moved into the list, then removed. */
 export const DRAFT_CHARACTER_KEY = 'grimoire-worlds.draft-character';
 
+/** The creation page each saved character was last on: an object of character id to page. Kept apart from the characters. */
+export const LAST_PAGES_KEY = 'grimoire-worlds.last-pages';
+
 export type StoredRead = { status: 'empty' } | { status: 'ok'; value: unknown } | { status: 'unreadable' };
 
 function storage(): Storage | null {
@@ -69,4 +72,12 @@ export function readDraftCharacter(): StoredRead {
 
 export function clearDraftCharacter() {
     storage()?.removeItem(DRAFT_CHARACTER_KEY);
+}
+
+export function readLastPages(): StoredRead {
+    return readJson(LAST_PAGES_KEY);
+}
+
+export function writeLastPages(value: Record<string, unknown>): boolean {
+    return writeRaw(LAST_PAGES_KEY, JSON.stringify(value));
 }

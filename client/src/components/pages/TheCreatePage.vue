@@ -98,12 +98,25 @@ const current = computed(() => entries.value[currentIndex.value]);
 const previous = computed(() => entries.value[currentIndex.value - 1]);
 const next = computed(() => entries.value[currentIndex.value + 1]);
 
-// `/create`, or a page that left the flow (a talent no longer chosen): go to the first page.
+// `/create`, or a page that left the flow (a talent no longer chosen): resume the page the saved character was
+// last on if it still exists, else go to the first page.
 watch(
     currentIndex,
     (index) => {
-        const first = entries.value[0];
-        if (index === -1 && first) void router.replace(entryLocation(first));
+        if (index !== -1) return;
+        const remembered = characterStore.lastPage(characterStore.character.id);
+        const target = entries.value.find((entry) => remembered?.kind === entry.kind && remembered.id === entry.id);
+        const destination = target ?? entries.value[0];
+        if (destination) void router.replace(entryLocation(destination));
+    },
+    { immediate: true }
+);
+
+// Remember the page, once the character is saved, for the next time it is opened.
+watch(
+    [current, () => characterStore.isListed(characterStore.character.id)],
+    ([page, listed]) => {
+        if (page && listed) characterStore.rememberPage(characterStore.character.id, { kind: page.kind, id: page.id });
     },
     { immediate: true }
 );

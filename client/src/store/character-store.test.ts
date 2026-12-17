@@ -1,6 +1,6 @@
 import type { Character } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
-import { CHARACTERS_KEY, CURRENT_CHARACTER_KEY, DRAFT_CHARACTER_KEY } from '@/utils/storage-util';
+import { CHARACTERS_KEY, CURRENT_CHARACTER_KEY, DRAFT_CHARACTER_KEY, LAST_PAGES_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
@@ -161,5 +161,54 @@ describe('character store', () => {
         expect(id).not.toBe('a');
         expect(store.add({ ...incoming, id: 'b' })).toBe('b');
         expect(store.characters.map((entry) => entry.id)).toEqual(['a', id, 'b']);
+    });
+
+    describe('last page', () => {
+        it('remembers the page of a saved character outside the character itself', async () => {
+            const store = useCharacterStore();
+            store.add(sample('a', 'Ilsa') as Character);
+            store.rememberPage('a', { kind: 'step', id: 'identity' });
+            expect(JSON.parse(localStorage.getItem(LAST_PAGES_KEY) ?? 'null')).toEqual({
+                a: { kind: 'step', id: 'identity' }
+            });
+            await nextTick();
+            expect(savedList()[0]).not.toHaveProperty('lastPage');
+            setActivePinia(createPinia());
+            expect(useCharacterStore().lastPage('a')).toEqual({ kind: 'step', id: 'identity' });
+        });
+
+        it('has none for a new character, and does not remember an unsaved one', () => {
+            const store = useCharacterStore();
+            store.rememberPage(store.character.id, { kind: 'step', id: 'identity' });
+            expect(store.lastPage(store.character.id)).toBeNull();
+            expect(localStorage.getItem(LAST_PAGES_KEY)).toBeNull();
+        });
+
+        it("forgets a character's page when it is deleted", () => {
+            const store = useCharacterStore();
+            store.add(sample('a', 'Ilsa') as Character);
+            store.add(sample('b', 'Bo') as Character);
+            store.rememberPage('a', { kind: 'done', id: 'done' });
+            store.rememberPage('b', { kind: 'done', id: 'done' });
+            store.remove('a');
+            expect(store.lastPage('a')).toBeNull();
+            expect(JSON.parse(localStorage.getItem(LAST_PAGES_KEY) ?? 'null')).toEqual({
+                b: { kind: 'done', id: 'done' }
+            });
+        });
+
+        it('ignores malformed stored pages and pages of characters that are gone', () => {
+            localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa')]));
+            localStorage.setItem(
+                LAST_PAGES_KEY,
+                JSON.stringify({ a: { kind: 'bogus', id: 'x' }, b: { kind: 'step', id: 'x' }, c: 7 })
+            );
+            const store = useCharacterStore();
+            expect(store.lastPage('a')).toBeNull();
+            expect(store.lastPage('b')).toBeNull();
+            localStorage.setItem(LAST_PAGES_KEY, '{not json');
+            setActivePinia(createPinia());
+            expect(useCharacterStore().lastPage('a')).toBeNull();
+        });
     });
 });

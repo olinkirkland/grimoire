@@ -1,6 +1,14 @@
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { describe, expect, it } from 'vitest';
-import { decodeSharePayload, encodeSharePayload, fromBase64Url, shareUrl, toBase64Url } from './share-link';
+import {
+    MAX_DECOMPRESSED_BYTES,
+    MAX_PAYLOAD_LENGTH,
+    decodeSharePayload,
+    encodeSharePayload,
+    fromBase64Url,
+    shareUrl,
+    toBase64Url
+} from './share-link';
 
 describe('share link', () => {
     it('round-trips a character through the payload', async () => {
@@ -52,5 +60,17 @@ describe('share link', () => {
     it('builds the link under the app base', () => {
         expect(shareUrl('https://x.org', '/grimoire', 'abc')).toBe('https://x.org/grimoire/sheet/shared#abc');
         expect(shareUrl('https://x.org', '/grimoire/', 'abc')).toBe('https://x.org/grimoire/sheet/shared#abc');
+    });
+
+    it('rejects a payload longer than the cap', async () => {
+        expect(await decodeSharePayload('A'.repeat(MAX_PAYLOAD_LENGTH + 1))).toEqual({ ok: false });
+    });
+
+    it('rejects a payload that decompresses past the cap, and accepts one just under', async () => {
+        const over = await encodeSharePayload('a'.repeat(MAX_DECOMPRESSED_BYTES));
+        expect(over.length).toBeLessThan(MAX_PAYLOAD_LENGTH);
+        expect(await decodeSharePayload(over)).toEqual({ ok: false });
+        const under = await encodeSharePayload('a'.repeat(MAX_DECOMPRESSED_BYTES - 10));
+        expect(await decodeSharePayload(under)).toMatchObject({ ok: true });
     });
 });

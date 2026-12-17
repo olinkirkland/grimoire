@@ -3,7 +3,15 @@
  * browser's `deflate-raw` stream and written as base64url. The fragment never reaches a server.
  */
 
-async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+/** The most a share link may carry: the base64url payload, and the bytes it decompresses to. */
+export const MAX_PAYLOAD_LENGTH = 256 * 1024;
+export const MAX_DECOMPRESSED_BYTES = 256 * 1024;
+
+async function pipe(
+    bytes: Uint8Array,
+    stream: CompressionStream | DecompressionStream,
+    maxBytes = Infinity
+): Promise<Uint8Array> {
     const writer = stream.writable.getWriter();
     // Not awaited: the write only settles once the output is read below.
     void writer.write(bytes).catch(() => undefined);
@@ -16,6 +24,10 @@ async function pipe(bytes: Uint8Array, stream: CompressionStream | Decompression
         if (done) break;
         chunks.push(value);
         length += value.length;
+        if (length > maxBytes) {
+            void reader.cancel().catch(() => undefined);
+            throw new Error('Too large');
+        }
     }
     const out = new Uint8Array(length);
     let offset = 0;
@@ -51,8 +63,12 @@ export type DecodedShare = { ok: true; value: unknown } | { ok: false };
 /** The JSON inside a payload, still unvalidated. Never throws: anything unreadable is `{ ok: false }`. */
 export async function decodeSharePayload(payload: string): Promise<DecodedShare> {
     try {
-        if (!payload) return { ok: false };
-        const bytes = await pipe(fromBase64Url(payload), new DecompressionStream('deflate-raw'));
+        if (!payload || payload.length > MAX_PAYLOAD_LENGTH) return { ok: false };
+        const bytes = await pipe(
+            fromBase64Url(payload),
+            new DecompressionStream('deflate-raw'),
+            MAX_DECOMPRESSED_BYTES
+        );
         return { ok: true, value: JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) as unknown };
     } catch {
         return { ok: false };
