@@ -158,6 +158,12 @@ Checked only through component tests; never opened in a browser or print preview
 - Not checked: the dev-mode preload hrefs (`/grimoire/src/assets/fonts/…`) and other browsers (Firefox, macOS Safari).
 - Follow-ups: only latin is served, so accented/extended characters in world text would fall back; add `*.woff2 binary` to `.gitattributes`; Font Awesome still loads from cdnjs; `legacy/` still uses Google Fonts.
 
+### Restyle foundations (#74)
+
+- Checked by the Hub in the browser (built app, desktop and 375px mobile): floral background, Guide ribbons, chapter-tab step row with "Path of the Wizard" and a core-talent tab (◈ Spellcraft icon), footer with home + next-step button, no console errors.
+- Guesses: text blocks marked advice/optional/example/growth show that word in the ribbon instead of "Guide"; step pages no longer show a title (the tab names the step), talent pages do; the Back button is gone (tabs replace it); `Create.back` and `Create.talent-page` i18n keys removed.
+- Follow-ups: on mobile the step row doesn't scroll the active tab into view (on Path it still shows Heritage first); the XL home call-to-action has no place yet (the create action sits in a deck card); `licensing/` badge images were copied but nothing uses them (~140 KB); `TalentCard.vue` still shows a page number and the talent list doesn't use TalentIcon yet (#75); there's no settings action, so the footer has no settings button.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
