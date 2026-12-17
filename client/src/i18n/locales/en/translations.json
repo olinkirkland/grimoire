@@ -5,7 +5,7 @@
     },
     "HomeDeck": {
         "label": "Your characters",
-        "open": "Open",
+        "open": "Open Sheet",
         "unnamed": "Unnamed",
         "delete": "Delete",
         "delete-named": "Delete {name}",
@@ -18,7 +18,9 @@
         "create": "Create Character",
         "previous": "Previous characters",
         "next": "More characters",
-        "page": "Page {page} of {count}"
+        "page": "Page {page} of {count}",
+        "import": "Import",
+        "import-hint": "Import a character from a .json file"
     },
     "Crucible": {
         "choose": "Choose",
@@ -63,7 +65,8 @@
             "title": "Your character is ready",
             "body": "Everything you chose is saved in this browser.",
             "missing": "Some picks are still open. You can go back and make them any time:",
-            "complete": "Every pick is made."
+            "complete": "Every pick is made.",
+            "sheet": "Open Sheet"
         },
         "Missing": {
             "picks": "No picks left | 1 pick left | {count} picks left",
@@ -136,5 +139,30 @@
         },
         "page": "Page {page}",
         "growth": "Growth"
+    },
+    "SheetPage": {
+        "home": "Home",
+        "edit": "Edit",
+        "print": "Print",
+        "export": "Export",
+        "share": "Copy share link",
+        "copied": "Share link copied ({length} characters).",
+        "copy-failed": "Couldn't copy the link. You can copy it from here:",
+        "save": "Save to my characters",
+        "shared": "A shared character, read-only.",
+        "other-world": "This character was made in another world ({world}). It can be viewed but not saved here.",
+        "loading": "Opening the sheet…",
+        "not-found": "There's no saved character here. It may have been deleted.",
+        "back-home": "Back to your characters",
+        "no-world": "The world couldn't be loaded, so the sheet can't be shown."
+    },
+    "CharacterIO": {
+        "bad-json": "That file isn't a character: it isn't valid JSON.",
+        "bad-shape": "That isn't a Grimoire character.",
+        "no-world": "That character comes from a world that isn't loaded, and it carries no usable copy of it.",
+        "invalid": "That character doesn't match its world: some answers aren't valid.",
+        "unreadable": "The file couldn't be read.",
+        "bad-link": "This share link is broken or incomplete.",
+        "other-world-import": "That character was made in another world ({world}), so it can only be viewed, not saved here."
     }
 }

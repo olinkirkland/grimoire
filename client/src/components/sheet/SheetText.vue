@@ -1,12 +1,10 @@
 <template>
-    <span class="sheet-text">{{ plain }}</span>
+    <RichText class="sheet-text" tag="span" :text="text" />
 </template>
 
 <script setup lang="ts">
-import { stripMarkup } from '@/utils/sheet-lookup';
-import { computed } from 'vue';
+import RichText from '@/components/ui/RichText.vue';
 
-// The one place sheet game text is rendered. #62 swaps this for RichText.
-const props = defineProps<{ text: string }>();
-const plain = computed(() => stripMarkup(props.text));
+// The one place sheet game text is rendered: world markup (bold, italic, line breaks) as elements.
+defineProps<{ text: string }>();
 </script>

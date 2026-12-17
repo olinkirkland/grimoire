@@ -94,6 +94,27 @@ A character in the new app is therefore generic:
 
 Values are validated against the block definitions on load (imports, share links, localStorage).
 
+### The world snapshot
+
+`worldSnapshot` holds the part of the world this one character needs, so an exported file or a share link can be read and printed without that world (`client/src/utils/world-snapshot.ts`). It is rebuilt from the live world every time the character is saved, exported or shared:
+
+```json
+{
+    "world": { "id": "test-world", "name": "Test World", "version": "…" },
+    "steps": [{ "id": "path", "label": "Path", "blocks": ["only blocks whose bind the character fills or the sheet prints"] }],
+    "talents": ["the full definitions of the talents taken (or whose blocks hold an answer)"],
+    "paths": ["only the paths the answers name"],
+    "tables": { "backgrounds": { "label": "…", "entries": ["only the entries the answers name"] } },
+    "sheet": { "regions": { "…": "the world's sheet layout, as is" } }
+}
+```
+
+Text blocks, unused talents, other paths and unpicked table entries are left out. A character of the live world is always checked against the live world; the snapshot is used only when its `worldId` is a different world, and then it is rebuilt into a world (`snapshotWorld`) to validate the answers and print the sheet. Such a character can be viewed (shared link) but not added to the saved list, which only keeps characters of the live world. For the test world the snapshot is about 5 KB of JSON; a full Wizard or Fighter makes a share link of about 2,900 characters (about 670 without the snapshot).
+
+### Share links
+
+`/sheet/shared#<payload>`: the character JSON, compressed with the browser's `CompressionStream('deflate-raw')` and written as base64url (`client/src/utils/share-link.ts`). The payload sits in the fragment, so it never reaches a server.
+
 ## Talents
 
 ```json

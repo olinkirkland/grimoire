@@ -27,6 +27,15 @@ async function mountHome() {
     return { root, unmount, store: useCharacterStore() };
 }
 
+async function importFile(root: HTMLElement, text: string) {
+    const input = root.querySelector<HTMLInputElement>('[data-import-input]');
+    if (!input) throw new Error('no import input');
+    const file = new File([text], 'ilsa.grimoire.json', { type: 'application/json' });
+    Object.defineProperty(input, 'files', { value: [file], configurable: true });
+    input.dispatchEvent(new Event('change'));
+    await nextTick();
+}
+
 describe('TheHomePage', () => {
     beforeEach(() => localStorage.clear());
 
@@ -38,15 +47,15 @@ describe('TheHomePage', () => {
         unmount();
     });
 
-    it('lists saved characters and opens one in the creation flow', async () => {
+    it('lists saved characters and opens one on its sheet', async () => {
         localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
-        const { root, store, unmount } = await mountHome();
+        const { root, unmount } = await mountHome();
         const card = root.querySelector('.character-card');
         expect(card?.querySelector('h2')?.textContent).toBe('Ilsa');
+        expect(card?.textContent).toContain('Open Sheet');
 
         card?.querySelector<HTMLButtonElement>('.mt-auto button')?.click();
-        expect(store.character.id).toBe('sample-ilsa');
-        await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/create'), { timeout: 5000 });
+        await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/sheet/sample-ilsa'), { timeout: 5000 });
         unmount();
     });
 
@@ -58,6 +67,34 @@ describe('TheHomePage', () => {
         expect(store.character.fields).toEqual({});
         expect(store.characters).toHaveLength(1);
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/create'), { timeout: 5000 });
+        unmount();
+    });
+
+    it('imports a character file, giving a duplicate a new id, and opens its sheet', async () => {
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        const { root, store, unmount } = await mountHome();
+        await importFile(root, JSON.stringify(sampleCharacter()));
+        await vi.waitFor(() => expect(store.characters).toHaveLength(2));
+        const added = store.characters[1];
+        expect(added?.id).not.toBe('sample-ilsa');
+        expect(added?.fields['identity.name']).toBe('Ilsa');
+        await vi.waitFor(() => expect(router.currentRoute.value.path).toBe(`/sheet/${added?.id}`), { timeout: 5000 });
+        unmount();
+    });
+
+    it.each([
+        ['bad JSON', '{ not json', "isn't valid JSON"],
+        ['the wrong shape', JSON.stringify({ hello: 'world' }), "isn't a Grimoire character"],
+        [
+            'invalid answers',
+            JSON.stringify({ ...sampleCharacter(), fields: { path: 'bard' } }),
+            "doesn't match its world"
+        ]
+    ])('rejects an import with %s and says why', async (_, text, message) => {
+        const { root, store, unmount } = await mountHome();
+        await importFile(root, text);
+        await vi.waitFor(() => expect(root.querySelector('[data-import-error]')?.textContent).toContain(message));
+        expect(store.characters).toHaveLength(0);
         unmount();
     });
 

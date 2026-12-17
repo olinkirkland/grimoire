@@ -11,6 +11,9 @@
                 @dismiss="characterStore.dismissNotice()"
             />
         </div>
+        <div v-if="importError" class="w-full max-w-xl" data-import-error>
+            <Notice :message="importError" :dismiss-label="t('Notice.dismiss')" @dismiss="importError = null" />
+        </div>
         <CardDeck
             class="deck"
             :summaries="summaries"
@@ -19,17 +22,32 @@
             @delete="characterStore.remove($event)"
             @create="onCreate"
         />
+        <Button :title="t('HomeDeck.import-hint')" data-action="import" @click="fileInput?.click()">
+            <i class="fas fa-file-import"></i>
+            <span>{{ t('HomeDeck.import') }}</span>
+        </Button>
+        <input
+            ref="fileInput"
+            class="hidden"
+            type="file"
+            accept=".json,application/json"
+            data-import-input
+            @change="onImportFile"
+        />
     </main>
 </template>
 
 <script setup lang="ts">
+import Button from '@/components/ui/Button.vue';
 import CardDeck from '@/components/ui/CardDeck.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
 import { characterSummary } from '@/utils/character-summary';
-import { computed } from 'vue';
+import { readCharacterText } from '@/utils/character-io';
+import { readFileText } from '@/utils/file-util';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
@@ -49,9 +67,31 @@ function onCreate() {
     void router.push({ name: PageName.CREATE });
 }
 
-// Until the sheet has a route (#62), opening a character goes back into the creation flow to edit it.
 function onOpen(id: string) {
-    if (characterStore.select(id)) void router.push({ name: PageName.CREATE });
+    void router.push({ name: PageName.SHEET, params: { characterId: id } });
+}
+
+const fileInput = ref<HTMLInputElement | null>(null);
+const importError = ref<string | null>(null);
+
+async function onImportFile(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    const text = await readFileText(file);
+    const read = text === null ? null : readCharacterText(text, worldStore.world);
+    if (!read?.ok) {
+        importError.value = t(read ? `CharacterIO.${read.error}` : 'CharacterIO.unreadable');
+        return;
+    }
+    // The saved list only keeps characters of the live world; another world's can only be viewed.
+    if (read.fromSnapshot) {
+        importError.value = t('CharacterIO.other-world-import', { world: read.world.name });
+        return;
+    }
+    importError.value = null;
+    onOpen(characterStore.add(read.character));
 }
 </script>
 

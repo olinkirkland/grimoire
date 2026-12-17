@@ -28,7 +28,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { entryLocation, type CreationEntry } from './creation-entries';
 
-// The end of the flow for now (#62 links it to the sheet): what is still open, with links back.
+// The end of the flow: what is still open, with links back. The page's nav opens the sheet.
 const props = defineProps<{ entries: CreationEntry[]; missing: Missing[][] }>();
 const { t } = useI18n();
 

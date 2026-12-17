@@ -128,4 +128,24 @@ describe('character store', () => {
         await nextTick();
         expect(savedList()[0].fields).toEqual({ path: 'wizard', 'talents.spellcraft.theorems': ['Slime Wall'] });
     });
+
+    it('fills the world snapshot when it saves', async () => {
+        const store = useCharacterStore();
+        store.setField('path', 'wizard');
+        await nextTick();
+        const saved = JSON.parse(localStorage.getItem(CHARACTERS_KEY) ?? '[]') as {
+            worldSnapshot: { paths: { id: string }[] };
+        }[];
+        expect(saved[0]?.worldSnapshot.paths.map((path) => path.id)).toEqual(['wizard']);
+    });
+
+    it('adds a character from outside, with a new id if its id is taken', () => {
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa')]));
+        const store = useCharacterStore();
+        const incoming = { ...sample('a', 'Bran'), schemaVersion: 1 as const, fields: { 'identity.name': 'Bran' } };
+        const id = store.add(incoming);
+        expect(id).not.toBe('a');
+        expect(store.add({ ...incoming, id: 'b' })).toBe('b');
+        expect(store.characters.map((entry) => entry.id)).toEqual(['a', id, 'b']);
+    });
 });

@@ -6,13 +6,16 @@ export const PageName = {
     CREATE: 'create-page',
     CREATE_STEP: 'create-step-page',
     CREATE_TALENT: 'create-talent-page',
-    CREATE_DONE: 'create-done-page'
+    CREATE_DONE: 'create-done-page',
+    SHEET: 'sheet-page',
+    SHARED_SHEET: 'shared-sheet-page'
 };
 
 export const BASE_URL = '/grimoire/';
 
 // Loaded on demand: the creation page imports `PageName` from here.
 const TheCreatePage = () => import('@/components/pages/TheCreatePage.vue');
+const TheSheetPage = () => import('@/components/pages/TheSheetPage.vue');
 
 export const router = createRouter({
     history: createWebHistory(BASE_URL),
@@ -23,6 +26,9 @@ export const router = createRouter({
         { path: '/create', component: TheCreatePage, name: PageName.CREATE },
         { path: '/create/step/:stepId', component: TheCreatePage, name: PageName.CREATE_STEP },
         { path: '/create/talent/:talentId', component: TheCreatePage, name: PageName.CREATE_TALENT },
-        { path: '/create/done', component: TheCreatePage, name: PageName.CREATE_DONE }
+        { path: '/create/done', component: TheCreatePage, name: PageName.CREATE_DONE },
+        // A saved character's sheet, and a shared one carried in the hash: `/sheet/shared#<payload>`.
+        { path: '/sheet/shared', component: TheSheetPage, name: PageName.SHARED_SHEET },
+        { path: '/sheet/:characterId', component: TheSheetPage, name: PageName.SHEET }
     ]
 });
