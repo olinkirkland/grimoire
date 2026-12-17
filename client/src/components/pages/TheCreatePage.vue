@@ -1,13 +1,8 @@
 <template>
-    <main class="create flex grow min-h-0 max-md:flex-col">
-        <aside class="create__rail shrink-0 p-4 overflow-y-auto max-md:p-2">
-            <router-link :to="{ name: PageName.HOME }" class="create__home logo block mb-4 max-md:hidden">
-                {{ t('Brand.name') }}
-            </router-link>
-            <CreationRail :entries="entries" :current="currentIndex" :missing="missing" />
-        </aside>
+    <main class="create flex flex-col grow min-h-0">
+        <CreationRail class="shrink-0" :entries="entries" :current="currentIndex" :missing="missing" :labels="labels" />
         <section class="create__content grow overflow-y-auto p-6 max-md:p-3">
-            <div class="create__column flex flex-col gap-6 mx-auto">
+            <div class="create__column flex flex-col gap-4 mx-auto">
                 <Notice
                     v-if="characterStore.notice"
                     :message="t(`Notice.${characterStore.notice}`)"
@@ -15,10 +10,10 @@
                     @dismiss="characterStore.dismissNotice()"
                 />
                 <template v-if="current">
-                    <header class="flex items-center gap-3">
-                        <h5 v-if="current.kind === 'talent'">{{ t('Create.talent-page') }}</h5>
-                        <h2 class="create__title">{{ current.label }}</h2>
-                    </header>
+                    <h3 v-if="current.kind === 'talent'" class="create__title flex items-center gap-3">
+                        <TalentIcon :core="current.talent.core" />
+                        <span>{{ current.label }}</span>
+                    </h3>
                     <TalentCard
                         v-if="current.kind === 'talent'"
                         :talent="current.talent"
@@ -27,34 +22,32 @@
                     <CreationDone v-if="current.kind === 'done'" :entries="entries" :missing="missing" />
                     <BlockList v-else :key="`${current.kind}-${current.id}`" :blocks="current.blocks" />
                 </template>
-                <nav class="flex justify-between gap-4 pb-6">
-                    <Button v-if="previous" @click="router.push(entryLocation(previous))">
-                        <i class="fas fa-arrow-left"></i>
-                        <span>{{ t('Create.back') }}</span>
-                    </Button>
-                    <Button v-else @click="router.push({ name: PageName.HOME })">
-                        <i class="fas fa-home"></i>
-                        <span>{{ t('Create.home') }}</span>
-                    </Button>
-                    <Button v-if="next" primary class="ml-auto" @click="router.push(entryLocation(next))">
-                        <span>{{ next.kind === 'done' ? t('Create.finish') : t('Create.next') }}</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </Button>
-                    <Button
-                        v-else-if="current?.kind === 'done' && characterStore.isListed(characterStore.character.id)"
-                        primary
-                        class="ml-auto"
-                        data-action="open-sheet"
-                        @click="
-                            router.push({ name: PageName.SHEET, params: { characterId: characterStore.character.id } })
-                        "
-                    >
-                        <span>{{ t('Create.Done.sheet') }}</span>
-                        <i class="fas fa-scroll"></i>
-                    </Button>
-                </nav>
             </div>
         </section>
+        <footer class="create__footer shrink-0 flex justify-center gap-1.5 p-4">
+            <Button
+                data-action="home"
+                :title="t('Create.home')"
+                :aria-label="t('Create.home')"
+                @click="router.push({ name: PageName.HOME })"
+            >
+                <i class="fas fa-door-open"></i>
+            </Button>
+            <Button v-if="next" primary data-action="next" @click="router.push(entryLocation(next))">
+                <TalentIcon v-if="next.kind === 'talent'" :core="next.talent.core" />
+                <span>{{ next.kind === 'done' ? t('Create.finish') : (labels[currentIndex + 1] ?? next.label) }}</span>
+                <i class="fas fa-arrow-right"></i>
+            </Button>
+            <Button
+                v-else-if="current?.kind === 'done' && characterStore.isListed(characterStore.character.id)"
+                primary
+                data-action="open-sheet"
+                @click="router.push({ name: PageName.SHEET, params: { characterId: characterStore.character.id } })"
+            >
+                <span>{{ t('Create.Done.sheet') }}</span>
+                <i class="fas fa-scroll"></i>
+            </Button>
+        </footer>
     </main>
 </template>
 
@@ -65,6 +58,7 @@ import { syncTalentPickers } from '@/components/blocks/player/talent-sync';
 import { useCharacterFields } from '@/components/blocks/player/use-field';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
+import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
 import { creationPages } from '@/utils/creation-pages';
@@ -72,7 +66,7 @@ import { missingForBlocks } from '@/utils/missing-picks';
 import { computed, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
-import { entryIndex, entryLocation, type CreationEntry } from './create/creation-entries';
+import { entryIndex, entryLocation, pickedPathName, type CreationEntry } from './create/creation-entries';
 import CreationDone from './create/CreationDone.vue';
 import CreationRail from './create/CreationRail.vue';
 
@@ -93,9 +87,16 @@ const missing = computed(() =>
     )
 );
 
+// Tab labels: the path step reads "Path of the Wizard" once a path is picked.
+const labels = computed(() =>
+    entries.value.map((entry) => {
+        const path = world.value ? pickedPathName(entry, world.value, fields.value) : undefined;
+        return path ? t('Create.path-of', { path }) : undefined;
+    })
+);
+
 const currentIndex = computed(() => entryIndex(entries.value, route.name, route.params));
 const current = computed(() => entries.value[currentIndex.value]);
-const previous = computed(() => entries.value[currentIndex.value - 1]);
 const next = computed(() => entries.value[currentIndex.value + 1]);
 
 // `/create`, or a page that left the flow (a talent no longer chosen): resume the page the saved character was
@@ -132,30 +133,16 @@ function pathName(id: string): string {
 </script>
 
 <style scoped lang="scss">
-.create__rail {
-    width: 26rem;
-    border-right: 1px solid var(--surface-border);
-    background-color: var(--background);
-
-    @media (max-width: 768px) {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--surface-border);
-    }
-}
-
-.create__home {
-    font-size: 3.2rem;
-    color: var(--primary-alt);
-    text-decoration: none;
-}
-
 .create__column {
-    max-width: 96rem;
+    max-width: var(--step-width);
 }
 
 .create__title {
-    font-size: 2.8rem;
     color: var(--primary-alt);
+}
+
+.create__footer {
+    background-color: var(--background);
+    border-top: 1px solid var(--surface-border);
 }
 </style>
