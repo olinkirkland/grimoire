@@ -3,7 +3,7 @@
         <div class="flex flex-wrap gap-4 justify-center">
             <CrucibleCard
                 v-for="(table, index) in tables"
-                :key="table.ref"
+                :key="index"
                 :title="table.title"
                 :items="table.ids"
                 :label-function="(id: string) => table.labels.get(id) ?? id"
