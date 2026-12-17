@@ -26,11 +26,20 @@ function mount(fields: Record<string, string | string[]>) {
     app.mount(root);
 }
 
-/** The talent card whose name is `name`. */
-function card(name: string): HTMLElement | undefined {
-    return [...root.querySelectorAll<HTMLElement>('.talent-card')].find(
+/** The talent card whose name is `name` (in the list below, unless `chosen`). */
+function card(name: string, chosen = false): HTMLElement | undefined {
+    const scope = chosen ? '.talent-picker__chosen' : '.talent-picker__rows';
+    return [...root.querySelectorAll<HTMLElement>(`${scope} .talent-card`)].find(
         (candidate) => candidate.querySelector('.talent-card__name')?.textContent === name
     );
+}
+
+function addButton(talent: HTMLElement | undefined): HTMLButtonElement | null | undefined {
+    return talent?.querySelector<HTMLButtonElement>('.talent-picker__add');
+}
+
+function lockButton(talent: HTMLElement | undefined): HTMLButtonElement | null | undefined {
+    return talent?.querySelector<HTMLButtonElement>('.lock-popover button');
 }
 
 describe('TalentPickerView', () => {
@@ -45,9 +54,12 @@ describe('TalentPickerView', () => {
         await nextTick();
         const arcane = card('Arcane Training');
         expect(arcane?.classList.contains('talent-card--unavailable')).toBe(true);
-        expect(arcane?.querySelector<HTMLButtonElement>('button:not([aria-label])')?.disabled).toBe(true);
-        const lock = arcane?.querySelector<HTMLButtonElement>('button[aria-label]');
+        expect(addButton(arcane)?.disabled).toBe(true);
+        const lock = lockButton(arcane);
         expect(lock?.getAttribute('aria-label')).toBe('Why Arcane Training is unavailable');
+        // The lock sits to the left of the disabled "+ Add".
+        const buttons = [...(arcane?.querySelectorAll('header button') ?? [])];
+        expect(buttons.indexOf(lock as Element)).toBeLessThan(buttons.indexOf(addButton(arcane) as Element));
         lock?.click();
         await nextTick();
         expect(arcane?.querySelector('[role="dialog"]')?.textContent).toContain(
@@ -61,7 +73,7 @@ describe('TalentPickerView', () => {
         await nextTick();
         expect(card('Arcane Training')?.classList.contains('talent-card--unavailable')).toBe(false);
         const mastered = card('Mastered Theorem');
-        mastered?.querySelector<HTMLButtonElement>('button[aria-label]')?.click();
+        lockButton(mastered)?.click();
         await nextTick();
         expect(mastered?.querySelector('[role="dialog"]')?.textContent).toContain('Needs spellcaster');
 
@@ -71,5 +83,33 @@ describe('TalentPickerView', () => {
         await nextTick();
         expect(card('Mastered Theorem')).toBeUndefined();
         expect(card('Countermagic')).toBeDefined();
+    });
+
+    it('puts the core talent first on top and marks chosen rows as Added', async () => {
+        mount({ path: 'wizard', 'talents.chosen': ['countermagic', 'spellcraft'] });
+        await nextTick();
+        const chosen = [...root.querySelectorAll('.talent-picker__chosen .talent-card__name')].map(
+            (name) => name.textContent
+        );
+        expect(chosen).toEqual(['Spellcraft', 'Countermagic']);
+        expect(card('Spellcraft', true)?.querySelector('.talent-icon--core')).not.toBeNull();
+        expect(card('Countermagic', true)?.querySelector('.talent-icon--core')).toBeNull();
+
+        const added = addButton(card('Countermagic'));
+        expect(added?.disabled).toBe(true);
+        expect(added?.textContent).toContain('Added');
+        expect(card('Countermagic')?.classList.contains('talent-card--unavailable')).toBe(false);
+        expect(card('Spellcraft')).toBeUndefined();
+    });
+
+    it('shows no book page numbers and opens the rules text from the info button', async () => {
+        mount({ path: 'wizard', 'talents.chosen': ['spellcraft'] });
+        await nextTick();
+        expect(root.textContent).not.toMatch(/page \d/i);
+        const countermagic = card('Countermagic');
+        expect(countermagic?.querySelector('.talent-card__details')).toBeNull();
+        countermagic?.querySelector<HTMLButtonElement>('.talent-card__info')?.click();
+        await nextTick();
+        expect(countermagic?.querySelector('.talent-card__details')).not.toBeNull();
     });
 });

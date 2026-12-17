@@ -2,52 +2,69 @@
     <div class="talent-picker flex flex-col gap-4 w-full">
         <p v-if="!pathId" class="muted">{{ t('Create.Talents.no-path') }}</p>
         <template v-else>
-            <h4 class="talent-picker__heading">
-                {{ t('Create.Talents.chosen', { made: picked.length, total: budget }) }}
-            </h4>
-            <TalentCard
-                v-for="talent in chosenTalents"
-                :key="talent.id"
-                :talent="talent"
-                :path-name="pathName(talent.path)"
-                chosen
-            >
-                <template v-if="!talent.core" #action>
-                    <Button @click="remove(talent.id)">
-                        <i class="fas fa-trash"></i>
-                        <span>{{ t('Create.Talents.remove') }}</span>
-                    </Button>
-                </template>
-            </TalentCard>
-            <label class="talent-picker__toggle flex items-center gap-2 self-start">
-                <input v-model="showUnavailable" type="checkbox" />
-                <span>{{ t('Create.Talents.show-unavailable') }}</span>
-            </label>
-            <template v-for="group in groups" :key="group.id">
-                <h4 v-if="group.talents.length" class="talent-picker__heading">{{ group.label }}</h4>
-                <TalentCard
-                    v-for="talent in group.talents"
-                    :key="talent.id"
-                    :talent="talent"
-                    :path-name="pathName(talent.path)"
-                    :unavailable="messages(talent.id).length > 0"
-                >
-                    <template #action>
-                        <div class="flex items-center gap-2">
-                            <LockPopover
-                                v-if="messages(talent.id).length"
-                                :messages="messages(talent.id)"
-                                :label="t('Create.Talents.why-unavailable', { talent: talent.name })"
-                                :close-label="t('Create.Talents.close')"
-                            />
-                            <Button :disabled="!addable(talent.id)" @click="add(talent.id)">
-                                <i class="fas fa-plus"></i>
-                                <span>{{ t('Create.Talents.add') }}</span>
-                            </Button>
-                        </div>
-                    </template>
-                </TalentCard>
-            </template>
+            <Card glass class="talent-picker__chosen">
+                <h4 class="talent-picker__heading">
+                    {{ t('Create.Talents.chosen', { made: picked.length, total: budget }) }}
+                </h4>
+                <ul class="talent-picker__chosen-list grid gap-4 w-full">
+                    <li v-for="talent in chosenTalents" :key="talent.id" class="flex">
+                        <TalentCard :talent="talent" :path-name="pathName(talent.path)" chosen>
+                            <template v-if="!talent.core" #action>
+                                <Button primary @click="remove(talent.id)">
+                                    <i class="fas fa-trash"></i>
+                                    <span>{{ t('Create.Talents.remove') }}</span>
+                                </Button>
+                            </template>
+                        </TalentCard>
+                    </li>
+                </ul>
+            </Card>
+            <Card overflow class="talent-picker__all">
+                <label class="talent-picker__toggle flex items-center gap-2 self-end">
+                    <input v-model="showUnavailable" type="checkbox" />
+                    <span>{{ t('Create.Talents.show-unavailable') }}</span>
+                </label>
+                <Card v-if="rows.length" overflow class="talent-picker__rows">
+                    <ul class="flex flex-col w-full">
+                        <li
+                            v-for="row in rows"
+                            :key="row.talent.id"
+                            class="talent-picker__row py-3 px-5"
+                            :class="`talent-picker__row--${row.state}`"
+                        >
+                            <TalentCard
+                                :talent="row.talent"
+                                :path-name="pathName(row.talent.path)"
+                                :unavailable="row.state === 'locked'"
+                            >
+                                <template #action>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <LockPopover
+                                            v-if="row.state === 'locked'"
+                                            :messages="messages(row.talent.id)"
+                                            :label="t('Create.Talents.why-unavailable', { talent: row.talent.name })"
+                                            :close-label="t('Create.Talents.close')"
+                                        />
+                                        <Button v-if="row.state === 'added'" disabled class="talent-picker__add">
+                                            <i class="fas fa-check"></i>
+                                            <span>{{ t('Create.Talents.added') }}</span>
+                                        </Button>
+                                        <Button
+                                            v-else
+                                            class="talent-picker__add"
+                                            :disabled="row.state !== 'open'"
+                                            @click="add(row.talent.id)"
+                                        >
+                                            <i class="fas fa-plus"></i>
+                                            <span>{{ t('Create.Talents.add') }}</span>
+                                        </Button>
+                                    </div>
+                                </template>
+                            </TalentCard>
+                        </li>
+                    </ul>
+                </Card>
+            </Card>
         </template>
     </div>
 </template>
@@ -55,8 +72,10 @@
 <script setup lang="ts">
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import Button from '@/components/ui/Button.vue';
+import Card from '@/components/ui/Card.vue';
 import LockPopover from '@/components/ui/LockPopover.vue';
-import type { Prerequisite, Talent } from '@/schema/world';
+import type { Prerequisite } from '@/schema/world';
+import { orderByPath, orderChosen, rowState } from '@/utils/talent-list';
 import type { PickProblem } from '@/utils/talent-picks';
 import { coreTalent, pickableTalents, pickBudget, pickProblem } from '@/utils/talent-picks';
 import { computed, ref } from 'vue';
@@ -74,45 +93,36 @@ const core = computed(() => (world.value ? coreTalent(world.value, pathId.value)
 const budget = computed(() => pickBudget(props.block));
 const picked = computed(() => chosenIds.value.filter((id) => id !== core.value?.id));
 
-const chosenTalents = computed(() =>
-    chosenIds.value
-        .map((id) => world.value?.talents.find((talent) => talent.id === id))
-        .filter((talent): talent is Talent => talent !== undefined)
-);
+/** Chosen talents on top: the core talent first, then the picks in the order they were made. */
+const chosenTalents = computed(() => (world.value ? orderChosen(world.value, chosenIds.value) : []));
 
 /** Shows talents whose prerequisites aren't met (dimmed, with a lock); off hides them. */
 const showUnavailable = ref(true);
 
-/** Why each offered talent can't be added (null when it can), for the current picks. */
+/** Why each offered talent can't be added (null when it can; "taken" once chosen), for the current picks. */
 const problems = computed(() => {
     const current = world.value;
     const path = pathId.value;
     if (!current || !path) return new Map<string, PickProblem | null>();
     return new Map(
-        pickableTalents(props.block, current, path)
-            .filter((talent) => !chosenIds.value.includes(talent.id))
-            .map((talent) => [talent.id, pickProblem(props.block, current, path, picked.value, talent.id)])
+        pickableTalents(props.block, current, path).map((talent) => [
+            talent.id,
+            pickProblem(props.block, current, path, picked.value, talent.id)
+        ])
     );
 });
 
-/** Talents still to pick from: your path's first, then the others. */
-const groups = computed(() => {
-    if (!world.value || !pathId.value) return [];
-    const open = world.value.talents.filter(
-        (talent) => problems.value.has(talent.id) && (showUnavailable.value || !messages(talent.id).length)
-    );
-    return [
-        {
-            id: 'own',
-            label: t('Create.Talents.own-path', { path: pathName(pathId.value) }),
-            talents: open.filter((talent) => talent.path === pathId.value)
-        },
-        {
-            id: 'other',
-            label: t('Create.Talents.other-paths'),
-            talents: open.filter((talent) => talent.path !== pathId.value)
-        }
-    ];
+/** Every offered talent, your path's first, with the state of its row; locked ones only when shown. */
+const rows = computed(() => {
+    const current = world.value;
+    const path = pathId.value;
+    if (!current || !path) return [];
+    return orderByPath(
+        current.talents.filter((talent) => problems.value.has(talent.id)),
+        path
+    )
+        .map((talent) => ({ talent, state: rowState(problems.value.get(talent.id) ?? null) }))
+        .filter((row) => showUnavailable.value || row.state !== 'locked');
 });
 
 function pathName(id: string): string {
@@ -165,5 +175,36 @@ function remove(id: string) {
 
 .talent-picker__toggle {
     cursor: pointer;
+}
+
+.talent-picker__chosen-list {
+    grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Rows run edge to edge; the card stays able to overflow so a lock's popover isn't clipped.
+.talent-picker__rows {
+    padding: 0;
+}
+
+.talent-picker__row {
+    &:nth-child(odd) {
+        background-color: var(--overlay);
+    }
+
+    &:first-child {
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    &:last-child {
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    &:only-child {
+        border-radius: var(--radius);
+    }
 }
 </style>
