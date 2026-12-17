@@ -1,43 +1,123 @@
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
-import { DRAFT_CHARACTER_KEY } from '@/utils/storage-util';
+import { CHARACTERS_KEY, CURRENT_CHARACTER_KEY, DRAFT_CHARACTER_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { useCharacterStore } from './character-store';
+
+function savedList(): { id: string; fields: Record<string, unknown> }[] {
+    return JSON.parse(localStorage.getItem(CHARACTERS_KEY) ?? 'null') as {
+        id: string;
+        fields: Record<string, unknown>;
+    }[];
+}
+
+function sample(id: string, name: string) {
+    const character = sampleCharacter();
+    return { ...character, id, fields: { ...character.fields, 'identity.name': name } };
+}
 
 describe('character store', () => {
     beforeEach(() => {
         localStorage.clear();
         setActivePinia(createPinia());
+        vi.spyOn(console, 'warn').mockImplementation(() => {});
     });
 
-    it('starts blank and saves changes under its own key', async () => {
+    it('starts blank and keeps a new character out of the list until its first answer', async () => {
         const store = useCharacterStore();
         expect(store.character.fields).toEqual({});
+        expect(store.characters).toEqual([]);
+
         store.setField('identity.name', 'Ilsa');
         await nextTick();
-        const saved: unknown = JSON.parse(localStorage.getItem(DRAFT_CHARACTER_KEY) ?? 'null');
-        expect(saved).toMatchObject({ worldId: 'test-world', fields: { 'identity.name': 'Ilsa' } });
+        expect(store.characters).toHaveLength(1);
+        expect(savedList()).toMatchObject([{ worldId: 'test-world', fields: { 'identity.name': 'Ilsa' } }]);
+        expect(localStorage.getItem(CURRENT_CHARACTER_KEY)).toBe(store.character.id);
     });
 
-    it('loads a valid saved character', () => {
-        localStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify(sampleCharacter()));
+    it('keeps every character: a new one joins the list beside the old', async () => {
         const store = useCharacterStore();
-        expect(store.character.id).toBe('sample-ilsa');
+        store.setField('identity.name', 'Ilsa');
+        const first = store.character.id;
+        store.startNew();
+        expect(store.character.fields).toEqual({});
+        store.setField('identity.name', 'Bram');
+        await nextTick();
+        expect(savedList().map((entry) => entry.fields['identity.name'])).toEqual(['Ilsa', 'Bram']);
+        expect(store.character.id).not.toBe(first);
+    });
+
+    it('loads the saved list and resumes the current character', () => {
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa'), sample('b', 'Bram')]));
+        localStorage.setItem(CURRENT_CHARACTER_KEY, 'b');
+        const store = useCharacterStore();
+        expect(store.characters.map((entry) => entry.id)).toEqual(['a', 'b']);
+        expect(store.character.fields['identity.name']).toBe('Bram');
         expect(store.notice).toBeNull();
     });
 
-    it('drops an invalid save and says so', () => {
-        localStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify({ ...sampleCharacter(), fields: { path: 'bard' } }));
+    it('opens and edits a chosen character', async () => {
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa'), sample('b', 'Bram')]));
         const store = useCharacterStore();
+        expect(store.select('a')).toBe(true);
+        expect(store.select('missing')).toBe(false);
+        store.setField('identity.name', 'Ilsa the Bold');
+        await nextTick();
+        expect(savedList().map((entry) => entry.fields['identity.name'])).toEqual(['Ilsa the Bold', 'Bram']);
+    });
+
+    it('deletes a character, and starts afresh if it was the current one', async () => {
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa'), sample('b', 'Bram')]));
+        const store = useCharacterStore();
+        store.select('a');
+        store.remove('a');
+        await nextTick();
+        expect(savedList().map((entry) => entry.id)).toEqual(['b']);
         expect(store.character.fields).toEqual({});
+        expect(localStorage.getItem(CURRENT_CHARACTER_KEY)).toBeNull();
+    });
+
+    it('drops invalid entries and duplicates, keeps the rest and says so', () => {
+        const bad = { ...sampleCharacter(), id: 'bad', fields: { path: 'bard' } };
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa'), bad, sample('a', 'Again'), 7]));
+        const store = useCharacterStore();
+        expect(store.characters.map((entry) => entry.id)).toEqual(['a']);
         expect(store.notice).toBe('invalid-save');
+        expect(savedList().map((entry) => entry.id)).toEqual(['a']);
+    });
+
+    it('drops an unreadable or non-list save', () => {
+        localStorage.setItem(CHARACTERS_KEY, '{not json');
+        expect(useCharacterStore().notice).toBe('invalid-save');
+        setActivePinia(createPinia());
+        localStorage.setItem(CHARACTERS_KEY, '{}');
+        expect(useCharacterStore().notice).toBe('invalid-save');
+        expect(savedList()).toEqual([]);
+    });
+
+    it('moves the old single draft into the list once', () => {
+        localStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify(sampleCharacter()));
+        const store = useCharacterStore();
+        expect(store.characters.map((entry) => entry.id)).toEqual(['sample-ilsa']);
+        expect(localStorage.getItem(DRAFT_CHARACTER_KEY)).toBeNull();
+        expect(savedList().map((entry) => entry.id)).toEqual(['sample-ilsa']);
+    });
+
+    it('ignores a leftover draft once a list exists', () => {
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa')]));
+        localStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify(sampleCharacter()));
+        const store = useCharacterStore();
+        expect(store.characters.map((entry) => entry.id)).toEqual(['a']);
         expect(localStorage.getItem(DRAFT_CHARACTER_KEY)).toBeNull();
     });
 
-    it('drops unreadable JSON', () => {
-        localStorage.setItem(DRAFT_CHARACTER_KEY, '{not json');
-        expect(useCharacterStore().notice).toBe('invalid-save');
+    it('drops an invalid old draft and says so', () => {
+        localStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify({ ...sampleCharacter(), fields: { path: 'bard' } }));
+        const store = useCharacterStore();
+        expect(store.characters).toEqual([]);
+        expect(store.notice).toBe('invalid-save');
+        expect(localStorage.getItem(DRAFT_CHARACTER_KEY)).toBeNull();
     });
 
     it('saves only answers that are still valid', async () => {
@@ -46,7 +126,6 @@ describe('character store', () => {
         store.setField('talents.spellcraft.theorems', ['Slime Wall']);
         store.setField('talents.mastered-theorem.theorem', 'Gone');
         await nextTick();
-        const saved = JSON.parse(localStorage.getItem(DRAFT_CHARACTER_KEY) ?? '{}') as { fields: object };
-        expect(saved.fields).toEqual({ path: 'wizard', 'talents.spellcraft.theorems': ['Slime Wall'] });
+        expect(savedList()[0].fields).toEqual({ path: 'wizard', 'talents.spellcraft.theorems': ['Slime Wall'] });
     });
 });

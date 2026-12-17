@@ -2,7 +2,13 @@
  * The only place that touches localStorage. Reads return `unknown`: callers validate what they get.
  */
 
-/** The character in progress in the world-driven app. Not shared with any legacy key. */
+/** The saved characters of the world-driven app: a JSON array. Not shared with any legacy key. */
+export const CHARACTERS_KEY = 'grimoire-worlds.characters';
+
+/** The id of the character being made or last opened, so a reload resumes it. */
+export const CURRENT_CHARACTER_KEY = 'grimoire-worlds.current-character';
+
+/** The single draft the app kept before it kept a list. Read once, moved into the list, then removed. */
 export const DRAFT_CHARACTER_KEY = 'grimoire-worlds.draft-character';
 
 export type StoredRead = { status: 'empty' } | { status: 'ok'; value: unknown } | { status: 'unreadable' };
@@ -16,8 +22,8 @@ function storage(): Storage | null {
     }
 }
 
-export function readDraftCharacter(): StoredRead {
-    const raw = storage()?.getItem(DRAFT_CHARACTER_KEY) ?? null;
+function readJson(key: string): StoredRead {
+    const raw = storage()?.getItem(key) ?? null;
     if (raw === null) return { status: 'empty' };
     try {
         return { status: 'ok', value: JSON.parse(raw) as unknown };
@@ -26,16 +32,39 @@ export function readDraftCharacter(): StoredRead {
     }
 }
 
-/** Saves the draft. Returns false when storage is unavailable or full. */
-export function writeDraftCharacter(value: unknown): boolean {
+/** Returns false when storage is unavailable or full. */
+function writeRaw(key: string, raw: string): boolean {
     const store = storage();
     if (!store) return false;
     try {
-        store.setItem(DRAFT_CHARACTER_KEY, JSON.stringify(value));
+        store.setItem(key, raw);
         return true;
     } catch {
         return false;
     }
+}
+
+export function readCharacters(): StoredRead {
+    return readJson(CHARACTERS_KEY);
+}
+
+/** Saves the whole list. Returns false when storage is unavailable or full. */
+export function writeCharacters(value: unknown[]): boolean {
+    return writeRaw(CHARACTERS_KEY, JSON.stringify(value));
+}
+
+export function readCurrentCharacterId(): string | null {
+    const raw = storage()?.getItem(CURRENT_CHARACTER_KEY) ?? null;
+    return raw === null || raw === '' ? null : raw;
+}
+
+export function writeCurrentCharacterId(id: string | null) {
+    if (id === null) storage()?.removeItem(CURRENT_CHARACTER_KEY);
+    else writeRaw(CURRENT_CHARACTER_KEY, id);
+}
+
+export function readDraftCharacter(): StoredRead {
+    return readJson(DRAFT_CHARACTER_KEY);
 }
 
 export function clearDraftCharacter() {
