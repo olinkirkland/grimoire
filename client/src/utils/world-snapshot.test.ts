@@ -17,13 +17,13 @@ describe('world snapshot', () => {
     const character = sampleCharacter();
     const snapshot = buildSnapshot(character, world);
 
-    it('names the world and keeps its sheet layout', () => {
+    it('names the world and carries no sheet layout', () => {
         expect(snapshot.world).toEqual({
             id: 'test-world',
             name: world.name,
             ...(world.version ? { version: world.version } : {})
         });
-        expect(snapshot.sheet).toEqual(world.sheet);
+        expect('sheet' in snapshot).toBe(false);
         expect(worldSnapshotSchema.safeParse(snapshot).success).toBe(true);
     });
 
@@ -43,7 +43,7 @@ describe('world snapshot', () => {
         expect(ids).toContain('elves');
     });
 
-    it('keeps only step blocks the character fills or the sheet prints', () => {
+    it('keeps only step blocks the character fills', () => {
         const binds = snapshot.steps.flatMap((step) => step.blocks).map((block) => ('bind' in block ? block.bind : ''));
         for (const bind of Object.keys(character.fields)) {
             const inTalent = snapshot.talents.some((talent) =>
@@ -62,6 +62,18 @@ describe('world snapshot', () => {
         const rebuilt = snapshotWorld({ worldId: 'test-world', worldSnapshot: snapshot });
         expect(rebuilt).not.toBeNull();
         if (!rebuilt) return;
+        expect(parseCharacter(character, rebuilt).ok).toBe(true);
+    });
+
+    it('still reads an older snapshot that carries a sheet layout, and ignores it', () => {
+        const old = {
+            ...snapshot,
+            sheet: { regions: { identity: ['identity.name'], path: ['path', 'chosen-talents'] } }
+        };
+        const rebuilt = snapshotWorld({ worldId: 'test-world', worldSnapshot: old });
+        expect(rebuilt).not.toBeNull();
+        if (!rebuilt) return;
+        expect('sheet' in rebuilt).toBe(false);
         expect(parseCharacter(character, rebuilt).ok).toBe(true);
     });
 

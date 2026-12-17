@@ -4,7 +4,7 @@ import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
 import { PATHS_SOURCE, TABLE_PREFIX } from './primitives';
 import { zodErrors, type ValidationError } from './result';
 import { indexBinds, walkBlocks } from './world-index';
-import { CHOSEN_TALENTS, type World } from './world';
+import type { World } from './world';
 
 /** Checks the links zod can't: unique ids and binds, and every reference pointing at something real. */
 export function checkCrossRefs(world: World): ValidationError[] {
@@ -75,13 +75,6 @@ export function checkCrossRefs(world: World): ValidationError[] {
         const cores = world.talents.filter((talent) => talent.path === path.id && talent.core).length;
         if (cores !== 1) fail(['paths', i], `Path "${path.id}" has ${cores} core talents; it needs exactly 1`);
     });
-
-    for (const [region, items] of Object.entries(world.sheet.regions)) {
-        (items ?? []).forEach((item, i) => {
-            if (typeof item === 'string' && item !== CHOSEN_TALENTS && !binds.has(item))
-                fail(['sheet', 'regions', region, i], `"${item}" is not an existing bind or "${CHOSEN_TALENTS}"`);
-        });
-    }
 
     errors.push(...checkPayloads(world));
     return errors;

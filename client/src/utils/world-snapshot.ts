@@ -3,25 +3,32 @@ import type { Character, FieldValue } from '@/schema/character';
 import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
 import { entryId, tableSchema, type Table } from '@/schema/table';
 import { indexBinds } from '@/schema/world-index';
-import { pathSchema, sheetSchema, stepSchema, talentSchema, type World } from '@/schema/world';
+import { pathSchema, stepSchema, talentSchema, type World } from '@/schema/world';
 import { z } from 'zod';
-import { asStrings } from './sheet-lookup';
 
 /**
- * The part of a world one character needs to be read and printed without that world:
- * the world's name, the steps (only the blocks the character fills or the sheet prints),
- * the talents it took or filled in, the paths and table entries its answers name, and the sheet layout.
+ * The part of a world one character needs to be read without that world: the world's name,
+ * the steps (only the blocks the character fills), the talents it took or filled in,
+ * and the paths and table entries its answers name.
  */
 export const worldSnapshotSchema = z.strictObject({
     world: z.strictObject({ id: z.string().min(1), name: z.string().min(1), version: z.string().optional() }),
     steps: z.array(stepSchema),
     talents: z.array(talentSchema),
     paths: z.array(pathSchema),
-    tables: z.record(z.string(), tableSchema),
-    sheet: sheetSchema
+    tables: z.record(z.string(), tableSchema)
 });
 
 export type WorldSnapshot = z.infer<typeof worldSnapshotSchema>;
+
+/** A snapshot as read back: older ones also carry the sheet layout the app no longer has, which is ignored. */
+const storedSnapshotSchema = worldSnapshotSchema.extend({ sheet: z.unknown().optional() });
+
+/** A field value as a string list, ignoring anything of another shape. */
+function asStrings(value: unknown): string[] {
+    if (typeof value === 'string') return value ? [value] : [];
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
 
 /** Every string inside a field value (option ids, list entries, plus/minus words). */
 function strings(value: FieldValue | undefined): string[] {
@@ -55,22 +62,19 @@ function collectOptions(block: Block, value: FieldValue | undefined, world: Worl
 /** The snapshot of `world` that `character` needs. Kept small: unused blocks, talents and options are left out. */
 export function buildSnapshot(character: Pick<Character, 'fields'>, world: World): WorldSnapshot {
     const fields = character.fields;
-    const printed = new Set(Object.values(world.sheet.regions).flatMap((items) => items ?? []));
     const binds = indexBinds(world);
     const snapshot: WorldSnapshot = {
         world: { id: world.id, name: world.name, ...(world.version ? { version: world.version } : {}) },
         steps: [],
         talents: [],
         paths: [],
-        tables: {},
-        sheet: world.sheet
+        tables: {}
     };
 
     for (const step of world.steps) {
-        const blocks = step.blocks.filter((block) => {
-            const bind = 'bind' in block ? block.bind : undefined;
-            return bind !== undefined && (bind in fields || printed.has(bind));
-        });
+        const blocks = step.blocks.filter(
+            (block) => 'bind' in block && block.bind !== undefined && block.bind in fields
+        );
         if (blocks.length) snapshot.steps.push({ ...step, blocks });
     }
 
@@ -94,9 +98,9 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
 
 /** A world rebuilt from a character's snapshot, or null when it has none or it isn't valid. */
 export function snapshotWorld(character: Pick<Character, 'worldId' | 'worldSnapshot'>): World | null {
-    const result = worldSnapshotSchema.safeParse(character.worldSnapshot);
+    const result = storedSnapshotSchema.safeParse(character.worldSnapshot);
     if (!result.success || result.data.world.id !== character.worldId) return null;
-    const { world, steps, talents, paths, tables, sheet } = result.data;
+    const { world, steps, talents, paths, tables } = result.data;
     const tableMap: Record<string, Table> = tables;
-    return { schemaVersion: 1, ...world, steps, talents, paths, tables: tableMap, sheet };
+    return { schemaVersion: 1, ...world, steps, talents, paths, tables: tableMap };
 }

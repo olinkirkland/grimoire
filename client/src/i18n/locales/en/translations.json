@@ -124,26 +124,9 @@
         "save-failed": "Your character couldn't be saved in this browser.",
         "dismiss": "Dismiss"
     },
-    "Sheet": {
-        "title": "Character sheet",
-        "print": "Print",
-        "footer": "Grimwild character sheet",
-        "Regions": {
-            "identity": "Identity",
-            "stats": "Stats",
-            "conditions": "Conditions",
-            "background": "Background",
-            "path": "Path",
-            "experience": "Experience",
-            "notes": "Notes"
-        },
-        "page": "Page {page}",
-        "growth": "Growth"
-    },
     "SheetPage": {
         "home": "Home",
         "edit": "Edit",
-        "print": "Print",
         "export": "Export",
         "share": "Copy share link",
         "copied": "Share link copied ({length} characters).",
@@ -151,10 +134,11 @@
         "save": "Save to my characters",
         "shared": "A shared character, read-only.",
         "other-world": "This character was made in another world ({world}). It can be viewed but not saved here.",
-        "loading": "Opening the sheet…",
+        "loading": "Opening the character…",
         "not-found": "There's no saved character here. It may have been deleted.",
         "back-home": "Back to your characters",
-        "no-world": "The world couldn't be loaded, so the sheet can't be shown."
+        "no-world": "The world couldn't be loaded, so the character can't be shown.",
+        "coming-later": "The character sheet is coming later."
     },
     "CharacterIO": {
         "bad-json": "That file isn't a character: it isn't valid JSON.",

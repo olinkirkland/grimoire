@@ -40,17 +40,15 @@ describe('TheSheetPage', () => {
         expect(router.resolve('/sheet/shared#xyz').name).toBe(PageName.SHARED_SHEET);
     });
 
-    it("shows a saved character's sheet with Edit, Print, Export and Share", async () => {
+    it("shows a saved character's name, the sheet-later message, and Edit, Export and Share", async () => {
         localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, unmount } = await mountAt('/sheet/sample-ilsa');
-        await vi.waitFor(() => expect(root.querySelector('.character-sheet')).not.toBeNull(), { timeout: 5000 });
-        expect(root.textContent).toContain('Ilsa');
-        for (const action of ['home', 'edit', 'print', 'export', 'share']) expect(button(root, action)).not.toBeNull();
+        await vi.waitFor(() => expect(root.querySelector('[data-tbd]')).not.toBeNull(), { timeout: 5000 });
+        expect(root.querySelector('[data-tbd] h1')?.textContent).toBe('Ilsa');
+        expect(root.textContent).toContain('The character sheet is coming later.');
+        for (const action of ['home', 'edit', 'export', 'share']) expect(button(root, action)).not.toBeNull();
+        expect(button(root, 'print')).toBeNull();
         expect(button(root, 'save')).toBeNull();
-
-        const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
-        button(root, 'print')?.click();
-        expect(print).toHaveBeenCalled();
         unmount();
     });
 
@@ -75,7 +73,7 @@ describe('TheSheetPage', () => {
     it('shows a shared character read-only and saves it on request', async () => {
         const payload = await encodeSharePayload(sampleCharacter());
         const { root, store, unmount } = await mountAt(`/sheet/shared#${payload}`);
-        await vi.waitFor(() => expect(root.querySelector('.character-sheet')).not.toBeNull(), { timeout: 5000 });
+        await vi.waitFor(() => expect(root.querySelector('[data-tbd]')).not.toBeNull(), { timeout: 5000 });
         expect(root.textContent).toContain('A shared character, read-only.');
         expect(button(root, 'edit')).toBeNull();
         expect(store.characters).toHaveLength(0);
