@@ -1,5 +1,5 @@
 import { parseCharacter, type Character, type FieldValue, type World } from '@/schema';
-import { validFields } from '@/utils/character-fields';
+import { withSnapshot } from '@/utils/character-io';
 import {
     clearDraftCharacter,
     readCharacters,
@@ -89,7 +89,8 @@ export const useCharacterStore = defineStore('character', () => {
     function save() {
         const world = worldStore.world;
         if (!world) return;
-        const list = characters.value.map((entry) => ({ ...entry, fields: validFields(entry.fields, world) }));
+        // Each save refreshes the snapshot, so an exported or shared copy can be read without this world.
+        const list = characters.value.map((entry) => withSnapshot(entry, world));
         if (!writeCharacters(list)) notice.value = 'save-failed';
     }
 
@@ -131,9 +132,31 @@ export const useCharacterStore = defineStore('character', () => {
         if (currentId.value === id) startNew();
     }
 
+    /**
+     * Adds a character from outside (an import, a share link), already validated against this world.
+     * It gets a new id if one with its id is already saved. Returns the id it was saved under.
+     */
+    function add(incoming: Character): string {
+        const id = isListed(incoming.id) ? uuid() : incoming.id;
+        characters.value.push({ ...incoming, id });
+        return id;
+    }
+
     function dismissNotice() {
         notice.value = null;
     }
 
-    return { characters, character, notice, setField, clearField, startNew, select, remove, dismissNotice };
+    return {
+        characters,
+        character,
+        notice,
+        setField,
+        clearField,
+        startNew,
+        select,
+        remove,
+        add,
+        isListed,
+        dismissNotice
+    };
 });

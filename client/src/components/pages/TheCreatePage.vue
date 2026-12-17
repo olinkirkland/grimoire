@@ -40,6 +40,18 @@
                         <span>{{ next.kind === 'done' ? t('Create.finish') : t('Create.next') }}</span>
                         <i class="fas fa-arrow-right"></i>
                     </Button>
+                    <Button
+                        v-else-if="current?.kind === 'done' && characterStore.isListed(characterStore.character.id)"
+                        primary
+                        class="ml-auto"
+                        data-action="open-sheet"
+                        @click="
+                            router.push({ name: PageName.SHEET, params: { characterId: characterStore.character.id } })
+                        "
+                    >
+                        <span>{{ t('Create.Done.sheet') }}</span>
+                        <i class="fas fa-scroll"></i>
+                    </Button>
                 </nav>
             </div>
         </section>
