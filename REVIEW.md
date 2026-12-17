@@ -106,7 +106,9 @@ Checked only through component tests; never opened in a browser or print preview
 - Held talents are each `talent-picker`'s synced value (core talent plus picks that still fit), via `syncTalentPicks`, so a path switch prunes at once.
 - A world with no `talent-picker` gets no pruning.
 - A bind shared with a held talent's block is kept.
-- Pruning runs in `validFields` (saves, exports, share links, snapshot) and in the store's `setField`/`clearField`, so a re-picked talent starts empty.
+- Pruning runs in `validFields`, and the store now runs `validFields` on every field write, so memory and storage agree and a re-picked talent starts empty.
+- An answer picked from a dropped answer goes too (Mastered Theorem after the theorems are gone); this applies to any block with a `source` bind.
+- [ ] Because every write is validated at once, an answer that turns invalid (e.g. a background after its folk filter changes) now disappears immediately instead of at save. Partial values (a half-filled list, unspent stat points) are valid and stay; check by hand that nothing you're mid-way through vanishes.
 
 ### To do by hand after #65 merges
 
@@ -120,7 +122,6 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
-- After Wizard→Fighter, Mastered Theorem can stay picked (its scope fits); its now-invalid answer is dropped only at save by `validFields`, not in memory (#68).
 - Share links could shrink by trimming talent text and step labels from the snapshot (#62).
 - When a world changes, the snapshot could rescue saved characters that fail the live world instead of dropping them (#62).
 - The sheet's Edit button shows only on saved sheets, not shared ones (#62).
