@@ -26,15 +26,16 @@ Read only files needed for planning and review. Never write implementation code 
     - **Scope:** Exact `#ID` tasks and strictly allowed files.
     - **Forbidden:** Unassigned files, `TASKS.md`, `IDEAS.md`, merging to `main`.
     - **Hygiene:** Read only relevant docs/in-scope files; verify via CLI rather than UI previews unless requested.
-    - **Done:** Run full verification, commit with LF endings, leave branch clean, report branch name + 2-line change summary.
+    - **Done:** Run full verification, commit with LF endings, leave branch clean, then push the branch (`git push -u origin feat/<id>-<slug>`) and open a pull request into the integration branch (`gh pr create --base grimoire-worlds`, body ending with the Claude Code attribution line). Opening it from the worker session binds the PR to that session, so the app's auto-archive (on) archives the worker once the PR merges. Report the PR link, branch name and a 2-line change summary. Review fixes are pushed to the same branch.
 
 ## 3. Review & Merge
 
-1. Inspect `git diff main...<branch> --stat` and review changed files against brief and Guardrails.
+1. Inspect `git diff grimoire-worlds...<branch> --stat` and review changed files against brief and Guardrails.
 2. Verify typecheck/lint/tests/build pass and zero CRLF (`\r`) or NUL bytes exist.
 3. Report per bundle: **Branch/PR**, **Changes**, **Manual Verification Needed**.
-4. **Never merge to `main` without explicit user approval.** Post-merge, mark tasks `- [x] #ID <task>` in `TASKS.md` and commit on `main`.
-5. **Roadmap:** After every merge into `grimoire-worlds`, update the JSON block in `ROADMAP.html` (milestone statuses, `doneOn` dates, `updated`) and commit it with the `TASKS.md` update. Also expand it whenever plans grow (new milestones from grooming or design decisions, reworded goals, a longer horizon) without waiting to be asked. Milestones give an overview; never list individual tasks there.
+4. **Merge only through the pull request, and only with explicit user approval** (never into `main` without it either). All merges go through GitHub so they show there and locally: `gh pr merge <n> --merge`, then `git pull --ff-only origin grimoire-worlds`. Never merge worker branches locally. Then delete the branch on GitHub (`git push origin --delete <branch>`) and locally (`git branch -d <branch>`, after the worker's worktree is archived or detached). Post-merge, mark tasks `- [x] #ID <task>` in `TASKS.md`, commit on `grimoire-worlds` and push it.
+5. **Archiving workers:** auto-archive (an app setting, on) archives a worker session and its worktree when its PR merges. If a PR wasn't bound to its worker session, archive the worker by hand after the merge. Skip archiving while a worker is waiting on the user or still running its own sessions.
+6. **Roadmap:** After every merge into `grimoire-worlds`, update the JSON block in `ROADMAP.html` (milestone statuses, `doneOn` dates, `updated`) and commit it with the `TASKS.md` update. Also expand it whenever plans grow (new milestones from grooming or design decisions, reworded goals, a longer horizon) without waiting to be asked. Milestones give an overview; never list individual tasks there.
 
 ## 4. Archiving `TASKS.md`
 
