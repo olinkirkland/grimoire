@@ -2,7 +2,7 @@
 
 Taken from the legacy app (`legacy/client/src/assets/scss/` and its `components/`). The HTML file next to this one
 (`design-system.html`) is the reference: open it in a browser. This file says the same thing in words and is updated
-after the HTML. Status: **draft, round 2**.
+after the HTML. Status: **draft, round 3**.
 
 ## Principles
 
@@ -74,35 +74,45 @@ Caps) is the brand and appears once per screen at most. The root size is 10px (`
   primary (one per view: the next step), danger, pressed, disabled (40% opacity), icon-only, XL (home call to action).
 - **Input group**: the label is a tab inside the field on the left (`surface` fill, `surface-alt` border). Typed text is
   olive; placeholders are italic at 50%. Focus ring 2px `primary-alt`, offset 2px.
-- **Card**: `background` fill, `surface-border` border. **Reference card** holds a step's instructions with a faint
-  book icon for the rulebook page. **Toggle card** has a shadow when off and a flat `primary-light` fill when on.
+- **Card**: `background` fill, `surface-border` border. **Reference card** holds a step's instructions. It adds a notched ribbon
+  label (h5 style) before the text by itself, so every reference card starts the same way; the label word is still to
+  be picked (Info / How to / Guide / Rules). No book icon and no page numbers. **Toggle card** has a shadow when off
+  and a flat `primary-light` fill when on. _Restyle coming from a reference image._
   **Badge** is a 10% olive tint at 14px.
 - **Step row**: steps run left to right like chapter tabs, scrolling sideways on small screens; the active one turns
   olive with a 4px underline. ◈ marks a core-talent step, ⬦ a talent step; the path step reads "Path of the Wizard".
   **Footer**: home, settings and a primary button naming the next step.
 - **Path cards**: a grid (min 280px columns, equal heights): name (h3), "also known as" in italic 14px, a one-line
   pitch, then "Core talent: ◈ …". Unpicked cards are borderless; the picked one gets a `primary-light` fill, olive
-  border and olive text.
+  border and olive text. _Restyle coming: big, fancy toggle cards with extras of their own._
 - **Personality and look**: one card per question. Trait and desire options sit in an inset grid; a click cycles
   ○ unpicked → ● picked → ⊘ "not this one". Features are three numbered input groups (#1–#3) above three crucible
   cards.
 - **Crucible card**: uppercase small-heading header on an `overlay` strip; the rolled value in `primary-alt`, centered;
-  Roll, pick-from-table and copy buttons.
+  Roll, pick-from-table and copy buttons. _Rework coming (to be specified)._
 - **Table card**: centered `surface-alt` title over a dashed rule; zebra rows on `overlay`.
 - **Talents**: chosen talents sit on top as `primary-light` cards with a shadow (info icon, name with ◈ or ⬦, Remove
   button, the path as an italic source line). Below, a search field and a zebra list: name, italic source line, and an
-  Add button that turns into a disabled "Added" once chosen. **New, not in legacy:** a talent the rules don't allow
-  shows its name and source at 40%, a lock on the disabled button, and the reason as a muted italic line under it.
+  Add button that turns into a disabled "Added" once chosen. **New, not in legacy:** a talent whose prerequisites aren't
+  met shows its name and source at 40%, the same "+ Add" button disabled, and a lock icon button to its left. The lock
+  opens the reason: a popover on desktop, a modal on mobile. A "Show unavailable talents" checkbox beside the search
+  hides or shows those rows. A talent with no prerequisites is always available.
 
 ## Icons and symbols
 
 Unicode diamonds are game symbols from the rulebook; Font Awesome 5 icons are app controls. The two never swap roles.
 
-- ◈ core talent · ⬦ talent · ⬥ bullet in rule text lists.
+- ⬥ bullet in rule text lists stays a text character.
+- Talent and core-talent markers become SVG icons (candidates A–D in the HTML: diamond, gem, spark, rune), replacing
+  the old ◈ and ⬦ characters.
 - Font Awesome 5.15 solid, 12px by default.
 
 ## Decisions
 
 - Body text stays pure black (`#000`); the undefined `--on-surface` is replaced by `--text`.
 - Options (traits, desires, crucible entries) are lowercase; names of things (paths, talents, steps) are Title Case.
-- The ◈ ⬦ ⬥ diamonds stay as text characters.
+- The ⬥ bullet stays a text character; talent (⬦) and core talent (◈) markers become SVG icons (set to be picked).
+- Reference cards drop the book icon and page numbers, and get an automatic ribbon label.
+- The step row gets a tab for each step and for each talent page, like legacy.
+- Talents have prerequisites in their JSON; none means always available. Unmet ones stay listed, dimmed, with a lock
+  that explains why.

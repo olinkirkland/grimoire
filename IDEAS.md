@@ -8,6 +8,10 @@
     - Talents and Core talents should use the diamond unicode icons I picked in legacy to identify them
     - Personality and Look should appear identical to the legacy app. I don't like the formatting differences that occurred as a result of you recreating it.
     
+- Toggle card style update: the user will share a reference image; ask multiple-choice questions to clarify before designing it.
+- Path card style update: path cards are big, fancy toggle cards, restyled with the toggle cards plus extras of their own.
+- Crucible rework: details to be specified by the user.
+
 - Bold font issue: Bold font appears larger than the rest of the font at certain zoom levels. Why is this? Don't implement a fix, but investigate.
 
 - Worlds: being rebuilt on the `grimoire-worlds` branch (modular, data-driven); the earlier plan #46–#56 is on hold below. Not yet covered: **custom talent building blocks** (Identity, trackers such as checkboxes/diminishing pools/counters, rule-hook badges, advancement checkboxes) so users can create or clone/edit talents inside a World; more presets (Low-Fantasy Hearth, Grimdark Renaissance, Blighted Realm, Woodland Critters)
