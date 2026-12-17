@@ -178,6 +178,21 @@ Follow-ups:
   - on a 375px phone the cards are only about half the screen wide, with a lot of empty card below the name (probably from #77);
   - an unnamed character reads "Delete Unnamed for good?".
 
+### World library + switcher (#79)
+
+- **Browser check (built app, desktop and 375px):** the world panel sits at the bottom of Home; Manage worlds lists the default (Read-only, Use/Duplicate only) and library worlds (Use, Duplicate, Edit, Delete) and fits at 375px. New world → "Untitled World"; using it gives a flow of "Step 1" then Done. A hand-made broken world (bad block, choice on a missing table, step without id) loads with the good step and block, and the notice "This world has 3 problems…". Opening a default-world character from another world asks "Switch worlds?"; Switch makes it active and opens the editor with its answers. Deleting a world with a character warns "1 character was made in this world; it stays but can't be edited", makes the default active, and that character then opens on its page with Export and Share but no Edit. Edit opens the designer placeholder. No overflow, no console errors. Not checked: Import with a real file (covered by tests).
+- **Found:** after clicking "Use this world" the clicked button disappears and focus falls to the page, so Escape no longer closes the modal and Tab isn't kept inside.
+- **Guesses:** default named "Grimwild (Default)" with id `test-world`; new ids `world-xxxxxxxx`, new step `step-1`/"Step 1"; an import with a taken id gets a new id; `saveWorld` keeps the library id; characters that no longer fit their world are kept if they fit their snapshot; snapshots are refreshed only for characters edited this session; the delete warning only when n > 0; the problems notice returns whenever the active world changes; mini buttons, Use primary, Delete danger; globe and book icons.
+- **Follow-ups:**
+  - a duplicate of the default is named "Grimwild (Default) (copy)";
+  - on desktop the default row keeps its buttons on the right while other rows wrap them under the name;
+  - importing a character file or saving a shared link from another library world is still refused;
+  - Home cards don't say which world a character is from;
+  - an edited character in a half-finished world loses answers to broken blocks on save;
+  - `SheetPage.no-world` and `Inspector.no-world` texts are unused;
+  - every library world is re-parsed on each library change (may need caching for the designer);
+  - a never-active broken world keeps its broken parts in storage (by design, for the designer).
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
