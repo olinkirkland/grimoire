@@ -15,16 +15,31 @@ const emit = defineEmits<{ dismiss: [] }>();
 </script>
 
 <style scoped lang="scss">
+// A card with a gold edge on the left: gold is for messages, never for actions (olive) or danger (red).
 .notice {
-    border: 1px solid var(--color-gold);
-    border-radius: 5px;
+    border: 1px solid var(--surface-border);
+    border-left: 0.4rem solid var(--color-gold);
+    border-radius: var(--radius);
     background-color: var(--background);
     box-shadow: var(--shadow-sm);
+
+    > i {
+        color: var(--color-gold);
+    }
+
+    p {
+        font-size: 1.4rem;
+    }
 }
 
 .notice__dismiss {
     background: none;
     border: none;
     cursor: pointer;
+    color: var(--surface-alt);
+
+    &:hover {
+        color: var(--primary-alt);
+    }
 }
 </style>

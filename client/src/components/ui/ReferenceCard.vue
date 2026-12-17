@@ -1,12 +1,8 @@
 <template>
-    <Card
-        class="card--reference relative justify-between"
-        :class="{ 'floating-reference-tip': props.floatingReferenceTip }"
-    >
-        <slot></slot>
-        <div v-if="page > 0" class="reference-tip flex items-center justify-center gap-4">
-            <i class="fas fa-book-open" :title="t('Reference.page', { page })"></i>
-            <p class="muted">{{ t('Reference.page', { page }) }}</p>
+    <Card class="card--reference">
+        <div class="reference-card__body w-full">
+            <h5 class="reference-card__ribbon">{{ label || t('Reference.guide') }}</h5>
+            <slot></slot>
         </div>
     </Card>
 </template>
@@ -15,63 +11,20 @@
 import { useI18n } from 'vue-i18n';
 import Card from './Card.vue';
 
+// A step's instructions. It always opens with a notched ribbon ("Guide", or the given label) that the
+// first line of text runs on from, so every reference card starts the same way.
+defineProps<{ label?: string }>();
 const { t } = useI18n();
-
-const props = defineProps({
-    page: {
-        type: Number,
-        default: 0
-    },
-    floatingReferenceTip: {
-        type: Boolean,
-        default: false
-    }
-});
 </script>
 
 <style lang="scss" scoped>
-.card {
-    flex-direction: row;
-    gap: 1.2rem;
+// A plain block (not flex), so the floated ribbon sits on the first line and the text wraps after it
+.reference-card__body {
+    display: block;
 }
 
-.floating-reference-tip > .reference-tip {
-    position: absolute;
-    padding: 2rem;
-    top: 0;
-    right: 0;
-}
-
-.reference-tip {
-    i {
-        font-size: 1.6rem;
-        color: var(--primary);
-        opacity: 0.2;
-    }
-
-    p {
-        display: none;
-        font-size: 1.2rem;
-    }
-}
-
-// iPad
-@media (max-width: 768px) {
-    .card {
-        flex-direction: column;
-
-        .reference-tip {
-            position: static;
-            padding: unset;
-
-            i {
-                display: none;
-            }
-
-            p {
-                display: block;
-            }
-        }
-    }
+.reference-card__ribbon {
+    float: left;
+    margin-top: 0.2rem; // centres the 2rem ribbon on the first 2.24rem line
 }
 </style>

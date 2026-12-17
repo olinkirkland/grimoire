@@ -8,6 +8,7 @@
             'btn--primary': primary,
             'btn--danger': danger,
             'btn--square': square,
+            'btn--xl': xl,
             pressed: pressed || disabled,
             'full-width': fullWidth,
             'full-width-mobile': fullWidthMobile
@@ -20,7 +21,11 @@
 </template>
 
 <script setup lang="ts">
+// The only 3D element: a darker slab under the face; pressing drops the face onto it.
+// Variants (design system): default, primary (one per view: the next step), danger (delete or discard),
+// pressed, disabled (40%), icon-only, xl (the home call to action).
 defineProps({
+    xl: Boolean,
     mini: Boolean,
     icon: Boolean,
     primary: Boolean,
@@ -38,6 +43,12 @@ button {
     position: relative;
     background-color: transparent;
     flex-shrink: 0;
+    border-radius: var(--radius);
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-alt);
+        outline-offset: 0.2rem;
+    }
 }
 
 .full-width > .btn__content {
@@ -46,7 +57,7 @@ button {
 
 .btn__content {
     height: 3.2rem;
-    border-radius: 5px;
+    border-radius: var(--radius);
     background-color: var(--background);
     border: 1px solid var(--surface-border);
     cursor: pointer;
@@ -54,15 +65,14 @@ button {
 }
 
 button.pressed > .btn__content,
-.btn__content:active,
-.btn__content:focus {
+button:active > .btn__content {
     transition: unset;
     filter: brightness(0.95);
     top: 0;
 }
 
 .btn__shadow {
-    border-radius: 5px;
+    border-radius: var(--radius);
     background-color: var(--surface-border);
 }
 
@@ -124,6 +134,17 @@ button.pressed > .btn__content,
         padding: 0.2rem;
         width: unset;
         height: unset;
+    }
+}
+
+// XL: the home page's call to action
+.btn.btn--xl > .btn__content {
+    height: 7.2rem;
+    padding: 0 6.4rem;
+    font-size: 3.2rem;
+
+    :deep(*) {
+        font-size: inherit;
     }
 }
 

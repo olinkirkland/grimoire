@@ -30,7 +30,8 @@
         "roll": "Roll"
     },
     "Reference": {
-        "page": "Page {page}"
+        "page": "Page {page}",
+        "guide": "Guide"
     },
     "Inspector": {
         "title": "JSON inspector",

@@ -2,7 +2,23 @@
     font-family: var(--body);
     font-synthesis: none; // a missing face must never fake bold or italic
     font-size: 1.6rem;
-    color: var(--on-surface);
+    color: var(--text);
+}
+
+// Each emphasis means one thing (design/design-system/design-system.md, "What each emphasis means"):
+// bold introduces a game term, italic is an example, a choice or something typed, uppercase labels a section.
+strong,
+b {
+    font-weight: bold;
+    font-size: inherit;
+    color: inherit;
+}
+
+em,
+i:not([class*='fa']) {
+    font-style: italic;
+    font-size: inherit;
+    color: inherit;
 }
 
 html,
@@ -15,6 +31,10 @@ body {
 
 .logo {
     font-family: var(--display);
+    font-weight: normal;
+    font-size: 6.4rem;
+    line-height: 1.1;
+    text-shadow: 0.2rem 0.2rem 0 var(--surface-alt);
 }
 
 h1,
@@ -25,7 +45,7 @@ h5,
 h6 {
     font-size: 1.6rem;
     font-weight: normal;
-    color: var(--on-surface);
+    color: var(--text);
 }
 
 h3 {
@@ -42,7 +62,9 @@ h4 {
     font-weight: normal;
 }
 
-h5 {
+// Ribbon badge (also used by ReferenceCard's "Guide" label)
+h5,
+.ribbon {
     position: relative;
     top: -0.2rem;
     display: inline-flex;
@@ -132,6 +154,20 @@ pre {
     opacity: 0.5;
 }
 
+// Secondary text: labels, "also known as" lines, badges
+.secondary {
+    font-size: 1.4rem;
+}
+
+// Small heading: crucible and table headers
+.small-heading {
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: var(--surface-alt);
+}
+
 .full-width {
     width: 100%;
 }
@@ -170,7 +206,7 @@ a {
     gap: 0.4rem;
     align-items: center;
     text-decoration: none;
-    color: var(--on-surface);
+    color: inherit;
     transition: all 0.2s ease-in-out;
     cursor: pointer;
     border-bottom: 0.1rem dashed currentColor;
