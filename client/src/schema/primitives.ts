@@ -1,11 +1,9 @@
 import { z } from 'zod';
 
 /** A lowercase, hyphenated id such as `weapon-mastery`. */
-export const idSchema = z
-    .string()
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-        error: 'Use lowercase letters, digits and hyphens (e.g. "weapon-mastery")'
-    });
+export const idSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    error: 'Use lowercase letters, digits and hyphens (e.g. "weapon-mastery")'
+});
 
 const PATH_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$/;
 const PATH_HINT = 'Use dot-separated ids (e.g. "talents.spellcraft.theorems")';
