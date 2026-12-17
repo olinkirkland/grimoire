@@ -15,7 +15,7 @@ export function fontPreload(): Plugin {
                 ? Object.keys(ctx.bundle)
                       .filter((name) => FILES.some((file) => name.includes(file)) && name.endsWith('.woff2'))
                       .map((name) => `${base}${name}`)
-                : FILES.map((file) => `${base}node_modules/@fontsource/arvo/files/${file}.woff2`);
+                : FILES.map((file) => `${base}src/assets/fonts/${file}.woff2`);
             return hrefs.map((href) => ({
                 tag: 'link',
                 injectTo: 'head-prepend' as const,

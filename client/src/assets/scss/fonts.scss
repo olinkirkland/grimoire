@@ -1,5 +1,5 @@
-// Self-hosted fonts (latin subset, woff2 only) from @fontsource. Family names match --display / --body.
-$arvo: '@fontsource/arvo/files/arvo-latin';
+// Self-hosted fonts (latin subset, woff2 only) from @fontsource (Arvo is hint-free, see assets/fonts/README.md). Family names match --display / --body.
+$arvo: '@/assets/fonts/arvo-latin';
 $oleo: '@fontsource/oleo-script-swash-caps/files/oleo-script-swash-caps-latin';
 
 @mixin face($family, $file, $weight, $style: normal) {
