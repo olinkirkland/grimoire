@@ -40,7 +40,7 @@ describe('world snapshot', () => {
             table.entries.map((entry) => (typeof entry === 'string' ? entry : entry.id))
         );
         expect(ids).toContain('hunter');
-        expect(ids).toContain('elves');
+        expect(ids).toContain('Curious');
     });
 
     it('keeps only step blocks the character fills', () => {

@@ -116,7 +116,19 @@
             "own-path": "{path} talents",
             "other-paths": "Talents of other paths",
             "add": "Add",
-            "remove": "Remove"
+            "remove": "Remove",
+            "show-unavailable": "Show unavailable talents",
+            "why-unavailable": "Why {talent} is unavailable",
+            "close": "Close",
+            "rule": {
+                "path": "Only for the {name} path",
+                "path-not": "Not for the {name} path",
+                "talent": "Needs {name}",
+                "talent-not": "Not with {name}",
+                "tag": "Needs {name}",
+                "tag-not": "Not for characters with {name}",
+                "breaks": "Can't be taken with {name}"
+            }
         }
     },
     "Notice": {

@@ -11,7 +11,8 @@ export const choiceConfig = z.strictObject({
     type: z.literal('choice'),
     id: idSchema.optional(),
     label: gameTextSchema.optional(),
-    source: sourceRefSchema,
+    /** One source, or several whose options are offered together (Mastered Theorem reads every theorem list). */
+    source: z.union([sourceRefSchema, z.array(sourceRefSchema).min(1)]),
     pick: z.int().min(1).default(1),
     /** Show only options whose tags include the value at this bind. */
     filterBy: bindPathSchema.optional(),
@@ -27,7 +28,10 @@ export const choiceBlock = {
     config: choiceConfig,
     refs: (config) => {
         const binds: RefSite[] = config.filterBy ? [{ key: ['filterBy'], ref: config.filterBy }] : [];
-        return { bind: config.bind, sources: [{ key: ['source'], ref: config.source }], binds };
+        const sources: RefSite[] = Array.isArray(config.source)
+            ? config.source.map((ref, i) => ({ key: ['source', i], ref }))
+            : [{ key: ['source'], ref: config.source }];
+        return { bind: config.bind, sources, binds };
     },
     value: (config, ctx) => {
         const option = optionIdSchema(resolveOptionIds(config.source, ctx), config.allowCustom);

@@ -267,7 +267,6 @@
                     "id": "crafter",
                     "label": "Crafter, Artisan, or Smith",
                     "text": "Wise in _crafting quality_, _trade contacts_, and _wear and tear_.",
-                    "tags": ["dwarves", "gnomes"],
                     "payload": {
                         "background.wises": ["crafting quality", "trade contacts", "wear and tear"]
                     }
@@ -308,7 +307,6 @@
                     "id": "hunter",
                     "label": "Hunter, Pathfinder, or Trapper",
                     "text": "Wise in _survival_, _tracks_, and _wildlife behavior_.",
-                    "tags": ["elves", "forestfolk"],
                     "payload": {
                         "background.wises": ["survival", "tracks", "wildlife behavior"]
                     }
@@ -317,7 +315,6 @@
                     "id": "mariner",
                     "label": "Mariner, Pirate, or Sailor",
                     "text": "Wise in _nautical lore_, _seafaring_, and _weather patterns_.",
-                    "tags": ["seafarers", "humans"],
                     "payload": {
                         "background.wises": ["nautical lore", "seafaring", "weather patterns"]
                     }
@@ -950,6 +947,15 @@
             "core": false,
             "page": 66,
             "text": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
+            "tags": ["spellcaster"],
+            "prerequisites": [
+                {
+                    "kind": "tag",
+                    "tag": "spellcaster",
+                    "not": true,
+                    "message": "Not for spellcasters: you already cast spells."
+                }
+            ],
             "trackers": [
                 {
                     "type": "tracker",
@@ -1102,6 +1108,7 @@
             "page": 87,
             "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible (below). Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.\nYou can learn new theorems from studying and experimenting with scrolls, consuming them.",
             "growth": "At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.",
+            "tags": ["spellcaster"],
             "trackers": [
                 {
                     "type": "tracker",
@@ -1232,6 +1239,12 @@
             "core": false,
             "page": 88,
             "text": "Each session, you have a **2d Components** resource pool to help focus your magic. When you get a messy or grim on spellcasting, you can roll the pool to increase a die result by 1 (3→4). Describe what reagent helped.",
+            "prerequisites": [
+                {
+                    "kind": "tag",
+                    "tag": "spellcaster"
+                }
+            ],
             "trackers": [
                 {
                     "type": "tracker",
@@ -1272,6 +1285,12 @@
             "core": false,
             "page": 88,
             "text": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra potent spell casting of it per session. Your name becomes linked to it, and it begins to spread in popularity throughout wizardry—track it with campaign pools.",
+            "prerequisites": [
+                {
+                    "kind": "tag",
+                    "tag": "spellcaster"
+                }
+            ],
             "trackers": [
                 {
                     "type": "tracker",
@@ -1284,7 +1303,7 @@
                 {
                     "type": "choice",
                     "label": "Mastered theorem",
-                    "source": "talents.spellcraft.theorems",
+                    "source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"],
                     "pick": 1,
                     "bind": "talents.mastered-theorem.theorem"
                 }
@@ -1297,6 +1316,12 @@
             "core": false,
             "page": 88,
             "text": "Choose the arcane school of your focus. All of your spell theorems now have it plus another school. When casting, choose which school to use. When you get a critical with this arcane school, take **spark**.",
+            "prerequisites": [
+                {
+                    "kind": "tag",
+                    "tag": "spellcaster"
+                }
+            ],
             "blocks": [
                 {
                     "type": "choice",
@@ -1317,14 +1342,6 @@
                     "type": "text",
                     "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively.",
                     "page": 51
-                },
-                {
-                    "type": "choice",
-                    "label": "Folk",
-                    "source": "tables.heritage-folk",
-                    "pick": 1,
-                    "allowCustom": true,
-                    "bind": "heritage.folk"
                 },
                 {
                     "type": "crucible",
@@ -1370,7 +1387,6 @@
                     "label": "Background",
                     "source": "tables.backgrounds",
                     "pick": 1,
-                    "filterBy": "heritage.folk",
                     "allowCustom": true,
                     "bind": "background"
                 },
@@ -1494,12 +1510,8 @@
                     "type": "talent-picker",
                     "label": "Talents",
                     "pathFrom": "path",
-                    "picks": [
-                        {
-                            "count": 1,
-                            "scopes": ["own-path", "other-paths"]
-                        }
-                    ],
+                    "mode": "open-with-prerequisites",
+                    "picks": 1,
                     "bind": "talents.chosen"
                 }
             ]

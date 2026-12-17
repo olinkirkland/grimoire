@@ -29,13 +29,13 @@ describe('characterSummary', () => {
         });
     });
 
-    it('falls back to the folk label, then to nothing, and fills wises from the background', () => {
+    it('leaves out a missing heritage and fills wises from the background', () => {
         const summary = characterSummary(
-            character({ 'heritage.folk': 'elves', 'background.wises': ['survival', ' ', 'tracks'] }),
+            character({ 'background.wises': ['survival', ' ', 'tracks'] }),
             world(),
             'Unnamed'
         );
-        expect(summary.subtitle).toBe('Elves');
+        expect(summary.subtitle).toBe('');
         expect(summary.wises).toEqual(['survival', 'tracks']);
         expect(summary.badge).toBe('');
     });
@@ -46,7 +46,7 @@ describe('characterSummary', () => {
     });
 
     it('shows a custom answer as typed', () => {
-        const summary = characterSummary(character({ 'heritage.folk': 'Skyborn', path: 'fighter' }), world(), 'x');
+        const summary = characterSummary(character({ 'heritage.name': 'Skyborn', path: 'fighter' }), world(), 'x');
         expect(summary.subtitle).toBe('Skyborn • Fighter');
         expect(summary.badge).toBe('I • Fighter');
     });

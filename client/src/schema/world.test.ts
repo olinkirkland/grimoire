@@ -26,7 +26,7 @@ describe('parseWorld', () => {
         expect(errorsOf(parseWorld(testWorld))).toEqual([]);
     });
 
-    it('uses every block type, source, filterBy and growth boxes', () => {
+    it('uses every block type, several sources, talent prerequisites and growth boxes', () => {
         const json = JSON.stringify(testWorld);
         for (const type of [
             'text',
@@ -40,8 +40,8 @@ describe('parseWorld', () => {
             'tracker'
         ])
             expect(json).toContain(`"type":"${type}"`);
-        expect(json).toContain('"source":"talents.spellcraft.theorems"');
-        expect(json).toContain('"filterBy"');
+        expect(json).toContain('"source":["talents.spellcraft.theorems","talents.arcane-training.theorems"]');
+        for (const key of ['tags', 'prerequisites', 'mode']) expect(json).toContain(`"${key}":`);
         expect(json).toMatch(/"growth":\d/);
     });
 
@@ -88,7 +88,15 @@ describe('parseWorld', () => {
         expectError(missingTable, `steps[${b}].blocks[1].source`);
     });
 
-    it('rejects a filterBy that is not a bind', () => {
+    it('accepts a filterBy that is a bind, and rejects one that is not', () => {
+        // The test world filters nothing, so this fixture adds a filter to its backgrounds.
+        const ok = world();
+        const ob = stepIndex(ok, 'background');
+        const filtered = ok.steps[ob].blocks[1];
+        if (filtered.type !== 'choice') throw new Error('fixture changed');
+        filtered.filterBy = 'heritage.name';
+        expect(errorsOf(parseWorld(ok))).toEqual([]);
+
         const w = world();
         const b = stepIndex(w, 'background');
         const choice = w.steps[b].blocks[1];
@@ -99,10 +107,10 @@ describe('parseWorld', () => {
 
     it('rejects a crucible table that does not exist', () => {
         const w = world();
-        const crucible = w.steps[0].blocks[2];
+        const crucible = w.steps[0].blocks[1];
         if (crucible.type !== 'crucible') throw new Error('fixture changed');
         crucible.tables[1] = 'tables.nowhere';
-        expectError(w, 'steps[0].blocks[2].tables[1]', /not an existing table/);
+        expectError(w, 'steps[0].blocks[1].tables[1]', /not an existing table/);
     });
 
     it("rejects a talent whose path doesn't exist", () => {

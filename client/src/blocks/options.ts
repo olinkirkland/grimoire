@@ -3,11 +3,20 @@ import { entryId } from '@/schema/table';
 import { z } from 'zod';
 import type { ValueContext } from './block-type';
 
+/** A block's `source` as a list: one source or several. */
+export function sourceList(source: string | readonly string[]): string[] {
+    return typeof source === 'string' ? [source] : [...source];
+}
+
 /**
- * The option ids a `source` offers, or `null` when they can't be known yet
+ * The option ids a `source` (or several, offered together) offers, or `null` when they can't be known yet
  * (a bind source the character hasn't filled in).
  */
-export function resolveOptionIds(source: string, ctx: ValueContext): string[] | null {
+export function resolveOptionIds(source: string | readonly string[], ctx: ValueContext): string[] | null {
+    if (typeof source !== 'string') {
+        const lists = source.map((one) => resolveOptionIds(one, ctx)).filter((ids) => ids !== null);
+        return lists.length ? [...new Set(lists.flat())] : null;
+    }
     if (source.startsWith(TABLE_PREFIX)) {
         const table = ctx.world.tables[source.slice(TABLE_PREFIX.length)];
         return table ? table.entries.map(entryId) : [];

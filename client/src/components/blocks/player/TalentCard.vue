@@ -1,5 +1,5 @@
 <template>
-    <Card class="talent-card" :class="{ 'talent-card--chosen': chosen }">
+    <Card class="talent-card" :class="{ 'talent-card--chosen': chosen, 'talent-card--unavailable': unavailable }">
         <header class="flex items-start justify-between gap-4 w-full">
             <div class="flex flex-col">
                 <strong class="talent-card__name">{{ talent.name }}</strong>
@@ -27,7 +27,8 @@ import type { Talent } from '@/schema/world';
 import { useI18n } from 'vue-i18n';
 import TrackerView from './TrackerView.vue';
 
-defineProps<{ talent: Talent; pathName: string; chosen?: boolean }>();
+/** `unavailable`: its prerequisites aren't met, so its name and source are dimmed. */
+defineProps<{ talent: Talent; pathName: string; chosen?: boolean; unavailable?: boolean }>();
 const { t } = useI18n();
 </script>
 
@@ -41,6 +42,11 @@ const { t } = useI18n();
 .talent-card__growth,
 .talent-card__growth * {
     font-size: 1.3rem;
+}
+
+.talent-card--unavailable .talent-card__name,
+.talent-card--unavailable .talent-card__meta {
+    opacity: 0.4;
 }
 
 .talent-card--chosen {

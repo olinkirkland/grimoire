@@ -7,7 +7,6 @@ export function sampleCharacter() {
         worldSnapshot: {},
         fields: {
             'identity.name': 'Ilsa',
-            'heritage.folk': 'elves',
             'heritage.name': 'Elves of the Misty Isles',
             'heritage.wises': ['cartography', 'local spirits', 'lost relics'],
             background: 'hunter',

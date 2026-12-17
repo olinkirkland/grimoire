@@ -16,10 +16,26 @@ export const pathSchema = z.strictObject({
     /** Other names for the path, e.g. "Blademaster, Warrior, Sergeant". */
     also: gameTextSchema.optional(),
     description: gameTextSchema,
-    page: pageSchema.optional()
+    page: pageSchema.optional(),
+    /** What following this path gives, e.g. `spellcaster`; `tag` prerequisites read it. */
+    tags: z.array(idSchema).optional()
 });
 
 export const trackerSchema = trackerConfig;
+
+const ruleFields = {
+    /** Turns the rule around: the character must not follow this path, hold this talent or have this tag. */
+    not: z.boolean().optional(),
+    /** Game text shown instead of the generated message ("Needs Spellcraft"). */
+    message: gameTextSchema.optional()
+};
+
+/** One talent prerequisite: a path the character follows, a talent they hold, or a tag they have. */
+export const prerequisiteSchema = z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('path'), path: idSchema, ...ruleFields }),
+    z.strictObject({ kind: z.literal('talent'), talent: idSchema, ...ruleFields }),
+    z.strictObject({ kind: z.literal('tag'), tag: idSchema, ...ruleFields })
+]);
 
 export const talentSchema = z.strictObject({
     id: idSchema,
@@ -29,6 +45,10 @@ export const talentSchema = z.strictObject({
     page: pageSchema.optional(),
     text: gameTextSchema,
     growth: gameTextSchema.nullable().optional(),
+    /** What holding this talent gives, e.g. `spellcaster`; `tag` prerequisites read it. */
+    tags: z.array(idSchema).optional(),
+    /** Rules that must all hold for the talent to be picked. None means always available. */
+    prerequisites: z.array(prerequisiteSchema).optional(),
     trackers: z.array(trackerSchema).optional(),
     /** A talent with blocks gets its own page right after the step holding the talent picker. */
     blocks: z.array(blockSchema).optional()
@@ -50,4 +70,5 @@ export type Step = z.infer<typeof stepSchema>;
 export type Path = z.infer<typeof pathSchema>;
 export type Tracker = z.infer<typeof trackerSchema>;
 export type Talent = z.infer<typeof talentSchema>;
+export type Prerequisite = z.infer<typeof prerequisiteSchema>;
 export type World = z.infer<typeof worldSchema>;

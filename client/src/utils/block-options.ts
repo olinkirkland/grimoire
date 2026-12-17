@@ -1,5 +1,6 @@
 import type { PayloadValue } from '@/schema/primitives';
 import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
+import { sourceList } from '@/blocks/options';
 import { entryId, entryLabel, type TableEntry } from '@/schema/table';
 import type { World } from '@/schema/world';
 
@@ -19,8 +20,21 @@ function fromEntry(entry: TableEntry): BlockOption {
     return { id: entry.id, label: entry.label, text: entry.text, tags: entry.tags, payload: entry.payload };
 }
 
-/** The options at `source`: a world table, the world's paths, or the strings another block wrote. */
-export function sourceOptions(source: string, world: World, fields: Readonly<Record<string, unknown>>): BlockOption[] {
+/**
+ * The options at `source`: a world table, the world's paths, or the strings another block wrote.
+ * Several sources are offered together, without repeats.
+ */
+export function sourceOptions(
+    source: string | readonly string[],
+    world: World,
+    fields: Readonly<Record<string, unknown>>
+): BlockOption[] {
+    if (typeof source !== 'string') {
+        const seen = new Set<string>();
+        return sourceList(source)
+            .flatMap((one) => sourceOptions(one, world, fields))
+            .filter((option) => !seen.has(option.id) && Boolean(seen.add(option.id)));
+    }
     if (source.startsWith(TABLE_PREFIX)) {
         return (world.tables[source.slice(TABLE_PREFIX.length)]?.entries ?? []).map(fromEntry);
     }
