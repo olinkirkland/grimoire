@@ -93,7 +93,7 @@ Checked only through component tests; never opened in a browser or print preview
 
 - [ ] Stale `familiar`/`herbalism` entries in saves that are already v3 are kept. Only local data is affected (gh-pages was last deployed Nov 2025, before schema v3).
 - [ ] `npx prettier --check src test` flags `client/test/fixtures/bard.json` and `fresh.json` (the required `src` check passes).
-- [ ] 30+ leftover worktrees under `.claude/worktrees/` could be cleaned up.
+- [ ] One old worktree is left, `.claude/worktrees/ce-paths-1-5d5bbb` (branch `feat/ce-paths-1`, merged into `main`). It holds only an untracked `.claude/launch.json`, so it wasn't removed.
 - [ ] Legacy `TheSheetPage.test.ts` is flaky under load: the `print` spy call count varies. This predates #57.
 - [ ] `legacy/client/scripts/deploy-staging.mjs` runs `git subtree split --prefix=dist`, but subtree paths are relative to the repo root, so staging deploys were probably already broken before #57.
 - [ ] `--on-surface` is used in `styles.scss` but never defined, in both clients.
