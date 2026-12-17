@@ -1,9 +1,13 @@
 # Ideas
 
 - Restyle the Character Editor: Consider how the legacy app was laid out. I want some things carried over:
-  - Patterned background
-  - top horizontal row for navigating steps
-  
+    - Colors, weights, capitalization, and other typography have clear purpose behind the system in the legacy app, and I want you to create a standalone HTML document illustrating the design system of the legacy app. Then, create a .md file alongside it. Both in design/design-system. Apply that design system. Ask me clarifying questions, this should be a back-and-forth of maybe 3 or 4 rounds of edits to get the design system looking right in the HTML document. I will refer to the HTML document and you will update it, then update the .md as well to reflect the HTML file.
+    - Patterned background
+    - top horizontal row for navigating steps
+    - Path cards should appear the same way they did in the legacy app
+    - Talents and Core talents should use the diamond unicode icons I picked in legacy to identify them
+    - Personality and Look should appear identical to the legacy app. I don't like the formatting differences that occurred as a result of you recreating it.
+    
 - Bold font issue: Bold font appears larger than the rest of the font at certain zoom levels. Why is this? Don't implement a fix, but investigate.
 
 - Worlds: being rebuilt on the `grimoire-worlds` branch (modular, data-driven); the earlier plan #46–#56 is on hold below. Not yet covered: **custom talent building blocks** (Identity, trackers such as checkboxes/diminishing pools/counters, rule-hook badges, advancement checkboxes) so users can create or clone/edit talents inside a World; more presets (Low-Fantasy Hearth, Grimdark Renaissance, Blighted Realm, Woodland Critters)
