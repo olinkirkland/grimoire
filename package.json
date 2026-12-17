@@ -1,17 +1,17 @@
 {
     "name": "grimoire",
     "private": true,
-    "description": "Launcher scripts only; client/, legacy/client/ and server/ are separate npm packages (not a workspace).",
+    "description": "Launcher scripts only; client/, legacy/client/ and legacy/server/ are separate npm packages (not a workspace).",
     "scripts": {
-        "postinstall": "npm --prefix client install && npm --prefix legacy/client install && npm --prefix server install",
-        "dev": "node scripts/db-up.mjs && concurrently -n client,server -c cyan,magenta \"npm --prefix client run dev\" \"npm --prefix server run dev\"",
-        "dev:legacy": "node scripts/db-up.mjs && concurrently -n legacy,server -c yellow,magenta \"npm --prefix legacy/client run dev\" \"npm --prefix server run dev\"",
+        "postinstall": "npm --prefix client install && npm --prefix legacy/client install && npm --prefix legacy/server install",
+        "dev": "npm --prefix client run dev",
+        "dev:legacy": "node legacy/scripts/db-up.mjs && concurrently -n legacy,server -c yellow,magenta \"npm --prefix legacy/client run dev\" \"npm --prefix legacy/server run dev\"",
         "test": "npm --prefix client test",
         "test:legacy": "npm --prefix legacy/client test",
-        "build": "npm --prefix client run build && npm --prefix server run build",
-        "build:legacy": "npm --prefix legacy/client run build",
-        "db:up": "docker compose up -d --wait",
-        "db:down": "docker compose down"
+        "build": "npm --prefix client run build",
+        "build:legacy": "npm --prefix legacy/client run build && npm --prefix legacy/server run build",
+        "db:up": "docker compose -f legacy/docker-compose.yml up -d --wait",
+        "db:down": "docker compose -f legacy/docker-compose.yml down"
     },
     "devDependencies": {
         "concurrently": "^10.1.0"

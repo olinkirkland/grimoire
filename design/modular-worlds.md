@@ -12,7 +12,7 @@ We start with a **thin end-to-end slice**: one test world with the Fighter and W
 
 | #   | Question                                    | Decision                                                                                                                                                             |
 | --- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server stays as is.     |
+| 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server also moved to `legacy/server/` (2026-12-17); the new app has no server for now.     |
 | 2   | Where does game text live?                  | **Confirmed (2026-12-16):** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                             |
 | 3   | Are `bind`, `source` and `filterBy` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                            |
 | 4   | Slice scope                                 | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                      |
@@ -222,7 +222,7 @@ Themes (`_prompts/builder-theme.md`) come later.
 3. **JSON inspector overlay** (S): the tilde overlay above. It's small and helps every later task, so it goes early.
 4. **Player renderer + creation flow** (L): step renderer, block player views for the catalogue (minus later ones), `bind`/`source`/`filterBy`, talent pages, and a character store with a new localStorage key.
 5. **Sheet renderer** (M): frame + regions, block sheet views, trackers, print. Can run beside 4 once 2 is merged.
-6. **Save / export / share** (M): JSON export and import, a share link via the existing server, and the character snapshot.
+6. **Save / export / share** (M): JSON export and import, a share link that carries the character in the URL; no shortener for now, and the character snapshot.
 7. **Designer shell** (L): three panes, Edit/Test, step rail (add, reorder, rename, remove), save and export the world.
 8. **Designer block forms** (L): designer forms for every block type, the block palette, and Paths & Talents editing.
 

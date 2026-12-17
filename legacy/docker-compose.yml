@@ -1,4 +1,5 @@
 # Local development database only. Credentials are fixed and not for production.
+name: grimoire
 services:
     db:
         image: postgres:17
