@@ -90,6 +90,17 @@ Checked only through component tests; never opened in a browser or print preview
 - Emblem is a monogram; cards are 24rem wide; the last page is pulled back so it is full; no swipe paging.
 - The old single draft (`grimoire-worlds.draft-character`) moves into the list once; if a list already exists, a leftover draft is discarded.
 
+### Save / export / share (#62)
+
+- Snapshot shape: world id, name and version; steps with only the blocks the character fills or the sheet prints; the full talents taken; the paths and table entries its answers name; the world's sheet layout. Text blocks are left out. Documented in the design doc's character section.
+- A character of another world is read through its snapshot: viewable from a share link, but Import and Save refuse it, because the saved list keeps only live-world characters.
+- The snapshot world is checked with zod only, not `parseWorld`'s cross-references (a partial world would fail them).
+- Finish still leads to the Done page, which gets an "Open Sheet" button once the character is saved; it doesn't jump straight to the sheet.
+- If the clipboard write fails, a read-only field shows the link to copy by hand.
+- Export file name comes from `identity.name` (`SUMMARY_BINDS.name`), else `character.grimoire.json`.
+- Errors show in the existing `Notice`; details also go to `console.warn`.
+- Share links are about 2.9k characters (Wizard 2,905, Fighter 2,840); about 670 of that is the character, the rest the snapshot.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -102,6 +113,11 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
+- Share links could shrink by trimming talent text and step labels from the snapshot (#62).
+- When a world changes, the snapshot could rescue saved characters that fail the live world instead of dropping them (#62).
+- The sheet's Edit button shows only on saved sheets, not shared ones (#62).
+- `SheetText` now only wraps `RichText` and could be inlined (#62).
+- Decoding a share link has no size cap on the decompressed JSON (#62).
 - Several worlds: characters from another world fail the check against the current world and are deleted on load; skip them by `worldId` instead (#66).
 - The character schema has no timestamps, so the home deck can't sort by "last edited" (#66).
 - A world could name its own card summary fields instead of the guesses in `SUMMARY_BINDS` (#66).
