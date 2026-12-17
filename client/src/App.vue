@@ -11,6 +11,7 @@ import JsonInspector from '@/components/JsonInspector.vue';
 
 <style lang="scss">
 @use '@/assets/scss/reset.scss';
+@use '@/assets/scss/fonts.scss';
 @use '@/assets/scss/variables.scss';
 @use '@/assets/scss/styles.scss';
 

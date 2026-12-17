@@ -1,5 +1,6 @@
 * {
     font-family: var(--body);
+    font-synthesis: none; // a missing face must never fake bold or italic
     font-size: 1.6rem;
     color: var(--on-surface);
 }
