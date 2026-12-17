@@ -3,6 +3,18 @@
         "name": "Grimoire",
         "tagline": "A Character Keeper for Grimwild"
     },
+    "HomeDeck": {
+        "label": "Your characters",
+        "open-sheet": "Open Sheet",
+        "wises": "Wises:",
+        "new-title": "New Character",
+        "invitation": "Inscribe a new adventurer",
+        "invitation-world": "Inscribe a new adventurer in {world}",
+        "create": "Create Character",
+        "previous": "Previous characters",
+        "next": "More characters",
+        "page": "Page {page} of {count}"
+    },
     "Crucible": {
         "choose": "Choose",
         "copy": "Copy",
