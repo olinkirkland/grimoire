@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #65 -->
+<!-- Next available ID: #66 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -9,11 +9,12 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `main`) and are reviewed into it. Thin slice: Fighter + Wizard, no Arcs/Bonds/Review step.
 
 - [x] #57 **Legacy move + fresh client shell** (M) — move `client/` to `legacy/client/` (still builds); scaffold a new `client/` (Vite, Vue, Pinia, router, Tailwind, Prettier, Vitest), copy reusable `ui/` pieces, empty Home page; update root scripts, `AGENTS.md` paths and verify commands. _Runs first, alone._
+- [~] #65 _(in progress: `feat/65-legacy-server`)_ **Move the server to legacy** (S) — `server/` → `legacy/server/` with the local-Postgres compose file and `db-up` script; root scripts, `AGENTS.md` and the design doc updated. The new app has no server for now. _Alongside #58._
 - [ ] #58 **World schema + validator + block registry** (M) — types and validators for World, Step, Block, Talent, Sheet, Character; registry interface (config, player view, designer form, sheet view); `test-world.json` with Fighter and Wizard. _After #57._
 - [ ] #59 **JSON inspector overlay** (S) — `~` toggles a full-screen read-only tree of world / character / current step (expand/collapse, search, copy path); ignored in text inputs; Esc closes. _After #58._
 - [ ] #60 **Player renderer + creation flow** (L) — step renderer, block player views, `bind`/`source`/`filterBy`, talent pages, character store (new localStorage key). _After #59; alongside #61._
 - [ ] #61 **Sheet renderer** (M) — frame + regions, block sheet views, trackers, print. _After #59; alongside #60._
-- [ ] #62 **Save / export / share** (M) — JSON export/import, share link via the existing server, character snapshot. _After #60 and #61._
+- [ ] #62 **Save / export / share** (M) — local saving, JSON export/import, character snapshot; a share link carries the character in the URL itself. No shortener or server in the new app for now. _After #60 and #61._
 - [ ] #63 **Designer shell** (L) — three panes, Edit/Test, step rail (add/reorder/rename/remove), save/export world. _After #62._
 - [ ] #64 **Designer block forms** (L) — designer form per block type, block palette, Paths & Talents editing. _After #63._
 
