@@ -218,6 +218,18 @@
                 border-radius: 0 var(--radius) var(--radius) 0;
                 font-size: 1.4rem;
             }
+            .decision {
+                border-left: 0.4rem solid var(--primary);
+                background: var(--primary-light);
+                padding: 1rem 1.2rem;
+                border-radius: 0 var(--radius) var(--radius) 0;
+                font-size: 1.4rem;
+            }
+            .decision::before {
+                content: 'Decided: ';
+                font-weight: bold;
+                color: var(--primary-alt);
+            }
             .question::before {
                 content: 'Open question: ';
                 font-weight: bold;
@@ -624,6 +636,75 @@
                 min-width: 2.4rem;
             }
 
+            /* Talents */
+            .talents-added {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
+                gap: 1rem;
+                width: 100%;
+            }
+            .talent-chosen {
+                background-color: var(--primary-light);
+                box-shadow: var(--shadow-sm);
+                padding: 1.2rem 1.6rem;
+                gap: 0.2rem;
+            }
+            .talent-chosen h3,
+            .talent-chosen .fa-info-circle {
+                color: var(--primary-alt);
+            }
+            .talent-chosen .source {
+                color: var(--primary);
+            }
+            .talent-head {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                width: 100%;
+            }
+            .talent-head h3 {
+                flex: 1;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .source {
+                font-style: italic;
+                font-size: 1.4rem;
+                color: var(--surface-alt);
+            }
+            .talent-list {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .talent-list li {
+                padding: 0.8rem 1.2rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+            .talent-list li:nth-child(odd) {
+                background-color: var(--overlay);
+            }
+            .talent-list li.unavailable .talent-head h3,
+            .talent-list li.unavailable .source {
+                opacity: 0.4;
+            }
+            .reason {
+                font-size: 1.4rem;
+                font-style: italic;
+                color: var(--surface-alt);
+            }
+            .new-tag {
+                font-size: 1rem;
+                font-weight: bold;
+                letter-spacing: 0.1rem;
+                text-transform: uppercase;
+                color: var(--color-gold);
+            }
+
             /* Rich text lists */
             .rich ul {
                 display: flex;
@@ -647,7 +728,7 @@
         <main class="doc">
             <header class="doc-header">
                 <h1 class="logo">Grimoire</h1>
-                <p>Design system, taken from the legacy app. <span class="muted">Draft, round 1.</span></p>
+                <p>Design system, taken from the legacy app. <span class="muted">Draft, round 2.</span></p>
             </header>
 
             <!-- ============ Principles ============ -->
@@ -767,9 +848,9 @@
                     <span class="badge" style="color: var(--color-bone)">bone · monsters</span>
                     <span class="badge" style="color: var(--color-tapestry)">tapestry · story kits</span>
                 </div>
-                <p class="question">
-                    Legacy styles text with <code>--on-surface</code>, which is never defined, so text falls back to
-                    black. Should body text stay pure black, or become a dark warm brown to match the paper?
+                <p class="decision">
+                    Body text stays pure black (<code>#000</code>). The undefined <code>--on-surface</code> is replaced
+                    by <code>--text</code>.
                 </p>
             </section>
 
@@ -857,9 +938,9 @@
                         <span class="spec">text-transform: uppercase</span>
                     </div>
                 </div>
-                <p class="question">
-                    Names of things (paths, talents, steps) are in Title Case; trait and desire options are lowercase in
-                    one legacy table and Title Case in another. Pick one for options: lowercase or Title Case?
+                <p class="decision">
+                    Options (traits, desires, crucible entries) are lowercase, like words in a sentence. Names of things
+                    (paths, talents, steps) are Title Case.
                 </p>
             </section>
 
@@ -1172,6 +1253,96 @@
             </section>
 
             <section class="doc-section">
+                <h2>Talents</h2>
+                <p class="why">
+                    Chosen talents sit on top as olive cards; the full list below is a zebra list with one Add button
+                    per row. The talent's path is an italic source line, like a citation.
+                </p>
+                <div class="card" style="box-shadow: var(--shadow-sm); background: none">
+                    <div class="talents-added">
+                        <div class="card talent-chosen">
+                            <div class="talent-head">
+                                <i class="fas fa-info-circle"></i>
+                                <h3>◈ Spellcraft</h3>
+                            </div>
+                            <span class="source">Wizard · core talent</span>
+                        </div>
+                        <div class="card talent-chosen">
+                            <div class="talent-head">
+                                <i class="fas fa-info-circle"></i>
+                                <h3>⬦ Mastered Theorem</h3>
+                                <button class="btn btn--primary">
+                                    <div class="btn__shadow"></div>
+                                    <div class="btn__content"><i class="fas fa-trash"></i><span>Remove</span></div>
+                                </button>
+                            </div>
+                            <span class="source">Wizard</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="row" style="width: 100%">
+                        <div class="input-group" style="flex: 1">
+                            <div class="prepend"><i class="fas fa-search"></i></div>
+                            <input placeholder="Search talents" />
+                        </div>
+                    </div>
+                    <div class="card" style="padding: 0">
+                        <ul class="talent-list">
+                            <li>
+                                <div class="talent-head">
+                                    <h3>⬦ Specialty School</h3>
+                                    <button class="btn">
+                                        <div class="btn__shadow"></div>
+                                        <div class="btn__content"><i class="fas fa-plus"></i><span>Add</span></div>
+                                    </button>
+                                </div>
+                                <span class="source">Wizard</span>
+                            </li>
+                            <li>
+                                <div class="talent-head">
+                                    <h3>⬦ Mastered Theorem</h3>
+                                    <button class="btn btn--disabled">
+                                        <div class="btn__shadow"></div>
+                                        <div class="btn__content"><i class="fas fa-check"></i><span>Added</span></div>
+                                    </button>
+                                </div>
+                                <span class="source">Wizard</span>
+                            </li>
+                            <li class="unavailable">
+                                <div class="talent-head">
+                                    <h3>⬦ Arcane Training</h3>
+                                    <button class="btn btn--disabled">
+                                        <div class="btn__shadow"></div>
+                                        <div class="btn__content"><i class="fas fa-lock"></i><span>Add</span></div>
+                                    </button>
+                                </div>
+                                <span class="source">Fighter</span>
+                                <span class="reason"
+                                    ><span class="new-tag">New</span> Not for spellcasters: you already cast
+                                    spells.</span
+                                >
+                            </li>
+                            <li>
+                                <div class="talent-head">
+                                    <h3>⬦ Bulwark</h3>
+                                    <button class="btn">
+                                        <div class="btn__shadow"></div>
+                                        <div class="btn__content"><i class="fas fa-plus"></i><span>Add</span></div>
+                                    </button>
+                                </div>
+                                <span class="source">Fighter</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <span class="spec"
+                        >Unavailable row (new, not in legacy): name and source at 40%, a lock on the disabled button,
+                        and the reason as a muted italic line under it.</span
+                    >
+                </div>
+            </section>
+
+            <section class="doc-section">
                 <h2>Icons and symbols</h2>
                 <p class="why">
                     Unicode diamonds are game symbols and come from the rulebook; Font Awesome 5 icons are app controls.
@@ -1204,10 +1375,7 @@
                     ><i class="fas fa-book-open"></i><i class="fas fa-trash"></i
                     ><span class="spec">Font Awesome 5.15 solid, 12px by default</span>
                 </div>
-                <p class="question">
-                    The diamonds render in Arvo where it has them and fall back to a system font otherwise, so they can
-                    look slightly different across devices. Keep them as text, or draw them as small SVGs?
-                </p>
+                <p class="decision">Diamonds stay as text characters, so they copy cleanly and scale with the text.</p>
             </section>
         </main>
     </body>

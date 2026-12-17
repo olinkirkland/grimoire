@@ -2,7 +2,7 @@
 
 Taken from the legacy app (`legacy/client/src/assets/scss/` and its `components/`). The HTML file next to this one
 (`design-system.html`) is the reference: open it in a browser. This file says the same thing in words and is updated
-after the HTML. Status: **draft, round 1**.
+after the HTML. Status: **draft, round 2**.
 
 ## Principles
 
@@ -89,6 +89,10 @@ Caps) is the brand and appears once per screen at most. The root size is 10px (`
 - **Crucible card**: uppercase small-heading header on an `overlay` strip; the rolled value in `primary-alt`, centered;
   Roll, pick-from-table and copy buttons.
 - **Table card**: centered `surface-alt` title over a dashed rule; zebra rows on `overlay`.
+- **Talents**: chosen talents sit on top as `primary-light` cards with a shadow (info icon, name with ◈ or ⬦, Remove
+  button, the path as an italic source line). Below, a search field and a zebra list: name, italic source line, and an
+  Add button that turns into a disabled "Added" once chosen. **New, not in legacy:** a talent the rules don't allow
+  shows its name and source at 40%, a lock on the disabled button, and the reason as a muted italic line under it.
 
 ## Icons and symbols
 
@@ -97,8 +101,8 @@ Unicode diamonds are game symbols from the rulebook; Font Awesome 5 icons are ap
 - ◈ core talent · ⬦ talent · ⬥ bullet in rule text lists.
 - Font Awesome 5.15 solid, 12px by default.
 
-## Open questions (round 1)
+## Decisions
 
-- Body text: pure black, or a dark warm brown? (Legacy uses an undefined `--on-surface`, so it falls back to black.)
-- Option casing: lowercase or Title Case for trait and desire options?
-- Diamonds: keep them as text (font fallback varies by device) or draw them as SVGs?
+- Body text stays pure black (`#000`); the undefined `--on-surface` is replaced by `--text`.
+- Options (traits, desires, crucible entries) are lowercase; names of things (paths, talents, steps) are Title Case.
+- The ◈ ⬦ ⬥ diamonds stay as text characters.
