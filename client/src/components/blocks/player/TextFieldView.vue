@@ -1,0 +1,19 @@
+<template>
+    <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
+        <span>{{ block.label }}</span>
+    </InputGroup>
+</template>
+
+<script setup lang="ts">
+import type { TextFieldBlock } from '@/blocks/text-field';
+import InputGroup from '@/components/ui/InputGroup.vue';
+import { useCharacterFields, useStringField } from './use-field';
+
+const props = defineProps<{ block: TextFieldBlock }>();
+const { write } = useCharacterFields();
+const value = useStringField(() => props.block.bind);
+
+function onInput(text: string) {
+    write(props.block.bind, text);
+}
+</script>
