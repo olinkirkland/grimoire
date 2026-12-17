@@ -236,3 +236,13 @@ Follow-ups:
   - consider `text-align: center` on multi-line character names;
   - decide whether TableCard titles should keep the full title style;
   - npm warned about install scripts of existing packages (not new).
+
+### Home page update (#77)
+
+- **Browser check (built app, desktop and 375px):** empty home shows the big centred New Character button; with a character, New Character and Load Character (folder icon) sit under the card. Clicking anywhere on the card resumed at Personality (the last step). The card's open button fills the card, has a 2px focus ring, and contains no other button; the trash button opens the Keep/Delete confirm and hides the open button meanwhile. No overflow at 375px, no console errors. Not checked: paging with many cards, Load Character with a real file.
+- **Guesses:** "the path line" = the heritage • path subtitle, so heritage no longer shows on the card; New Character is primary in both states (extra-large only when empty); Load Character stays on the empty home; a loaded file still opens its sheet, not the editor; card button labelled "Open {name}"; the monogram circle is on the shared `.monogram` style.
+- **Follow-ups:**
+  - on an empty desktop home, Load Character sits at the bottom of the page, far from the big button;
+  - card text can't be selected (the open button covers it);
+  - an unnamed character with no path shows only a monogram and "Unnamed", so the card is mostly empty;
+  - test-world step ids are hardcoded in the home page tests.
