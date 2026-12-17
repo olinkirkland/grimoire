@@ -1,10 +1,13 @@
 <template>
     <div class="app-layout relative overflow-hidden flex flex-col">
         <router-view />
+        <JsonInspector />
     </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import JsonInspector from '@/components/JsonInspector.vue';
+</script>
 
 <style lang="scss">
 @use '@/assets/scss/reset.scss';

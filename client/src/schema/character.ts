@@ -1,0 +1,49 @@
+import { getBlockType } from '@/blocks/registry';
+import { formatJsonPath } from '@/utils/json-path';
+import { z } from 'zod';
+import { zodErrors, type ParseResult, type ValidationError } from './result';
+import { indexBinds } from './world-index';
+import type { World } from './world';
+
+/** Any value a block can bind. */
+export type FieldValue =
+    string | number | boolean | string[] | Record<string, number | undefined> | { plus: string[]; minus: string[] };
+
+export const characterSchema = z.strictObject({
+    schemaVersion: z.literal(1),
+    id: z.string().min(1),
+    worldId: z.string().min(1),
+    /** The definitions this character uses. Its exact shape is decided with save/share (#62). */
+    worldSnapshot: z.record(z.string(), z.unknown()),
+    /** Answers keyed by bind path, e.g. `heritage.name`. */
+    fields: z.record(z.string(), z.unknown())
+});
+
+export type Character = Omit<z.infer<typeof characterSchema>, 'fields'> & { fields: Record<string, FieldValue> };
+
+/** Parses a character and checks each field against the block that binds it in `world`. */
+export function parseCharacter(input: unknown, world: World): ParseResult<Character> {
+    const shape = characterSchema.safeParse(input);
+    if (!shape.success) return { ok: false, errors: zodErrors(shape.error) };
+
+    const character = shape.data;
+    const errors: ValidationError[] = [];
+    if (character.worldId !== world.id)
+        errors.push({ path: 'worldId', message: `Expected world "${world.id}", got "${character.worldId}"` });
+
+    const binds = indexBinds(world);
+    const fields: Record<string, FieldValue> = {};
+    for (const [bind, value] of Object.entries(character.fields)) {
+        const site = binds.get(bind);
+        const schema = site && getBlockType(site.block.type)?.value?.(site.block, { world, fields: character.fields });
+        if (!schema) {
+            errors.push({ path: formatJsonPath(['fields', bind]), message: `No block in this world binds "${bind}"` });
+            continue;
+        }
+        const result = schema.safeParse(value);
+        if (result.success) fields[bind] = result.data as FieldValue;
+        else errors.push(...zodErrors(result.error, ['fields', bind]));
+    }
+
+    return errors.length ? { ok: false, errors } : { ok: true, value: { ...character, fields } };
+}

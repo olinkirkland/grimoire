@@ -10,5 +10,27 @@
         "no-data": "Roll to start",
         "roll": "Roll"
     },
-    "Reference": { "page": "Page {page}" }
+    "Reference": {
+        "page": "Page {page}"
+    },
+    "Inspector": {
+        "title": "JSON inspector",
+        "hint": "~ toggles · Esc closes · arrows move · Enter expands · C copies a path",
+        "close": "Close",
+        "Tabs": {
+            "world": "World",
+            "character": "Character",
+            "step": "Step: {step}"
+        },
+        "search": "Search keys and values",
+        "matches": "No matches | 1 match | {count} matches",
+        "items": "no items | 1 item | {count} items",
+        "keys": "no keys | 1 key | {count} keys",
+        "copy-path": "Copy path",
+        "copy-path-of": "Copy path {path}",
+        "copied": "Copied {path}",
+        "copy-failed": "Couldn't copy {path} to the clipboard",
+        "world-errors": "This world has 1 error | This world has {count} errors",
+        "no-world": "No world is loaded."
+    }
 }
