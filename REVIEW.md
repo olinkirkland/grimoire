@@ -37,6 +37,16 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] Locale is fixed to `en` (no localStorage read); the tagline drops the legacy affiliate link.
 - [ ] AGENTS.md still says client errors go through the `InfoModal` modal controller, but the new client has no controllers yet.
 
+### Server move to legacy (#65)
+
+- [ ] `legacy/docker-compose.yml` has `name: grimoire` so the existing `grimoire-db-data` volume is still found. Untested: Docker wasn't running. Check with `npm run db:up` that your old local data is still there.
+- [ ] `db-up.mjs` with Docker running (the `-f` compose path) is untested; only the no-Docker skip path was checked.
+
+### To do by hand after #65 merges
+
+- [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
+- [ ] Before `grimoire-worlds` is ever merged into `main`: change the production shortener's host to build from `legacy/server/`.
+
 ## Not yet checked in the app
 
 - [ ] Summoner: the Monster Menagerie and Portal Network steps were never opened in the browser (they pass type check, build and tests).
