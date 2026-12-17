@@ -168,6 +168,16 @@ Follow-ups:
   - an unnamed character with no path shows only a monogram and "Unnamed", so the card is mostly empty;
   - test-world step ids are hardcoded in the home page tests.
 
+### Manual-test fixes (#78)
+
+- **Browser check (built app, desktop and 375px):** with 7 characters, cards show no trash button and no monogram; hover shadows (12px blur) fit inside the deck's 16px clip margin, so nothing is hard-cut; h2 is solid #5e4b2e (Piazzolla), no gradient. Settings (gear, footer) → Delete character → confirm "Delete Unnamed for good? This can't be undone." → Cancel returns focus to Delete; Escape closes and focus returns to the gear; confirming goes Home and removes the character. No overflow at 375px, no console errors. Not checked: Tab wrapping and backdrop click by hand (covered by tests).
+- **Guesses:** h2 keeps its soft drop shadow; modal title is a small primary-dark h3, backdrop 40% black; the confirm opens on top of Settings; the editor leaves for Home before deleting; `CharacterSummary.emblem` removed (utils, not types.ts); a "Modal (interim)" entry in the design-system component list; focus lands on the danger Delete button when Settings opens.
+- **Follow-ups:**
+  - Settings is only in the editor, not on the character page;
+  - JsonInspector and the modal both use `z-50`; the modal wins only by DOM order;
+  - on a 375px phone the cards are only about half the screen wide, with a lot of empty card below the name (probably from #77);
+  - an unnamed character reads "Delete Unnamed for good?".
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
