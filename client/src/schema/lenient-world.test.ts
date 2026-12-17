@@ -1,0 +1,81 @@
+import testWorld from '@/worlds/test-world.json';
+import { describe, expect, it } from 'vitest';
+import { loadWorldLeniently, parseWorld } from './index';
+
+const fallback = { id: 'fallback-id', name: 'Fallback' };
+
+/** A deep copy of the test world, changed by `edit`. */
+function broken(edit: (doc: any) => void): unknown {
+    // `any`: the test edits the raw JSON freely, as a half-finished world would be.
+    const doc = JSON.parse(JSON.stringify(testWorld)) as any;
+    edit(doc);
+    return doc;
+}
+
+describe('loading a world leniently', () => {
+    it('gives back a valid world unchanged', () => {
+        const strict = parseWorld(testWorld);
+        expect(strict.ok).toBe(true);
+        expect(loadWorldLeniently(testWorld, fallback)).toEqual(strict.ok && strict.value);
+    });
+
+    it('skips a broken block and keeps the rest of its step and the world', () => {
+        const doc = broken((world) => (world.steps[1].blocks[0] = { type: 'nope' }));
+        expect(parseWorld(doc).ok).toBe(false);
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        expect(world.steps).toHaveLength(testWorld.steps.length);
+        expect(world.steps[1].blocks.map((block) => block.type)).toEqual(['choice', 'text', 'text-list']);
+        expect(world.talents).toHaveLength(testWorld.talents.length);
+    });
+
+    it('skips a block whose reference points at nothing, and what depended on it', () => {
+        const doc = broken((world) => (world.steps[3].blocks[1].source = 'tables.missing'));
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        // The path choice is gone; the talent picker reads the path, so it goes with it.
+        expect(world.steps[3].blocks.map((block) => block.type)).toEqual(['text']);
+        expect(world.steps[4].blocks.some((block) => block.type === 'talent-picker')).toBe(false);
+        expect(world.steps.map((step) => step.id)).toEqual(testWorld.steps.map((step) => step.id));
+    });
+
+    it('skips a talent that names a missing path, and a duplicate step', () => {
+        const doc = broken((world) => {
+            world.talents[0].path = 'nowhere';
+            world.steps.push({ ...world.steps[0] });
+        });
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        expect(world.steps).toHaveLength(testWorld.steps.length);
+        expect(world.talents.some((talent) => talent.id === testWorld.talents[0].id)).toBe(false);
+    });
+
+    it('keeps one broken block of a talent from costing the whole talent', () => {
+        const doc = broken((world) => {
+            const talent = world.talents.find((item: { id: string }) => item.id === 'mastered-theorem');
+            talent.blocks.push({ type: 'text-field' });
+        });
+        const world = loadWorldLeniently(doc, fallback);
+        expect(world.talents.find((talent) => talent.id === 'mastered-theorem')?.blocks).toHaveLength(1);
+    });
+
+    it('turns an empty or unreadable document into an empty world under the fallback id and name', () => {
+        for (const input of [{}, null, 'text', []]) {
+            const world = loadWorldLeniently(input, fallback);
+            expect(world).toEqual({
+                schemaVersion: 1,
+                id: 'fallback-id',
+                name: 'Fallback',
+                tables: {},
+                paths: [],
+                talents: [],
+                steps: []
+            });
+        }
+    });
+
+    it('keeps an empty step and gives a step without a label its id as label', () => {
+        const world = loadWorldLeniently({ steps: [{ id: 'step-1', blocks: [] }, { label: 'No id' }] }, fallback);
+        expect(world.steps).toEqual([{ id: 'step-1', label: 'step-1', blocks: [] }]);
+    });
+});

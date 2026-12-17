@@ -133,7 +133,8 @@
                 "tag-not": "Not for characters with {name}",
                 "breaks": "Can't be taken with {name}"
             }
-        }
+        },
+        "world-problems": "This world has 1 problem, so part of it is left out. Open the inspector (~) for details. | This world has {count} problems, so parts of it are left out. Open the inspector (~) for details."
     },
     "Notice": {
         "invalid-save": "A saved character couldn't be read, so it was removed.",
@@ -164,5 +165,50 @@
         "unreadable": "The file couldn't be read.",
         "bad-link": "This share link is broken or incomplete.",
         "other-world-import": "That character was made in another world ({world}), so it can only be viewed, not saved here."
+    },
+    "Worlds": {
+        "Panel": {
+            "label": "World",
+            "manage": "Manage worlds"
+        },
+        "Manage": {
+            "title": "Worlds",
+            "new": "New world",
+            "import": "Import",
+            "active": "In use",
+            "read-only": "Read-only",
+            "problems": "No problems | 1 problem | {count} problems",
+            "use": "Use this world",
+            "duplicate": "Duplicate",
+            "edit": "Edit",
+            "delete": "Delete",
+            "close": "Close"
+        },
+        "Delete": {
+            "title": "Delete world",
+            "body": "Delete {world} for good? This can't be undone.",
+            "characters": "1 character was made in this world; it stays but can't be edited. | {count} characters were made in this world; they stay but can't be edited.",
+            "cancel": "Cancel",
+            "confirm": "Delete"
+        },
+        "Import": {
+            "bad-json": "That file isn't a world: it isn't valid JSON.",
+            "unreadable": "The file couldn't be read.",
+            "invalid": "That world isn't valid, so it wasn't imported. {first} | That world has {count} problems, so it wasn't imported. The first: {first}"
+        },
+        "Switch": {
+            "title": "Switch worlds?",
+            "body": "This character belongs to {world}. Switch to that world?",
+            "confirm": "Switch",
+            "cancel": "Cancel"
+        },
+        "Notice": {
+            "invalid-library": "A saved world couldn't be read, so it was removed.",
+            "library-save-failed": "Your worlds couldn't be saved in this browser."
+        }
+    },
+    "Designer": {
+        "coming-soon": "World Designer coming soon",
+        "back-home": "Back to Home"
     }
 }

@@ -97,7 +97,8 @@ const tabs = computed(() => {
 const current = computed(() => {
     if (activeTab.value === 'character') return { data: characterStore.character, label: 'character' };
     if (activeTab.value === 'step' && step.value) return { data: step.value, label: 'step' };
-    return { data: worldStore.world ?? worldStore.raw, label: 'world' };
+    // The document as stored, so error paths point at what is there even when parts of it are left out.
+    return { data: worldStore.raw, label: 'world' };
 });
 
 watch(step, (value) => {

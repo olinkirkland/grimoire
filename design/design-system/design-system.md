@@ -79,6 +79,11 @@ the logo only, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The r
   primary (one per view: the next step), danger, pressed, disabled (40% opacity), icon-only, XL (home call to action).
 - **Modal** (interim, to be redesigned): a `background` card with `shadow-lg` over a 40% black backdrop; a small
   `primary-dark` title, a body and a right-aligned row of buttons. Escape or a backdrop click closes it.
+- **World panel**: a plain `background` card at the foot of Home: a `surface-dark` globe and "World" label, the world's
+  name in `primary-dark`, and a **Manage worlds** button. Context, not a call to action, so no shadow.
+- **World list** (Manage worlds modal): rows split by `surface-border` rules inside one bordered box; the active world's
+  row is on `primary-light`. Under each name an italic `surface-dark` line says "In use", "Read-only" and how many
+  problems. Row buttons are mini; "Use this world" is primary and Delete is danger.
 - **Input group**: the label is a tab inside the field on the left (`surface` fill, `surface-dark` border). Typed text is
   olive; placeholders are italic at 50%. Focus ring 2px `primary-dark`, offset 2px.
 - **Card**: `background` fill, `surface-border` border. **Reference card** holds a step's instructions. It adds a notched ribbon

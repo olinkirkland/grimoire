@@ -6,7 +6,7 @@
                 <span>{{ t('SheetPage.home') }}</span>
             </Button>
             <template v-if="view.status === 'ok'">
-                <Button v-if="!shared" data-action="edit" @click="onEdit">
+                <Button v-if="!shared && !view.fromSnapshot" data-action="edit" @click="onEdit">
                     <i class="fas fa-pen"></i>
                     <span>{{ t('SheetPage.edit') }}</span>
                 </Button>
@@ -48,12 +48,15 @@
                 <p class="muted">{{ t('SheetPage.coming-later') }}</p>
             </section>
         </template>
+        <SwitchWorldModal :pending="opener.pending.value" @confirm="opener.confirm" @cancel="opener.cancel" />
     </main>
 </template>
 
 <script setup lang="ts">
+import SwitchWorldModal from '@/components/modals/SwitchWorldModal.vue';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
+import { useOpenCharacter } from '@/controllers/open-character';
 import { PageName } from '@/router';
 import type { Character, World } from '@/schema';
 import { useCharacterStore } from '@/store/character-store';
@@ -88,10 +91,12 @@ const fallbackLink = ref<string | null>(null);
 
 const view = computed((): View => {
     if (shared.value) return sharedView.value;
-    const world = worldStore.world;
-    if (!world) return { status: 'error', message: 'SheetPage.no-world' };
     const character = characterStore.characters.find((entry) => entry.id === route.params.characterId);
-    return character ? { status: 'ok', character, world, fromSnapshot: false } : { status: 'missing' };
+    if (!character) return { status: 'missing' };
+    // Read with its own world; a character whose world left the library is read with the copy it carries.
+    const world = characterStore.worldOf(character);
+    if (!world) return { status: 'error', message: 'CharacterIO.no-world' };
+    return { status: 'ok', character, world, fromSnapshot: !worldStore.has(character.worldId) };
 });
 
 watch(
@@ -126,9 +131,11 @@ function current() {
     return value.fromSnapshot ? value.character : withSnapshot(value.character, value.world);
 }
 
+const opener = useOpenCharacter();
+
 function onEdit() {
-    const character = current();
-    if (character && characterStore.select(character.id)) void router.push({ name: PageName.CREATE });
+    const value = view.value;
+    if (value.status === 'ok') opener.open(value.character.id);
 }
 
 function onSave() {

@@ -1,10 +1,18 @@
 import type { Character } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
-import { CHARACTERS_KEY, CURRENT_CHARACTER_KEY, DRAFT_CHARACTER_KEY, LAST_PAGES_KEY } from '@/utils/storage-util';
+import {
+    CHARACTERS_KEY,
+    CURRENT_CHARACTER_KEY,
+    DRAFT_CHARACTER_KEY,
+    LAST_PAGES_KEY,
+    WORLDS_KEY
+} from '@/utils/storage-util';
+import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { useCharacterStore } from './character-store';
+import { useWorldStore } from './world-store';
 
 function savedList(): { id: string; fields: Record<string, unknown> }[] {
     return JSON.parse(localStorage.getItem(CHARACTERS_KEY) ?? 'null') as {
@@ -210,5 +218,39 @@ describe('character store', () => {
             setActivePinia(createPinia());
             expect(useCharacterStore().lastPage('a')).toBeNull();
         });
+    });
+
+    it('keeps characters of every world, and only edits those of the active world', async () => {
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...testWorld, id: 'other-world' }]));
+        const other = { ...sample('o', 'Bram'), worldId: 'other-world' };
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa'), other]));
+        localStorage.setItem(CURRENT_CHARACTER_KEY, 'o');
+        const store = useCharacterStore();
+        expect(store.characters.map((entry) => entry.id)).toEqual(['a', 'o']);
+        // The saved current character belongs to another world, so the flow starts fresh.
+        expect(store.character.id).not.toBe('o');
+        expect(store.select('o')).toBe(false);
+        expect(store.select('a')).toBe(true);
+
+        // Switching worlds sets aside the character of the old one.
+        useWorldStore().setActive('other-world');
+        await nextTick();
+        expect(store.character.fields).toEqual({});
+        expect(store.character.worldId).toBe('other-world');
+        expect(store.select('o')).toBe(true);
+    });
+
+    it('saves characters nobody edited as they were read', async () => {
+        const untouched = { ...sample('a', 'Ilsa'), worldSnapshot: { kept: true } };
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([untouched, sample('b', 'Bram')]));
+        const store = useCharacterStore();
+        store.select('b');
+        store.setField('identity.name', 'Bramble');
+        await nextTick();
+        const [first, second] = JSON.parse(localStorage.getItem(CHARACTERS_KEY) ?? '[]') as {
+            worldSnapshot: Record<string, unknown>;
+        }[];
+        expect(first?.worldSnapshot).toEqual({ kept: true });
+        expect(second?.worldSnapshot.world).toMatchObject({ id: 'test-world' });
     });
 });

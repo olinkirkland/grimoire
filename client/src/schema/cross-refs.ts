@@ -2,14 +2,25 @@ import { getBlockType } from '@/blocks/registry';
 import type { RefSite } from '@/blocks/block-type';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
 import { PATHS_SOURCE, TABLE_PREFIX } from './primitives';
-import { zodErrors, type ValidationError } from './result';
+import type { ValidationError } from './result';
 import { indexBinds, walkBlocks } from './world-index';
 import type { World } from './world';
 
+/** A cross-reference problem, its path kept as segments so the lenient loader can find what to skip. */
+export interface CrossRefIssue {
+    path: JsonPathSegment[];
+    message: string;
+}
+
 /** Checks the links zod can't: unique ids and binds, and every reference pointing at something real. */
 export function checkCrossRefs(world: World): ValidationError[] {
-    const errors: ValidationError[] = [];
-    const fail = (path: JsonPathSegment[], message: string) => errors.push({ path: formatJsonPath(path), message });
+    return crossRefIssues(world).map(({ path, message }) => ({ path: formatJsonPath(path), message }));
+}
+
+/** Like `checkCrossRefs`, with each path as segments. */
+export function crossRefIssues(world: World): CrossRefIssue[] {
+    const errors: CrossRefIssue[] = [];
+    const fail = (path: JsonPathSegment[], message: string) => errors.push({ path, message });
 
     const unique = (kind: string, items: { id: string; path: JsonPathSegment[] }[]) => {
         const seen = new Set<string>();
@@ -82,15 +93,15 @@ export function checkCrossRefs(world: World): ValidationError[] {
 }
 
 /** Prerequisites must name an existing path, talent, or a tag some path or talent gives; a talent can't need itself. */
-function checkPrerequisites(world: World): ValidationError[] {
-    const errors: ValidationError[] = [];
+function checkPrerequisites(world: World): CrossRefIssue[] {
+    const errors: CrossRefIssue[] = [];
     const pathIds = new Set(world.paths.map((path) => path.id));
     const talentIds = new Set(world.talents.map((talent) => talent.id));
     const tags = new Set([...world.paths, ...world.talents].flatMap((item) => item.tags ?? []));
     world.talents.forEach((talent, i) => {
         talent.prerequisites?.forEach((rule, r) => {
             const fail = (key: string, message: string) =>
-                errors.push({ path: formatJsonPath(['talents', i, 'prerequisites', r, key]), message });
+                errors.push({ path: ['talents', i, 'prerequisites', r, key], message });
             if (rule.kind === 'path' && !pathIds.has(rule.path)) fail('path', `"${rule.path}" is not an existing path`);
             if (rule.kind === 'talent' && !talentIds.has(rule.talent))
                 fail('talent', `"${rule.talent}" is not an existing talent`);
@@ -104,8 +115,8 @@ function checkPrerequisites(world: World): ValidationError[] {
 }
 
 /** Option payloads must write to existing binds, with values those blocks accept. */
-function checkPayloads(world: World): ValidationError[] {
-    const errors: ValidationError[] = [];
+function checkPayloads(world: World): CrossRefIssue[] {
+    const errors: CrossRefIssue[] = [];
     const binds = indexBinds(world);
     for (const [tableId, table] of Object.entries(world.tables)) {
         table.entries.forEach((entry, e) => {
@@ -114,14 +125,21 @@ function checkPayloads(world: World): ValidationError[] {
                 const path = ['tables', tableId, 'entries', e, 'payload', bind];
                 const site = binds.get(bind);
                 if (!site) {
-                    errors.push({ path: formatJsonPath(path), message: `"${bind}" is not an existing bind` });
+                    errors.push({ path, message: `"${bind}" is not an existing bind` });
                     continue;
                 }
                 const schema = getBlockType(site.block.type)?.value?.(site.block, { world, fields: {} });
                 const result = schema?.safeParse(value);
-                if (result && !result.success) errors.push(...zodErrors(result.error, path));
+                if (result && !result.success)
+                    for (const issue of result.error.issues)
+                        errors.push({ path: [...path, ...issue.path.map(segment)], message: issue.message });
             }
         });
     }
     return errors;
+}
+
+/** A zod path segment as a JSON path segment (symbols, which worlds never have, become strings). */
+function segment(key: PropertyKey): JsonPathSegment {
+    return typeof key === 'number' ? key : String(key);
 }

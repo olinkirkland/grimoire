@@ -8,7 +8,8 @@ export const PageName = {
     CREATE_TALENT: 'create-talent-page',
     CREATE_DONE: 'create-done-page',
     SHEET: 'sheet-page',
-    SHARED_SHEET: 'shared-sheet-page'
+    SHARED_SHEET: 'shared-sheet-page',
+    DESIGNER: 'designer-page'
 };
 
 export const BASE_URL = '/grimoire/';
@@ -16,6 +17,7 @@ export const BASE_URL = '/grimoire/';
 // Loaded on demand: the creation page imports `PageName` from here.
 const TheCreatePage = () => import('@/components/pages/TheCreatePage.vue');
 const TheSheetPage = () => import('@/components/pages/TheSheetPage.vue');
+const TheDesignerPage = () => import('@/components/pages/TheDesignerPage.vue');
 
 export const router = createRouter({
     history: createWebHistory(BASE_URL),
@@ -29,6 +31,8 @@ export const router = createRouter({
         { path: '/create/done', component: TheCreatePage, name: PageName.CREATE_DONE },
         // A saved character's sheet, and a shared one carried in the hash: `/sheet/shared#<payload>`.
         { path: '/sheet/shared', component: TheSheetPage, name: PageName.SHARED_SHEET },
-        { path: '/sheet/:characterId', component: TheSheetPage, name: PageName.SHEET }
+        { path: '/sheet/:characterId', component: TheSheetPage, name: PageName.SHEET },
+        // The World Designer for one library world; opened from Manage worlds.
+        { path: '/designer/:worldId', component: TheDesignerPage, name: PageName.DESIGNER }
     ]
 });
