@@ -42,6 +42,8 @@ World ──► Steps ──► Blocks
 
 Adding a new block type is code. Using one is pure JSON. Because every block type ships its designer form, every creation page gets its design page for free.
 
+**Where the parts live** (decided 2026-12-17): the block module in `client/src/blocks/` holds the config schema, its links and its value schema, and has no Vue code. The views are listed per surface, keyed by block type: player views in `client/src/components/blocks/player/index.ts`, sheet views in `client/src/components/blocks/sheet/index.ts`, and later designer forms in their own list. A test checks that every block type has an entry in each list. This lets the player flow, the sheet and the designer be built in parallel.
+
 ## Block catalogue
 
 Taken from what today's steps use (legacy `client/src/components/steps/`).
@@ -222,7 +224,7 @@ Themes (`_prompts/builder-theme.md`) come later.
 3. **JSON inspector overlay** (S): the tilde overlay above. It's small and helps every later task, so it goes early.
 4. **Player renderer + creation flow** (L): step renderer, block player views for the catalogue (minus later ones), `bind`/`source`/`filterBy`, talent pages, and a character store with a new localStorage key.
 5. **Sheet renderer** (M): frame + regions, block sheet views, trackers, print. Can run beside 4 once 2 is merged.
-6. **Save / export / share** (M): JSON export and import, a share link that carries the character in the URL; no shortener for now, and the character snapshot.
+6. **Save / export / share** (M): JSON export and import, a share link that carries the character in the URL; no shortener for now, and the character snapshot. It also adds the `/sheet` page and route, the Finish → sheet link, and switches the sheet's talent text to `RichText`.
 7. **Designer shell** (L): three panes, Edit/Test, step rail (add, reorder, rename, remove), save and export the world.
 8. **Designer block forms** (L): designer forms for every block type, the block palette, and Paths & Talents editing.
 

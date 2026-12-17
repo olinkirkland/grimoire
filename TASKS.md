@@ -12,9 +12,9 @@ Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `
 - [x] #65 **Move the server to legacy** (S) — `server/` → `legacy/server/` with the local-Postgres compose file and `db-up` script; root scripts, `AGENTS.md` and the design doc updated. The new app has no server for now. _Alongside #58._
 - [x] #58 **World schema + validator + block registry** (M) — types and validators for World, Step, Block, Talent, Sheet, Character; registry interface (config, player view, designer form, sheet view); `test-world.json` with Fighter and Wizard. _After #57._
 - [x] #59 **JSON inspector overlay** (S) — `~` toggles a full-screen read-only tree of world / character / current step (expand/collapse, search, copy path); ignored in text inputs; Esc closes. _After #58._
-- [ ] #60 **Player renderer + creation flow** (L) — step renderer, block player views, `bind`/`source`/`filterBy`, talent pages, character store (new localStorage key). _After #59; alongside #61._
-- [ ] #61 **Sheet renderer** (M) — frame + regions, block sheet views, trackers, print. _After #59; alongside #60._
-- [ ] #62 **Save / export / share** (M) — local saving, JSON export/import, character snapshot; a share link carries the character in the URL itself. No shortener or server in the new app for now. _After #60 and #61._
+- [~] #60 _(in progress: `feat/60-player-flow`)_ **Player renderer + creation flow** (L) — step renderer, block player views (listed in `components/blocks/player/index.ts`), `bind`/`source`/`filterBy`, talent pages, `ui/RichText.vue` for world markup, `/create` route, character store (new localStorage key). _After #59; alongside #61._
+- [~] #61 _(in progress: `feat/61-sheet`)_ **Sheet renderer** (M) — frame + regions, block sheet views (listed in `components/blocks/sheet/index.ts`), trackers, print; a sheet component with no route yet. _After #59; alongside #60._
+- [ ] #62 **Save / export / share** (M) — local saving, JSON export/import, character snapshot; a share link carries the character in the URL itself. No shortener or server in the new app for now. Also adds the `/sheet` page and route, the Finish → sheet link, and switches the sheet's talent text to `RichText`. _After #60 and #61._
 - [ ] #63 **Designer shell** (L) — three panes, Edit/Test, step rail (add/reorder/rename/remove), save/export world. _After #62._
 - [ ] #64 **Designer block forms** (L) — designer form per block type, block palette, Paths & Talents editing. _After #63._
 
