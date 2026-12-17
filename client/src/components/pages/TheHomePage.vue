@@ -14,18 +14,20 @@
         <div v-if="importError" class="w-full max-w-xl" data-import-error>
             <Notice :message="importError" :dismiss-label="t('Notice.dismiss')" @dismiss="importError = null" />
         </div>
-        <CardDeck
-            class="deck"
-            :summaries="summaries"
-            :world-name="worldStore.world?.name"
-            @open="onOpen"
-            @delete="characterStore.remove($event)"
-            @create="onCreate"
-        />
-        <Button :title="t('HomeDeck.import-hint')" data-action="import" @click="fileInput?.click()">
-            <i class="fas fa-file-import"></i>
-            <span>{{ t('HomeDeck.import') }}</span>
+        <Button v-if="!summaries.length" class="my-auto" primary xl data-action="new-character" @click="onCreate">
+            <span>{{ t('HomeDeck.new') }}</span>
         </Button>
+        <CardDeck v-else class="deck" :summaries="summaries" @open="onOpen" @delete="characterStore.remove($event)" />
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <Button v-if="summaries.length" primary data-action="new-character" @click="onCreate">
+                <i class="fas fa-plus-circle"></i>
+                <span>{{ t('HomeDeck.new') }}</span>
+            </Button>
+            <Button :title="t('HomeDeck.load-hint')" data-action="load" @click="fileInput?.click()">
+                <i class="fas fa-folder-open"></i>
+                <span>{{ t('HomeDeck.load') }}</span>
+            </Button>
+        </div>
         <input
             ref="fileInput"
             class="hidden"
@@ -67,7 +69,13 @@ function onCreate() {
     void router.push({ name: PageName.CREATE });
 }
 
+/** Opens a saved character in the editor; the create page resumes it at the page it was last on. */
 function onOpen(id: string) {
+    if (!characterStore.select(id)) return;
+    void router.push({ name: PageName.CREATE });
+}
+
+function openSheet(id: string) {
     void router.push({ name: PageName.SHEET, params: { characterId: id } });
 }
 
@@ -91,7 +99,7 @@ async function onImportFile(event: Event) {
         return;
     }
     importError.value = null;
-    onOpen(characterStore.add(read.character));
+    openSheet(characterStore.add(read.character));
 }
 </script>
 

@@ -9,8 +9,6 @@ export interface CharacterSummary {
     /** Path badge, e.g. "II • Wizard". Empty until a path is chosen. */
     badge: string;
     name: string;
-    /** "heritage • path" line. */
-    subtitle: string;
     wises: string[];
     /** Trait chips. */
     chips: string[];
@@ -25,8 +23,6 @@ export interface CharacterSummary {
 export const SUMMARY_BINDS = {
     name: 'identity.name',
     path: 'path',
-    /** The first one answered wins. */
-    heritage: ['heritage.name'],
     /** Read in order, then cut to MAX_WISES. */
     wises: ['heritage.wises', 'background.wises'],
     /** A plus/minus pick; its plus side becomes the chips. */
@@ -92,7 +88,6 @@ export function characterSummary(character: Character, world: World, unnamed: st
     const pathIndex = world.paths.findIndex((path) => path.id === pathId);
     const path = pathIndex >= 0 ? world.paths[pathIndex] : undefined;
 
-    const heritage = SUMMARY_BINDS.heritage.map((bind) => labels(bind)[0]).find(Boolean);
     const traits = fields[SUMMARY_BINDS.traits];
     const plus = traits && typeof traits === 'object' && 'plus' in traits ? traits.plus : [];
 
@@ -100,7 +95,6 @@ export function characterSummary(character: Character, world: World, unnamed: st
         id: character.id,
         badge: path ? `${toRoman(pathIndex + 1)} • ${path.name}` : '',
         name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed,
-        subtitle: [heritage, path?.name].filter(Boolean).join(' • '),
         wises: SUMMARY_BINDS.wises.flatMap((bind) => strings(fields[bind])).slice(0, MAX_WISES),
         chips: labels(SUMMARY_BINDS.traits, strings(plus))
     };

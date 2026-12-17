@@ -5,22 +5,19 @@
     },
     "HomeDeck": {
         "label": "Your characters",
-        "open": "Open Sheet",
+        "open-named": "Open {name}",
         "unnamed": "Unnamed",
         "delete": "Delete",
         "delete-named": "Delete {name}",
         "confirm-delete": "Delete {name} for good?",
         "cancel": "Keep",
         "wises": "Wises:",
-        "new-title": "New Character",
-        "invitation": "Inscribe a new adventurer",
-        "invitation-world": "Inscribe a new adventurer in {world}",
-        "create": "Create Character",
+        "new": "New Character",
         "previous": "Previous characters",
         "next": "More characters",
         "page": "Page {page} of {count}",
-        "import": "Import",
-        "import-hint": "Import a character from a .json file"
+        "load": "Load Character",
+        "load-hint": "Load a character from a .json file"
     },
     "Crucible": {
         "choose": "Choose",

@@ -47,6 +47,16 @@ body {
 
 .monogram {
     font-size: 4.8rem;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 8rem;
+    height: 8rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 50%;
+    background-color: var(--background);
+    padding-left: 0.06em; // balances the tracking after the letter, so it sits centred
 }
 
 h1,

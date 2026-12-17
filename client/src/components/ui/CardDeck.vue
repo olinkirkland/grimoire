@@ -19,9 +19,6 @@
                             @delete="emit('delete', $event)"
                         />
                     </li>
-                    <li class="slot flex-none">
-                        <NewCharacterCard :world-name="worldName" @create="emit('create')" />
-                    </li>
                 </ul>
             </div>
             <nav v-if="paged" class="pager flex items-center justify-between max-md:hidden">
@@ -58,10 +55,9 @@ import { useI18n } from 'vue-i18n';
 import Button from './Button.vue';
 import type { CharacterSummary } from '@/utils/character-summary';
 import CharacterCard from './CharacterCard.vue';
-import NewCharacterCard from './NewCharacterCard.vue';
 
-const props = defineProps<{ summaries: CharacterSummary[]; worldName?: string }>();
-const emit = defineEmits<{ open: [id: string]; delete: [id: string]; create: [] }>();
+const props = defineProps<{ summaries: CharacterSummary[] }>();
+const emit = defineEmits<{ open: [id: string]; delete: [id: string] }>();
 const { t } = useI18n();
 
 const deck = ref<HTMLElement | null>(null);
@@ -71,7 +67,7 @@ const track = ref<HTMLElement | null>(null);
 const perPage = ref(Number.POSITIVE_INFINITY);
 const page = ref(0);
 
-const total = computed(() => props.summaries.length + 1); // + the New Character card
+const total = computed(() => props.summaries.length);
 const pageCount = computed(() => Math.max(1, Math.ceil(total.value / perPage.value)));
 const paged = computed(() => pageCount.value > 1);
 // Index of the first card shown; the last page is pulled back so it is always full.

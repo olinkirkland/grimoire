@@ -38,14 +38,13 @@ function summaries(count: number): CharacterSummary[] {
         id: `c${i + 1}`,
         badge: `${i + 1} • The Fighter`,
         name: `Hero ${i + 1}`,
-        subtitle: 'Human • Fighter',
         wises: ['ironwork'],
         chips: ['Blunt']
     }));
 }
 
 async function mountDeck(count: number) {
-    const events = { open: [] as string[], deleted: [] as string[], create: 0 };
+    const events = { open: [] as string[], deleted: [] as string[] };
     const root = document.createElement('div');
     document.body.appendChild(root);
     const app = createApp({
@@ -53,8 +52,7 @@ async function mountDeck(count: number) {
             h(CardDeck, {
                 summaries: summaries(count),
                 onOpen: (id: string) => events.open.push(id),
-                onDelete: (id: string) => events.deleted.push(id),
-                onCreate: () => events.create++
+                onDelete: (id: string) => events.deleted.push(id)
             })
     });
     app.use(i18n);
@@ -71,27 +69,15 @@ async function mountDeck(count: number) {
 }
 
 describe('CardDeck', () => {
-    it('with no characters shows only the New Character card, centred, without a pager', async () => {
-        const deck = await mountDeck(0);
-        expect(deck.root.querySelectorAll('.slot')).toHaveLength(1);
-        expect(deck.root.querySelector('.new-card')).not.toBeNull();
+    it('with one character shows just it, centred, without a pager', async () => {
+        const deck = await mountDeck(1);
+        const slots = deck.root.querySelectorAll('.slot');
+        expect(slots).toHaveLength(1);
+        expect(slots[0].querySelector('.character-card')).not.toBeNull();
         expect(deck.track()?.classList.contains('justify-center')).toBe(true);
         expect(deck.root.querySelector('.pager')).toBeNull();
 
-        deck.root.querySelector<HTMLButtonElement>('.new-card button')?.click();
-        expect(deck.events.create).toBe(1);
-        deck.unmount();
-    });
-
-    it('with one character shows it before the New Character card, without a pager', async () => {
-        const deck = await mountDeck(1);
-        const slots = deck.root.querySelectorAll('.slot');
-        expect(slots).toHaveLength(2);
-        expect(slots[0].querySelector('.character-card')).not.toBeNull();
-        expect(slots[1].querySelector('.new-card')).not.toBeNull();
-        expect(deck.root.querySelector('.pager')).toBeNull();
-
-        slots[0].querySelector<HTMLButtonElement>('.mt-auto button')?.click();
+        slots[0].querySelector<HTMLButtonElement>('button.open')?.click();
         expect(deck.events.open).toEqual(['c1']);
         slots[0].querySelector<HTMLButtonElement>('.trash')?.click();
         await nextTick();
@@ -101,7 +87,7 @@ describe('CardDeck', () => {
     });
 
     it('with more cards than fit pages through them with arrows and dots', async () => {
-        const deck = await mountDeck(5); // 6 cards, 5 fit in 1200px
+        const deck = await mountDeck(6); // 5 fit in 1200px
         expect(deck.root.querySelector('.pager')).not.toBeNull();
         expect(deck.dots()).toHaveLength(2);
         expect(deck.dots()[0].getAttribute('aria-current')).toBe('page');
@@ -120,22 +106,22 @@ describe('CardDeck', () => {
         await nextTick();
         expect(deck.first()).toBe('0');
 
-        deck.root.querySelectorAll<HTMLButtonElement>('.character-card .mt-auto button')[4].click();
+        deck.root.querySelectorAll<HTMLButtonElement>('.character-card button.open')[4].click();
         expect(deck.events.open).toEqual(['c5']);
         deck.unmount();
     });
 
     it('counts pages from the space available', async () => {
         viewportWidth = 500; // 2 cards fit
-        const deck = await mountDeck(7); // 8 cards
+        const deck = await mountDeck(8);
         expect(deck.dots()).toHaveLength(4);
         deck.unmount();
     });
 
     it('brings the page of a focused off-page card into view', async () => {
         viewportWidth = 500;
-        const deck = await mountDeck(5);
-        deck.root.querySelector<HTMLButtonElement>('.new-card button')?.focus();
+        const deck = await mountDeck(6);
+        deck.root.querySelectorAll<HTMLButtonElement>('button.open')[5].focus();
         await nextTick();
         expect(deck.first()).toBe('4');
         deck.unmount();
