@@ -34,6 +34,7 @@ Read only files needed for planning and review. Never write implementation code 
 2. Verify typecheck/lint/tests/build pass and zero CRLF (`\r`) or NUL bytes exist.
 3. Report per bundle: **Branch/PR**, **Changes**, **Manual Verification Needed**.
 4. **Never merge to `main` without explicit user approval.** Post-merge, mark tasks `- [x] #ID <task>` in `TASKS.md` and commit on `main`.
+5. **Roadmap:** After every merge into `grimoire-worlds`, update the JSON block in `ROADMAP.html` (milestone statuses, `doneOn` dates, `updated`) and commit it with the `TASKS.md` update. Milestones give an overview; never list individual tasks there.
 
 ## 4. Archiving `TASKS.md`
 
