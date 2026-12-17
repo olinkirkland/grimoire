@@ -8,6 +8,17 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] Before `grimoire-worlds` is ever merged into `main`: change the production shortener's host to build from `legacy/server/`.
 - [ ] One old worktree is left, `.claude/worktrees/ce-paths-1-5d5bbb` (branch `feat/ce-paths-1`, merged into `main`). It holds only an untracked `.claude/launch.json`, so it wasn't removed.
 
+## Manual test findings (2026-12-17)
+
+- Test 1 (home): h2 titles should be one solid color, no gradient. Remove the monogram from character cards: the logo font is for the logo only.
+- Tests 2, 4, 5, 6, 8, 9 passed (Fighter flow, locked talents, path switch, resume, export/load/share, bold fonts).
+- Test 3 (Wizard): "more or less fine"; the user will list the Wizard issues in a later pass.
+- Test 7 (step row on a phone): skipped; check later on a real phone.
+- Test 10 (home with characters): no delete button on the cards; the card row's container must leave room so card shadows aren't cut off left and right.
+- Decided: colour tokens are named `-light` / base / `-dark`: every `-alt` becomes `-dark`, and secondary's two values swap (`--secondary` #7d643f, `--secondary-dark` #5e4b2e). h2 uses `--secondary-dark`.
+- Decided: delete moves to a Settings button in the editor footer that opens a modal; Delete there opens a second confirmation modal.
+- All of this is task #78.
+
 ## Guesses to check (vertical slice)
 
 ### Grimoire Worlds shell (#57)
