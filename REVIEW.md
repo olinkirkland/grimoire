@@ -65,6 +65,20 @@ Checked only through component tests; never opened in a browser or print preview
 - [ ] Chosen talents come from the first `talent-picker` in the steps. Each prints name, page, text, the values of its bound blocks (text and crucible skipped), growth text and trackers.
 - [ ] Trackers always print empty, ignoring any stored value.
 
+### Creation flow (#60)
+
+- [ ] Routes: `/create` goes to the first step; `/create/step/:stepId`, `/create/talent/:talentId`, `/create/done`. A side rail (a scrolling strip on mobile), Back/Next (Finish on the last step).
+- [ ] Missing picks show as a hint under each block, a count in the rail and a list with links on the Done page; they never block. Text inputs never count as missing; only choices, plus/minus, stat points and talent picks do.
+- [ ] Talent scope `any` means every non-core talent; core talents can never be picked; picks fill the pick groups first-fit. The core talent swaps when the path changes.
+- [ ] `filterBy` shows every option until the field it depends on has a value.
+- [ ] Changing a choice clears the old payload's fields only if you haven't edited them since.
+- [ ] "Your own" custom answers are offered only on pick-1 choices.
+- [ ] Crucible on screen: rolled words are chips you toggle, then "Use '…'" writes the phrase (into a text field, or the first empty slot of a text list).
+- [ ] The draft is saved as `grimoire-worlds.draft-character`, validated on load, and cleaned of invalid answers on each save; an invalid save is dropped with a notice on the home and create pages. "Start a new character" confirms with a second click.
+- [ ] Text-block badges ("Optional", "Talent") come from i18n.
+- [ ] The weapon-origin text says "roll twice", but its crucible has one table: fix the world data or the text.
+- [ ] Walk the flow yourself as a Fighter and as a Wizard (`npm run dev`, then Create). The worker did, in the browser pane.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -90,3 +104,8 @@ Checked only through component tests; never opened in a browser or print preview
 - [ ] Character payload checks don't know options that come from a `bind` source.
 - [ ] No minimum-pick or all-points-spent checks yet; they belong in the #60 player flow.
 - [ ] The #58/#59 worker wrote hand-over notes to `58-59-world-model.md` in a "shared notes folder" outside the repo; location unconfirmed.
+- [ ] After a path switch, answers from talents you no longer have stay saved (e.g. Spellcraft theorems on a Fighter). They pass the schema.
+- [ ] `worldSnapshot` is never filled in yet (#62).
+- [ ] The copied `PickList` still uses `v-html`.
+- [ ] Selected text on `ToggleCard` is low-contrast.
+- [ ] The invalid-save notice could live in `App.vue` to show on every page. A failed clipboard copy gives no message.
