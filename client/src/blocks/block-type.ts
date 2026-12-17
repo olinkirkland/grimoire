@@ -1,6 +1,5 @@
 import type { TableEntry } from '@/schema/table';
 import type { JsonPathSegment } from '@/utils/json-path';
-import type { Component } from 'vue';
 import type { z } from 'zod';
 
 /**
@@ -39,8 +38,9 @@ export interface BlockRefs {
 }
 
 /**
- * A block type is one module: its config schema, its links, the schema of the value it binds, and
- * (filled in by later tasks) its player view, designer form and sheet view.
+ * A block type is one module: its config schema, its links and the schema of the value it binds.
+ * Its views are listed per surface, keyed by block type (`components/blocks/player/index.ts`,
+ * `components/blocks/sheet/index.ts`, later the designer forms).
  */
 export interface BlockType<C extends { type: string }> {
     type: C['type'];
@@ -48,7 +48,4 @@ export interface BlockType<C extends { type: string }> {
     refs(config: C): BlockRefs;
     /** Schema for the value stored at `config.bind`. Omitted for blocks that store nothing. */
     value?(config: C, ctx: ValueContext): z.ZodType;
-    playerView?: Component;
-    designerForm?: Component;
-    sheetView?: Component;
 }
