@@ -2,7 +2,7 @@
 
 Taken from the legacy app (`legacy/client/src/assets/scss/` and its `components/`). The HTML file next to this one
 (`design-system.html`) is the reference: open it in a browser. This file says the same thing in words and is updated
-after the HTML. Status: **approved**; round 5 (new logo and title typography) waits for the user's look.
+after the HTML. Status: **approved**; round 5 (new logo and title typography) approved 2026-12-17.
 
 ## Principles
 
