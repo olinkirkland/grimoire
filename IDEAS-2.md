@@ -1,0 +1,9 @@
+- Typography update:
+    - New Logo Styles (Grimoire & monograms in the home page): Grenze Gotisch, text-transform: uppercase, font-weight: 900, letter-spacing: 0.06em, color: #3a3228, text-shadow: 2.5px 2.5px 0 rgba(101, 109, 81, 0.38)
+    - New Titles Styles (H2): Piazzolla in normal caps, font-weight: 700, font-size: 1.55rem, letter-spacing: 0.03em, line-height: 1.25, antique bronze gradient (linear-gradient(90deg, #5e4b2e 0%, #7d643f 100%) clipped to text) with filter: drop-shadow(1.5px 1.5px 0 rgba(110, 88, 55, 0.22))
+    - Before implementing, ensure the colors and sizes fit with the existing design system colors. I think the bronze color for H2 needs to be added as a variable as secondary, then add secondary-alt, and secondary-light. The espresso color for the logo will need to be added in some way, though I don't know what the name should be. Discuss this all first, then regenerate the design system. Once I've looked at the design system manually, I'll give you approval to go ahead with the changes.
+- Home Page update:
+    - Character cards shouldn't have any buttons; the card itself is a button and opens the character to whatever step the user was last on.
+        - Move the H5 from the top to below the H2, and remove the old <p> (I think it's a <p>) element with the Path name.
+    - Remove the New Character card. If there's no character, just have a big CTA button in the center of the screen "New Character".
+        - If there are character cards, The big CTA button becomes a normal button and moves to the bottom next to the Import button. Rename the Import button to Load Character, and swap out the icon for an open folder icon.
