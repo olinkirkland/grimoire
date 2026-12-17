@@ -1,20 +1,20 @@
 <template>
-    <article class="character-card relative h-full p-6 flex flex-col items-center gap-3" :aria-label="summary.name">
+    <article
+        class="character-card relative h-full p-6 flex flex-col items-center gap-3"
+        :class="{ 'character-card--confirming': confirming }"
+        :aria-label="summary.name"
+    >
+        <!-- The one open control: it covers the whole card, so a click anywhere on it opens. -->
         <button
             v-if="!confirming"
-            class="trash absolute top-2 right-2 p-2"
-            :title="t('HomeDeck.delete')"
-            :aria-label="t('HomeDeck.delete-named', { name: summary.name })"
-            @click="confirming = true"
-        >
-            <i class="fas fa-trash-alt"></i>
-        </button>
-        <h5 v-if="summary.badge" class="badge">{{ summary.badge }}</h5>
-        <div class="emblem my-2 flex items-center justify-center" aria-hidden="true">
-            <span class="monogram">{{ emblem }}</span>
-        </div>
+            class="open absolute inset-0"
+            type="button"
+            :aria-label="t('HomeDeck.open-named', { name: summary.name })"
+            @click="emit('open', summary.id)"
+        ></button>
+        <span class="monogram my-2" aria-hidden="true">{{ emblem }}</span>
         <h2 class="name">{{ summary.name }}</h2>
-        <p v-if="summary.subtitle" class="subtitle">{{ summary.subtitle }}</p>
+        <h5 v-if="summary.badge" class="badge">{{ summary.badge }}</h5>
         <p v-if="summary.wises.length" class="wises">
             <strong>{{ t('HomeDeck.wises') }}</strong> {{ summary.wises.join(' • ') }}
         </p>
@@ -23,7 +23,18 @@
                 <Badge>{{ chip }}</Badge>
             </li>
         </ul>
-        <div v-if="confirming" class="confirm w-full mt-auto pt-3 flex flex-col gap-3" role="group">
+        <!-- Delete sits beside the open button, not inside it, and above it. -->
+        <button
+            v-if="!confirming"
+            class="trash absolute top-2 right-2 z-10 p-2"
+            type="button"
+            :title="t('HomeDeck.delete')"
+            :aria-label="t('HomeDeck.delete-named', { name: summary.name })"
+            @click="confirming = true"
+        >
+            <i class="fas fa-trash-alt"></i>
+        </button>
+        <div v-else class="confirm relative z-10 w-full mt-auto pt-3 flex flex-col gap-3" role="group">
             <p>{{ t('HomeDeck.confirm-delete', { name: summary.name }) }}</p>
             <div class="flex gap-3">
                 <Button class="flex-1" full-width @click="confirming = false">
@@ -34,12 +45,6 @@
                     <span>{{ t('HomeDeck.delete') }}</span>
                 </Button>
             </div>
-        </div>
-        <div v-else class="w-full mt-auto pt-3">
-            <Button full-width @click="emit('open', summary.id)">
-                <span>{{ t('HomeDeck.open') }}</span>
-                <i class="fas fa-arrow-right"></i>
-            </Button>
         </div>
     </article>
 </template>
@@ -68,12 +73,38 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
 
 <style scoped lang="scss">
 .character-card {
-    min-height: 34rem;
+    min-height: 30rem;
     background-color: var(--background);
     border: 1px solid var(--surface-border);
     border-radius: 5px;
     box-shadow: var(--shadow-sm);
     text-align: center;
+    transition:
+        box-shadow 0.15s ease-in-out,
+        border-color 0.15s ease-in-out;
+
+    &:hover:not(.character-card--confirming) {
+        border-color: var(--primary-alt);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.open {
+    z-index: 1;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: none;
+    cursor: pointer;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-alt);
+        outline-offset: 2px;
+    }
 }
 
 .trash {
@@ -92,8 +123,12 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
     }
 }
 
-.confirm p {
-    font-size: 1.3rem;
+.confirm {
+    cursor: auto;
+
+    p {
+        font-size: 1.3rem;
+    }
 }
 
 .badge {
@@ -101,22 +136,8 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
     margin-right: 0;
 }
 
-.emblem {
-    width: 9rem;
-    height: 9rem;
-    border: 2px solid var(--primary-alt);
-    outline: 1px solid var(--surface-border);
-    outline-offset: 3px;
-    border-radius: 3px;
-    background-color: var(--primary-light);
-}
-
 .name {
     overflow-wrap: anywhere;
-}
-
-.subtitle {
-    opacity: 0.75;
 }
 
 .wises {

@@ -23,31 +23,28 @@ describe('characterSummary', () => {
             id: 'sample-ilsa',
             badge: 'II • Wizard',
             name: 'Ilsa',
-            subtitle: 'Elves of the Misty Isles • Wizard',
             wises: ['cartography', 'local spirits', 'lost relics'],
             chips: ['Curious', 'Stubborn']
         });
     });
 
-    it('leaves out a missing heritage and fills wises from the background', () => {
+    it('fills wises from the background and leaves the badge empty without a path', () => {
         const summary = characterSummary(
             character({ 'background.wises': ['survival', ' ', 'tracks'] }),
             world(),
             'Unnamed'
         );
-        expect(summary.subtitle).toBe('');
         expect(summary.wises).toEqual(['survival', 'tracks']);
         expect(summary.badge).toBe('');
     });
 
     it('names a blank character with the fallback', () => {
         const summary = characterSummary(character({}), world(), 'Unnamed');
-        expect(summary).toMatchObject({ name: 'Unnamed', badge: '', subtitle: '', wises: [], chips: [] });
+        expect(summary).toMatchObject({ name: 'Unnamed', badge: '', wises: [], chips: [] });
     });
 
-    it('shows a custom answer as typed', () => {
-        const summary = characterSummary(character({ 'heritage.name': 'Skyborn', path: 'fighter' }), world(), 'x');
-        expect(summary.subtitle).toBe('Skyborn • Fighter');
+    it('numbers the path badge from the world', () => {
+        const summary = characterSummary(character({ path: 'fighter' }), world(), 'x');
         expect(summary.badge).toBe('I • Fighter');
     });
 });
