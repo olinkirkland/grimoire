@@ -36,10 +36,10 @@ const emit = defineEmits<{ dismiss: [] }>();
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--surface-alt);
+    color: var(--surface-dark);
 
     &:hover {
-        color: var(--primary-alt);
+        color: var(--primary-dark);
     }
 }
 </style>

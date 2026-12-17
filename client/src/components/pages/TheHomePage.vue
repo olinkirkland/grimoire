@@ -1,5 +1,5 @@
 <template>
-    <main class="home w-full min-h-full px-8 py-12 flex flex-col items-center gap-10 max-md:px-4 max-md:py-8">
+    <main class="home w-full min-h-full px-8 py-12 flex flex-col items-center gap-10 max-md:px-6 max-md:py-8">
         <header class="flex flex-col items-center gap-2">
             <h1 class="logo">{{ t('Brand.name') }}</h1>
             <p class="muted">{{ t('Brand.tagline') }}</p>
@@ -17,7 +17,7 @@
         <Button v-if="!summaries.length" class="my-auto" primary xl data-action="new-character" @click="onCreate">
             <span>{{ t('HomeDeck.new') }}</span>
         </Button>
-        <CardDeck v-else class="deck" :summaries="summaries" @open="onOpen" @delete="characterStore.remove($event)" />
+        <CardDeck v-else class="deck" :summaries="summaries" @open="onOpen" />
         <div class="flex flex-wrap items-center justify-center gap-4">
             <Button v-if="summaries.length" primary data-action="new-character" @click="onCreate">
                 <i class="fas fa-plus-circle"></i>

@@ -33,6 +33,7 @@
             >
                 <i class="fas fa-door-open"></i>
             </Button>
+            <CharacterSettings />
             <Button v-if="next" primary data-action="next" @click="router.push(entryLocation(next))">
                 <TalentIcon v-if="next.kind === 'talent'" :core="next.talent.core" />
                 <span>{{ next.kind === 'done' ? t('Create.finish') : (labels[currentIndex + 1] ?? next.label) }}</span>
@@ -67,6 +68,7 @@ import { computed, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { entryIndex, entryLocation, pickedPathName, type CreationEntry } from './create/creation-entries';
+import CharacterSettings from './create/CharacterSettings.vue';
 import CreationDone from './create/CreationDone.vue';
 import CreationRail from './create/CreationRail.vue';
 
@@ -138,7 +140,7 @@ function pathName(id: string): string {
 }
 
 .create__title {
-    color: var(--primary-alt);
+    color: var(--primary-dark);
 }
 
 .create__footer {

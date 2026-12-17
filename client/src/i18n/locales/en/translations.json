@@ -7,10 +7,6 @@
         "label": "Your characters",
         "open-named": "Open {name}",
         "unnamed": "Unnamed",
-        "delete": "Delete",
-        "delete-named": "Delete {name}",
-        "confirm-delete": "Delete {name} for good?",
-        "cancel": "Keep",
         "wises": "Wises:",
         "new": "New Character",
         "previous": "Previous characters",
@@ -48,6 +44,16 @@
         "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This world has 1 error | This world has {count} errors",
         "no-world": "No world is loaded."
+    },
+    "Settings": {
+        "open": "Settings",
+        "title": "Settings",
+        "close": "Close",
+        "delete": "Delete character",
+        "confirm-title": "Delete character",
+        "confirm": "Delete {name} for good? This can't be undone.",
+        "cancel": "Cancel",
+        "confirm-delete": "Delete"
     },
     "Create": {
         "title": "Create a character",

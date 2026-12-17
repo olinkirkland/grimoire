@@ -13,11 +13,7 @@
                     :style="{ '--first': first }"
                 >
                     <li v-for="summary in summaries" :key="summary.id" class="slot flex-none">
-                        <CharacterCard
-                            :summary="summary"
-                            @open="emit('open', $event)"
-                            @delete="emit('delete', $event)"
-                        />
+                        <CharacterCard :summary="summary" @open="emit('open', $event)" />
                     </li>
                 </ul>
             </div>
@@ -57,7 +53,7 @@ import type { CharacterSummary } from '@/utils/character-summary';
 import CharacterCard from './CharacterCard.vue';
 
 const props = defineProps<{ summaries: CharacterSummary[] }>();
-const emit = defineEmits<{ open: [id: string]; delete: [id: string] }>();
+const emit = defineEmits<{ open: [id: string] }>();
 const { t } = useI18n();
 
 const deck = ref<HTMLElement | null>(null);
@@ -116,10 +112,11 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .viewport {
-    // clip (not hidden) so focusing an off-page card can't scroll the viewport behind our transform;
-    // the clip margin keeps the card shadows
+    // clip (not hidden) so focusing an off-page card can't scroll the viewport behind our transform.
+    // The clip margin keeps the whole hover shadow (12px blur) on the outer cards, yet stays under the 2rem gap,
+    // so no off-page neighbour peeks in.
     overflow-x: clip;
-    overflow-clip-margin: 0.6rem;
+    overflow-clip-margin: 1.6rem;
 }
 
 // When paged, the frame is exactly as wide as the cards that fit, so no card peeks in cut off
@@ -152,12 +149,12 @@ onBeforeUnmount(() => {
     height: 1rem;
     padding: 0;
     border-radius: 50%;
-    border: 1px solid var(--primary-alt);
+    border: 1px solid var(--primary-dark);
     background-color: transparent;
     cursor: pointer;
 
     &--active {
-        background-color: var(--primary-alt);
+        background-color: var(--primary-dark);
     }
 }
 

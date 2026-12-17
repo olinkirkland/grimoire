@@ -1,18 +1,12 @@
 <template>
-    <article
-        class="character-card relative h-full p-6 flex flex-col items-center gap-3"
-        :class="{ 'character-card--confirming': confirming }"
-        :aria-label="summary.name"
-    >
+    <article class="character-card relative h-full p-6 flex flex-col items-center gap-3" :aria-label="summary.name">
         <!-- The one open control: it covers the whole card, so a click anywhere on it opens. -->
         <button
-            v-if="!confirming"
             class="open absolute inset-0"
             type="button"
             :aria-label="t('HomeDeck.open-named', { name: summary.name })"
             @click="emit('open', summary.id)"
         ></button>
-        <span class="monogram my-2" aria-hidden="true">{{ emblem }}</span>
         <h2 class="name">{{ summary.name }}</h2>
         <h5 v-if="summary.badge" class="badge">{{ summary.badge }}</h5>
         <p v-if="summary.wises.length" class="wises">
@@ -23,52 +17,18 @@
                 <Badge>{{ chip }}</Badge>
             </li>
         </ul>
-        <!-- Delete sits beside the open button, not inside it, and above it. -->
-        <button
-            v-if="!confirming"
-            class="trash absolute top-2 right-2 z-10 p-2"
-            type="button"
-            :title="t('HomeDeck.delete')"
-            :aria-label="t('HomeDeck.delete-named', { name: summary.name })"
-            @click="confirming = true"
-        >
-            <i class="fas fa-trash-alt"></i>
-        </button>
-        <div v-else class="confirm relative z-10 w-full mt-auto pt-3 flex flex-col gap-3" role="group">
-            <p>{{ t('HomeDeck.confirm-delete', { name: summary.name }) }}</p>
-            <div class="flex gap-3">
-                <Button class="flex-1" full-width @click="confirming = false">
-                    <span>{{ t('HomeDeck.cancel') }}</span>
-                </Button>
-                <Button class="flex-1" full-width danger @click="confirmDelete">
-                    <i class="fas fa-trash-alt"></i>
-                    <span>{{ t('HomeDeck.delete') }}</span>
-                </Button>
-            </div>
-        </div>
     </article>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import type { CharacterSummary } from '@/utils/character-summary';
-import { computed, ref } from 'vue';
 import Badge from './Badge.vue';
-import Button from './Button.vue';
 
-const props = defineProps<{ summary: CharacterSummary }>();
-const emit = defineEmits<{ open: [id: string]; delete: [id: string] }>();
-
-/** Deleting can't be undone, so the trash button first asks. */
-const confirming = ref(false);
-
-function confirmDelete() {
-    confirming.value = false;
-    emit('delete', props.summary.id);
-}
+// Deleting a character lives in the editor's Settings, not on the card.
+defineProps<{ summary: CharacterSummary }>();
+const emit = defineEmits<{ open: [id: string] }>();
 const { t } = useI18n();
-
-const emblem = computed(() => props.summary.emblem || props.summary.name.trim().charAt(0).toUpperCase() || '?');
 </script>
 
 <style scoped lang="scss">
@@ -83,8 +43,8 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
         box-shadow 0.15s ease-in-out,
         border-color 0.15s ease-in-out;
 
-    &:hover:not(.character-card--confirming) {
-        border-color: var(--primary-alt);
+    &:hover {
+        border-color: var(--primary-dark);
         box-shadow: var(--shadow-md);
     }
 }
@@ -102,32 +62,8 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
     }
 
     &:focus-visible {
-        outline: 2px solid var(--primary-alt);
+        outline: 2px solid var(--primary-dark);
         outline-offset: 2px;
-    }
-}
-
-.trash {
-    background: none;
-    border: none;
-    cursor: pointer;
-    opacity: 0.4;
-
-    &:hover,
-    &:focus-visible {
-        opacity: 1;
-    }
-
-    i {
-        color: var(--danger);
-    }
-}
-
-.confirm {
-    cursor: auto;
-
-    p {
-        font-size: 1.3rem;
     }
 }
 

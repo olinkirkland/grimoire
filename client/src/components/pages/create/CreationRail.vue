@@ -93,7 +93,7 @@ watch(
     }
 
     &:hover {
-        color: var(--primary-alt);
+        color: var(--primary-dark);
     }
 
     &--current {

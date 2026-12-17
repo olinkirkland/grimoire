@@ -66,7 +66,7 @@ const open = ref(false);
 
     .talent-card__title,
     .talent-card__info {
-        color: var(--primary-alt);
+        color: var(--primary-dark);
     }
 
     .talent-card__source {
@@ -92,7 +92,7 @@ const open = ref(false);
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--surface-alt);
+    color: var(--surface-dark);
 
     i {
         color: inherit;
@@ -100,7 +100,7 @@ const open = ref(false);
     }
 
     &:focus-visible {
-        outline: 2px solid var(--primary-alt);
+        outline: 2px solid var(--primary-dark);
         outline-offset: 0.2rem;
     }
 }
@@ -108,7 +108,7 @@ const open = ref(false);
 .talent-card__source {
     font-style: italic;
     font-size: 1.4rem;
-    color: var(--surface-alt);
+    color: var(--surface-dark);
 }
 
 .talent-card--unavailable .talent-card__title,

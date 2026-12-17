@@ -160,7 +160,7 @@ async function onShare() {
 }
 
 .sheet-page__back {
-    color: var(--primary-alt);
+    color: var(--primary-dark);
 }
 
 .sheet-page__link {

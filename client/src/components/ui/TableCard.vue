@@ -48,7 +48,7 @@ const props = defineProps({
 
 header {
     text-align: center;
-    color: var(--surface-alt);
+    color: var(--surface-dark);
     border-bottom: 1px dashed var(--surface-border);
 }
 

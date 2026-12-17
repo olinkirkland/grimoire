@@ -127,19 +127,16 @@ describe('TheHomePage', () => {
         unmount();
     });
 
-    it('deletes a character only after confirming', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
-        const { root, store, unmount } = await mountHome();
-        root.querySelector<HTMLButtonElement>('.trash')?.click();
-        await nextTick();
-        expect(store.characters).toHaveLength(1);
-        expect(root.textContent).toContain('Delete Ilsa for good?');
-
-        const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.confirm button'));
-        buttons.find((button) => button.textContent?.includes('Delete'))?.click();
-        await nextTick();
-        expect(store.characters).toHaveLength(0);
-        expect(root.querySelectorAll('.character-card')).toHaveLength(0);
+    it('has no delete button on any card', async () => {
+        const second = { ...sampleCharacter(), id: 'second' };
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter(), second]));
+        const { root, unmount } = await mountHome();
+        expect(root.querySelectorAll('.character-card')).toHaveLength(2);
+        expect(root.querySelector('.trash')).toBeNull();
+        const labels = Array.from(root.querySelectorAll('.character-card button')).map(
+            (button) => `${button.textContent} ${button.getAttribute('aria-label')}`
+        );
+        expect(labels.some((label) => label.includes('Delete'))).toBe(false);
         unmount();
     });
 });

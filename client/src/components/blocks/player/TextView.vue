@@ -25,7 +25,7 @@ const badge = computed(() => {
 <style scoped lang="scss">
 .text-view__title {
     font-size: 1.6rem;
-    color: var(--primary-alt);
+    color: var(--primary-dark);
     text-transform: none;
 
     > span {

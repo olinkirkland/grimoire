@@ -84,7 +84,7 @@ function onClickCopy() {
     header {
         background-color: var(--overlay);
         border-bottom: 1px solid var(--surface-border);
-        color: var(--surface-alt);
+        color: var(--surface-dark);
         text-align: center;
         font-size: 1.2rem;
         text-transform: uppercase;
@@ -93,12 +93,12 @@ function onClickCopy() {
     }
 
     p.crucible-value {
-        color: var(--primary-alt);
+        color: var(--primary-dark);
         text-align: center;
     }
 
     p.crucible-value-empty {
-        color: var(--surface-alt);
+        color: var(--surface-dark);
         text-align: center;
     }
 }

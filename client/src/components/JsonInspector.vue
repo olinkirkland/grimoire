@@ -169,7 +169,7 @@ defineExpose({ open });
     overflow: auto;
     border: 1px solid var(--danger);
     border-radius: 0.4rem;
-    color: var(--danger-alt);
+    color: var(--danger-dark);
 
     code {
         font-weight: bold;

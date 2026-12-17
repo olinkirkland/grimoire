@@ -46,7 +46,7 @@ button {
     border-radius: var(--radius);
 
     &:focus-visible {
-        outline: 2px solid var(--primary-alt);
+        outline: 2px solid var(--primary-dark);
         outline-offset: 0.2rem;
     }
 }
@@ -80,13 +80,13 @@ button:active > .btn__content {
 .btn--primary {
     .btn__content {
         background-color: var(--primary);
-        border: 1px solid var(--primary-alt);
+        border: 1px solid var(--primary-dark);
         * {
             color: var(--background);
         }
     }
     .btn__shadow {
-        background-color: var(--primary-alt);
+        background-color: var(--primary-dark);
     }
 }
 
@@ -102,13 +102,13 @@ button:active > .btn__content {
 .btn--danger {
     .btn__content {
         background-color: var(--danger);
-        border: 1px solid var(--danger-alt);
+        border: 1px solid var(--danger-dark);
         * {
             color: var(--background);
         }
     }
     .btn__shadow {
-        background-color: var(--danger-alt);
+        background-color: var(--danger-dark);
     }
 }
 

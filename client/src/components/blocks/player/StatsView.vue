@@ -78,7 +78,7 @@ function change(id: string, delta: number) {
 <style scoped lang="scss">
 .stats-view__value {
     font-size: 3.2rem;
-    color: var(--primary-alt);
+    color: var(--primary-dark);
 }
 
 .stats-view__name {
