@@ -3,6 +3,7 @@
 - Restyle the Character Editor: Consider how the legacy app was laid out. I want some things carried over:
   - Patterned background
   - top horizontal row for navigating steps
+  
 - Bold font issue: Bold font appears larger than the rest of the font at certain zoom levels. Why is this? Don't implement a fix, but investigate.
 
 - Worlds: being rebuilt on the `grimoire-worlds` branch (modular, data-driven); the earlier plan #46–#56 is on hold below. Not yet covered: **custom talent building blocks** (Identity, trackers such as checkboxes/diminishing pools/counters, rule-hook badges, advancement checkboxes) so users can create or clone/edit talents inside a World; more presets (Low-Fantasy Hearth, Grimdark Renaissance, Blighted Realm, Woodland Critters)
