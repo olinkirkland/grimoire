@@ -43,6 +43,7 @@ describe('character store', () => {
         store.select('a');
         store.setField('path', 'fighter');
         expect(store.character.fields['talents.spellcraft.theorems']).toBeUndefined();
+        expect(store.character.fields['talents.mastered-theorem.theorem']).toBeUndefined();
         store.setField('path', 'wizard');
         store.setField('talents.chosen', ['spellcraft']);
         expect(store.character.fields['talents.spellcraft.theorems']).toBeUndefined();

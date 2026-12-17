@@ -1,6 +1,6 @@
 import { parseCharacter, type Character, type FieldValue, type World } from '@/schema';
 import { withSnapshot } from '@/utils/character-io';
-import { withoutStaleTalentAnswers } from '@/utils/talent-answers';
+import { validFields } from '@/utils/character-fields';
 import {
     clearDraftCharacter,
     readCharacters,
@@ -117,12 +117,13 @@ export const useCharacterStore = defineStore('character', () => {
         dropStaleTalentAnswers();
     }
 
-    /** Answers of talents the character no longer has go, so picking the talent again starts empty. */
+    /** Answers of talents the character no longer has, and answers that went stale with them (Mastered Theorem
+     * after its theorems are gone), go, so picking a talent again starts empty. */
     function dropStaleTalentAnswers() {
         const world = worldStore.world;
         if (!world) return;
         const fields = character.value.fields;
-        const kept = withoutStaleTalentAnswers(fields, world);
+        const kept = validFields(fields, world);
         for (const bind of Object.keys(fields)) if (!(bind in kept)) delete fields[bind];
     }
 

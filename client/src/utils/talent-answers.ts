@@ -1,5 +1,6 @@
 import type { FieldValue } from '@/schema/character';
 import type { World } from '@/schema/world';
+import { walkBlocks } from '@/schema/world-index';
 import { syncTalentPicks } from './talent-picks';
 
 /** The ids of the talents a character holds: each talent picker's synced value (core talent first, then picks). */
@@ -42,6 +43,18 @@ export function withoutStaleTalentAnswers(
         if (!held.has(talent.id)) continue;
         for (const block of [...(talent.blocks ?? []), ...(talent.trackers ?? [])]) {
             if ('bind' in block && block.bind) stale.delete(block.bind);
+        }
+    }
+    // An answer picked from a dropped answer (Mastered Theorem from Spellcraft's theorems) goes with it.
+    // Block value checks can't see this: a source with no answer yet accepts anything.
+    const dependents = [...walkBlocks(world)];
+    for (let grew = true; grew;) {
+        grew = false;
+        for (const { block } of dependents) {
+            if ('source' in block && 'bind' in block && stale.has(block.source) && !stale.has(block.bind)) {
+                stale.add(block.bind);
+                grew = true;
+            }
         }
     }
     return Object.fromEntries(Object.entries(fields).filter(([bind]) => !stale.has(bind)));
