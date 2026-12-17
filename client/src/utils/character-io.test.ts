@@ -60,7 +60,7 @@ describe('reading a character from outside', () => {
         const result = parseCharacter(sampleCharacter(), world);
         if (!result.ok) throw new Error('sample character is invalid');
         const out = withSnapshot(result.value, world);
-        expect(Object.keys(out.worldSnapshot)).toEqual(['world', 'steps', 'talents', 'paths', 'tables', 'sheet']);
+        expect(Object.keys(out.worldSnapshot)).toEqual(['world', 'steps', 'talents', 'paths', 'tables']);
         expect(out.fields).toEqual(result.value.fields);
     });
 

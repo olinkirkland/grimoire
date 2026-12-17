@@ -25,11 +25,12 @@ We start with a **thin end-to-end slice**: one test world with the Fighter and W
 World ──► Steps ──► Blocks
   │                   ▲
   ├─ tables           │  (blocks read tables and other fields)
-  ├─ paths ──► talents ──► blocks + trackers
-  └─ sheet layout ──► regions ──► blocks / "chosen talents"
+  └─ paths ──► talents ──► blocks + trackers
 ```
 
-1. **World:** settings, content tables, paths, talents, an ordered list of steps, the sheet layout, labels and (later) the theme.
+(The world's sheet layout was removed on 2026-12-17, together with the sheet; see [Sheet](#sheet).)
+
+1. **World:** settings, content tables, paths, talents, an ordered list of steps, labels and (later) the theme. (The sheet layout is removed for now; see [Sheet](#sheet).)
 2. **Step:** `{ id, label, blocks[] }`. Steps are data, so a world can add, remove, rename and reorder them. No step is special in code.
 3. **Block:** the only unit written in code. Each **block type** is one module with four parts:
 
@@ -38,11 +39,11 @@ World ──► Steps ──► Blocks
 | **Config schema** | Typed settings and a validator for the block's JSON.                            |
 | **Player view**   | The input the player uses during creation.                                      |
 | **Designer form** | The properties-drawer form that edits the block's config in the World Designer. |
-| **Sheet view**    | How the block's value prints on the sheet (may be "none").                      |
+| **Sheet view**    | _Removed for now (2026-12-17), to be redesigned with the sheet._                |
 
 Adding a new block type is code. Using one is pure JSON. Because every block type ships its designer form, every creation page gets its design page for free.
 
-**Where the parts live** (decided 2026-12-17): the block module in `client/src/blocks/` holds the config schema, its links and its value schema, and has no Vue code. The views are listed per surface, keyed by block type: player views in `client/src/components/blocks/player/index.ts`, sheet views in `client/src/components/blocks/sheet/index.ts`, and later designer forms in their own list. A test checks that every block type has an entry in each list. This lets the player flow, the sheet and the designer be built in parallel.
+**Where the parts live** (decided 2026-12-17): the block module in `client/src/blocks/` holds the config schema, its links and its value schema, and has no Vue code. The views are listed per surface, keyed by block type: player views in `client/src/components/blocks/player/index.ts` and later designer forms in their own list. A test checks that every block type has an entry in each list. This lets the player flow and the designer be built in parallel. (Sheet views lived in `client/src/components/blocks/sheet/index.ts` until the sheet was removed on 2026-12-17; the redesigned sheet will bring its own surface.)
 
 ## Block catalogue
 
@@ -96,20 +97,21 @@ Values are validated against the block definitions on load (imports, share links
 
 ### The world snapshot
 
-`worldSnapshot` holds the part of the world this one character needs, so an exported file or a share link can be read and printed without that world (`client/src/utils/world-snapshot.ts`). It is rebuilt from the live world every time the character is saved, exported or shared:
+`worldSnapshot` holds the part of the world this one character needs, so an exported file or a share link can be read without that world (`client/src/utils/world-snapshot.ts`). It is rebuilt from the live world every time the character is saved, exported or shared:
 
 ```json
 {
     "world": { "id": "test-world", "name": "Test World", "version": "…" },
-    "steps": [{ "id": "path", "label": "Path", "blocks": ["only blocks whose bind the character fills or the sheet prints"] }],
+    "steps": [{ "id": "path", "label": "Path", "blocks": ["only blocks whose bind the character fills"] }],
     "talents": ["the full definitions of the talents taken (or whose blocks hold an answer)"],
     "paths": ["only the paths the answers name"],
-    "tables": { "backgrounds": { "label": "…", "entries": ["only the entries the answers name"] } },
-    "sheet": { "regions": { "…": "the world's sheet layout, as is" } }
+    "tables": { "backgrounds": { "label": "…", "entries": ["only the entries the answers name"] } }
 }
 ```
 
-Text blocks, unused talents, other paths and unpicked table entries are left out. A character of the live world is always checked against the live world; the snapshot is used only when its `worldId` is a different world, and then it is rebuilt into a world (`snapshotWorld`) to validate the answers and print the sheet. Such a character can be viewed (shared link) but not added to the saved list, which only keeps characters of the live world. For the test world the snapshot is about 5 KB of JSON; a full Wizard or Fighter makes a share link of about 2,900 characters (about 670 without the snapshot).
+Snapshots made before 2026-12-17 also carry a `sheet` key (the world's sheet layout); the reader ignores it, so those files and share links still load. New snapshots don't write it.
+
+Text blocks, unused talents, other paths and unpicked table entries are left out. A character of the live world is always checked against the live world; the snapshot is used only when its `worldId` is a different world, and then it is rebuilt into a world (`snapshotWorld`) to validate the answers. Such a character can be viewed (shared link) but not added to the saved list, which only keeps characters of the live world. For the test world the snapshot of a full Wizard (the sample character) is about 6 KB of JSON, and its share link is about 3,300 characters (about 620 without the snapshot); dropping the sheet layout on 2026-12-17 saved about 120 characters.
 
 ### Share links
 
@@ -165,7 +167,7 @@ A world's `steps` array is the flow.
 
 ## Sheet
 
-There is one sheet: a fixed frame of **regions** (identity, stats, conditions, backgrounds & wises, path panel, experience…). The world's `sheet` lists what goes in each region: field blocks or `"chosen-talents"`. Values print through each block's **sheet view**, and trackers print through the `tracker` block. There's no per-path sheet code.
+**Removed for now (2026-12-17), to be redesigned from scratch.** The first version had a fixed frame of regions filled from a world `sheet` section, a per-block sheet view for every block type, and print CSS; all of that (the renderer, the sheet views, the world's `sheet` section and the snapshot's copy of it) was taken out, and the old code stays in git history. The character page (`/sheet/:characterId`, `/sheet/shared#…`) stays: it shows the character's name, a short "coming later" message, and Home, Edit, Export, Copy share link and Save to my characters. Print is gone until the new sheet.
 
 ## JSON inspector (tilde overlay)
 
@@ -219,7 +221,7 @@ Themes (`_prompts/builder-theme.md`) come later.
     - Path: `choice` of Fighter or Wizard.
     - Talents: `talent-picker` + talent pages.
     - Stats.
-- **The end of the flow is the sheet**; there is no separate Review step.
+- **The end of the flow is the sheet**; there is no separate Review step. (Until the new sheet, the Done page's button opens the character page.)
 - **Fighter:**
     - Weapon Mastery: `choice` + `text-field` + `crucible`, plus a box tracker with growth boxes.
     - Bulwark: pool.
@@ -244,7 +246,7 @@ Themes (`_prompts/builder-theme.md`) come later.
     - `test-world.json`.
 3. **JSON inspector overlay** (S): the tilde overlay above. It's small and helps every later task, so it goes early.
 4. **Player renderer + creation flow** (L): step renderer, block player views for the catalogue (minus later ones), `bind`/`source`/`filterBy`, talent pages, and a character store with a new localStorage key.
-5. **Sheet renderer** (M): frame + regions, block sheet views, trackers, print. Can run beside 4 once 2 is merged.
+5. **Sheet renderer** (M): frame + regions, block sheet views, trackers, print. Can run beside 4 once 2 is merged. _(Built, then removed on 2026-12-17 to be redesigned; see [Sheet](#sheet).)_
 6. **Save / export / share** (M): JSON export and import, a share link that carries the character in the URL; no shortener for now, and the character snapshot. It also adds the `/sheet` page and route, the Finish → sheet link, and switches the sheet's talent text to `RichText`.
 7. **Designer shell** (L): three panes, Edit/Test, step rail (add, reorder, rename, remove), save and export the world.
 8. **Designer block forms** (L): designer forms for every block type, the block palette, and Paths & Talents editing.

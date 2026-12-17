@@ -1544,33 +1544,5 @@
                 }
             ]
         }
-    ],
-    "sheet": {
-        "regions": {
-            "identity": ["identity.name", "heritage.name", "personality.features"],
-            "stats": ["stats"],
-            "conditions": [
-                {
-                    "type": "tracker",
-                    "label": "Story",
-                    "kind": "boxes",
-                    "count": 2
-                },
-                {
-                    "type": "tracker",
-                    "label": "Spark",
-                    "kind": "boxes",
-                    "count": 2
-                }
-            ],
-            "background": [
-                "heritage.wises",
-                "background",
-                "background.wises",
-                "personality.traits",
-                "personality.desires"
-            ],
-            "path": ["path", "chosen-talents"]
-        }
-    }
+    ]
 }

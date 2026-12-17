@@ -121,12 +121,6 @@ describe('parseWorld', () => {
         expectError(two, 'paths[0]', /2 core talents/);
     });
 
-    it('rejects sheet items that are not binds', () => {
-        const w = world();
-        w.sheet.regions.identity = ['identity.name', 'identity.player'];
-        expectError(w, 'sheet.regions.identity[1]', /not an existing bind/);
-    });
-
     it('rejects payloads that write to unknown binds or with wrong values', () => {
         const w = world();
         const entry = w.tables.backgrounds.entries[0];

@@ -7,7 +7,7 @@ export interface BlockSite {
     path: JsonPathSegment[];
 }
 
-/** Every block in a world: step blocks, talent blocks, talent trackers and sheet-only blocks. */
+/** Every block in a world: step blocks, talent blocks and talent trackers. */
 export function* walkBlocks(world: World): Generator<BlockSite> {
     for (const [s, step] of world.steps.entries()) {
         for (const [b, block] of step.blocks.entries()) yield { block, path: ['steps', s, 'blocks', b] };
@@ -16,11 +16,6 @@ export function* walkBlocks(world: World): Generator<BlockSite> {
         for (const [b, block] of (talent.blocks ?? []).entries()) yield { block, path: ['talents', t, 'blocks', b] };
         for (const [k, tracker] of (talent.trackers ?? []).entries())
             yield { block: tracker, path: ['talents', t, 'trackers', k] };
-    }
-    for (const [region, items] of Object.entries(world.sheet.regions)) {
-        for (const [i, item] of (items ?? []).entries()) {
-            if (typeof item !== 'string') yield { block: item, path: ['sheet', 'regions', region, i] };
-        }
     }
 }
 

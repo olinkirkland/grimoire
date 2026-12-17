@@ -15,10 +15,6 @@
                     <span>{{ t('SheetPage.save') }}</span>
                 </Button>
                 <div class="ml-auto flex flex-wrap gap-3">
-                    <Button data-action="print" @click="onPrint">
-                        <i class="fas fa-print"></i>
-                        <span>{{ t('SheetPage.print') }}</span>
-                    </Button>
                     <Button data-action="export" @click="onExport">
                         <i class="fas fa-download"></i>
                         <span>{{ t('SheetPage.export') }}</span>
@@ -47,13 +43,15 @@
             <p v-if="shared" class="sheet-page__shared muted">
                 {{ view.fromSnapshot ? t('SheetPage.other-world', { world: view.world.name }) : t('SheetPage.shared') }}
             </p>
-            <CharacterSheet :world="view.world" :character="view.character" />
+            <section class="sheet-page__tbd w-full flex flex-col items-center gap-3 py-12" data-tbd>
+                <h1>{{ characterName || t('HomeDeck.unnamed') }}</h1>
+                <p class="muted">{{ t('SheetPage.coming-later') }}</p>
+            </section>
         </template>
     </main>
 </template>
 
 <script setup lang="ts">
-import CharacterSheet from '@/components/sheet/CharacterSheet.vue';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { PageName } from '@/router';
@@ -73,7 +71,10 @@ type View =
     | { status: 'error'; message: string }
     | { status: 'ok'; character: Character; world: World; fromSnapshot: boolean };
 
-/** One character's printable sheet: a saved one by id, or a shared one decoded from the link's hash. */
+/**
+ * One character's page: a saved one by id, or a shared one decoded from the link's hash.
+ * The sheet itself is removed for now (to be redesigned); the page shows the name and the actions.
+ */
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -107,6 +108,12 @@ watch(
     { immediate: true }
 );
 
+const characterName = computed(() => {
+    const value = view.value;
+    const name = value.status === 'ok' ? value.character.fields[SUMMARY_BINDS.name] : undefined;
+    return typeof name === 'string' ? name.trim() : '';
+});
+
 function dismiss() {
     message.value = null;
     fallbackLink.value = null;
@@ -129,10 +136,6 @@ function onSave() {
     if (!character) return;
     const id = characterStore.add(character);
     void router.push({ name: PageName.SHEET, params: { characterId: id } });
-}
-
-function onPrint() {
-    window.print();
 }
 
 function onExport() {
@@ -164,25 +167,5 @@ async function onShare() {
     border: 1px solid var(--surface-border);
     border-radius: 5px;
     font-family: monospace;
-}
-
-@media print {
-    .sheet-page__bar,
-    .sheet-page__notice,
-    .sheet-page__shared {
-        display: none;
-    }
-}
-</style>
-
-<style lang="scss">
-@media print {
-    // The app shell scrolls inside a fixed-height box on screen; let the sheet flow onto paper instead.
-    .app-layout,
-    .sheet-page {
-        height: auto;
-        min-height: 0;
-        overflow: visible;
-    }
 }
 </style>

@@ -40,7 +40,7 @@ export interface BlockRefs {
 /**
  * A block type is one module: its config schema, its links and the schema of the value it binds.
  * Its views are listed per surface, keyed by block type (`components/blocks/player/index.ts`,
- * `components/blocks/sheet/index.ts`, later the designer forms).
+ * later the designer forms).
  */
 export interface BlockType<C extends { type: string }> {
     type: C['type'];
