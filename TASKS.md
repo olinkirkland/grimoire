@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #67 -->
+<!-- Next available ID: #70 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -16,7 +16,10 @@ Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `
 - [x] #61 **Sheet renderer** (M) — frame + regions, block sheet views (listed in `components/blocks/sheet/index.ts`), trackers, print; a sheet component with no route yet. _After #59; alongside #60._
 - [x] #66 **New home page** (M) — trimmed old #49 plan (`_prompts/home-page-redesign*.png`): title + subtitle, a deck of character cards (path badge, name, heritage • path, wises, trait chips, Open Sheet), a dashed New Character card, pager and arrows on desktop, stacked on mobile; no portraits, world dropdown, Worlds or World Builder buttons yet. Phase 1 (alongside #60): presentational `ui/` cards and deck, props only. Phase 2 (after #60 merges): wire into `TheHomePage.vue` with a saved-characters list in the character store (New / Open / Delete). _Alongside #60, then after it._
 - [x] #62 **Save / export / share** (M) — JSON export/import (local saving of the character list comes with #66), character snapshot; a share link carries the character in the URL itself. No shortener or server in the new app for now. Also adds the `/sheet` page and route, the Finish → sheet link, and switches the sheet's talent text to `RichText`. The home card's Open goes to the sheet, and its label goes back to "Open Sheet". _After #60 and #61._
-- [ ] #63 **Designer shell** (L) — three panes, Edit/Test, step rail (add/reorder/rename/remove), save/export world. _After #62._
+- [ ] #67 **Complete the test world from legacy data** (M) — content only, in `client/src/worlds/test-world.json` (plus world tests). Port the full tables the legacy app already ships (`legacy/client/src/assets/data/`: heritages, backgrounds, weapon-origin, spellcraft, talents and the look tables) in place of the trimmed ones: folk, land and mood; all 17 backgrounds; weapon origins; spell style, essence and form. Use the real Fighter and Wizard talent text and page numbers. Replace or flag invented content: background tags (Crafter, Hunter, Mariner), sheet region names, Spark/Story tracker sizes, the "core talent" sentence. Fix the weapon-origin text that says "roll twice" while its crucible has one table. Report what still has no legacy source. _Finish the slice; alongside #68._
+- [ ] #68 **Path switch clears stale talent answers** (S) — when the path (and so the core talent) changes, or a talent is unpicked, drop the saved answers of talents the character no longer has (e.g. Spellcraft theorems on a Fighter), in the character store / `utils/character-fields.ts`, with tests. Keep the existing rule that edited payload fields aren't cleared silently. _Finish the slice; alongside #67._
+- [ ] #69 **Walkthrough fixes** (S–M, sized after the walkthrough) — you walk a Fighter and a Wizard end to end (`npm run dev` → New Character → Finish → sheet → share); the Repo Hub turns your notes into fixes here. Candidates from reviews: low-contrast toggle cards, Finish going straight to the sheet, opening a saved character where you left off. _After #67 and #68._
+- [ ] #63 **Designer shell** (L) — three panes, Edit/Test, step rail (add/reorder/rename/remove), save/export world. _After #69._
 - [ ] #64 **Designer block forms** (L) — designer form per block type, block palette, Paths & Talents editing. _After #63._
 
 ## P2 — Features & polish
