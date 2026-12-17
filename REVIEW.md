@@ -226,3 +226,13 @@ Follow-ups:
 - The crucible "Use" button still points down, though Features now sit above it (crucible restyle).
 - On Heritage, the crucible still sits above the name field.
 - The "N picks left" note sits outside the cards, between them.
+
+### New typography (#76)
+
+- **Browser check (built app):** Grenze Gotisch 900 logo is ink (#3a3228) at 64px after fix 6eb427c (a scoped h1 rule in TheHomePage.vue had made it olive). Piazzolla 700 h2 with the bronze gradient, ink monograms with the shadow, no console errors. Not checked: dev-mode preload path for Grenze, other browsers.
+- **Guesses:** every h2 is styled globally (fit-content width, gradient text); TableCard titles take the full title style and are centred with `mx-auto`.
+- **Follow-ups:**
+  - monogram box / olive emblem fill is left to #77;
+  - consider `text-align: center` on multi-line character names;
+  - decide whether TableCard titles should keep the full title style;
+  - npm warned about install scripts of existing packages (not new).
