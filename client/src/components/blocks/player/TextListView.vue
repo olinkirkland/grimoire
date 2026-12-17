@@ -1,0 +1,84 @@
+<template>
+    <div class="text-list flex flex-col gap-3 w-full">
+        <h4 v-if="block.label" class="text-list__label">{{ block.label }}</h4>
+        <ul class="grid grid-cols-3 gap-4 max-md:grid-cols-1">
+            <li v-for="(item, index) in slots" :key="index" class="flex gap-2">
+                <InputGroup
+                    :model-value="item"
+                    :placeholder="block.placeholders?.[index]"
+                    @update:model-value="(text: string) => onInput(index, text)"
+                >
+                    <span>#{{ index + 1 }}</span>
+                </InputGroup>
+                <Button
+                    v-if="index >= block.count"
+                    square
+                    :title="t('Create.TextList.remove')"
+                    :aria-label="t('Create.TextList.remove')"
+                    @click="onRemove(index)"
+                >
+                    <i class="fas fa-times"></i>
+                </Button>
+            </li>
+        </ul>
+        <div v-if="canGrow">
+            <Button @click="onAdd">
+                <i class="fas fa-plus"></i>
+                <span>{{ t('Create.TextList.add') }}</span>
+            </Button>
+        </div>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { textListLimit, type TextListBlock } from '@/blocks/text-list';
+import Button from '@/components/ui/Button.vue';
+import InputGroup from '@/components/ui/InputGroup.vue';
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useCharacterFields, useStringListField } from './use-field';
+
+const props = defineProps<{ block: TextListBlock }>();
+const { t } = useI18n();
+const { write } = useCharacterFields();
+const values = useStringListField(() => props.block.bind);
+
+/** Empty slots shown after the stored values (added with "Add", or emptied while typing). */
+const extra = ref(0);
+
+const limit = computed(() => textListLimit(props.block));
+const slotCount = computed(() => Math.min(limit.value, Math.max(props.block.count, values.value.length + extra.value)));
+const slots = computed(() => Array.from({ length: slotCount.value }, (_, index) => values.value[index] ?? ''));
+const canGrow = computed(() => Boolean(props.block.growable) && slotCount.value < limit.value);
+
+/** Stores the slots without trailing empty ones and keeps `visible` slots on screen. */
+function store(list: string[], visible: number) {
+    const trimmed = [...list];
+    while (trimmed.length && trimmed[trimmed.length - 1] === '') trimmed.pop();
+    extra.value = Math.max(0, visible - trimmed.length);
+    write(props.block.bind, trimmed);
+}
+
+function onInput(index: number, text: string) {
+    const list = [...slots.value];
+    list[index] = text;
+    store(list, slotCount.value);
+}
+
+function onAdd() {
+    extra.value = slotCount.value + 1 - values.value.length;
+}
+
+function onRemove(index: number) {
+    store(
+        slots.value.filter((_, i) => i !== index),
+        slotCount.value - 1
+    );
+}
+</script>
+
+<style scoped lang="scss">
+.text-list__label {
+    text-align: left;
+}
+</style>

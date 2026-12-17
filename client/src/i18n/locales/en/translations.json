@@ -32,5 +32,82 @@
         "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This world has 1 error | This world has {count} errors",
         "no-world": "No world is loaded."
+    },
+    "Home": {
+        "create": "Create a character",
+        "continue": "Continue your character",
+        "new": "Start a new character",
+        "confirm-new": "Discard and start over?"
+    },
+    "Create": {
+        "title": "Create a character",
+        "pages": "Steps",
+        "back": "Back",
+        "next": "Next",
+        "finish": "Finish",
+        "home": "Home",
+        "talent-page": "Talent",
+        "Done": {
+            "label": "Done",
+            "title": "Your character is ready",
+            "body": "Everything you chose is saved in this browser.",
+            "missing": "Some picks are still open. You can go back and make them any time:",
+            "complete": "Every pick is made."
+        },
+        "Missing": {
+            "picks": "No picks left | 1 pick left | {count} picks left",
+            "points": "No points left | 1 point left to spend | {count} points left to spend",
+            "short-picks": "{count} to pick",
+            "short-points": "{count} pts"
+        },
+        "Text": {
+            "advice": "Advice",
+            "optional": "Optional",
+            "example": "Example",
+            "growth": "Growth"
+        },
+        "TextList": {
+            "add": "Add",
+            "remove": "Remove"
+        },
+        "Choice": {
+            "no-options": "Nothing to choose from yet. Earlier answers fill this list.",
+            "custom": "Your own",
+            "custom-placeholder": "Or write your own"
+        },
+        "PlusMinus": {
+            "plus": "You are",
+            "minus": "You aren't",
+            "none": "Not chosen"
+        },
+        "Crucible": {
+            "use": "Use “{phrase}”",
+            "full": "The list is full. Clear an entry to add another."
+        },
+        "Stats": {
+            "points-left": "No points left to spend (of {total}) | 1 point left to spend (of {total}) | {left} points left to spend (of {total})",
+            "lower": "Lower {stat}",
+            "raise": "Raise {stat}"
+        },
+        "Tracker": {
+            "pool": "{count}d",
+            "mark": "Mark box {index} of {label}",
+            "growth": "+1 with growth | +{count} with growth"
+        },
+        "Talents": {
+            "no-path": "Choose a path first; your talents depend on it.",
+            "chosen": "Your talents ({made} of {total} picked)",
+            "core": "Core",
+            "growth": "Growth:",
+            "own-path": "{path} talents",
+            "other-paths": "Talents of other paths",
+            "add": "Add",
+            "remove": "Remove"
+        }
+    },
+    "Notice": {
+        "invalid-save": "Your saved character couldn't be read, so a new one was started.",
+        "save-failed": "Your character couldn't be saved in this browser.",
+        "dismiss": "Dismiss"
     }
 }
