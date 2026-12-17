@@ -207,3 +207,22 @@ Checked only through component tests; never opened in a browser or print preview
 - [ ] The copied `PickList` still uses `v-html`.
 - [ ] Selected text on `ToggleCard` is low-contrast.
 - [ ] The invalid-save notice could live in `App.vue` to show on every page. A failed clipboard copy gives no message.
+
+### Restyle: Personality & Look + talents (#75)
+
+Hub browser check (built app, desktop and 375px, Wizard): talents list has chosen talents on top (core first), zebra rows, SVG icons, locked Arcane Training dimmed with the lock left of a disabled "+ Add", lock popover not clipped; Personality & Look questions in cards with inset option grids, Features #1–#3 above the crucibles; no horizontal overflow, no console errors.
+
+Worker guesses:
+- No modal exists, so the info button opens a talent's rules and growth inline.
+- Trackers always show on chosen talents; on list rows only when info is open.
+- Every text field and text list on every step gets a card (Heritage and Background too).
+- The existing three-way trait click (picked → "not this one" → unpicked) is kept; the test world asks for one "not" trait/desire. (The Hub's earlier "two states" note was wrong: the new app already had the third state.)
+- One zebra list with own path first; the "{path} talents" / "Talents of other paths" headings are gone.
+
+Follow-ups:
+- Trait and desire options still show in Title Case ("Brave"); the design system says lowercase. A test-world content fix.
+- The design puts each question's instructions inside its card and traits beside desires; both need block grouping in the world format.
+- The talent search field from the design isn't built.
+- The crucible "Use" button still points down, though Features now sit above it (crucible restyle).
+- On Heritage, the crucible still sits above the name field.
+- The "N picks left" note sits outside the cards, between them.
