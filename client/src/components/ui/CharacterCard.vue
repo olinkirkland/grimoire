@@ -19,7 +19,9 @@
             <strong>{{ t('HomeDeck.wises') }}</strong> {{ summary.wises.join(' • ') }}
         </p>
         <ul v-if="summary.chips.length" class="chips flex flex-wrap justify-center gap-2">
-            <li v-for="chip in summary.chips" :key="chip" class="chip px-3 py-1">{{ chip }}</li>
+            <li v-for="chip in summary.chips" :key="chip" class="chip">
+                <Badge>{{ chip }}</Badge>
+            </li>
         </ul>
         <div v-if="confirming" class="confirm w-full mt-auto pt-3 flex flex-col gap-3" role="group">
             <p>{{ t('HomeDeck.confirm-delete', { name: summary.name }) }}</p>
@@ -46,6 +48,7 @@
 import { useI18n } from 'vue-i18n';
 import type { CharacterSummary } from '@/utils/character-summary';
 import { computed, ref } from 'vue';
+import Badge from './Badge.vue';
 import Button from './Button.vue';
 
 const props = defineProps<{ summary: CharacterSummary }>();
@@ -131,12 +134,5 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
     strong {
         font-weight: bold;
     }
-}
-
-.chip {
-    font-size: 1.2rem;
-    border: 1px solid var(--surface-border);
-    border-radius: 3px;
-    background-color: var(--primary-light);
 }
 </style>

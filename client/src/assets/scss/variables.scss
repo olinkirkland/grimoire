@@ -8,20 +8,22 @@
 // Colors & Shadows
 :root {
     // Core
-    --primary-light: #dde0d2;
-    --primary: #717854;
-    --primary-alt: #5c614b;
-    --background: #edeae3; // Background
-    --surface: #ded9cf; // For cards, modals, or containers
-    --surface-border: #c4bfb2; // For borders, dividers, or outlines
-    --surface-alt: #a5998d; // For cards, modals, or containers that need to be more prominent
+    // Olive is the only accent: it marks what is chosen, active or primary
+    --primary-light: #dde0d2; // Fill of a selected card
+    --primary: #717854; // Primary button, active step, selected text, typed input values
+    --primary-alt: #5c614b; // Primary button edge and shadow, focus ring, link hover
+    --background: #edeae3; // Cards, inputs, buttons, the step row; text on dark fills
+    --surface: #ded9cf; // The page behind everything, under the floral pattern
+    --surface-border: #c4bfb2; // Card borders, dividers, the button's under-shadow
+    --surface-alt: #a5998d; // Section titles, table headers, unpicked hints, input borders, ribbons
     --badge-color: var(--surface-alt); // Fill colour of the ribbon badges (h5)
-    --text: #000000; // Text color
-    --overlay: rgba(0, 0, 0, 0.05); // For overlays, modals, or dark backgrounds
+    --text: #000000; // Body text: always pure black
+    --on-surface: var(--text); // Text on any paper surface (same as --text)
+    --overlay: rgba(0, 0, 0, 0.05); // Inset areas inside a card: pick lists, zebra rows
 
     // Additional
-    --danger: #7a2727; // Used for danger states, alerts
-    --danger-alt: #4b1313; // Used for danger states, alerts
+    --danger: #7a2727; // Only buttons that delete or discard
+    --danger-alt: #4b1313; // Their edge and shadow
 
     // Utility
     --error: #f03e3e; // Used for error states, alerts
@@ -39,4 +41,10 @@
     --shadow-md: rgba(0, 0, 0, 0.4) 0px 2px 12px;
     --shadow-lg: rgba(0, 0, 0, 0.4) 0px 10px 15px;
     --shadow-text: rgba(0, 0, 0, 0.4) 2px 2px 2px;
+}
+
+// Shape and space (see design/design-system/design-system.md)
+:root {
+    --radius: 5px; // Every corner
+    --step-width: 96rem; // A step is a column of cards at most this wide
 }

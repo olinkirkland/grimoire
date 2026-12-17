@@ -1,12 +1,7 @@
 <template>
-    <ReferenceCard :page="block.page ?? 0" class="text-view" :class="`text-view--${block.variant ?? 'plain'}`">
-        <div class="flex flex-col gap-2">
-            <h3 v-if="block.title || badge" class="text-view__title flex items-center">
-                <h5 v-if="badge">{{ badge }}</h5>
-                <span v-if="block.title">{{ block.title }}</span>
-            </h3>
-            <RichText :text="block.body" />
-        </div>
+    <ReferenceCard :label="badge" class="text-view" :class="`text-view--${block.variant ?? 'plain'}`">
+        <h3 v-if="block.title" class="text-view__title mb-2">{{ block.title }}</h3>
+        <RichText :text="block.body" />
     </ReferenceCard>
 </template>
 

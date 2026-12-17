@@ -30,7 +30,8 @@
         "roll": "Roll"
     },
     "Reference": {
-        "page": "Page {page}"
+        "page": "Page {page}",
+        "guide": "Guide"
     },
     "Inspector": {
         "title": "JSON inspector",
@@ -55,11 +56,10 @@
     "Create": {
         "title": "Create a character",
         "pages": "Steps",
-        "back": "Back",
         "next": "Next",
         "finish": "Finish",
         "home": "Home",
-        "talent-page": "Talent",
+        "path-of": "Path of the {path}",
         "Done": {
             "label": "Done",
             "title": "Your character is ready",

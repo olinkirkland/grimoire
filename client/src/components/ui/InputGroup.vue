@@ -89,7 +89,7 @@ function onPressEnterKey() {
 
 <style scoped lang="scss">
 .input-group {
-    border-radius: 5px;
+    border-radius: var(--radius);
     height: 3.2rem;
     min-height: 3.2rem;
     background-color: var(--background);
@@ -108,8 +108,8 @@ function onPressEnterKey() {
         background-color: var(--surface);
         border-right: 1px solid var(--surface-alt);
         white-space: nowrap;
-        border-top-left-radius: 5px;
-        border-bottom-left-radius: 5px;
+        border-top-left-radius: var(--radius);
+        border-bottom-left-radius: var(--radius);
     }
 
     > .append {
@@ -135,6 +135,7 @@ function onPressEnterKey() {
         &::placeholder {
             opacity: 0.5;
             font-style: italic;
+            color: var(--text);
         }
     }
 

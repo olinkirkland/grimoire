@@ -1,5 +1,6 @@
 <template>
     <div class="app-layout relative overflow-hidden flex flex-col">
+        <div class="pattern absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         <router-view />
         <JsonInspector />
     </div>
@@ -20,5 +21,14 @@ import JsonInspector from '@/components/JsonInspector.vue';
     height: 100dvh; // Uses the dynamic viewport height (iOS Safari)
     min-height: -webkit-fill-available; // Fallback for iOS Safari
     background-color: var(--surface);
+    isolation: isolate; // Own stacking context, so the pattern can sit under the pages (z-index -1) yet over this fill
+}
+
+// The worn-paper floral pattern behind every page
+.pattern {
+    z-index: -1;
+    background-image: url('@/assets/images/floral.png');
+    background-size: 20rem;
+    opacity: 0.05;
 }
 </style>
