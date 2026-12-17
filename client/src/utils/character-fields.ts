@@ -2,15 +2,17 @@ import { getBlockType } from '@/blocks/registry';
 import type { FieldValue } from '@/schema/character';
 import { indexBinds } from '@/schema/world-index';
 import type { World } from '@/schema/world';
+import { withoutStaleTalentAnswers } from './talent-answers';
 
 /**
  * The fields that pass their block's value check, so a saved character always loads. Answers that
- * went stale (a Mastered Theorem whose theorem was renamed) are left out. Repeats until stable,
+ * went stale (a Mastered Theorem whose theorem was renamed) are left out, and so are the answers of talents the
+ * character no longer has (Spellcraft theorems after switching to Fighter). Repeats until stable,
  * since dropping one answer can change the options of another.
  */
 export function validFields(fields: Readonly<Record<string, FieldValue>>, world: World): Record<string, FieldValue> {
     const binds = indexBinds(world);
-    let current: Record<string, FieldValue> = { ...fields };
+    let current = withoutStaleTalentAnswers(fields, world);
     for (let pass = 0; pass < 10; pass++) {
         const next: Record<string, FieldValue> = {};
         for (const [bind, value] of Object.entries(current)) {

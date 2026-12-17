@@ -1,5 +1,6 @@
 import { parseCharacter, type Character, type FieldValue, type World } from '@/schema';
 import { withSnapshot } from '@/utils/character-io';
+import { withoutStaleTalentAnswers } from '@/utils/talent-answers';
 import {
     clearDraftCharacter,
     readCharacters,
@@ -108,10 +109,21 @@ export const useCharacterStore = defineStore('character', () => {
             currentId.value = fresh.value.id;
         }
         character.value.fields[bind] = value;
+        dropStaleTalentAnswers();
     }
 
     function clearField(bind: string) {
         delete character.value.fields[bind];
+        dropStaleTalentAnswers();
+    }
+
+    /** Answers of talents the character no longer has go, so picking the talent again starts empty. */
+    function dropStaleTalentAnswers() {
+        const world = worldStore.world;
+        if (!world) return;
+        const fields = character.value.fields;
+        const kept = withoutStaleTalentAnswers(fields, world);
+        for (const bind of Object.keys(fields)) if (!(bind in kept)) delete fields[bind];
     }
 
     /** Starts a new, blank character for the creation flow. */
