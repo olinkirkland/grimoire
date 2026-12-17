@@ -818,7 +818,7 @@
         <main class="doc">
             <header class="doc-header">
                 <h1 class="logo">Grimoire</h1>
-                <p>Design system, taken from the legacy app. <span class="muted">Draft, round 3.</span></p>
+                <p>Design system, taken from the legacy app. <span class="muted">Draft, round 4.</span></p>
             </header>
 
             <!-- ============ Principles ============ -->
@@ -1154,30 +1154,15 @@
                 <div class="grid-2">
                     <div class="card">
                         <p>
-                            <span class="ribbon">Info</span>Your <strong>path</strong> is a collection of talents
+                            <span class="ribbon">Guide</span>Your <strong>path</strong> is a collection of talents
                             grouped by common adventuring themes. Choose a path below.
                         </p>
                     </div>
                     <div class="card">
                         <span class="spec"
-                            >Reference card: the step's instructions. It always starts with a ribbon label, added by the
-                            card itself, so every step reads the same. No book icon or page numbers.</span
+                            >Reference card: the step's instructions. It always starts with a "Guide" ribbon, added by
+                            the card itself, so every step reads the same. No book icon or page numbers.</span
                         >
-                    </div>
-                </div>
-                <h4 style="text-align: left">Label candidates (pick one)</h4>
-                <div class="grid-2">
-                    <div class="card">
-                        <p><span class="ribbon">Info</span>Choose a path below.</p>
-                    </div>
-                    <div class="card">
-                        <p><span class="ribbon">How to</span>Choose a path below.</p>
-                    </div>
-                    <div class="card">
-                        <p><span class="ribbon">Guide</span>Choose a path below.</p>
-                    </div>
-                    <div class="card">
-                        <p><span class="ribbon">Rules</span>Choose a path below.</p>
                     </div>
                 </div>
                 <div class="grid-3">
@@ -1454,7 +1439,8 @@
                             >Unavailable row (new, not in legacy): name and source at 40%; the same "+ Add" button,
                             disabled; a lock icon to its left. Clicking the lock opens this popover on desktop, or a
                             modal with the same text on mobile. The checkbox above hides or shows unavailable talents. A
-                            talent with no prerequisites is always available.</span
+                            talent with no prerequisites is always available. The message comes from the rule ("Needs
+                            Spellcraft"); a rule may carry its own message instead, like the one shown.</span
                         >
                     </div>
                 </div>
@@ -1493,10 +1479,10 @@
                     ><i class="fas fa-lock"></i><i class="fas fa-trash"></i
                     ><span class="spec">Font Awesome 5.15 solid, 12px by default</span>
                 </div>
-                <h4 style="text-align: left">Talent and core talent icons: SVG candidates (pick one)</h4>
+                <h4 style="text-align: left">Talent and core talent icons (SVG)</h4>
                 <div class="grid-2">
                     <div class="card icon-set">
-                        <strong>A · Diamond and inset gem</strong>
+                        <strong>Diamond and inset gem</strong>
                         <div class="pair">
                             <svg
                                 viewBox="0 0 24 24"
@@ -1535,168 +1521,18 @@
                                 stroke-linejoin="round"
                             >
                                 <path d="M12 2 22 12 12 22 2 12Z" />
-                                <path d="M12 7 17 12 12 17 7 12Z" fill="currentColor" /></svg
-                            >Spellcraft
-                        </p>
-                        <span class="spec">Closest to ◈ ⬦ today, but crisp and identical on every device.</span>
-                    </div>
-                    <div class="card icon-set">
-                        <strong>B · Cut gemstone</strong>
-                        <div class="pair">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 20 9 12 22 4 9Z" />
-                                <path d="M4 9H20M8.5 9 12 2 15.5 9 12 22 8.5 9" /></svg
-                            ><span class="spec">talent</span
-                            ><svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 20 9 12 22 4 9Z" fill="currentColor" fill-opacity=".25" />
-                                <path d="M4 9H20M8.5 9 12 2 15.5 9 12 22 8.5 9" /></svg
-                            ><span class="spec">core</span>
-                        </div>
-                        <p class="inline-demo">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 20 9 12 22 4 9Z" />
-                                <path d="M4 9H20M8.5 9 12 2 15.5 9 12 22 8.5 9" /></svg
-                            >Mastered Theorem<br /><svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 20 9 12 22 4 9Z" fill="currentColor" fill-opacity=".25" />
-                                <path d="M4 9H20M8.5 9 12 2 15.5 9 12 22 8.5 9" /></svg
-                            >Spellcraft
-                        </p>
-                        <span class="spec">A faceted gem; the core one is tinted.</span>
-                    </div>
-                    <div class="card icon-set">
-                        <strong>C · Spark</strong>
-                        <div class="pair">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path
-                                    d="M12 2C12.8 9 15 11.2 22 12 15 12.8 12.8 15 12 22 11.2 15 9 12.8 2 12 9 11.2 11.2 9 12 2Z"
-                                /></svg
-                            ><span class="spec">talent</span
-                            ><svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 1 23 12 12 23 1 12Z" />
-                                <path
-                                    d="M12 5C12.5 9.6 14.4 11.5 19 12 14.4 12.5 12.5 14.4 12 19 11.5 14.4 9.6 12.5 5 12 9.6 11.5 11.5 9.6 12 5Z"
-                                    fill="currentColor"
-                                /></svg
-                            ><span class="spec">core</span>
-                        </div>
-                        <p class="inline-demo">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path
-                                    d="M12 2C12.8 9 15 11.2 22 12 15 12.8 12.8 15 12 22 11.2 15 9 12.8 2 12 9 11.2 11.2 9 12 2Z"
-                                /></svg
-                            >Mastered Theorem<br /><svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 1 23 12 12 23 1 12Z" />
-                                <path
-                                    d="M12 5C12.5 9.6 14.4 11.5 19 12 14.4 12.5 12.5 14.4 12 19 11.5 14.4 9.6 12.5 5 12 9.6 11.5 11.5 9.6 12 5Z"
-                                    fill="currentColor"
-                                /></svg
-                            >Spellcraft
-                        </p>
-                        <span class="spec">A four-point star; the core one is a star inside a diamond.</span>
-                    </div>
-                    <div class="card icon-set">
-                        <strong>D · Rune</strong>
-                        <div class="pair">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 22 12 12 22 2 12Z" />
-                                <circle cx="12" cy="12" r="1.6" fill="currentColor" /></svg
-                            ><span class="spec">talent</span
-                            ><svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 22 12 12 22 2 12Z" />
-                                <path d="M12 2V22M2 12H22" />
-                                <path d="M12 7 17 12 12 17 7 12Z" fill="currentColor" /></svg
-                            ><span class="spec">core</span>
-                        </div>
-                        <p class="inline-demo">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 22 12 12 22 2 12Z" />
-                                <circle cx="12" cy="12" r="1.6" fill="currentColor" /></svg
-                            >Mastered Theorem<br /><svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.6"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 2 22 12 12 22 2 12Z" />
-                                <path d="M12 2V22M2 12H22" />
                                 <path d="M12 7 17 12 12 17 7 12Z" fill="currentColor" /></svg
                             >Spellcraft
                         </p>
                         <span class="spec"
-                            >A diamond with a center dot; the core one adds crossing lines, like a compass rune.</span
+                            >Outline diamond = talent; diamond with a filled inset = core talent. Replaces ⬦ and
+                            ◈.</span
                         >
                     </div>
                 </div>
                 <p class="decision">
-                    The ⬥ bullet in rule text stays a text character. Talent and core talent markers become SVG icons
-                    (candidates above).
+                    The ⬥ bullet in rule text stays a text character. Talent and core talent markers are the SVG
+                    diamonds above.
                 </p>
             </section>
         </main>

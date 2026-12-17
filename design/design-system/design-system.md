@@ -2,7 +2,7 @@
 
 Taken from the legacy app (`legacy/client/src/assets/scss/` and its `components/`). The HTML file next to this one
 (`design-system.html`) is the reference: open it in a browser. This file says the same thing in words and is updated
-after the HTML. Status: **draft, round 3**.
+after the HTML. Status: **draft, round 4**.
 
 ## Principles
 
@@ -75,8 +75,7 @@ Caps) is the brand and appears once per screen at most. The root size is 10px (`
 - **Input group**: the label is a tab inside the field on the left (`surface` fill, `surface-alt` border). Typed text is
   olive; placeholders are italic at 50%. Focus ring 2px `primary-alt`, offset 2px.
 - **Card**: `background` fill, `surface-border` border. **Reference card** holds a step's instructions. It adds a notched ribbon
-  label (h5 style) before the text by itself, so every reference card starts the same way; the label word is still to
-  be picked (Info / How to / Guide / Rules). No book icon and no page numbers. **Toggle card** has a shadow when off
+  label (h5 style) before the text by itself, so every reference card starts the same way; the label reads **Guide**. No book icon and no page numbers. **Toggle card** has a shadow when off
   and a flat `primary-light` fill when on. _Restyle coming from a reference image._
   **Badge** is a 10% olive tint at 14px.
 - **Step row**: steps run left to right like chapter tabs, scrolling sideways on small screens; the active one turns
@@ -96,23 +95,25 @@ Caps) is the brand and appears once per screen at most. The root size is 10px (`
   Add button that turns into a disabled "Added" once chosen. **New, not in legacy:** a talent whose prerequisites aren't
   met shows its name and source at 40%, the same "+ Add" button disabled, and a lock icon button to its left. The lock
   opens the reason: a popover on desktop, a modal on mobile. A "Show unavailable talents" checkbox beside the search
-  hides or shows those rows. A talent with no prerequisites is always available.
+  hides or shows those rows. A talent with no prerequisites is always available. The message is generated from the
+  rule ("Needs Spellcraft", "Not for the Wizard path"); a rule may carry its own `message` to replace it.
 
 ## Icons and symbols
 
 Unicode diamonds are game symbols from the rulebook; Font Awesome 5 icons are app controls. The two never swap roles.
 
 - ⬥ bullet in rule text lists stays a text character.
-- Talent and core-talent markers become SVG icons (candidates A–D in the HTML: diamond, gem, spark, rune), replacing
-  the old ◈ and ⬦ characters.
+- Talent and core-talent markers are SVG icons: an outline diamond for a talent, a diamond with a filled inset for a
+  core talent. They replace the old ⬦ and ◈ characters.
 - Font Awesome 5.15 solid, 12px by default.
 
 ## Decisions
 
 - Body text stays pure black (`#000`); the undefined `--on-surface` is replaced by `--text`.
 - Options (traits, desires, crucible entries) are lowercase; names of things (paths, talents, steps) are Title Case.
-- The ⬥ bullet stays a text character; talent (⬦) and core talent (◈) markers become SVG icons (set to be picked).
-- Reference cards drop the book icon and page numbers, and get an automatic ribbon label.
+- The ⬥ bullet stays a text character; talent (⬦) and core talent (◈) markers become SVG diamonds (outline; filled inset for core).
+- Reference cards drop the book icon and page numbers, and get an automatic "Guide" ribbon label.
 - The step row gets a tab for each step and for each talent page, like legacy.
 - Talents have prerequisites in their JSON; none means always available. Unmet ones stay listed, dimmed, with a lock
-  that explains why.
+  that explains why. Messages are generated from each rule, with an optional `message` override.
+- The crucible rework is not decided yet (note in IDEAS.md).
