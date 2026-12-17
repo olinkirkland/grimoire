@@ -109,5 +109,21 @@
         "invalid-save": "Your saved character couldn't be read, so a new one was started.",
         "save-failed": "Your character couldn't be saved in this browser.",
         "dismiss": "Dismiss"
+    },
+    "Sheet": {
+        "title": "Character sheet",
+        "print": "Print",
+        "footer": "Grimwild character sheet",
+        "Regions": {
+            "identity": "Identity",
+            "stats": "Stats",
+            "conditions": "Conditions",
+            "background": "Background",
+            "path": "Path",
+            "experience": "Experience",
+            "notes": "Notes"
+        },
+        "page": "Page {page}",
+        "growth": "Growth"
     }
 }

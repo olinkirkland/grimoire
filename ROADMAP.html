@@ -310,7 +310,7 @@
         <script type="application/json" id="roadmap-data">
             {
                 "title": "Grimoire Worlds",
-                "goal": "The thin slice: a World JSON document drives character creation, the printed sheet and a visual World Designer, shown end to end with the Fighter and the Wizard.",
+                "goal": "The thin slice: a World JSON document drives character creation for the Fighter and the Wizard end to end, with a home page for saved characters, a basic printable sheet, and later a visual World Designer.",
                 "updated": "2026-12-17",
                 "branch": "grimoire-worlds",
                 "before": "The legacy app (v2): every Community Edition path, printable sheets and share links. It's still the deployed app and is frozen in legacy/client/.",
@@ -328,14 +328,24 @@
                         "summary": "The shape of a world: types and validators for worlds, steps, blocks, talents and characters, a registry of block types, and a test world with the Fighter and the Wizard. Also a ~ overlay that shows the live JSON."
                     },
                     {
-                        "title": "Playable character",
+                        "title": "Character creation",
                         "status": "active",
-                        "summary": "Create a character by stepping through pages built entirely from the test world, including talent pages, and see it on a printable sheet laid out from the world."
+                        "summary": "Step through pages built entirely from the test world (heritage, background, personality, path, talents and their own pages, stats) and end with a valid character saved in the browser. This is where the character and world models get proven."
+                    },
+                    {
+                        "title": "Home & saved characters",
+                        "status": "active",
+                        "summary": "A new home page: a deck of character cards (name, heritage and path, wises, traits) with a New Character card, a pager on desktop and a stacked list on mobile. Open, continue or delete saved characters."
                     },
                     {
                         "title": "Save & share",
                         "status": "planned",
-                        "summary": "Save characters locally, export and import them as JSON, and share them as links that carry the whole character. Each character carries the parts of the world it uses, so it works on its own. No server in the new app for now."
+                        "summary": "Export and import characters as JSON and share them as links that carry the whole character, with the parts of the world it uses. Open any character on a basic printable sheet. No server in the new app for now."
+                    },
+                    {
+                        "title": "Finish the slice",
+                        "status": "planned",
+                        "summary": "Walk the Fighter and the Wizard for real and fix what the models get wrong: complete the trimmed test-world tables, replace invented content, and tighten any step that feels off."
                     },
                     {
                         "title": "World Designer",
