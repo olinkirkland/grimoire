@@ -229,6 +229,17 @@ In practice this means game text sits in `translations.json`: its `Step` section
 - vue-i18n keeps only the app's own interface text (buttons, menus, errors, designer UI).
 - Translating a world becomes a world-level concern later (for example a translated copy of the world).
 
+## World library (decided 2026-12-17)
+
+There is no bundled world. Worlds live in a **world library** in the browser (localStorage, through `utils/storage-util.ts`), and exactly one is **active**: new characters are made in it.
+
+- **Default world:** shipped with the app (today's `test-world.json`) and always in the library. It is **read-only**: it can be used and duplicated, not edited or deleted.
+- **Half-finished worlds:** any world can be active, even an empty or invalid one. The creation flow skips the steps and blocks it can't use and shows a notice listing the problems, so a world can be tested while it is being built.
+- **Home:** a panel at the bottom shows the current world, with a **Manage worlds** button opening a modal.
+- **Manage worlds modal:** lists every world, marking the active one. Each row has **Use this world**, **Duplicate**, **Edit** (opens the World Designer; not on the default) and **Delete** (not on the default). Above the list: **New world** (named "Untitled World", with one empty step) and **Import** (a world `.json` file). The modal is the only way into the designer.
+- **Characters:** Home shows every character, from every world. Opening one made in another world asks first ("This character belongs to {world}. Switch to that world?"); if its world is gone, it opens on its character page only.
+- **Deleting a world** warns how many characters were made in it; they stay (character page, export, share) but can't be edited. Deleting the active world makes the default active.
+
 ## World Designer (after the player side works)
 
 Per `_prompts/world-builder-wysiwyg.md`: desktop ≥1024px, three panes.
