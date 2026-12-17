@@ -1,7 +1,8 @@
 // Typography (faces are declared in fonts.scss)
 
 :root {
-    --display: 'Oleo Script Swash Caps', serif;
+    --logo: 'Grenze Gotisch', serif; // The logo and character monograms
+    --title: 'Piazzolla', serif; // h2 titles
     --body: 'Arvo', serif;
 }
 
@@ -20,6 +21,12 @@
     --text: #000000; // Body text: always pure black
     --on-surface: var(--text); // Text on any paper surface (same as --text)
     --overlay: rgba(0, 0, 0, 0.05); // Inset areas inside a card: pick lists, zebra rows
+
+    // Secondary: bronze, for titles
+    --secondary-light: #e6ddd0; // Light bronze tint for bronze-marked cards or badges
+    --secondary: #5e4b2e; // Start of the h2 title gradient
+    --secondary-alt: #7d643f; // End of the h2 title gradient
+    --ink: #3a3228; // Espresso: the logo and character monograms
 
     // Additional
     --danger: #7a2727; // Only buttons that delete or discard

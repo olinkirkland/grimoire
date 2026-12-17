@@ -51,12 +51,6 @@ const { t } = useI18n();
     }
 }
 
-.title {
-    font-family: var(--display);
-    font-size: 2.6rem;
-    color: var(--primary-alt);
-}
-
 .invitation {
     opacity: 0.75;
 }

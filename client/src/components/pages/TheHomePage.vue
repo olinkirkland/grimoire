@@ -96,11 +96,6 @@ async function onImportFile(event: Event) {
 </script>
 
 <style scoped lang="scss">
-h1 {
-    font-size: 6.4rem;
-    color: var(--primary-alt);
-}
-
 .deck {
     max-width: 120rem;
 }

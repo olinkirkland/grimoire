@@ -1,7 +1,16 @@
 import type { Plugin } from 'vite';
 
-// Preloads the Arvo regular and bold woff2 files so bold text never first paints in the fallback font.
-const FILES = ['arvo-latin-400-normal', 'arvo-latin-700-normal'];
+// Preloads the Arvo regular and bold woff2 files so bold text never first paints in the fallback font,
+// and the Grenze Gotisch logo face, which sits above the fold on the home page.
+// `file` is the file name stem (matched in the build output); `dev` is the path the dev server serves it from.
+const FILES = [
+    { file: 'arvo-latin-400-normal', dev: 'src/assets/fonts/arvo-latin-400-normal.woff2' },
+    { file: 'arvo-latin-700-normal', dev: 'src/assets/fonts/arvo-latin-700-normal.woff2' },
+    {
+        file: 'grenze-gotisch-latin-900-normal',
+        dev: 'node_modules/@fontsource/grenze-gotisch/files/grenze-gotisch-latin-900-normal.woff2'
+    }
+];
 
 export function fontPreload(): Plugin {
     let base = '/';
@@ -13,9 +22,9 @@ export function fontPreload(): Plugin {
         transformIndexHtml(_html, ctx) {
             const hrefs = ctx.bundle
                 ? Object.keys(ctx.bundle)
-                      .filter((name) => FILES.some((file) => name.includes(file)) && name.endsWith('.woff2'))
+                      .filter((name) => FILES.some(({ file }) => name.includes(file)) && name.endsWith('.woff2'))
                       .map((name) => `${base}${name}`)
-                : FILES.map((file) => `${base}src/assets/fonts/${file}.woff2`);
+                : FILES.map(({ dev }) => `${base}${dev}`);
             return hrefs.map((href) => ({
                 tag: 'link',
                 injectTo: 'head-prepend' as const,

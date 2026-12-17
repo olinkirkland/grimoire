@@ -11,7 +11,7 @@
         </button>
         <h5 v-if="summary.badge" class="badge">{{ summary.badge }}</h5>
         <div class="emblem my-2 flex items-center justify-center" aria-hidden="true">
-            <span>{{ emblem }}</span>
+            <span class="monogram">{{ emblem }}</span>
         </div>
         <h2 class="name">{{ summary.name }}</h2>
         <p v-if="summary.subtitle" class="subtitle">{{ summary.subtitle }}</p>
@@ -109,18 +109,9 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
     outline-offset: 3px;
     border-radius: 3px;
     background-color: var(--primary-light);
-
-    span {
-        font-family: var(--display);
-        font-size: 5.6rem;
-        color: var(--primary-alt);
-    }
 }
 
 .name {
-    font-family: var(--display);
-    font-size: 2.6rem;
-    color: var(--primary-alt);
     overflow-wrap: anywhere;
 }
 

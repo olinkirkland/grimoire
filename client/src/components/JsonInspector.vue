@@ -145,11 +145,6 @@ defineExpose({ open });
     font-family: var(--body);
 }
 
-.json-inspector__title {
-    font-family: var(--display);
-    font-size: 2.4rem;
-}
-
 .json-inspector__hint,
 .json-inspector__status {
     opacity: 0.7;
