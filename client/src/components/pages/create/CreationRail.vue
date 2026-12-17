@@ -1,5 +1,5 @@
 <template>
-    <nav class="creation-rail w-full overflow-x-auto" :aria-label="t('Create.pages')">
+    <nav ref="row" class="creation-rail w-full overflow-x-auto" :aria-label="t('Create.pages')">
         <ol class="flex w-fit mx-auto">
             <li v-for="(entry, index) in entries" :key="`${entry.kind}-${entry.id}`" class="flex">
                 <router-link
@@ -28,14 +28,42 @@
 <script setup lang="ts">
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import type { Missing } from '@/utils/missing-picks';
+import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { entryLocation, type CreationEntry } from './creation-entries';
 
 // The step row: every page of the flow left to right like chapter tabs, with what each still needs.
 // Scrolls sideways when it doesn't fit. Never blocks navigation. `labels` overrides an entry's label
 // (the path step reads "Path of the Wizard" once a path is picked).
-defineProps<{ entries: CreationEntry[]; current: number; missing: Missing[][]; labels: (string | undefined)[] }>();
+const props = defineProps<{
+    entries: CreationEntry[];
+    current: number;
+    missing: Missing[][];
+    labels: (string | undefined)[];
+}>();
 const { t } = useI18n();
+
+const row = ref<HTMLElement | null>(null);
+
+// Keep the current tab in view: centre it in the row on load and whenever the step changes.
+// Only the row scrolls sideways (never the page), and without animation for reduced motion.
+function revealCurrent(smooth: boolean) {
+    const nav = row.value;
+    const tab = nav?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!nav || !tab || typeof nav.scrollTo !== 'function') return;
+    const navBox = nav.getBoundingClientRect();
+    const tabBox = tab.getBoundingClientRect();
+    const left = nav.scrollLeft + tabBox.left - navBox.left + tabBox.width / 2 - navBox.width / 2;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    nav.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduced ? 'smooth' : 'auto' });
+}
+
+onMounted(() => revealCurrent(false));
+watch(
+    () => [props.current, props.entries.length],
+    () => revealCurrent(true),
+    { flush: 'post' }
+);
 </script>
 
 <style scoped lang="scss">

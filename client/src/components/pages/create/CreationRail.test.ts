@@ -3,8 +3,8 @@ import { router } from '@/router';
 import { parseWorld, type World } from '@/schema';
 import { creationPages } from '@/utils/creation-pages';
 import testWorld from '@/worlds/test-world.json';
-import { describe, expect, it } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { describe, expect, it, vi } from 'vitest';
+import { createApp, h, nextTick, ref } from 'vue';
 import { pickedPathName, type CreationEntry } from './creation-entries';
 import CreationRail from './CreationRail.vue';
 
@@ -18,10 +18,10 @@ const world = loadWorld();
 // A wizard with the core talent and one more talent that has a page of its own
 const fields = { path: 'wizard', 'talents.chosen': ['spellcraft', 'alchemist'] };
 
-async function mountRail(entries: CreationEntry[], labels: (string | undefined)[]) {
+async function mountRail(entries: CreationEntry[], labels: (string | undefined)[], current = ref(0)) {
     const root = document.createElement('div');
     const app = createApp({
-        render: () => h(CreationRail, { entries, current: 0, missing: [], labels })
+        render: () => h(CreationRail, { entries, current: current.value, missing: [], labels })
     });
     app.use(i18n);
     app.use(router);
@@ -53,6 +53,37 @@ describe('CreationRail', () => {
         expect(texts).toContain('Path of the Wizard');
         expect(texts).not.toContain('Path');
         app.unmount();
+    });
+});
+
+describe('CreationRail scrolling', () => {
+    it('scrolls the row (never the page) to centre the current tab, on load and on change', async () => {
+        const scrollTo = vi.fn();
+        Element.prototype.scrollTo = scrollTo;
+        // A 100px-wide row; every tab 80px wide, laid out side by side
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+            const tabs = Array.from(this.closest('nav')?.querySelectorAll('a') ?? []);
+            const index = tabs.indexOf(this as HTMLAnchorElement);
+            const left = index < 0 ? 0 : index * 80;
+            const width = index < 0 ? 100 : 80;
+            return { left, width, right: left + width, top: 0, bottom: 40, height: 40, x: left, y: 0 } as DOMRect;
+        });
+        const entries = creationPages(world, fields);
+        const current = ref(3);
+        const { root, app } = await mountRail(entries, [], current);
+
+        expect(root.querySelector('[aria-current="step"]')?.textContent?.trim()).toBe('Path');
+        // Tab 3 starts at 240px; centred in a 100px row: 240 + 40 - 50
+        expect(scrollTo).toHaveBeenLastCalledWith({ left: 230, behavior: 'auto' });
+
+        current.value = 5;
+        await nextTick();
+        await nextTick();
+        expect(scrollTo).toHaveBeenLastCalledWith({ left: 390, behavior: 'smooth' });
+        expect(scrollTo.mock.contexts.every((context) => (context as Element).tagName === 'NAV')).toBe(true);
+
+        app.unmount();
+        vi.restoreAllMocks();
     });
 });
 
