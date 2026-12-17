@@ -127,6 +127,15 @@ Checked only through component tests; never opened in a browser or print preview
 - Share link for the sample full Wizard: 3,306 characters (618 without the snapshot); the design doc's figure is updated.
 - A session started from a proposal card was cut from `main`; the worker reset its branch to `origin/grimoire-worlds` before starting. Briefs for card-started workers should say so.
 
+### Talent rules (#69)
+
+- Format: the talent picker has `mode` (`path-only`, `open`, `open-with-prerequisites`) and `picks` (a count), replacing the old pick groups. Talents and paths may carry `tags`; talents may carry `prerequisites`, each `{kind: path|talent|tag}` with optional `not` and `message`. No prerequisites means always available. Generated messages live in translations.json.
+- Test world: Spellcraft and Arcane Training give `spellcaster`; Arcane Training is "not spellcaster" ("Not for spellcasters: you already cast spells."); Mastered Theorem, Specialty School and Component Pouch need `spellcaster`. The picker is `open-with-prerequisites`, 1 pick.
+- Mastered Theorem now offers both Spellcraft's and Arcane Training's theorems (`choice.source` takes several sources). Folk choice and background folk tags are gone.
+- Guesses: `open` ignores prerequisites; every rule kind can take `not`; a talent that would break one you hold can't be added (rather than dropping the held one); Component Pouch needs `spellcaster`, Countermagic and Alchemist don't; the checkbox sits above the list (no search field yet); a new `ui/LockPopover.vue` is the popover on desktop and the modal on mobile; the home card's heritage line no longer falls back to folk.
+- Follow-ups: the picker still asks for picks when nothing left can be taken; tags have no display labels ("Needs spellcaster"); with several pickers, prerequisites only count the same picker's talents; stale talent picks are cleaned up only in the creation flow, not on load; the `heritage-folk` table is still used by the heritage crucible.
+- Not checked in the browser (skipped at your request): the dimmed rows, lock popover and mobile modal.
+
 ### Resume + cleanup (#71)
 
 - Reopening a saved character lands on the page it was last on, stored in its own key `grimoire-worlds.last-pages` (validated on read, pruned for unknown characters on load, removed on delete). A missing page falls back to the first step; a new character starts at step 1.
@@ -153,8 +162,6 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
-- The talent picker doesn't enforce "[Prohibited: Wizard]": a Wizard can pick Arcane Training (#67).
-- Mastered Theorem only offers Spellcraft's theorems, not Arcane Training's (#67).
 - A list block pairing each theorem with its school would replace the separate lists (#67).
 - Talents have no field for flavor text (#67).
 - Share links could shrink by trimming talent text and step labels from the snapshot (#62).
