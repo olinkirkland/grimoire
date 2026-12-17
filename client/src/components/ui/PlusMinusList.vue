@@ -8,24 +8,28 @@
                 <i class="fas fa-ban"></i> {{ minusLabel }} <strong>{{ minus.length }}/{{ minusMax }}</strong>
             </p>
         </div>
-        <ul class="plus-minus__items grid">
-            <li v-for="item in items" :key="item.id">
-                <button
-                    type="button"
-                    class="plus-minus__item w-full flex items-center gap-3 py-1.5 px-3"
-                    :class="`plus-minus__item--${stateOf(item.id)}`"
-                    :aria-label="`${item.label}: ${stateLabel(item.id)}`"
-                    @click="cycle(item.id)"
-                >
-                    <i :class="iconOf(item.id)" aria-hidden="true"></i>
-                    <span class="overflow-hidden">{{ item.label }}</span>
-                </button>
-            </li>
-        </ul>
+        <Card inset>
+            <ul class="plus-minus__items grid w-full">
+                <li v-for="item in items" :key="item.id">
+                    <button
+                        type="button"
+                        class="plus-minus__item w-full flex items-center gap-3 py-1.5 px-3"
+                        :class="`plus-minus__item--${stateOf(item.id)}`"
+                        :aria-label="`${item.label}: ${stateLabel(item.id)}`"
+                        @click="cycle(item.id)"
+                    >
+                        <i :class="iconOf(item.id)" aria-hidden="true"></i>
+                        <span class="overflow-hidden">{{ item.label }}</span>
+                    </button>
+                </li>
+            </ul>
+        </Card>
     </div>
 </template>
 
 <script setup lang="ts">
+import Card from './Card.vue';
+
 // Pick some items "you are" and some "you aren't" from one list. Each click moves an item along:
 // none → plus → minus → none, skipping a side that is full.
 const props = defineProps<{
@@ -77,7 +81,7 @@ function cycle(id: string) {
 
 <style scoped lang="scss">
 .plus-minus__items {
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
 }
 
 .plus-minus__item {
@@ -89,7 +93,7 @@ function cycle(id: string) {
     text-align: left;
 
     &:hover {
-        background-color: var(--overlay);
+        background-color: var(--background);
     }
 
     &--plus {

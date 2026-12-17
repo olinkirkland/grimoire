@@ -30,7 +30,6 @@
         "roll": "Roll"
     },
     "Reference": {
-        "page": "Page {page}",
         "guide": "Guide"
     },
     "Inspector": {
@@ -111,11 +110,13 @@
         "Talents": {
             "no-path": "Choose a path first; your talents depend on it.",
             "chosen": "Your talents ({made} of {total} picked)",
-            "core": "Core",
+            "talent": "Talent",
+            "core-talent": "Core talent",
+            "core-line": "core talent",
             "growth": "Growth:",
-            "own-path": "{path} talents",
-            "other-paths": "Talents of other paths",
+            "details": "Rules of {talent}",
             "add": "Add",
+            "added": "Added",
             "remove": "Remove",
             "show-unavailable": "Show unavailable talents",
             "why-unavailable": "Why {talent} is unavailable",

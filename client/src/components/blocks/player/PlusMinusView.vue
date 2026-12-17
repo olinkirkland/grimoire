@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+// One card per question: its label and tallies over the options in an inset grid.
 import type { PlusMinusBlock } from '@/blocks/plus-minus';
 import Card from '@/components/ui/Card.vue';
 import PlusMinusList from '@/components/ui/PlusMinusList.vue';
@@ -46,10 +47,6 @@ function onChange(next: { plus: string[]; minus: string[] }) {
 </script>
 
 <style scoped lang="scss">
-.plus-minus-view {
-    background-color: var(--overlay);
-}
-
 .plus-minus-view__label {
     text-align: left;
 }

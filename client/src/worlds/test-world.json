@@ -1454,6 +1454,17 @@
                     "body": "Write down three distinctive **features**, words or short phrases that others soon notice about you, like _strong hands_, _kind eyes_, or a _gravelly voice_. You can come back to your features during scenes to paint the scene."
                 },
                 {
+                    "type": "text-list",
+                    "label": "Features",
+                    "count": 3,
+                    "placeholders": [
+                        "e.g., Warm smile, icy stare",
+                        "e.g., Deep laugh, calloused hands",
+                        "e.g., Quick wit, messy curls"
+                    ],
+                    "bind": "personality.features"
+                },
+                {
                     "type": "crucible",
                     "label": "Look",
                     "tables": [
@@ -1465,17 +1476,6 @@
                         "tables.look-voice"
                     ],
                     "target": "personality.features"
-                },
-                {
-                    "type": "text-list",
-                    "label": "Features",
-                    "count": 3,
-                    "placeholders": [
-                        "e.g., Warm smile, icy stare",
-                        "e.g., Deep laugh, calloused hands",
-                        "e.g., Quick wit, messy curls"
-                    ],
-                    "bind": "personality.features"
                 }
             ]
         },

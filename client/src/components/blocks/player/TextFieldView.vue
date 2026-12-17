@@ -1,11 +1,14 @@
 <template>
-    <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
-        <span>{{ block.label }}</span>
-    </InputGroup>
+    <Card class="text-field">
+        <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
+            <span>{{ block.label }}</span>
+        </InputGroup>
+    </Card>
 </template>
 
 <script setup lang="ts">
 import type { TextFieldBlock } from '@/blocks/text-field';
+import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import { useCharacterFields, useStringField } from './use-field';
 

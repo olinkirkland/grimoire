@@ -1,7 +1,7 @@
 <template>
-    <div class="text-list flex flex-col gap-3 w-full">
+    <Card class="text-list">
         <h4 v-if="block.label" class="text-list__label">{{ block.label }}</h4>
-        <ul class="grid grid-cols-3 gap-4 max-md:grid-cols-1">
+        <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
             <li v-for="(item, index) in slots" :key="index" class="flex gap-2">
                 <InputGroup
                     :model-value="item"
@@ -27,17 +27,19 @@
                 <span>{{ t('Create.TextList.add') }}</span>
             </Button>
         </div>
-    </div>
+    </Card>
 </template>
 
 <script setup lang="ts">
 import { textListLimit, type TextListBlock } from '@/blocks/text-list';
 import Button from '@/components/ui/Button.vue';
+import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields, useStringListField } from './use-field';
 
+// One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile.
 const props = defineProps<{ block: TextListBlock }>();
 const { t } = useI18n();
 const { write } = useCharacterFields();
