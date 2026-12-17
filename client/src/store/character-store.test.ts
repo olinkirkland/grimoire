@@ -1,3 +1,4 @@
+import type { Character } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { CHARACTERS_KEY, CURRENT_CHARACTER_KEY, DRAFT_CHARACTER_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
@@ -34,6 +35,19 @@ describe('character store', () => {
         expect(store.characters).toHaveLength(1);
         expect(savedList()).toMatchObject([{ worldId: 'test-world', fields: { 'identity.name': 'Ilsa' } }]);
         expect(localStorage.getItem(CURRENT_CHARACTER_KEY)).toBe(store.character.id);
+    });
+
+    it('drops the answers of a talent the path switch removed, and a re-pick starts empty', () => {
+        const store = useCharacterStore();
+        store.add(sample('a', 'Ilsa') as Character);
+        store.select('a');
+        store.setField('path', 'fighter');
+        expect(store.character.fields['talents.spellcraft.theorems']).toBeUndefined();
+        expect(store.character.fields['talents.mastered-theorem.theorem']).toBeUndefined();
+        store.setField('path', 'wizard');
+        store.setField('talents.chosen', ['spellcraft']);
+        expect(store.character.fields['talents.spellcraft.theorems']).toBeUndefined();
+        expect(store.character.fields['identity.name']).toBe('Ilsa');
     });
 
     it('keeps every character: a new one joins the list beside the old', async () => {
