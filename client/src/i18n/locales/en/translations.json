@@ -32,5 +32,21 @@
         "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This world has 1 error | This world has {count} errors",
         "no-world": "No world is loaded."
+    },
+    "Sheet": {
+        "title": "Character sheet",
+        "print": "Print",
+        "footer": "Grimwild character sheet",
+        "Regions": {
+            "identity": "Identity",
+            "stats": "Stats",
+            "conditions": "Conditions",
+            "background": "Background",
+            "path": "Path",
+            "experience": "Experience",
+            "notes": "Notes"
+        },
+        "page": "Page {page}",
+        "growth": "Growth"
     }
 }
