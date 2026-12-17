@@ -1,0 +1,234 @@
+# Modular Worlds: architecture and thin-slice plan
+
+Status: **draft, decisions mostly settled** (2026-12-16). Branch: `grimoire-worlds` (branched from `main` at `f238dea`).
+
+## Goal
+
+Rebuild Grimoire so that a **World** (a JSON document) defines the whole character-creation flow, its content and the printed sheet. Nothing about a step, a path, a talent or a sheet section is hard-coded. A **World Designer** edits that JSON visually. The current app moves to `legacy/client/` and stays runnable for reference.
+
+We start with a **thin end-to-end slice**: one test world with the Fighter and Wizard and a few talents. It runs the flow from world JSON → creation steps → character → sheet → designer, without worrying about content coverage.
+
+## Decisions
+
+| #   | Question                                    | Decision                                                                                                                                                             |
+| --- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server stays as is.     |
+| 2   | Where does game text live?                  | **Proposed, awaiting confirmation:** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                    |
+| 3   | Are `bind`, `source` and `filterBy` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                            |
+| 4   | Slice scope                                 | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                      |
+| 5   | Snapshots                                   | A character embeds the definitions of the steps, blocks and talents it uses, so share links and imports work without the world. Measure size once save/share exists. |
+| 6   | Workflow                                    | Workers branch from `grimoire-worlds` and are reviewed into it with the user's approval. `main` stays deployable and is merged into `grimoire-worlds` now and then.  |
+
+## Three layers
+
+```
+World ──► Steps ──► Blocks
+  │                   ▲
+  ├─ tables           │  (blocks read tables and other fields)
+  ├─ paths ──► talents ──► blocks + trackers
+  └─ sheet layout ──► regions ──► blocks / "chosen talents"
+```
+
+1. **World:** settings, content tables, paths, talents, an ordered list of steps, the sheet layout, labels and (later) the theme.
+2. **Step:** `{ id, label, blocks[] }`. Steps are data, so a world can add, remove, rename and reorder them. No step is special in code.
+3. **Block:** the only unit written in code. Each **block type** is one module with four parts:
+
+| Part              | What it is                                                                      |
+| ----------------- | ------------------------------------------------------------------------------- |
+| **Config schema** | Typed settings and a validator for the block's JSON.                            |
+| **Player view**   | The input the player uses during creation.                                      |
+| **Designer form** | The properties-drawer form that edits the block's config in the World Designer. |
+| **Sheet view**    | How the block's value prints on the sheet (may be "none").                      |
+
+Adding a new block type is code. Using one is pure JSON. Because every block type ships its designer form, every creation page gets its design page for free.
+
+## Block catalogue
+
+Taken from what today's steps use (legacy `client/src/components/steps/`).
+
+| Block                     | Purpose                                                                                       | Today's uses                                              | Reuses from legacy `ui/`    |
+| ------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------- |
+| `text`                    | Instructions, a badge (advice / optional / example), growth note, page reference              | every step                                                | `ReferenceCard`, `Card`     |
+| `text-field`              | One labelled input                                                                            | name, heritage name, weapon origin                        | `InputGroup`                |
+| `text-list`               | N inputs (fixed or growable)                                                                  | 3 features, spell theorems                                | `InputGroup`                |
+| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields       | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`    |
+| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                             | traits, desires                                           | —                           |
+| `crucible`                | Click or roll a word from 1+ tables into a target field                                       | heritage, look, weapon origin, theorem words              | `CrucibleCard`, `TableCard` |
+| `stats`                   | Base value, points to spend, max per stat                                                     | Stats step                                                | —                           |
+| `talent-picker`           | The core talent is given automatically, then N picks from set scopes (own path, other paths…) | Talents step                                              | —                           |
+| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                 | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                    |
+| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                       | bonds, arcs, Monster Menagerie                            | —                           |
+| _later:_ `name-generator` | Markov name tables                                                                            | name step                                                 | `NamePicker`                |
+
+Anything that truly doesn't fit later gets a `builtin` block that names a code component. This is an escape hatch, not the default.
+
+## Links between blocks
+
+Every input block declares where its value lives, and blocks connect in only three ways. There are **no conditions, formulas or scripts**: once the JSON needs `if`, the designer turns into a programming tool.
+
+- **`bind`** says where a block **writes** its answer on the character. A `text-list` with `"bind": "talents.spellcraft.theorems"` stores the four theorem names there.
+- **`source`** says where a block **reads its options** from. It is either a world table (`"tables.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft.
+- **`filterBy`** **narrows** the options using another answer. Backgrounds can each list the heritages they belong to, and `"filterBy": "heritage.id"` shows only the ones that match the heritage you chose.
+
+Anything beyond these three (for example "show this block only if you picked Wizard") is out on purpose until a concrete case needs it.
+
+A character in the new app is therefore generic:
+
+```json
+{
+    "schemaVersion": 1,
+    "id": "…",
+    "worldId": "test-world",
+    "worldSnapshot": { "…": "the definitions this character uses" },
+    "fields": {
+        "identity.name": "Ilsa",
+        "heritage.wises": ["cartography", "local spirits", "lost relics"],
+        "path": "wizard",
+        "talents.chosen": ["spellcraft", "countermagic"],
+        "talents.spellcraft.theorems": ["Flaming Claw", "Slime Wall", "Dazzling Aura", "Dominion"]
+    }
+}
+```
+
+Values are validated against the block definitions on load (imports, share links, localStorage).
+
+## Talents
+
+```json
+{
+    "id": "mastered-theorem",
+    "name": "Mastered Theorem",
+    "path": "wizard",
+    "core": false,
+    "page": 87,
+    "text": "Choose one of your spell theorems…",
+    "growth": null,
+    "trackers": [{ "type": "tracker", "label": "Use", "kind": "boxes", "count": 1 }],
+    "blocks": [
+        {
+            "type": "choice",
+            "label": "Mastered theorem",
+            "source": "talents.spellcraft.theorems",
+            "pick": 1,
+            "bind": "talents.mastered-theorem.theorem"
+        }
+    ]
+}
+```
+
+A talent with `blocks` gets its own page in the flow, right after the step holding the `talent-picker`. Weapon Mastery and Spellcraft work this way today.
+
+## Steps
+
+```json
+{
+    "id": "background",
+    "label": "Background",
+    "blocks": [
+        { "type": "text", "body": "Your background represents your profession or social class…" },
+        {
+            "type": "choice",
+            "source": "tables.backgrounds",
+            "pick": 1,
+            "filterBy": "heritage.id",
+            "bind": "background",
+            "allowCustom": true
+        }
+    ]
+}
+```
+
+A world's `steps` array is the flow.
+
+## Sheet
+
+There is one sheet: a fixed frame of **regions** (identity, stats, conditions, backgrounds & wises, path panel, experience…). The world's `sheet` lists what goes in each region: field blocks or `"chosen-talents"`. Values print through each block's **sheet view**, and trackers print through the `tracker` block. There's no per-path sheet code.
+
+## JSON inspector (tilde overlay)
+
+A developer and designer aid, available everywhere in the new app:
+
+- Press **`~`** (Backquote key) to toggle a full-screen overlay. **Esc** closes it.
+- It's ignored while focus is in a text input, so typing a tilde still works.
+- It shows an **interactive, read-only tree graph** with tabs for:
+    - the current **world** JSON;
+    - the current **character** JSON;
+    - the current **step** definition, when one is open.
+- Nodes expand and collapse; arrays and objects show their child counts. There's a search box that highlights matching keys and values, and a "copy path" action on each node (e.g. `steps[2].blocks[1].bind`).
+- It's built as a reusable `ui/` component (props in, no store access); a small feature wrapper feeds it the stores.
+
+## Game text and i18n
+
+**Today's rule (`AGENTS.md`):**
+
+- "All user-facing UI strings go through vue-i18n (`client/src/i18n/locales/en/translations.json`)."
+- "Game data lives in `client/src/assets/data/*.json`; don't hardcode game content in components."
+
+In practice this means game text sits in `translations.json`: its `Step` section holds about 2,700 strings (talent names, rules text, step instructions), and `Sheet` holds about 115. The data JSON files hold tables and ids.
+
+**Proposed rule for `grimoire-worlds`:**
+
+- All game content (step labels and instructions, talent names and text, table entries, sheet labels) lives as plain English in the world JSON, so the designer can edit it.
+- vue-i18n keeps only the app's own interface text (buttons, menus, errors, designer UI).
+- Translating a world becomes a world-level concern later (for example a translated copy of the world).
+
+## World Designer (after the player side works)
+
+Per `_prompts/world-builder-wysiwyg.md`: desktop ≥1024px, three panes.
+
+- **Step rail:** add, reorder, rename and remove steps; World Settings; Paths & Talents.
+- **Live canvas:** renders the real player blocks from the draft world.
+    - Edit mode: dashed outlines and Edit badges.
+    - Test mode: click through it like a player.
+- **Properties drawer:** the selected block's designer form, plus a block palette to add blocks.
+- **Top bar:** Save, Export JSON, Exit.
+
+Themes (`_prompts/builder-theme.md`) come later.
+
+## Thin slice
+
+**Test world** (`test-world.json`):
+
+- **Steps:**
+    - Heritage: `crucible` + `text-field` + `text-list` (3 wises).
+    - Background: `choice` with wise payloads.
+    - Personality: `plus-minus` ×2, `text-list` (features), `crucible`.
+    - Path: `choice` of Fighter or Wizard.
+    - Talents: `talent-picker` + talent pages.
+    - Stats.
+- **The end of the flow is the sheet**; there is no separate Review step.
+- **Fighter:**
+    - Weapon Mastery: `choice` + `text-field` + `crucible`, plus a box tracker with growth boxes.
+    - Bulwark: pool.
+    - Tactician: one box.
+- **Wizard:**
+    - Spellcraft: `text-list` + `crucible`, two box trackers with growth.
+    - Countermagic: pool.
+    - Mastered Theorem: a `choice` sourced from Spellcraft, which tests `source`.
+- **Plus:** the tilde JSON inspector.
+- **Left out of the slice:** Arcs, Bonds, names (need `repeat` / `name-generator`), the Review step, themes, curated heritages and the Home page redesign.
+
+## Proposed task order on `grimoire-worlds`
+
+1. **Legacy move + fresh client shell** (M):
+    - Move `client/` to `legacy/client/` and keep it building.
+    - Scaffold the new `client/` (Vite, Vue, Pinia, router, Tailwind, Prettier, Vitest) and copy the reusable `ui/` pieces.
+    - Add an empty Home page.
+    - Update the root scripts, `AGENTS.md` paths and the verify commands.
+2. **World schema + validator + block registry** (M):
+    - TypeScript types and validators for World, Step, Block, Talent, Sheet and Character.
+    - The registry interface (config, player view, designer form, sheet view).
+    - `test-world.json`.
+3. **JSON inspector overlay** (S): the tilde overlay above. It's small and helps every later task, so it goes early.
+4. **Player renderer + creation flow** (L): step renderer, block player views for the catalogue (minus later ones), `bind`/`source`/`filterBy`, talent pages, and a character store with a new localStorage key.
+5. **Sheet renderer** (M): frame + regions, block sheet views, trackers, print. Can run beside 4 once 2 is merged.
+6. **Save / export / share** (M): JSON export and import, a share link via the existing server, and the character snapshot.
+7. **Designer shell** (L): three panes, Edit/Test, step rail (add, reorder, rename, remove), save and export the world.
+8. **Designer block forms** (L): designer forms for every block type, the block palette, and Paths & Talents editing.
+
+Tasks 1–3 run one after another. 4 and 5 can run in parallel.
+
+## Still open
+
+- **Confirm decision 2** (game text in world JSON, i18n only for UI). Once confirmed, task 1 updates `AGENTS.md` on this branch.
+- **`TASKS.md` on this branch** doesn't yet list tasks 1–8; add them when work starts.
