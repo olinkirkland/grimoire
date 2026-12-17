@@ -110,6 +110,15 @@ Checked only through component tests; never opened in a browser or print preview
 - An answer picked from a dropped answer goes too (Mastered Theorem after the theorems are gone); this applies to any block with a `source` bind.
 - [ ] Because every write is validated at once, an answer that turns invalid (e.g. a background after its folk filter changes) now disappears immediately instead of at save. Partial values (a half-filled list, unspent stat points) are valid and stay; check by hand that nothing you're mid-way through vanishes.
 
+### Test world content (#67)
+
+- Ported from legacy data: folk, land and mood 36 each; 17 backgrounds, each with its 3 wises; traits 12, desires 12; six look tables of 36 (eyes, hair and voice are new); weapon styles 5, weapon origins 18 (now rolled twice); spell style, essence and form 36 each; 8 magic schools; 16 real talents (Fighter: Weapon Mastery + 7; Wizard: Spellcraft + 7) with text, growth, trackers and pages; legacy step text and pages.
+- [ ] Decide: the background folk tags and the Heritage folk choice have no basis in the rules (legacy has neither). Drop them, or move the `filterBy` demo to a real case.
+- Still invented: the "Spell" crucible label and "Magic Schools" list labels; pool sizes taken from talent text (Bulwark 2, Potions 4, Components 2, Counter 2).
+- Sheet region names still come from client i18n (`Sheet.Regions`); legacy names them "Conditions & Notes", "Character Details", etc.
+- Guesses: talent text is the legacy sheet text (flavor paragraphs for Control, Tactician and Alchemist dropped); tracker labels spelled out ("Components", "Counter", "Potent spells"); Mastered Theorem keeps a Use box; schools are a separate list beside the theorems; Alchemist has 2 recipe slots; Arcane Training 3 theorem slots, up to 7; background ids are the first legacy name; Spellcraft keeps "(below)", which reads oddly on the sheet.
+- Story then Spark, 2 boxes each, is confirmed by legacy.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -122,6 +131,11 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
+- The talent picker doesn't enforce "[Prohibited: Wizard]": a Wizard can pick Arcane Training (#67).
+- Mastered Theorem only offers Spellcraft's theorems, not Arcane Training's (#67).
+- The crucible screen keys tables by id, so a table rolled twice gets duplicate keys; key by position (#67).
+- A list block pairing each theorem with its school would replace the separate lists (#67).
+- Talents have no field for flavor text (#67).
 - Share links could shrink by trimming talent text and step labels from the snapshot (#62).
 - When a world changes, the snapshot could rescue saved characters that fail the live world instead of dropping them (#62).
 - The sheet's Edit button shows only on saved sheets, not shared ones (#62).
