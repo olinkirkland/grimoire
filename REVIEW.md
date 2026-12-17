@@ -42,6 +42,18 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] `legacy/docker-compose.yml` has `name: grimoire` so the existing `grimoire-db-data` volume is still found. Untested: Docker wasn't running. Check with `npm run db:up` that your old local data is still there.
 - [ ] `db-up.mjs` with Docker running (the `-f` compose path) is untested; only the no-Docker skip path was checked.
 
+### World model + inspector (#58, #59)
+
+- [ ] The test world adds a `heritage.folk` choice so the background table has something to filter by. The background tags (Crafter, Hunter, Mariner) are invented.
+- [ ] Reserved names: a `bind` can't be `paths` or start with `tables.` (they would clash with `source` lookups).
+- [ ] Stored value shapes: choice is an id when `pick` is 1, otherwise a list of ids; plus-minus is `{ plus, minus }`; stats is a map; talent-picker stores ids including the core talent; a tracker is a number, stored only when it has a `bind`. The crucible stores nothing itself and writes into its `target`.
+- [ ] World text uses `**bold**` and `_italic_` markup. #60 needs a safe renderer for it (no `v-html`).
+- [ ] Sheet region names are invented, and the Spark and Story trackers (2 boxes each) are guesses.
+- [ ] `worldSnapshot` is only loosely validated until #62.
+- [ ] Talents: the sentence "You start with your path's core talent" was added; the Mastered Theorem "Use" box comes from the design doc; the Spellcraft spell list caps at 7; paths have no page numbers.
+- [ ] Trimmed tables: folk, land and mood 8 entries each; backgrounds 6 of 17; look tables 8 each; weapon origins 8; spell style, essence and form 8 each. Traits, desires and weapon styles are complete. The magic-school field and the Combat maneuvers text were left out.
+- [ ] The `~` inspector key uses `event.code === 'Backquote'`, checked only with a synthetic event. Try it with a real keyboard in `npm run dev` (a non-US layout may differ).
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -62,3 +74,8 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] `--on-surface` is used in `styles.scss` but never defined, in both clients.
 - [ ] esbuild's postinstall script is blocked by npm's install-scripts warning in both clients. Builds still work.
 - [ ] `AGENTS.md` already fails `prettier --check`.
+- [ ] Adding a block type needs a module plus two lines in `client/src/blocks/registry.ts` (a test keeps them in sync).
+- [ ] The world validator doesn't check step order (e.g. a `filterBy` pointing at a later step).
+- [ ] Character payload checks don't know options that come from a `bind` source.
+- [ ] No minimum-pick or all-points-spent checks yet; they belong in the #60 player flow.
+- [ ] The #58/#59 worker wrote hand-over notes to `58-59-world-model.md` in a "shared notes folder" outside the repo; location unconfirmed.
