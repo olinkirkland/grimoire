@@ -9,46 +9,232 @@
             "label": "Folk",
             "entries": [
                 {
-                    "id": "dwarves",
-                    "label": "Dwarves"
+                    "id": "vagrants",
+                    "label": "Vagrants"
                 },
                 {
-                    "id": "elves",
-                    "label": "Elves"
+                    "id": "riders",
+                    "label": "Riders"
                 },
                 {
                     "id": "gnomes",
                     "label": "Gnomes"
                 },
                 {
-                    "id": "halflings",
-                    "label": "Halflings"
+                    "id": "dwarves",
+                    "label": "Dwarves"
                 },
                 {
-                    "id": "humans",
-                    "label": "Humans"
+                    "id": "nomads",
+                    "label": "Nomads"
+                },
+                {
+                    "id": "elves",
+                    "label": "Elves"
+                },
+                {
+                    "id": "birdfolk",
+                    "label": "Birdfolk"
+                },
+                {
+                    "id": "clans",
+                    "label": "Clans"
+                },
+                {
+                    "id": "pilgrims",
+                    "label": "Pilgrims"
+                },
+                {
+                    "id": "tieflings",
+                    "label": "Tieflings"
+                },
+                {
+                    "id": "cityfolk",
+                    "label": "Cityfolk"
                 },
                 {
                     "id": "orcs",
                     "label": "Orcs"
                 },
                 {
+                    "id": "wayfarers",
+                    "label": "Wayfarers"
+                },
+                {
                     "id": "seafarers",
                     "label": "Seafarers"
                 },
                 {
+                    "id": "turtlefolk",
+                    "label": "Turtlefolk"
+                },
+                {
+                    "id": "goliaths",
+                    "label": "Goliaths"
+                },
+                {
+                    "id": "humans",
+                    "label": "Humans"
+                },
+                {
                     "id": "forestfolk",
                     "label": "Forestfolk"
+                },
+                {
+                    "id": "goblins",
+                    "label": "Goblins"
+                },
+                {
+                    "id": "tribes",
+                    "label": "Tribes"
+                },
+                {
+                    "id": "citizens",
+                    "label": "Citizens"
+                },
+                {
+                    "id": "dragonborn",
+                    "label": "Dragonborn"
+                },
+                {
+                    "id": "halflings",
+                    "label": "Halflings"
+                },
+                {
+                    "id": "cavefolk",
+                    "label": "Cavefolk"
+                },
+                {
+                    "id": "islanders",
+                    "label": "Islanders"
+                },
+                {
+                    "id": "keepers",
+                    "label": "Keepers"
+                },
+                {
+                    "id": "marauders",
+                    "label": "Marauders"
+                },
+                {
+                    "id": "tradesfolk",
+                    "label": "Tradesfolk"
+                },
+                {
+                    "id": "merchants",
+                    "label": "Merchants"
+                },
+                {
+                    "id": "raiders",
+                    "label": "Raiders"
+                },
+                {
+                    "id": "fisherfolk",
+                    "label": "Fisherfolk"
+                },
+                {
+                    "id": "settlers",
+                    "label": "Settlers"
+                },
+                {
+                    "id": "carvers",
+                    "label": "Carvers"
+                },
+                {
+                    "id": "valleyfolk",
+                    "label": "Valleyfolk"
+                },
+                {
+                    "id": "skywatchers",
+                    "label": "Skywatchers"
+                },
+                {
+                    "id": "outcasts",
+                    "label": "Outcasts"
                 }
             ]
         },
         "heritage-land": {
             "label": "Land",
-            "entries": ["Badlands", "Coast", "Highlands", "Isles", "Kingdom", "Marsh", "Peaks", "Wilds"]
+            "entries": [
+                "Peaks",
+                "Kingdom",
+                "Desert",
+                "Canyons",
+                "Plains",
+                "Sea",
+                "Glaciers",
+                "Confederacy",
+                "Wilds",
+                "North",
+                "Meadows",
+                "Sands",
+                "Fjords",
+                "Marsh",
+                "Highlands",
+                "Moors",
+                "Outposts",
+                "Wastelands",
+                "Coast",
+                "Isles",
+                "Caverns",
+                "Ruins",
+                "Cliffs",
+                "Coalition",
+                "Badlands",
+                "Thickets",
+                "Fenlands",
+                "Hollows",
+                "Boomtown",
+                "Blightlands",
+                "Boglands",
+                "Jungletown",
+                "Borderlands",
+                "Underworld",
+                "Riverlands",
+                "Groves"
+            ]
         },
         "heritage-mood": {
             "label": "Mood",
-            "entries": ["Burning", "Distant", "Emerald", "Haunted", "Misty", "Serene", "Sunken", "Whispering"]
+            "entries": [
+                "Twisted",
+                "Lush",
+                "Scorched",
+                "Rolling",
+                "Abyssal",
+                "Feral",
+                "Steel",
+                "Floating",
+                "Echoing",
+                "Bountiful",
+                "Desolate",
+                "Serene",
+                "Verdant",
+                "Crimson",
+                "Misty",
+                "Great",
+                "Rocky",
+                "Whispering",
+                "Golden",
+                "Shattered",
+                "Glimmering",
+                "Sunken",
+                "Windswept",
+                "Grim",
+                "Emerald",
+                "Haunted",
+                "Distant",
+                "Coastal",
+                "Howling",
+                "Prosperous",
+                "Burning",
+                "Enchanted",
+                "Silent",
+                "Gloomy",
+                "Eternal",
+                "Restless"
+            ]
         },
         "backgrounds": {
             "label": "Backgrounds",
@@ -56,13 +242,23 @@
                 {
                     "id": "charlatan",
                     "label": "Charlatan, Spy, or Swindler",
+                    "text": "Wise in _social graces_, _spotting marks_, and _timely misdirects_.",
                     "payload": {
                         "background.wises": ["social graces", "spotting marks", "timely misdirects"]
                     }
                 },
                 {
+                    "id": "clergy",
+                    "label": "Clergy, Cultist, or Priest",
+                    "text": "Wise in _allegories_, _signs of sin_, and _faiths of the world_.",
+                    "payload": {
+                        "background.wises": ["allegories", "signs of sin", "faiths of the world"]
+                    }
+                },
+                {
                     "id": "commoner",
                     "label": "Commoner, Farmer, or Villager",
+                    "text": "Wise in _local customs_, _practical wisdom_, and _superstitions_.",
                     "payload": {
                         "background.wises": ["local customs", "practical wisdom", "superstitions"]
                     }
@@ -70,14 +266,48 @@
                 {
                     "id": "crafter",
                     "label": "Crafter, Artisan, or Smith",
+                    "text": "Wise in _crafting quality_, _trade contacts_, and _wear and tear_.",
                     "tags": ["dwarves", "gnomes"],
                     "payload": {
                         "background.wises": ["crafting quality", "trade contacts", "wear and tear"]
                     }
                 },
                 {
+                    "id": "drifter",
+                    "label": "Drifter, Explorer, or Vagabond",
+                    "text": "Wise in _chance meetings_, _faraway tales_, and _lay of the land_.",
+                    "payload": {
+                        "background.wises": ["chance meetings", "faraway tales", "lay of the land"]
+                    }
+                },
+                {
+                    "id": "entertainer",
+                    "label": "Entertainer, Storyteller, or Minstrel",
+                    "text": "Wise in _legends and tales_, _crowd behaviors_, and _stage presence_.",
+                    "payload": {
+                        "background.wises": ["legends and tales", "crowd behaviors", "stage presence"]
+                    }
+                },
+                {
+                    "id": "eccentric",
+                    "label": "Eccentric, Hermit, or Recluse",
+                    "text": "Wise in _hard truths_, _random facts_, and _strange snacks_.",
+                    "payload": {
+                        "background.wises": ["hard truths", "random facts", "strange snacks"]
+                    }
+                },
+                {
+                    "id": "healer",
+                    "label": "Healer, Chirurgeon, or Herbalist",
+                    "text": "Wise in _comfort foods_, _signs of ailment_, and _herbal properties_.",
+                    "payload": {
+                        "background.wises": ["comfort foods", "signs of ailment", "herbal properties"]
+                    }
+                },
+                {
                     "id": "hunter",
                     "label": "Hunter, Pathfinder, or Trapper",
+                    "text": "Wise in _survival_, _tracks_, and _wildlife behavior_.",
                     "tags": ["elves", "forestfolk"],
                     "payload": {
                         "background.wises": ["survival", "tracks", "wildlife behavior"]
@@ -86,16 +316,66 @@
                 {
                     "id": "mariner",
                     "label": "Mariner, Pirate, or Sailor",
+                    "text": "Wise in _nautical lore_, _seafaring_, and _weather patterns_.",
                     "tags": ["seafarers", "humans"],
                     "payload": {
                         "background.wises": ["nautical lore", "seafaring", "weather patterns"]
                     }
                 },
                 {
+                    "id": "mystic",
+                    "label": "Mystic, Occultist, or Seer",
+                    "text": "Wise in _ancient prophecies_, _leylines_, and _symbology_.",
+                    "payload": {
+                        "background.wises": ["ancient prophecies", "leylines", "symbology"]
+                    }
+                },
+                {
+                    "id": "noble",
+                    "label": "Noble, Aristocrat, or Diplomat",
+                    "text": "Wise in _diplomacy_, _influential contacts_, and _luxuries_.",
+                    "payload": {
+                        "background.wises": ["diplomacy", "influential contacts", "luxuries"]
+                    }
+                },
+                {
+                    "id": "ragamuffin",
+                    "label": "Ragamuffin, Cutpurse, or Urchin",
+                    "text": "Wise in _hidden paths_, _rumors_, and _street smarts_.",
+                    "payload": {
+                        "background.wises": ["hidden paths", "rumors", "street smarts"]
+                    }
+                },
+                {
                     "id": "sage",
                     "label": "Sage, Lorekeeper, or Scholar",
+                    "text": "Wise in _ancient histories_, _peoples of the world_, and _philosophy_.",
                     "payload": {
                         "background.wises": ["ancient histories", "peoples of the world", "philosophy"]
+                    }
+                },
+                {
+                    "id": "scoundrel",
+                    "label": "Scoundrel, Brigand, or Thief",
+                    "text": "Wise in _escape routes_, _signs of weakness_, and _shady connections_.",
+                    "payload": {
+                        "background.wises": ["escape routes", "signs of weakness", "shady connections"]
+                    }
+                },
+                {
+                    "id": "trader",
+                    "label": "Trader, Merchant, or Peddler",
+                    "text": "Wise in _cultural tastes_, _people's desires_, and _rare goods_.",
+                    "payload": {
+                        "background.wises": ["cultural tastes", "people's desires", "rare goods"]
+                    }
+                },
+                {
+                    "id": "warrior",
+                    "label": "Warrior, Sellsword, or Soldier",
+                    "text": "Wise in _battle plans_, _military contacts_, and _war stories_.",
+                    "payload": {
+                        "background.wises": ["battle plans", "military contacts", "war stories"]
                     }
                 }
             ]
@@ -137,31 +417,247 @@
         "look-age": {
             "label": "Age",
             "entries": [
-                "fresh faced",
-                "greenhorn",
-                "prime of life",
-                "seasoned",
+                "upstart youth",
+                "experienced",
+                "sober",
                 "grizzled",
+                "eager youth",
+                "near the end",
+                "all grown up",
+                "brashful youth",
+                "prime of life",
+                "old & leathery",
+                "fledgling",
+                "on borrowed time",
+                "gray",
+                "wizened",
+                "young pup",
+                "adult",
                 "cagey old-timer",
+                "young & beautiful",
+                "fresh faced",
+                "hale & hearty",
+                "over the hill",
+                "childlike",
+                "seasoned",
+                "distinguished",
+                "greenhorn",
+                "vigorous",
+                "youthful",
                 "timeworn",
-                "ageless"
+                "ageless",
+                "doddering",
+                "precocious",
+                "coming of age",
+                "withered",
+                "spry",
+                "sage",
+                "wrinkled"
             ]
         },
         "look-body": {
             "label": "Body",
-            "entries": ["athletic", "broad", "gangly", "lean", "stocky", "towering", "willowy", "wiry"]
+            "entries": [
+                "curvy",
+                "strapping",
+                "rail-thin",
+                "solid",
+                "willowy",
+                "lithe",
+                "heavyset",
+                "gangly",
+                "broad",
+                "scrawny",
+                "sinewy",
+                "slender",
+                "thick",
+                "giant",
+                "ripped",
+                "stocky",
+                "wiry",
+                "compact",
+                "sturdy",
+                "lean",
+                "athletic",
+                "hard",
+                "bony",
+                "slim",
+                "well-fed",
+                "long-legged",
+                "petite",
+                "fit",
+                "thin",
+                "towering",
+                "lanky",
+                "flabby",
+                "muscular",
+                "ravaged",
+                "gaunt",
+                "sharp"
+            ]
         },
         "look-clothing": {
             "label": "Clothing",
             "entries": [
+                "ill-fitting",
+                "loose-fitting",
+                "outrageous",
+                "faded",
+                "plain",
+                "elaborate",
+                "pristine",
+                "dirty",
+                "comfortable",
+                "patchwork",
+                "flamboyant",
+                "crumpled",
+                "tight",
+                "flowing",
+                "stained",
                 "austere",
+                "mottled",
+                "out-of-place",
+                "finely tailored",
+                "threadbare",
+                "patched",
+                "well worn",
+                "weathered",
+                "rugged",
+                "frayed",
+                "coarse",
+                "fashionable",
+                "grass-stained",
+                "dusty",
                 "billowing",
                 "ceremonial",
-                "dusty",
-                "faded",
-                "flamboyant",
-                "frayed",
-                "finely tailored"
+                "fancy",
+                "exotic",
+                "strange",
+                "practical",
+                "secondhand"
+            ]
+        },
+        "look-eyes": {
+            "label": "Eyes",
+            "entries": [
+                "tormented",
+                "haunted",
+                "questioning",
+                "shrouded",
+                "knowing",
+                "fiery",
+                "haunting",
+                "joyous",
+                "kind",
+                "sharp",
+                "sad",
+                "wise",
+                "hard",
+                "dead",
+                "eager",
+                "smouldering",
+                "warm",
+                "searing",
+                "glowing",
+                "animal",
+                "shifty",
+                "cunning",
+                "wild",
+                "soulful",
+                "stern",
+                "piercing",
+                "gentle",
+                "hollow",
+                "sparkling",
+                "glassy",
+                "calculating",
+                "brooding",
+                "lifeless",
+                "weary",
+                "bright",
+                "unreadable"
+            ]
+        },
+        "look-hair": {
+            "label": "Hair Style",
+            "entries": [
+                "buzz cut",
+                "messy curls",
+                "shoulder-length",
+                "side shaved",
+                "balding crown",
+                "spiky top",
+                "undercut fade",
+                "slicked back",
+                "tight braids",
+                "afro puff",
+                "straight bob",
+                "top knot",
+                "long ponytail",
+                "wavy layers",
+                "high bun",
+                "low bun",
+                "shaggy fringe",
+                "crew cut",
+                "mohawk",
+                "dreadlocks",
+                "tousled waves",
+                "short bangs",
+                "loose braid",
+                "cropped pixie",
+                "curly mohawk",
+                "fishtail braid",
+                "ponytail twist",
+                "frizzy curls",
+                "half-up bun",
+                "feathered cut",
+                "finger waves",
+                "side part",
+                "center part",
+                "cornrows",
+                "flat top",
+                "mulleted back"
+            ]
+        },
+        "look-voice": {
+            "label": "Voice",
+            "entries": [
+                "lilting",
+                "melodious",
+                "soft",
+                "crackling",
+                "whispering",
+                "roaring",
+                "clear",
+                "resonant",
+                "rumbling",
+                "calm",
+                "booming",
+                "carries",
+                "gravelly",
+                "hearty",
+                "measured",
+                "barking",
+                "growling",
+                "sing-song",
+                "pleasant",
+                "sharp",
+                "well-spoken",
+                "confident",
+                "earnest",
+                "quiet",
+                "commanding",
+                "raspy",
+                "soothing",
+                "nasally",
+                "pompous",
+                "breathy",
+                "piercing",
+                "murmuring",
+                "shrill",
+                "velvety",
+                "monotone",
+                "hoarse"
             ]
         },
         "weapon-styles": {
@@ -198,21 +694,187 @@
                 "gift from a childhood mentor",
                 "covered in burn marks",
                 "with a hidden compartment",
+                "given to you by your father",
+                "carved with friend's initials",
+                "inscribed with a quote",
                 "taken from a dead body",
-                "made from a rare material"
+                "with a faded family crest",
+                "given as a peace offering",
+                "blade marred with nicks",
+                "made from a rare material",
+                "taken as spoils of war",
+                "belonged to a gambler",
+                "scratched from fierce battle",
+                "patched many times"
             ]
         },
         "spell-style": {
             "label": "Style",
-            "entries": ["Binding", "Dazzling", "Flaming", "Mesmerizing", "Petrifying", "Shadowy", "Swift", "Whispering"]
+            "entries": [
+                "Binding",
+                "Soothing",
+                "Grasping",
+                "Shielding",
+                "Curious",
+                "Shadowy",
+                "Flaming",
+                "Slow",
+                "Dire",
+                "Petrifying",
+                "Ethereal",
+                "Majestic",
+                "Alluring",
+                "Silent",
+                "Dazzling",
+                "Piercing",
+                "Sense",
+                "Frenzied",
+                "Cryptic",
+                "Withering",
+                "Primal",
+                "Toxic",
+                "Thunderous",
+                "Prismatic",
+                "Freezing",
+                "Shredding",
+                "False",
+                "Harmonic",
+                "Molten",
+                "Wild",
+                "Mesmerizing",
+                "Unseen",
+                "Expanding",
+                "Swift",
+                "Phantom",
+                "Whispering"
+            ]
         },
         "spell-essence": {
             "label": "Essence",
-            "entries": ["Air", "Ash", "Crystal", "Earth", "Fire", "Lightning", "Slime", "Spirit"]
+            "entries": [
+                "Oil",
+                "Earth",
+                "Lore",
+                "Spirit",
+                "Ash",
+                "Barb",
+                "Crystal",
+                "Air",
+                "Fire",
+                "Lightning",
+                "Acid",
+                "Memory",
+                "Slime",
+                "Spore",
+                "Shroud",
+                "Stasis",
+                "Sound",
+                "Water",
+                "Light",
+                "Star",
+                "Trick",
+                "Mist",
+                "Thought",
+                "Rift",
+                "Gravity",
+                "Smoke",
+                "Sight",
+                "Siphon",
+                "Bloom",
+                "Poison",
+                "Echo",
+                "Death",
+                "Bone",
+                "Mirror",
+                "Emotion",
+                "Growth"
+            ]
         },
         "spell-form": {
             "label": "Form",
-            "entries": ["Aura", "Beacon", "Claw", "Crown", "Ray", "Servant", "Wall", "Gate"]
+            "entries": [
+                "Beacon",
+                "Servant",
+                "Vision",
+                "Sentinel",
+                "Ray",
+                "Spray",
+                "Ring",
+                "Crown",
+                "Bond",
+                "Shift",
+                "Guide",
+                "Embers",
+                "Chains",
+                "Word",
+                "Step",
+                "Gate",
+                "Wall",
+                "Bolt",
+                "Eye",
+                "Aura",
+                "Gust",
+                "Tendril",
+                "Wings",
+                "Wave",
+                "Lock",
+                "Shield",
+                "Swarm",
+                "Pillar",
+                "Claw",
+                "Dream",
+                "Bubble",
+                "Hand",
+                "Dance",
+                "Explosion",
+                "Anchor",
+                "Field"
+            ]
+        },
+        "magic-schools": {
+            "label": "Magic Schools",
+            "entries": [
+                {
+                    "id": "abjuration",
+                    "label": "Abjuration",
+                    "text": "Protects, blocks, dispels, or banishes."
+                },
+                {
+                    "id": "conjuration",
+                    "label": "Conjuration",
+                    "text": "Summons creatures, objects, and teleports."
+                },
+                {
+                    "id": "divination",
+                    "label": "Divination",
+                    "text": "Reveals information, predicts the future, and reads minds."
+                },
+                {
+                    "id": "enchantment",
+                    "label": "Enchantment",
+                    "text": "Charms, influences, and curses sentient creatures."
+                },
+                {
+                    "id": "evocation",
+                    "label": "Evocation",
+                    "text": "Creates and controls elemental and magical forces."
+                },
+                {
+                    "id": "illusion",
+                    "label": "Illusion",
+                    "text": "Generates false images and sensory deceptions."
+                },
+                {
+                    "id": "necromancy",
+                    "label": "Necromancy",
+                    "text": "Manipulates life, death, and the undead."
+                },
+                {
+                    "id": "transmutation",
+                    "label": "Transmutation",
+                    "text": "Transforms matter and alters physical properties."
+                }
+            ]
         }
     },
     "paths": [
@@ -236,7 +898,7 @@
             "path": "fighter",
             "core": true,
             "page": 65,
-            "text": "Choose a fighting style you have mastered: _brawling—dual-wielding—one-handed—ranged—two-handed_. When you fight, defend, or assist in your style, take +1d. Each scene, you have **2 mastery** to spend when using this style to add a critical effect.",
+            "text": "Choose a fighting style you have mastered: _brawling—dual-wielding—one-handed—ranged—two-handed_. When you fight, defend, or assist in your style, take +1d. Each scene, you have **2 mastery** to spend when using this style to add a critical effect.\nExample maneuvers: _blind—disarm—knockdown—pin down—pull—push—sunder—unnerve_.",
             "growth": "At levels 3 and 6, gain +1 mastery per scene.",
             "trackers": [
                 {
@@ -259,12 +921,12 @@
                     "type": "text",
                     "title": "Weapon Origin",
                     "variant": "optional",
-                    "body": "For many fighters, their weapon is an important part of their past. Roll the weapon origin table twice to give your weapon its own small story. You can also choose, or make up your own."
+                    "body": "For many fighters, their weapon is an important part of their past. Give your weapon some character and it will become a character itself in the story.\nRoll the weapon origin table twice to give your weapon, or each of your weapons, its own small story. You can also choose, or make up your own."
                 },
                 {
                     "type": "crucible",
                     "label": "Weapon Origin",
-                    "tables": ["tables.weapon-origins"],
+                    "tables": ["tables.weapon-origins", "tables.weapon-origins"],
                     "target": "talents.weapon-mastery.origin"
                 },
                 {
@@ -272,6 +934,75 @@
                     "label": "Origin",
                     "placeholder": "e.g., etched with words of loss",
                     "bind": "talents.weapon-mastery.origin"
+                },
+                {
+                    "type": "text",
+                    "title": "Combat Maneuvers",
+                    "variant": "advice",
+                    "body": "Action rolls let you flavor combat however you like—don't just swing a sword or jab a spear. Lean into the dramatic flowing nature of combat. Use mastery for setups and secondary effects to remove thorns or shift the fight. Don't tunnel vision on the kill, either—use your actions to change the battle to end it faster! Of course, anyone can try these, but as a fighter, you should master them.\n**Blind**: Cloud their vision to leave them vulnerable.\n**Disarm**: Take their weapon to stop their advance.\n**Knockdown**: Put them on the ground to gain the upper hand.\n**Pin down**: Trap them in a position to keep them from acting or escaping.\n**Pull**: Drag them into danger or out of position.\n**Push**: Shove them away to protect allies or disrupt their own lines.\n**Sunder**: Break their gear to limit their options or get around their defenses.\n**Unnerve**: Leave them shaken and questioning their choices."
+                }
+            ]
+        },
+        {
+            "id": "arcane-training",
+            "name": "Arcane Training",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Spells",
+                    "kind": "boxes",
+                    "count": 3
+                },
+                {
+                    "type": "tracker",
+                    "label": "Potent spells",
+                    "kind": "boxes",
+                    "count": 1
+                }
+            ],
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the spell's touchstones when you cast."
+                },
+                {
+                    "type": "crucible",
+                    "label": "Spell",
+                    "tables": ["tables.spell-style", "tables.spell-essence", "tables.spell-form"],
+                    "target": "talents.arcane-training.theorems"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Spell Theorems",
+                    "count": 3,
+                    "growable": true,
+                    "max": 7,
+                    "placeholders": ["e.g., Spirit Gate", "e.g., Thorn Aura"],
+                    "bind": "talents.arcane-training.theorems"
+                },
+                {
+                    "type": "text",
+                    "title": "Magic Schools",
+                    "body": "**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties"
+                },
+                {
+                    "type": "crucible",
+                    "label": "Magic School",
+                    "tables": ["tables.magic-schools"],
+                    "target": "talents.arcane-training.schools"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Magic Schools",
+                    "count": 3,
+                    "growable": true,
+                    "max": 7,
+                    "placeholders": ["e.g., Abjuration, Conjuration"],
+                    "bind": "talents.arcane-training.schools"
                 }
             ]
         },
@@ -290,6 +1021,62 @@
                     "count": 2
                 }
             ]
+        },
+        {
+            "id": "control",
+            "name": "Control",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "Once per session, you can declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can **interrupt** them. On a perfect, **take spark**. You can **push yourself** to do it again.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Use",
+                    "kind": "boxes",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "got-your-back",
+            "name": "Got Your Back",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "Once per session, you can assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both **take spark**. You can **push yourself** to do it again.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Use",
+                    "kind": "boxes",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "measured-tones",
+            "name": "Measured Tones",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "When you speak in measured tones, people always stop and listen—you can declare **low stakes** if desired. Unless completely surprised, you can **push yourself** to **interrupt** an impact move initiating aggression. If you change their mind, **take spark**.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Push",
+                    "kind": "boxes",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "swift-recovery",
+            "name": "Swift Recovery",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "On a perfect roll with an unmarked stat, clear a mark on another stat."
         },
         {
             "id": "tactician",
@@ -313,7 +1100,7 @@
             "path": "wizard",
             "core": true,
             "page": 87,
-            "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible. Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.",
+            "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible (below). Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.\nYou can learn new theorems from studying and experimenting with scrolls, consuming them.",
             "growth": "At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.",
             "trackers": [
                 {
@@ -334,7 +1121,7 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. You interpret these as the spell's touchstones when you cast."
+                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the spell's touchstones when you cast."
                 },
                 {
                     "type": "crucible",
@@ -350,8 +1137,117 @@
                     "max": 7,
                     "placeholders": ["e.g., Spirit Gate", "e.g., Thorn Aura"],
                     "bind": "talents.spellcraft.theorems"
+                },
+                {
+                    "type": "text",
+                    "title": "Magic Schools",
+                    "body": "**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties"
+                },
+                {
+                    "type": "crucible",
+                    "label": "Magic School",
+                    "tables": ["tables.magic-schools"],
+                    "target": "talents.spellcraft.schools"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Magic Schools",
+                    "count": 4,
+                    "growable": true,
+                    "max": 7,
+                    "placeholders": ["e.g., Abjuration, Conjuration"],
+                    "bind": "talents.spellcraft.schools"
                 }
             ]
+        },
+        {
+            "id": "alchemist",
+            "name": "Alchemist",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "Each session, you have a **4d Potions** resource pool. You can have a **trivial potion** (spell effect) by rolling the pool, or drop 1d and roll to make it a **minor potion** (potent spell effect). You know recipes for your spell theorems, plus two more. Learn new recipes by sacrificing potions you find.\nTrivial potions offer a single use magic effect, while minor potions bestow a single potent effect. Reflavor the container as an inscribed rune, carved twig, or even a delicious pastry!",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Potions",
+                    "kind": "pool",
+                    "count": 4
+                }
+            ],
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "**Create a Recipe**: Just like creating a Spell Theorem, roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the recipe's touchstones."
+                },
+                {
+                    "type": "crucible",
+                    "label": "Spell",
+                    "tables": ["tables.spell-style", "tables.spell-essence", "tables.spell-form"],
+                    "target": "talents.alchemist.recipes"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Recipes",
+                    "count": 2,
+                    "growable": true,
+                    "max": 7,
+                    "placeholders": ["e.g., Spirit Gate"],
+                    "bind": "talents.alchemist.recipes"
+                },
+                {
+                    "type": "text",
+                    "title": "Magic Schools",
+                    "body": "**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties"
+                },
+                {
+                    "type": "crucible",
+                    "label": "Magic School",
+                    "tables": ["tables.magic-schools"],
+                    "target": "talents.alchemist.schools"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Magic Schools",
+                    "count": 2,
+                    "growable": true,
+                    "max": 7,
+                    "placeholders": ["e.g., Abjuration, Conjuration"],
+                    "bind": "talents.alchemist.schools"
+                }
+            ]
+        },
+        {
+            "id": "archivist",
+            "name": "Archivist",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "You gain **2 minor** and **1 major arcana** that you've either found or created. When you roll an arcana's power pool, you drop 1 fewer die unless it's the last."
+        },
+        {
+            "id": "component-pouch",
+            "name": "Component Pouch",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "Each session, you have a **2d Components** resource pool to help focus your magic. When you get a messy or grim on spellcasting, you can roll the pool to increase a die result by 1 (3→4). Describe what reagent helped.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Components",
+                    "kind": "pool",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "colleagues",
+            "name": "Colleagues",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "In every city, some towns, and the occasional dungeon, you can find a powerful, eccentric wizardly colleague who owes you a favor—or maybe you owe them one. If you go out of your way to meet and catch up, take **spark**, and they may trade theorem research with you."
         },
         {
             "id": "countermagic",
@@ -363,7 +1259,7 @@
             "trackers": [
                 {
                     "type": "tracker",
-                    "label": "Power",
+                    "label": "Counter",
                     "kind": "pool",
                     "count": 2
                 }
@@ -376,7 +1272,6 @@
             "core": false,
             "page": 88,
             "text": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra potent spell casting of it per session. Your name becomes linked to it, and it begins to spread in popularity throughout wizardry—track it with campaign pools.",
-            "growth": null,
             "trackers": [
                 {
                     "type": "tracker",
@@ -394,6 +1289,23 @@
                     "bind": "talents.mastered-theorem.theorem"
                 }
             ]
+        },
+        {
+            "id": "specialty-school",
+            "name": "Specialty School",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "Choose the arcane school of your focus. All of your spell theorems now have it plus another school. When casting, choose which school to use. When you get a critical with this arcane school, take **spark**.",
+            "blocks": [
+                {
+                    "type": "choice",
+                    "label": "Magic School",
+                    "source": "tables.magic-schools",
+                    "pick": 1,
+                    "bind": "talents.specialty-school.school"
+                }
+            ]
         }
     ],
     "steps": [
@@ -403,7 +1315,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively."
+                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively.",
+                    "page": 51
                 },
                 {
                     "type": "choice",
@@ -422,7 +1335,7 @@
                 {
                     "type": "text-field",
                     "label": "Heritage",
-                    "placeholder": "e.g., Elves of Boomtown, Cityfolk of the Serene Kingdom",
+                    "placeholder": "e.g., Elves of Boomtown, Cityfolk of the Serene Kingdom, Vagrants of the Burning Barrens",
                     "bind": "heritage.name"
                 },
                 {
@@ -449,7 +1362,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world."
+                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world.",
+                    "page": 50
                 },
                 {
                     "type": "choice",
@@ -469,7 +1383,12 @@
                     "type": "text-list",
                     "label": "Wises",
                     "count": 3,
-                    "bind": "background.wises"
+                    "bind": "background.wises",
+                    "placeholders": [
+                        "e.g., alchemicals, trade contacts",
+                        "e.g., cultural tastes, signs of sin",
+                        "e.g., comfort foods, survival"
+                    ]
                 }
             ]
         },
@@ -486,7 +1405,7 @@
                 {
                     "type": "text",
                     "title": "Traits",
-                    "body": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't. _e.g., Brave and rash, not quiet._"
+                    "body": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't. _e.g., Brave and rash, **not** quiet._"
                 },
                 {
                     "type": "plus-minus",
@@ -501,7 +1420,7 @@
                 {
                     "type": "text",
                     "title": "Desires",
-                    "body": "Choose 2 **desires** that you strongly desire and 1 that you don't at all. _e.g., Love and thrills, not wealth._"
+                    "body": "Choose 2 **desires** that you strongly desire and 1 that you don't at all. _e.g., Love and thrills, **not** wealth._"
                 },
                 {
                     "type": "plus-minus",
@@ -516,12 +1435,19 @@
                 {
                     "type": "text",
                     "title": "Features",
-                    "body": "Write down three distinctive **features**, words or short phrases that others soon notice about you, like _strong hands_, _kind eyes_, or a _gravelly voice_."
+                    "body": "Write down three distinctive **features**, words or short phrases that others soon notice about you, like _strong hands_, _kind eyes_, or a _gravelly voice_. You can come back to your features during scenes to paint the scene."
                 },
                 {
                     "type": "crucible",
                     "label": "Look",
-                    "tables": ["tables.look-age", "tables.look-body", "tables.look-clothing"],
+                    "tables": [
+                        "tables.look-age",
+                        "tables.look-body",
+                        "tables.look-clothing",
+                        "tables.look-eyes",
+                        "tables.look-hair",
+                        "tables.look-voice"
+                    ],
                     "target": "personality.features"
                 },
                 {
@@ -543,7 +1469,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below."
+                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below.",
+                    "page": 52
                 },
                 {
                     "type": "choice",
@@ -560,7 +1487,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "You start with your path's core talent. Choose either a **talent** from your path's list or a non-core talent from another path. Explain how your character picked up these skills."
+                    "body": "Choose either a **talent** from your path's list or a non-core talent from another path.\nExplain how your character picked up these skills.",
+                    "page": 54
                 },
                 {
                     "type": "talent-picker",
@@ -582,7 +1510,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls."
+                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls.",
+                    "page": 14
                 },
                 {
                     "type": "stats",
@@ -623,13 +1552,13 @@
             "conditions": [
                 {
                     "type": "tracker",
-                    "label": "Spark",
+                    "label": "Story",
                     "kind": "boxes",
                     "count": 2
                 },
                 {
                     "type": "tracker",
-                    "label": "Story",
+                    "label": "Spark",
                     "kind": "boxes",
                     "count": 2
                 }
