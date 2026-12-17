@@ -54,6 +54,17 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] Trimmed tables: folk, land and mood 8 entries each; backgrounds 6 of 17; look tables 8 each; weapon origins 8; spell style, essence and form 8 each. Traits, desires and weapon styles are complete. The magic-school field and the Combat maneuvers text were left out.
 - [ ] The `~` inspector key uses `event.code === 'Backquote'`, checked only with a synthetic event. Try it with a real keyboard in `npm run dev` (a non-US layout may differ).
 
+### Sheet renderer (#61)
+
+Checked only through component tests; never opened in a browser or print preview (it has no route until #62).
+
+- [ ] Layout is invented: a fixed A4 page in two columns (Identity, Stats, Conditions, Background on the left; a tall Path panel on the right; Experience and Notes along the bottom). No Letter size.
+- [ ] Region headings, "Growth", "Page N" and the footer "Grimwild character sheet" come from i18n, though they are arguably game text that belongs in the world.
+- [ ] A block with no `label` prints its step's label, then its bind. A plus-minus with no `plusLabel`/`minusLabel` prints "<label> +" and "<label> −".
+- [ ] A text-list prints `max(count, values)` lines so empty slots stay blank. Empty regions still print as blank boxes.
+- [ ] Chosen talents come from the first `talent-picker` in the steps. Each prints name, page, text, the values of its bound blocks (text and crucible skipped), growth text and trackers.
+- [ ] Trackers always print empty, ignoring any stored value.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
