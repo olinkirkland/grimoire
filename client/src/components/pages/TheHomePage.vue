@@ -11,13 +11,20 @@
                 @dismiss="characterStore.dismissNotice()"
             />
         </div>
+        <div v-if="worldStore.notice" class="w-full max-w-xl" data-world-notice>
+            <Notice
+                :message="t(`Worlds.Notice.${worldStore.notice}`)"
+                :dismiss-label="t('Notice.dismiss')"
+                @dismiss="worldStore.dismissNotice()"
+            />
+        </div>
         <div v-if="importError" class="w-full max-w-xl" data-import-error>
             <Notice :message="importError" :dismiss-label="t('Notice.dismiss')" @dismiss="importError = null" />
         </div>
         <Button v-if="!summaries.length" class="my-auto" primary xl data-action="new-character" @click="onCreate">
             <span>{{ t('HomeDeck.new') }}</span>
         </Button>
-        <CardDeck v-else class="deck" :summaries="summaries" @open="onOpen" />
+        <CardDeck v-else class="deck" :summaries="summaries" @open="opener.open" />
         <div class="flex flex-wrap items-center justify-center gap-4">
             <Button v-if="summaries.length" primary data-action="new-character" @click="onCreate">
                 <i class="fas fa-plus-circle"></i>
@@ -36,13 +43,17 @@
             data-import-input
             @change="onImportFile"
         />
+        <WorldPanel class="mt-auto" />
+        <SwitchWorldModal :pending="opener.pending.value" @confirm="opener.confirm" @cancel="opener.cancel" />
     </main>
 </template>
 
 <script setup lang="ts">
+import SwitchWorldModal from '@/components/modals/SwitchWorldModal.vue';
 import Button from '@/components/ui/Button.vue';
 import CardDeck from '@/components/ui/CardDeck.vue';
 import Notice from '@/components/ui/Notice.vue';
+import { useOpenCharacter } from '@/controllers/open-character';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
@@ -52,26 +63,25 @@ import { readFileText } from '@/utils/file-util';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import WorldPanel from './home/WorldPanel.vue';
 
 const { t } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
 const worldStore = useWorldStore();
 
-const summaries = computed(() => {
-    const world = worldStore.world;
-    if (!world) return [];
-    return characterStore.characters.map((character) => characterSummary(character, world, t('HomeDeck.unnamed')));
-});
+const opener = useOpenCharacter();
+
+// Every character, each read with its own world (or the copy of it the character carries).
+const summaries = computed(() =>
+    characterStore.characters.flatMap((character) => {
+        const world = characterStore.worldOf(character);
+        return world ? [characterSummary(character, world, t('HomeDeck.unnamed'))] : [];
+    })
+);
 
 function onCreate() {
     characterStore.startNew();
-    void router.push({ name: PageName.CREATE });
-}
-
-/** Opens a saved character in the editor; the create page resumes it at the page it was last on. */
-function onOpen(id: string) {
-    if (!characterStore.select(id)) return;
     void router.push({ name: PageName.CREATE });
 }
 

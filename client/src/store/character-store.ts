@@ -1,5 +1,7 @@
-import { parseCharacter, type Character, type FieldValue, type World } from '@/schema';
+import { characterSchema, parseCharacter, type Character, type FieldValue, type World } from '@/schema';
+import { zodErrors } from '@/schema/result';
 import { withSnapshot } from '@/utils/character-io';
+import { snapshotWorld } from '@/utils/world-snapshot';
 import { validFields } from '@/utils/character-fields';
 import {
     clearDraftCharacter,
@@ -57,20 +59,39 @@ export const useCharacterStore = defineStore('character', () => {
         return {
             schemaVersion: 1,
             id: uuid(),
-            worldId: worldStore.world?.id ?? '',
+            worldId: worldStore.world.id,
             worldSnapshot: {},
             fields: {}
         };
     }
 
+    /** The world a character is read with: its library world, else the copy it carries. */
+    function worldOf(character: Pick<Character, 'worldId' | 'worldSnapshot'>): World | null {
+        return worldStore.worldById(character.worldId) ?? snapshotWorld(character);
+    }
+
+    /**
+     * Checks a stored character against its own world. One that no longer fits its library world (the world
+     * changed) is kept as long as it fits the copy it carries; editing it later drops the answers that don't fit.
+     */
+    function parseStored(entry: unknown) {
+        const shape = characterSchema.safeParse(entry);
+        if (!shape.success) return { ok: false as const, errors: zodErrors(shape.error) };
+        const world = worldStore.worldById(shape.data.worldId);
+        const result = world ? parseCharacter(entry, world) : null;
+        if (result?.ok) return result;
+        const copy = snapshotWorld(shape.data);
+        return copy ? parseCharacter(entry, copy) : (result ?? { ok: false as const, errors: [] });
+    }
+
     /** Valid entries of a stored list; `dropped` is true when anything had to be thrown away. */
-    function parseList(stored: StoredRead, world: World): { list: Character[]; dropped: boolean } {
+    function parseList(stored: StoredRead): { list: Character[]; dropped: boolean } {
         if (stored.status === 'empty') return { list: [], dropped: false };
         if (stored.status === 'unreadable' || !Array.isArray(stored.value)) return { list: [], dropped: true };
         const list: Character[] = [];
         let dropped = false;
         for (const entry of stored.value as unknown[]) {
-            const result = parseCharacter(entry, world);
+            const result = parseStored(entry);
             if (result.ok && !list.some((kept) => kept.id === result.value.id)) list.push(result.value);
             else {
                 if (!result.ok) console.warn('Dropped an invalid saved character', result.errors);
@@ -81,25 +102,25 @@ export const useCharacterStore = defineStore('character', () => {
     }
 
     /** The one-off move of the old single draft into the list. */
-    function migrateDraft(world: World): { list: Character[]; dropped: boolean } {
+    function migrateDraft(): { list: Character[]; dropped: boolean } {
         const stored = readDraftCharacter();
         if (stored.status === 'empty') return { list: [], dropped: false };
-        const result = stored.status === 'ok' ? parseCharacter(stored.value, world) : null;
+        const result = stored.status === 'ok' ? parseStored(stored.value) : null;
         if (result?.ok) return { list: Object.keys(result.value.fields).length ? [result.value] : [], dropped: false };
         if (result) console.warn('Dropped an invalid saved character', result.errors);
         return { list: [], dropped: true };
     }
 
     function load() {
-        const world = worldStore.world;
-        // Without a valid world nothing can be checked, so storage is left as it is.
-        if (!world) return;
         const stored = readCharacters();
-        const { list, dropped } = stored.status === 'empty' ? migrateDraft(world) : parseList(stored, world);
+        const { list, dropped } = stored.status === 'empty' ? migrateDraft() : parseList(stored);
         clearDraftCharacter();
         characters.value = list;
+        // A migrated draft was being edited, so it gets a fresh snapshot like any edited character.
+        if (stored.status === 'empty') list.forEach((entry) => edited.add(entry.id));
         const savedId = readCurrentCharacterId();
-        currentId.value = list.some((entry) => entry.id === savedId) ? savedId : null;
+        const resumed = list.find((entry) => entry.id === savedId);
+        currentId.value = resumed && resumed.worldId === worldStore.world.id ? resumed.id : null;
         const pages = parseLastPages(readLastPages());
         for (const id of Object.keys(pages)) if (!list.some((entry) => entry.id === id)) delete pages[id];
         lastPages.value = pages;
@@ -114,17 +135,32 @@ export const useCharacterStore = defineStore('character', () => {
         writeLastPages(lastPages.value);
     }
 
+    /** Characters changed since the app opened. Only they get a fresh snapshot; the rest are saved as they were read. */
+    const edited = new Set<string>();
+
     function save() {
         const world = worldStore.world;
-        if (!world) return;
-        // Each save refreshes the snapshot, so an exported or shared copy can be read without this world.
-        const list = characters.value.map((entry) => withSnapshot(entry, world));
+        // An edited character of the active world gets a fresh snapshot, so an exported or shared copy can be
+        // read without this world. The others are left alone: rebuilding them against a world that changed
+        // (or one being built) would drop their answers.
+        const list = characters.value.map((entry) =>
+            edited.has(entry.id) && entry.worldId === world.id ? withSnapshot(entry, world) : entry
+        );
         if (!writeCharacters(list)) notice.value = 'save-failed';
     }
 
     load();
     watch(characters, save, { deep: true });
     watch(currentId, (id) => writeCurrentCharacterId(id));
+
+    // The creation flow only edits characters of the active world: switching worlds sets aside one of another.
+    watch(
+        () => worldStore.world.id,
+        (worldId) => {
+            if (!isListed(fresh.value.id)) fresh.value = blank();
+            if (character.value.worldId !== worldId) startNew();
+        }
+    );
 
     function isListed(id: string) {
         return characters.value.some((entry) => entry.id === id);
@@ -135,11 +171,13 @@ export const useCharacterStore = defineStore('character', () => {
             characters.value.push(fresh.value);
             currentId.value = fresh.value.id;
         }
+        edited.add(character.value.id);
         character.value.fields[bind] = value;
         dropStaleTalentAnswers();
     }
 
     function clearField(bind: string) {
+        edited.add(character.value.id);
         delete character.value.fields[bind];
         dropStaleTalentAnswers();
     }
@@ -148,7 +186,6 @@ export const useCharacterStore = defineStore('character', () => {
      * after its theorems are gone), go, so picking a talent again starts empty. */
     function dropStaleTalentAnswers() {
         const world = worldStore.world;
-        if (!world) return;
         const fields = character.value.fields;
         const kept = validFields(fields, world);
         for (const bind of Object.keys(fields)) if (!(bind in kept)) delete fields[bind];
@@ -160,9 +197,13 @@ export const useCharacterStore = defineStore('character', () => {
         currentId.value = null;
     }
 
-    /** Makes a saved character the one the creation flow edits. Returns false if there is none by that id. */
+    /**
+     * Makes a saved character the one the creation flow edits. Returns false if there is none by that id, or
+     * if it belongs to a world other than the active one (switch worlds first).
+     */
     function select(id: string): boolean {
-        if (!isListed(id)) return false;
+        const found = characters.value.find((entry) => entry.id === id);
+        if (!found || found.worldId !== worldStore.world.id) return false;
         currentId.value = id;
         return true;
     }
@@ -197,6 +238,7 @@ export const useCharacterStore = defineStore('character', () => {
      */
     function add(incoming: Character): string {
         const id = isListed(incoming.id) ? uuid() : incoming.id;
+        edited.add(id);
         characters.value.push({ ...incoming, id });
         return id;
     }
@@ -218,6 +260,7 @@ export const useCharacterStore = defineStore('character', () => {
         remove,
         add,
         isListed,
+        worldOf,
         dismissNotice
     };
 });

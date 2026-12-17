@@ -32,7 +32,11 @@
 <script setup lang="ts">
 // A small dialog: a title, a body and a row of actions. The parent owns `open`; Escape, a click on the backdrop
 // and the parent's own buttons ask it to close. Focus moves in when it opens and goes back when it closes.
+// Escape and Tab also work when focus was lost (the focused button was removed): focus is put back in the dialog.
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+
+/** Open dialogs, the last one on top: only it answers keys that reach the document. */
+const openStack: symbol[] = [];
 
 // Extra attributes (data-*, classes) go on the dialog, not the teleport.
 defineOptions({ inheritAttrs: false });
@@ -70,6 +74,51 @@ function trapTab(event: KeyboardEvent) {
     }
 }
 
+const self = Symbol('modal');
+
+function isTop(): boolean {
+    return openStack[openStack.length - 1] === self;
+}
+
+/** Focus fell out of the dialog (to the body, as when the focused control was removed): bring it back in. */
+function recoverFocus() {
+    const active = document.activeElement;
+    if (!dialog.value || !isTop() || (active && active !== document.body && active.isConnected)) return;
+    (focusables()[0] ?? dialog.value).focus();
+}
+
+/** Keys that reach the document because nothing inside the dialog has focus. */
+function onDocumentKeydown(event: KeyboardEvent) {
+    if (!isTop() || !dialog.value || dialog.value.contains(event.target as Node | null)) return;
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        emit('close');
+    } else if (event.key === 'Tab') {
+        event.preventDefault();
+        (focusables()[0] ?? dialog.value).focus();
+    }
+}
+
+// Re-rendered rows can take the focused control away without any focus event, so watch the dialog's content.
+let observer: MutationObserver | null = null;
+
+function attach() {
+    if (!openStack.includes(self)) openStack.push(self);
+    document.addEventListener('keydown', onDocumentKeydown);
+    if (dialog.value && typeof MutationObserver !== 'undefined') {
+        observer = new MutationObserver(recoverFocus);
+        observer.observe(dialog.value, { childList: true, subtree: true });
+    }
+}
+
+function detach() {
+    const index = openStack.indexOf(self);
+    if (index !== -1) openStack.splice(index, 1);
+    document.removeEventListener('keydown', onDocumentKeydown);
+    observer?.disconnect();
+    observer = null;
+}
+
 function restoreFocus() {
     if (returnFocus?.isConnected) returnFocus.focus();
     returnFocus = null;
@@ -81,15 +130,21 @@ watch(
         if (open) {
             returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             await nextTick();
+            if (!props.open) return;
+            attach();
             (focusables()[0] ?? dialog.value)?.focus();
         } else {
+            detach();
             restoreFocus();
         }
     },
     { immediate: true }
 );
 
-onBeforeUnmount(restoreFocus);
+onBeforeUnmount(() => {
+    detach();
+    restoreFocus();
+});
 </script>
 
 <style scoped lang="scss">

@@ -832,6 +832,51 @@
                 position: absolute;
                 left: -2rem;
             }
+            /* World library */
+            .world-panel {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0.75rem 1.25rem;
+                max-width: 60rem;
+                border: 1px solid var(--surface-border);
+                border-radius: var(--radius);
+                background-color: var(--background);
+            }
+            .world-panel > i,
+            .world-panel small {
+                color: var(--surface-dark);
+            }
+            .world-panel > div {
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+            }
+            .world-panel strong {
+                color: var(--primary-dark);
+            }
+            .world-list {
+                width: 100%;
+                border: 1px solid var(--surface-border);
+                border-radius: var(--radius);
+            }
+            .world-list > div {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0.75rem;
+            }
+            .world-list > div + div {
+                border-top: 1px solid var(--surface-border);
+            }
+            .world-list > div.active {
+                background-color: var(--primary-light);
+            }
+            .world-list em {
+                display: block;
+                font-size: 1.3rem;
+                color: var(--surface-dark);
+            }
         </style>
     </head>
     <body>
@@ -1255,6 +1300,38 @@
                     <span class="badge">kind eyes</span>
                     <span class="spec">Badge: 10% olive tint, 14px</span>
                 </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>World library</h2>
+                <p class="why">
+                    The world is context, not a call to action: a plain card at the foot of Home, and a list in the
+                    Manage worlds modal.
+                </p>
+                <div class="world-panel">
+                    <i class="fas fa-globe"></i>
+                    <div><small>World</small><strong>Grimwild (Default)</strong></div>
+                    <button class="btn">
+                        <div class="btn__shadow"></div>
+                        <div class="btn__content"><i class="fas fa-book"></i><span>Manage worlds</span></div>
+                    </button>
+                </div>
+                <div class="world-list">
+                    <div class="active">
+                        <span style="flex-grow: 1"><strong>Grimwild (Default)</strong><em>In use · Read-only</em></span>
+                        <span class="spec">Duplicate</span>
+                    </div>
+                    <div>
+                        <span style="flex-grow: 1"><strong>Untitled World</strong><em>2 problems</em></span>
+                        <span class="spec">Use this world · Duplicate · Edit · Delete</span>
+                    </div>
+                </div>
+                <span class="spec"
+                    >World panel: a `background` card with a `surface-dark` icon and label and the name in
+                    `primary-dark`. World list: rows split by `surface-border` rules, the active one on `primary-light`;
+                    an italic `surface-dark` line says in use, read-only and how many problems. Row buttons are mini;
+                    "Use this world" is the row's primary and Delete is danger.</span
+                >
             </section>
 
             <section class="doc-section">

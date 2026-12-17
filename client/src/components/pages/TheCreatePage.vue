@@ -9,6 +9,13 @@
                     :dismiss-label="t('Notice.dismiss')"
                     @dismiss="characterStore.dismissNotice()"
                 />
+                <Notice
+                    v-if="worldStore.errors.length && !problemsDismissed"
+                    data-world-problems
+                    :message="t('Create.world-problems', { count: worldStore.errors.length }, worldStore.errors.length)"
+                    :dismiss-label="t('Notice.dismiss')"
+                    @dismiss="problemsDismissed = true"
+                />
                 <template v-if="current">
                     <h3 v-if="current.kind === 'talent'" class="create__title flex items-center gap-3">
                         <TalentIcon :core="current.talent.core" />
@@ -62,9 +69,10 @@ import Notice from '@/components/ui/Notice.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
+import { useWorldStore } from '@/store/world-store';
 import { creationPages } from '@/utils/creation-pages';
 import { missingForBlocks } from '@/utils/missing-picks';
-import { computed, watch, watchEffect } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { entryIndex, entryLocation, pickedPathName, type CreationEntry } from './create/creation-entries';
@@ -76,7 +84,15 @@ const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const characterStore = useCharacterStore();
+const worldStore = useWorldStore();
 const { fields, world, write } = useCharacterFields();
+
+// The active world is unfinished: say so once per world, and where to look.
+const problemsDismissed = ref(false);
+watch(
+    () => worldStore.world.id,
+    () => (problemsDismissed.value = false)
+);
 
 const entries = computed((): CreationEntry[] => [
     ...(world.value ? creationPages(world.value, fields.value) : []),

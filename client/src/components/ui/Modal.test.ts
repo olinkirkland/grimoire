@@ -7,6 +7,7 @@ async function mountModal() {
     document.body.appendChild(root);
     const open = ref(false);
     const closes = { count: 0 };
+    const showFirst = ref(true);
     const app = createApp({
         render: () => [
             h('button', { id: 'opener', onClick: () => (open.value = true) }, 'Open'),
@@ -23,7 +24,10 @@ async function mountModal() {
                 },
                 {
                     default: () => h('p', 'Body text'),
-                    actions: () => [h('button', { id: 'first' }, 'One'), h('button', { id: 'last' }, 'Two')]
+                    actions: () => [
+                        ...(showFirst.value ? [h('button', { id: 'first' }, 'One')] : []),
+                        h('button', { id: 'last' }, 'Two')
+                    ]
                 }
             )
         ]
@@ -42,7 +46,7 @@ async function mountModal() {
         app.unmount();
         root.remove();
     };
-    return { opener, open, closes, dialog, openIt, unmount };
+    return { opener, open, closes, showFirst, dialog, openIt, unmount };
 }
 
 describe('Modal', () => {
@@ -105,6 +109,34 @@ describe('Modal', () => {
             new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })
         );
         expect(document.activeElement?.id).toBe('last');
+        modal.unmount();
+    });
+
+    it('keeps focus and Escape working when the focused control is removed', async () => {
+        const modal = await mountModal();
+        await modal.openIt();
+        document.body.querySelector<HTMLButtonElement>('#first')?.focus();
+        modal.showFirst.value = false;
+        await nextTick();
+        // The mutation observer runs as a microtask after the re-render.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const dialog = modal.dialog();
+        expect(dialog?.contains(document.activeElement)).toBe(true);
+
+        // Even with focus on the body, Escape closes the dialog.
+        (document.activeElement as HTMLElement | null)?.blur();
+        expect(document.activeElement).toBe(document.body);
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(modal.closes.count).toBe(1);
+        modal.unmount();
+    });
+
+    it('pulls Tab back into the dialog when focus is outside it', async () => {
+        const modal = await mountModal();
+        await modal.openIt();
+        (document.activeElement as HTMLElement | null)?.blur();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+        expect(modal.dialog()?.contains(document.activeElement)).toBe(true);
         modal.unmount();
     });
 });
