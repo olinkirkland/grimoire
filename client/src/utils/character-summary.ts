@@ -12,8 +12,6 @@ export interface CharacterSummary {
     wises: string[];
     /** Trait chips. */
     chips: string[];
-    /** Short glyph for the emblem frame; defaults to the name's first letter. */
-    emblem?: string;
 }
 
 /**

@@ -44,15 +44,14 @@ function summaries(count: number): CharacterSummary[] {
 }
 
 async function mountDeck(count: number) {
-    const events = { open: [] as string[], deleted: [] as string[] };
+    const events = { open: [] as string[] };
     const root = document.createElement('div');
     document.body.appendChild(root);
     const app = createApp({
         render: () =>
             h(CardDeck, {
                 summaries: summaries(count),
-                onOpen: (id: string) => events.open.push(id),
-                onDelete: (id: string) => events.deleted.push(id)
+                onOpen: (id: string) => events.open.push(id)
             })
     });
     app.use(i18n);
@@ -79,10 +78,15 @@ describe('CardDeck', () => {
 
         slots[0].querySelector<HTMLButtonElement>('button.open')?.click();
         expect(deck.events.open).toEqual(['c1']);
-        slots[0].querySelector<HTMLButtonElement>('.trash')?.click();
-        await nextTick();
-        slots[0].querySelectorAll<HTMLButtonElement>('.confirm button')[1].click();
-        expect(deck.events.deleted).toEqual(['c1']);
+        deck.unmount();
+    });
+
+    it('gives no card a delete button', async () => {
+        const deck = await mountDeck(6);
+        const buttons = Array.from(deck.root.querySelectorAll<HTMLButtonElement>('.slot button'));
+        expect(buttons).toHaveLength(6); // one open button per card, nothing else
+        expect(buttons.every((button) => button.classList.contains('open'))).toBe(true);
+        expect(deck.root.querySelector('.trash')).toBeNull();
         deck.unmount();
     });
 

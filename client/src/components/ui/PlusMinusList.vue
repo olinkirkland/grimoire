@@ -97,7 +97,7 @@ function cycle(id: string) {
     }
 
     &--plus {
-        color: var(--primary-alt);
+        color: var(--primary-dark);
         font-weight: bold;
     }
 
@@ -113,6 +113,6 @@ function cycle(id: string) {
 }
 
 .plus-minus__tally strong {
-    color: var(--primary-alt);
+    color: var(--primary-dark);
 }
 </style>

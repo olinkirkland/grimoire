@@ -23,14 +23,14 @@ const props = defineProps({
     :deep(em) {
         text-align: center;
         font-size: 1.2rem;
-        color: var(--surface-alt);
+        color: var(--surface-dark);
     }
 
     &.selected {
         transition: none;
         box-shadow: none;
         background-color: var(--primary-light);
-        color: var(--primary-alt);
+        color: var(--primary-dark);
         > em {
             color: var(--primary);
             opacity: 0.6;

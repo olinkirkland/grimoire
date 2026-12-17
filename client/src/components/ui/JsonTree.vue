@@ -238,7 +238,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .json-tree__key {
-    color: var(--primary-alt);
+    color: var(--primary-dark);
 
     &::after {
         content: ':';

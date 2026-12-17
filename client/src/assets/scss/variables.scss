@@ -1,7 +1,7 @@
 // Typography (faces are declared in fonts.scss)
 
 :root {
-    --logo: 'Grenze Gotisch', serif; // The logo and character monograms
+    --logo: 'Grenze Gotisch', serif; // The logo only
     --title: 'Piazzolla', serif; // h2 titles
     --body: 'Arvo', serif;
 }
@@ -12,25 +12,25 @@
     // Olive is the only accent: it marks what is chosen, active or primary
     --primary-light: #dde0d2; // Fill of a selected card
     --primary: #717854; // Primary button, active step, selected text, typed input values
-    --primary-alt: #5c614b; // Primary button edge and shadow, focus ring, link hover
+    --primary-dark: #5c614b; // Primary button edge and shadow, focus ring, link hover
     --background: #edeae3; // Cards, inputs, buttons, the step row; text on dark fills
     --surface: #ded9cf; // The page behind everything, under the floral pattern
     --surface-border: #c4bfb2; // Card borders, dividers, the button's under-shadow
-    --surface-alt: #a5998d; // Section titles, table headers, unpicked hints, input borders, ribbons
-    --badge-color: var(--surface-alt); // Fill colour of the ribbon badges (h5)
+    --surface-dark: #a5998d; // Section titles, table headers, unpicked hints, input borders, ribbons
+    --badge-color: var(--surface-dark); // Fill colour of the ribbon badges (h5)
     --text: #000000; // Body text: always pure black
     --on-surface: var(--text); // Text on any paper surface (same as --text)
     --overlay: rgba(0, 0, 0, 0.05); // Inset areas inside a card: pick lists, zebra rows
 
     // Secondary: bronze, for titles
     --secondary-light: #e6ddd0; // Light bronze tint for bronze-marked cards or badges
-    --secondary: #5e4b2e; // Start of the h2 title gradient
-    --secondary-alt: #7d643f; // End of the h2 title gradient
-    --ink: #3a3228; // Espresso: the logo and character monograms
+    --secondary: #7d643f; // Bronze, for bronze-marked accents
+    --secondary-dark: #5e4b2e; // The h2 title colour
+    --ink: #3a3228; // Espresso: the logo colour only
 
     // Additional
     --danger: #7a2727; // Only buttons that delete or discard
-    --danger-alt: #4b1313; // Their edge and shadow
+    --danger-dark: #4b1313; // Their edge and shadow
 
     // Utility
     --error: #f03e3e; // Used for error states, alerts

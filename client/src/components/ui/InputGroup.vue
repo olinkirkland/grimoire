@@ -93,20 +93,20 @@ function onPressEnterKey() {
     height: 3.2rem;
     min-height: 3.2rem;
     background-color: var(--background);
-    border: 1px solid var(--surface-alt);
+    border: 1px solid var(--surface-dark);
     outline: none;
 
     &:focus-within {
-        outline: 2px solid var(--primary-alt);
+        outline: 2px solid var(--primary-dark);
         outline-offset: 0.2rem;
         > .prepend * {
-            color: var(--primary-alt);
+            color: var(--primary-dark);
         }
     }
 
     > .prepend {
         background-color: var(--surface);
-        border-right: 1px solid var(--surface-alt);
+        border-right: 1px solid var(--surface-dark);
         white-space: nowrap;
         border-top-left-radius: var(--radius);
         border-bottom-left-radius: var(--radius);

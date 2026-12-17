@@ -18,22 +18,22 @@ after the HTML. Status: **approved**; round 5 (new logo and title typography) ap
 Paper tones layer from darkest (page) to lightest (card), so a card always lifts off the page. Olive is the only accent
 for interaction; red is only for destroying things.
 
-| Token             | Value                 | Use                                                                                       |
-| ----------------- | --------------------- | ----------------------------------------------------------------------------------------- |
-| `surface`         | `#ded9cf`             | The page behind everything, under the floral pattern.                                     |
-| `background`      | `#edeae3`             | Cards, inputs, buttons, the step row. Text on dark fills.                                 |
-| `surface-border`  | `#c4bfb2`             | Card borders, dividers, the button's under-shadow.                                        |
-| `surface-alt`     | `#a5998d`             | Section titles, table and crucible headers, unpicked hints, input borders, ribbon badges. |
-| `overlay`         | `rgba(0,0,0,0.05)`    | Inset areas inside a card: pick lists, table zebra rows.                                  |
-| `primary-light`   | `#dde0d2`             | Fill of a selected card (path, toggle).                                                   |
-| `primary`         | `#717854`             | Primary button, active step, selected text, typed input values.                           |
-| `primary-alt`     | `#5c614b`             | Primary button edge and shadow, focus ring, link hover.                                   |
-| `secondary-light` | `#e6ddd0`             | New. Light bronze tint for bronze-marked cards or badges.                                 |
-| `secondary`       | `#5e4b2e`             | New. Bronze: start of the h2 title gradient.                                              |
-| `secondary-alt`   | `#7d643f`             | New. Lighter bronze: end of the h2 title gradient.                                        |
-| `ink`             | `#3a3228`             | New. Espresso: the logo and character monograms.                                          |
-| `danger` / `-alt` | `#7a2727` / `#4b1313` | Only buttons that delete or discard.                                                      |
-| `text`            | `#000000`             | Body text.                                                                                |
+| Token              | Value                 | Use                                                                                       |
+| ------------------ | --------------------- | ----------------------------------------------------------------------------------------- |
+| `surface`          | `#ded9cf`             | The page behind everything, under the floral pattern.                                     |
+| `background`       | `#edeae3`             | Cards, inputs, buttons, the step row. Text on dark fills.                                 |
+| `surface-border`   | `#c4bfb2`             | Card borders, dividers, the button's under-shadow.                                        |
+| `surface-dark`     | `#a5998d`             | Section titles, table and crucible headers, unpicked hints, input borders, ribbon badges. |
+| `overlay`          | `rgba(0,0,0,0.05)`    | Inset areas inside a card: pick lists, table zebra rows.                                  |
+| `primary-light`    | `#dde0d2`             | Fill of a selected card (path, toggle).                                                   |
+| `primary`          | `#717854`             | Primary button, active step, selected text, typed input values.                           |
+| `primary-dark`     | `#5c614b`             | Primary button edge and shadow, focus ring, link hover.                                   |
+| `secondary-light`  | `#e6ddd0`             | New. Light bronze tint for bronze-marked cards or badges.                                 |
+| `secondary`        | `#7d643f`             | New. Bronze, for bronze-marked accents.                                                   |
+| `secondary-dark`   | `#5e4b2e`             | New. Dark bronze: the h2 title colour.                                                    |
+| `ink`              | `#3a3228`             | New. Espresso: the logo colour only.                                                      |
+| `danger` / `-dark` | `#7a2727` / `#4b1313` | Only buttons that delete or discard.                                                      |
+| `text`             | `#000000`             | Body text.                                                                                |
 
 Theme colors (`forest`, `blood`, `gold`, `mud`, `bone`, `tapestry`) are defined in legacy but barely used.
 
@@ -43,20 +43,19 @@ opacity.
 ## Typography
 
 Arvo carries the page; size, weight, case and color do the ranking. Two display faces mark identity: Grenze Gotisch for
-the logo and monograms, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The root size is 10px (`html { font-size: 62.5% }`), so
+the logo only, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The root size is 10px (`html { font-size: 62.5% }`), so
 `1.6rem` = 16px.
 
-| Role               | Style                                                                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Logo               | Grenze Gotisch 900 64px, UPPERCASE, 0.06em tracking, `ink`, 2.5px shadow `rgba(101,109,81,.38)`                                                                     |
-| Monogram           | Same as the logo, 48px (home character cards)                                                                                                                       |
-| Title (h2)         | Piazzolla 700 25px, 0.03em tracking, line-height 1.25, bronze gradient `secondary`→`secondary-alt` clipped to text, drop shadow `1.5px 1.5px 0 rgba(110,88,55,.22)` |
-| Section title (h3) | Arvo bold 24px, UPPERCASE, `surface-alt`                                                                                                                            |
-| Body (p)           | Arvo 16px, line-height 1.4                                                                                                                                          |
-| Secondary          | Arvo 14px: labels, "also known as", core talent line, badges                                                                                                        |
-| Small heading      | Arvo bold 12px, UPPERCASE, 1px tracking, `surface-alt`                                                                                                              |
-| Caption (h4)       | Arvo 12px, 50% opacity, centered                                                                                                                                    |
-| Ribbon badge (h5)  | Arvo 10px, UPPERCASE, 1px tracking, notched ribbon fill                                                                                                             |
+| Role               | Style                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logo               | Grenze Gotisch 900 64px, UPPERCASE, 0.06em tracking, `ink`, 2.5px shadow `rgba(101,109,81,.38)`                                             |
+| Title (h2)         | Piazzolla 700 25px, 0.03em tracking, line-height 1.25, solid `secondary-dark`, no gradient, drop shadow `1.5px 1.5px 0 rgba(110,88,55,.22)` |
+| Section title (h3) | Arvo bold 24px, UPPERCASE, `surface-dark`                                                                                                   |
+| Body (p)           | Arvo 16px, line-height 1.4                                                                                                                  |
+| Secondary          | Arvo 14px: labels, "also known as", core talent line, badges                                                                                |
+| Small heading      | Arvo bold 12px, UPPERCASE, 1px tracking, `surface-dark`                                                                                     |
+| Caption (h4)       | Arvo 12px, 50% opacity, centered                                                                                                            |
+| Ribbon badge (h5)  | Arvo 10px, UPPERCASE, 1px tracking, notched ribbon fill                                                                                     |
 
 ### What each emphasis means
 
@@ -78,8 +77,10 @@ the logo and monograms, Piazzolla for h2 titles. Oleo Script Swash Caps is retir
 
 - **Button**: the only 3D element. A darker slab under the face; pressing drops the face onto it. Variants: default,
   primary (one per view: the next step), danger, pressed, disabled (40% opacity), icon-only, XL (home call to action).
-- **Input group**: the label is a tab inside the field on the left (`surface` fill, `surface-alt` border). Typed text is
-  olive; placeholders are italic at 50%. Focus ring 2px `primary-alt`, offset 2px.
+- **Modal** (interim, to be redesigned): a `background` card with `shadow-lg` over a 40% black backdrop; a small
+  `primary-dark` title, a body and a right-aligned row of buttons. Escape or a backdrop click closes it.
+- **Input group**: the label is a tab inside the field on the left (`surface` fill, `surface-dark` border). Typed text is
+  olive; placeholders are italic at 50%. Focus ring 2px `primary-dark`, offset 2px.
 - **Card**: `background` fill, `surface-border` border. **Reference card** holds a step's instructions. It adds a notched ribbon
   label (h5 style) before the text by itself, so every reference card starts the same way; the label reads **Guide**. No book icon and no page numbers. **Toggle card** has a shadow when off
   and a flat `primary-light` fill when on. _Restyle coming from a reference image._
@@ -93,9 +94,9 @@ the logo and monograms, Piazzolla for h2 titles. Oleo Script Swash Caps is retir
 - **Personality and look**: one card per question. Trait and desire options sit in an inset grid; a click cycles
   ○ unpicked → ● picked → ⊘ "not this one". Features are three numbered input groups (#1–#3) above three crucible
   cards.
-- **Crucible card**: uppercase small-heading header on an `overlay` strip; the rolled value in `primary-alt`, centered;
+- **Crucible card**: uppercase small-heading header on an `overlay` strip; the rolled value in `primary-dark`, centered;
   Roll, pick-from-table and copy buttons. _Rework coming (to be specified)._
-- **Table card**: centered `surface-alt` title over a dashed rule; zebra rows on `overlay`.
+- **Table card**: centered `surface-dark` title over a dashed rule; zebra rows on `overlay`.
 - **Talents**: chosen talents sit on top as `primary-light` cards with a shadow (info icon, name with ◈ or ⬦, Remove
   button, the path as an italic source line). Below, a search field and a zebra list: name, italic source line, and an
   Add button that turns into a disabled "Added" once chosen. **New, not in legacy:** a talent whose prerequisites aren't

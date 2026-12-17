@@ -41,6 +41,6 @@ const open = computed(() =>
 
 <style scoped lang="scss">
 .creation-done__link {
-    color: var(--primary-alt);
+    color: var(--primary-dark);
 }
 </style>

@@ -155,13 +155,13 @@ async function copyWord(label: string) {
     border: 1px solid var(--primary);
     border-radius: 5px;
     background-color: var(--primary-light);
-    color: var(--primary-alt);
+    color: var(--primary-dark);
     cursor: pointer;
 
     &--off {
         background: none;
         border-style: dashed;
-        color: var(--surface-alt);
+        color: var(--surface-dark);
         text-decoration: line-through;
     }
 }
@@ -173,7 +173,7 @@ async function copyWord(label: string) {
     font-style: italic;
 
     &:hover {
-        color: var(--primary-alt);
+        color: var(--primary-dark);
     }
 }
 </style>
