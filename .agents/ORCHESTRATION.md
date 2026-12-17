@@ -20,8 +20,8 @@ Read only files needed for planning and review. Never write implementation code 
 ## 2. Dispatch (Post-Approval)
 
 1. Verify `git status` is clean on `main`.
-2. Mark dispatched tasks `- [~] #ID <task> _(in progress: \`feat/<short-name>\`)\_`in`TASKS.md`and commit on`main` **before** creating worktrees.
-3. Launch one isolated worker per bundle on branch `feat/<short-name>` (`use_worktree: true`).
+2. Mark dispatched tasks `- [~] #ID <task> _(in progress: \`feat/<id>-<slug>\`)\_`in`TASKS.md`and commit on`main` **before** creating worktrees.
+3. Launch one isolated worker per bundle on branch `feat/<id>-<slug>` (`use_worktree: true`; naming per `AGENTS.md` Branch naming). The brief's first step is `git branch -m feat/<id>-<slug>`, replacing the app's `claude/…` name.
 4. Worker prompt brief:
    - **Scope:** Exact `#ID` tasks and strictly allowed files.
    - **Forbidden:** Unassigned files, `TASKS.md`, `IDEAS.md`, merging to `main`.

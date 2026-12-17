@@ -44,7 +44,8 @@ Grimoire is a character keeper for the Grimwild TTRPG: a client-first Vue 3 SPA 
 # Multi-Agent Roles
 
 - **Repo Hub (Main Session):** Plan, orchestrate, and review only—**never write implementation code** (except approved `Fast-Path` doc/config edits). Read `.agents/ORCHESTRATION.md` before operating.
-- **Worker (Worktree Session):** Edit only files assigned in your prompt. Never touch `TASKS.md`, `IDEAS.md`, or `main`. Run full verification before committing to `feat/<short-name>`.
+- **Worker (Worktree Session):** Edit only files assigned in your prompt. Never touch `TASKS.md`, `IDEAS.md`, or `main`. Run full verification before committing to `feat/<id>-<slug>` (see Branch naming).
+- **Branch naming:** Worker branches are `feat/<id>-<slug>`: the task ID without `#`, and a short kebab-case slug (e.g. `feat/58-world-schema`). For a bundle, join the IDs with hyphens (`feat/60-61-player-sheet`). The app creates worktree branches as `claude/<slug>-<random>`, so a worker's first command is `git branch -m feat/<id>-<slug>`. No `claude/…` branches are kept.
 
 # Guardrails
 
