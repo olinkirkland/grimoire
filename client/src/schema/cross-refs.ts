@@ -76,7 +76,30 @@ export function checkCrossRefs(world: World): ValidationError[] {
         if (cores !== 1) fail(['paths', i], `Path "${path.id}" has ${cores} core talents; it needs exactly 1`);
     });
 
+    errors.push(...checkPrerequisites(world));
     errors.push(...checkPayloads(world));
+    return errors;
+}
+
+/** Prerequisites must name an existing path, talent, or a tag some path or talent gives; a talent can't need itself. */
+function checkPrerequisites(world: World): ValidationError[] {
+    const errors: ValidationError[] = [];
+    const pathIds = new Set(world.paths.map((path) => path.id));
+    const talentIds = new Set(world.talents.map((talent) => talent.id));
+    const tags = new Set([...world.paths, ...world.talents].flatMap((item) => item.tags ?? []));
+    world.talents.forEach((talent, i) => {
+        talent.prerequisites?.forEach((rule, r) => {
+            const fail = (key: string, message: string) =>
+                errors.push({ path: formatJsonPath(['talents', i, 'prerequisites', r, key]), message });
+            if (rule.kind === 'path' && !pathIds.has(rule.path)) fail('path', `"${rule.path}" is not an existing path`);
+            if (rule.kind === 'talent' && !talentIds.has(rule.talent))
+                fail('talent', `"${rule.talent}" is not an existing talent`);
+            if (rule.kind === 'talent' && rule.talent === talent.id)
+                fail('talent', `Talent "${talent.id}" can't have itself as a prerequisite`);
+            if (rule.kind === 'tag' && !tags.has(rule.tag))
+                fail('tag', `No path or talent gives the tag "${rule.tag}"`);
+        });
+    });
     return errors;
 }
 

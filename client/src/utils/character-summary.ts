@@ -26,7 +26,7 @@ export const SUMMARY_BINDS = {
     name: 'identity.name',
     path: 'path',
     /** The first one answered wins. */
-    heritage: ['heritage.name', 'heritage.folk'],
+    heritage: ['heritage.name'],
     /** Read in order, then cut to MAX_WISES. */
     wises: ['heritage.wises', 'background.wises'],
     /** A plus/minus pick; its plus side becomes the chips. */
@@ -82,7 +82,7 @@ export function characterSummary(character: Character, world: World, unnamed: st
     /** The label of each answer at `bind`, looked up in the options its block offers. */
     function labels(bind: string, answers = strings(fields[bind])): string[] {
         const block = binds.get(bind)?.block;
-        const source = block && 'source' in block && typeof block.source === 'string' ? block.source : undefined;
+        const source = block && 'source' in block ? block.source : undefined;
         if (!source) return answers;
         const options = sourceOptions(source, world, fields);
         return answers.map((answer) => options.find((option) => option.id === answer)?.label ?? answer);

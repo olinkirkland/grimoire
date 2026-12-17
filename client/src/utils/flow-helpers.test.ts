@@ -31,12 +31,24 @@ describe('sourceOptions and filterOptions', () => {
         expect(theorems.map((option) => option.id)).toEqual(['Slime Wall', 'Spirit Gate']);
     });
 
+    it('offers several sources together without repeats', () => {
+        const sources = ['talents.spellcraft.theorems', 'talents.arcane-training.theorems'];
+        const options = sourceOptions(sources, world, {
+            'talents.spellcraft.theorems': ['Slime Wall'],
+            'talents.arcane-training.theorems': ['Thorn Aura', 'Slime Wall']
+        });
+        expect(options.map((option) => option.id)).toEqual(['Slime Wall', 'Thorn Aura']);
+    });
+
     it('filters by tags, keeping untagged options', () => {
-        const backgrounds = sourceOptions('tables.backgrounds', world, {});
+        // The test world no longer tags any options, so this uses its own.
+        const backgrounds = [
+            { id: 'hunter', label: 'Hunter', tags: ['elves', 'forestfolk'] },
+            { id: 'sage', label: 'Sage' },
+            { id: 'crafter', label: 'Crafter', tags: ['dwarves'] }
+        ];
         const ids = filterOptions(backgrounds, 'elves').map((option) => option.id);
-        expect(ids).toContain('hunter');
-        expect(ids).toContain('sage');
-        expect(ids).not.toContain('crafter');
+        expect(ids).toEqual(['hunter', 'sage']);
         expect(filterOptions(backgrounds, undefined)).toHaveLength(backgrounds.length);
     });
 });

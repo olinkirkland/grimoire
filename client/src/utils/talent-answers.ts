@@ -1,5 +1,6 @@
 import type { FieldValue } from '@/schema/character';
 import type { World } from '@/schema/world';
+import { sourceList } from '@/blocks/options';
 import { walkBlocks } from '@/schema/world-index';
 import { syncTalentPicks } from './talent-picks';
 
@@ -45,13 +46,19 @@ export function withoutStaleTalentAnswers(
             if ('bind' in block && block.bind) stale.delete(block.bind);
         }
     }
-    // An answer picked from a dropped answer (Mastered Theorem from Spellcraft's theorems) goes with it.
-    // Block value checks can't see this: a source with no answer yet accepts anything.
+    // An answer picked from dropped answers (Mastered Theorem from Spellcraft's theorems) goes with them
+    // once every one of its sources is dropped. Block value checks can't see this: a source with no
+    // answer yet accepts anything.
     const dependents = [...walkBlocks(world)];
     for (let grew = true; grew;) {
         grew = false;
         for (const { block } of dependents) {
-            if ('source' in block && 'bind' in block && stale.has(block.source) && !stale.has(block.bind)) {
+            if (
+                'source' in block &&
+                'bind' in block &&
+                sourceList(block.source).every((source) => stale.has(source)) &&
+                !stale.has(block.bind)
+            ) {
                 stale.add(block.bind);
                 grew = true;
             }

@@ -49,19 +49,19 @@ Adding a new block type is code. Using one is pure JSON. Because every block typ
 
 Taken from what today's steps use (legacy `client/src/components/steps/`).
 
-| Block                     | Purpose                                                                                       | Today's uses                                              | Reuses from legacy `ui/`    |
-| ------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------- |
-| `text`                    | Instructions, a badge (advice / optional / example), growth note, page reference              | every step                                                | `ReferenceCard`, `Card`     |
-| `text-field`              | One labelled input                                                                            | name, heritage name, weapon origin                        | `InputGroup`                |
-| `text-list`               | N inputs (fixed or growable)                                                                  | 3 features, spell theorems                                | `InputGroup`                |
-| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields       | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`    |
-| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                             | traits, desires                                           | —                           |
-| `crucible`                | Click or roll a word from 1+ tables into a target field                                       | heritage, look, weapon origin, theorem words              | `CrucibleCard`, `TableCard` |
-| `stats`                   | Base value, points to spend, max per stat                                                     | Stats step                                                | —                           |
-| `talent-picker`           | The core talent is given automatically, then N picks from set scopes (own path, other paths…) | Talents step                                              | —                           |
-| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                 | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                    |
-| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                       | bonds, arcs, Monster Menagerie                            | —                           |
-| _later:_ `name-generator` | Markov name tables                                                                            | name step                                                 | `NamePicker`                |
+| Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/`    |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------- |
+| `text`                    | Instructions, a badge (advice / optional / example), growth note, page reference                                       | every step                                                | `ReferenceCard`, `Card`     |
+| `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`                |
+| `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`                |
+| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`    |
+| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                                                      | traits, desires                                           | —                           |
+| `crucible`                | Click or roll a word from 1+ tables into a target field                                                                | heritage, look, weapon origin, theorem words              | `CrucibleCard`, `TableCard` |
+| `stats`                   | Base value, points to spend, max per stat                                                                              | Stats step                                                | —                           |
+| `talent-picker`           | The core talent is given automatically, then N picks; its `mode` is path-only, open, or open with talent prerequisites | Talents step                                              | —                           |
+| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                                          | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                    |
+| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                                                | bonds, arcs, Monster Menagerie                            | —                           |
+| _later:_ `name-generator` | Markov name tables                                                                                                     | name step                                                 | `NamePicker`                |
 
 Anything that truly doesn't fit later gets a `builtin` block that names a code component. This is an escape hatch, not the default.
 
@@ -70,8 +70,8 @@ Anything that truly doesn't fit later gets a `builtin` block that names a code c
 Every input block declares where its value lives, and blocks connect in only three ways. There are **no conditions, formulas or scripts**: once the JSON needs `if`, the designer turns into a programming tool.
 
 - **`bind`** says where a block **writes** its answer on the character. A `text-list` with `"bind": "talents.spellcraft.theorems"` stores the four theorem names there.
-- **`source`** says where a block **reads its options** from. It is either a world table (`"tables.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft.
-- **`filterBy`** **narrows** the options using another answer. Backgrounds can each list the heritages they belong to, and `"filterBy": "heritage.id"` shows only the ones that match the heritage you chose.
+- **`source`** says where a block **reads its options** from. It is either a world table (`"tables.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft. A `choice` may list several sources (`"source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"]`); their options are offered together, without repeats, so Mastered Theorem offers the theorems of whichever spellcasting talent the character holds. Every entry is checked like a single source.
+- **`filterBy`** **narrows** the options using another answer: options whose `tags` include that answer (and options with no tags) show. A world could tag backgrounds with the folk they belong to and set `"filterBy": "heritage.folk"`. The test world no longer does (2026-12-17: the rules give no basis for it), but the engine keeps `filterBy`.
 
 Anything beyond these three (for example "show this block only if you picked Wizard") is out on purpose until a concrete case needs it.
 
@@ -128,12 +128,13 @@ Text blocks, unused talents, other paths and unpicked table entries are left out
     "page": 87,
     "text": "Choose one of your spell theorems…",
     "growth": null,
+    "prerequisites": [{ "kind": "tag", "tag": "spellcaster" }],
     "trackers": [{ "type": "tracker", "label": "Use", "kind": "boxes", "count": 1 }],
     "blocks": [
         {
             "type": "choice",
             "label": "Mastered theorem",
-            "source": "talents.spellcraft.theorems",
+            "source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"],
             "pick": 1,
             "bind": "talents.mastered-theorem.theorem"
         }
@@ -142,6 +143,38 @@ Text blocks, unused talents, other paths and unpicked table entries are left out
 ```
 
 A talent with `blocks` gets its own page in the flow, right after the step holding the `talent-picker`. Weapon Mastery and Spellcraft work this way today.
+
+### Talent rules (decided 2026-12-17)
+
+In Grimwild any path can take any talent, but talents belong to paths, and some groups prefer class-style lists. The talent picker's `mode` says how a world's talent list works, and `picks` says how many talents the player picks besides the core talent:
+
+| `mode`                    | Offers                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| `path-only`               | Only your own path's talents. Their prerequisites still apply.                    |
+| `open`                    | Any talent; only the core talent is bound to its path. Prerequisites are ignored. |
+| `open-with-prerequisites` | Any talent whose prerequisites hold. The test world.                              |
+
+Core talents are never picked, only given. (`mode` replaced the earlier per-group `scopes`.)
+
+**Prerequisites** sit on each talent: `prerequisites` is a list of rules that must all hold. None (or an empty list) means always available. A rule is one of:
+
+```json
+{ "kind": "path", "path": "wizard" }
+{ "kind": "talent", "talent": "arcane-training" }
+{ "kind": "tag", "tag": "spellcaster", "not": true, "message": "Not for spellcasters: you already cast spells." }
+```
+
+- `path`: the character follows that path. `talent`: they hold that talent (core or picked). `tag`: their path or one of their other talents gives that tag.
+- **Tags** come from the optional `tags` list on paths and talents (Spellcraft and Arcane Training give `spellcaster`).
+- `"not": true` turns the rule around (not this path, not with this talent, not with this tag).
+- A talent never counts towards its own rules, so Arcane Training can give `spellcaster` and still forbid it: a Fighter may take it, a Wizard (Spellcraft gives `spellcaster`) may not. That is its "[Prohibited: Wizard]".
+- **Messages** are generated from the rule by the app (i18n): "Needs Spellcraft", "Not for the Wizard path", "Needs spellcaster", "Not for characters with spellcaster". A rule's optional `message` (game text) replaces it. Tags have no labels yet, so they show as written.
+
+**In the picker** a talent whose prerequisites aren't met stays in the list: its name and source dimmed to 40%, the "+ Add" button disabled, and a lock button to its left. The lock opens the messages: a popover on desktop, a modal on mobile (`components/ui/LockPopover.vue`). A "Show unavailable talents" checkbox (on by default) hides or shows those talents. Prerequisites are checked before free picks, so the lock shows even when every pick is made. A talent that would break the prerequisites of one you hold can't be added either ("Can't be taken with Arcane Training").
+
+**When a prerequisite stops holding** (you drop Arcane Training, or switch paths), the dependent pick is removed when the picks are synced (`syncTalentPicks` in `client/src/utils/talent-picks.ts`), and its answers are pruned like any talent you no longer hold. A prerequisite can be met by a pick anywhere in the list; when picks clash, the later one goes.
+
+**Validation**: a rule must name an existing path or talent, or a tag some path or talent gives, and a talent can't be its own prerequisite; all are world errors with JSON paths.
 
 ## Steps
 
@@ -155,7 +188,6 @@ A talent with `blocks` gets its own page in the flow, right after the step holdi
             "type": "choice",
             "source": "tables.backgrounds",
             "pick": 1,
-            "filterBy": "heritage.id",
             "bind": "background",
             "allowCustom": true
         }
