@@ -16,11 +16,10 @@
                     <i class="fas fa-random"></i>
                     <span class="hide-on-tablet">{{ t('Crucible.roll') }}</span>
                 </Button>
-                <Button @click="onClickOpenCrucible">
+                <Button :title="t('Crucible.choose')" @click="emit('choose')">
                     <i class="fas fa-border-all"></i>
-                    <!-- <span>{{ t('Crucible.choose') }}</span> -->
                 </Button>
-                <Button @click="onClickCopy">
+                <Button :title="t('Crucible.copy')" :disabled="!props.modelValue" @click="onClickCopy">
                     <i class="fas fa-copy"></i>
                 </Button>
             </div>
@@ -29,9 +28,11 @@
 </template>
 
 <script setup lang="ts">
-import ModalController from '@/controllers/modal-controller';
-import { t } from '@/i18n/locale';
-import CrucibleModal from '../modals/templates/CrucibleModal.vue';
+import { useI18n } from 'vue-i18n';
+import Button from './Button.vue';
+import Card from './Card.vue';
+
+const { t } = useI18n();
 
 const props = defineProps({
     title: {
@@ -55,37 +56,20 @@ const props = defineProps({
 
 const emit = defineEmits<{
     (e: 'update:modelValue', value: string): void;
+    /** The player wants to pick from the whole table; the parent opens the picker. */
+    (e: 'choose'): void;
+    /** The player wants to copy the current value (its label); the parent writes it to the clipboard. */
+    (e: 'copy', label: string): void;
 }>();
 
 function onClickRoll() {
+    if (props.items.length === 0) return;
     const randomIndex = Math.floor(Math.random() * props.items.length);
-    const randomItem = props.items[randomIndex];
-    emit('update:modelValue', randomItem);
-}
-
-function onClickOpenCrucible() {
-    ModalController.open(CrucibleModal, {
-        title: t('Crucible.heading', { title: props.title }),
-        items: props.items,
-        labelFunction: props.labelFunction,
-        modelValue: props.modelValue,
-        onUpdateModelValue: (value: string) => {
-            emit('update:modelValue', value);
-        }
-    });
+    emit('update:modelValue', props.items[randomIndex]);
 }
 
 function onClickCopy() {
-    if (props.modelValue) {
-        navigator.clipboard
-            .writeText(props.labelFunction(props.modelValue))
-            .then(() => {
-                // Optionally show a success message or toast
-            })
-            .catch((err) => {
-                console.error('Failed to copy: ', err);
-            });
-    }
+    if (props.modelValue) emit('copy', props.labelFunction(props.modelValue));
 }
 </script>
 

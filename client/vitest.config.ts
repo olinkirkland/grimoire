@@ -11,7 +11,7 @@ export default defineConfig({
         }
     },
     test: {
-        environment: 'jsdom', // @/i18n/locale reads localStorage at import
+        environment: 'jsdom',
         include: ['src/**/*.test.ts'],
         // Node's experimental webstorage global shadows jsdom's localStorage
         poolOptions: { forks: { execArgv: ['--no-experimental-webstorage'] } }

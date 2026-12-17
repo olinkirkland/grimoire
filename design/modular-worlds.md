@@ -13,7 +13,7 @@ We start with a **thin end-to-end slice**: one test world with the Fighter and W
 | #   | Question                                    | Decision                                                                                                                                                             |
 | --- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server stays as is.     |
-| 2   | Where does game text live?                  | **Proposed, awaiting confirmation:** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                    |
+| 2   | Where does game text live?                  | **Confirmed (2026-12-16):** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                             |
 | 3   | Are `bind`, `source` and `filterBy` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                            |
 | 4   | Slice scope                                 | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                      |
 | 5   | Snapshots                                   | A character embeds the definitions of the steps, blocks and talents it uses, so share links and imports work without the world. Measure size once save/share exists. |
@@ -166,7 +166,7 @@ A developer and designer aid, available everywhere in the new app:
 
 In practice this means game text sits in `translations.json`: its `Step` section holds about 2,700 strings (talent names, rules text, step instructions), and `Sheet` holds about 115. The data JSON files hold tables and ids.
 
-**Proposed rule for `grimoire-worlds`:**
+**Rule for `grimoire-worlds` (confirmed 2026-12-16):**
 
 - All game content (step labels and instructions, talent names and text, table entries, sheet labels) lives as plain English in the world JSON, so the designer can edit it.
 - vue-i18n keeps only the app's own interface text (buttons, menus, errors, designer UI).
@@ -230,5 +230,4 @@ Tasks 1–3 run one after another. 4 and 5 can run in parallel.
 
 ## Still open
 
-- **Confirm decision 2** (game text in world JSON, i18n only for UI). Once confirmed, task 1 updates `AGENTS.md` on this branch.
 - **`TASKS.md` on this branch** doesn't yet list tasks 1–8; add them when work starts.

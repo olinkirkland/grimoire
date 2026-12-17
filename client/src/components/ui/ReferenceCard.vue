@@ -4,11 +4,19 @@
         :class="{ 'floating-reference-tip': props.floatingReferenceTip }"
     >
         <slot></slot>
-        <ReferenceTip :page="page" />
+        <div v-if="page > 0" class="reference-tip flex items-center justify-center gap-4">
+            <i class="fas fa-book-open" :title="t('Reference.page', { page })"></i>
+            <p class="muted">{{ t('Reference.page', { page }) }}</p>
+        </div>
     </Card>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+import Card from './Card.vue';
+
+const { t } = useI18n();
+
 const props = defineProps({
     page: {
         type: Number,
@@ -34,6 +42,19 @@ const props = defineProps({
     right: 0;
 }
 
+.reference-tip {
+    i {
+        font-size: 1.6rem;
+        color: var(--primary);
+        opacity: 0.2;
+    }
+
+    p {
+        display: none;
+        font-size: 1.2rem;
+    }
+}
+
 // iPad
 @media (max-width: 768px) {
     .card {
@@ -42,6 +63,14 @@ const props = defineProps({
         .reference-tip {
             position: static;
             padding: unset;
+
+            i {
+                display: none;
+            }
+
+            p {
+                display: block;
+            }
         }
     }
 }

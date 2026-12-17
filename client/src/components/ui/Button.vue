@@ -20,9 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps } from 'vue';
-
-const props = defineProps({
+defineProps({
     mini: Boolean,
     icon: Boolean,
     primary: Boolean,

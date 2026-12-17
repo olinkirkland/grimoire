@@ -16,6 +16,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import Card from './Card.vue';
 
 const props = defineProps<{
     items: string[];

@@ -17,13 +17,15 @@
 </template>
 
 <script setup lang="ts">
+import Card from './Card.vue';
+
 const props = defineProps({
     title: {
         type: String,
         required: false
     },
     items: {
-        type: Array as () => any[],
+        type: Array as () => unknown[],
         required: true
     },
     many: {

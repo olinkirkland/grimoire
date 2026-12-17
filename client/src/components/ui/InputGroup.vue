@@ -35,9 +35,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineEmits, defineProps, ref, useAttrs, useSlots } from 'vue';
+import { computed, ref, useAttrs, useSlots } from 'vue';
 
-const props = defineProps<{
+defineProps<{
     modelValue: string;
 }>();
 
@@ -49,8 +49,8 @@ const emit = defineEmits<{
     (e: 'update:modelValue', value: string): void;
 }>();
 
-const attrs: Record<string, unknown> = useAttrs();
-const slots: Record<string, unknown> = useSlots();
+const attrs = useAttrs();
+const slots = useSlots();
 
 function onBlur() {
     // Wait for the next frame to hide the clear button
@@ -60,21 +60,13 @@ function onBlur() {
     });
 }
 
+// Same check as legacy: a slot counts as empty when it renders nothing, or its first node has no children
 const isPrependSlotEmpty = computed(() => {
-    //@ts-ignore
-    const defaultSlot = slots.default?.();
-    const children = defaultSlot?.filter((v: any) => v.type !== Comment && v.type !== Text) ?? [];
-    if (children.length === 0) return true;
-    const firstChild = children[0];
-    return firstChild?.children?.length === 0;
+    const firstChild = slots.default?.()[0];
+    return !firstChild || firstChild.children?.length === 0;
 });
 
-const isAppendSlotEmpty = computed(() => {
-    //@ts-ignore
-    const appendSlot = slots.append?.();
-    const children = appendSlot?.filter((v: any) => v.type !== Comment && v.type !== Text) ?? [];
-    return children.length === 0;
-});
+const isAppendSlotEmpty = computed(() => (slots.append?.() ?? []).length === 0);
 
 function onInput(event: Event) {
     const target = event.target as HTMLInputElement;
