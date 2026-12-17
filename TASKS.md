@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #74 -->
+<!-- Next available ID: #76 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -23,8 +23,9 @@ Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `
 - [x] #71 **Resume + cleanup** (M) — reopening a saved character resumes at the page you left (without changing the character format); remove unused `ui/ButtonBar.vue` and `ui/PickList.vue`; crucible tables keyed by position; cap the decoded share-link size. _Alongside #69 and #72._
 - [x] #72 **Bold font investigation** (S) — report only, no fix: why bold text looks larger than regular text at some zoom levels. _Alongside #69 and #71._
 - [x] #73 **Self-host fonts, fix bold size** (M) — measured 2026-12-17: Google's Arvo Bold renders taller than regular at small sizes (16px: caps 13px vs 11px; equal at 32px+), and the bold file loads lazily so bold text first shows in a fallback font. Serve Arvo, Oleo Script Swash Caps from the app (`@fontsource` packages, approved), preload regular and bold, drop the unused Alegreya SC and the Google `@import`s; prefer unhinted files if they close the size gap. Hub measures in the browser at review; if the gap remains, fall back to dropping Arvo Bold for emphasis.
-- [ ] Design system (Repo Hub with the user, 3–4 rounds) — `design/design-system/design-system.html` + `.md`, drawn from the legacy app's colors, weights, capitalization and typography.
-- [ ] Editor restyle (tasks to come, after the design system is approved) — apply the design system; patterned background; top horizontal row for steps; path cards as in legacy; the legacy diamond icons for talents and core talents; Personality and Look identical to legacy.
+- [x] Design system (Repo Hub with the user) — approved 2026-12-17: `design/design-system/design-system.html` + `.md`.
+- [ ] #74 **Restyle: foundations + step row** (M) — apply the design system's tokens and typography; patterned background (from legacy's images); Button, InputGroup, Card, Badge, Notice; ReferenceCard with the automatic "Guide" ribbon (no book icon, no page numbers); new `ui/TalentIcon.vue` (SVG outline diamond / diamond with filled inset); the create page's step row as a top horizontal row of chapter tabs (talent and core-talent pages as their own tabs, scrolling sideways on mobile) and the footer (home, settings, primary "next step" button). Leaves ToggleCard, path cards and crucibles as they are (restyles to come).
+- [ ] #75 **Restyle: Personality & Look + talents** (M, after #74) — Personality and Look laid out as in legacy (one card per question, inset option grid, features as numbered input groups above crucible cards); talents list as in the design system (chosen talents on top, zebra list, SVG icons from #74, locked rows dimmed with the lock to the left of a disabled "+ Add", "Show unavailable talents" beside the list).
 - [ ] Manual tests with the user (one question at a time, multiple choice), then the World Designer.
 - [ ] #63 **Designer shell** (L) — three panes, Edit/Test, step rail (add/reorder/rename/remove), save/export world. _After the restyle and manual tests._
 - [ ] #64 **Designer block forms** (L) — designer form per block type, block palette, Paths & Talents editing. _After #63._
