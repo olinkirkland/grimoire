@@ -7,7 +7,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&family=Grenze+Gotisch:wght@900&family=Piazzolla:wght@700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
         <style>
@@ -15,10 +15,16 @@
             :root {
                 --display: 'Oleo Script Swash Caps', serif;
                 --body: 'Arvo', serif;
+                --logo: 'Grenze Gotisch', serif;
+                --title: 'Piazzolla', serif;
 
                 --primary-light: #dde0d2;
                 --primary: #717854;
                 --primary-alt: #5c614b;
+                --secondary-light: #e6ddd0;
+                --secondary: #5e4b2e;
+                --secondary-alt: #7d643f;
+                --ink: #3a3228;
                 --background: #edeae3;
                 --surface: #ded9cf;
                 --surface-border: #c4bfb2;
@@ -155,12 +161,42 @@
                 flex-direction: column;
                 gap: 0.8rem;
             }
-            .logo {
-                font-family: var(--display);
-                font-weight: normal;
-                font-size: 6.4rem;
-                text-shadow: 0.2rem 0.2rem 0 var(--surface-alt);
+            .logo,
+            .monogram {
+                font-family: var(--logo);
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--ink);
+                text-shadow: 2.5px 2.5px 0 rgba(101, 109, 81, 0.38);
                 line-height: 1.1;
+            }
+            .logo {
+                font-size: 6.4rem;
+            }
+            .monogram {
+                font-size: 4.8rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 8rem;
+                height: 8rem;
+                border: 1px solid var(--surface-border);
+                border-radius: 50%;
+                background: var(--background);
+            }
+            .title-h2 {
+                font-family: var(--title);
+                font-weight: 700;
+                font-size: 2.5rem;
+                letter-spacing: 0.03em;
+                line-height: 1.25;
+                background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary-alt) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                filter: drop-shadow(1.5px 1.5px 0 rgba(110, 88, 55, 0.22));
+                width: fit-content;
             }
             .doc-section {
                 display: flex;
@@ -818,7 +854,10 @@
         <main class="doc">
             <header class="doc-header">
                 <h1 class="logo">Grimoire</h1>
-                <p>Design system, taken from the legacy app. <span class="muted">Draft, round 4.</span></p>
+                <p>
+                    Design system, taken from the legacy app.
+                    <span class="muted">Approved; round 5 adds the new typography (pending your look).</span>
+                </p>
             </header>
 
             <!-- ============ Principles ============ -->
@@ -914,6 +953,37 @@
                         </div>
                     </div>
                     <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--secondary-light)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">secondary-light</span><span class="spec">#e6ddd0</span>
+                            <span class="swatch__use"
+                                >New. A light bronze tint for bronze-marked cards or badges (pairs with
+                                primary-light).</span
+                            >
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--secondary)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">secondary</span><span class="spec">#5e4b2e</span>
+                            <span class="swatch__use">New. Bronze: start of the h2 title gradient.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--secondary-alt)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">secondary-alt</span><span class="spec">#7d643f</span>
+                            <span class="swatch__use">New. Lighter bronze: end of the h2 title gradient.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--ink)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">ink</span><span class="spec">#3a3228</span>
+                            <span class="swatch__use">New. Espresso: the logo and character monograms.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
                         <div class="swatch__chip" style="background: var(--danger)"></div>
                         <div class="swatch__meta">
                             <span class="swatch__name">danger / danger-alt</span
@@ -953,8 +1023,21 @@
                 </p>
                 <div class="card">
                     <div class="specimen" style="width: 100%">
-                        <span class="spec">Logo · Oleo Script Swash Caps 64px, shadow 2px surface-alt</span>
+                        <span class="spec"
+                            >Logo · Grenze Gotisch 900 64px, UPPERCASE, +0.06em tracking, ink, olive shadow 2.5px</span
+                        >
                         <span class="logo">Grimoire</span>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Monogram (home character cards) · same style as the logo, 48px</span>
+                        <span class="row"><span class="monogram">B</span><span class="monogram">W</span></span>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec"
+                            >Title (h2) · Piazzolla 700 25px, +0.03em tracking, line-height 1.25, bronze gradient
+                            (secondary → secondary-alt) clipped to text, soft drop shadow</span
+                        >
+                        <h2 class="title-h2">Brannoc the Unbowed</h2>
                     </div>
                     <div class="specimen" style="width: 100%">
                         <span class="spec">Section title (h3) · Arvo bold 24px, UPPERCASE, surface-alt</span>
@@ -992,6 +1075,12 @@
                     </div>
                 </div>
 
+                <p class="pending">
+                    New in round 5, waiting for your look: the logo and monograms move to Grenze Gotisch, h2 titles to
+                    Piazzolla in bronze. Your sizes assumed a 16px root; here 1rem is 10px, so the h2's 1.55rem is shown
+                    as 25px (2.5rem), just above the 24px section title. The olive in the logo shadow matches
+                    <code>primary-alt</code>. Oleo Script Swash Caps is no longer used.
+                </p>
                 <h4 style="text-align: left">What each emphasis means</h4>
                 <div class="grid-2">
                     <div class="card">

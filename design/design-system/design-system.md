@@ -2,7 +2,7 @@
 
 Taken from the legacy app (`legacy/client/src/assets/scss/` and its `components/`). The HTML file next to this one
 (`design-system.html`) is the reference: open it in a browser. This file says the same thing in words and is updated
-after the HTML. Status: **draft, round 4**.
+after the HTML. Status: **approved**; round 5 (new logo and title typography) waits for the user's look.
 
 ## Principles
 
@@ -28,6 +28,10 @@ for interaction; red is only for destroying things.
 | `primary-light`   | `#dde0d2`             | Fill of a selected card (path, toggle).                                                   |
 | `primary`         | `#717854`             | Primary button, active step, selected text, typed input values.                           |
 | `primary-alt`     | `#5c614b`             | Primary button edge and shadow, focus ring, link hover.                                   |
+| `secondary-light` | `#e6ddd0`             | New. Light bronze tint for bronze-marked cards or badges.                                 |
+| `secondary`       | `#5e4b2e`             | New. Bronze: start of the h2 title gradient.                                              |
+| `secondary-alt`   | `#7d643f`             | New. Lighter bronze: end of the h2 title gradient.                                        |
+| `ink`             | `#3a3228`             | New. Espresso: the logo and character monograms.                                          |
 | `danger` / `-alt` | `#7a2727` / `#4b1313` | Only buttons that delete or discard.                                                      |
 | `text`            | `#000000`             | Body text.                                                                                |
 
@@ -38,19 +42,21 @@ opacity.
 
 ## Typography
 
-One family (Arvo) keeps the page calm; size, weight, case and color do the ranking. The script face (Oleo Script Swash
-Caps) is the brand and appears once per screen at most. The root size is 10px (`html { font-size: 62.5% }`), so
+Arvo carries the page; size, weight, case and color do the ranking. Two display faces mark identity: Grenze Gotisch for
+the logo and monograms, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The root size is 10px (`html { font-size: 62.5% }`), so
 `1.6rem` = 16px.
 
-| Role               | Style                                                        |
-| ------------------ | ------------------------------------------------------------ |
-| Logo               | Oleo Script Swash Caps 64px, 2px `surface-alt` text shadow   |
-| Section title (h3) | Arvo bold 24px, UPPERCASE, `surface-alt`                     |
-| Body (p)           | Arvo 16px, line-height 1.4                                   |
-| Secondary          | Arvo 14px: labels, "also known as", core talent line, badges |
-| Small heading      | Arvo bold 12px, UPPERCASE, 1px tracking, `surface-alt`       |
-| Caption (h4)       | Arvo 12px, 50% opacity, centered                             |
-| Ribbon badge (h5)  | Arvo 10px, UPPERCASE, 1px tracking, notched ribbon fill      |
+| Role               | Style                                                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logo               | Grenze Gotisch 900 64px, UPPERCASE, 0.06em tracking, `ink`, 2.5px shadow `rgba(101,109,81,.38)`                                                                     |
+| Monogram           | Same as the logo, 48px (home character cards)                                                                                                                       |
+| Title (h2)         | Piazzolla 700 25px, 0.03em tracking, line-height 1.25, bronze gradient `secondary`→`secondary-alt` clipped to text, drop shadow `1.5px 1.5px 0 rgba(110,88,55,.22)` |
+| Section title (h3) | Arvo bold 24px, UPPERCASE, `surface-alt`                                                                                                                            |
+| Body (p)           | Arvo 16px, line-height 1.4                                                                                                                                          |
+| Secondary          | Arvo 14px: labels, "also known as", core talent line, badges                                                                                                        |
+| Small heading      | Arvo bold 12px, UPPERCASE, 1px tracking, `surface-alt`                                                                                                              |
+| Caption (h4)       | Arvo 12px, 50% opacity, centered                                                                                                                                    |
+| Ribbon badge (h5)  | Arvo 10px, UPPERCASE, 1px tracking, notched ribbon fill                                                                                                             |
 
 ### What each emphasis means
 
@@ -117,3 +123,6 @@ Unicode diamonds are game symbols from the rulebook; Font Awesome 5 icons are ap
 - Talents have prerequisites in their JSON; none means always available. Unmet ones stay listed, dimmed, with a lock
   that explains why. Messages are generated from each rule, with an optional `message` override.
 - The crucible rework is not decided yet (note in IDEAS.md).
+- Round 5 (from IDEAS-2): bronze `secondary` family (`secondary-light` #e6ddd0), espresso `ink` for the logo; Grenze
+  Gotisch and Piazzolla self-hosted via `@fontsource` (approved). The h2's 1.55rem (16px root) becomes 2.5rem here
+  (10px root).
