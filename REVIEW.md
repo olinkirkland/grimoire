@@ -28,6 +28,15 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] Crafter wise: the CE prints "trade contracts"; the app has "trade contacts". A CE typo, or a real change?
 - [ ] Arcs: the CE lists 6 extra arcs (spread the word … take charge) in a 4th column whose heading didn't extract. Check its heading on p.27.
 
+### Grimoire Worlds shell (#57)
+
+- [ ] `CrucibleCard` no longer opens a modal or uses the clipboard; it emits `choose` and `copy(label)`, and its copy button is disabled with no value.
+- [ ] `ReferenceCard` shows "Page N" as a native `title` tooltip (no tooltip controller) and hides it when `page` is 0.
+- [ ] `InputGroup` keeps the legacy slot filter that never removes anything: it compares against the DOM `Comment`/`Text` classes, not Vue's.
+- [ ] Copied `reset.scss`, `variables.scss` and `styles.scss` whole (Google Fonts imports, Font Awesome CDN link, favicons included). The `/grimoire` base path is kept.
+- [ ] Locale is fixed to `en` (no localStorage read); the tagline drops the legacy affiliate link.
+- [ ] AGENTS.md still says client errors go through the `InfoModal` modal controller, but the new client has no controllers yet.
+
 ## Not yet checked in the app
 
 - [ ] Summoner: the Monster Menagerie and Portal Network steps were never opened in the browser (they pass type check, build and tests).
@@ -38,3 +47,8 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - [ ] Stale `familiar`/`herbalism` entries in saves that are already v3 are kept. Only local data is affected (gh-pages was last deployed Nov 2025, before schema v3).
 - [ ] `npx prettier --check src test` flags `client/test/fixtures/bard.json` and `fresh.json` (the required `src` check passes).
 - [ ] 30+ leftover worktrees under `.claude/worktrees/` could be cleaned up.
+- [ ] Legacy `TheSheetPage.test.ts` is flaky under load: the `print` spy call count varies. This predates #57.
+- [ ] `legacy/client/scripts/deploy-staging.mjs` runs `git subtree split --prefix=dist`, but subtree paths are relative to the repo root, so staging deploys were probably already broken before #57.
+- [ ] `--on-surface` is used in `styles.scss` but never defined, in both clients.
+- [ ] esbuild's postinstall script is blocked by npm's install-scripts warning in both clients. Builds still work.
+- [ ] `AGENTS.md` already fails `prettier --check`.
