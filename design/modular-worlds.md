@@ -10,14 +10,14 @@ We start with a **thin end-to-end slice**: one test world with the Fighter and W
 
 ## Decisions
 
-| #   | Question                                    | Decision                                                                                                                                                             |
-| --- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server also moved to `legacy/server/` (2026-12-17); the new app has no server for now.     |
-| 2   | Where does game text live?                  | **Confirmed (2026-12-16):** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                             |
-| 3   | Are `bind`, `source` and `filterBy` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                            |
-| 4   | Slice scope                                 | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                      |
-| 5   | Snapshots                                   | A character embeds the definitions of the steps, blocks and talents it uses, so share links and imports work without the world. Measure size once save/share exists. |
-| 6   | Workflow                                    | Workers branch from `grimoire-worlds` and are reviewed into it with the user's approval. `main` stays deployable and is merged into `grimoire-worlds` now and then.  |
+| #   | Question                                    | Decision                                                                                                                                                                                                                            |
+| --- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server also moved to `legacy/server/` (2026-12-17); the new app has no server for now. |
+| 2   | Where does game text live?                  | **Confirmed (2026-12-16):** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                                                                                            |
+| 3   | Are `bind`, `source` and `filterBy` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                                                                                           |
+| 4   | Slice scope                                 | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                                                                                     |
+| 5   | Snapshots                                   | A character embeds the definitions of the steps, blocks and talents it uses, so share links and imports work without the world. Measure size once save/share exists.                                                                |
+| 6   | Workflow                                    | Workers branch from `grimoire-worlds` and are reviewed into it with the user's approval. `main` stays deployable and is merged into `grimoire-worlds` now and then.                                                                 |
 
 ## Three layers
 
