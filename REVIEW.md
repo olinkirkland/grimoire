@@ -150,6 +150,14 @@ Checked only through component tests; never opened in a browser or print preview
 - Fix options (not applied): self-host the fonts; avoid bold for emphasis or use a variable font (decide in the restyle); `font-synthesis: none` and rendering tweaks. Section 5 of `design/bold-font-report.md` lists the browser checks.
 - Follow-up: the new client imports Alegreya SC but never uses it (only the legacy sheet did).
 
+### Self-hosted fonts (#73)
+
+- Measured by the Hub (Chromium, Windows): Google's hinted Arvo Bold drew taller than regular at small sizes (16px: H 13 vs 11). With hinting removed, both match at 12.8–28px. Bold no longer paints in a fallback font: Arvo 400/700 are preloaded.
+- Arvo is served from hint-free woff2 files in `client/src/assets/fonts/` (made with fonttools from `@fontsource/arvo` 5.3.1; command in its README, OFL alongside). Oleo Script Swash Caps comes from `@fontsource/oleo-script-swash-caps`. Alegreya SC is dropped.
+- Guess: subsetting with `--unicodes='*'` kept kerning and all glyphs; not checked glyph by glyph.
+- Not checked: the dev-mode preload hrefs (`/grimoire/src/assets/fonts/…`) and other browsers (Firefox, macOS Safari).
+- Follow-ups: only latin is served, so accented/extended characters in world text would fall back; add `*.woff2 binary` to `.gitattributes`; Font Awesome still loads from cdnjs; `legacy/` still uses Google Fonts.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
