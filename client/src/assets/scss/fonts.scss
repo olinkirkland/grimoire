@@ -1,6 +1,7 @@
-// Self-hosted fonts (latin subset, woff2 only) from @fontsource (Arvo is hint-free, see assets/fonts/README.md). Family names match --display / --body.
+// Self-hosted fonts (latin subset, woff2 only) from @fontsource (Arvo is hint-free, see assets/fonts/README.md). Family names match --logo / --title / --body.
 $arvo: '@/assets/fonts/arvo-latin';
-$oleo: '@fontsource/oleo-script-swash-caps/files/oleo-script-swash-caps-latin';
+$grenze: '@fontsource/grenze-gotisch/files/grenze-gotisch-latin';
+$piazzolla: '@fontsource/piazzolla/files/piazzolla-latin';
 
 @mixin face($family, $file, $weight, $style: normal) {
     @font-face {
@@ -16,5 +17,5 @@ $oleo: '@fontsource/oleo-script-swash-caps/files/oleo-script-swash-caps-latin';
 @include face('Arvo', '#{$arvo}-700-normal.woff2', 700);
 @include face('Arvo', '#{$arvo}-400-italic.woff2', 400, italic);
 @include face('Arvo', '#{$arvo}-700-italic.woff2', 700, italic);
-@include face('Oleo Script Swash Caps', '#{$oleo}-400-normal.woff2', 400);
-@include face('Oleo Script Swash Caps', '#{$oleo}-700-normal.woff2', 700);
+@include face('Grenze Gotisch', '#{$grenze}-900-normal.woff2', 900);
+@include face('Piazzolla', '#{$piazzolla}-700-normal.woff2', 700);

@@ -10,7 +10,8 @@
         "test": "vitest run"
     },
     "dependencies": {
-        "@fontsource/oleo-script-swash-caps": "^5.3.1",
+        "@fontsource/grenze-gotisch": "^5.3.1",
+        "@fontsource/piazzolla": "^5.3.1",
         "pinia": "^3.0.2",
         "prettier": "^3.5.1",
         "sass-embedded": "^1.85.0",

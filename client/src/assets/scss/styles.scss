@@ -29,12 +29,24 @@ body {
     overscroll-behavior-x: none;
 }
 
-.logo {
-    font-family: var(--display);
-    font-weight: normal;
-    font-size: 6.4rem;
+// Logo and character monograms (design system, round 5)
+.logo,
+.monogram {
+    font-family: var(--logo);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-shadow: 2.5px 2.5px 0 rgba(101, 109, 81, 0.38);
     line-height: 1.1;
-    text-shadow: 0.2rem 0.2rem 0 var(--surface-alt);
+}
+
+.logo {
+    font-size: 6.4rem;
+}
+
+.monogram {
+    font-size: 4.8rem;
 }
 
 h1,
@@ -46,6 +58,30 @@ h6 {
     font-size: 1.6rem;
     font-weight: normal;
     color: var(--text);
+}
+
+// Title: bronze gradient clipped to the text; fit-content keeps the whole gradient on the words
+h2 {
+    font-family: var(--title);
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary-alt) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(1.5px 1.5px 0 rgba(110, 88, 55, 0.22));
+    width: fit-content;
+    max-width: 100%;
+
+    // The universal rule above would give nested elements their own font and an opaque colour
+    * {
+        font: inherit;
+        color: inherit;
+        -webkit-text-fill-color: inherit;
+    }
 }
 
 h3 {
