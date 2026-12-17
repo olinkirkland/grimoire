@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #73 -->
+<!-- Next available ID: #74 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -22,6 +22,7 @@ Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `
 - [x] #69 **Talent rules + creation fixes** (L) — decided 2026-12-17: a world picks how its talent list works: (1) path only: only your path's talents; (2) open: anyone takes any talent, only the core talent is path-unique; (3) open with requirements: talents can require other talents or tags (e.g. spell boosters need a spellcaster) and can be excluded by them (Arcane Training's "[Prohibited: Wizard]"). Unmet talents show disabled with the reason. Optional talent fields (tags, requires, excludes) in the world schema (approved). The test world uses mode 3. Also: Mastered Theorem offers Arcane Training's theorems too; drop the background folk tags and the Heritage folk choice (`filterBy` stays in the engine). _Alongside #71 and #72._
 - [x] #71 **Resume + cleanup** (M) — reopening a saved character resumes at the page you left (without changing the character format); remove unused `ui/ButtonBar.vue` and `ui/PickList.vue`; crucible tables keyed by position; cap the decoded share-link size. _Alongside #69 and #72._
 - [x] #72 **Bold font investigation** (S) — report only, no fix: why bold text looks larger than regular text at some zoom levels. _Alongside #69 and #71._
+- [~] #73 **Self-host fonts, fix bold size** (M) _(in progress: feat/73-self-host-fonts)_ — measured 2026-12-17: Google's Arvo Bold renders taller than regular at small sizes (16px: caps 13px vs 11px; equal at 32px+), and the bold file loads lazily so bold text first shows in a fallback font. Serve Arvo, Oleo Script Swash Caps from the app (`@fontsource` packages, approved), preload regular and bold, drop the unused Alegreya SC and the Google `@import`s; prefer unhinted files if they close the size gap. Hub measures in the browser at review; if the gap remains, fall back to dropping Arvo Bold for emphasis.
 - [ ] Design system (Repo Hub with the user, 3–4 rounds) — `design/design-system/design-system.html` + `.md`, drawn from the legacy app's colors, weights, capitalization and typography.
 - [ ] Editor restyle (tasks to come, after the design system is approved) — apply the design system; patterned background; top horizontal row for steps; path cards as in legacy; the legacy diamond icons for talents and core talents; Personality and Look identical to legacy.
 - [ ] Manual tests with the user (one question at a time, multiple choice), then the World Designer.
