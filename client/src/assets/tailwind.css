@@ -1,0 +1,29 @@
+/* Tailwind is used for layout utilities only (see AGENTS.md). Preflight is deliberately not imported:
+   reset.scss stays the only reset. Colors, fonts, text sizes and shadows stay in SCSS.
+   Utilities are imported WITHOUT a cascade layer on purpose: reset.scss is unlayered (`* { margin: 0; padding: 0 }`),
+   and unlayered rules always beat layered ones, so layered utilities like p-4 would never apply. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css';
+
+@theme {
+    /* Clear every namespace that would generate non-layout utilities */
+    --color-*: initial;
+    --font-*: initial;
+    --font-weight-*: initial;
+    --text-*: initial;
+    --tracking-*: initial;
+    --leading-*: initial;
+    --shadow-*: initial;
+    --inset-shadow-*: initial;
+    --drop-shadow-*: initial;
+    --text-shadow-*: initial;
+    --blur-*: initial;
+    --perspective-*: initial;
+    --aspect-*: initial;
+    --ease-*: initial;
+    --animate-*: initial;
+
+    /* Only md matters (mobile overrides use max-md:) */
+    --breakpoint-*: initial;
+    --breakpoint-md: 768px;
+}
