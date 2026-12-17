@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Grimoire design system</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+        <style>
+            /* ---------- Tokens (same values as the app's variables.scss) ---------- */
+            :root {
+                --display: 'Oleo Script Swash Caps', serif;
+                --body: 'Arvo', serif;
+
+                --primary-light: #dde0d2;
+                --primary: #717854;
+                --primary-alt: #5c614b;
+                --background: #edeae3;
+                --surface: #ded9cf;
+                --surface-border: #c4bfb2;
+                --surface-alt: #a5998d;
+                --badge-color: var(--surface-alt);
+                --text: #000000;
+                --overlay: rgba(0, 0, 0, 0.05);
+                --danger: #7a2727;
+                --danger-alt: #4b1313;
+                --error: #f03e3e;
+
+                --color-forest: #717854;
+                --color-blood: #7a2727;
+                --color-gold: #ab8450;
+                --color-mud: #826262;
+                --color-bone: #7a6c63;
+                --color-tapestry: #4f3d61;
+
+                --shadow-sm: rgba(0, 0, 0, 0.1) 0px 1px 3px;
+                --shadow-md: rgba(0, 0, 0, 0.4) 0px 2px 12px;
+                --shadow-lg: rgba(0, 0, 0, 0.4) 0px 10px 15px;
+
+                --radius: 5px;
+            }
+
+            /* ---------- Base (reset + styles.scss) ---------- */
+            *,
+            ::before,
+            ::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                list-style: none;
+            }
+            html {
+                font-size: 62.5%; /* 1rem = 10px */
+            }
+            body {
+                font-family: var(--body);
+                font-size: 1.6rem;
+                color: var(--text);
+                background-color: var(--surface);
+                min-height: 100vh;
+            }
+            .pattern {
+                position: fixed;
+                inset: 0;
+                background-image: url('../../legacy/client/src/assets/images/floral.png');
+                background-size: 20rem;
+                opacity: 0.05;
+                pointer-events: none;
+                z-index: 0;
+            }
+            p {
+                line-height: 1.4;
+            }
+            .muted {
+                opacity: 0.5;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+                border-bottom: 0.1rem dashed currentColor;
+                font-style: italic;
+                cursor: pointer;
+                transition: color 0.2s ease-in-out;
+            }
+            a:hover {
+                color: var(--primary-alt);
+            }
+            i.fas,
+            i.far {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 2.4rem;
+                font-weight: bold;
+                color: var(--surface-alt);
+                text-transform: uppercase;
+            }
+            h4 {
+                opacity: 0.5;
+                font-size: 1.2rem;
+                font-weight: normal;
+                text-align: center;
+            }
+            h5 {
+                position: relative;
+                top: -0.2rem;
+                display: inline-flex;
+                align-items: center;
+                font-size: 1rem;
+                font-weight: normal;
+                letter-spacing: 0.1rem;
+                text-transform: uppercase;
+                background-color: var(--badge-color);
+                color: var(--background);
+                height: 2rem;
+                padding: 0 1rem;
+                mask-image:
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 20'%3E%3Cpath d='M0 0H5V20H0L5 10Z'/%3E%3C/svg%3E"),
+                    linear-gradient(#000, #000),
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 20'%3E%3Cpath d='M0 0H5L0 10L5 20H0Z'/%3E%3C/svg%3E");
+                mask-repeat: no-repeat;
+                mask-size:
+                    0.5rem 100%,
+                    calc(100% - 1rem) 100%,
+                    0.5rem 100%;
+                mask-position:
+                    left center,
+                    center,
+                    right center;
+            }
+            label {
+                font-size: 1.4rem;
+                letter-spacing: 0.1rem;
+            }
+
+            /* ---------- Page layout of this document ---------- */
+            .doc {
+                position: relative;
+                z-index: 1;
+                max-width: 110rem;
+                margin: 0 auto;
+                padding: 4rem 1.6rem 8rem;
+                display: flex;
+                flex-direction: column;
+                gap: 3.2rem;
+            }
+            .doc-header {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .logo {
+                font-family: var(--display);
+                font-weight: normal;
+                font-size: 6.4rem;
+                text-shadow: 0.2rem 0.2rem 0 var(--surface-alt);
+                line-height: 1.1;
+            }
+            .doc-section {
+                display: flex;
+                flex-direction: column;
+                gap: 1.6rem;
+            }
+            .doc-section > h2 {
+                font-size: 1.2rem;
+                font-weight: bold;
+                letter-spacing: 0.2rem;
+                text-transform: uppercase;
+                color: var(--primary-alt);
+                border-bottom: 1px dashed var(--surface-border);
+                padding-bottom: 0.6rem;
+            }
+            .why {
+                font-size: 1.4rem;
+                color: var(--primary-alt);
+            }
+            .why::before {
+                content: 'Why: ';
+                font-weight: bold;
+            }
+            .row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1.2rem;
+                align-items: center;
+            }
+            .grid-2 {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.6rem;
+            }
+            .grid-3 {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.6rem;
+            }
+            @media (max-width: 768px) {
+                .grid-2,
+                .grid-3 {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .spec {
+                font-family: ui-monospace, monospace;
+                font-size: 1.1rem;
+                color: var(--surface-alt);
+            }
+            .question {
+                border-left: 0.4rem solid var(--color-gold);
+                background: rgba(171, 132, 80, 0.12);
+                padding: 1rem 1.2rem;
+                border-radius: 0 var(--radius) var(--radius) 0;
+                font-size: 1.4rem;
+            }
+            .question::before {
+                content: 'Open question: ';
+                font-weight: bold;
+                color: var(--color-gold);
+            }
+
+            /* ---------- Components ---------- */
+            .card {
+                width: 100%;
+                padding: 2rem;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                border-radius: var(--radius);
+                background-color: var(--background);
+                border: 1px solid var(--surface-border);
+            }
+            .card--shadow {
+                box-shadow: var(--shadow-sm);
+            }
+            .card--inset {
+                background-color: var(--overlay);
+                padding: 1rem;
+            }
+
+            /* Swatches */
+            .swatches {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+                gap: 1.2rem;
+            }
+            .swatch {
+                border-radius: var(--radius);
+                border: 1px solid var(--surface-border);
+                overflow: hidden;
+                background: var(--background);
+            }
+            .swatch__chip {
+                height: 6rem;
+            }
+            .swatch__meta {
+                padding: 0.8rem 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+            .swatch__name {
+                font-size: 1.3rem;
+                font-weight: bold;
+            }
+            .swatch__use {
+                font-size: 1.2rem;
+                line-height: 1.3;
+            }
+
+            /* Type specimens */
+            .specimen {
+                display: grid;
+                grid-template-columns: 18rem 1fr;
+                gap: 1.6rem;
+                align-items: baseline;
+                padding: 1.2rem 0;
+                border-bottom: 1px dashed var(--surface-border);
+            }
+            .specimen:last-child {
+                border-bottom: none;
+            }
+            @media (max-width: 768px) {
+                .specimen {
+                    grid-template-columns: 1fr;
+                    gap: 0.4rem;
+                }
+            }
+
+            /* Button */
+            .btn {
+                position: relative;
+                background: transparent;
+                cursor: pointer;
+                font: inherit;
+            }
+            .btn__shadow {
+                position: absolute;
+                inset: 0;
+                border-radius: var(--radius);
+                background-color: var(--surface-border);
+            }
+            .btn__content {
+                position: relative;
+                top: -0.25rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0 1.25rem;
+                height: 3.2rem;
+                border-radius: var(--radius);
+                background-color: var(--background);
+                border: 1px solid var(--surface-border);
+                transition: all 0.1s ease-in-out;
+            }
+            .btn:active .btn__content,
+            .btn.pressed .btn__content {
+                top: 0;
+                filter: brightness(0.95);
+                transition: none;
+            }
+            .btn--primary .btn__content {
+                background-color: var(--primary);
+                border-color: var(--primary-alt);
+                color: var(--background);
+            }
+            .btn--primary .btn__shadow {
+                background-color: var(--primary-alt);
+            }
+            .btn--danger .btn__content {
+                background-color: var(--danger);
+                border-color: var(--danger-alt);
+                color: var(--background);
+            }
+            .btn--danger .btn__shadow {
+                background-color: var(--danger-alt);
+            }
+            .btn--icon .btn__content {
+                width: 3.2rem;
+                padding: 0;
+                justify-content: center;
+                background: transparent;
+                border: none;
+                top: 0;
+            }
+            .btn--icon .btn__shadow {
+                background: transparent;
+            }
+            .btn--disabled {
+                opacity: 0.4;
+                pointer-events: none;
+            }
+            .btn--disabled .btn__shadow {
+                background: transparent;
+            }
+            .btn--xl .btn__content {
+                height: 7.2rem;
+                padding: 0 6.4rem;
+                font-size: 3.2rem;
+            }
+
+            /* Input group */
+            .input-group {
+                display: flex;
+                align-items: stretch;
+                width: 100%;
+                height: 3.2rem;
+                border-radius: var(--radius);
+                background-color: var(--background);
+                border: 1px solid var(--surface-alt);
+            }
+            .input-group:focus-within {
+                outline: 2px solid var(--primary-alt);
+                outline-offset: 0.2rem;
+            }
+            .input-group:focus-within .prepend {
+                color: var(--primary-alt);
+            }
+            .input-group .prepend {
+                display: flex;
+                align-items: center;
+                padding: 0 1.25rem;
+                margin-right: 0.6rem;
+                background-color: var(--surface);
+                border-right: 1px solid var(--surface-alt);
+                border-radius: var(--radius) 0 0 var(--radius);
+                white-space: nowrap;
+            }
+            .input-group input {
+                flex: 1;
+                min-width: 0;
+                background: transparent;
+                font: inherit;
+                color: var(--primary);
+                outline: none;
+                padding-left: 0.4rem;
+            }
+            .input-group input::placeholder {
+                opacity: 0.5;
+                font-style: italic;
+                color: var(--text);
+            }
+
+            /* Badge and toggle */
+            .badge {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                padding: 0.4rem 0.8rem;
+                font-size: 1.4rem;
+                white-space: nowrap;
+            }
+            .badge::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: var(--radius);
+                background-color: var(--primary);
+                opacity: 0.1;
+            }
+            .toggle {
+                align-items: center;
+                gap: 0;
+                padding: 1rem;
+                cursor: pointer;
+                box-shadow: var(--shadow-sm);
+                transition: box-shadow 0.2s ease-in-out;
+            }
+            .toggle em {
+                font-size: 1.2rem;
+                color: var(--surface-alt);
+                text-align: center;
+            }
+            .toggle.selected {
+                box-shadow: none;
+                background-color: var(--primary-light);
+                color: var(--primary-alt);
+            }
+            .toggle.selected em {
+                color: var(--primary);
+                opacity: 0.6;
+            }
+
+            /* Reference card */
+            .reference {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 1.2rem;
+            }
+            .reference .fa-book-open {
+                font-size: 1.6rem;
+                opacity: 0.2;
+                cursor: pointer;
+            }
+
+            /* Step row */
+            .step-nav {
+                background-color: var(--background);
+                box-shadow: var(--shadow-sm);
+                border-radius: var(--radius);
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .step-nav ul {
+                display: flex;
+                width: fit-content;
+                margin: 0 auto;
+            }
+            .step-nav li {
+                position: relative;
+                display: flex;
+                align-items: center;
+                height: 4rem;
+                padding: 0 1.6rem;
+                cursor: pointer;
+                white-space: nowrap;
+                line-height: 1.2;
+            }
+            .step-nav li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 0;
+                background-color: var(--primary);
+                transition: height 0.2s ease-in-out;
+            }
+            .step-nav li.active {
+                color: var(--primary);
+            }
+            .step-nav li.active::before {
+                height: 0.4rem;
+            }
+            .step-footer {
+                display: flex;
+                justify-content: center;
+                gap: 0.4rem;
+                padding: 1rem;
+                border-top: 0.1rem solid var(--surface-border);
+            }
+
+            /* Path cards */
+            .paths-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+                grid-auto-rows: 1fr;
+                gap: 0.4rem;
+                width: 100%;
+            }
+            .paths-list li {
+                display: flex;
+                flex-direction: column;
+                padding: 1.2rem 1.6rem;
+                cursor: pointer;
+                border: 1px solid transparent;
+                border-radius: var(--radius);
+            }
+            .paths-list .aka {
+                color: var(--surface-alt);
+                font-size: 1.4rem;
+                font-style: italic;
+                margin: -0.4rem 0 0.8rem;
+            }
+            .paths-list .core {
+                font-size: 1.4rem;
+                padding-top: 1rem;
+            }
+            .paths-list li.selected {
+                background-color: var(--primary-light);
+                border-color: var(--primary);
+                box-shadow: var(--shadow-sm);
+            }
+            .paths-list li.selected h3,
+            .paths-list li.selected p {
+                color: var(--primary);
+            }
+            .paths-list li.selected .aka {
+                color: var(--primary-alt);
+                opacity: 0.6;
+            }
+            @media (max-width: 768px) {
+                .paths-list {
+                    grid-template-columns: 1fr;
+                    grid-auto-rows: auto;
+                }
+            }
+
+            /* Pick list */
+            .pick-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+                width: 100%;
+            }
+            .pick-list li {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0.4rem 0.8rem;
+                cursor: pointer;
+                font-style: italic;
+            }
+
+            /* Crucible */
+            .crucible {
+                padding: 0;
+                gap: 0;
+                align-items: center;
+            }
+            .crucible header {
+                width: 100%;
+                padding: 0.6rem 0.8rem;
+                background-color: var(--overlay);
+                border-bottom: 1px solid var(--surface-border);
+                color: var(--surface-alt);
+                text-align: center;
+                font-size: 1.2rem;
+                font-weight: bold;
+                letter-spacing: 0.1rem;
+                text-transform: uppercase;
+            }
+            .crucible .content {
+                width: 100%;
+                padding: 0.8rem 1.6rem 1.6rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .crucible .value {
+                color: var(--primary-alt);
+                text-align: center;
+            }
+
+            /* Table card */
+            .table-card {
+                padding: 0;
+                gap: 0;
+            }
+            .table-card header {
+                width: 100%;
+                padding: 0.4rem 0.8rem;
+                text-align: center;
+                color: var(--surface-alt);
+                border-bottom: 1px dashed var(--surface-border);
+            }
+            .table-card li {
+                width: 100%;
+                padding: 0.4rem 0.8rem;
+                display: flex;
+                gap: 1rem;
+            }
+            .table-card li:nth-child(odd) {
+                background-color: var(--overlay);
+            }
+            .table-card .roll {
+                color: var(--surface-alt);
+                min-width: 2.4rem;
+            }
+
+            /* Rich text lists */
+            .rich ul {
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+                padding: 0.8rem 0.8rem 0.8rem 3.2rem;
+            }
+            .rich li {
+                position: relative;
+            }
+            .rich li::before {
+                content: '⬥';
+                font-family: sans-serif;
+                position: absolute;
+                left: -2rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="pattern"></div>
+        <main class="doc">
+            <header class="doc-header">
+                <h1 class="logo">Grimoire</h1>
+                <p>Design system, taken from the legacy app. <span class="muted">Draft, round 1.</span></p>
+            </header>
+
+            <!-- ============ Principles ============ -->
+            <section class="doc-section">
+                <h2>Principles</h2>
+                <div class="card card--shadow">
+                    <p>
+                        <strong>A worn rulebook, not a web app.</strong> Warm parchment surfaces, an olive ink accent,
+                        one slab serif for everything and a swash script only for the name. Nothing is pure white and
+                        almost nothing is pure color.
+                    </p>
+                    <p>
+                        <strong>Every style means one thing.</strong> Bold introduces a game term. Italic is an example,
+                        a choice or something the player typed. Uppercase labels a section or a table. Olive marks what
+                        is chosen, active or primary. If a style doesn't carry one of these meanings, it isn't used.
+                    </p>
+                    <p>
+                        <strong>Quiet by default, loud when chosen.</strong> Unpicked options sit in muted taupe;
+                        picking one turns it olive. The eye goes to the player's choices.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============ Color ============ -->
+            <section class="doc-section">
+                <h2>Color</h2>
+                <p class="why">
+                    Paper tones layer from darkest (page) to lightest (card), so a card always lifts off the page. Olive
+                    is the only accent for interaction; red is reserved for destroying things.
+                </p>
+                <div class="swatches">
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--surface)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">surface</span><span class="spec">#ded9cf</span>
+                            <span class="swatch__use">The page behind everything, under the floral pattern.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--background)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">background</span><span class="spec">#edeae3</span>
+                            <span class="swatch__use"
+                                >Cards, inputs, buttons, the step row. Also text on dark fills.</span
+                            >
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--surface-border)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">surface-border</span><span class="spec">#c4bfb2</span>
+                            <span class="swatch__use">Card borders, dividers, the button's under-shadow.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--surface-alt)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">surface-alt</span><span class="spec">#a5998d</span>
+                            <span class="swatch__use"
+                                >Section titles (h3), table and crucible headers, unpicked hints, input borders, ribbon
+                                badges.</span
+                            >
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--overlay)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">overlay</span><span class="spec">rgba(0,0,0,.05)</span>
+                            <span class="swatch__use">Inset areas inside a card: pick lists, table zebra rows.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--primary-light)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">primary-light</span><span class="spec">#dde0d2</span>
+                            <span class="swatch__use">Fill of a selected card (path, toggle).</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--primary)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">primary</span><span class="spec">#717854</span>
+                            <span class="swatch__use"
+                                >Primary button, active step, selected text, typed input values.</span
+                            >
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--primary-alt)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">primary-alt</span><span class="spec">#5c614b</span>
+                            <span class="swatch__use">Primary button edge and shadow, focus ring, link hover.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--danger)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">danger / danger-alt</span
+                            ><span class="spec">#7a2727 / #4b1313</span>
+                            <span class="swatch__use">Only for buttons that delete or discard.</span>
+                        </div>
+                    </div>
+                    <div class="swatch">
+                        <div class="swatch__chip" style="background: var(--text)"></div>
+                        <div class="swatch__meta">
+                            <span class="swatch__name">text</span><span class="spec">#000000</span>
+                            <span class="swatch__use">Body text.</span>
+                        </div>
+                    </div>
+                </div>
+                <h4>Theme colors (defined in legacy, barely used)</h4>
+                <div class="row">
+                    <span class="badge" style="color: var(--color-forest)">forest · gameplay</span>
+                    <span class="badge" style="color: var(--color-blood)">blood · combat</span>
+                    <span class="badge" style="color: var(--color-gold)">gold · adventurers</span>
+                    <span class="badge" style="color: var(--color-mud)">mud · exploration</span>
+                    <span class="badge" style="color: var(--color-bone)">bone · monsters</span>
+                    <span class="badge" style="color: var(--color-tapestry)">tapestry · story kits</span>
+                </div>
+                <p class="question">
+                    Legacy styles text with <code>--on-surface</code>, which is never defined, so text falls back to
+                    black. Should body text stay pure black, or become a dark warm brown to match the paper?
+                </p>
+            </section>
+
+            <!-- ============ Typography ============ -->
+            <section class="doc-section">
+                <h2>Typography</h2>
+                <p class="why">
+                    One family (Arvo) keeps the page calm; size, weight, case and color do the ranking. The script face
+                    is the brand and appears once per screen at most. The root size is 10px, so 1.6rem = 16px.
+                </p>
+                <div class="card">
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Logo · Oleo Script Swash Caps 64px, shadow 2px surface-alt</span>
+                        <span class="logo">Grimoire</span>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Section title (h3) · Arvo bold 24px, UPPERCASE, surface-alt</span>
+                        <h3>Path of the Wizard</h3>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Body (p) · Arvo 16px, line-height 1.4</span>
+                        <p>
+                            Your <strong>path</strong> is a collection of talents grouped by common adventuring themes.
+                            Each has a <strong>core talent</strong> and <strong>core growth</strong>.
+                        </p>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Secondary · Arvo 14px (labels, aka line, core talent line, badges)</span>
+                        <p style="font-size: 1.4rem">Core talent: ◈ Spellcraft</p>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Small heading · Arvo bold 12px, UPPERCASE, +1px tracking, surface-alt</span>
+                        <span class="crucible" style="display: block; border: none"
+                            ><header style="background: none; border: none; text-align: left; padding: 0">
+                                Weapon origin crucible
+                            </header></span
+                        >
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Caption (h4) · Arvo 12px, 50% opacity, centered</span>
+                        <h4 style="text-align: left">Standard name tables each contain about 50 names.</h4>
+                    </div>
+                    <div class="specimen" style="width: 100%">
+                        <span class="spec">Ribbon (h5) · Arvo 10px, UPPERCASE, +1px tracking, notched badge</span>
+                        <span
+                            ><h5>Core</h5>
+                            <h5>Level 2</h5></span
+                        >
+                    </div>
+                </div>
+
+                <h4 style="text-align: left">What each emphasis means</h4>
+                <div class="grid-2">
+                    <div class="card">
+                        <strong>Bold: a game term</strong>
+                        <p>
+                            Used the first time a rule word appears in instructions: <strong>traits</strong>,
+                            <strong>desires</strong>, <strong>features</strong>, <strong>path</strong>. Also for the
+                            word <strong>not</strong> in an example, and for numbers the player must count.
+                        </p>
+                        <span class="spec">&lt;strong&gt; · ~300 uses in legacy text</span>
+                    </div>
+                    <div class="card">
+                        <strong>Italic: an example or a choice</strong>
+                        <p>
+                            Examples of what to write (<em>strong hands</em>, <em>kind eyes</em>), every option in a
+                            pick list, input placeholders, the "also known as" line, and links.
+                        </p>
+                        <span class="spec">&lt;em&gt; · ~230 uses in legacy text</span>
+                    </div>
+                    <div class="card">
+                        <strong>Muted italic: a hint</strong>
+                        <p>
+                            Choose 2 <strong>traits</strong> that strongly describe you and 1 that definitely doesn't.
+                            <em class="muted">e.g., Brave and rash, <strong>not</strong> quiet.</em>
+                        </p>
+                        <span class="spec">&lt;em class="muted"&gt; · 50% opacity</span>
+                    </div>
+                    <div class="card">
+                        <strong>UPPERCASE: a label, never a sentence</strong>
+                        <p>
+                            Only section titles (h3), crucible and table headers, and ribbon badges. Running text and
+                            buttons stay in sentence case.
+                        </p>
+                        <span class="spec">text-transform: uppercase</span>
+                    </div>
+                </div>
+                <p class="question">
+                    Names of things (paths, talents, steps) are in Title Case; trait and desire options are lowercase in
+                    one legacy table and Title Case in another. Pick one for options: lowercase or Title Case?
+                </p>
+            </section>
+
+            <!-- ============ Shape & space ============ -->
+            <section class="doc-section">
+                <h2>Shape, space and depth</h2>
+                <p class="why">
+                    Everything shares one 5px radius and 1px borders, so cards, inputs and buttons read as one family.
+                    Depth is small: a faint shadow lifts a card; only buttons look physical.
+                </p>
+                <div class="grid-3">
+                    <div class="card">
+                        <strong>Radius</strong>
+                        <p>5px everywhere. No pills, no circles except icons.</p>
+                    </div>
+                    <div class="card card--shadow">
+                        <strong>shadow-sm</strong>
+                        <p>
+                            Cards that lift (toggles, selected path, step row). md and lg are for modals and tooltips.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <strong>Spacing</strong>
+                        <p>
+                            Cards pad 20px with 10px gaps; steps sit in a column with 10px gaps, max 960px wide (the
+                            step frame).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ Components ============ -->
+            <section class="doc-section">
+                <h2>Buttons</h2>
+                <p class="why">
+                    Buttons are the only 3D element: a darker slab sits under the face, and pressing drops the face onto
+                    it. One primary button per view: the next step.
+                </p>
+                <div class="card">
+                    <div class="row">
+                        <button class="btn">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><i class="fas fa-door-open"></i></div>
+                        </button>
+                        <button class="btn">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><i class="fas fa-random"></i><span>Roll</span></div>
+                        </button>
+                        <button class="btn btn--primary">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><span>Talents</span><i class="fas fa-arrow-right"></i></div>
+                        </button>
+                        <button class="btn btn--danger">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><i class="fas fa-trash"></i><span>Delete</span></div>
+                        </button>
+                        <button class="btn pressed">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><span>Pressed</span></div>
+                        </button>
+                        <button class="btn btn--disabled">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><span>Disabled</span></div>
+                        </button>
+                        <button class="btn btn--icon">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><i class="fas fa-times"></i></div>
+                        </button>
+                    </div>
+                    <div class="row">
+                        <button class="btn btn--primary btn--xl">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><span>New Adventurer</span></div>
+                        </button>
+                    </div>
+                    <span class="spec"
+                        >default · primary · danger · pressed · disabled · icon-only · xl (home call to action)</span
+                    >
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>Inputs</h2>
+                <p class="why">
+                    The label sits inside the field as a tab on the left, so forms stay one line tall. What the player
+                    types is olive: it's theirs.
+                </p>
+                <div class="card">
+                    <div class="grid-2" style="width: 100%">
+                        <div class="input-group">
+                            <div class="prepend"><span>Name</span></div>
+                            <input placeholder="Your adventurer's name" />
+                        </div>
+                        <div class="input-group">
+                            <div class="prepend"><span>Player</span></div>
+                            <input value="Sam" />
+                        </div>
+                    </div>
+                    <div class="grid-3" style="width: 100%">
+                        <div class="input-group">
+                            <div class="prepend"><span>#1</span></div>
+                            <input placeholder="strong hands" />
+                        </div>
+                        <div class="input-group">
+                            <div class="prepend"><span>#2</span></div>
+                            <input placeholder="kind eyes" />
+                        </div>
+                        <div class="input-group">
+                            <div class="prepend"><span>#3</span></div>
+                            <input placeholder="gravelly voice" />
+                        </div>
+                    </div>
+                    <span class="spec"
+                        >border surface-alt · prepend fill surface · focus ring 2px primary-alt, offset 2px</span
+                    >
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>Cards</h2>
+                <div class="grid-2">
+                    <div class="card reference">
+                        <p>
+                            Your <strong>path</strong> is a collection of talents grouped by common adventuring themes.
+                            Choose a path below.
+                        </p>
+                        <i class="fas fa-book-open" title="Rulebook p. 52"></i>
+                    </div>
+                    <div class="card">
+                        <span class="spec"
+                            >Reference card: the step's instructions, with a faint book icon that shows the rulebook
+                            page.</span
+                        >
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="card toggle">
+                        <strong>Heritage</strong>
+                        <em>Use folk, land and mood</em>
+                    </div>
+                    <div class="card toggle selected">
+                        <strong>Two backgrounds</strong>
+                        <em>Skip heritage</em>
+                    </div>
+                    <div class="card">
+                        <span class="spec">Toggle card: shadow when off; flat olive-light fill when on.</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <span class="badge">Fighter</span>
+                    <span class="badge">brave</span>
+                    <span class="badge">kind eyes</span>
+                    <span class="spec">Badge: 10% olive tint, 14px</span>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>Step row and footer</h2>
+                <p class="why">
+                    Steps run left to right like chapter tabs; the active one gets an olive underline. Symbols tell step
+                    kinds apart: ◈ core talent, ⬦ talent. The footer holds home, settings and the next step.
+                </p>
+                <nav class="step-nav">
+                    <ul>
+                        <li>Heritage</li>
+                        <li>Background</li>
+                        <li>Personality</li>
+                        <li class="active">Path of the Wizard</li>
+                        <li>◈ Spellcraft</li>
+                        <li>Talents</li>
+                        <li>⬦ Mastered Theorem</li>
+                        <li>Stats</li>
+                    </ul>
+                </nav>
+                <div class="card" style="padding: 0">
+                    <div class="step-footer" style="width: 100%">
+                        <button class="btn">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><i class="fas fa-door-open"></i></div>
+                        </button>
+                        <button class="btn">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><i class="fas fa-cog"></i></div>
+                        </button>
+                        <button class="btn btn--primary">
+                            <div class="btn__shadow"></div>
+                            <div class="btn__content"><span>◈ Spellcraft</span><i class="fas fa-arrow-right"></i></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>Path cards</h2>
+                <p class="why">
+                    Paths are big, readable choices: name, other names, a one-line pitch, then the core talent. Unpicked
+                    cards are borderless text on the card; the picked one turns olive.
+                </p>
+                <div class="card">
+                    <ul class="paths-list">
+                        <li>
+                            <h3>Fighter</h3>
+                            <p class="aka">Blademaster, Warrior, Sergeant</p>
+                            <p>
+                                You become one with your weapon, and through it, you find your real purpose in this
+                                life.
+                            </p>
+                            <p class="core">Core talent: ◈ Weapon Mastery</p>
+                        </li>
+                        <li class="selected">
+                            <h3>Wizard</h3>
+                            <p class="aka">Diviner, Evoker, Abjurer</p>
+                            <p>
+                                You wield arcane power through precise knowledge, casting spells from an ever-expanding
+                                repertoire.
+                            </p>
+                            <p class="core">Core talent: ◈ Spellcraft</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>Personality and look</h2>
+                <p class="why">
+                    One card per question. Trait and desire options sit in an inset grid; a click cycles ○ unpicked → ●
+                    picked → <i class="fas fa-ban"></i> "not this one".
+                </p>
+                <div class="grid-2">
+                    <div class="card">
+                        <p>
+                            Choose 2 <strong>traits</strong> that strongly describe you and 1 that definitely doesn't.
+                            <em class="muted">e.g., Brave and rash, <strong>not</strong> quiet.</em>
+                        </p>
+                        <div class="card card--inset">
+                            <ul class="pick-list">
+                                <li><i class="fas fa-circle"></i><span>brave</span></li>
+                                <li><i class="far fa-circle"></i><span>caring</span></li>
+                                <li><i class="fas fa-circle"></i><span>honest</span></li>
+                                <li><i class="fas fa-ban"></i><span>quiet</span></li>
+                                <li><i class="far fa-circle"></i><span>curious</span></li>
+                                <li><i class="far fa-circle"></i><span>gentle</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <p>
+                            Choose 2 <strong>desires</strong> that you strongly desire and 1 that you don't at all.
+                            <em class="muted">e.g., Love and thrills, <strong>not</strong> wealth.</em>
+                        </p>
+                        <div class="card card--inset">
+                            <ul class="pick-list">
+                                <li><i class="fas fa-circle"></i><span>love</span></li>
+                                <li><i class="fas fa-circle"></i><span>thrills</span></li>
+                                <li><i class="fas fa-ban"></i><span>wealth</span></li>
+                                <li><i class="far fa-circle"></i><span>glory</span></li>
+                                <li><i class="far fa-circle"></i><span>knowledge</span></li>
+                                <li><i class="far fa-circle"></i><span>honor</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="card crucible">
+                        <header>Body crucible</header>
+                        <div class="content">
+                            <p class="value">scarred knuckles</p>
+                            <div class="row">
+                                <button class="btn">
+                                    <div class="btn__shadow"></div>
+                                    <div class="btn__content"><i class="fas fa-random"></i><span>Roll</span></div>
+                                </button>
+                                <button class="btn">
+                                    <div class="btn__shadow"></div>
+                                    <div class="btn__content"><i class="fas fa-border-all"></i></div>
+                                </button>
+                                <button class="btn">
+                                    <div class="btn__shadow"></div>
+                                    <div class="btn__content"><i class="fas fa-copy"></i></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card crucible">
+                        <header>Face crucible</header>
+                        <div class="content">
+                            <p class="value" style="color: var(--surface-alt)"><em>Nothing rolled yet</em></p>
+                            <div class="row">
+                                <button class="btn">
+                                    <div class="btn__shadow"></div>
+                                    <div class="btn__content"><i class="fas fa-random"></i><span>Roll</span></div>
+                                </button>
+                                <button class="btn">
+                                    <div class="btn__shadow"></div>
+                                    <div class="btn__content"><i class="fas fa-border-all"></i></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card table-card">
+                        <header>Weapon origin</header>
+                        <ul style="width: 100%">
+                            <li><span class="roll">1</span><span>An heirloom, passed down</span></li>
+                            <li><span class="roll">2</span><span>Taken from a fallen foe</span></li>
+                            <li><span class="roll">3</span><span>Forged by your own hand</span></li>
+                            <li><span class="roll">4</span><span>A gift from a mentor</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2>Icons and symbols</h2>
+                <p class="why">
+                    Unicode diamonds are game symbols and come from the rulebook; Font Awesome 5 icons are app controls.
+                    The two never swap roles.
+                </p>
+                <div class="grid-3">
+                    <div class="card">
+                        <strong style="font-size: 2.4rem">◈</strong>
+                        <p>Core talent. Step row, path card, talent list.</p>
+                    </div>
+                    <div class="card">
+                        <strong style="font-size: 2.4rem">⬦</strong>
+                        <p>Talent. Step row and talent list.</p>
+                    </div>
+                    <div class="card">
+                        <strong style="font-size: 2.4rem">⬥</strong>
+                        <p>Bullet in rule text lists.</p>
+                    </div>
+                </div>
+                <div class="card rich">
+                    <p>Spellcraft lets you:</p>
+                    <ul>
+                        <li>Cast spells shaped by your theorems.</li>
+                        <li>Learn a new theorem as you grow.</li>
+                    </ul>
+                </div>
+                <div class="row">
+                    <i class="fas fa-door-open"></i><i class="fas fa-cog"></i><i class="fas fa-arrow-right"></i
+                    ><i class="fas fa-random"></i><i class="fas fa-border-all"></i><i class="fas fa-copy"></i
+                    ><i class="fas fa-book-open"></i><i class="fas fa-trash"></i
+                    ><span class="spec">Font Awesome 5.15 solid, 12px by default</span>
+                </div>
+                <p class="question">
+                    The diamonds render in Arvo where it has them and fall back to a system font otherwise, so they can
+                    look slightly different across devices. Keep them as text, or draw them as small SVGs?
+                </p>
+            </section>
+        </main>
+    </body>
+</html>
