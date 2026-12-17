@@ -230,4 +230,4 @@ Tasks 1–3 run one after another. 4 and 5 can run in parallel.
 
 ## Still open
 
-- **`TASKS.md` on this branch** doesn't yet list tasks 1–8; add them when work starts.
+Nothing. Tasks 1–8 are tracked as #57–#64 in `TASKS.md`.
