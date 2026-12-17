@@ -113,7 +113,7 @@ Checked only through component tests; never opened in a browser or print preview
 ### Test world content (#67)
 
 - Ported from legacy data: folk, land and mood 36 each; 17 backgrounds, each with its 3 wises; traits 12, desires 12; six look tables of 36 (eyes, hair and voice are new); weapon styles 5, weapon origins 18 (now rolled twice); spell style, essence and form 36 each; 8 magic schools; 16 real talents (Fighter: Weapon Mastery + 7; Wizard: Spellcraft + 7) with text, growth, trackers and pages; legacy step text and pages.
-- [ ] Decide: the background folk tags and the Heritage folk choice have no basis in the rules (legacy has neither). Drop them, or move the `filterBy` demo to a real case.
+- Decided 2026-12-17: drop the background folk tags and the Heritage folk choice (in #69).
 - Still invented: the "Spell" crucible label and "Magic Schools" list labels; pool sizes taken from talent text (Bulwark 2, Potions 4, Components 2, Counter 2).
 - Sheet region names still come from client i18n (`Sheet.Regions`); legacy names them "Conditions & Notes", "Character Details", etc.
 - Guesses: talent text is the legacy sheet text (flavor paragraphs for Control, Tactician and Alchemist dropped); tracker labels spelled out ("Components", "Counter", "Potent spells"); Mastered Theorem keeps a Use box; schools are a separate list beside the theorems; Alchemist has 2 recipe slots; Arcane Training 3 theorem slots, up to 7; background ids are the first legacy name; Spellcraft keeps "(below)", which reads oddly on the sheet.
