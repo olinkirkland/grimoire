@@ -127,6 +127,20 @@ Checked only through component tests; never opened in a browser or print preview
 - Share link for the sample full Wizard: 3,306 characters (618 without the snapshot); the design doc's figure is updated.
 - A session started from a proposal card was cut from `main`; the worker reset its branch to `origin/grimoire-worlds` before starting. Briefs for card-started workers should say so.
 
+### Resume + cleanup (#71)
+
+- Reopening a saved character lands on the page it was last on, stored in its own key `grimoire-worlds.last-pages` (validated on read, pruned for unknown characters on load, removed on delete). A missing page falls back to the first step; a new character starts at step 1.
+- Guess: a finished character remembers the Done page, so Edit on it reopens Done rather than the last step.
+- `ButtonBar.vue` and `PickList.vue` removed; a test fails if anything mentions them again. Crucible tables keyed by position. Share links capped at 256 KB (payload and decompressed).
+- Not checked in the browser (skipped at your request): resume after Edit, and after unpicking the talent whose page was remembered.
+
+### Bold font report (#72)
+
+- Code-only, no browser measurements. Client and legacy load fonts the same way (Google Fonts `@import`, static Arvo 400/700, 62.5% root, `* { font-size: 1.6rem }`), so no size difference is authored in CSS.
+- Likely causes, unconfirmed: Arvo Bold's own wider, taller-looking glyphs; per-face pixel rounding at fractional zoom sizes (best fit for "only at some zooms"); less likely, late-loading bold files or faux bold.
+- Fix options (not applied): self-host the fonts; avoid bold for emphasis or use a variable font (decide in the restyle); `font-synthesis: none` and rendering tweaks. Section 5 of `design/bold-font-report.md` lists the browser checks.
+- Follow-up: the new client imports Alegreya SC but never uses it (only the legacy sheet did).
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -139,10 +153,8 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
-- `components/ui/ButtonBar.vue` and `PickList.vue` (the one with `v-html`) are unused in the new client; remove them (#70).
 - The talent picker doesn't enforce "[Prohibited: Wizard]": a Wizard can pick Arcane Training (#67).
 - Mastered Theorem only offers Spellcraft's theorems, not Arcane Training's (#67).
-- The crucible screen keys tables by id, so a table rolled twice gets duplicate keys; key by position (#67).
 - A list block pairing each theorem with its school would replace the separate lists (#67).
 - Talents have no field for flavor text (#67).
 - Share links could shrink by trimming talent text and step labels from the snapshot (#62).
