@@ -1,0 +1,647 @@
+{
+    "schemaVersion": 1,
+    "id": "test-world",
+    "name": "Test World",
+    "version": "0.1.0",
+    "description": "A thin slice of Grimwild: the Fighter and the Wizard, used to build and test the world-driven app.",
+    "tables": {
+        "heritage-folk": {
+            "label": "Folk",
+            "entries": [
+                {
+                    "id": "dwarves",
+                    "label": "Dwarves"
+                },
+                {
+                    "id": "elves",
+                    "label": "Elves"
+                },
+                {
+                    "id": "gnomes",
+                    "label": "Gnomes"
+                },
+                {
+                    "id": "halflings",
+                    "label": "Halflings"
+                },
+                {
+                    "id": "humans",
+                    "label": "Humans"
+                },
+                {
+                    "id": "orcs",
+                    "label": "Orcs"
+                },
+                {
+                    "id": "seafarers",
+                    "label": "Seafarers"
+                },
+                {
+                    "id": "forestfolk",
+                    "label": "Forestfolk"
+                }
+            ]
+        },
+        "heritage-land": {
+            "label": "Land",
+            "entries": ["Badlands", "Coast", "Highlands", "Isles", "Kingdom", "Marsh", "Peaks", "Wilds"]
+        },
+        "heritage-mood": {
+            "label": "Mood",
+            "entries": ["Burning", "Distant", "Emerald", "Haunted", "Misty", "Serene", "Sunken", "Whispering"]
+        },
+        "backgrounds": {
+            "label": "Backgrounds",
+            "entries": [
+                {
+                    "id": "charlatan",
+                    "label": "Charlatan, Spy, or Swindler",
+                    "payload": {
+                        "background.wises": ["social graces", "spotting marks", "timely misdirects"]
+                    }
+                },
+                {
+                    "id": "commoner",
+                    "label": "Commoner, Farmer, or Villager",
+                    "payload": {
+                        "background.wises": ["local customs", "practical wisdom", "superstitions"]
+                    }
+                },
+                {
+                    "id": "crafter",
+                    "label": "Crafter, Artisan, or Smith",
+                    "tags": ["dwarves", "gnomes"],
+                    "payload": {
+                        "background.wises": ["crafting quality", "trade contacts", "wear and tear"]
+                    }
+                },
+                {
+                    "id": "hunter",
+                    "label": "Hunter, Pathfinder, or Trapper",
+                    "tags": ["elves", "forestfolk"],
+                    "payload": {
+                        "background.wises": ["survival", "tracks", "wildlife behavior"]
+                    }
+                },
+                {
+                    "id": "mariner",
+                    "label": "Mariner, Pirate, or Sailor",
+                    "tags": ["seafarers", "humans"],
+                    "payload": {
+                        "background.wises": ["nautical lore", "seafaring", "weather patterns"]
+                    }
+                },
+                {
+                    "id": "sage",
+                    "label": "Sage, Lorekeeper, or Scholar",
+                    "payload": {
+                        "background.wises": ["ancient histories", "peoples of the world", "philosophy"]
+                    }
+                }
+            ]
+        },
+        "traits": {
+            "label": "Traits",
+            "entries": [
+                "Brave",
+                "Caring",
+                "Confident",
+                "Curious",
+                "Gentle",
+                "Honest",
+                "Honorable",
+                "Persistent",
+                "Protective",
+                "Quiet",
+                "Rash",
+                "Stubborn"
+            ]
+        },
+        "desires": {
+            "label": "Desires",
+            "entries": [
+                "Belonging",
+                "Glory",
+                "Harmony",
+                "Honor",
+                "Justice",
+                "Knowledge",
+                "Love",
+                "Power",
+                "Renown",
+                "Thrills",
+                "Wealth",
+                "Wisdom"
+            ]
+        },
+        "look-age": {
+            "label": "Age",
+            "entries": [
+                "fresh faced",
+                "greenhorn",
+                "prime of life",
+                "seasoned",
+                "grizzled",
+                "cagey old-timer",
+                "timeworn",
+                "ageless"
+            ]
+        },
+        "look-body": {
+            "label": "Body",
+            "entries": ["athletic", "broad", "gangly", "lean", "stocky", "towering", "willowy", "wiry"]
+        },
+        "look-clothing": {
+            "label": "Clothing",
+            "entries": [
+                "austere",
+                "billowing",
+                "ceremonial",
+                "dusty",
+                "faded",
+                "flamboyant",
+                "frayed",
+                "finely tailored"
+            ]
+        },
+        "weapon-styles": {
+            "label": "Fighting Style",
+            "entries": [
+                {
+                    "id": "brawling",
+                    "label": "Brawling"
+                },
+                {
+                    "id": "dual-wielding",
+                    "label": "Dual Wielding"
+                },
+                {
+                    "id": "one-handed",
+                    "label": "One-Handed"
+                },
+                {
+                    "id": "ranged",
+                    "label": "Ranged"
+                },
+                {
+                    "id": "two-handed",
+                    "label": "Two-Handed"
+                }
+            ]
+        },
+        "weapon-origins": {
+            "label": "Weapon Origin",
+            "entries": [
+                "etched with words of loss",
+                "stolen from a family member",
+                "marked by a secret society",
+                "gift from a childhood mentor",
+                "covered in burn marks",
+                "with a hidden compartment",
+                "taken from a dead body",
+                "made from a rare material"
+            ]
+        },
+        "spell-style": {
+            "label": "Style",
+            "entries": ["Binding", "Dazzling", "Flaming", "Mesmerizing", "Petrifying", "Shadowy", "Swift", "Whispering"]
+        },
+        "spell-essence": {
+            "label": "Essence",
+            "entries": ["Air", "Ash", "Crystal", "Earth", "Fire", "Lightning", "Slime", "Spirit"]
+        },
+        "spell-form": {
+            "label": "Form",
+            "entries": ["Aura", "Beacon", "Claw", "Crown", "Ray", "Servant", "Wall", "Gate"]
+        }
+    },
+    "paths": [
+        {
+            "id": "fighter",
+            "name": "Fighter",
+            "also": "Blademaster, Warrior, Sergeant",
+            "description": "You become one with your weapon, and through it, you find your real purpose in this life."
+        },
+        {
+            "id": "wizard",
+            "name": "Wizard",
+            "also": "Diviner, Evoker, Abjurer",
+            "description": "You wield arcane power through precise knowledge, casting spells from an ever-expanding repertoire."
+        }
+    ],
+    "talents": [
+        {
+            "id": "weapon-mastery",
+            "name": "Weapon Mastery",
+            "path": "fighter",
+            "core": true,
+            "page": 65,
+            "text": "Choose a fighting style you have mastered: _brawling—dual-wielding—one-handed—ranged—two-handed_. When you fight, defend, or assist in your style, take +1d. Each scene, you have **2 mastery** to spend when using this style to add a critical effect.",
+            "growth": "At levels 3 and 6, gain +1 mastery per scene.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Mastery",
+                    "kind": "boxes",
+                    "count": 2,
+                    "growth": 2
+                }
+            ],
+            "blocks": [
+                {
+                    "type": "choice",
+                    "label": "Fighting Style",
+                    "source": "tables.weapon-styles",
+                    "pick": 1,
+                    "bind": "talents.weapon-mastery.style"
+                },
+                {
+                    "type": "text",
+                    "title": "Weapon Origin",
+                    "variant": "optional",
+                    "body": "For many fighters, their weapon is an important part of their past. Roll the weapon origin table twice to give your weapon its own small story. You can also choose, or make up your own."
+                },
+                {
+                    "type": "crucible",
+                    "label": "Weapon Origin",
+                    "tables": ["tables.weapon-origins"],
+                    "target": "talents.weapon-mastery.origin"
+                },
+                {
+                    "type": "text-field",
+                    "label": "Origin",
+                    "placeholder": "e.g., etched with words of loss",
+                    "bind": "talents.weapon-mastery.origin"
+                }
+            ]
+        },
+        {
+            "id": "bulwark",
+            "name": "Bulwark",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "Each session, you have a **2d Bulwark** resource pool from armor or other defenses. When you take physical harm, you can roll the pool to ignore the damage.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Bulwark",
+                    "kind": "pool",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "tactician",
+            "name": "Tactician",
+            "path": "fighter",
+            "core": false,
+            "page": 66,
+            "text": "Once per session during an intense action sequence, you tag 3 scene elements right away, and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they **take spark**. You can **push yourself** to do it again.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Use",
+                    "kind": "boxes",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "spellcraft",
+            "name": "Spellcraft",
+            "path": "wizard",
+            "core": true,
+            "page": 87,
+            "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible. Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.",
+            "growth": "At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Spells",
+                    "kind": "boxes",
+                    "count": 4,
+                    "growth": 3
+                },
+                {
+                    "type": "tracker",
+                    "label": "Potent spells",
+                    "kind": "boxes",
+                    "count": 2,
+                    "growth": 3
+                }
+            ],
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. You interpret these as the spell's touchstones when you cast."
+                },
+                {
+                    "type": "crucible",
+                    "label": "Spell",
+                    "tables": ["tables.spell-style", "tables.spell-essence", "tables.spell-form"],
+                    "target": "talents.spellcraft.theorems"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Spell Theorems",
+                    "count": 4,
+                    "growable": true,
+                    "max": 7,
+                    "placeholders": ["e.g., Spirit Gate", "e.g., Thorn Aura"],
+                    "bind": "talents.spellcraft.theorems"
+                }
+            ]
+        },
+        {
+            "id": "countermagic",
+            "name": "Countermagic",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "Each session, you have a **2d power** pool you can use to interrupt hostile magic. On a perfect, you can turn the magic back on the source.",
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Power",
+                    "kind": "pool",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "mastered-theorem",
+            "name": "Mastered Theorem",
+            "path": "wizard",
+            "core": false,
+            "page": 88,
+            "text": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra potent spell casting of it per session. Your name becomes linked to it, and it begins to spread in popularity throughout wizardry—track it with campaign pools.",
+            "growth": null,
+            "trackers": [
+                {
+                    "type": "tracker",
+                    "label": "Use",
+                    "kind": "boxes",
+                    "count": 1
+                }
+            ],
+            "blocks": [
+                {
+                    "type": "choice",
+                    "label": "Mastered theorem",
+                    "source": "talents.spellcraft.theorems",
+                    "pick": 1,
+                    "bind": "talents.mastered-theorem.theorem"
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "id": "heritage",
+            "label": "Heritage",
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively."
+                },
+                {
+                    "type": "choice",
+                    "label": "Folk",
+                    "source": "tables.heritage-folk",
+                    "pick": 1,
+                    "allowCustom": true,
+                    "bind": "heritage.folk"
+                },
+                {
+                    "type": "crucible",
+                    "label": "Heritage",
+                    "tables": ["tables.heritage-folk", "tables.heritage-land", "tables.heritage-mood"],
+                    "target": "heritage.name"
+                },
+                {
+                    "type": "text-field",
+                    "label": "Heritage",
+                    "placeholder": "e.g., Elves of Boomtown, Cityfolk of the Serene Kingdom",
+                    "bind": "heritage.name"
+                },
+                {
+                    "type": "text",
+                    "title": "Wises",
+                    "body": "Once you set your heritage, give it three **wises**, traits commonly shared by most people from your heritage."
+                },
+                {
+                    "type": "text-list",
+                    "label": "Wises",
+                    "count": 3,
+                    "placeholders": [
+                        "e.g., alchemicals, trade contacts",
+                        "e.g., cultural tastes, signs of sin",
+                        "e.g., comfort foods, survival"
+                    ],
+                    "bind": "heritage.wises"
+                }
+            ]
+        },
+        {
+            "id": "background",
+            "label": "Background",
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world."
+                },
+                {
+                    "type": "choice",
+                    "label": "Background",
+                    "source": "tables.backgrounds",
+                    "pick": 1,
+                    "filterBy": "heritage.folk",
+                    "allowCustom": true,
+                    "bind": "background"
+                },
+                {
+                    "type": "text",
+                    "title": "Wises",
+                    "body": "Once you choose your background, give it three **wises**. Backgrounds and their wises should fit the campaign world and be approved by the GM."
+                },
+                {
+                    "type": "text-list",
+                    "label": "Wises",
+                    "count": 3,
+                    "bind": "background.wises"
+                }
+            ]
+        },
+        {
+            "id": "personality",
+            "label": "Personality & Look",
+            "blocks": [
+                {
+                    "type": "text-field",
+                    "label": "Name",
+                    "placeholder": "What's your character's name?",
+                    "bind": "identity.name"
+                },
+                {
+                    "type": "text",
+                    "title": "Traits",
+                    "body": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't. _e.g., Brave and rash, not quiet._"
+                },
+                {
+                    "type": "plus-minus",
+                    "label": "Traits",
+                    "source": "tables.traits",
+                    "plus": 2,
+                    "minus": 1,
+                    "plusLabel": "You are",
+                    "minusLabel": "You're really not",
+                    "bind": "personality.traits"
+                },
+                {
+                    "type": "text",
+                    "title": "Desires",
+                    "body": "Choose 2 **desires** that you strongly desire and 1 that you don't at all. _e.g., Love and thrills, not wealth._"
+                },
+                {
+                    "type": "plus-minus",
+                    "label": "Desires",
+                    "source": "tables.desires",
+                    "plus": 2,
+                    "minus": 1,
+                    "plusLabel": "You want",
+                    "minusLabel": "You really don't",
+                    "bind": "personality.desires"
+                },
+                {
+                    "type": "text",
+                    "title": "Features",
+                    "body": "Write down three distinctive **features**, words or short phrases that others soon notice about you, like _strong hands_, _kind eyes_, or a _gravelly voice_."
+                },
+                {
+                    "type": "crucible",
+                    "label": "Look",
+                    "tables": ["tables.look-age", "tables.look-body", "tables.look-clothing"],
+                    "target": "personality.features"
+                },
+                {
+                    "type": "text-list",
+                    "label": "Features",
+                    "count": 3,
+                    "placeholders": [
+                        "e.g., Warm smile, icy stare",
+                        "e.g., Deep laugh, calloused hands",
+                        "e.g., Quick wit, messy curls"
+                    ],
+                    "bind": "personality.features"
+                }
+            ]
+        },
+        {
+            "id": "path",
+            "label": "Path",
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below."
+                },
+                {
+                    "type": "choice",
+                    "label": "Path",
+                    "source": "paths",
+                    "pick": 1,
+                    "bind": "path"
+                }
+            ]
+        },
+        {
+            "id": "talents",
+            "label": "Talents",
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "You start with your path's core talent. Choose either a **talent** from your path's list or a non-core talent from another path. Explain how your character picked up these skills."
+                },
+                {
+                    "type": "talent-picker",
+                    "label": "Talents",
+                    "pathFrom": "path",
+                    "picks": [
+                        {
+                            "count": 1,
+                            "scopes": ["own-path", "other-paths"]
+                        }
+                    ],
+                    "bind": "talents.chosen"
+                }
+            ]
+        },
+        {
+            "id": "stats",
+            "label": "Stats",
+            "blocks": [
+                {
+                    "type": "text",
+                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls."
+                },
+                {
+                    "type": "stats",
+                    "base": 1,
+                    "points": 4,
+                    "max": 3,
+                    "bind": "stats",
+                    "stats": [
+                        {
+                            "id": "brawn",
+                            "label": "Brawn",
+                            "description": "Power, menace, toughness"
+                        },
+                        {
+                            "id": "agility",
+                            "label": "Agility",
+                            "description": "Precision, athletics, reflexes"
+                        },
+                        {
+                            "id": "wits",
+                            "label": "Wits",
+                            "description": "Smarts, trickery, reading situations"
+                        },
+                        {
+                            "id": "presence",
+                            "label": "Presence",
+                            "description": "Influence, willpower, reading people"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "sheet": {
+        "regions": {
+            "identity": ["identity.name", "heritage.name", "personality.features"],
+            "stats": ["stats"],
+            "conditions": [
+                {
+                    "type": "tracker",
+                    "label": "Spark",
+                    "kind": "boxes",
+                    "count": 2
+                },
+                {
+                    "type": "tracker",
+                    "label": "Story",
+                    "kind": "boxes",
+                    "count": 2
+                }
+            ],
+            "background": [
+                "heritage.wises",
+                "background",
+                "background.wises",
+                "personality.traits",
+                "personality.desires"
+            ],
+            "path": ["path", "chosen-talents"]
+        }
+    }
+}

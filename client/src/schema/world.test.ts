@@ -1,0 +1,144 @@
+import testWorld from '@/worlds/test-world.json';
+import { describe, expect, it } from 'vitest';
+import { parseWorld, type ParseResult, type World } from './index';
+
+/** A fresh, mutable copy of the test world. */
+function world(): World {
+    return structuredClone(testWorld) as World;
+}
+
+function errorsOf(result: ParseResult<unknown>) {
+    return result.ok ? [] : result.errors;
+}
+
+function expectError(input: unknown, path: string, message?: RegExp) {
+    const errors = errorsOf(parseWorld(input));
+    const hit = errors.find((error) => error.path === path);
+    expect(hit, `expected an error at ${path}, got ${JSON.stringify(errors)}`).toBeDefined();
+    if (message) expect(hit?.message).toMatch(message);
+}
+
+const stepIndex = (w: World, id: string) => w.steps.findIndex((step) => step.id === id);
+const talentIndex = (w: World, id: string) => w.talents.findIndex((talent) => talent.id === id);
+
+describe('parseWorld', () => {
+    it('accepts the test world', () => {
+        expect(errorsOf(parseWorld(testWorld))).toEqual([]);
+    });
+
+    it('uses every block type, source, filterBy and growth boxes', () => {
+        const json = JSON.stringify(testWorld);
+        for (const type of [
+            'text',
+            'text-field',
+            'text-list',
+            'choice',
+            'plus-minus',
+            'crucible',
+            'stats',
+            'talent-picker',
+            'tracker'
+        ])
+            expect(json).toContain(`"type":"${type}"`);
+        expect(json).toContain('"source":"talents.spellcraft.theorems"');
+        expect(json).toContain('"filterBy"');
+        expect(json).toMatch(/"growth":\d/);
+    });
+
+    it('never throws on junk', () => {
+        for (const junk of [null, 42, 'world', [], { steps: 'no' }]) expect(parseWorld(junk).ok).toBe(false);
+    });
+
+    it('rejects unknown block types with their path', () => {
+        const w = world() as unknown as { steps: { blocks: unknown[] }[] };
+        w.steps[1].blocks[1] = { type: 'dance-off', bind: 'x' };
+        expectError(w, 'steps[1].blocks[1].type', /Unknown block type "dance-off"/);
+    });
+
+    it('rejects duplicate ids', () => {
+        const w = world();
+        w.steps[2].id = w.steps[0].id;
+        expectError(w, 'steps[2].id', /Duplicate step id/);
+
+        const t = world();
+        t.talents[1].id = 'weapon-mastery';
+        expectError(t, 'talents[1].id', /Duplicate talent id/);
+    });
+
+    it('rejects a bind used twice', () => {
+        const w = world();
+        const s = stepIndex(w, 'background');
+        w.steps[s].blocks[3] = { type: 'text-list', count: 3, bind: 'heritage.wises' };
+        expectError(w, `steps[${s}].blocks[3].bind`, /already binds "heritage.wises"/);
+    });
+
+    it('rejects a source that is neither a table nor a bind', () => {
+        const w = world();
+        const t = talentIndex(w, 'mastered-theorem');
+        const block = w.talents[t].blocks?.[0];
+        if (block?.type !== 'choice') throw new Error('fixture changed');
+        block.source = 'talents.spellcraft.spells';
+        expectError(w, `talents[${t}].blocks[0].source`, /not an existing table or bind/);
+
+        const missingTable = world();
+        const b = stepIndex(missingTable, 'background');
+        const choice = missingTable.steps[b].blocks[1];
+        if (choice.type !== 'choice') throw new Error('fixture changed');
+        choice.source = 'tables.professions';
+        expectError(missingTable, `steps[${b}].blocks[1].source`);
+    });
+
+    it('rejects a filterBy that is not a bind', () => {
+        const w = world();
+        const b = stepIndex(w, 'background');
+        const choice = w.steps[b].blocks[1];
+        if (choice.type !== 'choice') throw new Error('fixture changed');
+        choice.filterBy = 'heritage.id';
+        expectError(w, `steps[${b}].blocks[1].filterBy`, /not an existing bind/);
+    });
+
+    it('rejects a crucible table that does not exist', () => {
+        const w = world();
+        const crucible = w.steps[0].blocks[2];
+        if (crucible.type !== 'crucible') throw new Error('fixture changed');
+        crucible.tables[1] = 'tables.nowhere';
+        expectError(w, 'steps[0].blocks[2].tables[1]', /not an existing table/);
+    });
+
+    it("rejects a talent whose path doesn't exist", () => {
+        const w = world();
+        w.talents[1].path = 'bard';
+        expectError(w, 'talents[1].path', /not an existing path/);
+    });
+
+    it('requires exactly one core talent per path', () => {
+        const none = world();
+        none.talents[talentIndex(none, 'spellcraft')].core = false;
+        expectError(none, 'paths[1]', /0 core talents/);
+
+        const two = world();
+        two.talents[talentIndex(two, 'bulwark')].core = true;
+        expectError(two, 'paths[0]', /2 core talents/);
+    });
+
+    it('rejects sheet items that are not binds', () => {
+        const w = world();
+        w.sheet.regions.identity = ['identity.name', 'identity.player'];
+        expectError(w, 'sheet.regions.identity[1]', /not an existing bind/);
+    });
+
+    it('rejects payloads that write to unknown binds or with wrong values', () => {
+        const w = world();
+        const entry = w.tables.backgrounds.entries[0];
+        if (typeof entry === 'string') throw new Error('fixture changed');
+        entry.payload = { 'background.knacks': ['x'], 'background.wises': ['a', 'b', 'c', 'd'] };
+        expectError(w, 'tables.backgrounds.entries[0].payload["background.knacks"]', /not an existing bind/);
+        expectError(w, 'tables.backgrounds.entries[0].payload["background.wises"]');
+    });
+
+    it('reports shape errors with JSON paths', () => {
+        const w = world() as unknown as { steps: { blocks: Record<string, unknown>[] }[] };
+        w.steps[2].blocks[0].bind = 'Identity Name';
+        expectError(w, 'steps[2].blocks[0].bind', /dot-separated ids/);
+    });
+});

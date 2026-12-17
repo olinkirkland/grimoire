@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { blockSchema, blockTypes, getBlockType } from './registry';
+
+describe('block registry', () => {
+    it('registers every catalogue type', () => {
+        expect(blockTypes.map((blockType) => blockType.type)).toEqual([
+            'text',
+            'text-field',
+            'text-list',
+            'choice',
+            'plus-minus',
+            'crucible',
+            'stats',
+            'talent-picker',
+            'tracker'
+        ]);
+        for (const { type } of blockTypes) expect(getBlockType(type)?.type).toBe(type);
+    });
+
+    it('builds the Block schema from the registered types', () => {
+        expect(blockSchema.options).toHaveLength(blockTypes.length);
+        expect(blockSchema.safeParse({ type: 'tracker', label: 'Use', kind: 'boxes', count: 1 }).success).toBe(true);
+        expect(blockSchema.safeParse({ type: 'repeat', blocks: [] }).success).toBe(false);
+    });
+});
