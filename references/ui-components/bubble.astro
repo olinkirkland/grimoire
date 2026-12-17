@@ -1,0 +1,24 @@
+---
+const { mark } = Astro.props;
+---
+
+<div class="h-2.25 w-2.25" class:list={[{ mark }]}></div>
+
+<style lang="scss">
+    @use '@/styles/variables' as *;
+
+    div {
+        border: 1px solid $black;
+        border-bottom: 2px solid $black;
+        background-color: $white;
+        background-clip: content-box;
+        padding: 0.075rem;
+        border-radius: 100%;
+        box-sizing: content-box;
+
+        // Mark
+        &.mark {
+            background-color: $black;
+        }
+    }
+</style>
