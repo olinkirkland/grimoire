@@ -119,6 +119,14 @@ Checked only through component tests; never opened in a browser or print preview
 - Guesses: talent text is the legacy sheet text (flavor paragraphs for Control, Tactician and Alchemist dropped); tracker labels spelled out ("Components", "Counter", "Potent spells"); Mastered Theorem keeps a Use box; schools are a separate list beside the theorems; Alchemist has 2 recipe slots; Arcane Training 3 theorem slots, up to 7; background ids are the first legacy name; Spellcraft keeps "(below)", which reads oddly on the sheet.
 - Story then Spark, 2 boxes each, is confirmed by legacy.
 
+### Sheet removed for now (#70)
+
+- Removed: `components/sheet/`, `components/blocks/sheet/` (9 views), `utils/sheet-lookup.ts`, the world `sheet` schema and section, its cross-ref check, the `Sheet` i18n group and Print. The snapshot keeps only blocks the character fills.
+- Old saved characters and share links with a `sheet` key in their snapshot still load (key ignored, tested); it disappears the next time they're saved, exported or shared.
+- The character page shows the name ("Unnamed character" if none) and "The character sheet is coming later." with Home, Edit, Export, Copy share link and Save to my characters.
+- Share link for the sample full Wizard: 3,306 characters (618 without the snapshot); the design doc's figure is updated.
+- A session started from a proposal card was cut from `main`; the worker reset its branch to `origin/grimoire-worlds` before starting. Briefs for card-started workers should say so.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -131,6 +139,7 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
+- `components/ui/ButtonBar.vue` and `PickList.vue` (the one with `v-html`) are unused in the new client; remove them (#70).
 - The talent picker doesn't enforce "[Prohibited: Wizard]": a Wizard can pick Arcane Training (#67).
 - Mastered Theorem only offers Spellcraft's theorems, not Arcane Training's (#67).
 - The crucible screen keys tables by id, so a table rolled twice gets duplicate keys; key by position (#67).
