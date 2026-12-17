@@ -79,6 +79,17 @@ Checked only through component tests; never opened in a browser or print preview
 - [ ] The weapon-origin text says "roll twice", but its crucible has one table: fix the world data or the text.
 - [ ] Walk the flow yourself as a Fighter and as a Wizard (`npm run dev`, then Create). The worker did, in the browser pane.
 
+### Home page (#66)
+
+- Card summary binds (all in `SUMMARY_BINDS`, `client/src/utils/character-summary.ts`): name `identity.name`; path `path`; heritage `heritage.name`, else the `heritage.folk` label; wises `heritage.wises` then `background.wises`, cut to 3; chips are the plus side of `personality.traits`.
+- Badge reads "II • Wizard": the numeral is the path's position in `world.paths`, with no "The".
+- Untitled characters show "Unnamed" (app text, in i18n).
+- The button says "Open", not "Open Sheet", because it goes to `/create` until #62.
+- A new character joins the list only with its first answer; an untouched one leaves no card.
+- Cards are oldest first, New Character last. Delete asks inside the card ("Keep" / "Delete"), no modal.
+- Emblem is a monogram; cards are 24rem wide; the last page is pulled back so it is full; no swipe paging.
+- The old single draft (`grimoire-worlds.draft-character`) moves into the list once; if a list already exists, a leftover draft is discarded.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -91,6 +102,10 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
+- Several worlds: characters from another world fail the check against the current world and are deleted on load; skip them by `worldId` instead (#66).
+- The character schema has no timestamps, so the home deck can't sort by "last edited" (#66).
+- A world could name its own card summary fields instead of the guesses in `SUMMARY_BINDS` (#66).
+- Opening a saved character starts at the first creation step, not where the player left off (#66).
 - [ ] Stale `familiar`/`herbalism` entries in saves that are already v3 are kept. Only local data is affected (gh-pages was last deployed Nov 2025, before schema v3).
 - [ ] `npx prettier --check src test` flags `client/test/fixtures/bard.json` and `fresh.json` (the required `src` check passes).
 - [ ] One old worktree is left, `.claude/worktrees/ce-paths-1-5d5bbb` (branch `feat/ce-paths-1`, merged into `main`). It holds only an untracked `.claude/launch.json`, so it wasn't removed.
