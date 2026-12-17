@@ -101,6 +101,13 @@ Checked only through component tests; never opened in a browser or print preview
 - Errors show in the existing `Notice`; details also go to `console.warn`.
 - Share links are about 2.9k characters (Wizard 2,905, Fighter 2,840); about 670 of that is the character, the rest the snapshot.
 
+### Stale talent answers (#68)
+
+- Held talents are each `talent-picker`'s synced value (core talent plus picks that still fit), via `syncTalentPicks`, so a path switch prunes at once.
+- A world with no `talent-picker` gets no pruning.
+- A bind shared with a held talent's block is kept.
+- Pruning runs in `validFields` (saves, exports, share links, snapshot) and in the store's `setField`/`clearField`, so a re-picked talent starts empty.
+
 ### To do by hand after #65 merges
 
 - [ ] Move your untracked `server/.env` to `legacy/server/.env`, then delete the leftover `server/` folder (`node_modules`, `dist`).
@@ -113,6 +120,7 @@ Checked only through component tests; never opened in a browser or print preview
 
 ## Possible future fixes
 
+- After Wizard→Fighter, Mastered Theorem can stay picked (its scope fits); its now-invalid answer is dropped only at save by `validFields`, not in memory (#68).
 - Share links could shrink by trimming talent text and step labels from the snapshot (#62).
 - When a world changes, the snapshot could rescue saved characters that fail the live world instead of dropping them (#62).
 - The sheet's Edit button shows only on saved sheets, not shared ones (#62).
