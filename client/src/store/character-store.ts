@@ -1,20 +1,39 @@
-import { parseCharacter, type Character, type FieldValue } from '@/schema';
+import { parseCharacter, type Character, type FieldValue, type World } from '@/schema';
 import { validFields } from '@/utils/character-fields';
-import { clearDraftCharacter, readDraftCharacter, writeDraftCharacter } from '@/utils/storage-util';
+import {
+    clearDraftCharacter,
+    readCharacters,
+    readCurrentCharacterId,
+    readDraftCharacter,
+    writeCharacters,
+    writeCurrentCharacterId,
+    type StoredRead
+} from '@/utils/storage-util';
 import { defineStore } from 'pinia';
 import { v4 as uuid } from 'uuid';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useWorldStore } from './world-store';
 
 /** Something about saving the player should hear about. */
 export type CharacterNotice = 'invalid-save' | 'save-failed';
 
-/** The character being made, saved to localStorage as it changes. */
+/**
+ * The saved characters, kept in localStorage, and the one being made or edited. A new character
+ * joins the list with its first answer, so an untouched one never leaves an empty card behind.
+ */
 export const useCharacterStore = defineStore('character', () => {
     const worldStore = useWorldStore();
 
     const notice = ref<CharacterNotice | null>(null);
-    const character = ref<Character>(loadDraft());
+    const characters = ref<Character[]>([]);
+    const currentId = ref<string | null>(null);
+    /** The new character, until its first answer puts it in the list. */
+    const fresh = ref<Character>(blank());
+
+    /** The character the creation flow edits. */
+    const character = computed<Character>(
+        () => characters.value.find((entry) => entry.id === currentId.value) ?? fresh.value
+    );
 
     function blank(): Character {
         return {
@@ -26,28 +45,67 @@ export const useCharacterStore = defineStore('character', () => {
         };
     }
 
-    /** The saved draft if it is valid for the current world; otherwise a blank character. */
-    function loadDraft(): Character {
+    /** Valid entries of a stored list; `dropped` is true when anything had to be thrown away. */
+    function parseList(stored: StoredRead, world: World): { list: Character[]; dropped: boolean } {
+        if (stored.status === 'empty') return { list: [], dropped: false };
+        if (stored.status === 'unreadable' || !Array.isArray(stored.value)) return { list: [], dropped: true };
+        const list: Character[] = [];
+        let dropped = false;
+        for (const entry of stored.value as unknown[]) {
+            const result = parseCharacter(entry, world);
+            if (result.ok && !list.some((kept) => kept.id === result.value.id)) list.push(result.value);
+            else {
+                if (!result.ok) console.warn('Dropped an invalid saved character', result.errors);
+                dropped = true;
+            }
+        }
+        return { list, dropped };
+    }
+
+    /** The one-off move of the old single draft into the list. */
+    function migrateDraft(world: World): { list: Character[]; dropped: boolean } {
         const stored = readDraftCharacter();
-        if (stored.status === 'empty' || !worldStore.world) return blank();
-        const result = stored.status === 'ok' ? parseCharacter(stored.value, worldStore.world) : null;
-        if (result?.ok) return result.value;
+        if (stored.status === 'empty') return { list: [], dropped: false };
+        const result = stored.status === 'ok' ? parseCharacter(stored.value, world) : null;
+        if (result?.ok) return { list: Object.keys(result.value.fields).length ? [result.value] : [], dropped: false };
         if (result) console.warn('Dropped an invalid saved character', result.errors);
+        return { list: [], dropped: true };
+    }
+
+    function load() {
+        const world = worldStore.world;
+        // Without a valid world nothing can be checked, so storage is left as it is.
+        if (!world) return;
+        const stored = readCharacters();
+        const { list, dropped } = stored.status === 'empty' ? migrateDraft(world) : parseList(stored, world);
         clearDraftCharacter();
-        notice.value = 'invalid-save';
-        return blank();
+        characters.value = list;
+        const savedId = readCurrentCharacterId();
+        currentId.value = list.some((entry) => entry.id === savedId) ? savedId : null;
+        if (dropped) notice.value = 'invalid-save';
+        if (dropped || stored.status === 'empty') save();
     }
 
     function save() {
         const world = worldStore.world;
         if (!world) return;
-        const draft: Character = { ...character.value, fields: validFields(character.value.fields, world) };
-        if (!writeDraftCharacter(draft)) notice.value = 'save-failed';
+        const list = characters.value.map((entry) => ({ ...entry, fields: validFields(entry.fields, world) }));
+        if (!writeCharacters(list)) notice.value = 'save-failed';
     }
 
-    watch(character, save, { deep: true });
+    load();
+    watch(characters, save, { deep: true });
+    watch(currentId, (id) => writeCurrentCharacterId(id));
+
+    function isListed(id: string) {
+        return characters.value.some((entry) => entry.id === id);
+    }
 
     function setField(bind: string, value: FieldValue) {
+        if (!isListed(character.value.id)) {
+            characters.value.push(fresh.value);
+            currentId.value = fresh.value.id;
+        }
         character.value.fields[bind] = value;
     }
 
@@ -55,13 +113,27 @@ export const useCharacterStore = defineStore('character', () => {
         delete character.value.fields[bind];
     }
 
-    function reset() {
-        character.value = blank();
+    /** Starts a new, blank character for the creation flow. */
+    function startNew() {
+        fresh.value = blank();
+        currentId.value = null;
+    }
+
+    /** Makes a saved character the one the creation flow edits. Returns false if there is none by that id. */
+    function select(id: string): boolean {
+        if (!isListed(id)) return false;
+        currentId.value = id;
+        return true;
+    }
+
+    function remove(id: string) {
+        characters.value = characters.value.filter((entry) => entry.id !== id);
+        if (currentId.value === id) startNew();
     }
 
     function dismissNotice() {
         notice.value = null;
     }
 
-    return { character, notice, setField, clearField, reset, dismissNotice };
+    return { characters, character, notice, setField, clearField, startNew, select, remove, dismissNotice };
 });

@@ -1,7 +1,8 @@
 import i18n from '@/i18n/locale';
 import { describe, expect, it } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
-import CharacterCard, { type CharacterSummary } from './CharacterCard.vue';
+import type { CharacterSummary } from '@/utils/character-summary';
+import CharacterCard from './CharacterCard.vue';
 
 const wizard: CharacterSummary = {
     id: 'c1',
@@ -38,7 +39,7 @@ describe('CharacterCard', () => {
             'Disciplined',
             'Restless'
         ]);
-        root.querySelector('button')?.click();
+        root.querySelector<HTMLButtonElement>('.mt-auto button')?.click();
         expect(opened).toEqual(['c1']);
         app.unmount();
     });
@@ -51,6 +52,34 @@ describe('CharacterCard', () => {
         expect(root.querySelector('.wises')).toBeNull();
         expect(root.querySelector('.chips')).toBeNull();
         expect(root.querySelector('.emblem')?.textContent?.trim()).toBe('ᚹ');
+        app.unmount();
+    });
+
+    it('asks before emitting delete, and can be cancelled', async () => {
+        const deleted: string[] = [];
+        const { root, app } = await mount(CharacterCard, {
+            summary: wizard,
+            onDelete: (id: string) => deleted.push(id)
+        });
+        const confirmButtons = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.confirm button'));
+
+        root.querySelector<HTMLButtonElement>('.trash')?.click();
+        await nextTick();
+        expect(deleted).toEqual([]);
+        confirmButtons()[0].click(); // Keep
+        await nextTick();
+        expect(root.querySelector('.confirm')).toBeNull();
+
+        root.querySelector<HTMLButtonElement>('.trash')?.click();
+        await nextTick();
+        confirmButtons()[1].click(); // Delete
+        expect(deleted).toEqual(['c1']);
+        app.unmount();
+    });
+
+    it('hides the badge until a path is chosen', async () => {
+        const { root, app } = await mount(CharacterCard, { summary: { ...wizard, badge: '' } });
+        expect(root.querySelector('h5')).toBeNull();
         app.unmount();
     });
 });

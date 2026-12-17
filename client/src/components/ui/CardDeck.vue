@@ -13,7 +13,11 @@
                     :style="{ '--first': first }"
                 >
                     <li v-for="summary in summaries" :key="summary.id" class="slot flex-none">
-                        <CharacterCard :summary="summary" @open="emit('open', $event)" />
+                        <CharacterCard
+                            :summary="summary"
+                            @open="emit('open', $event)"
+                            @delete="emit('delete', $event)"
+                        />
                     </li>
                     <li class="slot flex-none">
                         <NewCharacterCard :world-name="worldName" @create="emit('create')" />
@@ -52,11 +56,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Button from './Button.vue';
-import CharacterCard, { type CharacterSummary } from './CharacterCard.vue';
+import type { CharacterSummary } from '@/utils/character-summary';
+import CharacterCard from './CharacterCard.vue';
 import NewCharacterCard from './NewCharacterCard.vue';
 
 const props = defineProps<{ summaries: CharacterSummary[]; worldName?: string }>();
-const emit = defineEmits<{ open: [id: string]; create: [] }>();
+const emit = defineEmits<{ open: [id: string]; delete: [id: string]; create: [] }>();
 const { t } = useI18n();
 
 const deck = ref<HTMLElement | null>(null);

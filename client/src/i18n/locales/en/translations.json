@@ -5,7 +5,12 @@
     },
     "HomeDeck": {
         "label": "Your characters",
-        "open-sheet": "Open Sheet",
+        "open": "Open",
+        "unnamed": "Unnamed",
+        "delete": "Delete",
+        "delete-named": "Delete {name}",
+        "confirm-delete": "Delete {name} for good?",
+        "cancel": "Keep",
         "wises": "Wises:",
         "new-title": "New Character",
         "invitation": "Inscribe a new adventurer",
@@ -44,12 +49,6 @@
         "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This world has 1 error | This world has {count} errors",
         "no-world": "No world is loaded."
-    },
-    "Home": {
-        "create": "Create a character",
-        "continue": "Continue your character",
-        "new": "Start a new character",
-        "confirm-new": "Discard and start over?"
     },
     "Create": {
         "title": "Create a character",
@@ -118,7 +117,7 @@
         }
     },
     "Notice": {
-        "invalid-save": "Your saved character couldn't be read, so a new one was started.",
+        "invalid-save": "A saved character couldn't be read, so it was removed.",
         "save-failed": "Your character couldn't be saved in this browser.",
         "dismiss": "Dismiss"
     },

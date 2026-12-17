@@ -1,53 +1,57 @@
 <template>
-    <main class="home w-full h-full p-4 flex flex-col items-center justify-center gap-4">
-        <h1 class="logo">{{ t('Brand.name') }}</h1>
-        <p class="muted">{{ t('Brand.tagline') }}</p>
-        <div class="w-full max-w-xl">
+    <main class="home w-full min-h-full px-8 py-12 flex flex-col items-center gap-10 max-md:px-4 max-md:py-8">
+        <header class="flex flex-col items-center gap-2">
+            <h1 class="logo">{{ t('Brand.name') }}</h1>
+            <p class="muted">{{ t('Brand.tagline') }}</p>
+        </header>
+        <div v-if="characterStore.notice" class="w-full max-w-xl">
             <Notice
-                v-if="characterStore.notice"
                 :message="t(`Notice.${characterStore.notice}`)"
                 :dismiss-label="t('Notice.dismiss')"
                 @dismiss="characterStore.dismissNotice()"
             />
         </div>
-        <div class="flex flex-wrap justify-center gap-4 mt-4">
-            <Button primary @click="router.push({ name: PageName.CREATE })">
-                <i class="fas fa-feather-alt"></i>
-                <span>{{ hasDraft ? t('Home.continue') : t('Home.create') }}</span>
-            </Button>
-            <Button v-if="hasDraft" @click="onNew">
-                <i class="fas fa-redo"></i>
-                <span>{{ confirming ? t('Home.confirm-new') : t('Home.new') }}</span>
-            </Button>
-        </div>
+        <CardDeck
+            class="deck"
+            :summaries="summaries"
+            :world-name="worldStore.world?.name"
+            @open="onOpen"
+            @delete="characterStore.remove($event)"
+            @create="onCreate"
+        />
     </main>
 </template>
 
 <script setup lang="ts">
-import Button from '@/components/ui/Button.vue';
+import CardDeck from '@/components/ui/CardDeck.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
-import { computed, ref } from 'vue';
+import { useWorldStore } from '@/store/world-store';
+import { characterSummary } from '@/utils/character-summary';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
 const { t } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
+const worldStore = useWorldStore();
 
-const hasDraft = computed(() => Object.keys(characterStore.character.fields).length > 0);
+const summaries = computed(() => {
+    const world = worldStore.world;
+    if (!world) return [];
+    return characterStore.characters.map((character) => characterSummary(character, world, t('HomeDeck.unnamed')));
+});
 
-/** Starting over discards the draft, so it takes a second click. */
-const confirming = ref(false);
+function onCreate() {
+    characterStore.startNew();
+    void router.push({ name: PageName.CREATE });
+}
 
-function onNew() {
-    if (!confirming.value) {
-        confirming.value = true;
-        return;
-    }
-    confirming.value = false;
-    characterStore.reset();
+// Until the sheet has a route (#62), opening a character goes back into the creation flow to edit it.
+function onOpen(id: string) {
+    if (characterStore.select(id)) void router.push({ name: PageName.CREATE });
 }
 </script>
 
@@ -55,5 +59,9 @@ function onNew() {
 h1 {
     font-size: 6.4rem;
     color: var(--primary-alt);
+}
+
+.deck {
+    max-width: 120rem;
 }
 </style>

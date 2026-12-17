@@ -2,7 +2,7 @@ import i18n from '@/i18n/locale';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
 import CardDeck from './CardDeck.vue';
-import type { CharacterSummary } from './CharacterCard.vue';
+import type { CharacterSummary } from '@/utils/character-summary';
 
 // jsdom has no layout: give every card slot a width and the viewport a configurable width.
 const CARD_WIDTH = 240;
@@ -45,7 +45,7 @@ function summaries(count: number): CharacterSummary[] {
 }
 
 async function mountDeck(count: number) {
-    const events = { open: [] as string[], create: 0 };
+    const events = { open: [] as string[], deleted: [] as string[], create: 0 };
     const root = document.createElement('div');
     document.body.appendChild(root);
     const app = createApp({
@@ -53,6 +53,7 @@ async function mountDeck(count: number) {
             h(CardDeck, {
                 summaries: summaries(count),
                 onOpen: (id: string) => events.open.push(id),
+                onDelete: (id: string) => events.deleted.push(id),
                 onCreate: () => events.create++
             })
     });
@@ -90,8 +91,12 @@ describe('CardDeck', () => {
         expect(slots[1].querySelector('.new-card')).not.toBeNull();
         expect(deck.root.querySelector('.pager')).toBeNull();
 
-        slots[0].querySelector('button')?.click();
+        slots[0].querySelector<HTMLButtonElement>('.mt-auto button')?.click();
         expect(deck.events.open).toEqual(['c1']);
+        slots[0].querySelector<HTMLButtonElement>('.trash')?.click();
+        await nextTick();
+        slots[0].querySelectorAll<HTMLButtonElement>('.confirm button')[1].click();
+        expect(deck.events.deleted).toEqual(['c1']);
         deck.unmount();
     });
 
@@ -115,7 +120,7 @@ describe('CardDeck', () => {
         await nextTick();
         expect(deck.first()).toBe('0');
 
-        deck.root.querySelectorAll<HTMLButtonElement>('.character-card button')[4].click();
+        deck.root.querySelectorAll<HTMLButtonElement>('.character-card .mt-auto button')[4].click();
         expect(deck.events.open).toEqual(['c5']);
         deck.unmount();
     });

@@ -1,6 +1,15 @@
 <template>
-    <article class="character-card h-full p-6 flex flex-col items-center gap-3" :aria-label="summary.name">
-        <h5 class="badge">{{ summary.badge }}</h5>
+    <article class="character-card relative h-full p-6 flex flex-col items-center gap-3" :aria-label="summary.name">
+        <button
+            v-if="!confirming"
+            class="trash absolute top-2 right-2 p-2"
+            :title="t('HomeDeck.delete')"
+            :aria-label="t('HomeDeck.delete-named', { name: summary.name })"
+            @click="confirming = true"
+        >
+            <i class="fas fa-trash-alt"></i>
+        </button>
+        <h5 v-if="summary.badge" class="badge">{{ summary.badge }}</h5>
         <div class="emblem my-2 flex items-center justify-center" aria-hidden="true">
             <span>{{ emblem }}</span>
         </div>
@@ -12,39 +21,43 @@
         <ul v-if="summary.chips.length" class="chips flex flex-wrap justify-center gap-2">
             <li v-for="chip in summary.chips" :key="chip" class="chip px-3 py-1">{{ chip }}</li>
         </ul>
-        <div class="w-full mt-auto pt-3">
+        <div v-if="confirming" class="confirm w-full mt-auto pt-3 flex flex-col gap-3" role="group">
+            <p>{{ t('HomeDeck.confirm-delete', { name: summary.name }) }}</p>
+            <div class="flex gap-3">
+                <Button class="flex-1" full-width @click="confirming = false">
+                    <span>{{ t('HomeDeck.cancel') }}</span>
+                </Button>
+                <Button class="flex-1" full-width danger @click="confirmDelete">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>{{ t('HomeDeck.delete') }}</span>
+                </Button>
+            </div>
+        </div>
+        <div v-else class="w-full mt-auto pt-3">
             <Button full-width @click="emit('open', summary.id)">
-                <span>{{ t('HomeDeck.open-sheet') }}</span>
+                <span>{{ t('HomeDeck.open') }}</span>
                 <i class="fas fa-arrow-right"></i>
             </Button>
         </div>
     </article>
 </template>
 
-<script lang="ts">
-/** What a deck card shows about one saved character. The page builds it from the character and its world. */
-export interface CharacterSummary {
-    id: string;
-    /** Path badge, e.g. "II • The Wizard". */
-    badge: string;
-    name: string;
-    /** "heritage • path" line. */
-    subtitle: string;
-    wises: string[];
-    /** Trait chips. */
-    chips: string[];
-    /** Short glyph for the emblem frame; defaults to the name's first letter. */
-    emblem?: string;
-}
-</script>
-
 <script setup lang="ts">
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import type { CharacterSummary } from '@/utils/character-summary';
+import { computed, ref } from 'vue';
 import Button from './Button.vue';
 
 const props = defineProps<{ summary: CharacterSummary }>();
-const emit = defineEmits<{ open: [id: string] }>();
+const emit = defineEmits<{ open: [id: string]; delete: [id: string] }>();
+
+/** Deleting can't be undone, so the trash button first asks. */
+const confirming = ref(false);
+
+function confirmDelete() {
+    confirming.value = false;
+    emit('delete', props.summary.id);
+}
 const { t } = useI18n();
 
 const emblem = computed(() => props.summary.emblem || props.summary.name.trim().charAt(0).toUpperCase() || '?');
@@ -58,6 +71,26 @@ const emblem = computed(() => props.summary.emblem || props.summary.name.trim().
     border-radius: 5px;
     box-shadow: var(--shadow-sm);
     text-align: center;
+}
+
+.trash {
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.4;
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+    }
+
+    i {
+        color: var(--danger);
+    }
+}
+
+.confirm p {
+    font-size: 1.3rem;
 }
 
 .badge {
