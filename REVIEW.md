@@ -255,6 +255,12 @@ Follow-ups left alone:
 - Problem checks re-run in each form; may be slow with big worlds.
 - A talent too broken to pass the schema isn't counted in the core-count check.
 
+### Button and designer polish (#81)
+
+Hub check at 1280x720 (PR #20): primary/danger buttons now show light text on bare slotted text ("Use this world", "Delete", "New Character"); no `mini` left in `client/src`; canvas Edit badge is pen-only with a pointer cursor and an aria-label; block frame border stays 2px on hover (no size jump); remove-step confirm buttons fit at full size. No console errors. Designer tests flaky on a cold first run again (7 timeouts), green on reruns.
+
+- **Guess:** made no layout changes for buttons that grew when `mini` was removed. Check the designer top bar, Manage worlds rows and the confirm modals look balanced.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
