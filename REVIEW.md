@@ -379,6 +379,22 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 - Hub check: the title showed uppercase small ("WORLDS") from the global h3; the user chose sentence case and the worker fixed it.
 - Follow-up: comment in `TheDesignerPage.vue` still says "Discard"; a test title still says "Discard leaves".
 
+### Toggle cards, Ledger style (#93)
+
+- Guess: "long" means any option in the list has `text` (same rule as the old wide variant); a subtitle alone stays short.
+- Guess: a single-pick choice counts as "at the limit" once one is chosen, so the rest dim while you can still click one to switch.
+- Guess: focus ring is a 2px `--primary` outline inset on the cell; subtitle in a chosen cell is `--primary-dark` at 70%.
+- Follow-up: `.toggle-card` now assumes it sits in a ledger `li`; reusing it outside `ChoiceView` needs its own rules.
+- Hub check: no short-option Choice exists in the default world (traits/desires use Plus and minus), so the 4-column variant was only checked by its tests.
+
+### Designer and step bar polish (#96)
+
+- Guess: Save, Mode, Problems and Exit keep their icons; only World Settings and Export JSON lost theirs.
+- Guess: the Delete label is the existing "Remove block" text.
+- Follow-up: path and talent forms share `ItemActions`, so they still have the trash icon in the drawer header.
+- Follow-up: an empty "JSON" label shows above the red Remove block button in the block drawer.
+- Follow-up: both workers saw one flaky first `npm test` run (19 failures, errors from `ManageWorldsModal.test.ts`); reruns, and two Hub runs, all passed. Cause not found.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
