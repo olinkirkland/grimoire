@@ -104,4 +104,16 @@ describe('TheDesignerPage: Paths & Talents', () => {
         await click('[data-add-block="text"]');
         expect(findAll('[data-canvas-block]')).toHaveLength(1);
     });
+    it('shows players a prerequisite’s own message when it has one, else the generated one', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-action="paths-talents"]');
+        const index = testWorld.talents.findIndex((talent) => talent.id === 'arcane-training');
+        await click(`[data-catalog-talent="${index}"]`);
+        const message = () => find('[data-prerequisite] [data-field="message"]') as HTMLInputElement;
+        const hint = () => message().closest('.field')?.querySelector('.field__hint')?.textContent ?? '';
+        expect(hint()).toContain('Not for spellcasters: you already cast spells.');
+        expect(message().placeholder).toBe('Not for characters with spellcaster');
+        await type('[data-prerequisite] [data-field="message"]', '   ');
+        expect(hint()).toContain('Not for characters with spellcaster');
+    });
 });

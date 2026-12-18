@@ -38,8 +38,8 @@
                     optional
                     :placeholder="generated(item)"
                     :hint="
-                        generated(item)
-                            ? t('Designer.Prerequisite.players-see', { message: generated(item) })
+                        seen(item)
+                            ? t('Designer.Prerequisite.players-see', { message: seen(item) })
                             : t('Designer.Prerequisite.no-message')
                     "
                     :value="itemRecord(item).message"
@@ -77,7 +77,7 @@ import TextInput from './fields/TextInput.vue';
 
 // A talent's prerequisites: each rule picks a kind (path, talent or tag), its target from what the draft has
 // (with "Other…" for one not written yet), whether it is turned around, and an optional message. With no message
-// of its own, the hint shows the one players get, made by the player's own generator.
+// of its own, the placeholder shows the one the player's own generator makes; the hint shows what players get.
 const props = defineProps<{ index: number; value: unknown }>();
 const emit = defineEmits<{ update: [rules: unknown[] | undefined] }>();
 const { t } = useI18n();
@@ -110,5 +110,11 @@ function generated(rule: unknown): string {
     if (!parsed.success) return '';
     const names = { path: (id: string) => nameIn('paths', id), talent: (id: string) => nameIn('talents', id) };
     return generatedRuleMessage(parsed.data, names, t);
+}
+
+/** What players see: the rule's own message when it has one, else the generated one. */
+function seen(rule: unknown): string {
+    const own = itemRecord(rule).message;
+    return typeof own === 'string' && own.trim() ? own.trim() : generated(rule);
 }
 </script>
