@@ -441,7 +441,7 @@ PR #39, branch `feat/100-world-format`. Hub review 2026-12-18.
 - Guess: a new path's core talent starts as the world's first core talent; new talents go at the end, not linked to the selected path; new text blocks start with badge "Guide".
 - Follow-up: the Data canvas path preview doesn't show the core talent (it didn't before either).
 - Follow-up: snapshots keep only the path talents the character holds.
-- User test: ribbons, Fighter/Wizard talents, path and text forms approved. Data chips and Add buttons are cramped at 1280: left to #101. User decision: drop the migration (no backwards compatibility on `grimoire-worlds`); sent back to the worker.
+- User test: ribbons, Fighter/Wizard talents, path and text forms approved. Data chips and Add buttons are cramped at 1280: left to #101. User decision: drop the migration (no backwards compatibility on `grimoire-worlds`); migration removed (`migrate-world.ts` gone, `stripBookPages` back at the read sites). Merged 2026-12-18 after #37/#38, 357/357 tests.
 
 ### Add-a-Block skeleton previews (#104)
 
