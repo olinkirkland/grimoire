@@ -13,7 +13,6 @@
         "new": "New Character",
         "previous": "Previous characters",
         "next": "More characters",
-        "page": "Page {page} of {count}",
         "load": "Import Character"
     },
     "Crucible": {

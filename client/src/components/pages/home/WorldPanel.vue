@@ -1,12 +1,10 @@
 <template>
-    <section class="world-panel w-full flex flex-wrap items-center gap-4 py-3 px-5" data-world-panel>
-        <i class="fas fa-globe"></i>
-        <div class="flex flex-col grow">
-            <span class="world-panel__label">{{ t('Worlds.Panel.label') }}</span>
+    <section class="world-panel w-full flex items-center justify-between gap-4 py-3 px-5" data-world-panel>
+        <p class="grow">
+            <span class="world-panel__label">{{ t('Worlds.Panel.label') }}:</span>
             <strong class="world-panel__name" data-world-name>{{ worldStore.world.name }}</strong>
-        </div>
+        </p>
         <Button data-action="manage-worlds" @click="manageOpen = true">
-            <i class="fas fa-book"></i>
             <span>{{ t('Worlds.Panel.manage') }}</span>
         </Button>
         <ManageWorldsModal :open="manageOpen" @close="manageOpen = false" />
@@ -33,14 +31,9 @@ const manageOpen = ref(false);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
     background-color: var(--background);
-
-    > i {
-        color: var(--surface-dark);
-    }
 }
 
 .world-panel__label {
-    font-size: 1.3rem;
     color: var(--surface-dark);
 }
 
