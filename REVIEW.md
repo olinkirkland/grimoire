@@ -277,6 +277,16 @@ Hub check at 1280x720 (PR #22): top bar problems button, drawer close and move/r
 - **Guesses:** icon buttons lost their hover tint (incl. danger-red on remove); the problems button now looks like Export, with only its icon showing problems vs none; the two top rail rows are centred.
 - **Kept:** rail rows (StepRailItem select, TalentPageRailItem), crucible table pick rows, InputGroup clear, JsonTree copy-path, whole-card click targets.
 
+### Clickable row/card component (#84)
+
+PR #23, `feat/84-clickable-row`. New `ui/ListButton.vue` (full-width, left-aligned button row; `state` plus/minus/none, `flat`), used by `designer/BlockPalette.vue` and `ui/PlusMinusList.vue`.
+
+- Checks: 291 tests pass (twice), build and Prettier pass, LF only.
+- Browser at 1280x720: the block palette shows bordered rows with title and description; clicking "Text list" adds the block and opens its form. In Test mode on Personality & Look, traits cycle none → plus → minus: plus is bold with a filled dot, minus is faded and struck through with the ban icon, and the counters update. No app errors in the console.
+- Guess confirmed: the minus strikethrough reaches the label through `:deep` (seen rendered).
+- Guesses to check: ListButton knows the plus/minus states by name (fine while PlusMinusList is its only stateful user); the flat hover uses a transparent border so rows don't shift.
+- Not checked: long-label ellipsis (no long labels in the default world); the hover border colour was too faint to judge in a screenshot.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
