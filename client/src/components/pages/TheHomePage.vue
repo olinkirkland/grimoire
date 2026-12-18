@@ -30,7 +30,7 @@
                 <i class="fas fa-plus-circle"></i>
                 <span>{{ t('HomeDeck.new') }}</span>
             </Button>
-            <Button :title="t('HomeDeck.load-hint')" data-action="load" @click="fileInput?.click()">
+            <Button data-action="load" @click="fileInput?.click()">
                 <i class="fas fa-folder-open"></i>
                 <span>{{ t('HomeDeck.load') }}</span>
             </Button>

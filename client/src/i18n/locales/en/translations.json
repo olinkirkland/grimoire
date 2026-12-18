@@ -14,8 +14,7 @@
         "previous": "Previous characters",
         "next": "More characters",
         "page": "Page {page} of {count}",
-        "load": "Load Character",
-        "load-hint": "Load a character from a .json file"
+        "load": "Import Character"
     },
     "Crucible": {
         "choose": "Choose",
