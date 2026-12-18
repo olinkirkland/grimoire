@@ -39,7 +39,7 @@ function addButton(talent: HTMLElement | undefined): HTMLButtonElement | null | 
 }
 
 function lockButton(talent: HTMLElement | undefined): HTMLButtonElement | null | undefined {
-    return talent?.querySelector<HTMLButtonElement>('.lock-popover button');
+    return talent?.querySelector<HTMLButtonElement>('.popover button');
 }
 
 describe('TalentPickerView', () => {

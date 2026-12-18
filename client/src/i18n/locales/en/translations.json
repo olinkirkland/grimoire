@@ -125,6 +125,7 @@
             "added": "Added",
             "remove": "Remove",
             "show-unavailable": "Show unavailable talents",
+            "unavailable": "Unavailable",
             "why-unavailable": "Why {talent} is unavailable",
             "close": "Close",
             "rule": {
