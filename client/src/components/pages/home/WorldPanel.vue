@@ -1,7 +1,7 @@
 <template>
     <section class="world-panel w-full flex items-center justify-between gap-4 py-3 px-5" data-world-panel>
         <p class="grow">
-            <span class="world-panel__label">{{ t('Worlds.Panel.label') }}:</span>
+            <span class="world-panel__label">{{ t('Worlds.Panel.label') }}:&#32;</span>
             <strong class="world-panel__name" data-world-name>{{ worldStore.world.name }}</strong>
         </p>
         <Button data-action="manage-worlds" @click="manageOpen = true">

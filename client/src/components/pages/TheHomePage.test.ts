@@ -59,7 +59,7 @@ describe('TheHomePage', () => {
         unmount();
     }, 15000);
 
-    it('lists saved characters with New Character and Load Character buttons below', async () => {
+    it('lists saved characters with New Character and Import Character buttons below', async () => {
         localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, unmount } = await mountHome();
         expect(root.querySelector('.character-card h2')?.textContent).toBe('Ilsa');
@@ -68,7 +68,7 @@ describe('TheHomePage', () => {
         const load = root.querySelector<HTMLButtonElement>('[data-action="load"]');
         expect(newButton?.classList.contains('btn--xl')).toBe(false);
         expect(newButton?.parentElement).toBe(load?.parentElement);
-        expect(load?.textContent).toContain('Load Character');
+        expect(load?.textContent).toContain('Import Character');
         expect(load?.querySelector('.fa-folder-open')).not.toBeNull();
         unmount();
     });

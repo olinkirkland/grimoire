@@ -30,7 +30,7 @@ describe('PathCard', () => {
 
     it('renders the name, other names, description and core talent', () => {
         const card = mount(fighter);
-        expect(card.querySelector('h3')?.textContent).toBe('Fighter');
+        expect(card.querySelector('h1')?.textContent).toBe('Fighter');
         expect(card.querySelector('.path-card__also')?.textContent).toBe('Blademaster, Warrior');
         expect(card.querySelector('.path-card__description')?.textContent).toBe('You become one with your weapon.');
         expect(card.querySelector('.path-card__core')?.textContent).toContain('Weapon Mastery');
