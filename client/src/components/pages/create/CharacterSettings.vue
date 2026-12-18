@@ -13,11 +13,6 @@
             <i class="fas fa-trash-alt"></i>
             <span>{{ t('Settings.delete') }}</span>
         </Button>
-        <template #actions>
-            <Button data-action="close-settings" @click="settingsOpen = false">
-                <span>{{ t('Settings.close') }}</span>
-            </Button>
-        </template>
     </Modal>
     <!-- Opens over Settings, so Cancel lands back on the Delete button there. -->
     <Modal :open="confirmOpen" :title="t('Settings.confirm-title')" data-modal="confirm" @close="confirmOpen = false">

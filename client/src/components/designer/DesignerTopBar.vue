@@ -24,7 +24,7 @@
             </ButtonBar>
         </div>
         <div class="flex items-center justify-end gap-3 shrink-0">
-            <Button data-action="show-problems" @click="emit('problems')">
+            <Button data-action="show-problems" :disabled="!problems" @click="emit('problems')">
                 <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
             </Button>

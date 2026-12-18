@@ -40,8 +40,21 @@
             @close="showSettings = false"
         >
             <WorldSettingsForm />
+            <Button danger data-action="delete-world" @click="askDelete">
+                <i class="fas fa-trash-alt"></i>
+                <span>{{ t('Designer.Settings.delete') }}</span>
+            </Button>
+        </Modal>
+        <Modal :open="confirmDelete" :title="t('Worlds.Delete.title')" data-delete-world @close="confirmDelete = false">
+            <p>{{ t('Worlds.Delete.body', { world: designer.loaded?.world.name ?? '' }) }}</p>
+            <p v-if="characterCount">{{ t('Worlds.Delete.characters', { count: characterCount }, characterCount) }}</p>
             <template #actions>
-                <Button data-action="close-settings" @click="showSettings = false">{{ t('Designer.close') }}</Button>
+                <Button data-action="cancel-delete-world" @click="confirmDelete = false">{{
+                    t('Worlds.Delete.cancel')
+                }}</Button>
+                <Button danger data-action="confirm-delete-world" @click="onDeleteWorld">{{
+                    t('Worlds.Delete.confirm')
+                }}</Button>
             </template>
         </Modal>
         <ProblemsModal :open="showProblems" :problems="designer.loaded?.errors ?? []" @close="showProblems = false" />
@@ -55,9 +68,6 @@
         </Modal>
         <Modal :open="saveFailed" :title="t('Designer.SaveFailed.title')" data-save-failed @close="saveFailed = false">
             <p>{{ t('Designer.SaveFailed.body') }}</p>
-            <template #actions>
-                <Button data-action="close-save-failed" @click="saveFailed = false">{{ t('Designer.close') }}</Button>
-            </template>
         </Modal>
     </main>
 </template>
@@ -73,8 +83,10 @@ import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
 import { useDesignerStore, type DesignerOpenResult } from '@/store/designer-store';
+import { useCharacterStore } from '@/store/character-store';
+import { useWorldStore } from '@/store/world-store';
 import { downloadJson } from '@/utils/file-util';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
     onBeforeRouteLeave,
@@ -92,10 +104,17 @@ const route = useRoute();
 const router = useRouter();
 const designer = useDesignerStore();
 
+const worldStore = useWorldStore();
+const characterStore = useCharacterStore();
+
 const status = ref<DesignerOpenResult>('missing');
 const showProblems = ref(false);
 const showSettings = ref(false);
 const saveFailed = ref(false);
+const confirmDelete = ref(false);
+const characterCount = computed(
+    () => characterStore.characters.filter((character) => character.worldId === designer.worldId).length
+);
 /** Where the player wanted to go when unsaved changes stopped them. */
 const pendingLeave = ref<RouteLocationRaw | null>(null);
 /** Set once the player chose to leave, so the guard lets the navigation through. */
@@ -107,6 +126,7 @@ watch(
         status.value = typeof id === 'string' ? designer.open(id) : 'missing';
         showProblems.value = false;
         showSettings.value = false;
+        confirmDelete.value = false;
     },
     { immediate: true }
 );
@@ -118,6 +138,24 @@ function onSave() {
 function onExport() {
     if (!designer.draft) return;
     downloadJson(`${designer.worldId ?? 'world'}.json`, designer.draft);
+}
+
+/** World Settings hand over to the confirmation, so Cancel doesn't land back on the form. */
+function askDelete() {
+    showSettings.value = false;
+    confirmDelete.value = true;
+}
+
+/** Deletes the world being edited (unsaved changes go with it) and goes Home. */
+function onDeleteWorld() {
+    const id = designer.worldId;
+    confirmDelete.value = false;
+    if (!id) return;
+    leaving = true;
+    worldStore.remove(id);
+    void router.push({ name: PageName.HOME }).finally(() => {
+        leaving = false;
+    });
 }
 
 function onExit() {

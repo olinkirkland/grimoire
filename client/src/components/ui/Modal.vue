@@ -9,7 +9,7 @@
             >
                 <div
                     ref="dialog"
-                    class="modal relative flex flex-col gap-8 p-8 w-full"
+                    class="modal relative flex flex-col w-full"
                     role="dialog"
                     aria-modal="true"
                     :aria-labelledby="titleId"
@@ -18,24 +18,24 @@
                     @keydown.esc.stop.prevent="emit('close')"
                     @keydown.tab="trapTab"
                 >
-                    <header class="modal__tab absolute">
+                    <header class="modal__header flex items-center justify-between gap-3 p-5">
                         <h3 :id="titleId" class="modal__title">{{ title }}</h3>
+                        <button
+                            type="button"
+                            class="modal__close flex items-center justify-center shrink-0"
+                            data-modal-close
+                            :aria-label="t('Modal.close')"
+                            @click="emit('close')"
+                        >
+                            <i class="fas fa-times"></i>
+                        </button>
                     </header>
-                    <div class="modal__body flex flex-col gap-3">
+                    <div class="modal__body flex flex-col gap-3 p-5">
                         <slot></slot>
                     </div>
-                    <div v-if="$slots.actions" class="modal__actions flex flex-wrap justify-end gap-5">
+                    <div v-if="$slots.actions" class="modal__actions flex flex-wrap justify-end gap-5 m-3 p-3">
                         <slot name="actions"></slot>
                     </div>
-                    <!-- Last in the DOM so the first control (not Close) takes focus; it is placed in the corner. -->
-                    <button
-                        type="button"
-                        class="modal__close absolute flex items-center justify-center"
-                        :aria-label="t('Modal.close')"
-                        @click="emit('close')"
-                    >
-                        <i class="fas fa-times"></i>
-                    </button>
                 </div>
             </div>
         </Transition>
@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-// A small dialog: a title on a tab, a body and a tray of actions. The parent owns `open`; Escape, a click on the backdrop
+// A small dialog: a header (title, with the X close button at the far right), a body and a tray of actions. The parent owns `open`; Escape, a click on the backdrop
 // and the parent's own buttons ask it to close. Focus moves in when it opens and goes back when it closes.
 // Escape and Tab also work when focus was lost (the focused button was removed): focus is put back in the dialog.
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
@@ -68,6 +68,12 @@ const FOCUSABLE =
 
 function focusables(): HTMLElement[] {
     return dialog.value ? Array.from(dialog.value.querySelectorAll<HTMLElement>(FOCUSABLE)) : [];
+}
+
+/** The first control that is not the X, so the dialog's own content takes focus first; the X when it is all there is. */
+function firstControl(): HTMLElement | undefined {
+    const items = focusables();
+    return items.find((item) => !item.hasAttribute('data-modal-close')) ?? items[0];
 }
 
 /** Keeps Tab inside the dialog: past the last control it wraps to the first, and back. */
@@ -99,7 +105,7 @@ function isTop(): boolean {
 function recoverFocus() {
     const active = document.activeElement;
     if (!dialog.value || !isTop() || (active && active !== document.body && active.isConnected)) return;
-    (focusables()[0] ?? dialog.value).focus();
+    (firstControl() ?? dialog.value).focus();
 }
 
 /** Keys that reach the document because nothing inside the dialog has focus. */
@@ -147,7 +153,7 @@ watch(
             await nextTick();
             if (!props.open) return;
             attach();
-            (focusables()[0] ?? dialog.value)?.focus();
+            (firstControl() ?? dialog.value)?.focus();
         } else {
             detach();
             restoreFocus();
@@ -205,14 +211,11 @@ onBeforeUnmount(() => {
     background-color: rgba(0, 0, 0, 0.4);
 }
 
-// The title is a tab rising from the dialog's top-left edge; the dialog's top-left corner is square under it.
 .modal {
     max-width: 44rem;
-    margin-top: 3.6rem; // room for the tab
     background-color: var(--background);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
-    border-top-left-radius: 0;
     box-shadow: var(--shadow-lg);
 
     &:focus {
@@ -220,15 +223,8 @@ onBeforeUnmount(() => {
     }
 }
 
-.modal__tab {
-    left: -1px;
-    bottom: 100%;
-    max-width: calc(100% - 4rem);
-    padding: 0.9rem 2rem 0.8rem;
-    background-color: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-bottom: 0;
-    border-radius: var(--radius) var(--radius) 0 0;
+.modal__header {
+    border-bottom: 1px solid var(--surface-border);
 }
 
 .modal__title {
@@ -238,7 +234,7 @@ onBeforeUnmount(() => {
     font-size: 1.6rem;
     text-transform: none; // sentence case, not the global uppercase h3
     letter-spacing: normal;
-    color: var(--primary-dark);
+    color: var(--ink);
     overflow-wrap: anywhere;
 
     :deep(i) {
@@ -247,8 +243,6 @@ onBeforeUnmount(() => {
 }
 
 .modal__close {
-    top: 0.6rem;
-    right: 0.6rem;
     width: 3.2rem;
     height: 3.2rem;
     background: transparent;
@@ -262,14 +256,8 @@ onBeforeUnmount(() => {
     }
 }
 
-.modal__body {
-    padding-right: 2.4rem; // clear of the close button
-}
-
 // A recessed tray, pulled out toward the dialog's edges.
 .modal__actions {
-    margin: 0 -0.8rem -0.8rem;
-    padding: 1.2rem 1.2rem 1.4rem;
     background-color: var(--surface);
     border-radius: var(--radius);
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);

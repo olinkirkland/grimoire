@@ -79,6 +79,10 @@ describe('TalentPickerView', () => {
 
         const toggle = root.querySelector<HTMLInputElement>('input[type="checkbox"]');
         expect(toggle?.checked).toBe(true);
+        // The label counts the unavailable talents, shown or not.
+        const locked = root.querySelectorAll('.talent-card--unavailable').length;
+        expect(locked).toBeGreaterThan(0);
+        expect(toggle?.closest('label')?.textContent?.trim()).toBe(`Show unavailable talents (${locked})`);
         toggle?.click();
         await nextTick();
         expect(card('Mastered Theorem')).toBeUndefined();

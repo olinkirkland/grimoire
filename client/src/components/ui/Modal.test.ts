@@ -93,12 +93,14 @@ describe('Modal', () => {
         await modal.unmount();
     });
 
-    it('has a Close button in the corner that asks to close', async () => {
+    it('has a Close button at the far right of a bordered header, with the title inside it, that asks to close', async () => {
         const modal = await mountModal();
         modal.openIt();
         await nextTick();
         const close = document.querySelector<HTMLButtonElement>('.modal__close');
         expect(close?.getAttribute('aria-label')).toBe('Close');
+        const header = close?.closest('header');
+        expect(header?.querySelector('h3')?.textContent).toBe('Settings');
         close?.click();
         expect(modal.closes.count).toBe(1);
         modal.unmount();
@@ -132,13 +134,13 @@ describe('Modal', () => {
     it('keeps Tab inside the dialog', async () => {
         const modal = await mountModal();
         await modal.openIt();
-        const last = document.querySelector<HTMLElement>('.modal__close');
+        // The X is first in the dialog, so Tab from the last control wraps to it, and Shift+Tab goes back.
+        const close = document.querySelector<HTMLElement>('.modal__close');
+        const last = document.querySelector<HTMLElement>('#last');
         last?.focus();
         last?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
-        expect(document.activeElement?.id).toBe('first');
-        document.activeElement?.dispatchEvent(
-            new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })
-        );
+        expect(document.activeElement).toBe(close);
+        close?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }));
         expect(document.activeElement).toBe(last);
         await modal.unmount();
     });

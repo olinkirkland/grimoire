@@ -22,21 +22,19 @@ describe('world library store', () => {
 
     it('always has the default world, active and read-only, and never stores it', () => {
         const store = useWorldStore();
-        expect(store.entries).toEqual([
-            { id: DEFAULT_WORLD_ID, name: 'Grimwild (Default)', readOnly: true, problems: 0 }
-        ]);
+        expect(store.entries).toEqual([{ id: DEFAULT_WORLD_ID, name: 'Grimwild', readOnly: true, problems: 0 }]);
         expect(store.world.id).toBe(DEFAULT_WORLD_ID);
         expect(store.isValid).toBe(true);
         expect(store.saveWorld(DEFAULT_WORLD_ID, { ...testWorld, name: 'Changed' })).toBe(false);
         expect(store.remove(DEFAULT_WORLD_ID)).toBe(false);
-        expect(store.world.name).toBe('Grimwild (Default)');
+        expect(store.world.name).toBe('Grimwild');
         expect(localStorage.getItem(WORLDS_KEY)).toBeNull();
     });
 
     it('makes a new, empty world that can be active and shows an empty flow', () => {
         const store = useWorldStore();
         const id = store.create();
-        expect(store.entries.map((entry) => entry.name)).toEqual(['Grimwild (Default)', 'Untitled World']);
+        expect(store.entries.map((entry) => entry.name)).toEqual(['Grimwild', 'Untitled World']);
         expect(store.setActive(id)).toBe(true);
         expect(store.world).toMatchObject({ id, name: 'Untitled World', steps: [{ id: 'step-1', blocks: [] }] });
         expect(stored()).toHaveLength(1);
@@ -49,7 +47,7 @@ describe('world library store', () => {
         expect(id).not.toBeNull();
         expect(id).not.toBe(DEFAULT_WORLD_ID);
         const copy = store.worldById(id ?? '');
-        expect(copy?.name).toBe('Grimwild (Default) (copy)');
+        expect(copy?.name).toBe('Grimwild (copy)');
         expect(copy?.steps).toEqual(store.worldById(DEFAULT_WORLD_ID)?.steps);
         expect(store.entries.find((entry) => entry.id === id)?.readOnly).toBe(false);
         expect(store.duplicate('nope')).toBeNull();

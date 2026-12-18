@@ -21,7 +21,7 @@ async function mount(props: Record<string, unknown> = {}) {
     app = createApp({
         components: { Popover },
         setup: () => ({ props }),
-        template: `<Popover label="Why" close-label="Close" v-bind="props">
+        template: `<Popover label="Why" v-bind="props">
             <template #anchor="{ attrs }"><button class="anchor" v-bind="attrs">?</button></template>
             <section><p>Reason</p></section>
         </Popover><button class="outside">out</button>`
@@ -102,7 +102,9 @@ describe('Popover', () => {
         await nextTick();
         const dialog = document.querySelector('.modal');
         expect(dialog?.textContent).toContain('Reason');
-        expect(dialog?.textContent).toContain('Close');
+        // No footer button: the dialog's X closes it.
+        expect(dialog?.querySelector('.modal__actions')).toBeNull();
+        expect(dialog?.querySelector('.modal__close')).not.toBeNull();
         expect(root.querySelector('.popover__panel:not(.popover__panel--modal)')).toBeNull();
     });
 });

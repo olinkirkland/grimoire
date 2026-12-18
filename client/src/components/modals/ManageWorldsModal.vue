@@ -1,11 +1,12 @@
 <template>
     <Modal
-        :open="open && !deleting"
+        :open="open"
         :title="t('Worlds.Manage.title')"
         class="manage-worlds"
         data-manage-worlds
         @close="emit('close')"
     >
+        <p class="manage-worlds__intro">{{ t('Worlds.Manage.intro') }}</p>
         <div class="flex flex-wrap gap-3">
             <Button data-action="new-world" @click="onCreate">
                 <i class="fas fa-plus-circle"></i>
@@ -32,50 +33,27 @@
                 :data-world-row="entry.id"
             >
                 <div class="flex flex-col grow">
-                    <strong>{{ entry.name }}</strong>
+                    <span class="manage-worlds__name" data-row-name>{{ entry.name }}</span>
                     <span v-if="meta(entry)" class="manage-worlds__meta">{{ meta(entry) }}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                     <Button
-                        v-if="entry.id !== worldStore.world.id"
-                        primary
+                        :primary="entry.id !== worldStore.world.id"
+                        :disabled="entry.id === worldStore.world.id"
                         data-action="use-world"
                         @click="onUse(entry.id)"
                     >
-                        {{ t('Worlds.Manage.use') }}
+                        {{ entry.id === worldStore.world.id ? t('Worlds.Manage.current') : t('Worlds.Manage.use') }}
                     </Button>
                     <Button data-action="duplicate-world" @click="worldStore.duplicate(entry.id)">
                         {{ t('Worlds.Manage.duplicate') }}
                     </Button>
-                    <template v-if="!entry.readOnly">
-                        <Button data-action="edit-world" @click="onEdit(entry.id)">{{
-                            t('Worlds.Manage.edit')
-                        }}</Button>
-                        <Button danger data-action="delete-world" @click="deleting = entry">{{
-                            t('Worlds.Manage.delete')
-                        }}</Button>
-                    </template>
+                    <Button v-if="!entry.readOnly" data-action="edit-world" @click="onEdit(entry.id)">{{
+                        t('Worlds.Manage.edit')
+                    }}</Button>
                 </div>
             </li>
         </ul>
-        <template #actions>
-            <Button data-action="close-worlds" @click="emit('close')">{{ t('Worlds.Manage.close') }}</Button>
-        </template>
-    </Modal>
-    <Modal
-        :open="open && deleting !== null"
-        :title="t('Worlds.Delete.title')"
-        data-delete-world
-        @close="deleting = null"
-    >
-        <p>{{ t('Worlds.Delete.body', { world: deleting?.name ?? '' }) }}</p>
-        <p v-if="deletingCount">{{ t('Worlds.Delete.characters', { count: deletingCount }, deletingCount) }}</p>
-        <template #actions>
-            <Button data-action="cancel-delete-world" @click="deleting = null">{{ t('Worlds.Delete.cancel') }}</Button>
-            <Button danger data-action="confirm-delete-world" @click="onDelete">{{
-                t('Worlds.Delete.confirm')
-            }}</Button>
-        </template>
     </Modal>
     <input
         ref="fileInput"
@@ -88,15 +66,14 @@
 </template>
 
 <script setup lang="ts">
-// The world library: every world, the active one marked, and what can be done with each.
+// The world library: every world, the current one marked, and what can be done with each (a world is deleted in its designer).
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { PageName } from '@/router';
-import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore, type LibraryEntry } from '@/store/world-store';
 import { readFileText } from '@/utils/file-util';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
@@ -106,19 +83,13 @@ const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
 const router = useRouter();
 const worldStore = useWorldStore();
-const characterStore = useCharacterStore();
 
-const deleting = ref<LibraryEntry | null>(null);
-const deletingCount = computed(
-    () => characterStore.characters.filter((character) => character.worldId === deleting.value?.id).length
-);
 const fileInput = ref<HTMLInputElement | null>(null);
 const importError = ref<string | null>(null);
 
-/** "Active · Read-only · 3 problems", whichever apply. */
+/** "Read-only · 3 problems", whichever apply. */
 function meta(entry: LibraryEntry): string {
     const parts: string[] = [];
-    if (entry.id === worldStore.world.id) parts.push(t('Worlds.Manage.active'));
     if (entry.readOnly) parts.push(t('Worlds.Manage.read-only'));
     if (entry.problems) parts.push(t('Worlds.Manage.problems', { count: entry.problems }, entry.problems));
     return parts.join(' · ');
@@ -135,11 +106,6 @@ function onUse(id: string) {
 function onEdit(id: string) {
     emit('close');
     void router.push({ name: PageName.DESIGNER, params: { worldId: id } });
-}
-
-function onDelete() {
-    if (deleting.value) worldStore.remove(deleting.value.id);
-    deleting.value = null;
 }
 
 async function onImportFile(event: Event) {
@@ -168,6 +134,20 @@ async function onImportFile(event: Event) {
 </script>
 
 <style scoped lang="scss">
+// The dialog is teleported, so its width is set from outside the scope.
+:global(.modal.manage-worlds[role='dialog']) {
+    max-width: 64rem;
+}
+
+.manage-worlds__intro {
+    font-size: 1.4rem;
+    color: var(--surface-dark);
+}
+
+.manage-worlds__row--active .manage-worlds__name {
+    color: var(--primary-dark);
+}
+
 .manage-worlds__list {
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
