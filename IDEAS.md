@@ -2,7 +2,7 @@
 
 Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`). Older and longer-term ideas are in `archived-ideas/`.
 
-- Themes (Hub is making a design page first: four theme palettes + fonts and Theme Card designs):
+- Themes (design page `design/variations/themes.html` exists; user picked **Theme Card #1 Specimen** on 2026-12-18; palettes/fonts not yet confirmed — ask before tasking):
     - World Settings > Default Theme:
         - Let users choose one of these themes: Grimwild Light, Grimwild Dark, High Fantasy, Woodland
         - Each theme has different COLORS and TYPOGRAPHY.
