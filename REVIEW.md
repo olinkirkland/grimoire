@@ -450,6 +450,24 @@ PR #40, branch `feat/104-block-skeletons`. User approved at 1280x720; merged 202
 - Guess: previews are 9rem wide, left of the text, dashed border, no animation. Chips darker grey; stats shows rows of 4 dots; tracker 5 boxes.
 - Guess: a block type the registry doesn't list gets an empty box. Tests iterate the registry, so a new block type (e.g. #105's `frame`) needs a sketch.
 
+### Designer Data mode polish (#101)
+
+PR #41 (`feat/101-data-mode`). Hub check: 376/376 tests, build and Prettier pass, LF only, no forbidden Tailwind.
+
+Worker guesses / changes beyond the brief:
+- The Id field in the path and talent forms is now read-only text ("Id: …"), since ids are fixed after creation.
+- Move up/down buttons for paths and talents are gone (the list always sorts by name).
+- New Data offers path, talent or table; a core talent is made by ticking "core" on a talent, which moves it to Core and keeps it selected.
+- An empty Data category or empty Steps list shows an add button in place of the list; in Data the properties panel is then hidden.
+- Renaming a table edits its label; the id stays.
+- Category chips are a 2x2 grid, with New Data on its own row above.
+- The selected category now lives in the store (`dataFilter` / `setDataFilter`). `freshId`, `freshStepId` and the `NEW_*` name constants are gone.
+- Ids: `utils/slug-id.ts` (`newId`): slug (max 32 chars, accents dropped, `item` if empty) + 4 random chars, collision-safe.
+
+Follow-ups:
+- Talent pages can no longer be opened from Data (canvas gone); maybe an "open page" link in `TalentForm`.
+- Unused i18n keys remain (e.g. `Designer.Path.id`).
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
