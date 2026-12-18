@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Modal variations</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Piazzolla:wght@700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+        <style>
+            /* Tokens: same values as design/design-system/design-system.md */
+            :root {
+                --body: 'Arvo', serif;
+                --title: 'Piazzolla', serif;
+                --primary-light: #dde0d2;
+                --primary: #717854;
+                --primary-dark: #5c614b;
+                --secondary-light: #e6ddd0;
+                --secondary: #7d643f;
+                --secondary-dark: #5e4b2e;
+                --ink: #3a3228;
+                --background: #edeae3;
+                --surface: #ded9cf;
+                --surface-border: #c4bfb2;
+                --surface-dark: #a5998d;
+                --danger: #7a2727;
+                --danger-dark: #4b1313;
+                --text: #000000;
+                --overlay: rgba(0, 0, 0, 0.05);
+                --shadow-sm: rgba(0, 0, 0, 0.1) 0px 1px 3px;
+                --shadow-lg: rgba(0, 0, 0, 0.4) 0px 10px 15px;
+                --radius: 5px;
+            }
+            *,
+            ::before,
+            ::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                list-style: none;
+            }
+            html {
+                font-size: 62.5%;
+            }
+            body {
+                font-family: var(--body);
+                font-size: 1.6rem;
+                color: var(--text);
+                background: var(--surface);
+            }
+            p {
+                line-height: 1.4;
+            }
+            i.fas {
+                font-size: 1.2rem;
+            }
+            .doc {
+                max-width: 110rem;
+                margin: 0 auto;
+                padding: 4rem 1.6rem 8rem;
+                display: flex;
+                flex-direction: column;
+                gap: 4rem;
+            }
+            .doc h1 {
+                font-family: var(--title);
+                font-size: 2.5rem;
+                color: var(--secondary-dark);
+            }
+            .intro,
+            .notes {
+                font-size: 1.4rem;
+                max-width: 72rem;
+            }
+            .intro {
+                margin-top: 1rem;
+            }
+            .notes {
+                color: var(--primary-dark);
+            }
+            .variation {
+                display: flex;
+                flex-direction: column;
+                gap: 1.6rem;
+            }
+            .variation > h2 {
+                font-size: 1.2rem;
+                font-weight: bold;
+                letter-spacing: 0.2rem;
+                text-transform: uppercase;
+                color: var(--primary-dark);
+                border-bottom: 1px dashed var(--surface-border);
+                padding-bottom: 0.6rem;
+            }
+            /* The backdrop, as in the app */
+            .stage {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: start;
+                padding: 4rem 3rem;
+                border-radius: var(--radius);
+                background: rgba(0, 0, 0, 0.4);
+            }
+
+            /* Buttons: same as the design system */
+            .btn {
+                position: relative;
+                background: transparent;
+                cursor: pointer;
+                font: inherit;
+            }
+            .btn__shadow {
+                position: absolute;
+                inset: 0;
+                border-radius: var(--radius);
+                background-color: var(--surface-border);
+            }
+            .btn__content {
+                position: relative;
+                top: -0.25rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0 1.25rem;
+                height: 3.2rem;
+                border-radius: var(--radius);
+                background-color: var(--background);
+                border: 1px solid var(--surface-border);
+                transition: all 0.1s ease-in-out;
+                white-space: nowrap;
+            }
+            .btn:active .btn__content {
+                top: 0;
+                filter: brightness(0.95);
+                transition: none;
+            }
+            .btn--primary .btn__content {
+                background-color: var(--primary);
+                border-color: var(--primary-dark);
+                color: var(--background);
+            }
+            .btn--primary .btn__shadow {
+                background-color: var(--primary-dark);
+            }
+            .btn--danger .btn__content {
+                background-color: var(--danger);
+                border-color: var(--danger-dark);
+                color: var(--background);
+            }
+            .btn--danger .btn__shadow {
+                background-color: var(--danger-dark);
+            }
+            .close {
+                background: transparent;
+                cursor: pointer;
+                width: 3.2rem;
+                height: 3.2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--surface-dark);
+                border-radius: var(--radius);
+            }
+            .close:hover {
+                color: var(--primary-dark);
+                background: var(--overlay);
+            }
+
+            /* Shared dialog content */
+            .modal {
+                position: relative;
+                width: 100%;
+                max-width: 44rem;
+                border-radius: var(--radius);
+                box-shadow: var(--shadow-lg);
+            }
+            .modal h3 {
+                font-size: 1.6rem;
+                color: var(--primary-dark);
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+            }
+            .modal h3 i {
+                color: var(--surface-dark);
+            }
+            .m-body {
+                display: flex;
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .m-foot {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 1.2rem;
+            }
+            .field {
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+                font-size: 1.4rem;
+            }
+            .field span {
+                font-weight: bold;
+                color: var(--primary-dark);
+            }
+            .field input,
+            .field textarea {
+                font: inherit;
+                font-size: 1.4rem;
+                padding: 0.6rem 0.8rem;
+                border: 1px solid var(--surface-border);
+                border-radius: var(--radius);
+                background: var(--background);
+                resize: none;
+            }
+
+            /* 1 · Bands */
+            .m1 {
+                background: var(--background);
+                border: 1px solid var(--surface-border);
+                overflow: hidden;
+            }
+            .m1 .m-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.8rem 0.8rem 0.8rem 2rem;
+                background: var(--surface);
+                border-bottom: 1px solid var(--surface-border);
+            }
+            .m1 .m-body {
+                padding: 2rem;
+            }
+            .m1 .m-foot {
+                padding: 1.4rem 2rem 1.6rem;
+                background: var(--surface);
+                border-top: 1px solid var(--surface-border);
+            }
+
+            /* 2 · Tab */
+            .m2 {
+                margin-top: 3.6rem;
+                background: var(--background);
+                border: 1px solid var(--surface-border);
+                border-top-left-radius: 0;
+                padding: 2rem;
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .m2 .m-head {
+                position: absolute;
+                left: -1px;
+                bottom: 100%;
+                padding: 0.9rem 2rem 0.8rem;
+                background: var(--surface);
+                border: 1px solid var(--surface-border);
+                border-bottom: 0;
+                border-radius: var(--radius) var(--radius) 0 0;
+            }
+            .m2 > .close {
+                position: absolute;
+                top: 0.6rem;
+                right: 0.6rem;
+            }
+            .m2 .m-body {
+                padding-right: 2.4rem;
+            }
+            .m2 .m-foot {
+                margin: 0 -0.8rem -0.8rem;
+                padding: 1.2rem 1.2rem 1.4rem;
+                background: var(--surface);
+                border-radius: var(--radius);
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+            }
+
+            /* 3 · Side header */
+            .m3 {
+                display: flex;
+                background: var(--background);
+                border: 1px solid var(--surface-border);
+                overflow: hidden;
+            }
+            .m3 .m-side {
+                width: 5.6rem;
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1.6rem 0 1.2rem;
+                background: var(--surface);
+                border-right: 1px solid var(--surface-border);
+            }
+            .m3 .m-side > i {
+                font-size: 2rem;
+                color: var(--primary-dark);
+            }
+            .m3 .m-side .close {
+                order: 2;
+            }
+            .m3 .m-main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+            }
+            .m3 .m-body {
+                padding: 2rem;
+            }
+            .m3 .m-body h3 {
+                font-size: 2rem;
+            }
+            .m3 .m-foot {
+                margin-top: auto;
+                padding: 1.4rem 2rem 1.6rem;
+                background: var(--surface);
+                border-top: 1px solid var(--surface-border);
+            }
+
+            /* 4 · Sheet on a board */
+            .m4 {
+                background: var(--surface);
+                border: 1px solid var(--surface-border);
+                padding: 0.6rem;
+            }
+            .m4 .m-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.4rem 0.2rem 0.8rem 1.4rem;
+            }
+            .m4 .m-body {
+                padding: 2rem;
+                background: var(--background);
+                border: 1px solid var(--surface-border);
+                border-radius: 3px;
+                box-shadow: var(--shadow-sm);
+            }
+            .m4 .m-foot {
+                padding: 1.2rem 0.8rem 0.6rem;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="doc">
+            <header>
+                <h1>Modals: four variations</h1>
+                <p class="intro">
+                    Every variation gives the dialog a header slightly darker than its body and a matching footer for
+                    the action buttons. Each shows two real dialogs from the app: the designer's leave prompt (with
+                    "Discard" renamed to "Exit without saving") and World Settings. Colors, fonts, buttons, borders,
+                    radius and shadows come from the design system.
+                </p>
+            </header>
+
+            <section class="variation">
+                <h2>1 · Bands</h2>
+                <p class="notes">
+                    A full-width header band and a matching footer band in the surface color, each set off from the
+                    light body by a 1px rule. The close button sits in the header; actions sit right in the footer. The
+                    closest to today, made structured.
+                </p>
+                <div class="stage">
+                    <div class="modal m1">
+                        <header class="m-head">
+                            <h3><i class="fas fa-save"></i>Save your changes?</h3>
+                            <button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        </header>
+                        <div class="m-body"><p>This world has unsaved changes.</p></div>
+                        <footer class="m-foot">
+                            <button class="btn">
+                                <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                            ><button class="btn btn--danger">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content">Exit without saving</span></button
+                            ><button class="btn btn--primary">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content"><i class="fas fa-save"></i>Save</span>
+                            </button>
+                        </footer>
+                    </div>
+                    <div class="modal m1">
+                        <header class="m-head">
+                            <h3><i class="fas fa-cog"></i>World Settings</h3>
+                            <button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        </header>
+                        <div class="m-body">
+                            <label class="field"><span>Name</span><input value="Grimwild (Default copy)" /></label
+                            ><label class="field"
+                                ><span>Description</span
+                                ><textarea rows="3">
+The default world: the Fighter and Wizard paths, with their talents and tables.</textarea>
+                            </label>
+                        </div>
+                        <footer class="m-foot">
+                            <button class="btn">
+                                <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                            ><button class="btn btn--primary">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content"><i class="fas fa-check"></i>Save</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+            <section class="variation">
+                <h2>2 · Tab</h2>
+                <p class="notes">
+                    The title sits on a darker tab that rises from the top-left edge, like a folder tab, so the header
+                    is a shape, not a strip. Actions rest on a recessed tray at the bottom: an inset darker panel with
+                    rounded corners.
+                </p>
+                <div class="stage">
+                    <div class="modal m2">
+                        <header class="m-head">
+                            <h3><i class="fas fa-save"></i>Save your changes?</h3>
+                        </header>
+                        <button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        <div class="m-body"><p>This world has unsaved changes.</p></div>
+                        <footer class="m-foot">
+                            <button class="btn">
+                                <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                            ><button class="btn btn--danger">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content">Exit without saving</span></button
+                            ><button class="btn btn--primary">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content"><i class="fas fa-save"></i>Save</span>
+                            </button>
+                        </footer>
+                    </div>
+                    <div class="modal m2">
+                        <header class="m-head">
+                            <h3><i class="fas fa-cog"></i>World Settings</h3>
+                        </header>
+                        <button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        <div class="m-body">
+                            <label class="field"><span>Name</span><input value="Grimwild (Default copy)" /></label
+                            ><label class="field"
+                                ><span>Description</span
+                                ><textarea rows="3">
+The default world: the Fighter and Wizard paths, with their talents and tables.</textarea>
+                            </label>
+                        </div>
+                        <footer class="m-foot">
+                            <button class="btn">
+                                <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                            ><button class="btn btn--primary">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content"><i class="fas fa-check"></i>Save</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+            <section class="variation">
+                <h2>3 · Side header</h2>
+                <p class="notes">
+                    The header becomes a narrow darker column on the left, holding the icon and the close button, with
+                    the title at the top of the body. The footer is a darker band under the body only. A sideways layout
+                    for short dialogs.
+                </p>
+                <div class="stage">
+                    <div class="modal m3">
+                        <aside class="m-side">
+                            <i class="fas fa-save"></i
+                            ><button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        </aside>
+                        <div class="m-main">
+                            <div class="m-body">
+                                <h3>Save your changes?</h3>
+                                <p>This world has unsaved changes.</p>
+                            </div>
+                            <footer class="m-foot">
+                                <button class="btn">
+                                    <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                                ><button class="btn btn--danger">
+                                    <span class="btn__shadow"></span
+                                    ><span class="btn__content">Exit without saving</span></button
+                                ><button class="btn btn--primary">
+                                    <span class="btn__shadow"></span
+                                    ><span class="btn__content"><i class="fas fa-save"></i>Save</span>
+                                </button>
+                            </footer>
+                        </div>
+                    </div>
+                    <div class="modal m3">
+                        <aside class="m-side">
+                            <i class="fas fa-cog"></i
+                            ><button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        </aside>
+                        <div class="m-main">
+                            <div class="m-body">
+                                <h3>World Settings</h3>
+                                <label class="field"><span>Name</span><input value="Grimwild (Default copy)" /></label
+                                ><label class="field"
+                                    ><span>Description</span
+                                    ><textarea rows="3">
+The default world: the Fighter and Wizard paths, with their talents and tables.</textarea>
+                                </label>
+                            </div>
+                            <footer class="m-foot">
+                                <button class="btn">
+                                    <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                                ><button class="btn btn--primary">
+                                    <span class="btn__shadow"></span
+                                    ><span class="btn__content"><i class="fas fa-check"></i>Save</span>
+                                </button>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="variation">
+                <h2>4 · Sheet on a board</h2>
+                <p class="notes">
+                    The whole dialog is the darker surface; the body is a lighter sheet set into it with its own border.
+                    Header and footer are simply the board showing above and below the sheet, so they never need rules.
+                </p>
+                <div class="stage">
+                    <div class="modal m4">
+                        <header class="m-head">
+                            <h3><i class="fas fa-save"></i>Save your changes?</h3>
+                            <button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        </header>
+                        <div class="m-body"><p>This world has unsaved changes.</p></div>
+                        <footer class="m-foot">
+                            <button class="btn">
+                                <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                            ><button class="btn btn--danger">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content">Exit without saving</span></button
+                            ><button class="btn btn--primary">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content"><i class="fas fa-save"></i>Save</span>
+                            </button>
+                        </footer>
+                    </div>
+                    <div class="modal m4">
+                        <header class="m-head">
+                            <h3><i class="fas fa-cog"></i>World Settings</h3>
+                            <button class="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                        </header>
+                        <div class="m-body">
+                            <label class="field"><span>Name</span><input value="Grimwild (Default copy)" /></label
+                            ><label class="field"
+                                ><span>Description</span
+                                ><textarea rows="3">
+The default world: the Fighter and Wizard paths, with their talents and tables.</textarea>
+                            </label>
+                        </div>
+                        <footer class="m-foot">
+                            <button class="btn">
+                                <span class="btn__shadow"></span><span class="btn__content">Cancel</span></button
+                            ><button class="btn btn--primary">
+                                <span class="btn__shadow"></span
+                                ><span class="btn__content"><i class="fas fa-check"></i>Save</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
