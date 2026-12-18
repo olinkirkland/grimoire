@@ -19,6 +19,7 @@ import JsonInspector from '@/components/JsonInspector.vue';
 @use '@/assets/scss/fonts.scss';
 @use '@/assets/scss/variables.scss';
 @use '@/assets/scss/styles.scss';
+@use '@/assets/scss/sortable.scss';
 
 .app-layout {
     height: 100vh; // Works everywhere, but buggy on mobile Safari (includes address bar)

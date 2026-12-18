@@ -1,6 +1,7 @@
 <template>
     <div class="flex items-center">
         <Button
+            v-if="movable"
             icon
             :disabled="first"
             :title="upLabel"
@@ -11,6 +12,7 @@
             <i class="fas fa-arrow-up"></i>
         </Button>
         <Button
+            v-if="movable"
             icon
             :disabled="last"
             :title="downLabel"
@@ -48,17 +50,22 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // Move up, move down and remove (after a confirm) for the item in the drawer header: a block, a path or a talent.
-// `name` names the item in the buttons' data attributes (`move-block-up`, `confirm-remove-path`…).
-defineProps<{
-    name: string;
-    first: boolean;
-    last: boolean;
-    upLabel: string;
-    downLabel: string;
-    removeLabel: string;
-    removeTitle: string;
-    removeBody: string;
-}>();
+// `name` names the item in the buttons' data attributes (`move-block-up`, `confirm-remove-path`…). With
+// `movable` false (blocks, which move by dragging) only remove shows.
+withDefaults(
+    defineProps<{
+        name: string;
+        movable?: boolean;
+        first?: boolean;
+        last?: boolean;
+        upLabel?: string;
+        downLabel?: string;
+        removeLabel: string;
+        removeTitle: string;
+        removeBody: string;
+    }>(),
+    { movable: true, first: false, last: false, upLabel: '', downLabel: '' }
+);
 const emit = defineEmits<{ move: [delta: number]; remove: [] }>();
 const { t } = useI18n();
 const removing = ref(false);

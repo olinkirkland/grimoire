@@ -46,72 +46,111 @@ async function type(selector: string, value: string) {
     await nextTick();
 }
 
-describe('TheDesignerPage: Paths & Talents', () => {
+const talentIndex = (id: string) => testWorld.talents.findIndex((talent) => talent.id === id);
+const dataNames = () => findAll('[data-data-item] .rail-item__label').map((label) => label.textContent);
+
+describe('TheDesignerPage: Data', () => {
     beforeEach(() => {
         localStorage.clear();
         localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
     });
     afterEach(() => unmount());
 
-    it('lists talent pages under the talent picker step, and shows paths with their talents, core first', async () => {
+    it('lists talent pages under the talent picker step, and data in its own mode', async () => {
         await mountAt('/designer/mine');
         expect(findAll('[data-rail-talent-page]')).toHaveLength(pagedTalents);
-        // Talent rows share the step row component (and so its look), without tools.
+        // Talent rows share the step row component (and so its look), without a drag grip.
         expect(findAll('[data-rail-talent-page].rail-item')).toHaveLength(pagedTalents);
-        expect(find('[data-rail-talent-page] [data-rail-tools]')).toBeNull();
-        await click('[data-action="paths-talents"]');
-        expect(findAll('[data-catalog-path]').map((group) => group.dataset.catalogPath)).toEqual(['fighter', 'wizard']);
-        const fighter = findAll('[data-catalog-path="fighter"] [data-catalog-talent]');
-        expect(fighter[0].textContent).toContain('Weapon Mastery');
-        expect(find('[data-catalog-path=""]')).toBeNull();
-        // Test mode shows the overview read-only.
-        await click('[data-mode="test"]');
-        expect(find('[data-action="add-path"]')).toBeNull();
-        expect(find('[data-catalog-path] button')).toBeNull();
+        expect(find('[data-rail-talent-page] [data-drag-handle]')).toBeNull();
+        expect(find('[data-data-panel]')).toBeNull();
+        await click('[data-panel="data"]');
+        expect(find('[data-steps-panel]')).toBeNull();
+        expect(find('[data-data-hint]')).not.toBeNull();
+        const total = testWorld.paths.length + testWorld.talents.length + Object.keys(testWorld.tables).length;
+        expect(findAll('[data-data-item]')).toHaveLength(total);
+        expect(findAll('[data-data-item][data-kind="path"]').length).toBe(testWorld.paths.length);
+        // Talents carry the talent marker; paths and tables a Font Awesome icon.
+        expect(find('[data-data-item][data-kind="talent"] .talent-icon')).not.toBeNull();
+        expect(find('[data-data-item][data-kind="table"] .fa-table')).not.toBeNull();
+        await click('[data-panel="steps"]');
+        expect(find('[data-steps-panel]')).not.toBeNull();
+    });
+
+    it('filters and searches the data, and tags the tables a crucible uses', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-filter="table"]');
+        expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'table')).toBe(true);
+        expect(find('[data-data-item="table-weapon-origins"] [data-crucible-tag]')).not.toBeNull();
+        expect(find('[data-data-item="table-weapon-styles"] [data-crucible-tag]')).toBeNull();
+        await click('[data-filter="all"]');
+        await type('[data-field="data-search"]', 'mastery');
+        expect(dataNames()).toEqual(['Weapon Mastery']);
+        await type('[data-field="data-search"]', 'zzz');
+        expect(find('[data-data-empty]')).not.toBeNull();
+    });
+
+    it('shows a picked table on the canvas and read-only in the drawer', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-data-item="table-weapon-origins"] [data-action="select-data"]');
+        expect(find('[data-table-preview]')).not.toBeNull();
+        expect(find('[data-table-properties] [data-table-read-only]')).not.toBeNull();
+        expect(find('[data-table-properties] [data-crucible-tag]')).not.toBeNull();
     });
 
     it('adds a path, edits it, and removes it after a confirm that counts its talents', async () => {
         await mountAt('/designer/mine');
-        await click('[data-action="paths-talents"]');
-        await click('[data-action="add-path"]');
+        await click('[data-panel="data"]');
+        await click('[data-add-data] [data-action="add-path"]');
         expect(find('[data-path-form]')).not.toBeNull();
         await type('[data-path-form] [data-field="name"]', 'Rogue');
-        expect(find('[data-catalog-path="new-path"]')?.textContent).toContain('Rogue');
-        await click('[data-catalog-path="new-path"] [data-action="add-talent"]');
+        expect(find('[data-path-preview]')?.textContent).toContain('Rogue');
+        expect(dataNames()).toContain('Rogue');
+        // A new talent joins the selected path.
+        await click('[data-add-data] [data-action="add-talent"]');
         expect(find('[data-talent-form]')).not.toBeNull();
         expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(true);
-        await click('[data-catalog-path="new-path"] [data-action="select-path"]');
+        expect(find('[data-talent-preview]')?.textContent).toContain('Rogue');
+        await click('[data-data-item="path-2"] [data-action="select-data"]');
         await click('[data-action="remove-path"]');
         expect(find('[data-remove-path]')?.textContent).toContain('1');
         await click('[data-action="confirm-remove-path"]');
-        expect(find('[data-catalog-path="new-path"]')).toBeNull();
-        // Its talent stays, with no path, and its dangling path shows as a problem.
-        expect(find('[data-catalog-path=""]')?.textContent).toContain('New talent');
-        await click('[data-catalog-path=""] [data-catalog-talent]');
+        expect(dataNames()).not.toContain('Rogue');
+        // Its talent stays, and its dangling path shows as a problem.
+        // The new path had no talents, so its talent went to the end.
+        await click(`[data-data-item="talent-${testWorld.talents.length}"] [data-action="select-data"]`);
         expect(find('[data-talent-form] [data-block-problems]')?.textContent).toContain('new-path');
+    });
+
+    it('adds a table from Add data', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-add-data] [data-action="add-table"]');
+        expect(find('[data-data-item="table-new-table"]')?.classList.contains('rail-item--current')).toBe(true);
+        expect(find('[data-table-preview]')?.textContent).toContain('New table');
     });
 
     it('starts a page for a talent and adds a block to it', async () => {
         await mountAt('/designer/mine');
-        await click('[data-action="paths-talents"]');
-        const talents = findAll('[data-catalog-path="fighter"] [data-catalog-talent]');
-        const plain = talents.find((talent) => !talent.querySelector('[data-has-page]'));
-        if (!plain) throw new Error('no talent without a page');
-        plain.click();
-        await nextTick();
+        await click('[data-panel="data"]');
+        const plain = testWorld.talents.findIndex((talent) => !('blocks' in talent));
+        await click(`[data-data-item="talent-${plain}"] [data-action="select-data"]`);
         expect(find('[data-talent-page-status]')).not.toBeNull();
         await click('[data-talent-form] [data-action="add-page"]');
+        // The page opens in Steps mode.
+        expect(find('[data-steps-panel]')).not.toBeNull();
         expect(find('[data-talent-page-header]')).not.toBeNull();
         expect(findAll('[data-rail-talent-page]')).toHaveLength(pagedTalents + 1);
         expect(find('[data-block-palette]')).not.toBeNull();
         await click('[data-add-block="text"]');
         expect(findAll('[data-canvas-block]')).toHaveLength(1);
     });
+
     it('shows players a prerequisite’s own message when it has one, else the generated one', async () => {
         await mountAt('/designer/mine');
-        await click('[data-action="paths-talents"]');
-        const index = testWorld.talents.findIndex((talent) => talent.id === 'arcane-training');
-        await click(`[data-catalog-talent="${index}"]`);
+        await click('[data-panel="data"]');
+        await click(`[data-data-item="talent-${talentIndex('arcane-training')}"] [data-action="select-data"]`);
         const message = () => find('[data-prerequisite] [data-field="message"]') as HTMLInputElement;
         const hint = () => message().closest('.field')?.querySelector('.field__hint')?.textContent ?? '';
         expect(hint()).toContain('Not for spellcasters: you already cast spells.');

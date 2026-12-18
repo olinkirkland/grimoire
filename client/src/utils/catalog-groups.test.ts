@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { catalogGroups, indexAfterMove, indexAfterRemove, pickerStepIndex, talentPages } from './catalog-groups';
+import {
+    catalogGroups,
+    indexAfterMove,
+    indexAfterRemove,
+    indexAfterReorder,
+    pickerStepIndex,
+    talentPages
+} from './catalog-groups';
 import type { WorldDocument } from './world-library';
 
 const DOCUMENT: WorldDocument = {
@@ -40,5 +47,18 @@ describe('catalog groups', () => {
         expect(indexAfterRemove(2, 2)).toBeNull();
         expect(indexAfterRemove(3, 2)).toBe(2);
         expect(indexAfterRemove(1, 2)).toBe(1);
+    });
+
+    it('keeps a selected index on its item when an item is dragged to a new place', () => {
+        // The dragged item itself.
+        expect(indexAfterReorder(1, 1, 4)).toBe(4);
+        // Items it passed shift a place back (dragged down) or forward (dragged up).
+        expect(indexAfterReorder(3, 1, 4)).toBe(2);
+        expect(indexAfterReorder(4, 1, 4)).toBe(3);
+        expect(indexAfterReorder(2, 4, 1)).toBe(3);
+        expect(indexAfterReorder(1, 4, 1)).toBe(2);
+        // Items outside the move stay.
+        expect(indexAfterReorder(0, 1, 4)).toBe(0);
+        expect(indexAfterReorder(5, 1, 4)).toBe(5);
     });
 });
