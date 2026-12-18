@@ -36,10 +36,8 @@ afterEach(() => {
 function summaries(count: number): CharacterSummary[] {
     return Array.from({ length: count }, (_, i) => ({
         id: `c${i + 1}`,
-        badge: `${i + 1} • The Fighter`,
-        name: `Hero ${i + 1}`,
-        wises: ['ironwork'],
-        chips: ['Blunt']
+        path: 'The Fighter',
+        name: `Hero ${i + 1}`
     }));
 }
 

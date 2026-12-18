@@ -66,12 +66,4 @@ const { t } = useI18n();
 .name {
     overflow-wrap: anywhere;
 }
-
-.wises {
-    font-size: 1.3rem;
-
-    strong {
-        font-weight: bold;
-    }
-}
 </style>
