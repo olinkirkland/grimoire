@@ -413,7 +413,7 @@ PR #38, branch `feat/106-base-fixes`. Hub review 2026-12-18: 341/341 tests, buil
 - Fixed tests: PathCard and ChoiceView query `h1` (PathCard's name is an `h1` now); TheDesignerPage checks `[data-properties-drawer]` instead of the removed `[data-drawer-hint]`; TheHomePage says "Import Character".
 - Home `main` is now `grow overflow-y-auto` (as on the sheet page); `App.vue` untouched. The space after "World:" is `&#32;`, since Vue drops a plain space there.
 - Worker guess: several `h1`s per page (one per PathCard) is an accessibility oddity; left as is.
-- User test: "World: " space approved. The user doesn't want Home to scroll: revert it, make the cards a little smaller so all fits at 1280x720, chevrons left/right of the centre card. Sent back to the worker.
+- User test: "World: " space approved. The user doesn't want Home to scroll: revert it, make the cards a little smaller so all fits at 1280x720, chevrons left/right of the centre card. Fix: cards 22x27rem (were 24x30), stage 35rem, step 14.5rem; chevrons absolute at the centre card's middle (`top: 17.5rem`). User approved; merged.
 
 ### Modals + Manage Worlds, popover and talent filter (#97, #99)
 
@@ -427,6 +427,7 @@ PR #37, branch `feat/97-99-modals-popover`. Hub review 2026-12-18. Merges cleanl
 - Guess: Manage Worlds is 64rem wide through a `:global` rule (the modal is teleported).
 - Left alone: the `.modal__actions` tray style; the Inspector's close button (a header toggle, not a modal).
 - User test: modal header, Problems go-to and delete flow approved. Fixes sent back: more padding in Manage Worlds rows; the popover's lock icon is still dark; deleting a world made its character disappear although the warning says it stays (user: keep them, read from the snapshot).
+- Fix: the cause was `save()` in `character-store.ts` (fresh snapshots only for characters edited this session, kept out of memory). New `keepWorld(worldId)` attaches the snapshot before the designer deletes the world. Guess: it re-snapshots every character of that world. Not covered: any other delete route (there is none today). User approved; merged.
 
 ### World format: core talents on paths + badge (#100)
 
@@ -441,6 +442,13 @@ PR #39, branch `feat/100-world-format`. Hub review 2026-12-18.
 - Follow-up: the Data canvas path preview doesn't show the core talent (it didn't before either).
 - Follow-up: snapshots keep only the path talents the character holds.
 - User test: ribbons, Fighter/Wizard talents, path and text forms approved. Data chips and Add buttons are cramped at 1280: left to #101. User decision: drop the migration (no backwards compatibility on `grimoire-worlds`); sent back to the worker.
+
+### Add-a-Block skeleton previews (#104)
+
+PR #40, branch `feat/104-block-skeletons`. User approved at 1280x720; merged 2026-12-18.
+
+- Guess: previews are 9rem wide, left of the text, dashed border, no animation. Chips darker grey; stats shows rows of 4 dots; tracker 5 boxes.
+- Guess: a block type the registry doesn't list gets an empty box. Tests iterate the registry, so a new block type (e.g. #105's `frame`) needs a sketch.
 
 ## Possible future fixes
 
