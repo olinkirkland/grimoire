@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick } from 'vue';
+import i18n from '@/i18n/locale';
 import Popover from './Popover.vue';
 import { choosePlacement, horizontalOffsets } from '@/utils/popover-placement';
 
@@ -25,6 +26,7 @@ async function mount(props: Record<string, unknown> = {}) {
             <section><p>Reason</p></section>
         </Popover><button class="outside">out</button>`
     });
+    app.use(i18n);
     app.mount(root);
     await nextTick();
 }

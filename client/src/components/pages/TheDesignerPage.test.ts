@@ -200,7 +200,7 @@ describe('TheDesignerPage', () => {
         expect(selected()).not.toBeNull();
     });
 
-    it('asks before leaving with unsaved changes: Cancel stays, Discard leaves', async () => {
+    it('asks before leaving with unsaved changes: Cancel stays, Exit without saving leaves', async () => {
         await mountAt('/designer/half');
         await click('[data-action="exit-designer"]');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'));

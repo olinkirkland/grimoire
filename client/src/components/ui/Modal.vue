@@ -236,6 +236,8 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 0.8rem;
     font-size: 1.6rem;
+    text-transform: none; // sentence case, not the global uppercase h3
+    letter-spacing: normal;
     color: var(--primary-dark);
     overflow-wrap: anywhere;
 
