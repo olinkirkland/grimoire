@@ -213,6 +213,24 @@ Follow-ups:
 - `design/modular-worlds.md` doesn't mention `provideFieldContext` (how the designer feeds player blocks).
 - Once #64 gives every block type a form, test that the designer forms list is complete, like the player views.
 
+### Designer block forms + palette (#64)
+
+Hub check: in a clean copy, tests (261, twice), build and Prettier pass; LF only. **Not checked in a browser** (the Browser pane was unavailable); merged at the user's request. To check by hand: each of the 9 forms updates the canvas live; emptying an optional field removes its key (see the JSON section); reference selects list the draft's tables and binds, with "Other…" for free text; a choice with one source stores a string, several a list; the palette adds each type and selects it; move/remove with the confirm, selection following the block; an invalid block shows its form and problems, and fixing it clears the canvas note; an unknown type shows the "no form" note; the look of the inputs and palette cards.
+
+Guesses to check:
+- Default blocks' English text (e.g. "Tell the player what to do here.") is world content in code, like `NEW_STEP_LABEL`. Crucible and talent-picker defaults point at the draft's first bind (or `path`/`name`), so they may show a cross-reference problem until set.
+- The palette only shows when no block is selected, so the UI always adds at the end (the store can insert after the selected block, unused).
+- Choice `pick` shows as optional ("1 when empty") because of the schema's `.default(1)`.
+- `bind` and `id` are plain text inputs. The block id field is last in every form ("Rarely needed").
+- Emptying a list (placeholders, tables, stats) removes the key; a required one then shows a problem. Unticking `growable` / `allowCustom` removes the key rather than storing `false`.
+- Problems show under the form in the drawer; the drawer header shows the friendly type name ("Text list").
+
+Follow-ups:
+- A block of unknown type can't change its type, only be removed.
+- Cross-reference problems (missing table, duplicate bind) aren't shown per block in the drawer, only in the top bar list.
+- No drag-and-drop for blocks; move/remove only in the drawer header, not on the canvas frame.
+- `RefSelect`'s "Other…" mode follows a list row's position (keyed by index), so reordering can leave it on the wrong row. Cosmetic.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
