@@ -95,7 +95,7 @@ the logo only, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The r
   **Footer**: home, settings and a primary button naming the next step.
 - **Path cards**: a grid (min 280px columns, equal heights): name (h3), "also known as" in italic 14px, a one-line
   pitch, then "Core talent: ◈ …". Unpicked cards are borderless; the picked one gets a `primary-light` fill, olive
-  border and olive text. _Restyle coming: big, fancy toggle cards with extras of their own._
+  border and olive text. _Decided: Book plate style (variation 4 in `design/variations/path-card.html`), task #92._
 - **Personality and look**: one card per question. Trait and desire options sit in an inset grid; a click cycles
   ○ unpicked → ● picked → ⊘ "not this one". Features are three numbered input groups (#1–#3) above three crucible
   cards.
@@ -132,3 +132,7 @@ Unicode diamonds are game symbols from the rulebook; Font Awesome 5 icons are ap
 - Round 5 (from IDEAS-2): bronze `secondary` family (`secondary-light` #e6ddd0), espresso `ink` for the logo; Grenze
   Gotisch and Piazzolla self-hosted via `@fontsource` (approved). The h2's 1.55rem (16px root) becomes 2.5rem here
   (10px root).
+
+## Popover
+
+Decided: Ink style (variation 4 in `design/variations/popover.html`), task #91. A dark ink panel with background-colored text, sections split by faint light rules, a notch pointing at its anchor, shadow-lg. On mobile the same content opens as a full-screen modal.
