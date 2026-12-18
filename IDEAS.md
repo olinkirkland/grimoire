@@ -50,3 +50,18 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
 
 - Designer: Add-a-Block selector: Create small "Skeleton" blocks here to preview what they look like.
 - Designer: New Steps should have uuids as their step ids, so should all the data items (Paths/talents/lists)
+
+- World panel (Home Screen):
+    - Remove globe icon
+    - Remove book icon from Manage Worlds button
+    - Put the current world text display on the left of the panel
+    - Put the Manage Worlds button on the right
+- Manage Worlds modal:
+    - Title -> "Manage Worlds"
+    - Remove Close button in footer
+    - Default world should just be called Grimwild, not Grimwild (Default)
+    - Make the modal wider, Put a button on the right side "Use", which becomes disabled and changes text to "Current" if it's the current world
+    - Remove "In use" label
+    - Remove the Delete button and add it to the World Settings modal that's accessible when you edit the world.
+    - name should not be bolded, but dark primary when selected as current
+    - Add a <p> at the top explaining what this modal is and what Worlds are.
