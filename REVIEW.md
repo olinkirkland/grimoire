@@ -268,6 +268,15 @@ Hub check at 1280x720 (PR #21): the toggle is `ButtonBar` + two `Button`s, joine
 - **Guess:** the pressed look is legacy's (subtle); the olive fill is gone on purpose, since using existing components means taking their look.
 - **Follow-up (grep only, not checked):** raw `<button>`s that might duplicate `ui/` components: top bar problems button; `designer/ItemActions.vue`, `StepRailItem.vue`, `StepRail.vue`, `TalentPageRailItem.vue`, `BlockPalette.vue`, `DrawerCloseButton.vue`, `CanvasBlockFrame.vue`, `fields/ListEditor.vue`; `JsonInspector.vue` close; `blocks/player/CrucibleView.vue`, `TalentCard.vue`; and in `ui/` itself `PlusMinusList.vue`, `Notice.vue`, `JsonTree.vue`, `InputGroup.vue` (some may be legitimate primitives).
 
+### Replace hand-rolled buttons (#83)
+
+Hub check at 1280x720 (PR #22): top bar problems button, drawer close and move/remove, ListEditor rows, World Settings / Paths & Talents rows, canvas Edit badges (now `Button primary square`, still on the frame's top-right corner), crucible chips (on = pressed, off = raised) all work; no console errors. Didn't open the JSON inspector (couldn't find its key at 1280x720). Designer tests flaky on the cold first run again, green on rerun.
+
+- **Regression:** step rail tools are now full-size `Button icon`s (4 per row), so step names truncate ("Backgro…", "Persona…").
+- **Ask (not built):** `BlockPalette` items (two-line card) and `PlusMinusList` rows (three-state, left-aligned) would need a new `Button` variant or a clickable-card component.
+- **Guesses:** icon buttons lost their hover tint (incl. danger-red on remove); the problems button now looks like Export, with only its icon showing problems vs none; the two top rail rows are centred.
+- **Kept:** rail rows (StepRailItem select, TalentPageRailItem), crucible table pick rows, InputGroup clear, JsonTree copy-path, whole-card click targets.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
