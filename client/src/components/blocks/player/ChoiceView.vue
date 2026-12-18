@@ -4,10 +4,10 @@
         <p v-if="!options.length" class="muted">{{ t('Create.Choice.no-options') }}</p>
         <ul
             v-else
-            class="choice__options grid gap-4"
-            :class="hasPaths ? 'choice__options--paths' : { 'choice__options--wide': hasText }"
+            class="choice__options grid"
+            :class="hasPaths ? 'choice__options--paths' : hasText ? 'choice__options--long' : 'choice__options--short'"
         >
-            <li v-for="option in options" :key="option.id" class="flex">
+            <li v-for="option in options" :key="option.id" class="choice__cell flex">
                 <PathCard
                     v-if="option.path"
                     :name="option.label"
@@ -21,7 +21,8 @@
                 <ToggleCard
                     v-else
                     :selected="selected.includes(option.id)"
-                    class="choice__option h-full"
+                    :dimmed="atLimit && !selected.includes(option.id)"
+                    class="choice__option"
                     role="button"
                     tabindex="0"
                     :aria-pressed="selected.includes(option.id)"
@@ -68,6 +69,7 @@ const options = computed(() =>
     filterOptions(allOptions.value, props.block.filterBy ? fields.value[props.block.filterBy] : undefined)
 );
 const hasText = computed(() => options.value.some((option) => option.text));
+const atLimit = computed(() => selected.value.length >= props.block.pick);
 const hasPaths = computed(() => options.value.some((option) => option.path));
 
 /** The answer when it is the player's own words rather than one of the options. */
@@ -113,9 +115,9 @@ function onCustom(text: string) {
 }
 
 .choice__options {
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-
+    // Paths keep their own gapped grid; ledger variants below are one ruled box.
     &--paths {
+        gap: 1.6rem;
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         @media (max-width: 767px) {
@@ -123,8 +125,37 @@ function onCustom(text: string) {
         }
     }
 
-    &--wide {
-        grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+    &--short,
+    &--long {
+        gap: 0;
+        border: 1px solid var(--surface-border);
+        border-radius: var(--radius);
+        background-color: var(--background);
+        overflow: hidden;
+
+        // Each cell draws its right and bottom rule and overhangs its track by 1px, so the
+        // box clips the outer ones and a partly filled last row still looks right.
+        .choice__cell {
+            margin: 0 -1px -1px 0;
+            border-right: 1px solid var(--surface-border);
+            border-bottom: 1px solid var(--surface-border);
+        }
+    }
+
+    &--short {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        @media (max-width: 767px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    &--long {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        @media (max-width: 767px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 }
 

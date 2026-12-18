@@ -1,24 +1,31 @@
 <template>
-    <Card :class="{ selected: props.selected }" shadow>
+    <div class="toggle-card" :class="{ selected: props.selected, dimmed: props.dimmed }">
         <slot></slot>
-    </Card>
+    </div>
 </template>
 
 <script setup lang="ts">
-import Card from './Card.vue';
-
+// One cell of a ledger: the options of a choice share one ruled grid (the grid and its rules
+// live in the parent). A chosen cell is a flat `primary-light` fill; `dimmed` fades a cell that
+// can no longer be picked because the pick limit is reached.
 const props = defineProps({
-    selected: Boolean
+    selected: Boolean,
+    dimmed: Boolean
 });
 </script>
 
 <style scoped lang="scss">
-.card {
-    cursor: pointer;
+.toggle-card {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0;
-    transition: box-shadow 0.2s ease-in-out;
-    padding: 1rem;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    text-align: center;
+    transition: opacity 0.2s ease-in-out;
 
     :deep(em) {
         text-align: center;
@@ -26,15 +33,27 @@ const props = defineProps({
         color: var(--surface-dark);
     }
 
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+    }
+
     &.selected {
-        transition: none;
-        box-shadow: none;
         background-color: var(--primary-light);
         color: var(--primary-dark);
-        > em {
-            color: var(--primary);
-            opacity: 0.6;
+
+        :deep(em) {
+            color: var(--primary-dark);
+            opacity: 0.7;
         }
+    }
+
+    &.dimmed {
+        opacity: 0.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
     }
 }
 </style>

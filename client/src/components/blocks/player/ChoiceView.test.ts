@@ -50,4 +50,29 @@ describe('ChoiceView', () => {
         mount((candidate) => candidate.source !== 'paths');
         expect(root.querySelector('.path-card')).toBeNull();
     });
+
+    it('lays short options in a ruled 4-column ledger and long ones in a 2-column one', () => {
+        mount((candidate) => candidate.source !== 'paths');
+        const list = root.querySelector('.choice__options');
+        expect(
+            list?.classList.contains('choice__options--short') || list?.classList.contains('choice__options--long')
+        ).toBe(true);
+        expect(root.querySelectorAll('.choice__cell').length).toBe(root.querySelectorAll('.toggle-card').length);
+    });
+
+    it('marks the chosen cell and fades the rest at the pick limit', async () => {
+        const block = mount((candidate) => candidate.source !== 'paths' && candidate.pick === 1);
+        const cards = () => [...root.querySelectorAll<HTMLElement>('.toggle-card')];
+        expect(cards().some((card) => card.classList.contains('dimmed'))).toBe(false);
+        cards()[0].click();
+        await nextTick();
+        expect(useCharacterStore().character.fields[block.bind]).toBeTruthy();
+        expect(cards()[0].classList.contains('selected')).toBe(true);
+        expect(cards()[0].getAttribute('aria-pressed')).toBe('true');
+        expect(cards()[0].classList.contains('dimmed')).toBe(false);
+        for (const card of cards().slice(1)) expect(card.classList.contains('dimmed')).toBe(true);
+        cards()[0].click();
+        await nextTick();
+        expect(cards().some((card) => card.classList.contains('dimmed'))).toBe(false);
+    });
 });
