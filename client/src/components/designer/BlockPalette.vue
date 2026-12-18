@@ -4,6 +4,7 @@
         <ul class="flex flex-col gap-2">
             <li v-for="type in types" :key="type">
                 <ListButton :data-add-block="type" @click="designer.addBlock(type)">
+                    <BlockSkeleton :type="type" />
                     <span class="flex flex-col gap-1">
                         <span class="flex items-center gap-2">
                             <i class="block-palette__icon fas fa-plus"></i>
@@ -18,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import BlockSkeleton from '@/components/ui/BlockSkeleton.vue';
 import ListButton from '@/components/ui/ListButton.vue';
 import { blockTypes } from '@/blocks/registry';
 import { useDesignerStore } from '@/store/designer-store';
