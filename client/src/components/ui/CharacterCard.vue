@@ -8,22 +8,13 @@
             @click="emit('open', summary.id)"
         ></button>
         <h2 class="name">{{ summary.name }}</h2>
-        <h5 v-if="summary.badge" class="badge">{{ summary.badge }}</h5>
-        <p v-if="summary.wises.length" class="wises">
-            <strong>{{ t('HomeDeck.wises') }}</strong> {{ summary.wises.join(' • ') }}
-        </p>
-        <ul v-if="summary.chips.length" class="chips flex flex-wrap justify-center gap-2">
-            <li v-for="chip in summary.chips" :key="chip" class="chip">
-                <Badge>{{ chip }}</Badge>
-            </li>
-        </ul>
+        <h5 v-if="summary.path" class="badge">{{ summary.path }}</h5>
     </article>
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import type { CharacterSummary } from '@/utils/character-summary';
-import Badge from './Badge.vue';
+import { useI18n } from 'vue-i18n';
 
 // Deleting a character lives in the editor's Settings, not on the card.
 defineProps<{ summary: CharacterSummary }>();

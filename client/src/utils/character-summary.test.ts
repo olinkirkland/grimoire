@@ -35,7 +35,7 @@ describe('characterSummary', () => {
             'Unnamed'
         );
         expect(summary.wises).toEqual(['survival', 'tracks']);
-        expect(summary.badge).toBe('');
+        expect(summary.path).toBe('');
     });
 
     it('names a blank character with the fallback', () => {
@@ -45,7 +45,7 @@ describe('characterSummary', () => {
 
     it('numbers the path badge from the world', () => {
         const summary = characterSummary(character({ path: 'fighter' }), world(), 'x');
-        expect(summary.badge).toBe('I • Fighter');
+        expect(summary.path).toBe('I • Fighter');
     });
 });
 

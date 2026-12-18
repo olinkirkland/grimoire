@@ -6,7 +6,7 @@ import CharacterCard from './CharacterCard.vue';
 
 const wizard: CharacterSummary = {
     id: 'c1',
-    badge: 'II • The Wizard',
+    path: 'II • The Wizard',
     name: 'Vera Windflower',
     wises: ['local folklore', 'old runes'],
     chips: ['Disciplined', 'Restless']

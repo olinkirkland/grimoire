@@ -1,17 +1,11 @@
 import type { Character } from '@/schema/character';
-import { indexBinds } from '@/schema/world-index';
 import type { World } from '@/schema/world';
-import { sourceOptions } from './block-options';
 
 /** What a home deck card shows about one saved character. */
 export interface CharacterSummary {
     id: string;
-    /** Path badge, e.g. "II • Wizard". Empty until a path is chosen. */
-    badge: string;
+    path: string;
     name: string;
-    wises: string[];
-    /** Trait chips. */
-    chips: string[];
 }
 
 /**
@@ -20,42 +14,8 @@ export interface CharacterSummary {
  */
 export const SUMMARY_BINDS = {
     name: 'identity.name',
-    path: 'path',
-    /** Read in order, then cut to MAX_WISES. */
-    wises: ['heritage.wises', 'background.wises'],
-    /** A plus/minus pick; its plus side becomes the chips. */
-    traits: 'personality.traits'
+    path: 'path'
 } as const;
-
-export const MAX_WISES = 3;
-
-const NUMERALS: [number, string][] = [
-    [1000, 'M'],
-    [900, 'CM'],
-    [500, 'D'],
-    [400, 'CD'],
-    [100, 'C'],
-    [90, 'XC'],
-    [50, 'L'],
-    [40, 'XL'],
-    [10, 'X'],
-    [9, 'IX'],
-    [5, 'V'],
-    [4, 'IV'],
-    [1, 'I']
-];
-
-export function toRoman(value: number): string {
-    let rest = Math.floor(value);
-    let out = '';
-    for (const [amount, numeral] of NUMERALS) {
-        while (rest >= amount) {
-            out += numeral;
-            rest -= amount;
-        }
-    }
-    return out;
-}
 
 function strings(value: unknown): string[] {
     const list = typeof value === 'string' ? [value] : Array.isArray(value) ? value : [];
@@ -71,29 +31,13 @@ function strings(value: unknown): string[] {
  */
 export function characterSummary(character: Character, world: World, unnamed: string): CharacterSummary {
     const fields = character.fields;
-    const binds = indexBinds(world);
-
-    /** The label of each answer at `bind`, looked up in the options its block offers. */
-    function labels(bind: string, answers = strings(fields[bind])): string[] {
-        const block = binds.get(bind)?.block;
-        const source = block && 'source' in block ? block.source : undefined;
-        if (!source) return answers;
-        const options = sourceOptions(source, world, fields);
-        return answers.map((answer) => options.find((option) => option.id === answer)?.label ?? answer);
-    }
-
     const pathId = strings(fields[SUMMARY_BINDS.path])[0];
     const pathIndex = world.paths.findIndex((path) => path.id === pathId);
     const path = pathIndex >= 0 ? world.paths[pathIndex] : undefined;
 
-    const traits = fields[SUMMARY_BINDS.traits];
-    const plus = traits && typeof traits === 'object' && 'plus' in traits ? traits.plus : [];
-
     return {
         id: character.id,
-        badge: path ? `${toRoman(pathIndex + 1)} • ${path.name}` : '',
-        name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed,
-        wises: SUMMARY_BINDS.wises.flatMap((bind) => strings(fields[bind])).slice(0, MAX_WISES),
-        chips: labels(SUMMARY_BINDS.traits, strings(plus))
+        path: path ? path.name : '',
+        name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed
     };
 }
