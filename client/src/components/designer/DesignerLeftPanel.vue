@@ -10,7 +10,6 @@
                     :data-panel="mode"
                     @click="designer.setPanel(mode)"
                 >
-                    <i :class="ICONS[mode]" aria-hidden="true"></i>
                     <span>{{ t(`Designer.Panel.${mode}`) }}</span>
                 </Button>
             </ButtonBar>
@@ -34,7 +33,6 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const MODES: DesignerPanel[] = ['steps', 'data'];
-const ICONS: Record<DesignerPanel, string> = { steps: 'fas fa-list-ol', data: 'fas fa-database' };
 </script>
 
 <style scoped lang="scss">

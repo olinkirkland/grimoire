@@ -8,6 +8,7 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
         - The Frame's properties panel has a list of the contained blocks.
     - Disable "World Problems" button if there are no problems. The modal also doesn't have a close button in the footer, since it already has an X.
     - Talents in the Data list with a page should have an icon at the far right of their list item of a page.
+    - Problems in this world modal: For each item, add a button on the far right to go to the issue. it should jsut be an icon (no text) and it would take you to the path, talent, etc.
 
 - For all modals, move the X into the header, and make the header full-width. Give hte header a small border on the bottom to separate it from the rest of the modal. ensure the X is in the far right, nicely centered. Title should be black, not green, and should have the same padding on all sides.
 
