@@ -469,6 +469,7 @@ Follow-ups:
 - Unused i18n keys remain (e.g. `Designer.Path.id`).
 
 User test (1280x720): no canvas + wide panel, New Data create/rename/sort, delete/empty states, page icon and Add step dialog approved. Fixes sent: chips back to one ButtonBar row with New Data at the bottom of the left panel; an "Open page" button in TalentForm (user chose to add it now); remove unused i18n keys.
+Fix result: chips in one row + New Data at the bottom approved; the existing page button was relabelled "Open page" (no duplicate) and approved. Merged 2026-12-18, 377/377 tests.
 
 ## Possible future fixes
 
