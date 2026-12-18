@@ -5,19 +5,7 @@
         :data-canvas-block="item.index"
         @click="emit('select')"
     >
-        <div class="canvas-block__badge absolute z-10">
-            <Button
-                primary
-                square
-                :pressed="selected"
-                :aria-pressed="selected"
-                :aria-label="t('Designer.Canvas.edit-block', { type: typeLabel })"
-                data-action="edit-block"
-            >
-                <i class="fas fa-pen"></i>
-            </Button>
-        </div>
-        <!-- The player view, shown but not usable: a click anywhere on it (or on the badge) selects the block. -->
+        <!-- The player view, shown but not usable: a click anywhere on it selects the block. -->
         <div class="canvas-block__view" inert>
             <component :is="playerViews[item.block.type]" v-if="item.block" :block="item.block" />
             <p v-else class="canvas-block__problem flex items-center gap-2.5" data-broken-block>
@@ -29,13 +17,12 @@
 </template>
 
 <script setup lang="ts">
-import Button from '@/components/ui/Button.vue';
 import { playerViews } from '@/components/blocks/player';
 import type { CanvasBlock } from '@/utils/designer-canvas';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// One block on the Edit mode canvas: a dashed outline and an Edit badge around its player view. A block the
+// One block on the Edit mode canvas: a dashed outline around its player view. A block the
 // draft world leaves out (it has problems) shows a note in its place, so it can still be selected.
 const props = defineProps<{ item: CanvasBlock; selected: boolean }>();
 const emit = defineEmits<{ select: [] }>();
@@ -64,11 +51,6 @@ const typeLabel = computed(() => props.item.type ?? t('Designer.unknown-type'));
 
 .canvas-block--broken {
     border-color: var(--color-gold);
-}
-
-.canvas-block__badge {
-    top: -1.1rem;
-    right: 1rem;
 }
 
 .canvas-block__problem {

@@ -245,12 +245,12 @@ There is no bundled world. Worlds live in a **world library** in the browser (lo
 
 Per `_prompts/world-builder-wysiwyg.md`: desktop ≥1024px, three panes.
 
-- **Step rail:** add, reorder, rename and remove steps; World Settings; Paths & Talents.
+- **Step rail:** add, reorder, rename and remove steps; Paths & Talents.
 - **Live canvas:** renders the real player blocks from the draft world.
-    - Edit mode: dashed outlines and Edit badges.
+    - Edit mode: dashed outlines; click a block to select it, click outside it or press Escape to let it go.
     - Test mode: click through it like a player.
 - **Properties drawer:** the selected block's designer form, plus a block palette to add blocks.
-- **Top bar:** Save, Export JSON, Exit.
+- **Top bar:** World Settings (a dialog), Save, Export JSON, Exit.
 
 Themes (`_prompts/builder-theme.md`) come later.
 

@@ -210,7 +210,6 @@
     "Designer": {
         "back-home": "Back to Home",
         "narrow": "The designer needs a wider screen.",
-        "world": "World",
         "mode": "Mode",
         "Mode": {
             "edit": "Edit",
@@ -230,7 +229,6 @@
         },
         "Rail": {
             "label": "Steps",
-            "settings": "World Settings",
             "steps": "Steps",
             "no-steps": "No steps yet.",
             "add": "Add step",
@@ -248,7 +246,6 @@
         "Canvas": {
             "no-step": "This world has no steps. Add one in the rail.",
             "no-blocks": "This step has no blocks yet.",
-            "edit-block": "Edit this {type} block",
             "broken": "This {type} block has problems, so players won't see it.",
             "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",
             "add-block": "Add block",
@@ -261,14 +258,15 @@
             "label": "Properties",
             "block": "Block",
             "close": "Close",
-            "hint": "Select a block on the canvas, or World Settings in the rail, to see its properties.",
-            "hint-add": "Select a block on the canvas, or World Settings in the rail, to see its properties. Or add a block here:",
+            "hint": "Select a block on the canvas to see its properties.",
+            "hint-add": "Select a block on the canvas to see its properties. Or add a block here:",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
             "json": "JSON",
             "problems": "No problems | 1 problem | {count} problems",
             "hint-catalog": "Select a path or a talent on the canvas to see its properties."
         },
         "Settings": {
+            "title": "World Settings",
             "name": "Name",
             "description": "Description",
             "id": "World id: {id}"

@@ -1,10 +1,15 @@
 <template>
     <header class="designer-bar flex items-center gap-5 px-5 py-2.5" data-designer-bar>
-        <div class="flex flex-col grow basis-0 overflow-hidden">
-            <span class="designer-bar__crumb">{{ t('Designer.world') }}</span>
-            <strong class="designer-bar__name" data-designer-name>{{ name }}</strong>
+        <!-- Name and World Settings take the space left over (the name shortens with an ellipsis); the mode toggle
+             and the actions keep their full width, so nothing overlaps from 1024px up. -->
+        <div class="flex items-center gap-3 grow min-w-0">
+            <strong class="designer-bar__name min-w-0" data-designer-name>{{ name }}</strong>
+            <Button data-action="world-settings" @click="emit('settings')">
+                <i class="fas fa-globe"></i>
+                <span>{{ t('Designer.Settings.title') }}</span>
+            </Button>
         </div>
-        <div role="group" :aria-label="t('Designer.mode')">
+        <div class="shrink-0" role="group" :aria-label="t('Designer.mode')">
             <ButtonBar>
                 <Button
                     v-for="item in modes"
@@ -19,7 +24,7 @@
                 </Button>
             </ButtonBar>
         </div>
-        <div class="flex items-center justify-end gap-3 grow basis-0">
+        <div class="flex items-center justify-end gap-3 shrink-0">
             <Button data-action="show-problems" @click="emit('problems')">
                 <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
@@ -48,9 +53,9 @@ import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: the world's name, the Edit/Test toggle, the problem count, Export, Save and Exit.
-// Save, Export and Exit are the page's to carry out (they may need a dialog).
-const emit = defineEmits<{ save: []; export: []; exit: []; problems: [] }>();
+// The designer's top bar: the world's name and World Settings, the Edit/Test toggle, the problem count, Export, Save
+// and Exit. Each button is the page's to carry out (they may need a dialog).
+const emit = defineEmits<{ save: []; export: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 const modes: DesignerMode[] = ['edit', 'test'];
@@ -65,16 +70,9 @@ const problems = computed(() => designer.loaded?.errors.length ?? 0);
     border-bottom: 1px solid var(--surface-border);
 }
 
-.designer-bar__crumb {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .designer-bar__name {
     font-size: 1.6rem;
-    color: var(--primary-dark);
+    color: var(--ink);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -84,5 +82,6 @@ const problems = computed(() => designer.loaded?.errors.length ?? 0);
     font-size: 1.4rem;
     font-style: italic;
     color: var(--surface-dark);
+    white-space: nowrap;
 }
 </style>

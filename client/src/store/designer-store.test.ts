@@ -107,9 +107,9 @@ describe('designer store', () => {
         expect((store.steps[0] as { blocks: unknown[] }).blocks[1]).toEqual({ type: 'text', body: 'Fixed' });
         store.selectStep(1);
         expect(store.selection).toBeNull();
-        store.selectSettings();
+        store.selectPath(0);
         store.selectStep(2);
-        expect(store.selection).toEqual({ kind: 'settings' });
+        expect(store.selection).toEqual({ kind: 'path', index: 0 });
     });
 
     it('adds a default block after the selected one (or at the end) and selects it', () => {

@@ -4,15 +4,8 @@
         :aria-label="t('Designer.Drawer.label')"
         data-properties-drawer
     >
-        <template v-if="designer.selection?.kind === 'settings'">
-            <div class="flex items-center justify-between gap-3">
-                <h3 class="properties-drawer__title">{{ t('Designer.Rail.settings') }}</h3>
-                <CloseButton @click="designer.clearSelection()" />
-            </div>
-            <WorldSettingsForm />
-        </template>
         <PathForm
-            v-else-if="designer.selection?.kind === 'path'"
+            v-if="designer.selection?.kind === 'path'"
             :key="`path-${designer.selection.index}`"
             :index="designer.selection.index"
         />
@@ -65,9 +58,8 @@ import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import PathForm from './PathForm.vue';
 import TalentForm from './TalentForm.vue';
-import WorldSettingsForm from './WorldSettingsForm.vue';
 
-// The properties drawer: World Settings; a path's or talent's form; or the selected block's designer form, with its
+// The properties drawer: a path's or talent's form; or the selected block's designer form, with its
 // actions, its own problems and its stored JSON (collapsed); or, with nothing selected, the block palette for the
 // step or talent page on the canvas.
 const { t } = useI18n();
