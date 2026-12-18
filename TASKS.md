@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #87 -->
+<!-- Next available ID: #88 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -18,5 +18,6 @@ Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `
 - [x] #82 **Designer Edit/Test toggle uses ButtonBar** (S) _(done 2026-12-18, PR #21)_ — Restore `ui/ButtonBar.vue` (removed in #71; take it from `521df8d^` or legacy) and build the designer's Edit/Test toggle from `ButtonBar` + `Button` with `pressed`, replacing the custom olive segmented control in `DesignerTopBar.vue`. Keep icons, `aria-pressed`, `data-mode`. List other hand-rolled controls as follow-ups, don't change them.
 - [x] #83 **Replace hand-rolled buttons with ui/ components** (M) _(done 2026-12-18, PR #22)_ — Go through the raw `<button>`s listed under #82 in REVIEW.md; switch clear duplicates to `Button`/`ButtonBar`/other `ui/` components; report any that would need a new or custom component instead of building it (user approves those).
 - [x] #86 **Designer rail list item** (S) _(done 2026-12-18, PR #25)_ — User-approved shared rail list-item component for steps and talent pages: no step numbers, no bold when selected, 1px transparent border by default, no inner rectangle background; the selected step grows to show its four tools spread on a line under the full name; expand and up/down reorder animate.
+- [~] #87 **Transitions** (M) _(in progress, feat/87-transitions)_ — Match legacy motion: route change fades out/in with a 2rem slide from the right (0.2s ease, out-in); editor steps slide by direction (forward: leave left, enter right, 4rem, 0.2s; back reversed); modals fade in (slide up 2rem on phones); lock popover slides in a few px; designer canvas transitions when the selected step/talent page changes; new step-row tabs fade in. All off under reduced motion.
 - [x] #85 **Remove page fields + stop name autofill** (S) _(done 2026-12-18, PR #24)_ — User-approved world-format change: drop the optional `page` field from paths, talents and `text` blocks (schema, designer forms, catalog badge, default world, design doc); old documents that still carry `page` must still load. Stop browser autofill suggestions on every "Name" input (player and designer).
 - [x] #84 **Clickable list-row/card component** (S) _(done 2026-12-18, PR #23)_ — User-approved new `ui/` component for two-line or multi-state clickable rows that `Button` can't express; use it for `designer/BlockPalette.vue` items and `ui/PlusMinusList.vue` rows. After #83 merges.
