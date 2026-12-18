@@ -39,12 +39,32 @@
                             >
                                 <template #action>
                                     <div class="flex items-center gap-2 shrink-0">
-                                        <LockPopover
+                                        <Popover
                                             v-if="row.state === 'locked'"
-                                            :messages="messages(row.talent.id)"
                                             :label="t('Create.Talents.why-unavailable', { talent: row.talent.name })"
                                             :close-label="t('Create.Talents.close')"
-                                        />
+                                            width="26rem"
+                                        >
+                                            <template #anchor="{ attrs }">
+                                                <Button
+                                                    icon
+                                                    :aria-label="
+                                                        t('Create.Talents.why-unavailable', { talent: row.talent.name })
+                                                    "
+                                                    v-bind="attrs"
+                                                >
+                                                    <i class="fas fa-lock"></i>
+                                                </Button>
+                                            </template>
+                                            <section>
+                                                <p class="title">
+                                                    <i class="fas fa-lock"></i> {{ t('Create.Talents.unavailable') }}
+                                                </p>
+                                                <p v-for="(message, index) in messages(row.talent.id)" :key="index">
+                                                    {{ message }}
+                                                </p>
+                                            </section>
+                                        </Popover>
                                         <Button v-if="row.state === 'added'" disabled class="talent-picker__add">
                                             <i class="fas fa-check"></i>
                                             <span>{{ t('Create.Talents.added') }}</span>
@@ -73,7 +93,7 @@
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
-import LockPopover from '@/components/ui/LockPopover.vue';
+import Popover from '@/components/ui/Popover.vue';
 import type { Prerequisite } from '@/schema/world';
 import { orderByPath, orderChosen, rowState } from '@/utils/talent-list';
 import type { PickProblem } from '@/utils/talent-picks';
