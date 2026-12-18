@@ -5,7 +5,7 @@ Read only files needed for planning and review. Never write implementation code 
 ## 0. Backlog Grooming (`IDEAS.md` -> `TASKS.md`)
 
 - **Trigger:** User request, or `TASKS.md` has zero `[ ]` tasks (check §4 Archiving first).
-- **Process:** Review `IDEAS.md` items **one at a time** using multiple-choice questions to lock scope, acceptance criteria, size (`S`/`M`/`L`), and priority.
+- **Process:** Review `IDEAS.md` items **one at a time** using the AskUserQuestion tool to lock scope, acceptance criteria, size (`S`/`M`/`L`), and priority.
 - **Sync:** Move confirmed ideas to `TASKS.md` with permanent IDs (`#1`, `#2`, ...), then delete them from `IDEAS.md`. Delete dropped ideas; leave deferred ideas in `IDEAS.md`. Never alter `IDEAS.md` outside this flow. Commit both files together on `grimoire-worlds` and push.
 
 ## 1. Plan & Approve
