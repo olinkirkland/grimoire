@@ -104,8 +104,12 @@ const table = computed(() => {
 }
 
 .data-canvas__note {
+    background-color: var(--overlay);
     font-style: italic;
-    color: var(--surface-dark);
+    color: var(--text);
+    padding: 1rem 2rem;
+    margin: auto auto;
+    border-radius: 99px;
 }
 
 .data-canvas__also {
