@@ -413,6 +413,7 @@ PR #38, branch `feat/106-base-fixes`. Hub review 2026-12-18: 341/341 tests, buil
 - Fixed tests: PathCard and ChoiceView query `h1` (PathCard's name is an `h1` now); TheDesignerPage checks `[data-properties-drawer]` instead of the removed `[data-drawer-hint]`; TheHomePage says "Import Character".
 - Home `main` is now `grow overflow-y-auto` (as on the sheet page); `App.vue` untouched. The space after "World:" is `&#32;`, since Vue drops a plain space there.
 - Worker guess: several `h1`s per page (one per PathCard) is an accessibility oddity; left as is.
+- User test: "World: " space approved. The user doesn't want Home to scroll: revert it, make the cards a little smaller so all fits at 1280x720, chevrons left/right of the centre card. Sent back to the worker.
 
 ### Modals + Manage Worlds, popover and talent filter (#97, #99)
 
@@ -425,6 +426,7 @@ PR #37, branch `feat/97-99-modals-popover`. Hub review 2026-12-18. Merges cleanl
 - Guess: "Show unavailable talents (N)" counts every locked talent, shown or not.
 - Guess: Manage Worlds is 64rem wide through a `:global` rule (the modal is teleported).
 - Left alone: the `.modal__actions` tray style; the Inspector's close button (a header toggle, not a modal).
+- User test: modal header, Problems go-to and delete flow approved. Fixes sent back: more padding in Manage Worlds rows; the popover's lock icon is still dark; deleting a world made its character disappear although the warning says it stays (user: keep them, read from the snapshot).
 
 ### World format: core talents on paths + badge (#100)
 
@@ -438,6 +440,7 @@ PR #39, branch `feat/100-world-format`. Hub review 2026-12-18.
 - Guess: a new path's core talent starts as the world's first core talent; new talents go at the end, not linked to the selected path; new text blocks start with badge "Guide".
 - Follow-up: the Data canvas path preview doesn't show the core talent (it didn't before either).
 - Follow-up: snapshots keep only the path talents the character holds.
+- User test: ribbons, Fighter/Wizard talents, path and text forms approved. Data chips and Add buttons are cramped at 1280: left to #101. User decision: drop the migration (no backwards compatibility on `grimoire-worlds`); sent back to the worker.
 
 ## Possible future fixes
 
