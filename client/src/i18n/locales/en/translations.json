@@ -248,7 +248,6 @@
         "Canvas": {
             "no-step": "This world has no steps. Add one in the rail.",
             "no-blocks": "This step has no blocks yet.",
-            "edit": "Edit",
             "edit-block": "Edit this {type} block",
             "broken": "This {type} block has problems, so players won't see it.",
             "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",

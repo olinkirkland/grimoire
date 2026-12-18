@@ -17,7 +17,7 @@
             </ul>
         </template>
         <template #actions>
-            <Button mini data-action="close-problems" @click="emit('close')">{{ t('Designer.close') }}</Button>
+            <Button data-action="close-problems" @click="emit('close')">{{ t('Designer.close') }}</Button>
         </template>
     </Modal>
 </template>

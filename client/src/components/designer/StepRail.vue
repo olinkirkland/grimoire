@@ -60,7 +60,7 @@
                 </template>
             </template>
         </ol>
-        <Button mini full-width data-action="add-step" @click="designer.addStep()">
+        <Button full-width data-action="add-step" @click="designer.addStep()">
             <i class="fas fa-plus-circle"></i>
             <span>{{ t('Designer.Rail.add') }}</span>
         </Button>
@@ -72,8 +72,8 @@
         >
             <p>{{ t('Designer.Rail.remove-body', { step: removingLabel }) }}</p>
             <template #actions>
-                <Button mini data-action="cancel" @click="removing = null">{{ t('Designer.cancel') }}</Button>
-                <Button mini danger data-action="confirm-remove-step" @click="confirmRemove">
+                <Button data-action="cancel" @click="removing = null">{{ t('Designer.cancel') }}</Button>
+                <Button danger data-action="confirm-remove-step" @click="confirmRemove">
                     {{ t('Designer.Rail.remove') }}
                 </Button>
             </template>

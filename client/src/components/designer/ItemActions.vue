@@ -32,8 +32,8 @@
         <Modal :open="removing" :title="removeTitle" v-bind="{ [`data-remove-${name}`]: '' }" @close="removing = false">
             <p>{{ removeBody }}</p>
             <template #actions>
-                <Button mini data-action="cancel" @click="removing = false">{{ t('Designer.cancel') }}</Button>
-                <Button mini danger :data-action="`confirm-remove-${name}`" @click="confirmRemove">
+                <Button data-action="cancel" @click="removing = false">{{ t('Designer.cancel') }}</Button>
+                <Button danger :data-action="`confirm-remove-${name}`" @click="confirmRemove">
                     {{ removeLabel }}
                 </Button>
             </template>

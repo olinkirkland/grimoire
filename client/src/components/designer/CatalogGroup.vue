@@ -44,7 +44,7 @@
         </ul>
         <p v-else class="catalog-group__empty">{{ t('Designer.Catalog.no-talents') }}</p>
         <div v-if="editing && group.path">
-            <Button mini data-action="add-talent" @click="designer.addTalent(group.path.id)">
+            <Button data-action="add-talent" @click="designer.addTalent(group.path.id)">
                 <i class="fas fa-plus"></i>
                 <span>{{ t('Designer.Catalog.add-talent') }}</span>
             </Button>
