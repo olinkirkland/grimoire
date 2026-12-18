@@ -83,3 +83,16 @@ describe('world snapshot', () => {
         expect(snapshotWorld({ worldId: 'other', worldSnapshot: snapshot })).toBeNull();
     });
 });
+
+describe('old snapshots with book pages', () => {
+    it('still read back into a world', () => {
+        const world = loadWorld();
+        const character = sampleCharacter();
+        const snapshot = JSON.parse(JSON.stringify(buildSnapshot(character, world)));
+        for (const path of snapshot.paths) path.page = 3;
+        for (const talent of snapshot.talents) talent.page = 4;
+        const read = snapshotWorld({ worldId: character.worldId, worldSnapshot: snapshot });
+        expect(read).not.toBeNull();
+        expect(read?.talents.length).toBeGreaterThan(0);
+    });
+});

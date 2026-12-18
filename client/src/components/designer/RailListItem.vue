@@ -4,6 +4,7 @@
             v-if="editing"
             ref="input"
             v-model="text"
+            v-bind="NO_AUTOFILL"
             class="rail-item__input"
             :aria-label="t('Designer.Rail.rename-label')"
             data-rename-input
@@ -76,6 +77,7 @@
 
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -176,7 +178,8 @@ function cancel() {
     width: calc(100% - 0.8rem);
     min-width: 0;
     margin: 0.4rem;
-    padding: 0.4rem 0.4rem;
+    // Margin + border + padding match the select button's padding, so the row keeps its height while renaming.
+    padding: 0.3rem 0.4rem;
     font: inherit;
     color: var(--primary);
     background-color: var(--background);

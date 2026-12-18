@@ -8,6 +8,7 @@
             :value="textValue(value)"
             :placeholder="placeholder"
             :data-field="name"
+            v-bind="NO_AUTOFILL"
             @input="onInput"
         ></textarea>
         <input
@@ -17,12 +18,14 @@
             :value="textValue(value)"
             :placeholder="placeholder"
             :data-field="name"
+            v-bind="NO_AUTOFILL"
             @input="onInput"
         />
     </FieldShell>
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { textValue } from '@/utils/block-fields';
 import { useId } from 'vue';
 import FieldShell from './FieldShell.vue';

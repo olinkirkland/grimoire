@@ -894,7 +894,6 @@
             "name": "Weapon Mastery",
             "path": "fighter",
             "core": true,
-            "page": 65,
             "text": "Choose a fighting style you have mastered: _brawling—dual-wielding—one-handed—ranged—two-handed_. When you fight, defend, or assist in your style, take +1d. Each scene, you have **2 mastery** to spend when using this style to add a critical effect.\nExample maneuvers: _blind—disarm—knockdown—pin down—pull—push—sunder—unnerve_.",
             "growth": "At levels 3 and 6, gain +1 mastery per scene.",
             "trackers": [
@@ -945,7 +944,6 @@
             "name": "Arcane Training",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
             "tags": ["spellcaster"],
             "prerequisites": [
@@ -1017,7 +1015,6 @@
             "name": "Bulwark",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "Each session, you have a **2d Bulwark** resource pool from armor or other defenses. When you take physical harm, you can roll the pool to ignore the damage.",
             "trackers": [
                 {
@@ -1033,7 +1030,6 @@
             "name": "Control",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "Once per session, you can declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can **interrupt** them. On a perfect, **take spark**. You can **push yourself** to do it again.",
             "trackers": [
                 {
@@ -1049,7 +1045,6 @@
             "name": "Got Your Back",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "Once per session, you can assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both **take spark**. You can **push yourself** to do it again.",
             "trackers": [
                 {
@@ -1065,7 +1060,6 @@
             "name": "Measured Tones",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "When you speak in measured tones, people always stop and listen—you can declare **low stakes** if desired. Unless completely surprised, you can **push yourself** to **interrupt** an impact move initiating aggression. If you change their mind, **take spark**.",
             "trackers": [
                 {
@@ -1081,7 +1075,6 @@
             "name": "Swift Recovery",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "On a perfect roll with an unmarked stat, clear a mark on another stat."
         },
         {
@@ -1089,7 +1082,6 @@
             "name": "Tactician",
             "path": "fighter",
             "core": false,
-            "page": 66,
             "text": "Once per session during an intense action sequence, you tag 3 scene elements right away, and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they **take spark**. You can **push yourself** to do it again.",
             "trackers": [
                 {
@@ -1105,7 +1097,6 @@
             "name": "Spellcraft",
             "path": "wizard",
             "core": true,
-            "page": 87,
             "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible (below). Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.\nYou can learn new theorems from studying and experimenting with scrolls, consuming them.",
             "growth": "At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.",
             "tags": ["spellcaster"],
@@ -1172,7 +1163,6 @@
             "name": "Alchemist",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "Each session, you have a **4d Potions** resource pool. You can have a **trivial potion** (spell effect) by rolling the pool, or drop 1d and roll to make it a **minor potion** (potent spell effect). You know recipes for your spell theorems, plus two more. Learn new recipes by sacrificing potions you find.\nTrivial potions offer a single use magic effect, while minor potions bestow a single potent effect. Reflavor the container as an inscribed rune, carved twig, or even a delicious pastry!",
             "trackers": [
                 {
@@ -1229,7 +1219,6 @@
             "name": "Archivist",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "You gain **2 minor** and **1 major arcana** that you've either found or created. When you roll an arcana's power pool, you drop 1 fewer die unless it's the last."
         },
         {
@@ -1237,7 +1226,6 @@
             "name": "Component Pouch",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "Each session, you have a **2d Components** resource pool to help focus your magic. When you get a messy or grim on spellcasting, you can roll the pool to increase a die result by 1 (3→4). Describe what reagent helped.",
             "prerequisites": [
                 {
@@ -1259,7 +1247,6 @@
             "name": "Colleagues",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "In every city, some towns, and the occasional dungeon, you can find a powerful, eccentric wizardly colleague who owes you a favor—or maybe you owe them one. If you go out of your way to meet and catch up, take **spark**, and they may trade theorem research with you."
         },
         {
@@ -1267,7 +1254,6 @@
             "name": "Countermagic",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "Each session, you have a **2d power** pool you can use to interrupt hostile magic. On a perfect, you can turn the magic back on the source.",
             "trackers": [
                 {
@@ -1283,7 +1269,6 @@
             "name": "Mastered Theorem",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra potent spell casting of it per session. Your name becomes linked to it, and it begins to spread in popularity throughout wizardry—track it with campaign pools.",
             "prerequisites": [
                 {
@@ -1314,7 +1299,6 @@
             "name": "Specialty School",
             "path": "wizard",
             "core": false,
-            "page": 88,
             "text": "Choose the arcane school of your focus. All of your spell theorems now have it plus another school. When casting, choose which school to use. When you get a critical with this arcane school, take **spark**.",
             "prerequisites": [
                 {
@@ -1340,8 +1324,7 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively.",
-                    "page": 51
+                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively."
                 },
                 {
                     "type": "crucible",
@@ -1379,8 +1362,7 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world.",
-                    "page": 50
+                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world."
                 },
                 {
                     "type": "choice",
@@ -1485,8 +1467,7 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below.",
-                    "page": 52
+                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below."
                 },
                 {
                     "type": "choice",
@@ -1503,8 +1484,7 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Choose either a **talent** from your path's list or a non-core talent from another path.\nExplain how your character picked up these skills.",
-                    "page": 54
+                    "body": "Choose either a **talent** from your path's list or a non-core talent from another path.\nExplain how your character picked up these skills."
                 },
                 {
                     "type": "talent-picker",
@@ -1522,8 +1502,7 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls.",
-                    "page": 14
+                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls."
                 },
                 {
                     "type": "stats",
