@@ -216,6 +216,12 @@ onBeforeUnmount(() => {
         color: var(--background);
     }
 
+    :deep(i),
+    :deep(.fas),
+    :deep(svg) {
+        color: var(--background);
+    }
+
     :deep(a) {
         color: var(--secondary-light);
     }

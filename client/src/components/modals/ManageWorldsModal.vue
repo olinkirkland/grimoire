@@ -28,7 +28,7 @@
             <li
                 v-for="entry in worldStore.entries"
                 :key="entry.id"
-                class="manage-worlds__row flex flex-wrap items-center gap-3 p-3"
+                class="manage-worlds__row flex flex-wrap items-center gap-4 px-5 py-4"
                 :class="{ 'manage-worlds__row--active': entry.id === worldStore.world.id }"
                 :data-world-row="entry.id"
             >

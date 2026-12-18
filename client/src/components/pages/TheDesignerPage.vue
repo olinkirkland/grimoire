@@ -152,6 +152,8 @@ function onDeleteWorld() {
     confirmDelete.value = false;
     if (!id) return;
     leaving = true;
+    // Its characters stay, read from the copy of the world they carry.
+    characterStore.keepWorld(id);
     worldStore.remove(id);
     void router.push({ name: PageName.HOME }).finally(() => {
         leaving = false;

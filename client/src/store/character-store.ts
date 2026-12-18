@@ -149,6 +149,19 @@ export const useCharacterStore = defineStore('character', () => {
         if (!writeCharacters(list)) notice.value = 'save-failed';
     }
 
+    /**
+     * Gives every character of a world the copy of it they carry, before the world is deleted. Saving only writes a
+     * fresh copy for characters changed this session, and keeps it out of the list in memory, so without this the
+     * characters of a deleted world could lose the only record of it: they stay, read from the copy, but can't be edited.
+     */
+    function keepWorld(worldId: string) {
+        const world = worldStore.worldById(worldId);
+        if (!world) return;
+        characters.value = characters.value.map((entry) =>
+            entry.worldId === worldId ? withSnapshot(entry, world) : entry
+        );
+    }
+
     load();
     watch(characters, save, { deep: true });
     watch(currentId, (id) => writeCurrentCharacterId(id));
@@ -261,6 +274,7 @@ export const useCharacterStore = defineStore('character', () => {
         add,
         isListed,
         worldOf,
+        keepWorld,
         dismissNotice
     };
 });
