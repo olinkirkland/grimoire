@@ -48,7 +48,6 @@
     "Settings": {
         "open": "Settings",
         "title": "Settings",
-        "close": "Close",
         "delete": "Delete character",
         "confirm-title": "Delete character",
         "confirm": "Delete {name} for good? This can't be undone.",
@@ -121,10 +120,9 @@
             "add": "Add",
             "added": "Added",
             "remove": "Remove",
-            "show-unavailable": "Show unavailable talents",
+            "show-unavailable": "Show unavailable talents ({count})",
             "unavailable": "Unavailable",
             "why-unavailable": "Why {talent} is unavailable",
-            "close": "Close",
             "rule": {
                 "path": "Only for the {name} path",
                 "path-not": "Not for the {name} path",
@@ -173,17 +171,16 @@
             "manage": "Manage worlds"
         },
         "Manage": {
-            "title": "Worlds",
+            "title": "Manage Worlds",
+            "intro": "A world defines the steps and content for making a character. Every character is made in a world: use one to build characters in it, or edit your own.",
             "new": "New world",
             "import": "Import",
-            "active": "In use",
             "read-only": "Read-only",
             "problems": "No problems | 1 problem | {count} problems",
-            "use": "Use this world",
+            "use": "Use",
+            "current": "Current",
             "duplicate": "Duplicate",
-            "edit": "Edit",
-            "delete": "Delete",
-            "close": "Close"
+            "edit": "Edit"
         },
         "Delete": {
             "title": "Delete world",
@@ -222,7 +219,6 @@
         "export": "Export JSON",
         "exit": "Exit",
         "cancel": "Cancel",
-        "close": "Close",
         "unknown-type": "unknown block",
         "Blocked": {
             "missing": "There is no world by that name in your library.",
@@ -261,13 +257,15 @@
             "title": "World Settings",
             "name": "Name",
             "description": "Description",
-            "id": "World id: {id}"
+            "id": "World id: {id}",
+            "delete": "Delete world"
         },
         "Problems": {
             "title": "Problems in this world",
             "none": "This world has no problems.",
             "intro": "The world still opens and saves; players won't see the parts with problems.",
-            "root": "(the world)"
+            "root": "(the world)",
+            "go-to": "Go to this problem"
         },
         "Leave": {
             "title": "Save your changes?",

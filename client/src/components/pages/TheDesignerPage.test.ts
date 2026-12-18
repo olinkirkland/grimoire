@@ -102,12 +102,42 @@ describe('TheDesignerPage', () => {
         expect(find('[data-action="show-problems"]')?.textContent).toContain('1 problem');
         await click('[data-action="show-problems"]');
         expect(findAll('[data-problem]')[0]?.textContent).toContain('steps[0].blocks[1]');
-        await click('[data-action="close-problems"]');
+        await click('[data-problems] .modal__close');
         expect(find('[data-broken-block]')).not.toBeNull();
         await click('[data-mode="test"]');
         expect(find('[data-canvas-block]')).toBeNull();
         expect(find('[data-designer-canvas]')?.textContent).toContain('Hello there');
         expect(find('[data-left-out]')).not.toBeNull();
+    });
+
+    it("disables Problems when there are none, and a problem's go-to button selects its block", async () => {
+        await mountAt('/designer/mine');
+        const none = find('[data-action="show-problems"]') as HTMLButtonElement;
+        expect(none.disabled).toBe(true);
+        unmount();
+        document.body.innerHTML = '';
+
+        await mountAt('/designer/half');
+        expect((find('[data-action="show-problems"]') as HTMLButtonElement).disabled).toBe(false);
+        await click('[data-action="show-problems"]');
+        const goTo = find('[data-problem] [data-action="go-to-problem"]');
+        expect(goTo?.getAttribute('aria-label')).toBe('Go to this problem');
+        goTo?.click();
+        await nextTick();
+        expect(useDesignerStore().selection).toEqual({ kind: 'block', index: 1 });
+        expect(useDesignerStore().stepIndex).toBe(0);
+        await vi.waitFor(() => expect(find('[data-problems]')).toBeNull());
+    });
+
+    it('deletes the world being edited from World Settings and goes Home', async () => {
+        await mountAt('/designer/half');
+        await click('[data-designer-bar] [data-action="world-settings"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal] [data-action="delete-world"]')).not.toBeNull());
+        await click('[data-settings-modal] [data-action="delete-world"]');
+        await vi.waitFor(() => expect(find('[data-delete-world]')).not.toBeNull());
+        await click('[data-action="confirm-delete-world"]');
+        await vi.waitFor(() => expect(router.currentRoute.value.path).not.toContain('/designer/'));
+        expect(useWorldStore().has('half')).toBe(false);
     });
 
     it('adds steps, renames and removes them in Step Properties, then saves', async () => {
@@ -174,7 +204,7 @@ describe('TheDesignerPage', () => {
         await nextTick();
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');
         expect(find('[data-save-label]')?.textContent).toBe('Save*');
-        await click('[data-action="close-settings"]');
+        await click('[data-settings-modal] .modal__close');
         await vi.waitFor(() => expect(find('[data-settings-modal]')).toBeNull());
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');
     });

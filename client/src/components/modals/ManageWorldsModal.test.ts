@@ -42,7 +42,7 @@ const click = async (selector: string) => {
     await nextTick();
 };
 const rowNames = () =>
-    Array.from(document.body.querySelectorAll('[data-world-row] strong')).map((name) => name.textContent);
+    Array.from(document.body.querySelectorAll('[data-world-row] [data-row-name]')).map((name) => name.textContent);
 
 async function openManage() {
     await click('[data-action="manage-worlds"]');
@@ -66,24 +66,31 @@ describe('world panel and Manage worlds', () => {
 
     it('shows the current world at the foot of Home', async () => {
         const { root, unmount } = await mountHome();
-        expect(root.querySelector('[data-world-name]')?.textContent).toBe('Grimwild (Default)');
+        expect(root.querySelector('[data-world-name]')?.textContent).toBe('Grimwild');
         unmount();
     });
 
-    it('lists the worlds; the default has no Edit or Delete and is marked as in use', async () => {
+    it('lists the worlds; the default has no Edit and shows Current, the others Use and Edit; none has Delete', async () => {
         localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { unmount } = await mountHome();
         await openManage();
-        expect(rowNames()).toEqual(['Grimwild (Default)', 'Other World']);
+        expect(rowNames()).toEqual(['Grimwild', 'Other World']);
         const defaultRow = find(`[data-world-row="${DEFAULT_WORLD_ID}"]`);
         expect(defaultRow?.classList.contains('manage-worlds__row--active')).toBe(true);
-        expect(defaultRow?.textContent).toContain('In use');
+        expect(defaultRow?.textContent).not.toContain('In use');
         expect(defaultRow?.querySelector('[data-action="edit-world"]')).toBeNull();
         expect(defaultRow?.querySelector('[data-action="delete-world"]')).toBeNull();
-        expect(defaultRow?.querySelector('[data-action="use-world"]')).toBeNull();
+        const current = defaultRow?.querySelector<HTMLButtonElement>('[data-action="use-world"]');
+        expect(current?.textContent?.trim()).toBe('Current');
+        expect(current?.disabled).toBe(true);
         const otherRow = find('[data-world-row="other-world"]');
         expect(otherRow?.querySelector('[data-action="edit-world"]')).not.toBeNull();
-        expect(otherRow?.querySelector('[data-action="delete-world"]')).not.toBeNull();
+        expect(otherRow?.querySelector('[data-action="delete-world"]')).toBeNull();
+        const use = otherRow?.querySelector<HTMLButtonElement>('[data-action="use-world"]');
+        expect(use?.textContent?.trim()).toBe('Use');
+        expect(use?.disabled).toBe(false);
+        expect(find('[data-manage-worlds] [data-action="close-worlds"]')).toBeNull();
+        expect(find('[data-manage-worlds]')?.textContent).toContain('A world defines');
         unmount();
     });
 
@@ -92,11 +99,11 @@ describe('world panel and Manage worlds', () => {
         await openManage();
         await click('[data-action="new-world"]');
         await click(`[data-world-row="${DEFAULT_WORLD_ID}"] [data-action="duplicate-world"]`);
-        expect(rowNames()).toEqual(['Grimwild (Default)', 'Untitled World', 'Grimwild (Default) (copy)']);
+        expect(rowNames()).toEqual(['Grimwild', 'Untitled World', 'Grimwild (copy)']);
         const copyId = worlds.entries[2]?.id ?? '';
         await click(`[data-world-row="${copyId}"] [data-action="use-world"]`);
         expect(worlds.world.id).toBe(copyId);
-        expect(root.querySelector('[data-world-name]')?.textContent).toBe('Grimwild (Default) (copy)');
+        expect(root.querySelector('[data-world-name]')?.textContent).toBe('Grimwild (copy)');
         unmount();
     });
 
@@ -131,26 +138,6 @@ describe('world panel and Manage worlds', () => {
         expect(router.currentRoute.value.path).toBe('/designer/other-world');
         expect(root.querySelector('[data-designer-name]')?.textContent).toBe('Other World');
         expect(find('[data-manage-worlds]')).toBeNull();
-        unmount();
-    });
-
-    it('asks before deleting, warns about its characters, and falls back to the default', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'other-world' }]));
-        const { worlds, characters, unmount } = await mountHome();
-        worlds.setActive('other-world');
-        await openManage();
-        await click('[data-world-row="other-world"] [data-action="delete-world"]');
-        expect(find('[data-delete-world]')?.textContent).toContain(
-            "1 character was made in this world; it stays but can't be edited."
-        );
-        await click('[data-action="cancel-delete-world"]');
-        expect(worlds.has('other-world')).toBe(true);
-        await click('[data-world-row="other-world"] [data-action="delete-world"]');
-        await click('[data-action="confirm-delete-world"]');
-        expect(worlds.has('other-world')).toBe(false);
-        expect(worlds.world.id).toBe(DEFAULT_WORLD_ID);
-        expect(characters.characters).toHaveLength(1);
         unmount();
     });
 });

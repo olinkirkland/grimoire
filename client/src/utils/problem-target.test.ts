@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { problemTarget } from './problem-target';
+
+describe('problemTarget', () => {
+    it('finds steps and their blocks', () => {
+        expect(problemTarget('steps[2].blocks[1].bind')).toEqual({ kind: 'step', index: 2, block: 1 });
+        expect(problemTarget('steps[0].id')).toEqual({ kind: 'step', index: 0, block: null });
+    });
+    it('finds talents, talent page blocks, paths and tables', () => {
+        expect(problemTarget('talents[3].prerequisites[0].x')).toEqual({ kind: 'talent', index: 3 });
+        expect(problemTarget('talents[3].blocks[2]')).toEqual({ kind: 'talent-page', index: 3, block: 2 });
+        expect(problemTarget('paths[1].id')).toEqual({ kind: 'path', index: 1 });
+        expect(problemTarget('tables.heritage-folk.entries[0]')).toEqual({ kind: 'table', id: 'heritage-folk' });
+        expect(problemTarget('tables["a b"].label')).toEqual({ kind: 'table', id: 'a b' });
+    });
+    it('is null for anything else', () => {
+        expect(problemTarget('')).toBeNull();
+        expect(problemTarget('name')).toBeNull();
+    });
+});
