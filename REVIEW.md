@@ -326,7 +326,8 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 
 ### Designer polish (#89)
 
-- Top-bar overlap: World Settings covered the Edit/Test toggle at 1280 and 1024; sent back to the worker to fix.
+- Top-bar overlap: World Settings covered the Edit/Test toggle at 1280 and 1024. Fixed in 1d5085f: World Settings now sits after the world name, and the name shortens with an ellipsis; checked at 1280 and 1024.
+- Follow-up: the Edit/Test toggle is no longer exactly centred in the top bar.
 - Guess: side panels are `min(36rem, 28vw)` each (360px at 1280px, about 287px at 1024px).
 - Guess: Escape does nothing to the block selection while a modal is open (it closes the modal instead); presses inside the properties drawer keep the selection.
 
