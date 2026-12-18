@@ -1,22 +1,22 @@
 <template>
     <header class="designer-bar flex items-center gap-5 px-5 py-2.5" data-designer-bar>
         <div class="flex flex-col grow basis-0 overflow-hidden">
-            <span class="designer-bar__crumb">{{ t('Designer.worlds') }}</span>
+            <span class="designer-bar__crumb">{{ t('Designer.world') }}</span>
             <strong class="designer-bar__name" data-designer-name>{{ name }}</strong>
         </div>
         <div class="designer-bar__modes flex" role="group" :aria-label="t('Designer.mode')">
-            <Button
+            <button
                 v-for="item in modes"
                 :key="item"
-                mini
-                :pressed="designer.mode === item"
+                class="designer-bar__mode flex items-center gap-2 px-5 py-1.5"
+                :class="{ 'designer-bar__mode--active': designer.mode === item }"
                 :aria-pressed="designer.mode === item"
                 :data-mode="item"
                 @click="designer.setMode(item)"
             >
                 <i :class="item === 'edit' ? 'fas fa-pen' : 'fas fa-play'"></i>
                 <span>{{ t(`Designer.Mode.${item}`) }}</span>
-            </Button>
+            </button>
         </div>
         <div class="flex items-center justify-end gap-3 grow basis-0">
             <button
@@ -81,6 +81,43 @@ const problems = computed(() => designer.loaded?.errors.length ?? 0);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
+}
+
+.designer-bar__modes {
+    border: 1px solid var(--primary-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+// A segmented toggle: the active mode is filled olive and looks pressed in; the other stays on paper.
+.designer-bar__mode {
+    font-size: 1.4rem;
+    color: var(--primary-dark);
+    background-color: var(--background);
+
+    i {
+        color: inherit;
+    }
+
+    & + & {
+        border-left: 1px solid var(--primary-dark);
+    }
+
+    &:hover:not(.designer-bar__mode--active) {
+        background-color: var(--primary-light);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: -4px;
+    }
+}
+
+.designer-bar__mode--active {
+    font-weight: bold;
+    color: var(--background);
+    background-color: var(--primary);
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3);
 }
 
 .designer-bar__problems {

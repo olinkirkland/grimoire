@@ -12,13 +12,13 @@
         </div>
         <template v-else>
             <!-- The designer needs room for three panes; narrower windows get a message instead. -->
-            <div class="lg:hidden grow flex flex-col items-center justify-center gap-4 p-6" data-designer-narrow>
+            <div class="designer__narrow grow flex-col items-center justify-center gap-4 p-6" data-designer-narrow>
                 <h2>{{ t('Designer.narrow') }}</h2>
                 <router-link :to="{ name: PageName.HOME }" class="designer__home">{{
                     t('Designer.back-home')
                 }}</router-link>
             </div>
-            <div class="max-lg:hidden grow flex flex-col overflow-hidden" data-designer-workspace>
+            <div class="designer__workspace grow flex-col overflow-hidden" data-designer-workspace>
                 <DesignerTopBar @save="onSave" @export="onExport" @exit="onExit" @problems="showProblems = true" />
                 <div class="designer__panes grow overflow-hidden">
                     <StepRail />
@@ -156,6 +156,24 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .designer__home {
     color: var(--primary-dark);
+}
+
+// Exactly one of these shows: the message below 1024px, the designer from 1024px. Their `display` lives here,
+// not in utilities, because an unlayered `flex` utility would beat a `lg:hidden` one.
+.designer__narrow {
+    display: flex;
+
+    @media (min-width: 1024px) {
+        display: none;
+    }
+}
+
+.designer__workspace {
+    display: none;
+
+    @media (min-width: 1024px) {
+        display: flex;
+    }
 }
 
 .designer__panes {

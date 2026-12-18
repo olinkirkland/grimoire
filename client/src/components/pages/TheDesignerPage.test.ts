@@ -69,7 +69,14 @@ describe('TheDesignerPage', () => {
         await mountAt('/designer/mine');
         expect(find('[data-designer-name]')?.textContent).toBe('My World');
         expect(railLabels()).toEqual(testWorld.steps.map((step) => step.label));
-        expect(find('[data-designer-narrow]')).not.toBeNull();
+        // jsdom has no media queries: the switch lives in SCSS, so neither side may carry a display utility
+        // (an unlayered `flex` would beat `lg:hidden` and show both).
+        for (const selector of ['[data-designer-narrow]', '[data-designer-workspace]']) {
+            const classes = Array.from(find(selector)?.classList ?? []);
+            expect(classes.filter((name) => /^(max-)?(lg:)?(flex|hidden|block|grid)$/.test(name))).toEqual([]);
+        }
+        expect(find('[data-mode="edit"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(find('[data-mode="test"]')?.getAttribute('aria-pressed')).toBe('false');
         const frames = findAll('[data-canvas-block]');
         expect(frames.length).toBe(testWorld.steps[0].blocks.length);
         expect(find('[data-drawer-hint]')).not.toBeNull();
