@@ -87,8 +87,9 @@ the logo only, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The r
 - **Input group**: the label is a tab inside the field on the left (`surface` fill, `surface-dark` border). Typed text is
   olive; placeholders are italic at 50%. Focus ring 2px `primary-dark`, offset 2px.
 - **Card**: `background` fill, `surface-border` border. **Reference card** holds a step's instructions. It adds a notched ribbon
-  label (h5 style) before the text by itself, so every reference card starts the same way; the label reads **Guide**. No book icon and no page numbers. **Toggle card** has a shadow when off
-  and a flat `primary-light` fill when on. _Restyle coming from a reference image._
+  label (h5 style) before the text by itself, so every reference card starts the same way; the label reads **Guide**. No book icon and no page numbers. **Toggle card**: decided Ledger style
+  (variation 8 in `design/variations/toggle-card.html`, task #93): options share one ruled grid, a chosen cell fills
+  `primary-light`, and at the pick limit the rest fade.
   **Badge** is a 10% olive tint at 14px.
 - **Step row**: steps run left to right like chapter tabs, scrolling sideways on small screens; the active one turns
   olive with a 4px underline. ◈ marks a core-talent step, ⬦ a talent step; the path step reads "Path of the Wizard".
