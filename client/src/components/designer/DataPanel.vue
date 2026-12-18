@@ -1,15 +1,10 @@
 <template>
     <div class="flex flex-col grow min-h-0" data-data-panel>
         <div class="flex flex-col gap-3 px-3 pb-3">
-            <Button primary full-width data-action="new-data" @click="showNew = true">
-                <i class="fas fa-plus-circle"></i>
-                <span>{{ t('Designer.Data.new') }}</span>
-            </Button>
-            <div class="grid grid-cols-2 gap-2" data-data-filters>
+            <ButtonBar full-width data-data-filters>
                 <Button
                     v-for="option in DATA_KINDS"
                     :key="option"
-                    full-width
                     :pressed="designer.dataFilter === option"
                     :aria-pressed="designer.dataFilter === option"
                     :data-filter="option"
@@ -17,7 +12,7 @@
                 >
                     {{ t(`Designer.Data.filter.${option}`) }}
                 </Button>
-            </div>
+            </ButtonBar>
             <TextInput
                 :label="t('Designer.Data.search')"
                 name="data-search"
@@ -70,6 +65,12 @@
                 </RailListItem>
             </ul>
         </div>
+        <div class="data-panel__foot p-3">
+            <Button primary full-width data-action="new-data" @click="showNew = true">
+                <i class="fas fa-plus-circle"></i>
+                <span>{{ t('Designer.Data.new') }}</span>
+            </Button>
+        </div>
         <NewItemModal
             :open="showNew"
             :title="t('Designer.Data.new-title')"
@@ -84,6 +85,7 @@
 <script setup lang="ts">
 import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
+import ButtonBar from '@/components/ui/ButtonBar.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
@@ -101,10 +103,10 @@ import { useI18n } from 'vue-i18n';
 import NewItemModal from './NewItemModal.vue';
 import RailListItem from './RailListItem.vue';
 
-// Data mode of the left panel: New Data (a dialog: pick path, talent or table, type a name) above the category
-// chips (paths, core talents, talents, tables; one at a time) and a search box, then a scrolling list of that
-// category sorted by name (a table a crucible rolls on is tagged, a talent with a page shows a page icon). An empty
-// category shows an add button where the list would be. Something in the list is always selected; its form fills the
+// Data mode of the left panel: the category chips (paths, core talents, talents, tables; one at a time) and a
+// search box above a scrolling list of that category sorted by name (a table a crucible rolls on is tagged, a talent with a page shows a page icon). An empty
+// category shows an add button where the list would be. New Data (a dialog: pick path, talent or table, type a name)
+// is pinned at the bottom. Something in the list is always selected; its form fills the
 // wide properties panel.
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -132,6 +134,10 @@ function create(kind: DataKind, name: string) {
 </script>
 
 <style scoped lang="scss">
+.data-panel__foot {
+    border-top: 1px solid var(--surface-border);
+}
+
 .data-panel__empty {
     font-size: 1.4rem;
     font-style: italic;

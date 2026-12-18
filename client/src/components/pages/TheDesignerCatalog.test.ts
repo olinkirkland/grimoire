@@ -121,6 +121,19 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-new-item-modal]')).not.toBeNull();
     });
 
+    it('opens a talent’s page in Steps mode from its form', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        const paged = testWorld.talents.find((talent) => 'blocks' in talent)!;
+        await click(`[data-filter="${paged.core ? 'core' : 'talent'}"]`);
+        await click(`[data-data-item="talent-${talentIndex(paged.id)}"] [data-action="select-data"]`);
+        expect(find('[data-talent-form] [data-action="edit-page"]')?.textContent).toContain('Open page');
+        await click('[data-talent-form] [data-action="edit-page"]');
+        expect(find('[data-steps-panel]')).not.toBeNull();
+        expect(find('[data-talent-page-header]')).not.toBeNull();
+        expect(find(`[data-rail-talent-page].rail-item--current`)).not.toBeNull();
+    });
+
     it('shows a page icon on talents that have a page', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
