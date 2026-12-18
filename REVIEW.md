@@ -362,7 +362,13 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 
 - Guess: path options are marked by a `path` flag on the option, not by the block's source.
 - Guess: description and also-known-as are plain text, not RichText.
-- Hub check: cards rendered 184px wide because `.choice__options` sets fixed grid columns that override `grid-cols-2`. Sent back.
+- Hub check: cards rendered 184px wide because `.choice__options` sets fixed grid columns that override `grid-cols-2`. Sent back; fixed with a `.choice__options--paths` modifier (two 475px columns at 1280x720).
+
+### Fix base tests after summary change (#95)
+
+- Guess: path labels Wizard/Fighter in the tests come from `test-world.json`.
+- Removed the unused `HomeDeck.wises` key and `.wises` style.
+- Hub check: 336 tests, build and Prettier pass with #92, #94 and #95 together.
 
 ### Modals, Tab style (#94)
 
@@ -370,7 +376,7 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 - Guess: new i18n key `Modal.close`.
 - Guess: Close is last in the DOM, so it is last in Tab order.
 - Guess: long titles wrap inside the tab.
-- Hub check: the title shows uppercase small ("WORLDS") because the global h3 style is uppercase; the mockup had sentence case.
+- Hub check: the title showed uppercase small ("WORLDS") from the global h3; the user chose sentence case and the worker fixed it.
 - Follow-up: comment in `TheDesignerPage.vue` still says "Discard"; a test title still says "Discard leaves".
 
 ## Possible future fixes
