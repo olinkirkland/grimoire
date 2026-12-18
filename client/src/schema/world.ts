@@ -16,6 +16,10 @@ export const pathSchema = z.strictObject({
     /** Other names for the path, e.g. "Blademaster, Warrior, Sergeant". */
     also: gameTextSchema.optional(),
     description: gameTextSchema,
+    /** The core talent the path is based on: a talent with `core: true`. Several paths may share one. */
+    coreTalent: idSchema,
+    /** Non-core talents tied to the path: `path-only` pickers offer only these. */
+    talents: z.array(idSchema).optional(),
     /** What following this path gives, e.g. `spellcaster`; `tag` prerequisites read it. */
     tags: z.array(idSchema).optional()
 });
@@ -39,7 +43,7 @@ export const prerequisiteSchema = z.discriminatedUnion('kind', [
 export const talentSchema = z.strictObject({
     id: idSchema,
     name: gameTextSchema,
-    path: idSchema,
+    /** A core talent is given by the paths that name it in `coreTalent`, never picked. */
     core: z.boolean(),
     text: gameTextSchema,
     growth: gameTextSchema.nullable().optional(),

@@ -42,10 +42,17 @@ describe('test world content', () => {
         }
     });
 
-    it('has the Fighter and Wizard talents with page numbers', () => {
-        const talents = parsed().talents;
-        const byPath = (path: string) => talents.filter((talent) => talent.path === path);
-        expect(byPath('fighter').map((talent) => talent.id)).toEqual([
+    it('has the Fighter and Wizard, each naming its core talent and its other talents', () => {
+        const world = parsed();
+        const byPath = (id: string) => {
+            const path = world.paths.find((candidate) => candidate.id === id);
+            return [path?.coreTalent, ...(path?.talents ?? [])];
+        };
+        expect(world.talents.filter((talent) => talent.core).map((talent) => talent.id)).toEqual([
+            'weapon-mastery',
+            'spellcraft'
+        ]);
+        expect(byPath('fighter')).toEqual([
             'weapon-mastery',
             'arcane-training',
             'bulwark',
@@ -55,7 +62,7 @@ describe('test world content', () => {
             'swift-recovery',
             'tactician'
         ]);
-        expect(byPath('wizard').map((talent) => talent.id)).toEqual([
+        expect(byPath('wizard')).toEqual([
             'spellcraft',
             'alchemist',
             'archivist',

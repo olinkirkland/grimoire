@@ -1,5 +1,6 @@
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import type { Prerequisite, Talent, World } from '@/schema/world';
+import { coreTalent, isPathTalent } from './path-talents';
 
 /** Why a talent can't be added right now. */
 export type PickProblem =
@@ -11,11 +12,7 @@ export type PickProblem =
     /** Held talents whose prerequisites would stop holding if it were added. */
     | { reason: 'breaks'; talents: Talent[] };
 
-/** The core talent of a path, if the path has one. */
-export function coreTalent(world: World, pathId: string | undefined): Talent | undefined {
-    if (!pathId) return undefined;
-    return world.talents.find((talent) => talent.path === pathId && talent.core);
-}
+export { coreTalent } from './path-talents';
 
 function talentsById(world: World, ids: readonly string[]): Talent[] {
     return ids.flatMap((id) => world.talents.find((talent) => talent.id === id) ?? []);
@@ -50,14 +47,14 @@ export function unmetPrerequisites(
 }
 
 /** Whether the picker's mode lets `talent` be picked at all on `pathId` (prerequisites aside). */
-function inMode(config: TalentPickerBlock, talent: Talent, pathId: string): boolean {
+function inMode(config: TalentPickerBlock, world: World, talent: Talent, pathId: string): boolean {
     if (talent.core) return false;
-    return config.mode !== 'path-only' || talent.path === pathId;
+    return config.mode !== 'path-only' || isPathTalent(world, pathId, talent.id);
 }
 
 /** Every talent the picker's mode offers. Core talents are never picked. */
 export function pickableTalents(config: TalentPickerBlock, world: World, pathId: string): Talent[] {
-    return world.talents.filter((talent) => inMode(config, talent, pathId));
+    return world.talents.filter((talent) => inMode(config, world, talent, pathId));
 }
 
 /** How many picks the player makes, core talent not included. */
@@ -81,7 +78,7 @@ export function pickProblem(
 ): PickProblem | null {
     if (picked.includes(talentId)) return { reason: 'taken' };
     const talent = world.talents.find((candidate) => candidate.id === talentId);
-    if (!talent || !inMode(config, talent, pathId)) return { reason: 'full' };
+    if (!talent || !inMode(config, world, talent, pathId)) return { reason: 'full' };
     if (checksPrerequisites(config)) {
         const core = coreTalent(world, pathId);
         const held = [...(core ? [core.id] : []), ...picked];
@@ -125,7 +122,7 @@ export function syncTalentPicks(
     const picks = [...new Set(current)].filter((id) => !coreIds.has(id));
     if (!pathId) return picks;
     let kept = talentsById(world, picks)
-        .filter((talent) => inMode(config, talent, pathId))
+        .filter((talent) => inMode(config, world, talent, pathId))
         .map((talent) => talent.id)
         .slice(0, config.picks);
     if (checksPrerequisites(config)) {

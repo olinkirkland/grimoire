@@ -1,4 +1,4 @@
-import { rawItemId, rawItemName, rawItems, rawTalentCore, rawTalentPath, hasTalentPage } from './designer-catalog';
+import { rawItemId, rawItemName, rawItems, rawTalentCore, hasTalentPage } from './designer-catalog';
 import { rawStepBlocks, rawSteps } from './designer-draft';
 import type { WorldDocument } from './world-library';
 
@@ -12,7 +12,7 @@ export interface CatalogTalent {
     page: boolean;
 }
 
-/** A stored path with its talents, or (path null) the talents whose path is missing. */
+/** A stored path with the talents it names, or (path null) the talents no path names. */
 export interface CatalogGroup {
     path: { index: number; raw: unknown; id: string; name: string } | null;
     talents: CatalogTalent[];
@@ -27,20 +27,36 @@ function coreFirst(talents: CatalogTalent[]): CatalogTalent[] {
     return [...talents.filter((talent) => talent.core), ...talents.filter((talent) => !talent.core)];
 }
 
+function stringList(value: unknown): string[] {
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+/** The talent ids a stored path names: its `coreTalent` first, then its `talents`. */
+function pathTalentIds(raw: unknown): string[] {
+    const item = typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+    const core = typeof item.coreTalent === 'string' && item.coreTalent ? [item.coreTalent] : [];
+    return [...core, ...stringList(item.talents)];
+}
+
 /**
- * The draft's paths in stored order, each with its talents (core first), then a "No path" group (path null) of
- * the talents whose path no stored path has, when there are any. Talents of an id two paths share go to the first.
+ * The draft's paths in stored order, each with the talents it names (its core talent first, then its `talents`
+ * in their order), then a "No path" group (path null) of the talents no path names (core first), when there are any. A talent
+ * named by several paths (a shared core talent) is listed under the first; an id two talents share goes to the
+ * first of them.
  */
 export function catalogGroups(document: WorldDocument): CatalogGroup[] {
     const talents = rawItems(document, 'talents').map(catalogTalent);
-    const claimed = new Set<string>();
+    const listed = new Set<number>();
     const groups: CatalogGroup[] = rawItems(document, 'paths').map((raw, index) => {
-        const id = rawItemId(raw);
-        const own = id && !claimed.has(id) ? talents.filter((talent) => rawTalentPath(talent.raw) === id) : [];
-        if (id) claimed.add(id);
-        return { path: { index, raw, id, name: rawItemName(raw) }, talents: coreFirst(own) };
+        const own = pathTalentIds(raw).flatMap((id) => {
+            const talent = talents.find((candidate) => rawItemId(candidate.raw) === id);
+            if (!talent || listed.has(talent.index)) return [];
+            listed.add(talent.index);
+            return [talent];
+        });
+        return { path: { index, raw, id: rawItemId(raw), name: rawItemName(raw) }, talents: own };
     });
-    const orphans = talents.filter((talent) => !claimed.has(rawTalentPath(talent.raw)));
+    const orphans = talents.filter((talent) => !listed.has(talent.index));
     if (orphans.length) groups.push({ path: null, talents: coreFirst(orphans) });
     return groups;
 }

@@ -1,24 +1,25 @@
 import { TABLE_PREFIX } from '@/schema/primitives';
-import { hasTalentPage, rawItemId, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
+import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
 import { rawStepBlocks, rawSteps } from './designer-draft';
 import type { WorldDocument } from './world-library';
 
 /**
- * Pure helpers for the World Designer's Data mode: the draft's paths, talents and tables as one list the left
- * panel filters and searches, and which tables a crucible block rolls on.
+ * Pure helpers for the World Designer's Data mode: the draft's paths, core talents, talents and tables as one list
+ * the left panel filters (one category at a time) and searches, and which tables a crucible block rolls on.
  */
 
 /** The label and first entry of a table the designer adds. World content, not app text (like `NEW_STEP_LABEL`). */
 export const NEW_TABLE_LABEL = 'New table';
 export const NEW_TABLE_ENTRY = 'new entry';
 
-export type DataKind = 'path' | 'talent' | 'table';
-export type DataFilter = 'all' | DataKind;
+/** The Data categories: a talent marked core is listed under `core`, the others under `talent`. */
+export const DATA_KINDS = ['path', 'core', 'talent', 'table'] as const;
+export type DataKind = (typeof DATA_KINDS)[number];
 
 /** One item of the Data list. Paths and talents carry their place in the draft; tables are keyed by id. */
 export type DataItem =
     | { kind: 'path'; key: string; index: number; name: string }
-    | { kind: 'talent'; key: string; index: number; name: string; core: boolean; page: boolean }
+    | { kind: 'core' | 'talent'; key: string; index: number; name: string; page: boolean }
     | { kind: 'table'; key: string; id: string; name: string; crucible: boolean };
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -54,7 +55,7 @@ export function crucibleTableIds(document: WorldDocument): Set<string> {
     return ids;
 }
 
-/** Every path, then every talent, then every table of the draft, each in stored order. */
+/** Every path, then every talent (core or not), then every table of the draft, each in stored order. */
 export function dataItems(document: WorldDocument): DataItem[] {
     const crucible = crucibleTableIds(document);
     const paths = rawItems(document, 'paths').map((raw, index): DataItem => ({
@@ -64,11 +65,10 @@ export function dataItems(document: WorldDocument): DataItem[] {
         name: rawItemName(raw)
     }));
     const talents = rawItems(document, 'talents').map((raw, index): DataItem => ({
-        kind: 'talent',
+        kind: rawTalentCore(raw) ? 'core' : 'talent',
         key: `talent-${index}`,
         index,
         name: rawItemName(raw),
-        core: rawTalentCore(raw),
         page: hasTalentPage(raw)
     }));
     const tables = Object.entries(rawTables(document)).map(([id, raw]): DataItem => ({
@@ -81,12 +81,10 @@ export function dataItems(document: WorldDocument): DataItem[] {
     return [...paths, ...talents, ...tables];
 }
 
-/** The items of one kind (or all), whose name holds `query` (any case, spaces around it ignored). */
-export function filterDataItems(items: readonly DataItem[], filter: DataFilter, query: string): DataItem[] {
+/** The items of one kind whose name holds `query` (any case, spaces around it ignored). */
+export function filterDataItems(items: readonly DataItem[], filter: DataKind, query: string): DataItem[] {
     const needle = query.trim().toLowerCase();
-    return items.filter(
-        (item) => (filter === 'all' || item.kind === filter) && (!needle || item.name.toLowerCase().includes(needle))
-    );
+    return items.filter((item) => item.kind === filter && (!needle || item.name.toLowerCase().includes(needle)));
 }
 
 /** An id `base`, `base-2`, `base-3`… that no table of the document has. */
@@ -103,17 +101,4 @@ export function addTable(document: WorldDocument): { document: WorldDocument; id
     const id = freshTableId(document);
     const table = { label: NEW_TABLE_LABEL, entries: [NEW_TABLE_ENTRY] };
     return { document: { ...document, tables: { ...rawTables(document), [id]: table } }, id };
-}
-
-/** The path a new talent joins: the selected path, else the selected talent's path, else the first path. */
-export function pathForNewTalent(
-    document: WorldDocument,
-    selected: { kind: 'path' | 'talent'; index: number } | null
-): string {
-    if (selected?.kind === 'path') return rawItemId(rawItems(document, 'paths')[selected.index]);
-    if (selected?.kind === 'talent') {
-        const path = record(rawItems(document, 'talents')[selected.index])?.path;
-        if (typeof path === 'string') return path;
-    }
-    return rawItemId(rawItems(document, 'paths')[0]);
 }

@@ -26,7 +26,7 @@
                         <TalentCard
                             v-if="current.kind === 'talent'"
                             :talent="current.talent"
-                            :path-name="pathName(current.talent.path)"
+                            :path-name="talentPathName(current.talent.id)"
                         />
                         <CreationDone v-if="current.kind === 'done'" :entries="entries" :missing="missing" />
                         <BlockList v-else :key="`${current.kind}-${current.id}`" :blocks="current.blocks" />
@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import { characterPathId, talentPath } from '@/utils/path-talents';
 import BlockList from '@/components/blocks/player/BlockList.vue';
 import TalentCard from '@/components/blocks/player/TalentCard.vue';
 import { syncTalentPickers } from '@/components/blocks/player/talent-sync';
@@ -151,8 +152,10 @@ watchEffect(() => {
     if (world.value) syncTalentPickers(world.value, fields.value, write);
 });
 
-function pathName(id: string): string {
-    return world.value?.paths.find((path) => path.id === id)?.name ?? id;
+/** The name of the path a talent page is shown under: the character's when it names the talent. */
+function talentPathName(talentId: string): string {
+    if (!world.value) return '';
+    return talentPath(world.value, talentId, characterPathId(world.value, fields.value))?.name ?? '';
 }
 </script>
 

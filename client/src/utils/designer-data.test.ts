@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-    addTable,
-    crucibleTableIds,
-    dataItems,
-    filterDataItems,
-    NEW_TABLE_LABEL,
-    pathForNewTalent,
-    rawTableName
-} from './designer-data';
+import { addTable, crucibleTableIds, dataItems, filterDataItems, NEW_TABLE_LABEL, rawTableName } from './designer-data';
 import type { WorldDocument } from './world-library';
 
 const DOCUMENT: WorldDocument = {
@@ -18,13 +10,12 @@ const DOCUMENT: WorldDocument = {
         styles: { label: 'Styles', entries: ['bold'] },
         unused: { entries: ['x'] }
     },
-    paths: [{ id: 'fighter', name: 'Fighter' }, { id: 'wizard' }],
+    paths: [{ id: 'fighter', name: 'Fighter', coreTalent: 'mastery', talents: ['bulwark'] }, { id: 'wizard' }],
     talents: [
-        { id: 'mastery', name: 'Weapon Mastery', path: 'fighter', core: true },
+        { id: 'mastery', name: 'Weapon Mastery', core: true },
         {
             id: 'bulwark',
             name: 'Bulwark',
-            path: 'fighter',
             blocks: [{ type: 'crucible', tables: ['tables.styles'], target: 'x' }]
         }
     ],
@@ -41,12 +32,12 @@ describe('designer data', () => {
         expect(crucibleTableIds({ id: 'w', name: 'W', steps: 'none' }).size).toBe(0);
     });
 
-    it('lists paths, talents and tables in order, tables tagged when a crucible uses them', () => {
+    it('lists paths, core talents, talents and tables in order, tables tagged when a crucible uses them', () => {
         const items = dataItems(DOCUMENT);
         expect(items.map((item) => `${item.kind}:${item.name}`)).toEqual([
             'path:Fighter',
             'path:wizard',
-            'talent:Weapon Mastery',
+            'core:Weapon Mastery',
             'talent:Bulwark',
             'table:Weapon origins',
             'table:Styles',
@@ -57,13 +48,14 @@ describe('designer data', () => {
         expect(dataItems({ id: 'w', name: 'W', tables: [] })).toEqual([]);
     });
 
-    it('filters by kind and searches names in any case', () => {
+    it('filters by one kind at a time and searches names in any case', () => {
         const items = dataItems(DOCUMENT);
         const names = (filter: Parameters<typeof filterDataItems>[1], query: string) =>
             filterDataItems(items, filter, query).map((item) => item.name);
-        expect(names('all', '')).toHaveLength(7);
-        expect(names('talent', '')).toEqual(['Weapon Mastery', 'Bulwark']);
-        expect(names('all', '  WEAPON ')).toEqual(['Weapon Mastery', 'Weapon origins']);
+        expect(names('path', '')).toEqual(['Fighter', 'wizard']);
+        expect(names('core', '')).toEqual(['Weapon Mastery']);
+        expect(names('talent', '')).toEqual(['Bulwark']);
+        expect(names('core', '  WEAPON ')).toEqual(['Weapon Mastery']);
         expect(names('table', 'weapon')).toEqual(['Weapon origins']);
         expect(names('path', 'nothing')).toEqual([]);
     });
@@ -76,12 +68,5 @@ describe('designer data', () => {
         expect(second.id).toBe('new-table-2');
         expect(Object.keys(first.document.tables as object)).toEqual(['new-table']);
         expect(rawTableName('x', { label: '  ' })).toBe('x');
-    });
-
-    it('picks the path a new talent joins', () => {
-        expect(pathForNewTalent(DOCUMENT, { kind: 'path', index: 1 })).toBe('wizard');
-        expect(pathForNewTalent(DOCUMENT, { kind: 'talent', index: 1 })).toBe('fighter');
-        expect(pathForNewTalent(DOCUMENT, null)).toBe('fighter');
-        expect(pathForNewTalent({ id: 'w', name: 'W' }, null)).toBe('');
     });
 });

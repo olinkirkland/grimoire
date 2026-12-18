@@ -22,7 +22,7 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
     const source = refs.tables.length ? table : PATHS_SOURCE;
     switch (type) {
         case 'text':
-            return { type, body: 'Tell the player what to do here.' };
+            return { type, badge: 'Guide', body: 'Tell the player what to do here.' };
         case 'text-field':
             return { type, label: 'Name', bind: bind('name') };
         case 'text-list':

@@ -13,19 +13,27 @@ async function mount(props: Record<string, unknown>) {
 }
 
 describe('ReferenceCard', () => {
-    it('opens with a Guide ribbon before its content, with no page number or book icon', async () => {
-        const { root, app } = await mount({});
+    it('opens with its label as a ribbon before its content, in the surface colour by default', async () => {
+        const { root, app } = await mount({ label: 'Guide' });
         const body = root.querySelector('.reference-card__body');
         expect(body?.firstElementChild?.tagName).toBe('H5');
-        expect(body?.firstElementChild?.textContent).toBe('Guide');
+        expect(body?.firstElementChild?.textContent?.trim()).toBe('Guide');
+        expect(body?.firstElementChild?.classList.contains('reference-card__ribbon--surface')).toBe(true);
         expect(body?.querySelector('p')?.textContent).toBe('Choose a path below.');
         expect(root.querySelector('.fa-book-open')).toBeNull();
         app.unmount();
     });
 
-    it('uses a given label on the ribbon instead', async () => {
-        const { root, app } = await mount({ label: 'Advice' });
-        expect(root.querySelector('h5')?.textContent).toBe('Advice');
+    it('has no ribbon without a label', async () => {
+        const { root, app } = await mount({});
+        expect(root.querySelector('h5')).toBeNull();
+        expect(root.querySelector('p')?.textContent).toBe('Choose a path below.');
+        app.unmount();
+    });
+
+    it('colours the ribbon in the given family', async () => {
+        const { root, app } = await mount({ label: 'Advice', color: 'secondary' });
+        expect(root.querySelector('h5')?.classList.contains('reference-card__ribbon--secondary')).toBe(true);
         app.unmount();
     });
 });

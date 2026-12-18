@@ -26,7 +26,7 @@ describe('orderByPath', () => {
     it("lists the path's own talents first, each group in world order", () => {
         const world = loadWorld();
         const talents = world.talents.filter((talent) => ['bulwark', 'alchemist', 'tactician'].includes(talent.id));
-        expect(orderByPath(talents, 'wizard').map((talent) => talent.id)).toEqual([
+        expect(orderByPath(talents, world, 'wizard').map((talent) => talent.id)).toEqual([
             'alchemist',
             'bulwark',
             'tactician'

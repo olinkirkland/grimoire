@@ -1,5 +1,6 @@
 import i18n from '@/i18n/locale';
 import { router } from '@/router';
+import { useDesignerStore } from '@/store/designer-store';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
@@ -66,11 +67,20 @@ describe('TheDesignerPage: Data', () => {
         await click('[data-panel="data"]');
         expect(find('[data-steps-panel]')).toBeNull();
         expect(find('[data-data-hint]')).not.toBeNull();
-        const total = testWorld.paths.length + testWorld.talents.length + Object.keys(testWorld.tables).length;
-        expect(findAll('[data-data-item]')).toHaveLength(total);
-        expect(findAll('[data-data-item][data-kind="path"]').length).toBe(testWorld.paths.length);
-        // Talents carry the talent marker; paths and tables a Font Awesome icon.
-        expect(find('[data-data-item][data-kind="talent"] .talent-icon')).not.toBeNull();
+        // One category at a time, paths first; there is no "All".
+        expect(find('[data-filter="all"]')).toBeNull();
+        expect(findAll('[data-data-item]')).toHaveLength(testWorld.paths.length);
+        expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'path')).toBe(true);
+        expect(find('[data-data-item][data-kind="path"] .fa-route')).not.toBeNull();
+        // Core talents and talents are their own categories, with the talent marker.
+        const cores = testWorld.talents.filter((talent) => talent.core).length;
+        await click('[data-filter="core"]');
+        expect(findAll('[data-data-item][data-kind="core"]')).toHaveLength(cores);
+        expect(find('[data-data-item][data-kind="core"] .talent-icon')).not.toBeNull();
+        await click('[data-filter="talent"]');
+        expect(findAll('[data-data-item][data-kind="talent"]')).toHaveLength(testWorld.talents.length - cores);
+        await click('[data-filter="table"]');
+        expect(findAll('[data-data-item]')).toHaveLength(Object.keys(testWorld.tables).length);
         expect(find('[data-data-item][data-kind="table"] .fa-table')).not.toBeNull();
         await click('[data-panel="steps"]');
         expect(find('[data-steps-panel]')).not.toBeNull();
@@ -83,7 +93,7 @@ describe('TheDesignerPage: Data', () => {
         expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'table')).toBe(true);
         expect(find('[data-data-item="table-weapon-origins"] [data-crucible-tag]')).not.toBeNull();
         expect(find('[data-data-item="table-weapon-styles"] [data-crucible-tag]')).toBeNull();
-        await click('[data-filter="all"]');
+        await click('[data-filter="core"]');
         await type('[data-field="data-search"]', 'mastery');
         expect(dataNames()).toEqual(['Weapon Mastery']);
         await type('[data-field="data-search"]', 'zzz');
@@ -93,13 +103,14 @@ describe('TheDesignerPage: Data', () => {
     it('shows a picked table on the canvas and read-only in the drawer', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
+        await click('[data-filter="table"]');
         await click('[data-data-item="table-weapon-origins"] [data-action="select-data"]');
         expect(find('[data-table-preview]')).not.toBeNull();
         expect(find('[data-table-properties] [data-table-read-only]')).not.toBeNull();
         expect(find('[data-table-properties] [data-crucible-tag]')).not.toBeNull();
     });
 
-    it('adds a path, edits it, and removes it after a confirm that counts its talents', async () => {
+    it('adds a path with a core talent and talents, and removes it after a confirm', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-add-data] [data-action="add-path"]');
@@ -107,20 +118,45 @@ describe('TheDesignerPage: Data', () => {
         await type('[data-path-form] [data-field="name"]', 'Rogue');
         expect(find('[data-path-preview]')?.textContent).toContain('Rogue');
         expect(dataNames()).toContain('Rogue');
-        // A new talent joins the selected path.
-        await click('[data-add-data] [data-action="add-talent"]');
-        expect(find('[data-talent-form]')).not.toBeNull();
-        expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(true);
-        expect(find('[data-talent-preview]')?.textContent).toContain('Rogue');
-        await click('[data-data-item="path-2"] [data-action="select-data"]');
+        // The core talent select offers only core talents and starts on the first one.
+        const core = find('[data-path-form] [data-field="coreTalent"]') as HTMLSelectElement;
+        const coreIds = testWorld.talents.filter((talent) => talent.core).map((talent) => talent.id);
+        expect(core.value).toBe(coreIds[0]);
+        const offered = Array.from(core.options).map((option) => option.value);
+        expect(offered).toEqual(expect.arrayContaining(coreIds));
+        expect(offered).not.toContain('bulwark');
+        core.value = coreIds[1];
+        core.dispatchEvent(new Event('change'));
+        await nextTick();
+        const rogue = () => (useDesignerStore().draft?.paths as Record<string, unknown>[])[2];
+        expect(rogue().coreTalent).toBe(coreIds[1]);
+        // Talents tied to the path are picked from the non-core talents.
+        await click('[data-path-form] [data-action="list-add"]');
+        const pick = find('[data-path-form] [data-list="talents"] select') as HTMLSelectElement;
+        expect(Array.from(pick.options).map((option) => option.value)).not.toContain(coreIds[0]);
+        pick.value = 'bulwark';
+        pick.dispatchEvent(new Event('change'));
+        await nextTick();
+        expect(rogue().talents).toEqual(['bulwark']);
         await click('[data-action="remove-path"]');
-        expect(find('[data-remove-path]')?.textContent).toContain('1');
+        expect(find('[data-remove-path]')?.textContent).toContain('Rogue');
         await click('[data-action="confirm-remove-path"]');
         expect(dataNames()).not.toContain('Rogue');
-        // Its talent stays, and its dangling path shows as a problem.
-        // The new path had no talents, so its talent went to the end.
-        await click(`[data-data-item="talent-${testWorld.talents.length}"] [data-action="select-data"]`);
-        expect(find('[data-talent-form] [data-block-problems]')?.textContent).toContain('new-path');
+    });
+
+    it('adds a core talent and a talent from Add data, each showing its own category', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-add-data] [data-action="add-core"]');
+        expect(find('[data-filter="core"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(true);
+        expect(find('[data-talent-form] [data-field="path"]')).toBeNull();
+        await click('[data-add-data] [data-action="add-talent"]');
+        expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(false);
+        expect(find(`[data-data-item="talent-${testWorld.talents.length + 1}"]`)?.classList).toContain(
+            'rail-item--current'
+        );
     });
 
     it('adds a table from Add data', async () => {
@@ -135,6 +171,7 @@ describe('TheDesignerPage: Data', () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         const plain = testWorld.talents.findIndex((talent) => !('blocks' in talent));
+        await click(`[data-filter="${testWorld.talents[plain].core ? 'core' : 'talent'}"]`);
         await click(`[data-data-item="talent-${plain}"] [data-action="select-data"]`);
         expect(find('[data-talent-page-status]')).not.toBeNull();
         await click('[data-talent-form] [data-action="add-page"]');
@@ -150,6 +187,7 @@ describe('TheDesignerPage: Data', () => {
     it('shows players a prerequisite’s own message when it has one, else the generated one', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
+        await click('[data-filter="talent"]');
         await click(`[data-data-item="talent-${talentIndex('arcane-training')}"] [data-action="select-data"]`);
         const message = () => find('[data-prerequisite] [data-field="message"]') as HTMLInputElement;
         const hint = () => message().closest('.field')?.querySelector('.field__hint')?.textContent ?? '';

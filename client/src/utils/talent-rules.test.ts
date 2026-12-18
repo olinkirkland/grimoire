@@ -52,6 +52,26 @@ describe('talent list modes', () => {
         expect(pickProblem(pickerOf(world), world, 'wizard', [], 'mastered-theorem')).toBeNull();
     });
 
+    it('path only follows the talents a path lists, not where a talent sits', () => {
+        const world = withPicker('path-only', 1, (raw) => {
+            const [fighter, wizard] = raw.paths;
+            fighter.talents = fighter.talents?.filter((id) => id !== 'bulwark');
+            wizard.talents = [...(wizard.talents ?? []), 'bulwark'];
+        });
+        expect(offered(world, 'fighter')).not.toContain('bulwark');
+        expect(offered(world, 'wizard')).toContain('bulwark');
+    });
+
+    it('gives each path its core talent, one core talent serving several paths', () => {
+        const world = withPicker('path-only', 1, (raw) => {
+            raw.paths.push({ id: 'knight', name: 'Knight', description: 'Rides.', coreTalent: 'weapon-mastery' });
+        });
+        expect(syncTalentPicks(pickerOf(world), world, 'knight', [])).toEqual(['weapon-mastery']);
+        expect(syncTalentPicks(pickerOf(world), world, 'fighter', [])).toEqual(['weapon-mastery']);
+        // The knight lists no talents, so path only offers it none.
+        expect(offered(world, 'knight')).toEqual([]);
+    });
+
     it('open: any talent but the cores, prerequisites ignored', () => {
         const world = withPicker('open', 1);
         expect(offered(world, 'fighter')).toContain('countermagic');
@@ -216,6 +236,23 @@ describe('prerequisite validation', () => {
             { path: `talents[${i}].prerequisites[0].path`, message: '"bard" is not an existing path' },
             { path: `talents[${i}].prerequisites[1].talent`, message: '"fireball" is not an existing talent' },
             { path: `talents[${i}].prerequisites[2].tag`, message: 'No path or talent gives the tag "necromancer"' }
+        ]);
+    });
+
+    it('rejects a path whose core talent or talents point at nothing or the wrong kind', () => {
+        const errors = errorsFor((world) => {
+            world.paths[0].coreTalent = 'bulwark';
+            world.paths[0].talents = ['nothing', 'spellcraft'];
+            world.paths[1].coreTalent = 'fireball';
+        });
+        expect(errors).toEqual([
+            { path: 'paths[0].coreTalent', message: '"bulwark" is not a core talent' },
+            { path: 'paths[0].talents[0]', message: '"nothing" is not an existing talent' },
+            {
+                path: 'paths[0].talents[1]',
+                message: '"spellcraft" is a core talent; name it as a path\'s core talent instead'
+            },
+            { path: 'paths[1].coreTalent', message: '"fireball" is not an existing talent' }
         ]);
     });
 

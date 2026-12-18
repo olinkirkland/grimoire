@@ -3,7 +3,7 @@
         <div class="flex flex-col gap-3 px-3 pb-3">
             <ButtonBar full-width data-data-filters>
                 <Button
-                    v-for="option in FILTERS"
+                    v-for="option in DATA_KINDS"
                     :key="option"
                     :pressed="filter === option"
                     :aria-pressed="filter === option"
@@ -23,7 +23,7 @@
         </div>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
             <p v-if="!shown.length" class="data-panel__empty px-3" data-data-empty>
-                {{ t(items.length ? 'Designer.Data.no-match' : 'Designer.Data.empty') }}
+                {{ t(query.trim() ? 'Designer.Data.no-match' : 'Designer.Data.empty') }}
             </p>
             <ul class="flex flex-col gap-1.5">
                 <RailListItem
@@ -39,9 +39,9 @@
                 >
                     <template #icon>
                         <TalentIcon
-                            v-if="item.kind === 'talent'"
-                            :core="item.core"
-                            :label="t(item.core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
+                            v-if="item.kind === 'core' || item.kind === 'talent'"
+                            :core="item.kind === 'core'"
+                            :label="t(item.kind === 'core' ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
                         />
                         <i
                             v-else
@@ -58,13 +58,7 @@
         <div class="data-panel__foot flex flex-col gap-2 p-3" data-add-data>
             <p class="data-panel__add-title">{{ t('Designer.Data.add') }}</p>
             <ButtonBar full-width>
-                <Button
-                    v-for="kind in KINDS"
-                    :key="kind"
-                    :data-action="`add-${kind}`"
-                    :disabled="kind === 'talent' && !hasPaths"
-                    @click="designer.addData(kind)"
-                >
+                <Button v-for="kind in DATA_KINDS" :key="kind" :data-action="`add-${kind}`" @click="add(kind)">
                     <i class="fas fa-plus"></i>
                     <span>{{ t(`Designer.Data.kind.${kind}`) }}</span>
                 </Button>
@@ -80,39 +74,41 @@ import ButtonBar from '@/components/ui/ButtonBar.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { rawItems } from '@/utils/designer-catalog';
-import { dataItems, filterDataItems, type DataFilter, type DataItem, type DataKind } from '@/utils/designer-data';
+import { DATA_KINDS, dataItems, filterDataItems, type DataItem, type DataKind } from '@/utils/designer-data';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import RailListItem from './RailListItem.vue';
 
-// Data mode of the left panel: filter chips and a search box above a scrolling list of the draft's paths,
-// talents and tables (a table a crucible rolls on is tagged), then Add data pinned at the bottom. Picking an item
-// shows it on the canvas and its form in the drawer.
+// Data mode of the left panel: category chips (paths, core talents, talents, tables; one at a time) and a search
+// box above a scrolling list of that category (a table a crucible rolls on is tagged), then Add data pinned at the
+// bottom; adding an item shows its category. Picking an item shows it on the canvas and its form in the drawer.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const FILTERS: DataFilter[] = ['all', 'path', 'talent', 'table'];
-const KINDS: DataKind[] = ['path', 'talent', 'table'];
-
-const filter = ref<DataFilter>('all');
+const filter = ref<DataKind>('path');
 const query = ref('');
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const shown = computed(() => filterDataItems(items.value, filter.value, query.value));
-const hasPaths = computed(() => !!designer.draft && rawItems(designer.draft, 'paths').length > 0);
 
 function isCurrent(item: DataItem): boolean {
     const selection = designer.selection;
-    if (!selection || selection.kind !== item.kind) return false;
-    return selection.kind === 'table'
-        ? item.kind === 'table' && selection.id === item.id
-        : 'index' in item && selection.index === item.index;
+    if (!selection) return false;
+    if (selection.kind === 'table') return item.kind === 'table' && selection.id === item.id;
+    if (selection.kind === 'path') return item.kind === 'path' && selection.index === item.index;
+    if (selection.kind === 'talent')
+        return (item.kind === 'core' || item.kind === 'talent') && selection.index === item.index;
+    return false;
 }
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
-    else if (item.kind === 'talent') designer.selectTalent(item.index);
-    else designer.selectTable(item.id);
+    else if (item.kind === 'table') designer.selectTable(item.id);
+    else designer.selectTalent(item.index);
+}
+
+function add(kind: DataKind) {
+    filter.value = kind;
+    designer.addData(kind);
 }
 </script>
 

@@ -5,7 +5,7 @@ import { entryId, tableSchema, type Table } from '@/schema/table';
 import { indexBinds } from '@/schema/world-index';
 import { pathSchema, stepSchema, talentSchema, type World } from '@/schema/world';
 import { z } from 'zod';
-import { stripBookPages } from './strip-book-pages';
+import { migrateWorld } from './migrate-world';
 
 /**
  * The part of a world one character needs to be read without that world: the world's name,
@@ -94,12 +94,18 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
         const block = binds.get(bind)?.block;
         if (block) collectOptions(block, value, world, snapshot);
     }
+    // A path's own talents the character doesn't hold are left out with the rest; its core talent is held.
+    const kept = new Set(snapshot.talents.map((talent) => talent.id));
+    snapshot.paths = snapshot.paths.map(({ talents, ...path }) => {
+        const own = talents?.filter((id) => kept.has(id)) ?? [];
+        return own.length ? { ...path, talents: own } : path;
+    });
     return snapshot;
 }
 
 /** A world rebuilt from a character's snapshot, or null when it has none or it isn't valid. */
 export function snapshotWorld(character: Pick<Character, 'worldId' | 'worldSnapshot'>): World | null {
-    const result = storedSnapshotSchema.safeParse(stripBookPages(character.worldSnapshot));
+    const result = storedSnapshotSchema.safeParse(migrateWorld(character.worldSnapshot));
     if (!result.success || result.data.world.id !== character.worldId) return null;
     const { world, steps, talents, paths, tables } = result.data;
     const tableMap: Record<string, Table> = tables;

@@ -1,4 +1,5 @@
 import type { Talent, World } from '@/schema/world';
+import { isPathTalent } from './path-talents';
 import type { PickProblem } from './talent-picks';
 
 /**
@@ -10,12 +11,13 @@ export function orderChosen(world: World, ids: readonly string[]): Talent[] {
     return [...talents.filter((talent) => talent.core), ...talents.filter((talent) => !talent.core)];
 }
 
-/** Talents of the list in display order: those of `pathId` first, then the others, each in world order. */
-export function orderByPath(talents: readonly Talent[], pathId: string): Talent[] {
-    return [
-        ...talents.filter((talent) => talent.path === pathId),
-        ...talents.filter((talent) => talent.path !== pathId)
-    ];
+/**
+ * Talents of the list in display order: those the path `pathId` names first, then the others, each in world
+ * order.
+ */
+export function orderByPath(talents: readonly Talent[], world: World, pathId: string): Talent[] {
+    const own = (talent: Talent) => isPathTalent(world, pathId, talent.id);
+    return [...talents.filter(own), ...talents.filter((talent) => !own(talent))];
 }
 
 /**

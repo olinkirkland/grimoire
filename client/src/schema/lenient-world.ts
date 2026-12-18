@@ -115,7 +115,7 @@ function keep<T>(items: readonly T[], gone: Set<number> | undefined): T[] {
 
 /**
  * The world without what each issue points at: a block or tracker when the issue is inside one, a
- * table entry's payload value, else the whole step, talent, path or table.
+ * table entry's payload value, one entry of a path's `talents`, else the whole step, talent, path or table.
  */
 function without(world: World, issues: CrossRefIssue[]): World {
     const steps = new Set<number>();
@@ -125,6 +125,7 @@ function without(world: World, issues: CrossRefIssue[]): World {
     const stepBlocks: IndexSets = new Map();
     const talentBlocks: IndexSets = new Map();
     const talentTrackers: IndexSets = new Map();
+    const pathTalents: IndexSets = new Map();
     const payloads: { table: string; entry: number; bind: string }[] = [];
 
     for (const { path } of issues) {
@@ -137,7 +138,8 @@ function without(world: World, issues: CrossRefIssue[]): World {
             else if (key === 'trackers' && typeof index === 'number') mark(talentTrackers, at, index);
             else talents.add(at);
         } else if (root === 'paths' && typeof at === 'number') {
-            paths.add(at);
+            if (key === 'talents' && typeof index === 'number') mark(pathTalents, at, index);
+            else paths.add(at);
         } else if (root === 'tables' && typeof at === 'string') {
             if (key === 'entries' && typeof index === 'number' && inner === 'payload' && typeof bind === 'string')
                 payloads.push({ table: at, entry: index, bind });
@@ -151,7 +153,8 @@ function without(world: World, issues: CrossRefIssue[]): World {
         tables.size +
         stepBlocks.size +
         talentBlocks.size +
-        talentTrackers.size;
+        talentTrackers.size +
+        pathTalents.size;
     if (!found && !payloads.length) return world;
 
     const tableMap: Record<string, Table> = {};
@@ -170,7 +173,11 @@ function without(world: World, issues: CrossRefIssue[]): World {
     return {
         ...world,
         tables: tableMap,
-        paths: keep(world.paths, paths),
+        paths: world.paths.flatMap((path, p) => {
+            if (paths.has(p)) return [];
+            const gone = pathTalents.get(p);
+            return [gone && path.talents ? { ...path, talents: keep(path.talents, gone) } : path];
+        }),
         talents: world.talents.flatMap((talent, t) => {
             if (talents.has(t)) return [];
             const blocks = talent.blocks && keep(talent.blocks, talentBlocks.get(t));

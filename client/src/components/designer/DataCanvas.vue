@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { talentPath } from '@/utils/path-talents';
 import TalentCard from '@/components/blocks/player/TalentCard.vue';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
@@ -81,8 +82,8 @@ const talent = computed(() =>
         ? (world.value?.talents.find((item) => item.id === selectedId.value) ?? null)
         : null
 );
-const talentPathName = computed(
-    () => world.value?.paths.find((item) => item.id === talent.value?.path)?.name ?? talent.value?.path ?? ''
+const talentPathName = computed(() =>
+    world.value && talent.value ? (talentPath(world.value, talent.value.id)?.name ?? '') : ''
 );
 const talentHasPage = computed(() => {
     const current = selected.value;

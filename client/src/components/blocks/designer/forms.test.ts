@@ -91,14 +91,19 @@ describe('designer block forms', () => {
 
     it('writes text, removes an emptied optional field and keeps unknown keys', async () => {
         const { root, last } = mountForm('text', { type: 'text', body: 'Hi', extra: true });
-        await type(root, '[data-field="title"]', 'Title');
-        expect(last()).toEqual({ type: 'text', body: 'Hi', extra: true, title: 'Title' });
-        await type(root, '[data-field="title"]', '');
+        expect(root.querySelector('[data-field="title"]')).toBeNull();
+        await type(root, '[data-field="badge"]', 'Read first');
+        expect(last()).toEqual({ type: 'text', body: 'Hi', extra: true, badge: 'Read first' });
+        await type(root, '[data-field="badge"]', '');
         expect(last()).toEqual({ type: 'text', body: 'Hi', extra: true });
-        await choose(root, '[data-field="variant"]', 'advice');
-        expect(last()).toMatchObject({ variant: 'advice' });
-        await choose(root, '[data-field="variant"]', '');
-        expect(last()).not.toHaveProperty('variant');
+        const colors = Array.from(root.querySelectorAll('[data-field="badgeColor"] option')).map(
+            (option) => (option as HTMLOptionElement).value
+        );
+        expect(colors).toEqual(['', 'primary', 'secondary', 'surface']);
+        await choose(root, '[data-field="badgeColor"]', 'primary');
+        expect(last()).toMatchObject({ badgeColor: 'primary' });
+        await choose(root, '[data-field="badgeColor"]', '');
+        expect(last()).not.toHaveProperty('badgeColor');
     });
 
     it('writes whole numbers and removes an emptied number', async () => {

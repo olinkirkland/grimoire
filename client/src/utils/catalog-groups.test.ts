@@ -12,23 +12,28 @@ import type { WorldDocument } from './world-library';
 const DOCUMENT: WorldDocument = {
     id: 'w',
     name: 'W',
-    paths: [{ id: 'fighter', name: 'Fighter' }, { id: 'wizard' }, { id: 'fighter', name: 'Twin' }, 'junk'],
+    paths: [
+        { id: 'fighter', name: 'Fighter', coreTalent: 'mastery', talents: ['bulwark', 'ghost', 7] },
+        { id: 'wizard' },
+        { id: 'knight', name: 'Knight', coreTalent: 'mastery' },
+        'junk'
+    ],
     talents: [
-        { id: 'bulwark', name: 'Bulwark', path: 'fighter', core: false, blocks: [] },
-        { id: 'mastery', name: 'Mastery', path: 'fighter', core: true, blocks: [{ type: 'text' }] },
-        { id: 'lost', name: 'Lost', path: 'rogue', core: true },
+        { id: 'bulwark', name: 'Bulwark', core: false, blocks: [] },
+        { id: 'mastery', name: 'Mastery', core: true, blocks: [{ type: 'text' }] },
+        { id: 'lost', name: 'Lost', core: true },
         { id: 'stray', blocks: [] }
     ],
     steps: [{ id: 'a', blocks: [] }, { id: 'b', blocks: [{ type: 'text' }, { type: 'talent-picker' }] }, 'junk']
 };
 
 describe('catalog groups', () => {
-    it('groups talents under their path, core first, and the rest under No path', () => {
+    it('groups talents under the paths that name them, core first, and the rest under No path', () => {
         const groups = catalogGroups(DOCUMENT);
-        expect(groups.map((group) => group.path?.name ?? null)).toEqual(['Fighter', 'wizard', 'Twin', '', null]);
+        expect(groups.map((group) => group.path?.name ?? null)).toEqual(['Fighter', 'wizard', 'Knight', '', null]);
         expect(groups[0].talents.map((talent) => talent.name)).toEqual(['Mastery', 'Bulwark']);
         expect(groups[0].talents.map((talent) => talent.index)).toEqual([1, 0]);
-        // A second path with the same id gets no talents.
+        // A core talent shared by a second path is listed under the first only.
         expect(groups[2].talents).toEqual([]);
         expect(groups[4].talents.map((talent) => talent.index)).toEqual([2, 3]);
         expect(catalogGroups({ id: 'w', name: 'W' })).toEqual([]);

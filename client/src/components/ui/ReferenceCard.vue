@@ -1,20 +1,20 @@
 <template>
     <Card class="card--reference">
         <div class="reference-card__body w-full">
-            <h5 class="reference-card__ribbon">{{ label || t('Reference.guide') }}</h5>
+            <h5 v-if="label" class="reference-card__ribbon" :class="`reference-card__ribbon--${color ?? 'surface'}`">
+                {{ label }}
+            </h5>
             <slot></slot>
         </div>
     </Card>
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import Card from './Card.vue';
 
-// A step's instructions. It always opens with a notched ribbon ("Guide", or the given label) that the
-// first line of text runs on from, so every reference card starts the same way.
-defineProps<{ label?: string }>();
-const { t } = useI18n();
+// A step's instructions. With a `label`, it opens with a notched ribbon (in the `color` family, `surface` by
+// default) that the first line of text runs on from; without one, it is plain text on the card.
+defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface' }>();
 </script>
 
 <style lang="scss" scoped>
@@ -26,5 +26,17 @@ const { t } = useI18n();
 .reference-card__ribbon {
     float: left;
     margin-top: 0.2rem; // centres the 2rem ribbon on the first 2.24rem line
+}
+
+.reference-card__ribbon--primary {
+    --badge-color: var(--primary);
+}
+
+.reference-card__ribbon--secondary {
+    --badge-color: var(--secondary);
+}
+
+.reference-card__ribbon--surface {
+    --badge-color: var(--surface-dark);
 }
 </style>

@@ -39,15 +39,25 @@ describe('loading a world leniently', () => {
         expect(world.steps.map((step) => step.id)).toEqual(testWorld.steps.map((step) => step.id));
     });
 
-    it('skips a talent that names a missing path, and a duplicate step', () => {
+    it('drops a path talent that points at nothing, and a duplicate step', () => {
         const doc = broken((world) => {
-            world.talents[0].path = 'nowhere';
+            world.paths[0].talents.push('nowhere');
             world.steps.push({ ...world.steps[0] });
         });
         const world = loadWorldLeniently(doc, fallback);
         expect(parseWorld(world).ok).toBe(true);
         expect(world.steps).toHaveLength(testWorld.steps.length);
-        expect(world.talents.some((talent) => talent.id === testWorld.talents[0].id)).toBe(false);
+        expect(world.paths[0].talents).toEqual(testWorld.paths[0].talents);
+    });
+
+    it('skips a path whose core talent is missing or not a core talent', () => {
+        const doc = broken((world) => {
+            world.paths[0].coreTalent = 'nowhere';
+            world.paths[1].coreTalent = 'bulwark';
+        });
+        const world = loadWorldLeniently(doc, fallback);
+        expect(world.paths).toEqual([]);
+        expect(world.talents).toHaveLength(testWorld.talents.length);
     });
 
     it('keeps one broken block of a talent from costing the whole talent', () => {

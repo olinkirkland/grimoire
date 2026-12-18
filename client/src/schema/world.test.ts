@@ -113,20 +113,38 @@ describe('parseWorld', () => {
         expectError(w, 'steps[0].blocks[1].tables[1]', /not an existing table/);
     });
 
-    it("rejects a talent whose path doesn't exist", () => {
-        const w = world();
-        w.talents[1].path = 'bard';
-        expectError(w, 'talents[1].path', /not an existing path/);
+    it('rejects a talent that names a path: paths name their talents', () => {
+        const w = structuredClone(testWorld) as unknown as { talents: Record<string, unknown>[] };
+        w.talents[1].path = 'fighter';
+        const result = parseWorld(w);
+        expect(result.ok).toBe(false);
     });
 
-    it('requires exactly one core talent per path', () => {
-        const none = world();
-        none.talents[talentIndex(none, 'spellcraft')].core = false;
-        expectError(none, 'paths[1]', /0 core talents/);
+    it("rejects a path's core talent that doesn't exist or isn't core", () => {
+        const missing = world();
+        missing.paths[0].coreTalent = 'ghost';
+        expectError(missing, 'paths[0].coreTalent', /not an existing talent/);
 
-        const two = world();
-        two.talents[talentIndex(two, 'bulwark')].core = true;
-        expectError(two, 'paths[0]', /2 core talents/);
+        const notCore = world();
+        notCore.paths[0].coreTalent = 'bulwark';
+        expectError(notCore, 'paths[0].coreTalent', /not a core talent/);
+    });
+
+    it("rejects a path's talents that don't exist or are core", () => {
+        const w = world();
+        w.paths[0].talents = ['bulwark', 'ghost', 'spellcraft'];
+        expectError(w, 'paths[0].talents[1]', /not an existing talent/);
+        expectError(w, 'paths[0].talents[2]', /is a core talent/);
+    });
+
+    it('requires a core talent on every path, and lets paths share one', () => {
+        const w = structuredClone(testWorld) as unknown as { paths: Record<string, unknown>[] };
+        delete w.paths[0].coreTalent;
+        expect(parseWorld(w).ok).toBe(false);
+
+        const shared = world();
+        shared.paths[1].coreTalent = 'weapon-mastery';
+        expect(parseWorld(shared).ok).toBe(true);
     });
 
     it('rejects payloads that write to unknown binds or with wrong values', () => {
@@ -142,5 +160,25 @@ describe('parseWorld', () => {
         const w = world() as unknown as { steps: { blocks: Record<string, unknown>[] }[] };
         w.steps[2].blocks[0].bind = 'Identity Name';
         expectError(w, 'steps[2].blocks[0].bind', /dot-separated ids/);
+    });
+});
+
+describe('text blocks', () => {
+    const withText = (block: Record<string, unknown>) => {
+        const w = structuredClone(testWorld) as unknown as { steps: { blocks: unknown[] }[] };
+        w.steps[0].blocks[0] = { type: 'text', body: 'Hello', ...block };
+        return w;
+    };
+
+    it('takes a free-text badge and a badge colour, both optional', () => {
+        expect(errorsOf(parseWorld(withText({})))).toEqual([]);
+        expect(errorsOf(parseWorld(withText({ badge: 'Read me', badgeColor: 'secondary' })))).toEqual([]);
+        expect(errorsOf(parseWorld(withText({ badge: '' })))).toEqual([]);
+    });
+
+    it('rejects a title, a variant and an unknown badge colour', () => {
+        expectError(withText({ title: 'Old' }), 'steps[0].blocks[0]');
+        expectError(withText({ variant: 'advice' }), 'steps[0].blocks[0]');
+        expectError(withText({ badgeColor: 'gold' }), 'steps[0].blocks[0].badgeColor');
     });
 });

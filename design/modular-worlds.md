@@ -51,7 +51,7 @@ Taken from what today's steps use (legacy `client/src/components/steps/`).
 
 | Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/`    |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------- |
-| `text`                    | Instructions, a badge (advice / optional / example), growth note                                                       | every step                                                | `ReferenceCard`, `Card`     |
+| `text`                    | Instructions, with an optional badge ribbon (free text, three colours)                                                 | every step                                                | `ReferenceCard`, `Card`     |
 | `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`                |
 | `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`                |
 | `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`    |
@@ -121,11 +121,25 @@ Text blocks, unused talents, other paths and unpicked table entries are left out
 
 Book page numbers were removed from the format (2026-12-18): paths, talents and `text` blocks no longer have a `page` field. Old documents that still carry one are cleaned when they load.
 
+**Talents sit on paths** (decided 2026-12-18, #100). A talent no longer names its path; it only says whether it is a core talent (`core`). A path names its core talent (`coreTalent`, required, must be a talent with `"core": true`) and, optionally, the other talents that belong to it (`talents`, non-core ids). Each path has one core talent, and one core talent may serve several paths (a Knight and a Fighter could share Weapon Mastery). A non-core talent no path lists belongs to no path: `open` modes still offer it, `path-only` never does.
+
+```json
+{
+    "id": "wizard",
+    "name": "Wizard",
+    "description": "…",
+    "coreTalent": "spellcraft",
+    "talents": ["alchemist", "archivist", "countermagic", "mastered-theorem"],
+    "tags": ["spellcaster"]
+}
+```
+
+Validation (and the World Problems list) flags a `coreTalent` that is missing or not a core talent, and a `talents` entry that is missing or is a core talent. When a world loads leniently, a bad `talents` entry is dropped on its own; a bad `coreTalent` drops the path.
+
 ```json
 {
     "id": "mastered-theorem",
     "name": "Mastered Theorem",
-    "path": "wizard",
     "core": false,
     "text": "Choose one of your spell theorems…",
     "growth": null,
@@ -143,6 +157,18 @@ Book page numbers were removed from the format (2026-12-18): paths, talents and 
 }
 ```
 
+### Text blocks (decided 2026-12-18, #100)
+
+A `text` block is a `body` (rich text) with an optional badge ribbon: `badge` is free text (empty or missing means no ribbon) and `badgeColor` is `primary`, `secondary` or `surface` (the default). The ribbon colours are the design tokens `--primary`, `--secondary` and `--surface-dark`. There is no `title` or `variant` any more; a heading goes in the body as bold text. New text blocks in the designer start with the badge "Guide".
+
+```json
+{ "type": "text", "badge": "Optional", "badgeColor": "secondary", "body": "**Spell theorems**\nYou know four…" }
+```
+
+### Migrating older documents
+
+Saved worlds, imported files and character snapshots are migrated when they are read (`client/src/utils/migrate-world.ts`, before validation; `schemaVersion` stays 1). A document is in the old format if any talent has a `path` or any text block has a `title` or `variant`. Then each path gets `coreTalent` (the core talent that named it) and `talents` (its other talents), talents lose `path`, and text blocks lose `variant` (it becomes the badge: none or `plain` → "Guide", `advice` → "Advice", `optional` → "Optional", `example` → "Example", `growth` → "Growth") and `title` (it becomes a bold first line of the body). A document already in today's format is left alone.
+
 A talent with `blocks` gets its own page in the flow, right after the step holding the `talent-picker`. Weapon Mastery and Spellcraft work this way today.
 
 ### Talent rules (decided 2026-12-17)
@@ -151,11 +177,11 @@ In Grimwild any path can take any talent, but talents belong to paths, and some 
 
 | `mode`                    | Offers                                                                            |
 | ------------------------- | --------------------------------------------------------------------------------- |
-| `path-only`               | Only your own path's talents. Their prerequisites still apply.                    |
+| `path-only`               | Only the talents your path lists. Their prerequisites still apply.                |
 | `open`                    | Any talent; only the core talent is bound to its path. Prerequisites are ignored. |
 | `open-with-prerequisites` | Any talent whose prerequisites hold. The test world.                              |
 
-Core talents are never picked, only given. (`mode` replaced the earlier per-group `scopes`.)
+Core talents are never picked, only given: the character gets their path's `coreTalent`. Talents the path lists come first in the picker, and each talent card names the path that lists it (the character's own path if it does). (`mode` replaced the earlier per-group `scopes`.)
 
 **Prerequisites** sit on each talent: `prerequisites` is a list of rules that must all hold. None (or an empty list) means always available. A rule is one of:
 
@@ -246,6 +272,7 @@ There is no bundled world. Worlds live in a **world library** in the browser (lo
 Per `_prompts/world-builder-wysiwyg.md`: desktop ≥1024px, three panes.
 
 - **Step rail:** add, reorder, rename and remove steps; Paths & Talents.
+- **Data mode** of the left panel: one category at a time (Paths, Core talents, Talents, Tables; there is no "All"), a search box, and Add buttons per category. Adding an item shows its category. The path form picks the core talent and the path's talents; the talent form has no path field.
 - **Live canvas:** renders the real player blocks from the draft world.
     - Edit mode: dashed outlines; click a block to select it, click outside it or press Escape to let it go.
     - Test mode: click through it like a player.

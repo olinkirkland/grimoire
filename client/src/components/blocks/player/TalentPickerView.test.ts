@@ -102,6 +102,18 @@ describe('TalentPickerView', () => {
         expect(card('Spellcraft')).toBeUndefined();
     });
 
+    it('lists the path’s own talents first and names each talent’s path from the path’s list', async () => {
+        mount({ path: 'fighter', 'talents.chosen': ['weapon-mastery'] });
+        await nextTick();
+        expect(card('Weapon Mastery', true)?.querySelector('.talent-icon--core')).not.toBeNull();
+        const names = [...root.querySelectorAll('.talent-picker__rows .talent-card__name')].map(
+            (name) => name.textContent
+        );
+        expect(names.indexOf('Bulwark')).toBeLessThan(names.indexOf('Countermagic'));
+        expect(card('Bulwark')?.textContent).toContain('Fighter');
+        expect(card('Countermagic')?.textContent).toContain('Wizard');
+    });
+
     it('shows no book page numbers and opens the rules text from the info button', async () => {
         mount({ path: 'wizard', 'talents.chosen': ['spellcraft'] });
         await nextTick();
