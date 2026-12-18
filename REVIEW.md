@@ -319,6 +319,17 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 - **Note:** `client/vitest.setup.ts` stubs `Transition`/`TransitionGroup` for all tests (no Vue Test Utils dependency); `Modal.test.ts` opts out with `vi.unmock('vue')`.
 - **Note:** a leaving page gets `position: absolute` with full size (legacy's `.page` values), so it doesn't shrink while fading.
 
+### Form fields to ui/ (#88)
+
+- Pure move: the nine field components went from `designer/fields/` to `components/ui/` with imports updated. No behaviour or style change.
+- Guess: TextInput and InputGroup stay separate (the worker judged their purposes different). Check whether you want them folded together later.
+
+### Designer polish (#89)
+
+- Top-bar overlap: World Settings covered the Edit/Test toggle at 1280 and 1024; sent back to the worker to fix.
+- Guess: side panels are `min(36rem, 28vw)` each (360px at 1280px, about 287px at 1024px).
+- Guess: Escape does nothing to the block selection while a modal is open (it closes the modal instead); presses inside the properties drawer keep the selection.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
