@@ -22,7 +22,7 @@ import { draftRefs, listValue } from '@/utils/block-fields';
 import { defaultBlock } from '@/utils/block-defaults';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import ListEditor from './fields/ListEditor.vue';
+import ListEditor from '@/components/ui/ListEditor.vue';
 
 // A talent's trackers (shown on the sheet): each one edited with the tracker block's own designer form; Add
 // appends the palette's default tracker.

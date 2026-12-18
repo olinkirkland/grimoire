@@ -108,10 +108,10 @@ import ItemActions from './ItemActions.vue';
 import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
-import CheckboxInput from './fields/CheckboxInput.vue';
-import RefInput from './fields/RefInput.vue';
-import StringListInput from './fields/StringListInput.vue';
-import TextInput from './fields/TextInput.vue';
+import CheckboxInput from '@/components/ui/CheckboxInput.vue';
+import RefInput from '@/components/ui/RefInput.vue';
+import StringListInput from '@/components/ui/StringListInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 
 // The drawer form of a talent (by its place in the draft's `talents`): every field the talent schema allows, with
 // a warning when its path doesn't have exactly one core talent, its prerequisites and trackers, its

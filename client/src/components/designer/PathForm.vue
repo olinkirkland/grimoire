@@ -73,8 +73,8 @@ import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import ItemActions from './ItemActions.vue';
-import StringListInput from './fields/StringListInput.vue';
-import TextInput from './fields/TextInput.vue';
+import StringListInput from '@/components/ui/StringListInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 
 // The drawer form of a path (by its place in the draft's `paths`): every field the path schema allows, its
 // actions (move, remove after a confirm that counts the talents left without it) and its problems.

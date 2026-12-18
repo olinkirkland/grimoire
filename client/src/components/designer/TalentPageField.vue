@@ -23,7 +23,7 @@ import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import { ownerBlocks } from '@/utils/designer-draft';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import FieldShell from './fields/FieldShell.vue';
+import FieldShell from '@/components/ui/FieldShell.vue';
 
 // A talent's page in its form: how many blocks it has, with Edit page (shows it on the canvas), or Add a page.
 const props = defineProps<{ index: number }>();

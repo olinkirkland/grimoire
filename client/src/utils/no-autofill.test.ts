@@ -3,9 +3,9 @@ import { createPinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 import { createApp, h, nextTick, type Component } from 'vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
-import NumberInput from '@/components/designer/fields/NumberInput.vue';
-import StringListInput from '@/components/designer/fields/StringListInput.vue';
-import TextInput from '@/components/designer/fields/TextInput.vue';
+import NumberInput from '@/components/ui/NumberInput.vue';
+import StringListInput from '@/components/ui/StringListInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { NO_AUTOFILL } from './no-autofill';
 
 async function mount(component: Component, props: Record<string, unknown>) {

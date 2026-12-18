@@ -35,9 +35,9 @@
 </template>
 
 <script setup lang="ts">
-import RefInput from '@/components/designer/fields/RefInput.vue';
-import StringListInput from '@/components/designer/fields/StringListInput.vue';
-import TextInput from '@/components/designer/fields/TextInput.vue';
+import RefInput from '@/components/ui/RefInput.vue';
+import StringListInput from '@/components/ui/StringListInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 

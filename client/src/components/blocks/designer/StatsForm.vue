@@ -67,9 +67,9 @@
 </template>
 
 <script setup lang="ts">
-import ListEditor from '@/components/designer/fields/ListEditor.vue';
-import NumberInput from '@/components/designer/fields/NumberInput.vue';
-import TextInput from '@/components/designer/fields/TextInput.vue';
+import ListEditor from '@/components/ui/ListEditor.vue';
+import NumberInput from '@/components/ui/NumberInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { blockRecord, listValue, setField } from '@/utils/block-fields';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
