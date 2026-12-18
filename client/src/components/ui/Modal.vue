@@ -9,7 +9,7 @@
             >
                 <div
                     ref="dialog"
-                    class="modal flex flex-col gap-5 p-6 w-full"
+                    class="modal relative flex flex-col gap-8 p-8 w-full"
                     role="dialog"
                     aria-modal="true"
                     :aria-labelledby="titleId"
@@ -18,13 +18,24 @@
                     @keydown.esc.stop.prevent="emit('close')"
                     @keydown.tab="trapTab"
                 >
-                    <h3 :id="titleId" class="modal__title">{{ title }}</h3>
+                    <header class="modal__tab absolute">
+                        <h3 :id="titleId" class="modal__title">{{ title }}</h3>
+                    </header>
                     <div class="modal__body flex flex-col gap-3">
                         <slot></slot>
                     </div>
-                    <div v-if="$slots.actions" class="modal__actions flex flex-wrap justify-end gap-3">
+                    <div v-if="$slots.actions" class="modal__actions flex flex-wrap justify-end gap-5">
                         <slot name="actions"></slot>
                     </div>
+                    <!-- Last in the DOM so the first control (not Close) takes focus; it is placed in the corner. -->
+                    <button
+                        type="button"
+                        class="modal__close absolute flex items-center justify-center"
+                        :aria-label="t('Modal.close')"
+                        @click="emit('close')"
+                    >
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
             </div>
         </Transition>
@@ -32,10 +43,11 @@
 </template>
 
 <script setup lang="ts">
-// A small dialog: a title, a body and a row of actions. The parent owns `open`; Escape, a click on the backdrop
+// A small dialog: a title on a tab, a body and a tray of actions. The parent owns `open`; Escape, a click on the backdrop
 // and the parent's own buttons ask it to close. Focus moves in when it opens and goes back when it closes.
 // Escape and Tab also work when focus was lost (the focused button was removed): focus is put back in the dialog.
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 /** Open dialogs, the last one on top: only it answers keys that reach the document. */
 const openStack: symbol[] = [];
@@ -46,6 +58,7 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<{ open: boolean; title: string }>();
 const emit = defineEmits<{ close: [] }>();
 
+const { t } = useI18n();
 const titleId = useId();
 const dialog = ref<HTMLElement | null>(null);
 let returnFocus: HTMLElement | null = null;
@@ -192,11 +205,14 @@ onBeforeUnmount(() => {
     background-color: rgba(0, 0, 0, 0.4);
 }
 
+// The title is a tab rising from the dialog's top-left edge; the dialog's top-left corner is square under it.
 .modal {
     max-width: 44rem;
+    margin-top: 3.6rem; // room for the tab
     background-color: var(--background);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
+    border-top-left-radius: 0;
     box-shadow: var(--shadow-lg);
 
     &:focus {
@@ -204,8 +220,56 @@ onBeforeUnmount(() => {
     }
 }
 
+.modal__tab {
+    left: -1px;
+    bottom: 100%;
+    max-width: calc(100% - 4rem);
+    padding: 0.9rem 2rem 0.8rem;
+    background-color: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
 .modal__title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
     font-size: 1.6rem;
     color: var(--primary-dark);
+    overflow-wrap: anywhere;
+
+    :deep(i) {
+        color: var(--surface-dark);
+    }
+}
+
+.modal__close {
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    background: transparent;
+    cursor: pointer;
+    color: var(--surface-dark);
+    border-radius: var(--radius);
+
+    &:hover {
+        color: var(--primary-dark);
+        background: var(--overlay);
+    }
+}
+
+.modal__body {
+    padding-right: 2.4rem; // clear of the close button
+}
+
+// A recessed tray, pulled out toward the dialog's edges.
+.modal__actions {
+    margin: 0 -0.8rem -0.8rem;
+    padding: 1.2rem 1.2rem 1.4rem;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 </style>
