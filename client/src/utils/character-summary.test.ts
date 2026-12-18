@@ -2,7 +2,7 @@ import { parseCharacter, parseWorld, type Character, type World } from '@/schema
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
-import { characterSummary, toRoman } from './character-summary';
+import { characterSummary } from './character-summary';
 
 function world(): World {
     const result = parseWorld(testWorld);
@@ -17,40 +17,23 @@ function character(fields: Record<string, unknown>): Character {
 }
 
 describe('characterSummary', () => {
-    it('summarises a complete character with labels from the world', () => {
+    it('summarises a complete character with the path name from the world', () => {
         const summary = characterSummary(character(sampleCharacter().fields), world(), 'Unnamed');
-        expect(summary).toEqual({
-            id: 'sample-ilsa',
-            badge: 'II • Wizard',
-            name: 'Ilsa',
-            wises: ['cartography', 'local spirits', 'lost relics'],
-            chips: ['Curious', 'Stubborn']
-        });
+        expect(summary).toEqual({ id: 'sample-ilsa', path: 'Wizard', name: 'Ilsa' });
     });
 
-    it('fills wises from the background and leaves the badge empty without a path', () => {
-        const summary = characterSummary(
-            character({ 'background.wises': ['survival', ' ', 'tracks'] }),
-            world(),
-            'Unnamed'
-        );
-        expect(summary.wises).toEqual(['survival', 'tracks']);
-        expect(summary.path).toBe('');
+    it('leaves the path empty when none is chosen', () => {
+        const summary = characterSummary(character({ 'identity.name': ' Vera ' }), world(), 'Unnamed');
+        expect(summary).toEqual({ id: 'sample-ilsa', path: '', name: 'Vera' });
     });
 
     it('names a blank character with the fallback', () => {
         const summary = characterSummary(character({}), world(), 'Unnamed');
-        expect(summary).toMatchObject({ name: 'Unnamed', badge: '', wises: [], chips: [] });
+        expect(summary).toMatchObject({ name: 'Unnamed', path: '' });
     });
 
-    it('numbers the path badge from the world', () => {
+    it('shows the path name from the world', () => {
         const summary = characterSummary(character({ path: 'fighter' }), world(), 'x');
-        expect(summary.path).toBe('I • Fighter');
-    });
-});
-
-describe('toRoman', () => {
-    it('writes numerals', () => {
-        expect([1, 2, 4, 9, 14, 40, 1994].map(toRoman)).toEqual(['I', 'II', 'IV', 'IX', 'XIV', 'XL', 'MCMXCIV']);
+        expect(summary.path).toBe('Fighter');
     });
 });
