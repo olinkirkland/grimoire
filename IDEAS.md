@@ -34,3 +34,12 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
 
 - Use the new checkbox ui component for the "Show unavailable talents", and add a ({count}) for that particular toggle.
 - Popover: Seems to have black text on the --ink background color, which is not legible.
+
+- Reference Card:
+    - Remove title field entirely.
+    - Designer: Adjust the way the badge works:
+        - User always types in the badge text, no drop-down.
+        - User can pick a badge color from primary/secondary/surface.
+
+- Designer: Add-a-Block selector: Create small "Skeleton" blocks here to preview what they look like.
+- Designer: New Steps should have uuids as their step ids.
