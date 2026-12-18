@@ -1,6 +1,7 @@
 import type { BlockTypeName } from '@/blocks/registry';
 import type { FieldValue } from '@/schema';
 import { defaultBlock } from '@/utils/block-defaults';
+import { indexAfterReorder } from '@/utils/catalog-groups';
 import { draftRefs } from '@/utils/block-fields';
 import { isEmptyValue } from '@/utils/character-fields';
 import {
@@ -27,23 +28,31 @@ import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 /** Edit shows outlines and Edit badges; Test runs the draft like the player flow. */
 export type DesignerMode = 'edit' | 'test';
 
-/** What the canvas shows: a step, the Paths & Talents overview, or a talent's page. */
+/** What the left panel lists: the steps (with talent pages), or the world's data (paths, talents, tables). */
+export type DesignerPanel = 'steps' | 'data';
+
+/** What the canvas shows: a step, the selected data item (`catalog`, in Data mode), or a talent's page. */
 export type DesignerView = 'step' | 'catalog' | 'talent';
 
 /**
  * What the properties drawer shows: one block of the step or talent page on the canvas, a path or a talent (by its
- * place in the draft's `paths` or `talents`), or nothing. World Settings open in a dialog from the top bar.
+ * place in the draft's `paths` or `talents`), a table (by its id), or nothing (the step's properties). World
+ * Settings open in a dialog from the top bar.
  */
 export type DesignerSelection =
-    { kind: 'block'; index: number } | { kind: 'path'; index: number } | { kind: 'talent'; index: number } | null;
+    | { kind: 'block'; index: number }
+    | { kind: 'path'; index: number }
+    | { kind: 'talent'; index: number }
+    | { kind: 'table'; id: string }
+    | null;
 
 /** Why a world can't be opened in the designer. */
 export type DesignerOpenResult = 'ok' | 'read-only' | 'missing';
 
 /**
  * The World Designer's working state: a draft of one library world (a deep copy of its document, kept
- * apart from the library until Save), whether it has unsaved changes, what the canvas shows (a step, Paths &
- * Talents or a talent page), the selection, the mode, and the answers given in Test mode (in memory only).
+ * apart from the library until Save), whether it has unsaved changes, what the left panel lists (Steps or Data),
+ * what the canvas shows (a step, a data item or a talent page), the selection, the mode, and the answers given in Test mode (in memory only).
  */
 export const useDesignerStore = defineStore('designer', () => {
     const worldStore = useWorldStore();
@@ -54,6 +63,7 @@ export const useDesignerStore = defineStore('designer', () => {
     /** The draft as text when it was opened or last saved. */
     const savedText = ref('');
     const mode = ref<DesignerMode>('edit');
+    const panel = ref<DesignerPanel>('steps');
     /** The step shown on the canvas: its place in the draft's stored `steps`, or -1 when there is none. */
     const stepIndex = ref(-1);
     const view = ref<DesignerView>('step');
@@ -94,6 +104,7 @@ export const useDesignerStore = defineStore('designer', () => {
         draft.value = null;
         savedText.value = '';
         mode.value = 'edit';
+        panel.value = 'steps';
         stepIndex.value = -1;
         view.value = 'step';
         talentIndex.value = -1;
@@ -116,23 +127,41 @@ export const useDesignerStore = defineStore('designer', () => {
         mode.value = next;
     }
 
+    /**
+     * Switches the left panel. Steps shows the step it showed last (with its properties); Data shows the selected
+     * path, talent or table, or nothing until one is picked.
+     */
+    function setPanel(next: DesignerPanel) {
+        if (next === panel.value) return;
+        if (next === 'data') selectCatalog();
+        else {
+            panel.value = 'steps';
+            view.value = 'step';
+            selection.value = null;
+        }
+    }
+
+    /** Shows a step, with its properties in the drawer. */
     function selectStep(index: number) {
         if (index < 0 || index >= steps.value.length) return;
         stepIndex.value = index;
         view.value = 'step';
-        if (selection.value?.kind === 'block') selection.value = null;
+        panel.value = 'steps';
+        selection.value = null;
     }
 
-    /** Shows the Paths & Talents overview. */
+    /** Shows the Data view: the selected path, talent or table. */
     function selectCatalog() {
         view.value = 'catalog';
+        panel.value = 'data';
         if (selection.value?.kind === 'block') selection.value = null;
     }
 
-    /** Shows the page of the talent at `index`. */
+    /** Shows the page of the talent at `index` (a row of the Steps list). */
     function selectTalentPage(index: number) {
         talentIndex.value = index;
         view.value = 'talent';
+        panel.value = 'steps';
         if (selection.value?.kind === 'block') selection.value = null;
     }
 
@@ -160,15 +189,18 @@ export const useDesignerStore = defineStore('designer', () => {
         if (draft.value) update(renameDraftStep(draft.value, index, label));
     }
 
-    /** Moves a step up (-1) or down (+1); the canvas keeps showing the step it showed. */
+    /** Moves a step by `delta` places; the canvas keeps showing the step it showed. */
     function moveStep(index: number, delta: number) {
         if (!draft.value) return;
         const next = moveDraftStep(draft.value, index, delta);
         if (next === draft.value) return;
         update(next);
-        const shown = stepIndex.value;
-        if (shown === index) stepIndex.value = index + delta;
-        else if (shown === index + delta) stepIndex.value = index;
+        stepIndex.value = indexAfterReorder(stepIndex.value, index, index + delta);
+    }
+
+    /** Moves the step at `from` to `to` (a drag on the Steps list). */
+    function reorderStep(from: number, to: number) {
+        moveStep(from, to - from);
     }
 
     /** Removes a step; the canvas moves to the step before it (or the next one) when it showed that step. */
@@ -199,15 +231,19 @@ export const useDesignerStore = defineStore('designer', () => {
         selectBlock(added.index);
     }
 
-    /** Moves a block on the canvas up (-1) or down (+1); the selection follows a selected block. */
+    /** Moves a block on the canvas by `delta` places; the selection follows a selected block. */
     function moveBlock(blockIndex: number, delta: number) {
         if (!draft.value || !blockOwner.value) return;
         const next = moveDraftBlock(draft.value, blockOwner.value, blockIndex, delta);
         if (next === draft.value) return;
         update(next);
-        const selected = selection.value?.kind === 'block' ? selection.value.index : null;
-        if (selected === blockIndex) selectBlock(blockIndex + delta);
-        else if (selected === blockIndex + delta) selectBlock(blockIndex);
+        if (selection.value?.kind === 'block')
+            selectBlock(indexAfterReorder(selection.value.index, blockIndex, blockIndex + delta));
+    }
+
+    /** Moves the block at `from` to `to` (a drag on the canvas). */
+    function reorderBlock(from: number, to: number) {
+        moveBlock(from, to - from);
     }
 
     /** Removes a block on the canvas. A selected block is unselected; a later one keeps its selection. */
@@ -242,6 +278,7 @@ export const useDesignerStore = defineStore('designer', () => {
         loaded,
         steps,
         mode,
+        panel,
         stepIndex,
         view,
         talentIndex,
@@ -252,6 +289,7 @@ export const useDesignerStore = defineStore('designer', () => {
         close,
         save,
         setMode,
+        setPanel,
         selectStep,
         selectCatalog,
         selectTalentPage,
@@ -260,10 +298,12 @@ export const useDesignerStore = defineStore('designer', () => {
         addStep,
         renameStep,
         moveStep,
+        reorderStep,
         removeStep,
         updateBlock,
         addBlock,
         moveBlock,
+        reorderBlock,
         removeBlock,
         setSetting,
         writeTestField,

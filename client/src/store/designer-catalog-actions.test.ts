@@ -130,6 +130,22 @@ describe('designer store: paths & talents', () => {
         expect(store.selection).toBeNull();
     });
 
+    it('adds data from the Data panel: a talent joins the selected path, a table gets a fresh id', () => {
+        const store = useDesignerStore();
+        store.open('catalog');
+        store.addData('table');
+        expect(store.panel).toBe('data');
+        expect(store.selection).toEqual({ kind: 'table', id: 'new-table' });
+        store.addData('table');
+        expect(store.selection).toEqual({ kind: 'table', id: 'new-table-2' });
+        store.selectPath(1);
+        store.addData('talent');
+        const talents = store.draft?.talents as { id: string; path: string }[];
+        expect(talents.find((talent) => talent.id === 'new-talent')?.path).toBe('wizard');
+        store.addData('path');
+        expect(store.selection).toEqual({ kind: 'path', index: 2 });
+    });
+
     it('sets and removes path and talent fields', () => {
         const store = useDesignerStore();
         store.open('catalog');

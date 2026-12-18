@@ -67,6 +67,17 @@ export function indexAfterMove(selected: number, index: number, delta: number): 
     return selected;
 }
 
+/**
+ * Where a selected index goes when the item at `from` is dragged to `to` (its place after the move): it follows the
+ * item, or shifts a place to make room for it.
+ */
+export function indexAfterReorder(selected: number, from: number, to: number): number {
+    if (selected === from) return to;
+    if (from < selected && selected <= to) return selected - 1;
+    if (to <= selected && selected < from) return selected + 1;
+    return selected;
+}
+
 /** Where a selected index goes when the item at `index` is removed: null when it was that item. */
 export function indexAfterRemove(selected: number, index: number): number | null {
     if (selected === index) return null;

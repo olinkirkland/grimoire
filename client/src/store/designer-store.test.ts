@@ -107,9 +107,44 @@ describe('designer store', () => {
         expect((store.steps[0] as { blocks: unknown[] }).blocks[1]).toEqual({ type: 'text', body: 'Fixed' });
         store.selectStep(1);
         expect(store.selection).toBeNull();
-        store.selectPath(0);
+        store.selectBlock(0);
         store.selectStep(2);
-        expect(store.selection).toEqual({ kind: 'path', index: 0 });
+        expect(store.selection).toBeNull();
+    });
+
+    it('switches the left panel between Steps and Data, each with its own selection', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        expect(store.panel).toBe('steps');
+        store.selectStep(1);
+        store.selectBlock(0);
+        store.setPanel('data');
+        expect(store.panel).toBe('data');
+        expect(store.view).toBe('catalog');
+        expect(store.selection).toBeNull();
+        expect(store.blockOwner).toBeNull();
+        store.selectTable('words');
+        expect(store.selection).toEqual({ kind: 'table', id: 'words' });
+        store.setPanel('steps');
+        expect(store.view).toBe('step');
+        expect(store.stepIndex).toBe(1);
+        expect(store.selection).toBeNull();
+        store.close();
+        expect(store.panel).toBe('steps');
+    });
+
+    it('drags a step to a new place, keeping the shown step in view', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.selectStep(1);
+        store.reorderStep(0, 2);
+        expect(labels(store)).toEqual(['B', 'C', 'A']);
+        expect(store.stepIndex).toBe(0);
+        store.reorderStep(2, 0);
+        expect(labels(store)).toEqual(['A', 'B', 'C']);
+        expect(store.stepIndex).toBe(1);
+        store.reorderStep(1, 1);
+        expect(labels(store)).toEqual(['A', 'B', 'C']);
     });
 
     it('adds a default block after the selected one (or at the end) and selects it', () => {
@@ -143,5 +178,20 @@ describe('designer store', () => {
         store.removeBlock(0);
         expect(bodies()).toEqual([]);
         expect(store.selection).toBeNull();
+    });
+
+    it('drags a block to a new place, the selection following it', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.addBlock('tracker');
+        const types = () => (store.steps[0] as { blocks: { type: string }[] }).blocks.map((block) => block.type);
+        expect(types()).toEqual(['text', 'text', 'tracker']);
+        store.reorderBlock(2, 0);
+        expect(types()).toEqual(['tracker', 'text', 'text']);
+        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+        store.selectBlock(1);
+        store.reorderBlock(0, 2);
+        expect(types()).toEqual(['text', 'text', 'tracker']);
+        expect(store.selection).toEqual({ kind: 'block', index: 0 });
     });
 });

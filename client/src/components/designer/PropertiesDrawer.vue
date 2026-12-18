@@ -14,11 +14,16 @@
             :key="`talent-${designer.selection.index}`"
             :index="designer.selection.index"
         />
+        <TableProperties
+            v-else-if="designer.selection?.kind === 'table'"
+            :key="`table-${designer.selection.id}`"
+            :table-id="designer.selection.id"
+        />
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="properties-drawer__title">{{ t('Designer.Drawer.block') }}</h3>
                 <div class="flex items-center gap-1.5">
-                    <BlockActions :index="selectedBlock.index" :count="blockCount" :type-label="typeLabel" />
+                    <BlockActions :index="selectedBlock.index" :type-label="typeLabel" />
                     <CloseButton @click="designer.clearSelection()" />
                 </div>
             </div>
@@ -38,6 +43,11 @@
             </details>
         </template>
         <template v-else>
+            <StepProperties
+                v-if="designer.view === 'step' && designer.stepIndex !== -1"
+                :key="`step-${designer.stepIndex}`"
+                :index="designer.stepIndex"
+            />
             <p class="properties-drawer__hint" data-drawer-hint>{{ t(hint) }}</p>
             <BlockPalette v-if="designer.blockOwner && hasBlocks" />
         </template>
@@ -57,11 +67,13 @@ import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import PathForm from './PathForm.vue';
+import StepProperties from './StepProperties.vue';
+import TableProperties from './TableProperties.vue';
 import TalentForm from './TalentForm.vue';
 
-// The properties drawer: a path's or talent's form; or the selected block's designer form, with its
-// actions, its own problems and its stored JSON (collapsed); or, with nothing selected, the block palette for the
-// step or talent page on the canvas.
+// The properties drawer: a path's or talent's form, or a table (read-only); or the selected block's designer form,
+// with its remove action, its own problems and its stored JSON (collapsed); or, with nothing selected, the step's
+// properties (for a step) and the block palette for the step or talent page on the canvas.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
@@ -78,10 +90,9 @@ const hasBlocks = computed(() => {
     return owner.kind === 'step' || hasTalentPage(rawItems(designer.draft, 'talents')[owner.index]);
 });
 const hint = computed(() => {
-    if (designer.view === 'catalog') return 'Designer.Drawer.hint-catalog';
+    if (designer.view === 'catalog') return 'Designer.Data.hint';
     return hasBlocks.value ? 'Designer.Drawer.hint-add' : 'Designer.Drawer.hint';
 });
-const blockCount = computed(() => blocks.value.length);
 const selectedBlock = computed(() => {
     const selection = designer.selection;
     return selection?.kind === 'block' ? (blocks.value[selection.index] ?? null) : null;

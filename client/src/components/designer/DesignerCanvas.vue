@@ -7,7 +7,7 @@
         <!-- A new step or talent page slides in like the player flow, the way the rail order goes. -->
         <Transition :name="`step-transition--${direction}`" mode="out-in">
             <div :key="canvasKey">
-                <CatalogCanvas v-if="designer.view === 'catalog'" />
+                <DataCanvas v-if="designer.view === 'catalog'" />
                 <div v-else-if="!owner" class="flex flex-col items-center gap-3 py-12">
                     <p class="designer-canvas__empty">{{ t('Designer.Canvas.no-step') }}</p>
                 </div>
@@ -20,7 +20,12 @@
                             t(owner.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks')
                         }}
                     </p>
-                    <template v-else-if="designer.mode === 'edit'">
+                    <div
+                        v-else-if="designer.mode === 'edit'"
+                        ref="blockList"
+                        class="flex flex-col gap-6"
+                        data-block-list
+                    >
                         <CanvasBlockFrame
                             v-for="item in items"
                             :key="item.index"
@@ -28,7 +33,7 @@
                             :selected="designer.selection?.kind === 'block' && designer.selection.index === item.index"
                             @select="designer.selectBlock(item.index)"
                         />
-                    </template>
+                    </div>
                     <template v-else>
                         <BlockList v-if="testBlocks.length" :blocks="testBlocks" />
                         <p v-if="testBlocks.length < items.length" class="designer-canvas__left-out" data-left-out>
@@ -59,16 +64,17 @@ import { canvasBlocks } from '@/utils/designer-canvas';
 import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
 import { railPosition } from '@/utils/designer-rail';
 import { useStepDirection } from '@/utils/step-direction';
-import { computed, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CanvasBlockFrame from './CanvasBlockFrame.vue';
-import CatalogCanvas from './CatalogCanvas.vue';
+import DataCanvas from './DataCanvas.vue';
 import TalentPageHeader from './TalentPageHeader.vue';
+import { useSortableList } from './use-sortable';
 
-// The live canvas: the Paths & Talents overview, or the selected draft step or talent page rendered with the real
+// The live canvas: the selected data item (Data mode), or the selected draft step or talent page rendered with the real
 // player blocks (a talent with no page shows only its header, with Add a page). The player views below read
 // the draft world and the designer's in-memory answers instead of the character and the active world.
-// Edit mode frames each stored block (selectable, not usable) and ends with Add block, which clears the selection
+// Edit mode frames each stored block (selectable, not usable; dragged to reorder) and ends with Add block, which clears the selection
 // so the drawer shows the block palette; Test mode runs the step like the player flow.
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -100,6 +106,11 @@ const direction = useStepDirection(() => {
     if (designer.view === 'catalog') return railPosition(designer.draft, { view: 'catalog' });
     const index = designer.view === 'talent' ? designer.talentIndex : designer.stepIndex;
     return railPosition(designer.draft, { view: designer.view, index });
+});
+const blockList = ref<HTMLElement | null>(null);
+useSortableList(blockList, {
+    rowAttribute: 'data-canvas-block',
+    onReorder: (from, to) => designer.reorderBlock(from, to)
 });
 const testBlocks = computed(() => items.value.flatMap((item) => (item.block ? [item.block] : [])));
 

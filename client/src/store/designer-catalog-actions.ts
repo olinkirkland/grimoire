@@ -8,6 +8,7 @@ import {
     startTalentPage as startDraftTalentPage,
     type CatalogKey
 } from '@/utils/designer-catalog';
+import { addTable as addDraftTable, pathForNewTalent, type DataKind } from '@/utils/designer-data';
 import type { WorldDocument } from '@/utils/world-library';
 import type { Ref, ShallowRef } from 'vue';
 import type { DesignerSelection, DesignerView } from './designer-store';
@@ -26,8 +27,8 @@ export interface CatalogContext {
 const kindOf = (key: CatalogKey) => (key === 'paths' ? 'path' : 'talent');
 
 /**
- * The designer store's Paths & Talents actions: add, move, remove and edit paths and talents, and start a talent's
- * page. A selected path or talent, and the talent page on the canvas, follow the item they point at when items move
+ * The designer store's Data actions: add, move, remove and edit paths and talents, add and select tables, and
+ * start a talent's page. A selected path or talent, and the talent page on the canvas, follow the item they point at when items move
  * or are removed; a removed talent's page leaves the canvas for the overview.
  */
 export function catalogActions(context: CatalogContext) {
@@ -94,6 +95,34 @@ export function catalogActions(context: CatalogContext) {
         selectTalent(added.index);
     }
 
+    function selectTable(id: string) {
+        selection.value = { kind: 'table', id };
+    }
+
+    /** Adds a "New table" with one entry, shows the Data view and selects it. */
+    function addTable() {
+        if (!draft.value) return;
+        const added = addDraftTable(draft.value);
+        update(added.document);
+        context.selectCatalog();
+        selectTable(added.id);
+    }
+
+    /**
+     * Add Data in the Data panel: a path, a table, or a talent (on the selected path, the selected talent's path,
+     * else the first path), shown and selected.
+     */
+    function addData(kind: DataKind) {
+        if (!draft.value) return;
+        if (kind === 'path') return addPath();
+        if (kind === 'table') return addTable();
+        const current = selection.value;
+        const selected = current?.kind === 'path' || current?.kind === 'talent' ? current : null;
+        const pathId = pathForNewTalent(draft.value, selected);
+        context.selectCatalog();
+        addTalent(pathId);
+    }
+
     /** Sets one field of a path or talent (`undefined` removes it). */
     function setField(key: CatalogKey, index: number, field: string, value: unknown) {
         if (draft.value) update(setItemField(draft.value, key, index, field, value));
@@ -110,7 +139,10 @@ export function catalogActions(context: CatalogContext) {
     return {
         selectPath,
         selectTalent,
+        selectTable,
         addPath,
+        addTable,
+        addData,
         addTalent,
         movePath: (index: number, delta: number) => move('paths', index, delta),
         moveTalent: (index: number, delta: number) => move('talents', index, delta),

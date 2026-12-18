@@ -27,7 +27,7 @@
                     @settings="showSettings = true"
                 />
                 <div class="designer__panes grow overflow-hidden">
-                    <StepRail />
+                    <DesignerLeftPanel />
                     <DesignerCanvas />
                     <PropertiesDrawer />
                 </div>
@@ -64,10 +64,10 @@
 
 <script setup lang="ts">
 import DesignerCanvas from '@/components/designer/DesignerCanvas.vue';
+import DesignerLeftPanel from '@/components/designer/DesignerLeftPanel.vue';
 import DesignerTopBar from '@/components/designer/DesignerTopBar.vue';
 import ProblemsModal from '@/components/designer/ProblemsModal.vue';
 import PropertiesDrawer from '@/components/designer/PropertiesDrawer.vue';
-import StepRail from '@/components/designer/StepRail.vue';
 import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
