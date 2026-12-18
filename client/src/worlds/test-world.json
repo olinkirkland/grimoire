@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "test-world",
-    "name": "Grimwild (Default)",
+    "name": "Grimwild",
     "version": "0.1.0",
     "description": "A thin slice of Grimwild: the Fighter and the Wizard, used to build and test the world-driven app.",
     "tables": {

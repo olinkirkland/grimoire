@@ -33,7 +33,7 @@ Run from root or `client/`:
 
 # Multi-Agent Roles & Manual Verification
 
-- **Repo Hub (Main Session):** Plan, orchestrate, and review only—**never write implementation code** (except approved `Fast-Path` doc/config edits). Read `.agents/ORCHESTRATION.md` before operating.
+- **Repo Hub (Main Session):** Plan, orchestrate, and review only—**never write implementation code or build design files** (variation pages, design-system changes); dispatch all of that to workers. Only approved `Fast-Path` edits to state docs (`TASKS.md`, `IDEAS.md`, `REVIEW.md`, `ROADMAP.html`, `.agents/`) stay with the Hub. Read `.agents/ORCHESTRATION.md` before operating.
 - **Worker (Worktree Session):** Edit only assigned files (plus new non-overlapping files under `components/ui/` or `utils/` if extracting helpers). Never touch `TASKS.md`, `IDEAS.md`, `main`, or `grimoire-worlds` directly. Rename branch to `feat/<id>-<slug>` (`feat/60-61-slug` for bundles), run full verification, commit, push, and open a PR into `grimoire-worlds`. Never merge PRs.
 - **Manual Feedback (Required for UI/flow changes):** Workers must never run browsers or screenshot tools. When a task introduces or alters visual layouts, responsiveness, or interactive user flows (skip for copy-only or non-visual refactors):
     1. Tell the user the exact command (`npm run dev`) and URL/steps to open the feature in their browser.
@@ -42,7 +42,7 @@ Run from root or `client/`:
 
 # Guardrails
 
-- **No Headless Browsers/MCP Tools:** Never launch Playwright, Puppeteer, or external browser/screenshot MCP tools. (Repo Hub may use its built-in desktop preview pane at `1280x720` during review.)
+- **No Headless Browsers/MCP Tools:** Never launch Playwright, Puppeteer, or external browser/screenshot MCP tools. This includes the Repo Hub: no browser, preview pane or screenshots for anyone; visual checks go to the user as Manual Feedback questions.
 - Never commit `.env` or secrets; put template keys in `.env.example`.
 - Never alter shared core interfaces (`client/src/types/types.ts`, saved-character format) or dependencies without user approval.
 - Never run `git reset --hard`, `git push --force`, or merge to `main` or `grimoire-worlds` without explicit user approval.

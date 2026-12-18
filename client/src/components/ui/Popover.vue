@@ -22,9 +22,6 @@
         </div>
         <Modal v-if="narrow" :open="isOpen" :title="label" @close="close">
             <div :id="panelId" class="popover__panel popover__panel--modal"><slot></slot></div>
-            <template #actions>
-                <Button @click="close">{{ closeLabel }}</Button>
-            </template>
         </Modal>
     </span>
 </template>
@@ -40,10 +37,9 @@
 // Under 768px the same content opens as a modal instead (`label` is its title).
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/popover-placement';
-import Button from './Button.vue';
 import Modal from './Modal.vue';
 
-const props = defineProps<{ label: string; closeLabel: string; hover?: boolean; width?: string }>();
+const props = defineProps<{ label: string; hover?: boolean; width?: string }>();
 
 const panelId = useId();
 const root = ref<HTMLElement | null>(null);
@@ -205,6 +201,29 @@ onBeforeUnmount(() => {
     :deep(.title) {
         font-weight: bold;
         font-size: 1.6rem;
+    }
+
+    :deep(h1),
+    :deep(h2),
+    :deep(h3),
+    :deep(h4),
+    :deep(h5),
+    :deep(h6),
+    :deep(p),
+    :deep(li),
+    :deep(dd),
+    :deep(em) {
+        color: var(--background);
+    }
+
+    :deep(i),
+    :deep(.fas),
+    :deep(svg) {
+        color: var(--background);
+    }
+
+    :deep(a) {
+        color: var(--secondary-light);
     }
 
     :deep(strong) {

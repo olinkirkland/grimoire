@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Theme and Theme Card variations</title>
+        <!-- Preview only: every family here is also on @fontsource, which the app would use. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Grenze+Gotisch:wght@900&family=Piazzolla:wght@700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Uncial+Antiqua&family=Fraunces:opsz,wght@9..144,700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap"
+        />
+        <style>
+            *,
+            ::before,
+            ::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                list-style: none;
+            }
+            html {
+                font-size: 62.5%;
+            }
+            body {
+                font-family: 'Arvo', serif;
+                font-size: 1.6rem;
+                background: #ded9cf;
+                color: #000;
+                padding: 4rem;
+            }
+            p {
+                line-height: 1.4;
+            }
+            .page-title {
+                font-family: 'Piazzolla', serif;
+                font-size: 3.2rem;
+                color: #5e4b2e;
+                margin-bottom: 0.8rem;
+            }
+            .intro {
+                max-width: 80rem;
+                margin-bottom: 4rem;
+            }
+            section {
+                margin-bottom: 6rem;
+            }
+            section > h2 {
+                font-family: 'Piazzolla', serif;
+                font-size: 2.4rem;
+                color: #5e4b2e;
+                margin-bottom: 0.4rem;
+            }
+            section > .note {
+                max-width: 80rem;
+                margin-bottom: 2rem;
+                font-size: 1.4rem;
+            }
+
+            /* ---------- Part A: the four themes ---------- */
+            .themes {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.4rem;
+            }
+            .theme {
+                background: var(--surface);
+                color: var(--text);
+                font-family: var(--body);
+                border: 1px solid var(--surface-border);
+                border-radius: 5px;
+                padding: 2.4rem;
+                display: flex;
+                flex-direction: column;
+                gap: 1.6rem;
+            }
+            .theme .logo {
+                font-family: var(--logo);
+                font-size: 4rem;
+                color: var(--ink);
+                line-height: 1;
+                text-transform: uppercase;
+            }
+            .theme h3 {
+                font-family: var(--title);
+                font-size: 2.2rem;
+                color: var(--secondary-dark);
+            }
+            .theme .fonts {
+                font-size: 1.2rem;
+                opacity: 0.8;
+            }
+            .theme .paper {
+                background: var(--background);
+                border-radius: 5px;
+                padding: 1.6rem;
+                display: flex;
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .theme .row {
+                display: flex;
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .theme .btn {
+                font-family: var(--body);
+                font-size: 1.4rem;
+                padding: 0.6rem 1.4rem;
+                border-radius: 5px;
+                background: var(--primary);
+                color: var(--on-primary);
+                box-shadow: rgba(0, 0, 0, 0.15) 0 1px 3px;
+            }
+            .theme .btn.alt {
+                background: var(--surface);
+                color: var(--text);
+                border: 1px solid var(--surface-border);
+            }
+            .theme .chip {
+                font-size: 1.4rem;
+                padding: 0.4rem 1rem;
+                border: 1px solid var(--surface-border);
+                border-radius: 5px;
+            }
+            .theme .chip.on {
+                background: var(--primary-light);
+                border-color: var(--primary);
+            }
+            .theme .badge {
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 0.2rem 0.8rem;
+                border-radius: 3px;
+                background: var(--secondary);
+                color: var(--on-primary);
+            }
+            .swatches {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                gap: 0.6rem;
+            }
+            .swatch {
+                font-size: 1rem;
+                line-height: 1.3;
+            }
+            .swatch i {
+                display: block;
+                height: 3.2rem;
+                border-radius: 4px;
+                border: 1px solid rgba(0, 0, 0, 0.15);
+                margin-bottom: 0.3rem;
+            }
+
+            /* ---------- Part B: Theme Card variations ---------- */
+            .cards {
+                display: flex;
+                gap: 1.6rem;
+                flex-wrap: wrap;
+            }
+            .tc {
+                --ring: transparent;
+                cursor: pointer;
+                background: var(--background);
+                color: var(--text);
+                border: 1px solid var(--surface-border);
+                border-radius: 5px;
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+            .tc.selected {
+                --ring: #717854;
+            }
+            .dots {
+                display: flex;
+            }
+            .dots i {
+                width: 2.4rem;
+                height: 2.4rem;
+                border-radius: 50%;
+                border: 2px solid var(--background);
+                margin-left: -0.8rem;
+            }
+            .dots i:first-child {
+                margin-left: 0;
+            }
+            .tc .name {
+                font-family: var(--title);
+                color: var(--secondary-dark);
+            }
+
+            /* 1 · Specimen */
+            .v1 {
+                width: 20rem;
+                padding: 1.6rem;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .v1 .aa {
+                display: flex;
+                align-items: baseline;
+                gap: 0.8rem;
+                color: var(--ink);
+            }
+            .v1 .aa .l {
+                font-family: var(--logo);
+                font-size: 3.6rem;
+                line-height: 1;
+            }
+            .v1 .aa .t {
+                font-family: var(--title);
+                font-size: 2.6rem;
+            }
+            .v1 .aa .b {
+                font-family: var(--body);
+                font-size: 2rem;
+            }
+            .v1 .name {
+                font-size: 1.6rem;
+            }
+
+            /* 2 · Split */
+            .v2 {
+                width: 26rem;
+                display: flex;
+                overflow: hidden;
+            }
+            .v2 .left {
+                flex: 1;
+                padding: 1.4rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+            .v2 .left .l {
+                font-family: var(--logo);
+                font-size: 2.4rem;
+                color: var(--ink);
+                line-height: 1.1;
+            }
+            .v2 .left .b {
+                font-family: var(--body);
+                font-size: 1.2rem;
+            }
+            .v2 .right {
+                background: var(--surface);
+                padding: 1.2rem 1rem;
+                display: flex;
+                align-items: center;
+            }
+            .v2 .dots {
+                flex-direction: column;
+            }
+            .v2 .dots i {
+                margin-left: 0;
+                margin-top: -0.8rem;
+                border-color: var(--surface);
+            }
+            .v2 .dots i:first-child {
+                margin-top: 0;
+            }
+
+            /* 3 · Chip */
+            .v3 {
+                padding: 1rem 1.4rem 1rem 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1.2rem;
+                min-width: 24rem;
+            }
+            .v3 .name {
+                font-size: 1.5rem;
+                display: block;
+            }
+            .v3 .b {
+                font-family: var(--body);
+                font-size: 1.2rem;
+            }
+            .v3 .dots i {
+                width: 2rem;
+                height: 2rem;
+            }
+
+            /* 4 · Book spine */
+            .v4 {
+                width: 16rem;
+                padding: 0;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+            .v4 .band {
+                height: 0.8rem;
+                display: flex;
+            }
+            .v4 .band i {
+                flex: 1;
+            }
+            .v4 .body {
+                padding: 1.4rem 1.2rem 1.2rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.6rem;
+                text-align: center;
+            }
+            .v4 .l {
+                font-family: var(--logo);
+                font-size: 3.2rem;
+                color: var(--ink);
+                line-height: 1;
+            }
+            .v4 .name {
+                font-size: 1.4rem;
+            }
+            .v4 .b {
+                font-family: var(--body);
+                font-size: 1.1rem;
+                font-style: italic;
+            }
+            .v4 .dots {
+                margin-top: 0.4rem;
+            }
+            .v4 .dots i {
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+            .v4.selected {
+                outline: none;
+                border-color: var(--primary);
+                box-shadow: 0 0 0 1px var(--primary);
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class="page-title">Themes and Theme Cards</h1>
+        <p class="intro">
+            Part A proposes the four themes (colors and fonts), each shown with the same small sample: the logo, an h2
+            title, body text, a button, toggle chips and a badge. Part B has four Theme Card designs; each row shows all
+            four themes with Grimwild Light selected. Pick a palette verdict per theme and a card number.
+        </p>
+
+        <section>
+            <h2>A · The four themes</h2>
+            <p class="note">
+                Same token names as the app (surface, background, primary-light/primary/primary-dark,
+                secondary-light/secondary/secondary-dark, ink). A theme swaps the values and the three font roles: logo,
+                title (h2) and body. All fonts are on fontsource.
+            </p>
+            <div class="themes" id="themes"></div>
+        </section>
+
+        <section>
+            <h2>B · Theme Card variations</h2>
+            <p class="note">
+                Each card sits on the theme's own background color, shows its fonts, then its colors as overlapping
+                circles (primary, primary-dark, secondary, secondary-dark, ink). The selected one has the olive ring (4
+                uses a border instead).
+            </p>
+            <h3 class="page-title" style="font-size: 2rem">1 · Specimen</h3>
+            <div class="cards" id="v1" style="margin-bottom: 3rem"></div>
+            <h3 class="page-title" style="font-size: 2rem">2 · Split</h3>
+            <div class="cards" id="v2" style="margin-bottom: 3rem"></div>
+            <h3 class="page-title" style="font-size: 2rem">3 · Chip</h3>
+            <div class="cards" id="v3" style="margin-bottom: 3rem"></div>
+            <h3 class="page-title" style="font-size: 2rem">4 · Book spine</h3>
+            <div class="cards" id="v4"></div>
+        </section>
+
+        <script>
+            const themes = [
+                {
+                    name: 'Grimwild Light',
+                    note: 'Today’s look, unchanged.',
+                    fonts: ['Grenze Gotisch', 'Piazzolla', 'Arvo'],
+                    c: {
+                        background: '#edeae3',
+                        surface: '#ded9cf',
+                        'surface-border': '#c4bfb2',
+                        'primary-light': '#dde0d2',
+                        primary: '#717854',
+                        'primary-dark': '#5c614b',
+                        'secondary-light': '#e6ddd0',
+                        secondary: '#7d643f',
+                        'secondary-dark': '#5e4b2e',
+                        ink: '#3a3228',
+                        text: '#000000',
+                        'on-primary': '#ffffff'
+                    }
+                },
+                {
+                    name: 'Grimwild Dark',
+                    note: 'Same fonts; candle-lit paper at night. Lighter olive and bronze so they read on dark.',
+                    fonts: ['Grenze Gotisch', 'Piazzolla', 'Arvo'],
+                    c: {
+                        background: '#1f1b16',
+                        surface: '#2a251e',
+                        'surface-border': '#4a4237',
+                        'primary-light': '#3a3d2c',
+                        primary: '#8f976c',
+                        'primary-dark': '#c4cba5',
+                        'secondary-light': '#3b3124',
+                        secondary: '#b08f5f',
+                        'secondary-dark': '#d6b98a',
+                        ink: '#ede4d3',
+                        text: '#e6dfd2',
+                        'on-primary': '#15130f'
+                    }
+                },
+                {
+                    name: 'High Fantasy',
+                    note: 'Royal blue and gold on cream; carved-stone capitals.',
+                    fonts: ['Cinzel Decorative', 'Cinzel', 'EB Garamond'],
+                    c: {
+                        background: '#f4efe2',
+                        surface: '#e7dfcb',
+                        'surface-border': '#cbbf9f',
+                        'primary-light': '#d6deec',
+                        primary: '#2f4a7a',
+                        'primary-dark': '#1f3358',
+                        'secondary-light': '#efe2c2',
+                        secondary: '#a8822f',
+                        'secondary-dark': '#7a5c1c',
+                        ink: '#1c2440',
+                        text: '#111111',
+                        'on-primary': '#ffffff'
+                    }
+                },
+                {
+                    name: 'Woodland',
+                    note: 'Moss and bark on pale lichen; insular-hand logo.',
+                    fonts: ['Uncial Antiqua', 'Fraunces', 'Lora'],
+                    c: {
+                        background: '#e9ecdf',
+                        surface: '#d8dcc8',
+                        'surface-border': '#b9bfa4',
+                        'primary-light': '#d5e0c6',
+                        primary: '#4f6b3a',
+                        'primary-dark': '#3a5229',
+                        'secondary-light': '#eadccc',
+                        secondary: '#8a5a34',
+                        'secondary-dark': '#6a4224',
+                        ink: '#2e2a1f',
+                        text: '#111111',
+                        'on-primary': '#ffffff'
+                    }
+                }
+            ];
+
+            const vars = (t) =>
+                Object.entries(t.c)
+                    .map(([k, v]) => `--${k}:${v}`)
+                    .concat([
+                        `--logo:'${t.fonts[0]}',serif`,
+                        `--title:'${t.fonts[1]}',serif`,
+                        `--body:'${t.fonts[2]}',serif`
+                    ])
+                    .join(';');
+            const dots = (t) =>
+                `<span class="dots">${['primary', 'primary-dark', 'secondary', 'secondary-dark', 'ink']
+                    .map((k) => `<i style="background:${t.c[k]}"></i>`)
+                    .join('')}</span>`;
+            const swatchKeys = [
+                'background',
+                'surface',
+                'surface-border',
+                'primary-light',
+                'primary',
+                'primary-dark',
+                'secondary-light',
+                'secondary',
+                'secondary-dark',
+                'ink',
+                'text',
+                'on-primary'
+            ];
+
+            document.getElementById('themes').innerHTML = themes
+                .map(
+                    (t) => `
+                <div class="theme" style="${vars(t)}">
+                    <div class="logo">Grimoire</div>
+                    <div>
+                        <h3>${t.name}</h3>
+                        <p class="fonts">Logo ${t.fonts[0]} · Title ${t.fonts[1]} · Body ${t.fonts[2]}</p>
+                    </div>
+                    <p>${t.note}</p>
+                    <div class="paper">
+                        <h3>Path of the Wizard</h3>
+                        <p>You learned the arcane arts from a <b>crumbling grimoire</b>, and <i>it learned you back</i>.</p>
+                        <div class="row">
+                            <span class="chip on">brave</span><span class="chip">curious</span><span class="chip">grim</span>
+                            <span class="badge">Core</span>
+                        </div>
+                        <div class="row"><span class="btn">Next step</span><span class="btn alt">Back</span></div>
+                    </div>
+                    <div class="swatches">${swatchKeys
+                        .map((k) => `<div class="swatch"><i style="background:${t.c[k]}"></i>${k}<br>${t.c[k]}</div>`)
+                        .join('')}</div>
+                </div>`
+                )
+                .join('');
+
+            const card = {
+                v1: (t) => `
+                    <div class="aa"><span class="l">Aa</span><span class="t">Aa</span><span class="b">Aa</span></div>
+                    <span class="name">${t.name}</span>${dots(t)}`,
+                v2: (t) => `
+                    <div class="left"><span class="l">Grimoire</span><span class="name">${t.name}</span>
+                    <span class="b">${t.fonts[2]} body</span></div><div class="right">${dots(t)}</div>`,
+                v3: (t) =>
+                    `${dots(t)}<span><span class="name">${t.name}</span><span class="b">${t.fonts.slice(0, 2).join(' · ')}</span></span>`,
+                v4: (t) => `
+                    <span class="band">${['primary', 'secondary', 'ink'].map((k) => `<i style="background:${t.c[k]}"></i>`).join('')}</span>
+                    <span class="body"><span class="l">G</span><span class="name">${t.name}</span>
+                    <span class="b">${t.fonts[2]}</span>${dots(t)}</span>`
+            };
+            for (const v of Object.keys(card)) {
+                document.getElementById(v).innerHTML = themes
+                    .map(
+                        (t, i) =>
+                            `<div class="tc ${v}${i === 0 ? ' selected' : ''}" style="${vars(t)}">${card[v](t)}</div>`
+                    )
+                    .join('');
+            }
+            document.querySelectorAll('.cards').forEach((row) =>
+                row.addEventListener('click', (e) => {
+                    const c = e.target.closest('.tc');
+                    if (!c) return;
+                    row.querySelectorAll('.tc').forEach((x) => x.classList.toggle('selected', x === c));
+                })
+            );
+        </script>
+    </body>
+</html>

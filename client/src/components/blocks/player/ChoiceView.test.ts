@@ -38,7 +38,7 @@ describe('ChoiceView', () => {
         const cards = [...root.querySelectorAll<HTMLElement>('.path-card')];
         expect(cards.length).toBeGreaterThan(1);
         expect(root.querySelector('.toggle-card')).toBeNull();
-        const wizard = cards.find((card) => card.querySelector('h3')?.textContent === 'Wizard');
+        const wizard = cards.find((card) => card.querySelector('h1')?.textContent === 'Wizard');
         expect(wizard?.querySelector('.path-card__core')?.textContent).toContain('Spellcraft');
         wizard?.click();
         await nextTick();

@@ -151,6 +151,50 @@ describe('character store', () => {
         expect(savedList()[0].fields).toEqual({ path: 'wizard', 'talents.spellcraft.theorems': ['Slime Wall'] });
     });
 
+    it('keeps a character of a deleted world, read from its snapshot', async () => {
+        const mine = { ...testWorld, id: 'mine', name: 'Mine' };
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([mine]));
+        const worlds = useWorldStore();
+        worlds.setActive('mine');
+        const store = useCharacterStore();
+        store.setField('identity.name', 'Ilsa');
+        store.setField('path', 'wizard');
+        await nextTick();
+        expect(savedList()[0]).toMatchObject({ worldId: 'mine' });
+
+        worlds.remove('mine');
+        await nextTick();
+        expect(savedList()).toHaveLength(1);
+
+        // A fresh load (a reload of the app) still has it.
+        setActivePinia(createPinia());
+        const reloaded = useCharacterStore();
+        expect(reloaded.characters.map((character) => character.fields['identity.name'])).toEqual(['Ilsa']);
+        expect(reloaded.notice).toBeNull();
+        expect(savedList()).toHaveLength(1);
+        expect(reloaded.worldOf(reloaded.characters[0])?.name).toBe('Mine');
+    });
+
+    it('keeps a character that carries no world copy yet when its world is deleted', async () => {
+        const mine = { ...testWorld, id: 'mine', name: 'Mine' };
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([mine]));
+        const old = { ...sample('a', 'Ilsa'), worldId: 'mine', worldSnapshot: {} };
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([old]));
+        const worlds = useWorldStore();
+        const store = useCharacterStore();
+        expect(store.characters).toHaveLength(1);
+
+        store.keepWorld('mine');
+        worlds.remove('mine');
+        await nextTick();
+        expect(store.worldOf(store.characters[0])?.name).toBe('Mine');
+
+        setActivePinia(createPinia());
+        const reloaded = useCharacterStore();
+        expect(reloaded.characters).toHaveLength(1);
+        expect(reloaded.worldOf(reloaded.characters[0])?.name).toBe('Mine');
+    });
+
     it('fills the world snapshot when it saves', async () => {
         const store = useCharacterStore();
         store.setField('path', 'wizard');

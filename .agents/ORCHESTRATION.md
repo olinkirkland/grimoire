@@ -31,7 +31,7 @@ Read only files needed for planning and review. Never write implementation code 
 
 1. Inspect `git diff grimoire-worlds...<branch> --stat` and review changed files against the brief and Guardrails.
 2. Verify typecheck/lint/tests/build pass and zero CRLF (`\r`) or NUL bytes exist.
-3. **Visual checks:** When a change is visible in the app, inspect it in the built-in Browser pane at **1280x720 only** (`resize_window` width 1280, height 720). Skip narrow/mobile checks—the user tests those separately.
+3. **Visual checks:** The Repo Hub **never opens a browser** (no Browser pane, no preview_start, no screenshots). When a change is visible in the app, ask the user the Manual Verification Questions (step 4) instead, for a **1280x720** desktop window only. Skip narrow/mobile checks—the user tests those separately.
 4. Report per bundle: **Branch/PR**, **Changes**, and **Manual Verification Questions** (when required by `AGENTS.md` for layout/flow changes; wait for user answers before step 5).
 5. **Merge only through the pull request, and only with explicit user approval:**
     - Run `gh pr merge <n> --merge`, then `git pull --ff-only origin grimoire-worlds`. Never merge worker branches locally.

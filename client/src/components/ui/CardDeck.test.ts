@@ -1,44 +1,11 @@
 import i18n from '@/i18n/locale';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { CharacterSummary } from '@/utils/character-summary';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
 import CardDeck from './CardDeck.vue';
-import type { CharacterSummary } from '@/utils/character-summary';
-
-// jsdom has no layout: give every card slot a width and the viewport a configurable width.
-const CARD_WIDTH = 240;
-let viewportWidth = 1200;
-const originals = {
-    offsetWidth: Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth'),
-    clientWidth: Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth')
-};
-
-beforeEach(() => {
-    viewportWidth = 1200;
-    Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
-        configurable: true,
-        get(this: HTMLElement) {
-            return this.classList.contains('slot') ? CARD_WIDTH : 0;
-        }
-    });
-    Object.defineProperty(Element.prototype, 'clientWidth', {
-        configurable: true,
-        get(this: Element) {
-            return this.classList.contains('card-deck') ? viewportWidth : 0;
-        }
-    });
-});
-
-afterEach(() => {
-    if (originals.offsetWidth) Object.defineProperty(HTMLElement.prototype, 'offsetWidth', originals.offsetWidth);
-    if (originals.clientWidth) Object.defineProperty(Element.prototype, 'clientWidth', originals.clientWidth);
-});
 
 function summaries(count: number): CharacterSummary[] {
-    return Array.from({ length: count }, (_, i) => ({
-        id: `c${i + 1}`,
-        path: 'The Fighter',
-        name: `Hero ${i + 1}`
-    }));
+    return Array.from({ length: count }, (_, i) => ({ id: `c${i + 1}`, path: 'The Fighter', name: `Hero ${i + 1}` }));
 }
 
 async function mountDeck(count: number) {
@@ -46,86 +13,114 @@ async function mountDeck(count: number) {
     const root = document.createElement('div');
     document.body.appendChild(root);
     const app = createApp({
-        render: () =>
-            h(CardDeck, {
-                summaries: summaries(count),
-                onOpen: (id: string) => events.open.push(id)
-            })
+        render: () => h(CardDeck, { summaries: summaries(count), onOpen: (id: string) => events.open.push(id) })
     });
     app.use(i18n);
     app.mount(root);
     await nextTick();
-    const track = () => root.querySelector<HTMLElement>('.track');
-    const dots = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.dot'));
-    const first = () => track()?.style.getPropertyValue('--first');
+    const slots = () => Array.from(root.querySelectorAll<HTMLElement>('.slot'));
+    const centre = () => slots().findIndex((slot) => slot.classList.contains('slot--center'));
+    const stage = root.querySelector<HTMLElement>('.stage') as HTMLElement;
+    const deck = root.querySelector<HTMLElement>('.card-deck') as HTMLElement;
+    const buttons = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.pager > button'));
+    const pointer = (type: string, x: number) =>
+        stage.dispatchEvent(new MouseEvent(type, { clientX: x, bubbles: true, button: 0 }));
     const unmount = () => {
         app.unmount();
         root.remove();
     };
-    return { root, events, track, dots, first, unmount };
+    return { root, events, slots, centre, stage, deck, buttons, pointer, unmount };
 }
 
-describe('CardDeck', () => {
-    it('with one character shows just it, centred, without a pager', async () => {
-        const deck = await mountDeck(1);
-        const slots = deck.root.querySelectorAll('.slot');
-        expect(slots).toHaveLength(1);
-        expect(slots[0].querySelector('.character-card')).not.toBeNull();
-        expect(deck.track()?.classList.contains('justify-center')).toBe(true);
-        expect(deck.root.querySelector('.pager')).toBeNull();
+afterEach(() => vi.useRealTimers());
 
-        slots[0].querySelector<HTMLButtonElement>('button.open')?.click();
-        expect(deck.events.open).toEqual(['c1']);
-        deck.unmount();
+describe('CardDeck carousel', () => {
+    it('with one character shows just it, centred, without chevrons', async () => {
+        const d = await mountDeck(1);
+        expect(d.slots()).toHaveLength(1);
+        expect(d.centre()).toBe(0);
+        expect(d.root.querySelector('.pager')).toBeNull();
+        d.slots()[0].querySelector<HTMLButtonElement>('button.open')?.click();
+        expect(d.events.open).toEqual(['c1']);
+        d.unmount();
     });
 
-    it('gives no card a delete button', async () => {
-        const deck = await mountDeck(6);
-        const buttons = Array.from(deck.root.querySelectorAll<HTMLButtonElement>('.slot button'));
-        expect(buttons).toHaveLength(6); // one open button per card, nothing else
-        expect(buttons.every((button) => button.classList.contains('open'))).toBe(true);
-        expect(deck.root.querySelector('.trash')).toBeNull();
-        deck.unmount();
-    });
-
-    it('with more cards than fit pages through them with arrows and dots', async () => {
-        const deck = await mountDeck(6); // 5 fit in 1200px
-        expect(deck.root.querySelector('.pager')).not.toBeNull();
-        expect(deck.dots()).toHaveLength(2);
-        expect(deck.dots()[0].getAttribute('aria-current')).toBe('page');
-        expect(deck.first()).toBe('0');
-
-        const [prev, next] = Array.from(deck.root.querySelectorAll<HTMLButtonElement>('.pager > button'));
+    it('with two characters moves with the chevrons, disabling them at the ends', async () => {
+        const d = await mountDeck(2);
+        const [prev, next] = d.buttons();
         expect(prev.disabled).toBe(true);
         next.click();
         await nextTick();
-        // The last page is pulled back so it stays full: it starts at card 2, not card 6.
-        expect(deck.first()).toBe('1');
-        expect(deck.dots()[1].getAttribute('aria-current')).toBe('page');
+        expect(d.centre()).toBe(1);
         expect(next.disabled).toBe(true);
-
-        deck.dots()[0].click();
+        prev.click();
         await nextTick();
-        expect(deck.first()).toBe('0');
-
-        deck.root.querySelectorAll<HTMLButtonElement>('.character-card button.open')[4].click();
-        expect(deck.events.open).toEqual(['c5']);
-        deck.unmount();
+        expect(d.centre()).toBe(0);
+        d.unmount();
     });
 
-    it('counts pages from the space available', async () => {
-        viewportWidth = 500; // 2 cards fit
-        const deck = await mountDeck(8);
-        expect(deck.dots()).toHaveLength(4);
-        deck.unmount();
+    it('fans only two neighbours each side and hides the rest', async () => {
+        const d = await mountDeck(8);
+        const hidden = d.slots().map((slot) => slot.classList.contains('slot--hidden'));
+        expect(hidden).toEqual([false, false, false, true, true, true, true, true]);
+        expect(d.slots()[1].style.getPropertyValue('--offset')).toBe('1');
+        d.unmount();
     });
 
-    it('brings the page of a focused off-page card into view', async () => {
-        viewportWidth = 500;
-        const deck = await mountDeck(6);
-        deck.root.querySelectorAll<HTMLButtonElement>('button.open')[5].focus();
+    it('moves one card on a mouse wheel, vertical or horizontal', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        const d = await mountDeck(5);
+        d.stage.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true, cancelable: true }));
         await nextTick();
-        expect(deck.first()).toBe('4');
-        deck.unmount();
+        expect(d.centre()).toBe(1);
+        vi.setSystemTime(Date.now() + 1000);
+        d.stage.dispatchEvent(new WheelEvent('wheel', { deltaX: 100, bubbles: true, cancelable: true }));
+        await nextTick();
+        expect(d.centre()).toBe(2);
+        vi.setSystemTime(Date.now() + 1000);
+        d.stage.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
+        await nextTick();
+        expect(d.centre()).toBe(1);
+        d.unmount();
+    });
+
+    it('moves with the arrow keys', async () => {
+        const d = await mountDeck(3);
+        d.deck.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        await nextTick();
+        expect(d.centre()).toBe(1);
+        d.deck.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+        await nextTick();
+        expect(d.centre()).toBe(0);
+        d.unmount();
+    });
+
+    it('moves on a drag and does not open the card the drag ends on', async () => {
+        const d = await mountDeck(4);
+        d.pointer('pointerdown', 300);
+        d.pointer('pointermove', 200); // leftwards: next card
+        d.pointer('pointerup', 200);
+        d.slots()[1].querySelector<HTMLButtonElement>('button.open')?.click();
+        await nextTick();
+        expect(d.centre()).toBe(1);
+        expect(d.events.open).toEqual([]);
+        d.unmount();
+    });
+
+    it('centres a side card on click and opens the centred card on click', async () => {
+        const d = await mountDeck(3);
+        d.slots()[2].querySelector<HTMLButtonElement>('button.open')?.click();
+        await nextTick();
+        expect(d.centre()).toBe(2);
+        expect(d.events.open).toEqual([]);
+        d.slots()[2].querySelector<HTMLButtonElement>('button.open')?.click();
+        expect(d.events.open).toEqual(['c3']);
+        d.unmount();
+    });
+
+    it('keeps each card its accessible name', async () => {
+        const d = await mountDeck(2);
+        expect(d.slots()[1].querySelector('article')?.getAttribute('aria-label')).toBe('Hero 2');
+        d.unmount();
     });
 });

@@ -20,10 +20,13 @@
                 </ul>
             </Card>
             <Card overflow class="talent-picker__all">
-                <label class="talent-picker__toggle flex items-center gap-2 self-end">
-                    <input v-model="showUnavailable" type="checkbox" />
-                    <span>{{ t('Create.Talents.show-unavailable') }}</span>
-                </label>
+                <CheckboxInput
+                    class="self-end"
+                    name="show-unavailable"
+                    :label="t('Create.Talents.show-unavailable', { count: unavailableCount })"
+                    :value="showUnavailable"
+                    @update="showUnavailable = $event === true"
+                />
                 <Card v-if="rows.length" overflow class="talent-picker__rows">
                     <ul class="flex flex-col w-full">
                         <li
@@ -42,7 +45,6 @@
                                         <Popover
                                             v-if="row.state === 'locked'"
                                             :label="t('Create.Talents.why-unavailable', { talent: row.talent.name })"
-                                            :close-label="t('Create.Talents.close')"
                                             width="26rem"
                                         >
                                             <template #anchor="{ attrs }">
@@ -93,6 +95,7 @@
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
+import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import Popover from '@/components/ui/Popover.vue';
 import type { Prerequisite } from '@/schema/world';
 import { talentPath } from '@/utils/path-talents';
@@ -133,6 +136,11 @@ const problems = computed(() => {
         ])
     );
 });
+
+/** How many offered talents are unavailable (locked), whether or not they are shown. */
+const unavailableCount = computed(
+    () => [...problems.value.values()].filter((problem) => rowState(problem) === 'locked').length
+);
 
 /** Every offered talent, your path's first, with the state of its row; locked ones only when shown. */
 const rows = computed(() => {
@@ -196,10 +204,6 @@ function remove(id: string) {
 .talent-picker__heading {
     text-align: left;
     opacity: 0.7;
-}
-
-.talent-picker__toggle {
-    cursor: pointer;
 }
 
 .talent-picker__chosen-list {
