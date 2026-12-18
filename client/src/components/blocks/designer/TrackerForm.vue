@@ -49,9 +49,9 @@
 </template>
 
 <script setup lang="ts">
-import NumberInput from '@/components/designer/fields/NumberInput.vue';
-import SelectInput from '@/components/designer/fields/SelectInput.vue';
-import TextInput from '@/components/designer/fields/TextInput.vue';
+import NumberInput from '@/components/ui/NumberInput.vue';
+import SelectInput from '@/components/ui/SelectInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';

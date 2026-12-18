@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import TextInput from '@/components/designer/fields/TextInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
 

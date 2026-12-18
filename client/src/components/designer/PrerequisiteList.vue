@@ -69,11 +69,11 @@ import {
 import { generatedRuleMessage } from '@/utils/prerequisite-message';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import CheckboxInput from './fields/CheckboxInput.vue';
-import ListEditor from './fields/ListEditor.vue';
-import RefInput from './fields/RefInput.vue';
-import SelectInput from './fields/SelectInput.vue';
-import TextInput from './fields/TextInput.vue';
+import CheckboxInput from '@/components/ui/CheckboxInput.vue';
+import ListEditor from '@/components/ui/ListEditor.vue';
+import RefInput from '@/components/ui/RefInput.vue';
+import SelectInput from '@/components/ui/SelectInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 
 // A talent's prerequisites: each rule picks a kind (path, talent or tag), its target from what the draft has
 // (with "Other…" for one not written yet), whether it is turned around, and an optional message. With no message

@@ -59,11 +59,11 @@
 </template>
 
 <script setup lang="ts">
-import CheckboxInput from '@/components/designer/fields/CheckboxInput.vue';
-import NumberInput from '@/components/designer/fields/NumberInput.vue';
-import RefInput from '@/components/designer/fields/RefInput.vue';
-import StringListInput from '@/components/designer/fields/StringListInput.vue';
-import TextInput from '@/components/designer/fields/TextInput.vue';
+import CheckboxInput from '@/components/ui/CheckboxInput.vue';
+import NumberInput from '@/components/ui/NumberInput.vue';
+import RefInput from '@/components/ui/RefInput.vue';
+import StringListInput from '@/components/ui/StringListInput.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
