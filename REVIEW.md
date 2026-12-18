@@ -193,6 +193,26 @@ Follow-ups:
   - every library world is re-parsed on each library change (may need caching for the designer);
   - a never-active broken world keeps its broken parts in storage (by design, for the designer).
 
+### Designer shell (#63)
+
+Hub browser check (1280px and 800px, on a copy of the default world): add, rename (double-click, Enter), move up and remove a step (with its confirm) all work. Save survives a reload. Exit with unsaved changes asks Save / Discard / Cancel, and Discard leaves the stored world unchanged. Edit mode selects a block and the drawer shows its JSON; Test mode picks a path like the player flow. The default world and an unknown id show a message with a link Home. No console errors. First review found the narrow-screen switch broken both ways (a `flex` vs `lg:hidden` utility clash), a flaky "Edit opens the designer" test, a "WORLDS" label and an unclear Edit/Test toggle; all fixed in 3f086e9 and re-checked.
+
+Guesses to check:
+- World Settings opens in the right drawer; its entry sits at the top of the rail (the prompt file puts it at the bottom).
+- "New step" is world content, a constant in `utils/designer-draft.ts`, not i18n; new step ids are `step-N`. Renaming changes only the label, never the id; an empty name keeps the old one.
+- An empty description is removed from the world; an empty name is kept and shows as a problem.
+- In Edit mode blocks render without "pick N more" warnings and can't be used. Test-mode answers start empty and reset when leaving Test.
+- Below 1024px the designer is hidden with CSS only, so widening the window brings it back with its state.
+- Save is greyed out with no changes; a failed save suggests Export JSON. The export file is `<worldId>.json`.
+
+Follow-ups:
+- No talent pages on the canvas yet, and no "Paths & Talents" rail entry (in the design doc).
+- Drag to reorder steps.
+- The problem list doesn't link to the step or block a problem is in.
+- Two tabs editing the same world: the last Save wins silently.
+- `design/modular-worlds.md` doesn't mention `provideFieldContext` (how the designer feeds player blocks).
+- Once #64 gives every block type a form, test that the designer forms list is complete, like the player views.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
