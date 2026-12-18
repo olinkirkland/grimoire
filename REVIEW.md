@@ -406,6 +406,39 @@ PR #36, branch `feat/98-home-carousel`. Reviewed 2026-12-18 at 1280x720 with 7 c
 - Worker guess: up to 2 neighbours show on each side; further cards wait, invisible, behind the outer ones.
 - Follow-up: cards with only a path show mostly empty space; worth a look when cards get more content.
 
+### Base test fixes + home scroll (#106)
+
+PR #38, branch `feat/106-base-fixes`. Hub review 2026-12-18: 341/341 tests, build and Prettier pass, LF only.
+
+- Fixed tests: PathCard and ChoiceView query `h1` (PathCard's name is an `h1` now); TheDesignerPage checks `[data-properties-drawer]` instead of the removed `[data-drawer-hint]`; TheHomePage says "Import Character".
+- Home `main` is now `grow overflow-y-auto` (as on the sheet page); `App.vue` untouched. The space after "World:" is `&#32;`, since Vue drops a plain space there.
+- Worker guess: several `h1`s per page (one per PathCard) is an accessibility oddity; left as is.
+
+### Modals + Manage Worlds, popover and talent filter (#97, #99)
+
+PR #37, branch `feat/97-99-modals-popover`. Hub review 2026-12-18. Merges cleanly after #38, and #39 merges cleanly after both.
+
+- Guess: the X is first in the DOM now, so a new `firstControl()` gives first focus to the first control that isn't the X; Tab wraps through the X.
+- Guess: World Settings closes while the delete confirmation is open (so Cancel doesn't land back on the form); deleting skips the unsaved-changes prompt and goes Home. It reuses the `Worlds.Delete.*` strings.
+- Guess: the narrow (phone) Popover lost its Close footer too; the unused `closeLabel` prop and `Create.Talents.close`, `Designer.close`, `Settings.close` keys are gone.
+- Guess: go-to targets: a step block selects the step and block; a talent-page block opens that page; a path, talent or table switches to Data and selects it; a problem with no target (e.g. a world setting) has no arrow.
+- Guess: "Show unavailable talents (N)" counts every locked talent, shown or not.
+- Guess: Manage Worlds is 64rem wide through a `:global` rule (the modal is teleported).
+- Left alone: the `.modal__actions` tray style; the Inspector's close button (a header toggle, not a modal).
+
+### World format: core talents on paths + badge (#100)
+
+PR #39, branch `feat/100-world-format`. Hub review 2026-12-18.
+
+- Guess: a document is "old" if any talent has `path` or any text block has `title`/`variant`. An old world with no talents and only plain text blocks isn't detected and loses its Guide ribbons. `schemaVersion` stays 1.
+- Guess: migrated badges: no variant or `plain` → "Guide"; others keep their name ("Optional", "Advice"…). A title becomes a bold first line of the body.
+- Guess: growth blocks lost their dashed border.
+- Guess: a core talent listed in a path's `talents` is a problem; a bad `coreTalent` drops the whole path when loading leniently, a bad `talents` entry only drops that entry.
+- Guess: in the designer catalog a talent no path lists goes under no path, core talents first. Chip label "Core"; colour labels "Primary (green)", "Secondary (bronze)", "Surface (grey, the default)". The talent form keeps the core checkbox.
+- Guess: a new path's core talent starts as the world's first core talent; new talents go at the end, not linked to the selected path; new text blocks start with badge "Guide".
+- Follow-up: the Data canvas path preview doesn't show the core talent (it didn't before either).
+- Follow-up: snapshots keep only the path talents the character holds.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
