@@ -89,7 +89,7 @@ describe('TheDesignerPage', () => {
         expect(frames.length).toBe(testWorld.steps[0].blocks.length);
         // Blocks carry no Edit badge: a click on the block selects it.
         expect(find('[data-canvas-block] > button, [data-action="edit-block"], .canvas-block .fa-pen')).toBeNull();
-        expect(find('[data-drawer-hint]')).not.toBeNull();
+        expect(find('[data-properties-drawer]')).not.toBeNull();
         frames[0].click();
         await nextTick();
         expect(find(`[data-designer-form="${testWorld.steps[0].blocks[0].type}"]`)).not.toBeNull();

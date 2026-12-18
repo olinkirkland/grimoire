@@ -1,6 +1,6 @@
 <template>
     <section
-        class="card-deck w-full flex flex-col items-center gap-2"
+        class="card-deck relative w-full"
         :aria-label="t('HomeDeck.label')"
         @keydown="onKeydown"
         @focusin="onFocusIn"
@@ -27,11 +27,23 @@
                 <CharacterCard :summary="summary" @open="emit('open', $event)" />
             </li>
         </ul>
-        <nav v-if="summaries.length > 1" class="pager flex items-center gap-6">
-            <Button square :disabled="index === 0" :aria-label="t('HomeDeck.previous')" @click="move(-1)">
+        <nav v-if="summaries.length > 1" class="pager">
+            <Button
+                class="pager__button pager__button--previous"
+                square
+                :disabled="index === 0"
+                :aria-label="t('HomeDeck.previous')"
+                @click="move(-1)"
+            >
                 <i class="fas fa-chevron-left"></i>
             </Button>
-            <Button square :disabled="index === summaries.length - 1" :aria-label="t('HomeDeck.next')" @click="move(1)">
+            <Button
+                class="pager__button pager__button--next"
+                square
+                :disabled="index === summaries.length - 1"
+                :aria-label="t('HomeDeck.next')"
+                @click="move(1)"
+            >
                 <i class="fas fa-chevron-right"></i>
             </Button>
         </nav>
@@ -163,8 +175,8 @@ function onCardClick(event: MouseEvent, i: number) {
 
 <style scoped lang="scss">
 .stage {
-    --step: 16rem;
-    height: 40rem;
+    --step: 14.5rem;
+    height: 35rem;
     list-style: none;
     touch-action: pan-y;
     user-select: none;
@@ -176,8 +188,8 @@ function onCardClick(event: MouseEvent, i: number) {
 .slot {
     top: 4rem;
     left: 50%;
-    width: 24rem;
-    height: 30rem;
+    width: 22rem;
+    height: 27rem;
     transform: translateX(calc(-50% + var(--offset) * var(--step))) translateY(calc(var(--abs) * 1.2rem))
         rotate(calc(var(--offset) * 3deg));
     transition:
@@ -199,9 +211,33 @@ function onCardClick(event: MouseEvent, i: number) {
     }
 }
 
+// The chevrons sit over the tilted neighbours, level with the middle of the centred card.
+.pager__button {
+    position: absolute;
+    top: 17.5rem; // slot top (4rem) + half the card height
+    z-index: 20;
+    transform: translate(-50%, -50%);
+
+    &--previous {
+        left: calc(50% - var(--pager-step));
+    }
+
+    &--next {
+        left: calc(50% + var(--pager-step));
+    }
+}
+
+.card-deck {
+    --pager-step: 14.5rem;
+}
+
 @media (max-width: 767.98px) {
     .stage {
         --step: 9rem;
+    }
+
+    .card-deck {
+        --pager-step: 9rem;
     }
 }
 
