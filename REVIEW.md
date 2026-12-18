@@ -231,6 +231,30 @@ Follow-ups:
 - No drag-and-drop for blocks; move/remove only in the drawer header, not on the canvas frame.
 - `RefSelect`'s "Other…" mode follows a list row's position (keyed by index), so reordering can leave it on the wrong row. Cosmetic.
 
+### Designer: Paths & Talents (#80)
+
+Checked in the browser at 1280px (PR #19): the Paths & Talents overview (core talents first, "No path" group), selecting a path or a talent, the talent form with prerequisites and trackers, a talent page with its blocks and the palette, adding a block to a page, removing a path (the confirm counts 8 talents, they move to "No path", 8 problems), Test mode (overview read-only). No console errors. The first full test run had 6 timeouts in the designer page tests; two more full runs passed all 284.
+
+Found in review:
+- The "Players see" hint under a prerequisite always shows the generated message, even when the rule has its own `message`, which is what players actually see.
+- Path and talent forms have a "Page" field (book page numbers), though the new app won't show book pages.
+- The designer page tests time out now and then on a cold run.
+
+Guesses to check:
+- Default text for new items: "New path" / "What following this path means." and "New talent" / "What this talent lets the character do."
+- Talent pages are listed under the first step with a talent picker, in overview order; with none, under Paths & Talents.
+- A new talent is core only when its path has no core talent yet; it goes after that path's last talent.
+- A talent's problem list leaves out its page's blocks (each block shows its own).
+- The core-count warning sits under the checkbox and is also in the problem list.
+- "Add a page" creates an empty block list; trackers use the existing tracker form.
+
+Follow-ups left alone:
+- Renaming a path or talent id doesn't update what points to it; those show as problems.
+- Moving a talent may not visibly change the overview (core always first).
+- No "remove page" action.
+- Problem checks re-run in each form; may be slow with big worlds.
+- A talent too broken to pass the schema isn't counted in the core-count check.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
