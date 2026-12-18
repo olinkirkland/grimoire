@@ -4,6 +4,11 @@ import { indexBinds } from '@/schema/world-index';
 import type { World } from '@/schema/world';
 import { withoutStaleTalentAnswers } from './talent-answers';
 
+/** True when an answer this empty should be removed rather than stored. */
+export function isEmptyValue(value: FieldValue | undefined): value is undefined {
+    return value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
+}
+
 /**
  * The fields that pass their block's value check, so a saved character always loads. Answers that
  * went stale (a Mastered Theorem whose theorem was renamed) are left out, and so are the answers of talents the
