@@ -3,6 +3,9 @@
         "name": "Grimoire",
         "tagline": "A Character Keeper for Grimwild"
     },
+    "Modal": {
+        "close": "Close"
+    },
     "HomeDeck": {
         "label": "Your characters",
         "open-named": "Open {name}",
@@ -274,7 +277,7 @@
         "Leave": {
             "title": "Save your changes?",
             "body": "This world has unsaved changes.",
-            "discard": "Discard"
+            "discard": "Exit without saving"
         },
         "SaveFailed": {
             "title": "Couldn't save",

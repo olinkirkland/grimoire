@@ -86,7 +86,7 @@ import {
 } from 'vue-router';
 
 // The World Designer for one library world (opened from Manage worlds). It edits a draft; nothing is stored
-// until Save. World Settings open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Discard / Cancel), and so does closing the tab.
+// until Save. World Settings open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Exit without saving / Cancel), and so does closing the tab.
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();

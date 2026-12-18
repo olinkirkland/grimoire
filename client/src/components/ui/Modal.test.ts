@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref } from 'vue';
+import i18n from '@/i18n/locale';
 import Modal from './Modal.vue';
 
 // The real <Transition>, not the test stub: the dialog must keep its keys and focus handling while it fades.
@@ -44,6 +45,7 @@ async function mountModal() {
             )
         ]
     });
+    app.use(i18n);
     app.mount(root);
     const opener = root.querySelector<HTMLButtonElement>('#opener');
     if (!opener) throw new Error('no opener');
@@ -91,6 +93,17 @@ describe('Modal', () => {
         await modal.unmount();
     });
 
+    it('has a Close button in the corner that asks to close', async () => {
+        const modal = await mountModal();
+        modal.openIt();
+        await nextTick();
+        const close = document.querySelector<HTMLButtonElement>('.modal__close');
+        expect(close?.getAttribute('aria-label')).toBe('Close');
+        close?.click();
+        expect(modal.closes.count).toBe(1);
+        modal.unmount();
+    });
+
     it('asks to close on Escape', async () => {
         const modal = await mountModal();
         await modal.openIt();
@@ -119,14 +132,14 @@ describe('Modal', () => {
     it('keeps Tab inside the dialog', async () => {
         const modal = await mountModal();
         await modal.openIt();
-        const last = document.getElementById('last');
+        const last = document.querySelector<HTMLElement>('.modal__close');
         last?.focus();
         last?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
         expect(document.activeElement?.id).toBe('first');
         document.activeElement?.dispatchEvent(
             new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })
         );
-        expect(document.activeElement?.id).toBe('last');
+        expect(document.activeElement).toBe(last);
         await modal.unmount();
     });
 
