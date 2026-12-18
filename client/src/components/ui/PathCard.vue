@@ -10,11 +10,11 @@
         @keydown.space.prevent="emit('toggle')"
     >
         <div class="path-card__plate flex flex-col items-center grow gap-2.5 p-6.5">
-            <h3 class="path-card__name">{{ name }}</h3>
+            <h1 class="path-card__name">{{ name }}</h1>
             <p v-if="also" class="path-card__also">{{ also }}</p>
             <p class="path-card__ornament" aria-hidden="true">⬥⬥⬥</p>
             <p v-if="description" class="path-card__description">{{ description }}</p>
-            <p v-if="coreTalent" class="path-card__core mt-auto">
+            <p v-if="coreTalent" class="path-card__core mt-auto flex gap-2 items-center">
                 <TalentIcon core />
                 <span>{{ coreTalent }}</span>
             </p>

@@ -1,5 +1,8 @@
 <template>
-    <li class="rail-item flex items-stretch" :class="{ 'rail-item--current': current, 'rail-item--indent': indent }">
+    <li
+        class="rail-item flex items-center"
+        :class="{ 'rail-item--current': current, 'rail-item--indent px-5': indent }"
+    >
         <button
             class="rail-item__select flex items-center gap-2 grow min-w-0 px-3 py-2"
             :class="{ 'rail-item__select--handled': handle }"
@@ -54,8 +57,13 @@ const emit = defineEmits<{ select: [] }>();
     }
 }
 
-.rail-item--indent {
-    margin-left: 2.4rem;
+.rail-item--indent::before {
+    content: '\00B7\00B7';
+    letter-spacing: 3px;
+    margin-right: -3px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 50%;
 }
 
 .rail-item--current {

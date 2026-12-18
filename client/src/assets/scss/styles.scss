@@ -52,6 +52,15 @@ h6 {
     color: var(--text);
 }
 
+// Big Title
+h1 {
+    font-family: var(--logo);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    font-size: 4rem;
+}
+
 // Title: solid dark bronze
 h2 {
     font-family: var(--title);
