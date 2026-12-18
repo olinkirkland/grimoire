@@ -79,11 +79,8 @@ describe('TheDesignerPage', () => {
         expect(find('[data-mode="test"]')?.getAttribute('aria-pressed')).toBe('false');
         const frames = findAll('[data-canvas-block]');
         expect(frames.length).toBe(testWorld.steps[0].blocks.length);
-        // The Edit badge is the pen icon alone; its aria-label names the block.
-        const badge = find('[data-action="edit-block"]');
-        expect(badge?.textContent?.trim()).toBe('');
-        expect(badge?.querySelector('.fa-pen')).not.toBeNull();
-        expect(badge?.getAttribute('aria-label')).toContain('block');
+        // Blocks carry no Edit badge: a click on the block selects it.
+        expect(find('[data-canvas-block] > button, [data-action="edit-block"], .canvas-block .fa-pen')).toBeNull();
         expect(find('[data-drawer-hint]')).not.toBeNull();
         frames[0].click();
         await nextTick();
@@ -142,14 +139,65 @@ describe('TheDesignerPage', () => {
         ).toEqual(['Two']);
     });
 
-    it('edits the world name in World Settings', async () => {
+    it('edits the world name in the World Settings dialog from the top bar', async () => {
         await mountAt('/designer/half');
-        await click('[data-action="world-settings"]');
-        const name = find('[data-setting="name"]') as HTMLInputElement;
+        expect(find('[data-step-rail] [data-action="world-settings"]')).toBeNull();
+        expect(find('[data-settings-modal]')).toBeNull();
+        await click('[data-designer-bar] [data-action="world-settings"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal]')?.getAttribute('role')).toBe('dialog'));
+        const name = find('[data-settings-modal] [data-setting="name"]') as HTMLInputElement;
         name.value = 'Whole';
         name.dispatchEvent(new Event('input'));
         await nextTick();
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');
+        expect(find('[data-unsaved]')).not.toBeNull();
+        await click('[data-action="close-settings"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal]')).toBeNull());
+        expect(find('[data-designer-name]')?.textContent).toBe('Whole');
+    });
+
+    it('lets go of a selected block on a press outside it or on Escape, but not in the drawer or a dialog', async () => {
+        await mountAt('/designer/half');
+        const selected = () => find('.canvas-block--selected');
+        const press = async (target: Element) => {
+            target.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+            await nextTick();
+        };
+        const escape = async (target: Element) => {
+            target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+            await nextTick();
+        };
+
+        // A press on the block itself, or in the drawer, keeps it selected.
+        await click('[data-canvas-block="0"]');
+        await press(find('[data-canvas-block="0"]') as HTMLElement);
+        expect(selected()).not.toBeNull();
+        await press(find('[data-properties-drawer] [data-field="body"]') as HTMLElement);
+        expect(selected()).not.toBeNull();
+        expect(find('[data-designer-form="text"]')).not.toBeNull();
+
+        // A press on the empty canvas or the page lets it go.
+        await press(find('[data-designer-canvas]') as HTMLElement);
+        expect(selected()).toBeNull();
+        expect(find('[data-block-palette]')).not.toBeNull();
+        await click('[data-canvas-block="1"]');
+        await press(document.body);
+        expect(selected()).toBeNull();
+
+        // Escape lets it go, also from a field in the drawer.
+        await click('[data-canvas-block="0"]');
+        await escape(find('[data-properties-drawer] [data-field="body"]') as HTMLElement);
+        expect(selected()).toBeNull();
+
+        // With a dialog open, a press in it keeps the block and Escape closes the dialog only.
+        await click('[data-canvas-block="0"]');
+        await click('[data-action="remove-block"]');
+        await vi.waitFor(() => expect(find('[data-remove-block]')).not.toBeNull());
+        await press(find('[data-remove-block]') as HTMLElement);
+        expect(selected()).not.toBeNull();
+        await escape(document.body);
+        await vi.waitFor(() => expect(find('[data-remove-block]')).toBeNull());
+        expect(selected()).not.toBeNull();
     });
 
     it('asks before leaving with unsaved changes: Cancel stays, Discard leaves', async () => {

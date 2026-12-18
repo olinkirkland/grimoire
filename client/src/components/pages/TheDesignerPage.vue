@@ -19,7 +19,13 @@
                 }}</router-link>
             </div>
             <div class="designer__workspace grow flex-col overflow-hidden" data-designer-workspace>
-                <DesignerTopBar @save="onSave" @export="onExport" @exit="onExit" @problems="showProblems = true" />
+                <DesignerTopBar
+                    @save="onSave"
+                    @export="onExport"
+                    @exit="onExit"
+                    @problems="showProblems = true"
+                    @settings="showSettings = true"
+                />
                 <div class="designer__panes grow overflow-hidden">
                     <StepRail />
                     <DesignerCanvas />
@@ -27,6 +33,17 @@
                 </div>
             </div>
         </template>
+        <Modal
+            :open="showSettings"
+            :title="t('Designer.Settings.title')"
+            data-settings-modal
+            @close="showSettings = false"
+        >
+            <WorldSettingsForm />
+            <template #actions>
+                <Button data-action="close-settings" @click="showSettings = false">{{ t('Designer.close') }}</Button>
+            </template>
+        </Modal>
         <ProblemsModal :open="showProblems" :problems="designer.loaded?.errors ?? []" @close="showProblems = false" />
         <Modal :open="pendingLeave !== null" :title="t('Designer.Leave.title')" data-leave @close="cancelLeave">
             <p>{{ t('Designer.Leave.body') }}</p>
@@ -51,6 +68,7 @@ import DesignerTopBar from '@/components/designer/DesignerTopBar.vue';
 import ProblemsModal from '@/components/designer/ProblemsModal.vue';
 import PropertiesDrawer from '@/components/designer/PropertiesDrawer.vue';
 import StepRail from '@/components/designer/StepRail.vue';
+import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
@@ -68,7 +86,7 @@ import {
 } from 'vue-router';
 
 // The World Designer for one library world (opened from Manage worlds). It edits a draft; nothing is stored
-// until Save. Leaving with unsaved changes asks first (Save / Discard / Cancel), and so does closing the tab.
+// until Save. World Settings open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Discard / Cancel), and so does closing the tab.
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -76,6 +94,7 @@ const designer = useDesignerStore();
 
 const status = ref<DesignerOpenResult>('missing');
 const showProblems = ref(false);
+const showSettings = ref(false);
 const saveFailed = ref(false);
 /** Where the player wanted to go when unsaved changes stopped them. */
 const pendingLeave = ref<RouteLocationRaw | null>(null);
@@ -87,6 +106,7 @@ watch(
     (id) => {
         status.value = typeof id === 'string' ? designer.open(id) : 'missing';
         showProblems.value = false;
+        showSettings.value = false;
     },
     { immediate: true }
 );
@@ -142,9 +162,33 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
     event.returnValue = '';
 }
 
-onMounted(() => window.addEventListener('beforeunload', onBeforeUnload));
+// A selected block is let go by a press anywhere outside it (the canvas, the rail, the top bar) or by Escape.
+// Presses in the properties drawer (which edits it) and in dialogs keep it; while a dialog is open, Escape
+// closes the dialog instead.
+const KEEPS_SELECTION = '[data-canvas-block], [data-properties-drawer], [data-modal-backdrop]';
+
+function onPointerDown(event: Event) {
+    if (designer.selection?.kind !== 'block') return;
+    const target = event.target;
+    if (target instanceof Element && target.closest(KEEPS_SELECTION)) return;
+    designer.clearSelection();
+}
+
+function onKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || event.defaultPrevented || designer.selection?.kind !== 'block') return;
+    if (document.querySelector('[data-modal-backdrop]')) return;
+    designer.clearSelection();
+}
+
+onMounted(() => {
+    window.addEventListener('beforeunload', onBeforeUnload);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeydown);
+});
 onBeforeUnmount(() => {
     window.removeEventListener('beforeunload', onBeforeUnload);
+    document.removeEventListener('pointerdown', onPointerDown);
+    document.removeEventListener('keydown', onKeydown);
     designer.close();
 });
 </script>
@@ -173,7 +217,11 @@ onBeforeUnmount(() => {
 }
 
 .designer__panes {
+    // The rail and the drawer share one width: 36rem (360px) on wide screens, 28vw below 1286px, so the canvas
+    // keeps about 560px at 1280px and about 450px at the 1024px minimum.
+    --designer-side: min(36rem, 28vw);
+
     display: grid;
-    grid-template-columns: 26rem minmax(0, 1fr) 34rem;
+    grid-template-columns: var(--designer-side) minmax(0, 1fr) var(--designer-side);
 }
 </style>

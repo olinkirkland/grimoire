@@ -1,7 +1,6 @@
 <template>
     <header class="designer-bar flex items-center gap-5 px-5 py-2.5" data-designer-bar>
-        <div class="flex flex-col grow basis-0 overflow-hidden">
-            <span class="designer-bar__crumb">{{ t('Designer.world') }}</span>
+        <div class="flex grow basis-0 overflow-hidden">
             <strong class="designer-bar__name" data-designer-name>{{ name }}</strong>
         </div>
         <div role="group" :aria-label="t('Designer.mode')">
@@ -20,6 +19,10 @@
             </ButtonBar>
         </div>
         <div class="flex items-center justify-end gap-3 grow basis-0">
+            <Button data-action="world-settings" @click="emit('settings')">
+                <i class="fas fa-globe"></i>
+                <span>{{ t('Designer.Settings.title') }}</span>
+            </Button>
             <Button data-action="show-problems" @click="emit('problems')">
                 <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
@@ -48,9 +51,9 @@ import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: the world's name, the Edit/Test toggle, the problem count, Export, Save and Exit.
-// Save, Export and Exit are the page's to carry out (they may need a dialog).
-const emit = defineEmits<{ save: []; export: []; exit: []; problems: [] }>();
+// The designer's top bar: the world's name, the Edit/Test toggle, World Settings, the problem count, Export, Save
+// and Exit. Each button is the page's to carry out (they may need a dialog).
+const emit = defineEmits<{ save: []; export: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 const modes: DesignerMode[] = ['edit', 'test'];
@@ -65,16 +68,9 @@ const problems = computed(() => designer.loaded?.errors.length ?? 0);
     border-bottom: 1px solid var(--surface-border);
 }
 
-.designer-bar__crumb {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .designer-bar__name {
     font-size: 1.6rem;
-    color: var(--primary-dark);
+    color: var(--ink);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;

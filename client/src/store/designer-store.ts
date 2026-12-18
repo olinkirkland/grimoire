@@ -31,15 +31,11 @@ export type DesignerMode = 'edit' | 'test';
 export type DesignerView = 'step' | 'catalog' | 'talent';
 
 /**
- * What the properties drawer shows: World Settings, one block of the step or talent page on the canvas, a path or
- * a talent (by its place in the draft's `paths` or `talents`), or nothing.
+ * What the properties drawer shows: one block of the step or talent page on the canvas, a path or a talent (by its
+ * place in the draft's `paths` or `talents`), or nothing. World Settings open in a dialog from the top bar.
  */
 export type DesignerSelection =
-    | { kind: 'settings' }
-    | { kind: 'block'; index: number }
-    | { kind: 'path'; index: number }
-    | { kind: 'talent'; index: number }
-    | null;
+    { kind: 'block'; index: number } | { kind: 'path'; index: number } | { kind: 'talent'; index: number } | null;
 
 /** Why a world can't be opened in the designer. */
 export type DesignerOpenResult = 'ok' | 'read-only' | 'missing';
@@ -138,10 +134,6 @@ export const useDesignerStore = defineStore('designer', () => {
         talentIndex.value = index;
         view.value = 'talent';
         if (selection.value?.kind === 'block') selection.value = null;
-    }
-
-    function selectSettings() {
-        selection.value = { kind: 'settings' };
     }
 
     function selectBlock(index: number) {
@@ -263,7 +255,6 @@ export const useDesignerStore = defineStore('designer', () => {
         selectStep,
         selectCatalog,
         selectTalentPage,
-        selectSettings,
         selectBlock,
         clearSelection,
         addStep,

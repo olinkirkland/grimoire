@@ -6,15 +6,6 @@
     >
         <Button
             full-width
-            :pressed="designer.selection?.kind === 'settings'"
-            data-action="world-settings"
-            @click="designer.selectSettings()"
-        >
-            <i class="fas fa-globe"></i>
-            <span>{{ t('Designer.Rail.settings') }}</span>
-        </Button>
-        <Button
-            full-width
             :pressed="designer.view === 'catalog'"
             :aria-current="designer.view === 'catalog' ? 'page' : undefined"
             data-action="paths-talents"
@@ -58,7 +49,7 @@
                 />
             </template>
         </TransitionGroup>
-        <Button full-width data-action="add-step" @click="designer.addStep()">
+        <Button primary full-width data-action="add-step" @click="designer.addStep()">
             <i class="fas fa-plus-circle"></i>
             <span>{{ t('Designer.Rail.add') }}</span>
         </Button>
@@ -91,8 +82,8 @@ import { useI18n } from 'vue-i18n';
 import StepRailItem from './StepRailItem.vue';
 import TalentPageRailItem from './TalentPageRailItem.vue';
 
-// The step rail: World Settings and Paths & Talents, then the draft's steps (select, rename, reorder, remove), then
-// Add step. Talent pages are listed under the first step holding a talent picker (where players meet them), or
+// The step rail: Paths & Talents, then the draft's steps (select, rename, reorder, remove), then
+// Add step (the rail's call to action). Talent pages are listed under the first step holding a talent picker (where players meet them), or
 // under Paths & Talents when no step holds one.
 const { t } = useI18n();
 const designer = useDesignerStore();
