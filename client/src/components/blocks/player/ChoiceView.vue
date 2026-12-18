@@ -5,7 +5,7 @@
         <ul
             v-else
             class="choice__options grid gap-4"
-            :class="hasPaths ? 'grid-cols-2 max-md:grid-cols-1' : { 'choice__options--wide': hasText }"
+            :class="hasPaths ? 'choice__options--paths' : { 'choice__options--wide': hasText }"
         >
             <li v-for="option in options" :key="option.id" class="flex">
                 <PathCard
@@ -114,6 +114,14 @@ function onCustom(text: string) {
 
 .choice__options {
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+
+    &--paths {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        @media (max-width: 767px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
 
     &--wide {
         grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
