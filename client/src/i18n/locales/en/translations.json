@@ -208,7 +208,75 @@
         }
     },
     "Designer": {
-        "coming-soon": "World Designer coming soon",
-        "back-home": "Back to Home"
+        "back-home": "Back to Home",
+        "narrow": "The designer needs a wider screen.",
+        "world": "World",
+        "mode": "Mode",
+        "Mode": {
+            "edit": "Edit",
+            "test": "Test"
+        },
+        "problems": "No problems | 1 problem | {count} problems",
+        "unsaved": "Unsaved changes",
+        "save": "Save",
+        "export": "Export JSON",
+        "exit": "Exit",
+        "cancel": "Cancel",
+        "close": "Close",
+        "unknown-type": "unknown block",
+        "Blocked": {
+            "missing": "There is no world by that name in your library.",
+            "read-only": "The default world is read-only. Duplicate it to edit a copy."
+        },
+        "Rail": {
+            "label": "Steps",
+            "settings": "World Settings",
+            "steps": "Steps",
+            "no-steps": "No steps yet.",
+            "add": "Add step",
+            "untitled": "Untitled step",
+            "rename": "Rename step",
+            "rename-label": "Step name",
+            "up": "Move up",
+            "down": "Move down",
+            "remove": "Remove step",
+            "remove-title": "Remove this step?",
+            "remove-body": "“{step}” and all its blocks will be removed from the draft."
+        },
+        "Canvas": {
+            "no-step": "This world has no steps. Add one in the rail.",
+            "no-blocks": "This step has no blocks yet.",
+            "edit": "Edit",
+            "edit-block": "Edit this {type} block",
+            "broken": "This {type} block has problems, so players won't see it.",
+            "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out."
+        },
+        "Drawer": {
+            "label": "Properties",
+            "block": "Block",
+            "close": "Close",
+            "hint": "Select a block on the canvas, or World Settings in the rail, to see its properties.",
+            "forms-later": "Forms to edit blocks come in a later version. For now, this is the block's settings as stored:"
+        },
+        "Settings": {
+            "name": "Name",
+            "description": "Description",
+            "id": "World id: {id}"
+        },
+        "Problems": {
+            "title": "Problems in this world",
+            "none": "This world has no problems.",
+            "intro": "The world still opens and saves; players won't see the parts with problems.",
+            "root": "(the world)"
+        },
+        "Leave": {
+            "title": "Save your changes?",
+            "body": "This world has unsaved changes.",
+            "discard": "Discard"
+        },
+        "SaveFailed": {
+            "title": "Couldn't save",
+            "body": "The world couldn't be saved in this browser. Export it as JSON to keep your changes."
+        }
     }
 }

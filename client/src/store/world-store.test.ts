@@ -84,6 +84,17 @@ describe('world library store', () => {
         expect(store.saveWorld('nope', {})).toBe(false);
     });
 
+    it('gives a copy of a player world document to edit, never the default one', () => {
+        const store = useWorldStore();
+        const id = store.create();
+        const document = store.editableDocument(id);
+        expect(document).toMatchObject({ id, name: 'Untitled World' });
+        if (document) document.name = 'Changed in the copy';
+        expect(store.worldById(id)?.name).toBe('Untitled World');
+        expect(store.editableDocument(DEFAULT_WORLD_ID)).toBeNull();
+        expect(store.editableDocument('nope')).toBeNull();
+    });
+
     it('deletes a world; deleting the active one makes the default active', () => {
         const store = useWorldStore();
         const keep = store.create();

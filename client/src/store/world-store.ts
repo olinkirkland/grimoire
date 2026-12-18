@@ -88,6 +88,15 @@ export const useWorldStore = defineStore('world', () => {
         return loaded.value.get(id)?.world ?? null;
     }
 
+    /**
+     * A copy of a player's world document as stored, valid or not, for the World Designer to edit as a
+     * draft. Null for the read-only default world and for an id the library doesn't have.
+     */
+    function editableDocument(id: string): WorldDocument | null {
+        const document = userWorlds.value.find((candidate) => candidate.id === id);
+        return document ? (JSON.parse(JSON.stringify(document)) as WorldDocument) : null;
+    }
+
     function load() {
         const { worlds, dropped } = parseStoredWorlds(readWorlds(), DEFAULT_WORLD_ID);
         userWorlds.value = worlds;
@@ -177,6 +186,7 @@ export const useWorldStore = defineStore('world', () => {
         notice,
         has,
         worldById,
+        editableDocument,
         setActive,
         create,
         duplicate,

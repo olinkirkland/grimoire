@@ -1,0 +1,114 @@
+import { WORLDS_KEY } from '@/utils/storage-util';
+import { createPinia, setActivePinia } from 'pinia';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useDesignerStore } from './designer-store';
+import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
+
+const BROKEN = {
+    schemaVersion: 1,
+    id: 'broken',
+    name: 'Broken',
+    tables: {},
+    paths: 'none',
+    talents: [],
+    steps: [
+        { id: 'a', label: 'A', blocks: [{ type: 'text', body: 'Hello' }, { type: 'text' }] },
+        { id: 'b', label: 'B', blocks: [] },
+        { id: 'c', label: 'C', blocks: [] }
+    ]
+};
+
+const labels = (store: ReturnType<typeof useDesignerStore>) =>
+    store.steps.map((step) => (step as { label: string }).label);
+
+describe('designer store', () => {
+    beforeEach(() => {
+        localStorage.clear();
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
+        setActivePinia(createPinia());
+    });
+
+    it('opens a player world as a draft, but never the default or an unknown world', () => {
+        const store = useDesignerStore();
+        expect(store.open(DEFAULT_WORLD_ID)).toBe('read-only');
+        expect(store.draft).toBeNull();
+        expect(store.open('nope')).toBe('missing');
+        expect(store.open('broken')).toBe('ok');
+        expect(store.stepIndex).toBe(0);
+        expect(store.dirty).toBe(false);
+        expect(store.loaded?.errors.length).toBeGreaterThan(0);
+        expect(store.loaded?.world.steps.map((step) => step.id)).toEqual(['a', 'b', 'c']);
+    });
+
+    it('tracks unsaved changes against the last save, and stores only on Save', () => {
+        const store = useDesignerStore();
+        const worlds = useWorldStore();
+        store.open('broken');
+        store.setSetting('name', 'Renamed');
+        expect(store.dirty).toBe(true);
+        expect(worlds.worldById('broken')?.name).toBe('Broken');
+        store.setSetting('name', 'Broken');
+        expect(store.dirty).toBe(false);
+        store.setSetting('name', 'Renamed');
+        expect(store.save()).toBe(true);
+        expect(store.dirty).toBe(false);
+        expect(worlds.worldById('broken')?.name).toBe('Renamed');
+        // A half-finished world saves as it is, problems and all.
+        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0]).toMatchObject({ paths: 'none' });
+        expect(store.open('broken')).toBe('ok');
+        expect(store.loaded?.world.name).toBe('Renamed');
+    });
+
+    it('adds, renames, reorders and removes steps, keeping the shown step in view', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.addStep();
+        expect(labels(store)).toEqual(['A', 'B', 'C', 'New step']);
+        expect(store.stepIndex).toBe(3);
+        store.renameStep(3, 'D');
+        store.moveStep(3, -1);
+        expect(labels(store)).toEqual(['A', 'B', 'D', 'C']);
+        expect(store.stepIndex).toBe(2);
+        store.moveStep(1, 1);
+        expect(labels(store)).toEqual(['A', 'D', 'B', 'C']);
+        expect(store.stepIndex).toBe(1);
+        store.selectStep(3);
+        store.removeStep(3);
+        expect(labels(store)).toEqual(['A', 'D', 'B']);
+        expect(store.stepIndex).toBe(2);
+        store.removeStep(0);
+        expect(store.stepIndex).toBe(1);
+        store.removeStep(0);
+        store.removeStep(0);
+        expect(store.steps).toEqual([]);
+        expect(store.stepIndex).toBe(-1);
+        expect(store.dirty).toBe(true);
+    });
+
+    it('keeps Test mode answers in memory and forgets them when leaving Test mode', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.setMode('test');
+        store.writeTestField('identity.name', 'Ilsa');
+        expect(store.testFields).toEqual({ 'identity.name': 'Ilsa' });
+        store.writeTestField('identity.name', '');
+        expect(store.testFields).toEqual({});
+        store.writeTestField('identity.name', 'Ilsa');
+        store.setMode('edit');
+        expect(store.testFields).toEqual({});
+        expect(store.dirty).toBe(false);
+    });
+
+    it('selects blocks within the shown step and replaces one', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.selectBlock(1);
+        store.updateBlock(1, { type: 'text', body: 'Fixed' });
+        expect((store.steps[0] as { blocks: unknown[] }).blocks[1]).toEqual({ type: 'text', body: 'Fixed' });
+        store.selectStep(1);
+        expect(store.selection).toBeNull();
+        store.selectSettings();
+        store.selectStep(2);
+        expect(store.selection).toEqual({ kind: 'settings' });
+    });
+});

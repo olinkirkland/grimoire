@@ -117,13 +117,19 @@ describe('world panel and Manage worlds', () => {
         unmount();
     });
 
-    it('Edit opens the designer placeholder for that world', async () => {
+    it('Edit opens the designer for that world', async () => {
         localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { root, unmount } = await mountHome();
         await openManage();
+        const push = vi.spyOn(router, 'push');
         await click('[data-world-row="other-world"] [data-action="edit-world"]');
-        await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/designer/other-world'));
-        await vi.waitFor(() => expect(root.querySelector('[data-designer]')?.textContent).toContain('coming soon'));
+        // Wait for the navigation itself (it loads the designer page on demand), not for a timeout.
+        expect(push).toHaveBeenCalledTimes(1);
+        await push.mock.results[0]?.value;
+        push.mockRestore();
+        await nextTick();
+        expect(router.currentRoute.value.path).toBe('/designer/other-world');
+        expect(root.querySelector('[data-designer-name]')?.textContent).toBe('Other World');
         expect(find('[data-manage-worlds]')).toBeNull();
         unmount();
     });
