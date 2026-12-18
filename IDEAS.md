@@ -10,7 +10,27 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
     - Talents in the Data list with a page should have an icon at the far right of their list item of a page.
     - Problems in this world modal: For each item, add a button on the far right to go to the issue. it should jsut be an icon (no text) and it would take you to the path, talent, etc.
 
-- For all modals, move the X into the header, and make the header full-width. Give hte header a small border on the bottom to separate it from the rest of the modal. ensure the X is in the far right, nicely centered. Title should be black, not green, and should have the same padding on all sides.
+- For all modals, move the X into the header, and make the header full-width. Give hte header a small border on the bottom to separate it from the rest of the modal. ensure the X is in the far right, nicely centered. Title should be black, not green, and should have the same padding on all sides. Check all existing modals, if they have one button "Close" in the footer, remove it because it already has an X.
 
 - Talents do not have a "Path". They exist independently and interchangeably. However, a Path may have a list of Talents, and have a core talent assigned to it.
     - Core Talents are separate from regular Talents, however. Core Talents do not define what Path theyre assigned to, Paths define what Core Talent they are based off of. That way we can have multiple Paths with core talents, but not multiple core talents wiht the same path.
+
+- Designer:
+    - Dragging the Steps to rearrange them: The graphic that appears to follow the cursor when you drag it has no background, and has a line through it. I believe the background isn't fitting itself to the size. I want it to look exactly like the little tile you just "picked up". Same actually goes for the blocks, seems like the background is shrinking its height to a fraction of what it is suppoesd to be when it's picked up. Maybe its being taken out of the flow somewhow? I'm sure this is a common issue. Maybe Lock the dimensions of the dragged overlay/clone to match the original tile's bounding box?
+    - Remove "ADD DATA" label at the bottom of the left panel. Keep the buttons.
+    - Data > Tables (DISCUSS FIRST):
+        - They should be directly editable in the Designer.
+        - Remove the JSON view.
+        - Simple drag to rearrange (like the Steps, same three dots icon). Improve here and in Steps: Three dots becomes six dots (2x3) and only appears on hover.
+        - These arne't really tables, they're simple 1d lists, so rename it from Tables to Lists.
+        - Discuss: Should the list be editable on the canvas or in the properties? Should the Data section show a canvas section at all?
+    - World Settings > Default Theme:
+        - Let users choose one of these themes: Grimwild Light, Grimwild Dark, High Fantasy, Woodland
+        - Each theme has different COLORS and TYPOGRAPHY.
+        - Themes are represented by small THEME CARDS (new component!) that contain the fonts on a "--background" color card, followed by the overlapping circles of the different theme colors.
+    - For blocks on the canvas, in order to drag them you should click and drag on a handle. Add the 2x3 dots that only appears on hover, have it be the handle, on the top right (discuss alternative placements, if you have other ideas).
+- Theme should also be an app-wide setting modal, and a boolean (checkbox) setting indicating to always use this theme regardless of what theme a world has picked
+    - App-wide settings: Need a settings button on the home page for app-wide settings, launches the app-wide settings modal. This modal also lets you view your relevant localstorage data (characters and worlds) and estimated sizes of each.
+
+- Use the new checkbox ui component for the "Show unavailable talents", and add a ({count}) for that particular toggle.
+- Popover: Seems to have black text on the --ink background color, which is not legible.
