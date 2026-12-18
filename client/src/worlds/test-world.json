@@ -879,20 +879,39 @@
             "id": "fighter",
             "name": "Fighter",
             "also": "Blademaster, Warrior, Sergeant",
-            "description": "You become one with your weapon, and through it, you find your real purpose in this life."
+            "description": "You become one with your weapon, and through it, you find your real purpose in this life.",
+            "coreTalent": "weapon-mastery",
+            "talents": [
+                "arcane-training",
+                "bulwark",
+                "control",
+                "got-your-back",
+                "measured-tones",
+                "swift-recovery",
+                "tactician"
+            ]
         },
         {
             "id": "wizard",
             "name": "Wizard",
             "also": "Diviner, Evoker, Abjurer",
-            "description": "You wield arcane power through precise knowledge, casting spells from an ever-expanding repertoire."
+            "description": "You wield arcane power through precise knowledge, casting spells from an ever-expanding repertoire.",
+            "coreTalent": "spellcraft",
+            "talents": [
+                "alchemist",
+                "archivist",
+                "component-pouch",
+                "colleagues",
+                "countermagic",
+                "mastered-theorem",
+                "specialty-school"
+            ]
         }
     ],
     "talents": [
         {
             "id": "weapon-mastery",
             "name": "Weapon Mastery",
-            "path": "fighter",
             "core": true,
             "text": "Choose a fighting style you have mastered: _brawling—dual-wielding—one-handed—ranged—two-handed_. When you fight, defend, or assist in your style, take +1d. Each scene, you have **2 mastery** to spend when using this style to add a critical effect.\nExample maneuvers: _blind—disarm—knockdown—pin down—pull—push—sunder—unnerve_.",
             "growth": "At levels 3 and 6, gain +1 mastery per scene.",
@@ -915,9 +934,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Weapon Origin",
-                    "variant": "optional",
-                    "body": "For many fighters, their weapon is an important part of their past. Give your weapon some character and it will become a character itself in the story.\nRoll the weapon origin table twice to give your weapon, or each of your weapons, its own small story. You can also choose, or make up your own."
+                    "body": "**Weapon Origin**\nFor many fighters, their weapon is an important part of their past. Give your weapon some character and it will become a character itself in the story.\nRoll the weapon origin table twice to give your weapon, or each of your weapons, its own small story. You can also choose, or make up your own.",
+                    "badge": "Optional"
                 },
                 {
                     "type": "crucible",
@@ -933,16 +951,14 @@
                 },
                 {
                     "type": "text",
-                    "title": "Combat Maneuvers",
-                    "variant": "advice",
-                    "body": "Action rolls let you flavor combat however you like—don't just swing a sword or jab a spear. Lean into the dramatic flowing nature of combat. Use mastery for setups and secondary effects to remove thorns or shift the fight. Don't tunnel vision on the kill, either—use your actions to change the battle to end it faster! Of course, anyone can try these, but as a fighter, you should master them.\n**Blind**: Cloud their vision to leave them vulnerable.\n**Disarm**: Take their weapon to stop their advance.\n**Knockdown**: Put them on the ground to gain the upper hand.\n**Pin down**: Trap them in a position to keep them from acting or escaping.\n**Pull**: Drag them into danger or out of position.\n**Push**: Shove them away to protect allies or disrupt their own lines.\n**Sunder**: Break their gear to limit their options or get around their defenses.\n**Unnerve**: Leave them shaken and questioning their choices."
+                    "body": "**Combat Maneuvers**\nAction rolls let you flavor combat however you like—don't just swing a sword or jab a spear. Lean into the dramatic flowing nature of combat. Use mastery for setups and secondary effects to remove thorns or shift the fight. Don't tunnel vision on the kill, either—use your actions to change the battle to end it faster! Of course, anyone can try these, but as a fighter, you should master them.\n**Blind**: Cloud their vision to leave them vulnerable.\n**Disarm**: Take their weapon to stop their advance.\n**Knockdown**: Put them on the ground to gain the upper hand.\n**Pin down**: Trap them in a position to keep them from acting or escaping.\n**Pull**: Drag them into danger or out of position.\n**Push**: Shove them away to protect allies or disrupt their own lines.\n**Sunder**: Break their gear to limit their options or get around their defenses.\n**Unnerve**: Leave them shaken and questioning their choices.",
+                    "badge": "Advice"
                 }
             ]
         },
         {
             "id": "arcane-training",
             "name": "Arcane Training",
-            "path": "fighter",
             "core": false,
             "text": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
             "tags": ["spellcaster"],
@@ -971,7 +987,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the spell's touchstones when you cast."
+                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the spell's touchstones when you cast.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -990,8 +1007,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Magic Schools",
-                    "body": "**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties"
+                    "body": "**Magic Schools**\n**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -1013,7 +1030,6 @@
         {
             "id": "bulwark",
             "name": "Bulwark",
-            "path": "fighter",
             "core": false,
             "text": "Each session, you have a **2d Bulwark** resource pool from armor or other defenses. When you take physical harm, you can roll the pool to ignore the damage.",
             "trackers": [
@@ -1028,7 +1044,6 @@
         {
             "id": "control",
             "name": "Control",
-            "path": "fighter",
             "core": false,
             "text": "Once per session, you can declare a zone that enemies cannot cross without dealing with you. If they attempt to move past you, you can **interrupt** them. On a perfect, **take spark**. You can **push yourself** to do it again.",
             "trackers": [
@@ -1043,7 +1058,6 @@
         {
             "id": "got-your-back",
             "name": "Got Your Back",
-            "path": "fighter",
             "core": false,
             "text": "Once per session, you can assist an ally after they roll a grim. The ally can also roll 1d. On a perfect, you both **take spark**. You can **push yourself** to do it again.",
             "trackers": [
@@ -1058,7 +1072,6 @@
         {
             "id": "measured-tones",
             "name": "Measured Tones",
-            "path": "fighter",
             "core": false,
             "text": "When you speak in measured tones, people always stop and listen—you can declare **low stakes** if desired. Unless completely surprised, you can **push yourself** to **interrupt** an impact move initiating aggression. If you change their mind, **take spark**.",
             "trackers": [
@@ -1073,14 +1086,12 @@
         {
             "id": "swift-recovery",
             "name": "Swift Recovery",
-            "path": "fighter",
             "core": false,
             "text": "On a perfect roll with an unmarked stat, clear a mark on another stat."
         },
         {
             "id": "tactician",
             "name": "Tactician",
-            "path": "fighter",
             "core": false,
             "text": "Once per session during an intense action sequence, you tag 3 scene elements right away, and 1 later in the sequence. When an ally interacts with a tagged element, you assist without risk on the roll. If no roll is needed, they **take spark**. You can **push yourself** to do it again.",
             "trackers": [
@@ -1095,7 +1106,6 @@
         {
             "id": "spellcraft",
             "name": "Spellcraft",
-            "path": "wizard",
             "core": true,
             "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible (below). Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.\nYou can learn new theorems from studying and experimenting with scrolls, consuming them.",
             "growth": "At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.",
@@ -1119,7 +1129,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the spell's touchstones when you cast."
+                    "body": "**Create a Spell Theorem**: Roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the spell's touchstones when you cast.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -1138,8 +1149,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Magic Schools",
-                    "body": "**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties"
+                    "body": "**Magic Schools**\n**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -1161,7 +1172,6 @@
         {
             "id": "alchemist",
             "name": "Alchemist",
-            "path": "wizard",
             "core": false,
             "text": "Each session, you have a **4d Potions** resource pool. You can have a **trivial potion** (spell effect) by rolling the pool, or drop 1d and roll to make it a **minor potion** (potent spell effect). You know recipes for your spell theorems, plus two more. Learn new recipes by sacrificing potions you find.\nTrivial potions offer a single use magic effect, while minor potions bestow a single potent effect. Reflavor the container as an inscribed rune, carved twig, or even a delicious pastry!",
             "trackers": [
@@ -1175,7 +1185,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Create a Recipe**: Just like creating a Spell Theorem, roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the recipe's touchstones."
+                    "body": "**Create a Recipe**: Just like creating a Spell Theorem, roll for style, essence, and form, then choose two of the words to form a phrase. Next, assign it a school of magic. You interpret these as the recipe's touchstones.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -1194,8 +1205,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Magic Schools",
-                    "body": "**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties"
+                    "body": "**Magic Schools**\n**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -1217,14 +1228,12 @@
         {
             "id": "archivist",
             "name": "Archivist",
-            "path": "wizard",
             "core": false,
             "text": "You gain **2 minor** and **1 major arcana** that you've either found or created. When you roll an arcana's power pool, you drop 1 fewer die unless it's the last."
         },
         {
             "id": "component-pouch",
             "name": "Component Pouch",
-            "path": "wizard",
             "core": false,
             "text": "Each session, you have a **2d Components** resource pool to help focus your magic. When you get a messy or grim on spellcasting, you can roll the pool to increase a die result by 1 (3→4). Describe what reagent helped.",
             "prerequisites": [
@@ -1245,14 +1254,12 @@
         {
             "id": "colleagues",
             "name": "Colleagues",
-            "path": "wizard",
             "core": false,
             "text": "In every city, some towns, and the occasional dungeon, you can find a powerful, eccentric wizardly colleague who owes you a favor—or maybe you owe them one. If you go out of your way to meet and catch up, take **spark**, and they may trade theorem research with you."
         },
         {
             "id": "countermagic",
             "name": "Countermagic",
-            "path": "wizard",
             "core": false,
             "text": "Each session, you have a **2d power** pool you can use to interrupt hostile magic. On a perfect, you can turn the magic back on the source.",
             "trackers": [
@@ -1267,7 +1274,6 @@
         {
             "id": "mastered-theorem",
             "name": "Mastered Theorem",
-            "path": "wizard",
             "core": false,
             "text": "Choose one of your spell theorems. You take +1d when casting it and gain 1 extra potent spell casting of it per session. Your name becomes linked to it, and it begins to spread in popularity throughout wizardry—track it with campaign pools.",
             "prerequisites": [
@@ -1297,7 +1303,6 @@
         {
             "id": "specialty-school",
             "name": "Specialty School",
-            "path": "wizard",
             "core": false,
             "text": "Choose the arcane school of your focus. All of your spell theorems now have it plus another school. When casting, choose which school to use. When you get a critical with this arcane school, take **spark**.",
             "prerequisites": [
@@ -1324,7 +1329,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively."
+                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "crucible",
@@ -1340,8 +1346,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Wises",
-                    "body": "Once you set your heritage, give it three **wises**, traits commonly shared by most people from your heritage."
+                    "body": "**Wises**\nOnce you set your heritage, give it three **wises**, traits commonly shared by most people from your heritage.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "text-list",
@@ -1362,7 +1368,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world."
+                    "body": "Your **background** represents your profession or social class, shaping what you know, how you act, and the kinds of story details you can add. They define the lived experiences that ground your character in the world.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "choice",
@@ -1374,8 +1381,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Wises",
-                    "body": "Once you choose your background, give it three **wises**. Backgrounds and their wises should fit the campaign world and be approved by the GM."
+                    "body": "**Wises**\nOnce you choose your background, give it three **wises**. Backgrounds and their wises should fit the campaign world and be approved by the GM.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "text-list",
@@ -1402,8 +1409,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Traits",
-                    "body": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't. _e.g., Brave and rash, **not** quiet._"
+                    "body": "**Traits**\nChoose 2 **traits** that strongly describe you and 1 that definitely doesn't. _e.g., Brave and rash, **not** quiet._",
+                    "badge": "Guide"
                 },
                 {
                     "type": "plus-minus",
@@ -1417,8 +1424,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Desires",
-                    "body": "Choose 2 **desires** that you strongly desire and 1 that you don't at all. _e.g., Love and thrills, **not** wealth._"
+                    "body": "**Desires**\nChoose 2 **desires** that you strongly desire and 1 that you don't at all. _e.g., Love and thrills, **not** wealth._",
+                    "badge": "Guide"
                 },
                 {
                     "type": "plus-minus",
@@ -1432,8 +1439,8 @@
                 },
                 {
                     "type": "text",
-                    "title": "Features",
-                    "body": "Write down three distinctive **features**, words or short phrases that others soon notice about you, like _strong hands_, _kind eyes_, or a _gravelly voice_. You can come back to your features during scenes to paint the scene."
+                    "body": "**Features**\nWrite down three distinctive **features**, words or short phrases that others soon notice about you, like _strong hands_, _kind eyes_, or a _gravelly voice_. You can come back to your features during scenes to paint the scene.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "text-list",
@@ -1467,7 +1474,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below."
+                    "body": "Your **path** is a collection of talents grouped by common adventuring themes. Each has a **core talent** and **core growth**—your core talent gets stronger as you gain levels. Choose a path below.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "choice",
@@ -1484,7 +1492,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Choose either a **talent** from your path's list or a non-core talent from another path.\nExplain how your character picked up these skills."
+                    "body": "Choose either a **talent** from your path's list or a non-core talent from another path.\nExplain how your character picked up these skills.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "talent-picker",
@@ -1502,7 +1511,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls."
+                    "body": "Begin with **1** in each stat, then assign **4 more points** amongst them as you like, to a max of 3 in any single stat. Your core capabilities rated from 1/poor to 3/great, used for action and defense rolls.",
+                    "badge": "Guide"
                 },
                 {
                     "type": "stats",

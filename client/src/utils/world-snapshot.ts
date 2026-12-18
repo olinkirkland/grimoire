@@ -94,6 +94,12 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
         const block = binds.get(bind)?.block;
         if (block) collectOptions(block, value, world, snapshot);
     }
+    // A path's own talents the character doesn't hold are left out with the rest; its core talent is held.
+    const kept = new Set(snapshot.talents.map((talent) => talent.id));
+    snapshot.paths = snapshot.paths.map(({ talents, ...path }) => {
+        const own = talents?.filter((id) => kept.has(id)) ?? [];
+        return own.length ? { ...path, talents: own } : path;
+    });
     return snapshot;
 }
 

@@ -3,6 +3,7 @@ import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
 import { sourceList } from '@/blocks/options';
 import { entryId, entryLabel, type TableEntry } from '@/schema/table';
 import type { World } from '@/schema/world';
+import { coreTalent } from './path-talents';
 
 /** One option a block offers the player, whatever its source. */
 export interface BlockOption {
@@ -46,7 +47,7 @@ export function sourceOptions(
             label: path.name,
             subtitle: path.also,
             text: path.description,
-            path: { coreTalent: world.talents.find((talent) => talent.path === path.id && talent.core)?.name }
+            path: { coreTalent: coreTalent(world, path.id)?.name }
         }));
     }
     const value = fields[source];

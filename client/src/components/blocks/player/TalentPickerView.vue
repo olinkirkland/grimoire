@@ -8,7 +8,7 @@
                 </h4>
                 <ul class="talent-picker__chosen-list grid gap-4 w-full">
                     <li v-for="talent in chosenTalents" :key="talent.id" class="flex">
-                        <TalentCard :talent="talent" :path-name="pathName(talent.path)" chosen>
+                        <TalentCard :talent="talent" :path-name="talentPathName(talent.id)" chosen>
                             <template v-if="!talent.core" #action>
                                 <Button primary @click="remove(talent.id)">
                                     <i class="fas fa-trash"></i>
@@ -37,7 +37,7 @@
                         >
                             <TalentCard
                                 :talent="row.talent"
-                                :path-name="pathName(row.talent.path)"
+                                :path-name="talentPathName(row.talent.id)"
                                 :unavailable="row.state === 'locked'"
                             >
                                 <template #action>
@@ -98,6 +98,7 @@ import Card from '@/components/ui/Card.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import Popover from '@/components/ui/Popover.vue';
 import type { Prerequisite } from '@/schema/world';
+import { talentPath } from '@/utils/path-talents';
 import { orderByPath, orderChosen, rowState } from '@/utils/talent-list';
 import type { PickProblem } from '@/utils/talent-picks';
 import { ruleMessage } from '@/utils/prerequisite-message';
@@ -148,6 +149,7 @@ const rows = computed(() => {
     if (!current || !path) return [];
     return orderByPath(
         current.talents.filter((talent) => problems.value.has(talent.id)),
+        current,
         path
     )
         .map((talent) => ({ talent, state: rowState(problems.value.get(talent.id) ?? null) }))
@@ -156,6 +158,11 @@ const rows = computed(() => {
 
 function pathName(id: string): string {
     return world.value?.paths.find((path) => path.id === id)?.name ?? id;
+}
+
+/** The name of the path a talent is shown under: yours when it names the talent, else the first that does. */
+function talentPathName(talentId: string): string {
+    return (world.value && talentPath(world.value, talentId, pathId.value)?.name) ?? '';
 }
 
 function addable(id: string): boolean {

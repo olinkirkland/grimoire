@@ -33,26 +33,13 @@
                 :value="fields.id"
                 @update="set('id', $event)"
             />
-            <RefInput
-                :label="t('Designer.Talent.path')"
-                name="path"
-                :options="pathIds"
-                :value="fields.path"
-                @update="set('path', $event ?? '')"
+            <CheckboxInput
+                :label="t('Designer.Talent.core')"
+                name="core"
+                :hint="t('Designer.Talent.core-hint')"
+                :value="fields.core"
+                @update="set('core', $event === true)"
             />
-            <div class="flex flex-col gap-2">
-                <CheckboxInput
-                    :label="t('Designer.Talent.core')"
-                    name="core"
-                    :hint="t('Designer.Talent.core-hint')"
-                    :value="fields.core"
-                    @update="set('core', $event === true)"
-                />
-                <p v-if="coreWarning" class="talent-form__warning flex items-center gap-2" data-core-warning>
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <span>{{ coreWarning }}</span>
-                </p>
-            </div>
             <TextInput
                 :label="t('Designer.Talent.text')"
                 name="text"
@@ -91,15 +78,7 @@
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
-import {
-    coreCount,
-    draftTags,
-    itemIds,
-    itemRecord,
-    rawItemName,
-    rawItems,
-    rawTalentPath
-} from '@/utils/designer-catalog';
+import { draftTags, itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
@@ -109,13 +88,12 @@ import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
-import RefInput from '@/components/ui/RefInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
-// The drawer form of a talent (by its place in the draft's `talents`): every field the talent schema allows, with
-// a warning when its path doesn't have exactly one core talent, its prerequisites and trackers, its
-// actions (move within the world's talent list, remove after a confirm) and its problems.
+// The drawer form of a talent (by its place in the draft's `talents`): every field the talent schema allows (it
+// names no path: paths name their talents), its prerequisites and trackers, its actions (move within the world's
+// talent list, remove after a confirm) and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -126,18 +104,8 @@ const raw = computed(() => talents.value[props.index]);
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));
 const shownName = computed(() => rawItemName(raw.value) || t('Designer.Catalog.untitled-talent'));
-const pathIds = computed(() => (designer.draft ? itemIds(designer.draft, 'paths') : []));
 const tags = computed(() => (designer.draft ? draftTags(designer.draft) : []));
 const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).talents.get(props.index) ?? []) : []));
-
-/** Its path's core talents, counted when the path exists: none or several is a problem. */
-const coreWarning = computed(() => {
-    const path = rawTalentPath(raw.value);
-    if (!designer.draft || !pathIds.value.includes(path)) return '';
-    const cores = coreCount(designer.draft, path);
-    if (cores === 0) return t('Designer.Talent.core-none', { path });
-    return cores > 1 ? t('Designer.Talent.core-many', { path, count: cores }) : '';
-});
 
 function set(field: string, value: unknown) {
     designer.setTalentField(props.index, field, value);
@@ -156,14 +124,5 @@ function set(field: string, value: unknown) {
     font-size: 1.4rem;
     font-style: italic;
     color: var(--surface-dark);
-}
-
-.talent-form__warning {
-    font-size: 1.3rem;
-    color: var(--color-gold);
-
-    i {
-        color: inherit;
-    }
 }
 </style>

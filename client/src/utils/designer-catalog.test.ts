@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
     addPath,
     addTalent,
-    coreCount,
     draftTags,
     freshId,
     itemIds,
@@ -14,7 +13,7 @@ import {
     ruleKind,
     setItemField,
     startTalentPage,
-    talentsOfPath,
+    talentIdsByCore,
     withRuleKind
 } from './designer-catalog';
 import { insertBlock, moveBlock, ownerBlocks, removeBlock, replaceBlock } from './designer-draft';
@@ -26,27 +25,27 @@ const ids = (document: WorldDocument, key: 'paths' | 'talents') =>
 
 const ORIGINAL = doc(
     [
-        { id: 'fighter', name: 'Fighter', tags: ['martial'] },
-        { id: 'wizard', name: '' }
+        { id: 'fighter', name: 'Fighter', coreTalent: 'mastery', talents: ['bulwark'], tags: ['martial'] },
+        { id: 'wizard', name: '', coreTalent: 'spellcraft' }
     ],
     [
-        { id: 'mastery', path: 'fighter', core: true, tags: ['martial', 'weapons'] },
-        { id: 'spellcraft', path: 'wizard', core: true },
-        { id: 'bulwark', path: 'fighter', core: false },
+        { id: 'mastery', core: true, tags: ['martial', 'weapons'] },
+        { id: 'spellcraft', core: true },
+        { id: 'bulwark', core: false },
         'junk'
     ]
 );
 
 describe('designer catalog helpers', () => {
-    it('reads names, ids, tags and core counts leniently', () => {
+    it('reads names, ids, tags and core talent ids leniently', () => {
         expect(rawItemName({ id: 'wizard', name: '' })).toBe('wizard');
         expect(rawItemName('junk')).toBe('');
         expect(itemIds(ORIGINAL, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark']);
         expect(itemIds(doc('none', 'none'), 'paths')).toEqual([]);
         expect(draftTags(ORIGINAL)).toEqual(['martial', 'weapons']);
-        expect(coreCount(ORIGINAL, 'fighter')).toBe(1);
-        expect(talentsOfPath(ORIGINAL, 'fighter')).toBe(2);
-        expect(talentsOfPath(ORIGINAL, '')).toBe(0);
+        expect(talentIdsByCore(ORIGINAL, true)).toEqual(['mastery', 'spellcraft']);
+        expect(talentIdsByCore(ORIGINAL, false)).toEqual(['bulwark']);
+        expect(talentIdsByCore(doc([], 'none'), true)).toEqual([]);
     });
 
     it('makes fresh ids', () => {
@@ -57,24 +56,27 @@ describe('designer catalog helpers', () => {
     it('adds a path with a fresh id at the end, leaving the original alone', () => {
         const once = addPath(ORIGINAL);
         expect(once.index).toBe(2);
-        expect((once.document.paths as unknown[])[2]).toMatchObject({ id: 'new-path', name: NEW_PATH_NAME });
+        expect((once.document.paths as unknown[])[2]).toMatchObject({
+            id: 'new-path',
+            name: NEW_PATH_NAME,
+            coreTalent: 'mastery'
+        });
         expect(ids(addPath(once.document).document, 'paths')).toEqual(['fighter', 'wizard', 'new-path', 'new-path-2']);
         expect(ids(ORIGINAL, 'paths')).toEqual(['fighter', 'wizard']);
-        expect(addPath(doc('none', [])).index).toBe(0);
+        const bare = addPath(doc('none', []));
+        expect(bare.index).toBe(0);
+        expect((bare.document.paths as object[])[0]).not.toHaveProperty('coreTalent');
     });
 
-    it('adds a talent after its path’s last talent, core only when the path has none', () => {
-        const fighter = addTalent(ORIGINAL, 'fighter');
-        expect(fighter.index).toBe(3);
-        expect(ids(fighter.document, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', 'new-talent', '?']);
-        expect((fighter.document.talents as unknown[])[3]).toMatchObject({
-            name: NEW_TALENT_NAME,
-            path: 'fighter',
-            core: false
-        });
-        const fresh = addTalent(ORIGINAL, 'rogue');
-        expect(fresh.index).toBe(4);
-        expect((fresh.document.talents as unknown[])[4]).toMatchObject({ path: 'rogue', core: true });
+    it('adds a core talent or a talent at the end, naming no path', () => {
+        const core = addTalent(ORIGINAL, true);
+        expect(core.index).toBe(4);
+        expect(ids(core.document, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', '?', 'new-talent']);
+        const added = (core.document.talents as unknown[])[4];
+        expect(added).toMatchObject({ name: NEW_TALENT_NAME, core: true });
+        expect(added).not.toHaveProperty('path');
+        const other = addTalent(core.document, false);
+        expect((other.document.talents as unknown[])[5]).toMatchObject({ id: 'new-talent-2', core: false });
     });
 
     it('moves and removes paths and talents', () => {
@@ -91,7 +93,8 @@ describe('designer catalog helpers', () => {
     it('sets and removes one field, leaving references to an old id alone', () => {
         const renamed = setItemField(ORIGINAL, 'paths', 0, 'id', 'warrior');
         expect(ids(renamed, 'paths')).toEqual(['warrior', 'wizard']);
-        expect((renamed.talents as { path?: string }[])[0].path).toBe('fighter');
+        const talentRenamed = setItemField(ORIGINAL, 'talents', 0, 'id', 'skill');
+        expect((talentRenamed.paths as { coreTalent?: string }[])[0].coreTalent).toBe('mastery');
         const untagged = setItemField(ORIGINAL, 'paths', 0, 'tags', undefined);
         expect('tags' in (untagged.paths as object[])[0]).toBe(false);
         expect(setItemField(ORIGINAL, 'talents', 3, 'name', 'X')).toBe(ORIGINAL);

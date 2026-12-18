@@ -96,12 +96,13 @@ describe('designer store: paths & talents', () => {
         expect(store.view).toBe('catalog');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
         store.selectTalentPage(2);
-        store.addTalent('fighter');
+        store.addTalent(false);
         expect(ids(store.draft, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', 'new-talent']);
         expect(store.selection).toEqual({ kind: 'talent', index: 3 });
-        store.addTalent('wizard');
-        expect(ids(store.draft, 'talents')).toEqual(['mastery', 'spellcraft', 'new-talent-2', 'bulwark', 'new-talent']);
-        expect(store.talentIndex).toBe(3);
+        store.addTalent(true);
+        expect(ids(store.draft, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', 'new-talent', 'new-talent-2']);
+        expect((store.draft?.talents as { core: boolean }[])[4].core).toBe(true);
+        expect(store.talentIndex).toBe(2);
     });
 
     it('moves and removes paths and talents, keeping selection and the shown page on their item', () => {
@@ -130,7 +131,7 @@ describe('designer store: paths & talents', () => {
         expect(store.selection).toBeNull();
     });
 
-    it('adds data from the Data panel: a talent joins the selected path, a table gets a fresh id', () => {
+    it('adds data from the Data panel: a talent gets the chosen kind, a table gets a fresh id', () => {
         const store = useDesignerStore();
         store.open('catalog');
         store.addData('table');
@@ -140,8 +141,12 @@ describe('designer store: paths & talents', () => {
         expect(store.selection).toEqual({ kind: 'table', id: 'new-table-2' });
         store.selectPath(1);
         store.addData('talent');
-        const talents = store.draft?.talents as { id: string; path: string }[];
-        expect(talents.find((talent) => talent.id === 'new-talent')?.path).toBe('wizard');
+        const talents = store.draft?.talents as { id: string; core: boolean; path?: string }[];
+        expect(talents.find((talent) => talent.id === 'new-talent')).toMatchObject({ core: false });
+        expect('path' in (talents.find((talent) => talent.id === 'new-talent') ?? {})).toBe(false);
+        store.addData('core');
+        const after = store.draft?.talents as { id: string; core: boolean }[];
+        expect(after.find((talent) => talent.id === 'new-talent-2')?.core).toBe(true);
         store.addData('path');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
     });

@@ -3,8 +3,8 @@ import { railPosition } from './designer-rail';
 import type { WorldDocument } from './world-library';
 
 const TALENTS = [
-    { id: 'bulwark', name: 'Bulwark', path: 'fighter', core: false, blocks: [] },
-    { id: 'mastery', name: 'Mastery', path: 'fighter', core: true, blocks: [{ type: 'text' }] }
+    { id: 'bulwark', name: 'Bulwark', core: false, blocks: [] },
+    { id: 'mastery', name: 'Mastery', core: true, blocks: [{ type: 'text' }] }
 ];
 
 describe('railPosition', () => {
@@ -12,7 +12,7 @@ describe('railPosition', () => {
         const document: WorldDocument = {
             id: 'w',
             name: 'W',
-            paths: [{ id: 'fighter', name: 'Fighter' }],
+            paths: [{ id: 'fighter', name: 'Fighter', coreTalent: 'mastery', talents: ['bulwark'] }],
             talents: TALENTS,
             steps: [{ id: 'a', blocks: [] }, { id: 'b', blocks: [{ type: 'talent-picker' }] }, { id: 'c' }]
         };

@@ -2,7 +2,7 @@ import type { WorldDocument } from './world-library';
 
 /**
  * Pure helpers for the World Designer's Paths & Talents: the draft's `paths` and `talents` as stored, which may be
- * unfinished (an item that isn't an object, a missing id, a talent whose path is gone). Like `designer-draft`,
+ * unfinished (an item that isn't an object, a missing id, a path whose core talent is gone). Like `designer-draft`,
  * each change returns a new document and leaves the one it was given alone.
  */
 
@@ -46,11 +46,6 @@ export function rawItemName(item: unknown): string {
     return name.trim() ? name : rawItemId(item);
 }
 
-/** The path a stored talent names, or '' when it names none. */
-export function rawTalentPath(item: unknown): string {
-    return text(record(item)?.path);
-}
-
 /** Whether a stored talent is marked core. */
 export function rawTalentCore(item: unknown): boolean {
     return record(item)?.core === true;
@@ -75,10 +70,12 @@ export function draftTags(document: WorldDocument): string[] {
     return [...new Set(tags)];
 }
 
-/** How many stored talents of the path `pathId` are marked core. */
-export function coreCount(document: WorldDocument, pathId: string): number {
-    return rawItems(document, 'talents').filter((talent) => rawTalentPath(talent) === pathId && rawTalentCore(talent))
-        .length;
+/** The ids of the draft's core talents (or, with `core` false, its other talents), each once, in order. */
+export function talentIdsByCore(document: WorldDocument, core: boolean): string[] {
+    const ids = rawItems(document, 'talents')
+        .filter((talent) => rawTalentCore(talent) === core)
+        .map(rawItemId);
+    return [...new Set(ids.filter(Boolean))];
 }
 
 /** `base`, else `base-2`, `base-3`… : the first one not in `taken`. */
@@ -93,36 +90,35 @@ function withItems(document: WorldDocument, key: CatalogKey, items: unknown[]): 
     return { ...document, [key]: items };
 }
 
-/** Adds a path named "New path" with a fresh id at the end. Returns the new document and the path's index. */
+/**
+ * Adds a path named "New path" with a fresh id at the end, based on the draft's first core talent when it has one.
+ * Returns the new document and the path's index.
+ */
 export function addPath(document: WorldDocument): { document: WorldDocument; index: number } {
     const paths = rawItems(document, 'paths');
+    const core = talentIdsByCore(document, true)[0];
     const path = {
         id: freshId(itemIds(document, 'paths'), 'new-path'),
         name: NEW_PATH_NAME,
-        description: NEW_PATH_DESCRIPTION
+        description: NEW_PATH_DESCRIPTION,
+        ...(core ? { coreTalent: core } : {})
     };
     return { document: withItems(document, 'paths', [...paths, path]), index: paths.length };
 }
 
 /**
- * Adds a talent named "New talent" to the path `pathId`, right after that path's last talent (or at the end). It
- * is the path's core talent when the path has none yet. Returns the new document and the talent's index.
+ * Adds a talent named "New talent" with a fresh id at the end: a core talent (which paths can then name as their
+ * `coreTalent`) or, with `core` false, a talent. Returns the new document and the talent's index.
  */
-export function addTalent(document: WorldDocument, pathId: string): { document: WorldDocument; index: number } {
+export function addTalent(document: WorldDocument, core: boolean): { document: WorldDocument; index: number } {
     const talents = rawItems(document, 'talents');
     const talent = {
         id: freshId(itemIds(document, 'talents'), 'new-talent'),
         name: NEW_TALENT_NAME,
-        path: pathId,
-        core: coreCount(document, pathId) === 0,
+        core,
         text: NEW_TALENT_TEXT
     };
-    const last = talents.map(rawTalentPath).lastIndexOf(pathId);
-    const index = last === -1 ? talents.length : last + 1;
-    return {
-        document: withItems(document, 'talents', [...talents.slice(0, index), talent, ...talents.slice(index)]),
-        index
-    };
+    return { document: withItems(document, 'talents', [...talents, talent]), index: talents.length };
 }
 
 /** Moves the path or talent at `index` by `delta` places. Returns the document unchanged when it can't move. */
@@ -135,7 +131,7 @@ export function moveItem(document: WorldDocument, key: CatalogKey, index: number
     return withItems(document, key, items);
 }
 
-/** Removes the path or talent at `index`. A path's talents stay (they show under "No path"). */
+/** Removes the path or talent at `index`. A path's talents stay; paths that name a removed talent show a problem. */
 export function removeItem(document: WorldDocument, key: CatalogKey, index: number): WorldDocument {
     const items = rawItems(document, key);
     if (index < 0 || index >= items.length) return document;
@@ -174,12 +170,6 @@ export function startTalentPage(document: WorldDocument, index: number): WorldDo
     const talent = record(rawItems(document, 'talents')[index]);
     if (!talent || Array.isArray(talent.blocks)) return document;
     return setItemField(document, 'talents', index, 'blocks', []);
-}
-
-/** How many stored talents name the path `pathId`. */
-export function talentsOfPath(document: WorldDocument, pathId: string): number {
-    if (!pathId) return 0;
-    return rawItems(document, 'talents').filter((talent) => rawTalentPath(talent) === pathId).length;
 }
 
 /** The kinds of talent prerequisite, each naming its target in the key of the same name. */

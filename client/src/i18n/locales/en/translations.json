@@ -22,9 +22,6 @@
         "no-data": "Roll to start",
         "roll": "Roll"
     },
-    "Reference": {
-        "guide": "Guide"
-    },
     "Inspector": {
         "title": "JSON inspector",
         "hint": "~ toggles · Esc closes · arrows move · Enter expands · C copies a path",
@@ -74,12 +71,6 @@
             "points": "No points left | 1 point left to spend | {count} points left to spend",
             "short-picks": "{count}",
             "short-points": "{count}"
-        },
-        "Text": {
-            "advice": "Advice",
-            "optional": "Optional",
-            "example": "Example",
-            "growth": "Growth"
         },
         "TextList": {
             "add": "Add",
@@ -336,10 +327,11 @@
             "other": "Other…",
             "other-value": "Other value",
             "other-placeholder": "Type a value",
-            "title": "Title",
             "body": "Text",
             "markup-hint": "**bold** for game terms, _italic_ for examples.",
-            "variant": "Variant",
+            "badge": "Badge",
+            "badge-hint": "The ribbon’s text, such as “Guide” or “Optional”. Leave it empty for no ribbon.",
+            "badge-color": "Badge colour",
             "id": "Block id",
             "id-hint": "Lowercase letters, digits and hyphens. Rarely needed.",
             "label": "Label",
@@ -386,12 +378,10 @@
             "growth": "Growth boxes",
             "growth-hint": "Boxes unlocked by levelling up."
         },
-        "Variant": {
-            "plain": "Plain",
-            "advice": "Advice",
-            "optional": "Optional",
-            "example": "Example",
-            "growth": "Growth"
+        "BadgeColor": {
+            "primary": "Primary (green)",
+            "secondary": "Secondary (bronze)",
+            "surface": "Surface (grey, the default)"
         },
         "Kind": {
             "boxes": "Boxes",
@@ -413,10 +403,15 @@
             "missing": "This path is no longer in the world.",
             "name": "Name",
             "id": "Id",
-            "id-hint": "Talents and prerequisites point at the path by this id.",
+            "id-hint": "Prerequisites and saved characters point at the path by this id.",
             "also": "Other names",
             "also-hint": "E.g. “Blademaster, Warrior, Sergeant”.",
             "description": "Description",
+            "core-talent": "Core talent",
+            "core-talent-hint": "The talent every character on this path is given. Pick one of the core talents; several paths may share one.",
+            "talents": "Talents",
+            "talents-hint": "Other talents tied to this path. A path-only talent picker offers only these.",
+            "add-talent": "Add talent",
             "tags": "Tags",
             "tags-hint": "What following this path gives (e.g. spellcaster). Tag prerequisites read them.",
             "add-tag": "Add tag",
@@ -424,7 +419,7 @@
             "down": "Move path down",
             "remove": "Remove path",
             "remove-title": "Remove this path?",
-            "remove-body": "“{name}” will be removed from the draft. | “{name}” will be removed from the draft. Its 1 talent stays, under “No path”. | “{name}” will be removed from the draft. Its {count} talents stay, under “No path”."
+            "remove-body": "“{name}” will be removed from the draft. Its talents stay."
         },
         "Talent": {
             "title": "Talent",
@@ -432,11 +427,8 @@
             "name": "Name",
             "id": "Id",
             "id-hint": "Prerequisites and saved characters point at the talent by this id.",
-            "path": "Path",
             "core": "Core talent",
-            "core-hint": "Every character on the path gets it. Each path needs exactly one.",
-            "core-none": "Path “{path}” has no core talent.",
-            "core-many": "Path “{path}” has {count} core talents; it needs exactly one.",
+            "core-hint": "Paths name a core talent as the talent they are based on; players are given it, never pick it.",
             "text": "Text",
             "growth": "Growth",
             "growth-hint": "What the talent gains as the character grows.",
@@ -490,28 +482,30 @@
         },
         "Data": {
             "filter": {
-                "all": "All",
                 "path": "Paths",
+                "core": "Core",
                 "talent": "Talents",
                 "table": "Tables"
             },
             "kind": {
                 "path": "Path",
+                "core": "Core",
                 "talent": "Talent",
                 "table": "Table"
             },
             "untitled": {
                 "path": "Untitled path",
+                "core": "Untitled core talent",
                 "talent": "Untitled talent",
                 "table": "Untitled table"
             },
             "search": "Search",
             "search-placeholder": "Name",
-            "empty": "This world has no paths, talents or tables yet.",
+            "empty": "No items of this kind yet.",
             "no-match": "Nothing matches.",
             "crucible": "crucible",
             "add": "Add data",
-            "hint": "Select a path, talent or table in the list to see it here.",
+            "hint": "Select a path, core talent, talent or table in the list to see it here.",
             "open-page": "Open its page",
             "broken": {
                 "talent": "This talent has problems, so players won’t see it. Fix it in the form.",

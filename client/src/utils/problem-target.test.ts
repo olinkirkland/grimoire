@@ -10,6 +10,8 @@ describe('problemTarget', () => {
         expect(problemTarget('talents[3].prerequisites[0].x')).toEqual({ kind: 'talent', index: 3 });
         expect(problemTarget('talents[3].blocks[2]')).toEqual({ kind: 'talent-page', index: 3, block: 2 });
         expect(problemTarget('paths[1].id')).toEqual({ kind: 'path', index: 1 });
+        expect(problemTarget('paths[0].coreTalent')).toEqual({ kind: 'path', index: 0 });
+        expect(problemTarget('paths[0].talents[2]')).toEqual({ kind: 'path', index: 0 });
         expect(problemTarget('tables.heritage-folk.entries[0]')).toEqual({ kind: 'table', id: 'heritage-folk' });
         expect(problemTarget('tables["a b"].label')).toEqual({ kind: 'table', id: 'a b' });
     });

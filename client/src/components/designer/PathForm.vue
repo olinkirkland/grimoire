@@ -49,6 +49,24 @@
                 :value="fields.description"
                 @update="set('description', $event)"
             />
+            <RefInput
+                :label="t('Designer.Path.core-talent')"
+                name="coreTalent"
+                :hint="t('Designer.Path.core-talent-hint')"
+                :options="coreTalents"
+                :value="fields.coreTalent"
+                @update="set('coreTalent', $event ?? '')"
+            />
+            <StringListInput
+                :label="t('Designer.Path.talents')"
+                name="talents"
+                optional
+                :options="otherTalents"
+                :hint="t('Designer.Path.talents-hint')"
+                :add-label="t('Designer.Path.add-talent')"
+                :value="fields.talents"
+                @update="set('talents', $event.length ? $event : undefined)"
+            />
             <StringListInput
                 :label="t('Designer.Path.tags')"
                 name="tags"
@@ -67,17 +85,19 @@
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
-import { draftTags, itemRecord, rawItemId, rawItemName, rawItems, talentsOfPath } from '@/utils/designer-catalog';
+import { draftTags, itemRecord, rawItemName, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import ItemActions from './ItemActions.vue';
+import RefInput from '@/components/ui/RefInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
-// The drawer form of a path (by its place in the draft's `paths`): every field the path schema allows, its
-// actions (move, remove after a confirm that counts the talents left without it) and its problems.
+// The drawer form of a path (by its place in the draft's `paths`): every field the path schema allows (its core
+// talent picked from the core talents, its other talents from the rest), its actions (move, remove after a
+// confirm) and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -90,11 +110,12 @@ const fields = computed(() => itemRecord(raw.value));
 const tags = computed(() => (designer.draft ? draftTags(designer.draft) : []));
 const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).paths.get(props.index) ?? []) : []));
 
-const removeBody = computed(() => {
-    const talents = designer.draft ? talentsOfPath(designer.draft, rawItemId(raw.value)) : 0;
-    const name = rawItemName(raw.value) || t('Designer.Catalog.untitled-path');
-    return t('Designer.Path.remove-body', { name, count: talents }, talents);
-});
+const coreTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, true) : []));
+const otherTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, false) : []));
+
+const removeBody = computed(() =>
+    t('Designer.Path.remove-body', { name: rawItemName(raw.value) || t('Designer.Catalog.untitled-path') })
+);
 
 function set(field: string, value: unknown) {
     designer.setPathField(props.index, field, value);

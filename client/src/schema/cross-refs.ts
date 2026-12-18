@@ -78,17 +78,40 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         check(path, refs.binds, (ref) => binds.has(ref), 'an existing bind');
     }
 
-    const pathIds = new Set(world.paths.map((path) => path.id));
-    world.talents.forEach((talent, i) => {
-        if (!pathIds.has(talent.path)) fail(['talents', i, 'path'], `"${talent.path}" is not an existing path`);
-    });
-    world.paths.forEach((path, i) => {
-        const cores = world.talents.filter((talent) => talent.path === path.id && talent.core).length;
-        if (cores !== 1) fail(['paths', i], `Path "${path.id}" has ${cores} core talents; it needs exactly 1`);
-    });
-
+    errors.push(...checkPathTalents(world));
     errors.push(...checkPrerequisites(world));
     errors.push(...checkPayloads(world));
+    return errors;
+}
+
+/**
+ * A path's `coreTalent` must name an existing talent marked core, and its `talents` existing talents that are not
+ * core (a core talent is given through `coreTalent`, never picked).
+ */
+function checkPathTalents(world: World): CrossRefIssue[] {
+    const errors: CrossRefIssue[] = [];
+    // The first talent of each id: a duplicate id is its own problem.
+    const talents = new Map([...world.talents].reverse().map((talent) => [talent.id, talent]));
+    world.paths.forEach((path, i) => {
+        const core = talents.get(path.coreTalent);
+        if (!core)
+            errors.push({
+                path: ['paths', i, 'coreTalent'],
+                message: `"${path.coreTalent}" is not an existing talent`
+            });
+        else if (!core.core)
+            errors.push({ path: ['paths', i, 'coreTalent'], message: `"${path.coreTalent}" is not a core talent` });
+        path.talents?.forEach((id, t) => {
+            const talent = talents.get(id);
+            if (!talent)
+                errors.push({ path: ['paths', i, 'talents', t], message: `"${id}" is not an existing talent` });
+            else if (talent.core)
+                errors.push({
+                    path: ['paths', i, 'talents', t],
+                    message: `"${id}" is a core talent; name it as a path's core talent instead`
+                });
+        });
+    });
     return errors;
 }
 

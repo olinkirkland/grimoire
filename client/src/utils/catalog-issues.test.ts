@@ -11,17 +11,17 @@ describe('catalog issues', () => {
             id: 'w',
             name: 'W',
             paths: [
-                { id: 'fighter', name: 'Fighter', description: 'Fights.' },
-                { id: 'Bad Id', name: 'Bad', description: 'x' },
-                { id: 'wizard', name: 'Wizard', description: 'Casts.' }
+                { id: 'fighter', name: 'Fighter', description: 'Fights.', coreTalent: 'mastery' },
+                { id: 'Bad Id', name: 'Bad', description: 'x', coreTalent: 'mastery' },
+                { id: 'wizard', name: 'Wizard', description: 'Casts.', coreTalent: 'ghost', talents: ['lost', 'nope'] },
+                { id: 'rogue', name: 'Rogue', description: 'Sneaks.' }
             ],
             talents: [
                 'junk',
-                { id: 'mastery', name: 'Mastery', path: 'fighter', core: true, text: 'T', blocks: [{ type: 'nope' }] },
+                { id: 'mastery', name: 'Mastery', core: true, text: 'T', blocks: [{ type: 'nope' }] },
                 {
                     id: 'lost',
                     name: 'Lost',
-                    path: 'rogue',
                     core: true,
                     text: 'T',
                     prerequisites: [
@@ -29,22 +29,29 @@ describe('catalog issues', () => {
                         { kind: 'tag', tag: 'arcane' }
                     ]
                 },
-                { id: 'mastery', name: 'Again', path: 'fighter', core: false, text: 'T' }
+                { id: 'mastery', name: 'Again', core: false, text: 'T' },
+                { id: 'stray', name: 'Stray', path: 'fighter', core: false, text: 'T' }
             ]
         };
         const issues = catalogIssues(document);
         expect(issues.paths.get(0)).toBeUndefined();
         expect(messages(issues.paths.get(1))[0]).toMatch(/^id: /);
-        expect(messages(issues.paths.get(2))).toEqual([': Path "wizard" has 0 core talents; it needs exactly 1']);
+        expect(messages(issues.paths.get(2))).toEqual([
+            'coreTalent: "ghost" is not an existing talent',
+            'talents[0]: "lost" is a core talent; name it as a path\'s core talent instead',
+            'talents[1]: "nope" is not an existing talent'
+        ]);
+        expect(messages(issues.paths.get(3))[0]).toMatch(/^coreTalent: /);
         expect(issues.talents.get(0)?.length).toBeGreaterThan(0);
         // A page's blocks are checked by their own forms.
         expect(issues.talents.get(1)).toBeUndefined();
         expect(messages(issues.talents.get(2))).toEqual([
-            'path: "rogue" is not an existing path',
             'prerequisites[0].talent: "gone" is not an existing talent',
             'prerequisites[1].tag: No path or talent gives the tag "arcane"'
         ]);
         expect(messages(issues.talents.get(3))).toEqual(['id: Duplicate talent id "mastery"']);
+        // Talents no longer name a path.
+        expect(messages(issues.talents.get(4))[0]).toMatch(/path/);
     });
 
     it('never throws, whatever the draft holds', () => {

@@ -8,7 +8,7 @@ import {
     startTalentPage as startDraftTalentPage,
     type CatalogKey
 } from '@/utils/designer-catalog';
-import { addTable as addDraftTable, pathForNewTalent, type DataKind } from '@/utils/designer-data';
+import { addTable as addDraftTable, type DataKind } from '@/utils/designer-data';
 import type { WorldDocument } from '@/utils/world-library';
 import type { Ref, ShallowRef } from 'vue';
 import type { DesignerSelection, DesignerView } from './designer-store';
@@ -85,13 +85,11 @@ export function catalogActions(context: CatalogContext) {
         selectPath(added.index);
     }
 
-    /** Adds a "New talent" to the path `pathId` (after its last talent) and selects it. */
-    function addTalent(pathId: string) {
+    /** Adds a "New talent" (a core talent when `core`) at the end of the world's talents and selects it. */
+    function addTalent(core: boolean) {
         if (!draft.value) return;
-        const added = addDraftTalent(draft.value, pathId);
+        const added = addDraftTalent(draft.value, core);
         update(added.document);
-        // Talents after the new one moved down a place.
-        if (talentIndex.value >= added.index) talentIndex.value++;
         selectTalent(added.index);
     }
 
@@ -108,19 +106,13 @@ export function catalogActions(context: CatalogContext) {
         selectTable(added.id);
     }
 
-    /**
-     * Add Data in the Data panel: a path, a table, or a talent (on the selected path, the selected talent's path,
-     * else the first path), shown and selected.
-     */
+    /** Add Data in the Data panel: a path, a core talent, a talent or a table, shown and selected. */
     function addData(kind: DataKind) {
         if (!draft.value) return;
         if (kind === 'path') return addPath();
         if (kind === 'table') return addTable();
-        const current = selection.value;
-        const selected = current?.kind === 'path' || current?.kind === 'talent' ? current : null;
-        const pathId = pathForNewTalent(draft.value, selected);
         context.selectCatalog();
-        addTalent(pathId);
+        addTalent(kind === 'core');
     }
 
     /** Sets one field of a path or talent (`undefined` removes it). */
