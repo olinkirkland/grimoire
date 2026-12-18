@@ -13,7 +13,7 @@ Things for the user to check by hand: guesses workers made, open questions, and 
 - Test 1 (home): h2 titles should be one solid color, no gradient. Remove the monogram from character cards: the logo font is for the logo only.
 - Tests 2, 4, 5, 6, 8, 9 passed (Fighter flow, locked talents, path switch, resume, export/load/share, bold fonts).
 - Test 3 (Wizard): "more or less fine"; the user will list the Wizard issues in a later pass.
-- Test 7 (step row on a phone): skipped; check later on a real phone.
+- Test 7 (step row on a phone): skipped; the user checks phone layouts on their own devices.
 - Test 10 (home with characters): no delete button on the cards; the card row's container must leave room so card shadows aren't cut off left and right.
 - Decided: colour tokens are named `-light` / base / `-dark`: every `-alt` becomes `-dark`, and secondary's two values swap (`--secondary` #7d643f, `--secondary-dark` #5e4b2e). h2 uses `--secondary-dark`.
 - Decided: delete moves to a Settings button in the editor footer that opens a modal; Delete there opens a second confirmation modal.
