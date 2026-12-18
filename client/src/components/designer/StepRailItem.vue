@@ -11,6 +11,7 @@
             class="rail-item__input grow px-1.5 py-1.5"
             :aria-label="t('Designer.Rail.rename-label')"
             data-rename-input
+            v-bind="NO_AUTOFILL"
             @keydown.enter.prevent="commit"
             @keydown.esc.stop.prevent="cancel"
             @blur="commit"
@@ -70,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import Button from '@/components/ui/Button.vue';
 import { nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';

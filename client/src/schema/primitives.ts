@@ -32,8 +32,6 @@ export const payloadValueSchema = z.union([z.string(), z.array(z.string()), z.nu
 /** Game text. Plain English; `**bold**` and `_italic_` are the only markup and are never rendered as HTML. */
 export const gameTextSchema = z.string().min(1);
 
-export const pageSchema = z.int().positive();
-
 export type Id = z.infer<typeof idSchema>;
 export type BindPath = z.infer<typeof bindPathSchema>;
 export type PayloadValue = z.infer<typeof payloadValueSchema>;

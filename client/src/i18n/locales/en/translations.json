@@ -355,7 +355,6 @@
             "body": "Text",
             "markup-hint": "**bold** for game terms, _italic_ for examples.",
             "variant": "Variant",
-            "page": "Page",
             "id": "Block id",
             "id-hint": "Lowercase letters, digits and hyphens. Rarely needed.",
             "label": "Label",

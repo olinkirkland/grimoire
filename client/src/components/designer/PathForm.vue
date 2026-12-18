@@ -49,14 +49,6 @@
                 :value="fields.description"
                 @update="set('description', $event)"
             />
-            <NumberInput
-                :label="t('Designer.Field.page')"
-                name="page"
-                optional
-                :min="1"
-                :value="fields.page"
-                @update="set('page', $event)"
-            />
             <StringListInput
                 :label="t('Designer.Path.tags')"
                 name="tags"
@@ -81,7 +73,6 @@ import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import ItemActions from './ItemActions.vue';
-import NumberInput from './fields/NumberInput.vue';
 import StringListInput from './fields/StringListInput.vue';
 import TextInput from './fields/TextInput.vue';
 

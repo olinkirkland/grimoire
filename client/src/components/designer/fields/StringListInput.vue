@@ -22,6 +22,7 @@
                 class="string-list__input px-2.5 py-2"
                 :value="textValue(item)"
                 :aria-label="`${label} ${index + 1}`"
+                v-bind="NO_AUTOFILL"
                 @input="set(($event.target as HTMLInputElement).value)"
             />
         </template>
@@ -29,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { stringsValue, textValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import ListEditor from './ListEditor.vue';

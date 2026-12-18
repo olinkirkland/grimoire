@@ -19,12 +19,14 @@
             :aria-label="t('Designer.Field.other-value')"
             :placeholder="t('Designer.Field.other-placeholder')"
             :data-field-other="name"
+            v-bind="NO_AUTOFILL"
             @input="onType"
         />
     </div>
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { textValue } from '@/utils/block-fields';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';

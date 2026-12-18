@@ -23,14 +23,6 @@
             :value="fields.variant"
             @update="set('variant', $event)"
         />
-        <NumberInput
-            :label="t('Designer.Field.page')"
-            name="page"
-            optional
-            :min="1"
-            :value="fields.page"
-            @update="set('page', $event)"
-        />
         <TextInput
             :label="t('Designer.Field.id')"
             name="id"
@@ -43,14 +35,13 @@
 </template>
 
 <script setup lang="ts">
-import NumberInput from '@/components/designer/fields/NumberInput.vue';
 import SelectInput from '@/components/designer/fields/SelectInput.vue';
 import TextInput from '@/components/designer/fields/TextInput.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
 
-// The designer form of a `text` block: instructions, with an optional title, badge variant and page.
+// The designer form of a `text` block: instructions, with an optional title, and badge variant.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
