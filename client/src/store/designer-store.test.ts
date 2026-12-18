@@ -62,8 +62,9 @@ describe('designer store', () => {
     it('adds, renames, reorders and removes steps, keeping the shown step in view', () => {
         const store = useDesignerStore();
         store.open('broken');
-        store.addStep();
+        store.addStep('New step');
         expect(labels(store)).toEqual(['A', 'B', 'C', 'New step']);
+        expect((store.steps[3] as { id: string }).id).toMatch(/^new-step-[a-z0-9]{4}$/);
         expect(store.stepIndex).toBe(3);
         store.renameStep(3, 'D');
         store.moveStep(3, -1);

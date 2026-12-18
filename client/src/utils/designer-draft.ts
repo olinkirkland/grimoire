@@ -1,3 +1,4 @@
+import { newId } from './slug-id';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -6,9 +7,6 @@ import type { WorldDocument } from './world-library';
  * changed in place. Parts the designer doesn't understand (a `steps` that isn't a list, a step that isn't an
  * object) are kept as they are wherever the change doesn't touch them.
  */
-
-/** The label of a step the designer adds. World content, not app text (like `UNTITLED_WORLD`). */
-export const NEW_STEP_LABEL = 'New step';
 
 /** The world fields World Settings edits. */
 export type WorldSettingKey = 'name' | 'description';
@@ -57,18 +55,11 @@ function withSteps(document: WorldDocument, steps: unknown[]): WorldDocument {
     return { ...document, steps };
 }
 
-/** An id `step-N` that no step of the document has. */
-export function freshStepId(document: WorldDocument): string {
-    const taken = new Set(rawSteps(document).map(rawStepId));
-    let n = rawSteps(document).length + 1;
-    while (taken.has(`step-${n}`)) n++;
-    return `step-${n}`;
-}
-
-/** Adds a step named "New step" with no blocks at the end. Returns the new document and the step's index. */
-export function addStep(document: WorldDocument): { document: WorldDocument; index: number } {
+/** Adds a step named `name` (its id: the name's slug and a random suffix) with no blocks at the end. Returns the new document and the step's index. */
+export function addStep(document: WorldDocument, name: string): { document: WorldDocument; index: number } {
     const steps = rawSteps(document);
-    const step = { id: freshStepId(document), label: NEW_STEP_LABEL, blocks: [] };
+    const ids = steps.map(rawStepId).filter((id): id is string => id !== null);
+    const step = { id: newId(name, ids), label: name.trim(), blocks: [] };
     return { document: withSteps(document, [...steps, step]), index: steps.length };
 }
 

@@ -5,14 +5,10 @@
             <div class="flex items-center gap-1.5">
                 <ItemActions
                     name="talent"
-                    :first="index === 0"
-                    :last="index === count - 1"
-                    :up-label="t('Designer.Talent.up')"
-                    :down-label="t('Designer.Talent.down')"
+                    :movable="false"
                     :remove-label="t('Designer.Talent.remove')"
                     :remove-title="t('Designer.Talent.remove-title')"
                     :remove-body="t('Designer.Talent.remove-body', { name: shownName })"
-                    @move="(delta) => designer.moveTalent(index, delta)"
                     @remove="designer.removeTalent(index)"
                 />
                 <CloseButton @click="designer.clearSelection()" />
@@ -26,13 +22,7 @@
                 :value="fields.name"
                 @update="set('name', $event)"
             />
-            <TextInput
-                :label="t('Designer.Talent.id')"
-                name="id"
-                :hint="t('Designer.Talent.id-hint')"
-                :value="fields.id"
-                @update="set('id', $event)"
-            />
+            <p class="talent-form__note" data-item-id>{{ t('Designer.Data.id', { id: fields.id }) }}</p>
             <CheckboxInput
                 :label="t('Designer.Talent.core')"
                 name="core"
@@ -99,7 +89,6 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const talents = computed(() => (designer.draft ? rawItems(designer.draft, 'talents') : []));
-const count = computed(() => talents.value.length);
 const raw = computed(() => talents.value[props.index]);
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));

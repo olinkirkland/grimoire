@@ -51,7 +51,8 @@ describe('designer store: paths & talents', () => {
         store.selectCatalog();
         expect(store.view).toBe('catalog');
         expect(store.blockOwner).toBeNull();
-        expect(store.selection).toBeNull();
+        // Data mode always has a selection: the first path by name.
+        expect(store.selection).toEqual({ kind: 'path', index: 0 });
         store.selectTalentPage(2);
         expect(store.blockOwner).toEqual({ kind: 'talent', index: 2 });
         store.selectStep(0);
@@ -91,23 +92,26 @@ describe('designer store: paths & talents', () => {
     it('adds paths and talents and selects them, keeping the shown page on its talent', () => {
         const store = useDesignerStore();
         store.open('catalog');
-        store.addPath();
-        expect(ids(store.draft, 'paths')).toEqual(['fighter', 'wizard', 'new-path']);
+        store.addPath('Rogue');
+        expect(ids(store.draft, 'paths').slice(0, 2)).toEqual(['fighter', 'wizard']);
+        expect(ids(store.draft, 'paths')[2]).toMatch(/^rogue-[a-z0-9]{4}$/);
         expect(store.view).toBe('catalog');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
         store.selectTalentPage(2);
-        store.addTalent(false);
-        expect(ids(store.draft, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', 'new-talent']);
+        store.addTalent(false, 'Dodge');
+        expect(ids(store.draft, 'talents')[3]).toMatch(/^dodge-[a-z0-9]{4}$/);
         expect(store.selection).toEqual({ kind: 'talent', index: 3 });
-        store.addTalent(true);
-        expect(ids(store.draft, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', 'new-talent', 'new-talent-2']);
+        expect(store.dataFilter).toBe('talent');
+        store.addTalent(true, 'Grit');
         expect((store.draft?.talents as { core: boolean }[])[4].core).toBe(true);
+        expect(store.dataFilter).toBe('core');
         expect(store.talentIndex).toBe(2);
     });
 
     it('moves and removes paths and talents, keeping selection and the shown page on their item', () => {
         const store = useDesignerStore();
         store.open('catalog');
+        store.selectCatalog();
         store.selectPath(0);
         store.movePath(0, 1);
         expect(ids(store.draft, 'paths')).toEqual(['wizard', 'fighter']);
@@ -115,7 +119,8 @@ describe('designer store: paths & talents', () => {
         store.removePath(1);
         expect(ids(store.draft, 'paths')).toEqual(['wizard']);
         expect(ids(store.draft, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark']);
-        expect(store.selection).toBeNull();
+        // Something stays selected: the path that is left.
+        expect(store.selection).toEqual({ kind: 'path', index: 0 });
 
         store.selectTalentPage(2);
         store.selectTalent(2);
@@ -128,27 +133,59 @@ describe('designer store: paths & talents', () => {
         store.removeTalent(0);
         expect(store.talentIndex).toBe(-1);
         expect(store.view).toBe('catalog');
-        expect(store.selection).toBeNull();
     });
 
     it('adds data from the Data panel: a talent gets the chosen kind, a table gets a fresh id', () => {
         const store = useDesignerStore();
         store.open('catalog');
-        store.addData('table');
+        store.addData('table', 'Loot');
         expect(store.panel).toBe('data');
-        expect(store.selection).toEqual({ kind: 'table', id: 'new-table' });
-        store.addData('table');
-        expect(store.selection).toEqual({ kind: 'table', id: 'new-table-2' });
+        expect(store.dataFilter).toBe('table');
+        const table = store.selection as { kind: string; id: string };
+        expect(table.kind).toBe('table');
+        expect(table.id).toMatch(/^loot-[a-z0-9]{4}$/);
         store.selectPath(1);
-        store.addData('talent');
-        const talents = store.draft?.talents as { id: string; core: boolean; path?: string }[];
-        expect(talents.find((talent) => talent.id === 'new-talent')).toMatchObject({ core: false });
-        expect('path' in (talents.find((talent) => talent.id === 'new-talent') ?? {})).toBe(false);
-        store.addData('core');
-        const after = store.draft?.talents as { id: string; core: boolean }[];
-        expect(after.find((talent) => talent.id === 'new-talent-2')?.core).toBe(true);
-        store.addData('path');
+        store.addData('talent', 'Dodge');
+        const talents = store.draft?.talents as { id: string; core: boolean; name: string }[];
+        expect(talents[3]).toMatchObject({ name: 'Dodge', core: false });
+        expect('path' in talents[3]).toBe(false);
+        store.addData('core', 'Grit');
+        expect((store.draft?.talents as { core: boolean }[])[4].core).toBe(true);
+        store.addData('path', 'Rogue');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
+        expect(store.dataFilter).toBe('path');
+    });
+
+    it('always selects something in Data mode: on entering, on a category switch, after a delete', () => {
+        const store = useDesignerStore();
+        store.open('catalog');
+        store.setPanel('data');
+        // Paths are listed by name: Fighter, Wizard.
+        expect(store.selection).toEqual({ kind: 'path', index: 0 });
+        store.setDataFilter('core');
+        expect(store.selection).toEqual({ kind: 'talent', index: 0 });
+        store.setDataFilter('table');
+        expect(store.selection).toBeNull();
+        store.setDataFilter('path');
+        store.selectPath(1);
+        store.removePath(1);
+        expect(store.selection).toEqual({ kind: 'path', index: 0 });
+        store.removePath(0);
+        expect(store.selection).toBeNull();
+    });
+
+    it('keeps listing a talent whose core flag changes, and renames a table without changing its id', () => {
+        const store = useDesignerStore();
+        store.open('catalog');
+        store.setPanel('data');
+        store.setDataFilter('core');
+        store.setTalentField(0, 'core', false);
+        expect(store.dataFilter).toBe('talent');
+        expect(store.selection).toEqual({ kind: 'talent', index: 0 });
+        store.addData('table', 'Loot');
+        const id = (store.selection as { id: string }).id;
+        store.renameTable(id, 'Spoils');
+        expect((store.draft?.tables as Record<string, { label: string }>)[id].label).toBe('Spoils');
     });
 
     it('sets and removes path and talent fields', () => {

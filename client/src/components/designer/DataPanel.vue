@@ -5,10 +5,10 @@
                 <Button
                     v-for="option in DATA_KINDS"
                     :key="option"
-                    :pressed="filter === option"
-                    :aria-pressed="filter === option"
+                    :pressed="designer.dataFilter === option"
+                    :aria-pressed="designer.dataFilter === option"
                     :data-filter="option"
-                    @click="filter = option"
+                    @click="designer.setDataFilter(option)"
                 >
                     {{ t(`Designer.Data.filter.${option}`) }}
                 </Button>
@@ -22,15 +22,22 @@
             />
         </div>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
-            <p v-if="!shown.length" class="data-panel__empty px-3" data-data-empty>
-                {{ t(query.trim() ? 'Designer.Data.no-match' : 'Designer.Data.empty') }}
+            <div v-if="!listed.length" class="flex flex-col gap-3 px-3" data-data-empty>
+                <p class="data-panel__empty">{{ t('Designer.Data.empty-cta') }}</p>
+                <Button primary full-width data-action="add-first" @click="showNew = true">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>{{ t('Designer.Data.new') }}</span>
+                </Button>
+            </div>
+            <p v-else-if="!shown.length" class="data-panel__empty px-3" data-data-no-match>
+                {{ t('Designer.Data.no-match') }}
             </p>
             <ul class="flex flex-col gap-1.5">
                 <RailListItem
                     v-for="item in shown"
                     :key="item.key"
                     :label="item.name || t(`Designer.Data.untitled.${item.kind}`)"
-                    :current="isCurrent(item)"
+                    :current="isSelectedData(item, designer.selection)"
                     aria-current="true"
                     select-action="select-data"
                     :data-data-item="item.key"
@@ -52,18 +59,26 @@
                     <template v-if="item.kind === 'table' && item.crucible" #end>
                         <Badge data-crucible-tag>{{ t('Designer.Data.crucible') }}</Badge>
                     </template>
+                    <template v-else-if="(item.kind === 'core' || item.kind === 'talent') && item.page" #end>
+                        <i class="fas fa-file-alt" :title="t('Designer.Data.has-page')" data-talent-page-icon></i>
+                    </template>
                 </RailListItem>
             </ul>
         </div>
-        <div class="data-panel__foot flex flex-col gap-2 p-3" data-add-data>
-            <p class="data-panel__add-title">{{ t('Designer.Data.add') }}</p>
-            <ButtonBar full-width>
-                <Button v-for="kind in DATA_KINDS" :key="kind" :data-action="`add-${kind}`" @click="add(kind)">
-                    <i class="fas fa-plus"></i>
-                    <span>{{ t(`Designer.Data.kind.${kind}`) }}</span>
-                </Button>
-            </ButtonBar>
+        <div class="data-panel__foot p-3">
+            <Button primary full-width data-action="new-data" @click="showNew = true">
+                <i class="fas fa-plus-circle"></i>
+                <span>{{ t('Designer.Data.new') }}</span>
+            </Button>
         </div>
+        <NewItemModal
+            :open="showNew"
+            :title="t('Designer.Data.new-title')"
+            :kinds="NEW_KINDS"
+            :initial-kind="initialKind"
+            @close="showNew = false"
+            @create="create"
+        />
     </div>
 </template>
 
@@ -74,31 +89,36 @@ import ButtonBar from '@/components/ui/ButtonBar.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { DATA_KINDS, dataItems, filterDataItems, type DataItem, type DataKind } from '@/utils/designer-data';
+import {
+    DATA_KINDS,
+    dataItems,
+    filterDataItems,
+    isSelectedData,
+    sortedDataItems,
+    type DataItem,
+    type DataKind
+} from '@/utils/designer-data';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import NewItemModal from './NewItemModal.vue';
 import RailListItem from './RailListItem.vue';
 
-// Data mode of the left panel: category chips (paths, core talents, talents, tables; one at a time) and a search
-// box above a scrolling list of that category (a table a crucible rolls on is tagged), then Add data pinned at the
-// bottom; adding an item shows its category. Picking an item shows it on the canvas and its form in the drawer.
+// Data mode of the left panel: the category chips (paths, core talents, talents, tables; one at a time) and a
+// search box above a scrolling list of that category sorted by name (a table a crucible rolls on is tagged, a talent with a page shows a page icon). An empty
+// category shows an add button where the list would be. New Data (a dialog: pick path, talent or table, type a name)
+// is pinned at the bottom. Something in the list is always selected; its form fills the
+// wide properties panel.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const filter = ref<DataKind>('path');
+const NEW_KINDS: DataKind[] = ['path', 'talent', 'table'];
 const query = ref('');
+const showNew = ref(false);
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
-const shown = computed(() => filterDataItems(items.value, filter.value, query.value));
-
-function isCurrent(item: DataItem): boolean {
-    const selection = designer.selection;
-    if (!selection) return false;
-    if (selection.kind === 'table') return item.kind === 'table' && selection.id === item.id;
-    if (selection.kind === 'path') return item.kind === 'path' && selection.index === item.index;
-    if (selection.kind === 'talent')
-        return (item.kind === 'core' || item.kind === 'talent') && selection.index === item.index;
-    return false;
-}
+const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
+const shown = computed(() => filterDataItems(items.value, designer.dataFilter, query.value));
+/** The dialog starts on the listed category (a core talent is made as a talent). */
+const initialKind = computed((): DataKind => (designer.dataFilter === 'core' ? 'talent' : designer.dataFilter));
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
@@ -106,23 +126,16 @@ function select(item: DataItem) {
     else designer.selectTalent(item.index);
 }
 
-function add(kind: DataKind) {
-    filter.value = kind;
-    designer.addData(kind);
+function create(kind: DataKind, name: string) {
+    showNew.value = false;
+    query.value = '';
+    designer.addData(kind, name);
 }
 </script>
 
 <style scoped lang="scss">
 .data-panel__foot {
     border-top: 1px solid var(--surface-border);
-}
-
-.data-panel__add-title {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
 }
 
 .data-panel__empty {

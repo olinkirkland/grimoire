@@ -19,6 +19,7 @@ import {
     type BlockOwner,
     type WorldSettingKey
 } from '@/utils/designer-draft';
+import type { DataKind } from '@/utils/designer-data';
 import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world-library';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
@@ -70,6 +71,8 @@ export const useDesignerStore = defineStore('designer', () => {
     /** The talent whose page the canvas shows (in the `talent` view): its place in the draft's `talents`. */
     const talentIndex = ref(-1);
     const selection = ref<DesignerSelection>(null);
+    /** The Data category the left panel lists. */
+    const dataFilter = ref<DataKind>('path');
     const testFields = ref<Record<string, FieldValue>>({});
 
     const dirty = computed(() => draft.value !== null && documentText(draft.value) !== savedText.value);
@@ -109,6 +112,7 @@ export const useDesignerStore = defineStore('designer', () => {
         view.value = 'step';
         talentIndex.value = -1;
         selection.value = null;
+        dataFilter.value = 'path';
         testFields.value = {};
     }
 
@@ -129,7 +133,7 @@ export const useDesignerStore = defineStore('designer', () => {
 
     /**
      * Switches the left panel. Steps shows the step it showed last (with its properties); Data shows the selected
-     * path, talent or table, or nothing until one is picked.
+     * path, talent or table (the first of the category when none is), or nothing when the category is empty.
      */
     function setPanel(next: DesignerPanel) {
         if (next === panel.value) return;
@@ -138,6 +142,7 @@ export const useDesignerStore = defineStore('designer', () => {
             panel.value = 'steps';
             view.value = 'step';
             selection.value = null;
+            if (stepIndex.value === -1 && steps.value.length) stepIndex.value = 0;
         }
     }
 
@@ -155,6 +160,7 @@ export const useDesignerStore = defineStore('designer', () => {
         view.value = 'catalog';
         panel.value = 'data';
         if (selection.value?.kind === 'block') selection.value = null;
+        catalog.ensureDataSelection();
     }
 
     /** Shows the page of the talent at `index` (a row of the Steps list). */
@@ -177,10 +183,10 @@ export const useDesignerStore = defineStore('designer', () => {
         draft.value = next;
     }
 
-    /** Adds a "New step" at the end and shows it. */
-    function addStep() {
+    /** Adds a step called `name` at the end and shows it. */
+    function addStep(name: string) {
         if (!draft.value) return;
-        const added = addDraftStep(draft.value);
+        const added = addDraftStep(draft.value, name);
         update(added.document);
         selectStep(added.index);
     }
@@ -257,7 +263,16 @@ export const useDesignerStore = defineStore('designer', () => {
         else if (selected !== null && selected > blockIndex) selectBlock(selected - 1);
     }
 
-    const catalog = catalogActions({ draft, update, view, talentIndex, selection, selectCatalog, selectTalentPage });
+    const catalog = catalogActions({
+        draft,
+        update,
+        view,
+        dataFilter,
+        talentIndex,
+        selection,
+        selectCatalog,
+        selectTalentPage
+    });
 
     function setSetting(key: WorldSettingKey, value: string) {
         if (draft.value) update(setWorldSetting(draft.value, key, value));
@@ -284,6 +299,7 @@ export const useDesignerStore = defineStore('designer', () => {
         talentIndex,
         blockOwner,
         selection,
+        dataFilter,
         testFields,
         open,
         close,

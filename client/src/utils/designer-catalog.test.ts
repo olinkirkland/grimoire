@@ -3,11 +3,8 @@ import {
     addPath,
     addTalent,
     draftTags,
-    freshId,
     itemIds,
     moveItem,
-    NEW_PATH_NAME,
-    NEW_TALENT_NAME,
     rawItemName,
     removeItem,
     ruleKind,
@@ -48,35 +45,28 @@ describe('designer catalog helpers', () => {
         expect(talentIdsByCore(doc([], 'none'), true)).toEqual([]);
     });
 
-    it('makes fresh ids', () => {
-        expect(freshId([], 'new-path')).toBe('new-path');
-        expect(freshId(['new-path', 'new-path-2'], 'new-path')).toBe('new-path-3');
-    });
-
-    it('adds a path with a fresh id at the end, leaving the original alone', () => {
-        const once = addPath(ORIGINAL);
+    it('adds a path named as typed, with a slug id, at the end, leaving the original alone', () => {
+        const once = addPath(ORIGINAL, 'Rogue');
         expect(once.index).toBe(2);
-        expect((once.document.paths as unknown[])[2]).toMatchObject({
-            id: 'new-path',
-            name: NEW_PATH_NAME,
-            coreTalent: 'mastery'
-        });
-        expect(ids(addPath(once.document).document, 'paths')).toEqual(['fighter', 'wizard', 'new-path', 'new-path-2']);
+        expect((once.document.paths as unknown[])[2]).toMatchObject({ name: 'Rogue', coreTalent: 'mastery' });
+        expect(ids(once.document, 'paths')[2]).toMatch(/^rogue-[a-z0-9]{4}$/);
         expect(ids(ORIGINAL, 'paths')).toEqual(['fighter', 'wizard']);
-        const bare = addPath(doc('none', []));
+        const bare = addPath(doc('none', []), 'Rogue');
         expect(bare.index).toBe(0);
         expect((bare.document.paths as object[])[0]).not.toHaveProperty('coreTalent');
     });
 
     it('adds a core talent or a talent at the end, naming no path', () => {
-        const core = addTalent(ORIGINAL, true);
+        const core = addTalent(ORIGINAL, true, 'Sneak');
         expect(core.index).toBe(4);
-        expect(ids(core.document, 'talents')).toEqual(['mastery', 'spellcraft', 'bulwark', '?', 'new-talent']);
+        expect(ids(core.document, 'talents').slice(0, 4)).toEqual(['mastery', 'spellcraft', 'bulwark', '?']);
+        expect(ids(core.document, 'talents')[4]).toMatch(/^sneak-[a-z0-9]{4}$/);
         const added = (core.document.talents as unknown[])[4];
-        expect(added).toMatchObject({ name: NEW_TALENT_NAME, core: true });
+        expect(added).toMatchObject({ name: 'Sneak', core: true });
         expect(added).not.toHaveProperty('path');
-        const other = addTalent(core.document, false);
-        expect((other.document.talents as unknown[])[5]).toMatchObject({ id: 'new-talent-2', core: false });
+        const other = addTalent(core.document, false, 'Sneak');
+        expect((other.document.talents as unknown[])[5]).toMatchObject({ name: 'Sneak', core: false });
+        expect(ids(other.document, 'talents')[5]).not.toBe(ids(other.document, 'talents')[4]);
     });
 
     it('moves and removes paths and talents', () => {

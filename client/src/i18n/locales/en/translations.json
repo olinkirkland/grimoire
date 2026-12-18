@@ -402,8 +402,6 @@
             "title": "Path",
             "missing": "This path is no longer in the world.",
             "name": "Name",
-            "id": "Id",
-            "id-hint": "Prerequisites and saved characters point at the path by this id.",
             "also": "Other names",
             "also-hint": "E.g. “Blademaster, Warrior, Sergeant”.",
             "description": "Description",
@@ -415,8 +413,6 @@
             "tags": "Tags",
             "tags-hint": "What following this path gives (e.g. spellcaster). Tag prerequisites read them.",
             "add-tag": "Add tag",
-            "up": "Move path up",
-            "down": "Move path down",
             "remove": "Remove path",
             "remove-title": "Remove this path?",
             "remove-body": "“{name}” will be removed from the draft. Its talents stay."
@@ -425,8 +421,6 @@
             "title": "Talent",
             "missing": "This talent is no longer in the world.",
             "name": "Name",
-            "id": "Id",
-            "id-hint": "Prerequisites and saved characters point at the talent by this id.",
             "core": "Core talent",
             "core-hint": "Paths name a core talent as the talent they are based on; players are given it, never pick it.",
             "text": "Text",
@@ -443,9 +437,7 @@
             "page-none": "This talent has no page.",
             "page-blocks": "Its page has no blocks yet. | Its page has 1 block. | Its page has {count} blocks.",
             "add-page": "Add a page",
-            "edit-page": "Edit page",
-            "up": "Move talent up",
-            "down": "Move talent down",
+            "edit-page": "Open page",
             "remove": "Remove talent",
             "remove-title": "Remove this talent?",
             "remove-body": "“{name}” and its page will be removed from the draft."
@@ -477,6 +469,7 @@
         },
         "Table": {
             "title": "Table",
+            "name": "Name",
             "id": "Table id: {id}",
             "read-only": "Tables can’t be edited here yet. Change them in the exported JSON."
         },
@@ -504,13 +497,16 @@
             "empty": "No items of this kind yet.",
             "no-match": "Nothing matches.",
             "crucible": "crucible",
-            "add": "Add data",
-            "hint": "Select a path, core talent, talent or table in the list to see it here.",
-            "open-page": "Open its page",
-            "broken": {
-                "talent": "This talent has problems, so players won’t see it. Fix it in the form.",
-                "table": "This table has problems, so players won’t see it."
-            }
+            "new": "New Data",
+            "new-title": "New data",
+            "empty-cta": "Nothing here yet. Add the first one.",
+            "has-page": "Has a page",
+            "id": "Id: {id}"
+        },
+        "New": {
+            "name": "Name",
+            "create": "Create",
+            "step-title": "New step"
         }
     }
 }

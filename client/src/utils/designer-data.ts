@@ -1,6 +1,7 @@
 import { TABLE_PREFIX } from '@/schema/primitives';
 import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
 import { rawStepBlocks, rawSteps } from './designer-draft';
+import { newId } from './slug-id';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -8,8 +9,7 @@ import type { WorldDocument } from './world-library';
  * the left panel filters (one category at a time) and searches, and which tables a crucible block rolls on.
  */
 
-/** The label and first entry of a table the designer adds. World content, not app text (like `NEW_STEP_LABEL`). */
-export const NEW_TABLE_LABEL = 'New table';
+/** The first entry of a table the designer adds. World content, not app text. */
 export const NEW_TABLE_ENTRY = 'new entry';
 
 /** The Data categories: a talent marked core is listed under `core`, the others under `talent`. */
@@ -81,24 +81,42 @@ export function dataItems(document: WorldDocument): DataItem[] {
     return [...paths, ...talents, ...tables];
 }
 
-/** The items of one kind whose name holds `query` (any case, spaces around it ignored). */
+/** The items of one kind, sorted by name (any case). */
+export function sortedDataItems(items: readonly DataItem[], filter: DataKind): DataItem[] {
+    return items
+        .filter((item) => item.kind === filter)
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+}
+
+/** The items of one kind whose name holds `query` (any case, spaces around it ignored), sorted by name. */
 export function filterDataItems(items: readonly DataItem[], filter: DataKind, query: string): DataItem[] {
     const needle = query.trim().toLowerCase();
-    return items.filter((item) => item.kind === filter && (!needle || item.name.toLowerCase().includes(needle)));
+    return sortedDataItems(items, filter).filter((item) => !needle || item.name.toLowerCase().includes(needle));
 }
 
-/** An id `base`, `base-2`, `base-3`… that no table of the document has. */
-function freshTableId(document: WorldDocument): string {
-    const taken = rawTables(document);
-    if (!('new-table' in taken)) return 'new-table';
-    let n = 2;
-    while (`new-table-${n}` in taken) n++;
-    return `new-table-${n}`;
+/** Adds a table labelled `name` (its id: the name's slug and a random suffix) with one entry. Returns the new document and the table's id. */
+export function addTable(document: WorldDocument, name: string): { document: WorldDocument; id: string } {
+    const tables = rawTables(document);
+    const id = newId(name, Object.keys(tables));
+    const table = { label: name.trim(), entries: [NEW_TABLE_ENTRY] };
+    return { document: { ...document, tables: { ...tables, [id]: table } }, id };
 }
 
-/** Adds a "New table" with one entry. Returns the new document and the table's id. */
-export function addTable(document: WorldDocument): { document: WorldDocument; id: string } {
-    const id = freshTableId(document);
-    const table = { label: NEW_TABLE_LABEL, entries: [NEW_TABLE_ENTRY] };
-    return { document: { ...document, tables: { ...rawTables(document), [id]: table } }, id };
+/** Sets a table's label (its id stays). A table that isn't an object, or isn't there, is left alone. */
+export function setTableLabel(document: WorldDocument, id: string, label: string): WorldDocument {
+    const tables = rawTables(document);
+    const table = record(tables[id]);
+    if (!table) return document;
+    return { ...document, tables: { ...tables, [id]: { ...table, label } } };
+}
+
+/** Whether a Data item is the one a selection points at (a path or talent by place, a table by id). */
+export function isSelectedData(
+    item: DataItem,
+    selection: { kind: string; index?: number; id?: string } | null
+): boolean {
+    if (!selection) return false;
+    if (item.kind === 'table') return selection.kind === 'table' && selection.id === item.id;
+    if (item.kind === 'path') return selection.kind === 'path' && selection.index === item.index;
+    return selection.kind === 'talent' && selection.index === item.index;
 }

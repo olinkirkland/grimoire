@@ -1,7 +1,13 @@
 <template>
     <div class="flex flex-col grow min-h-0" data-steps-panel>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
-            <p v-if="!designer.steps.length" class="step-rail__empty px-3">{{ t('Designer.Rail.no-steps') }}</p>
+            <div v-if="!designer.steps.length" class="flex flex-col gap-3 px-3" data-steps-empty>
+                <p class="step-rail__empty">{{ t('Designer.Rail.no-steps') }}</p>
+                <Button primary full-width data-action="add-first-step" @click="showNew = true">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>{{ t('Designer.Rail.add') }}</span>
+                </Button>
+            </div>
             <ol ref="list" class="flex flex-col gap-1.5">
                 <template v-for="row in rows" :key="row.key">
                     <StepRailItem
@@ -21,12 +27,19 @@
                 </template>
             </ol>
         </div>
-        <div class="step-rail__foot p-3">
-            <Button primary full-width data-action="add-step" @click="designer.addStep()">
+        <div v-if="designer.steps.length" class="step-rail__foot p-3">
+            <Button primary full-width data-action="add-step" @click="showNew = true">
                 <i class="fas fa-plus-circle"></i>
                 <span>{{ t('Designer.Rail.add') }}</span>
             </Button>
         </div>
+        <NewItemModal
+            :open="showNew"
+            :title="t('Designer.New.step-title')"
+            :kinds="['path']"
+            @close="showNew = false"
+            @create="(_kind, name) => onCreate(name)"
+        />
     </div>
 </template>
 
@@ -37,16 +50,24 @@ import { pickerStepIndex, talentPages } from '@/utils/catalog-groups';
 import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import NewItemModal from './NewItemModal.vue';
 import StepRailItem from './StepRailItem.vue';
 import TalentPageRailItem from './TalentPageRailItem.vue';
 import { useSortableList } from './use-sortable';
 
 // Steps mode of the left panel: the draft's steps, each dragged to a new place by its ⋮ grip, then Add step
-// pinned at the bottom (the panel's call to action). Talent pages are listed under the first step holding a talent
+// pinned at the bottom (the panel's call to action; it asks for the new step's name). With no steps, the add button takes the list's place. Talent pages are listed under the first step holding a talent
 // picker (where players meet them), or at the top when no step holds one; they follow their talent, so they
 // don't drag.
 const { t } = useI18n();
 const designer = useDesignerStore();
+
+const showNew = ref(false);
+
+function onCreate(name: string) {
+    showNew.value = false;
+    designer.addStep(name);
+}
 
 const pages = computed(() => (designer.draft ? talentPages(designer.draft) : []));
 const pickerStep = computed(() => (designer.draft ? pickerStepIndex(designer.draft) : -1));

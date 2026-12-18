@@ -26,10 +26,13 @@
                     @problems="showProblems = true"
                     @settings="showSettings = true"
                 />
-                <div class="designer__panes grow overflow-hidden">
+                <div
+                    class="designer__panes grow overflow-hidden"
+                    :class="{ 'designer__panes--data': dataMode, 'designer__panes--bare': dataMode && !hasDataItems }"
+                >
                     <DesignerLeftPanel />
-                    <DesignerCanvas />
-                    <PropertiesDrawer />
+                    <DesignerCanvas v-if="!dataMode" />
+                    <PropertiesDrawer v-if="!dataMode || hasDataItems" />
                 </div>
             </div>
         </template>
@@ -85,6 +88,7 @@ import { PageName } from '@/router';
 import { useDesignerStore, type DesignerOpenResult } from '@/store/designer-store';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
+import { dataItems, sortedDataItems } from '@/utils/designer-data';
 import { downloadJson } from '@/utils/file-util';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -108,6 +112,11 @@ const worldStore = useWorldStore();
 const characterStore = useCharacterStore();
 
 const status = ref<DesignerOpenResult>('missing');
+// Data mode has no canvas: the list and a wide properties panel. With nothing in the listed category the panel hides.
+const dataMode = computed(() => designer.panel === 'data');
+const hasDataItems = computed(
+    () => !!designer.draft && sortedDataItems(dataItems(designer.draft), designer.dataFilter).length > 0
+);
 const showProblems = ref(false);
 const showSettings = ref(false);
 const saveFailed = ref(false);
@@ -263,5 +272,14 @@ onBeforeUnmount(() => {
 
     display: grid;
     grid-template-columns: var(--designer-side) minmax(0, 1fr) var(--designer-side);
+
+    // Data mode: the list and one wide properties panel (or the list alone when the category is empty).
+    &--data {
+        grid-template-columns: var(--designer-side) minmax(0, 1fr);
+    }
+
+    &--bare {
+        grid-template-columns: var(--designer-side);
+    }
 }
 </style>
