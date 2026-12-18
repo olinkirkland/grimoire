@@ -47,6 +47,14 @@ async function type(selector: string, value: string) {
     await nextTick();
 }
 
+/** New Data: opens the dialog, picks the kind, types the name and creates it. */
+async function newData(kind: 'path' | 'talent' | 'table', name: string) {
+    await click('[data-action="new-data"]');
+    await click(`[data-new-item-modal] [data-kind="${kind}"]`);
+    await type('[data-new-item-modal] [data-field="new-name"]', name);
+    await click('[data-new-item-modal] [data-action="create-new"]');
+}
+
 const talentIndex = (id: string) => testWorld.talents.findIndex((talent) => talent.id === id);
 const dataNames = () => findAll('[data-data-item] .rail-item__label').map((label) => label.textContent);
 
@@ -66,7 +74,9 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-data-panel]')).toBeNull();
         await click('[data-panel="data"]');
         expect(find('[data-steps-panel]')).toBeNull();
-        expect(find('[data-data-hint]')).not.toBeNull();
+        // Data mode has no canvas; the first path is selected with its form in the properties panel.
+        expect(find('[data-designer-canvas]')).toBeNull();
+        expect(find('[data-path-form]')).not.toBeNull();
         // One category at a time, paths first; there is no "All".
         expect(find('[data-filter="all"]')).toBeNull();
         expect(findAll('[data-data-item]')).toHaveLength(testWorld.paths.length);
@@ -97,15 +107,34 @@ describe('TheDesignerPage: Data', () => {
         await type('[data-field="data-search"]', 'mastery');
         expect(dataNames()).toEqual(['Weapon Mastery']);
         await type('[data-field="data-search"]', 'zzz');
-        expect(find('[data-data-empty]')).not.toBeNull();
+        expect(find('[data-data-no-match]')).not.toBeNull();
     });
 
-    it('shows a picked table on the canvas and read-only in the drawer', async () => {
+    it('shows an add button instead of the list, and hides the properties panel, when a category is empty', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        for (let i = 0; i < testWorld.paths.length; i++) useDesignerStore().removePath(0);
+        await nextTick();
+        expect(find('[data-data-empty] [data-action="add-first"]')).not.toBeNull();
+        expect(find('[data-properties-drawer]')).toBeNull();
+        await click('[data-data-empty] [data-action="add-first"]');
+        expect(find('[data-new-item-modal]')).not.toBeNull();
+    });
+
+    it('shows a page icon on talents that have a page', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        const paged = testWorld.talents.find((talent) => 'blocks' in talent)!;
+        await click(`[data-filter="${paged.core ? 'core' : 'talent'}"]`);
+        const index = talentIndex(paged.id);
+        expect(find(`[data-data-item="talent-${index}"] [data-talent-page-icon]`)).not.toBeNull();
+    });
+
+    it('shows a picked table in the properties panel, with its name editable', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="table"]');
         await click('[data-data-item="table-weapon-origins"] [data-action="select-data"]');
-        expect(find('[data-table-preview]')).not.toBeNull();
         expect(find('[data-table-properties] [data-table-read-only]')).not.toBeNull();
         expect(find('[data-table-properties] [data-crucible-tag]')).not.toBeNull();
     });
@@ -113,11 +142,16 @@ describe('TheDesignerPage: Data', () => {
     it('adds a path with a core talent and talents, and removes it after a confirm', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
-        await click('[data-add-data] [data-action="add-path"]');
+        await newData('path', 'Rogue');
         expect(find('[data-path-form]')).not.toBeNull();
-        await type('[data-path-form] [data-field="name"]', 'Rogue');
-        expect(find('[data-path-preview]')?.textContent).toContain('Rogue');
         expect(dataNames()).toContain('Rogue');
+        // The id is the name's slug and a suffix, and renaming leaves it alone.
+        const rogueId = (useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id;
+        expect(rogueId).toMatch(/^rogue-[a-z0-9]{4}$/);
+        await type('[data-path-form] [data-field="name"]', 'Rogues');
+        expect((useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id).toBe(rogueId);
+        await type('[data-path-form] [data-field="name"]', 'Rogue');
+        expect(find('[data-path-form] [data-field="id"]')).toBeNull();
         // The core talent select offers only core talents and starts on the first one.
         const core = find('[data-path-form] [data-field="coreTalent"]') as HTMLSelectElement;
         const coreIds = testWorld.talents.filter((talent) => talent.core).map((talent) => talent.id);
@@ -128,7 +162,7 @@ describe('TheDesignerPage: Data', () => {
         core.value = coreIds[1];
         core.dispatchEvent(new Event('change'));
         await nextTick();
-        const rogue = () => (useDesignerStore().draft?.paths as Record<string, unknown>[])[2];
+        const rogue = () => (useDesignerStore().draft?.paths as Record<string, unknown>[])[testWorld.paths.length];
         expect(rogue().coreTalent).toBe(coreIds[1]);
         // Talents tied to the path are picked from the non-core talents.
         await click('[data-path-form] [data-action="list-add"]');
@@ -144,27 +178,37 @@ describe('TheDesignerPage: Data', () => {
         expect(dataNames()).not.toContain('Rogue');
     });
 
-    it('adds a core talent and a talent from Add data, each showing its own category', async () => {
+    it('adds talents from New Data, each showing its own category', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
-        await click('[data-add-data] [data-action="add-core"]');
-        expect(find('[data-filter="core"]')?.getAttribute('aria-pressed')).toBe('true');
-        expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(true);
+        await newData('talent', 'Grit');
+        expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
         expect(find('[data-talent-form] [data-field="path"]')).toBeNull();
-        await click('[data-add-data] [data-action="add-talent"]');
+        // Ticking core moves it to the Core category, still selected.
+        const core = find('[data-talent-form] [data-field="core"]') as HTMLInputElement;
+        core.click();
+        await nextTick();
+        expect(find('[data-filter="core"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(dataNames()).toContain('Grit');
+        await newData('talent', 'Dodge');
         expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
         expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(false);
         expect(find(`[data-data-item="talent-${testWorld.talents.length + 1}"]`)?.classList).toContain(
             'rail-item--current'
         );
+        expect(dataNames()).toEqual([...dataNames()].sort((a, b) => a!.localeCompare(b!)));
     });
 
-    it('adds a table from Add data', async () => {
+    it('adds a table from New Data', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
-        await click('[data-add-data] [data-action="add-table"]');
-        expect(find('[data-data-item="table-new-table"]')?.classList.contains('rail-item--current')).toBe(true);
-        expect(find('[data-table-preview]')?.textContent).toContain('New table');
+        await newData('table', 'Loot');
+        const ids = Object.keys(useDesignerStore().draft?.tables as object);
+        const id = ids[ids.length - 1];
+        expect(find(`[data-data-item="table-${id}"]`)?.classList.contains('rail-item--current')).toBe(true);
+        await type('[data-table-properties] [data-field="name"]', 'Spoils');
+        expect(dataNames()).toContain('Spoils');
+        expect(find(`[data-data-item="table-${id}"]`)).not.toBeNull();
     });
 
     it('starts a page for a talent and adds a block to it', async () => {

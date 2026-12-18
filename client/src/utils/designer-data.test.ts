@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addTable, crucibleTableIds, dataItems, filterDataItems, NEW_TABLE_LABEL, rawTableName } from './designer-data';
+import { addTable, crucibleTableIds, dataItems, filterDataItems, rawTableName, setTableLabel } from './designer-data';
 import type { WorldDocument } from './world-library';
 
 const DOCUMENT: WorldDocument = {
@@ -60,13 +60,16 @@ describe('designer data', () => {
         expect(names('path', 'nothing')).toEqual([]);
     });
 
-    it('adds a table with a fresh id, leaving the document it was given alone', () => {
-        const first = addTable({ id: 'w', name: 'W' });
-        expect(first.id).toBe('new-table');
-        expect(first.document.tables).toEqual({ 'new-table': { label: NEW_TABLE_LABEL, entries: ['new entry'] } });
-        const second = addTable(first.document);
-        expect(second.id).toBe('new-table-2');
-        expect(Object.keys(first.document.tables as object)).toEqual(['new-table']);
+    it('adds a table named as typed, with a slug id, leaving the document it was given alone', () => {
+        const first = addTable({ id: 'w', name: 'W' }, 'Loot Drops');
+        expect(first.id).toMatch(/^loot-drops-[a-z0-9]{4}$/);
+        expect(first.document.tables).toEqual({ [first.id]: { label: 'Loot Drops', entries: ['new entry'] } });
+        const second = addTable(first.document, 'Loot Drops');
+        expect(second.id).not.toBe(first.id);
+        expect(Object.keys(first.document.tables as object)).toEqual([first.id]);
+        const renamed = setTableLabel(first.document, first.id, 'Spoils');
+        expect(rawTableName(first.id, (renamed.tables as Record<string, unknown>)[first.id])).toBe('Spoils');
+        expect(setTableLabel(first.document, 'missing', 'X')).toBe(first.document);
         expect(rawTableName('x', { label: '  ' })).toBe('x');
     });
 });

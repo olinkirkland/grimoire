@@ -55,6 +55,11 @@ async function type(selector: string, value: string) {
     input.dispatchEvent(new Event('input'));
     await nextTick();
 }
+async function addStep(name: string) {
+    await click('[data-action="add-step"]');
+    await type('[data-new-item-modal] [data-field="new-name"]', name);
+    await click('[data-new-item-modal] [data-action="create-new"]');
+}
 const railLabels = () => findAll('[data-rail-step] .rail-item__label').map((label) => label.textContent);
 
 describe('TheDesignerPage', () => {
@@ -143,7 +148,7 @@ describe('TheDesignerPage', () => {
     it('adds steps, renames and removes them in Step Properties, then saves', async () => {
         await mountAt('/designer/half');
         expect(find('[data-panel="steps"]')?.getAttribute('aria-pressed')).toBe('true');
-        await click('[data-action="add-step"]');
+        await addStep('New step');
         expect(railLabels()).toEqual(['One', 'New step']);
         expect(find('[data-save-label]')?.textContent).toBe('Save*');
         // Rows carry no step numbers and no tools: a drag grip, then the name.
@@ -181,7 +186,7 @@ describe('TheDesignerPage', () => {
 
     it('drops a dragged step and block in their new place', async () => {
         await mountAt('/designer/half');
-        await click('[data-action="add-step"]');
+        await addStep('New step');
         useDesignerStore().reorderStep(1, 0);
         await nextTick();
         expect(railLabels()).toEqual(['New step', 'One']);
@@ -259,7 +264,7 @@ describe('TheDesignerPage', () => {
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'));
         await router.push('/designer/half');
         await nextTick();
-        await click('[data-action="add-step"]');
+        await addStep('New step');
         await click('[data-action="exit-designer"]');
         await vi.waitFor(() => expect(find('[data-leave]')).not.toBeNull());
         expect(router.currentRoute.value.path).toBe('/designer/half');

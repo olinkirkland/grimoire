@@ -477,6 +477,7 @@
         },
         "Table": {
             "title": "Table",
+            "name": "Name",
             "id": "Table id: {id}",
             "read-only": "Tables can’t be edited here yet. Change them in the exported JSON."
         },
@@ -504,13 +505,16 @@
             "empty": "No items of this kind yet.",
             "no-match": "Nothing matches.",
             "crucible": "crucible",
-            "add": "Add data",
-            "hint": "Select a path, core talent, talent or table in the list to see it here.",
-            "open-page": "Open its page",
-            "broken": {
-                "talent": "This talent has problems, so players won’t see it. Fix it in the form.",
-                "table": "This table has problems, so players won’t see it."
-            }
+            "new": "New Data",
+            "new-title": "New data",
+            "empty-cta": "Nothing here yet. Add the first one.",
+            "has-page": "Has a page",
+            "id": "Id: {id}"
+        },
+        "New": {
+            "name": "Name",
+            "create": "Create",
+            "step-title": "New step"
         }
     }
 }

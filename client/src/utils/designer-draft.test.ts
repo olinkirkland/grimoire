@@ -2,11 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
     addStep,
     copyDocument,
-    freshStepId,
     insertBlock,
     moveBlock,
     moveStep,
-    NEW_STEP_LABEL,
     rawStepLabel,
     removeBlock,
     removeStep,
@@ -29,21 +27,16 @@ describe('designer draft helpers', () => {
         expect((original.steps as { label: string }[])[0].label).toBe('A');
     });
 
-    it('adds a "New step" with a free id and no blocks, leaving the original alone', () => {
+    it('adds a step named as typed, with a slug id and no blocks, leaving the original alone', () => {
         const original = doc([{ id: 'step-2', label: 'Two', blocks: [] }]);
-        const { document, index } = addStep(original);
+        const { document, index } = addStep(original, ' Your Origin ');
         expect(index).toBe(1);
-        expect(document.steps).toEqual([
-            { id: 'step-2', label: 'Two', blocks: [] },
-            { id: 'step-3', label: NEW_STEP_LABEL, blocks: [] }
-        ]);
+        const steps = document.steps as { id: string; label: string; blocks: unknown[] }[];
+        expect(steps[0]).toEqual({ id: 'step-2', label: 'Two', blocks: [] });
+        expect(steps[1]).toMatchObject({ label: 'Your Origin', blocks: [] });
+        expect(steps[1].id).toMatch(/^your-origin-[a-z0-9]{4}$/);
         expect(original.steps).toHaveLength(1);
-        expect(addStep(doc('broken')).document.steps).toEqual([{ id: 'step-1', label: NEW_STEP_LABEL, blocks: [] }]);
-    });
-
-    it('picks a step id no step has', () => {
-        expect(freshStepId(doc([{ id: 'step-2' }, { id: 'step-3' }]))).toBe('step-4');
-        expect(freshStepId(doc([]))).toBe('step-1');
+        expect(addStep(doc('broken'), 'A').document.steps).toHaveLength(1);
     });
 
     it('renames a step without touching its id; a step that is not an object stays', () => {

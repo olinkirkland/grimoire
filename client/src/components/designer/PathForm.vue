@@ -5,14 +5,10 @@
             <div class="flex items-center gap-1.5">
                 <ItemActions
                     name="path"
-                    :first="index === 0"
-                    :last="index === count - 1"
-                    :up-label="t('Designer.Path.up')"
-                    :down-label="t('Designer.Path.down')"
+                    :movable="false"
                     :remove-label="t('Designer.Path.remove')"
                     :remove-title="t('Designer.Path.remove-title')"
                     :remove-body="removeBody"
-                    @move="(delta) => designer.movePath(index, delta)"
                     @remove="designer.removePath(index)"
                 />
                 <CloseButton @click="designer.clearSelection()" />
@@ -25,13 +21,6 @@
                 name="name"
                 :value="fields.name"
                 @update="set('name', $event)"
-            />
-            <TextInput
-                :label="t('Designer.Path.id')"
-                name="id"
-                :hint="t('Designer.Path.id-hint')"
-                :value="fields.id"
-                @update="set('id', $event)"
             />
             <TextInput
                 :label="t('Designer.Path.also')"
@@ -49,6 +38,7 @@
                 :value="fields.description"
                 @update="set('description', $event)"
             />
+            <p class="path-form__note" data-item-id>{{ t('Designer.Data.id', { id: fields.id }) }}</p>
             <RefInput
                 :label="t('Designer.Path.core-talent')"
                 name="coreTalent"
@@ -103,7 +93,6 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const paths = computed(() => (designer.draft ? rawItems(designer.draft, 'paths') : []));
-const count = computed(() => paths.value.length);
 const raw = computed(() => paths.value[props.index]);
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));

@@ -7,8 +7,7 @@
         <!-- A new step or talent page slides in like the player flow, the way the rail order goes. -->
         <Transition :name="`step-transition--${direction}`" mode="out-in">
             <div :key="canvasKey">
-                <DataCanvas v-if="designer.view === 'catalog'" />
-                <div v-else-if="!owner" class="flex flex-col items-center gap-3 py-12">
+                <div v-if="!owner" class="flex flex-col items-center gap-3 py-12">
                     <p class="designer-canvas__empty">{{ t('Designer.Canvas.no-step') }}</p>
                 </div>
                 <TalentPageHeader v-else-if="owner.kind === 'talent' && !hasPage" :index="owner.index" />
@@ -67,11 +66,10 @@ import { useStepDirection } from '@/utils/step-direction';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CanvasBlockFrame from './CanvasBlockFrame.vue';
-import DataCanvas from './DataCanvas.vue';
 import TalentPageHeader from './TalentPageHeader.vue';
 import { useSortableList } from './use-sortable';
 
-// The live canvas: the selected data item (Data mode), or the selected draft step or talent page rendered with the real
+// The live canvas (Steps mode; Data mode has none): the selected draft step or talent page rendered with the real
 // player blocks (a talent with no page shows only its header, with Add a page). The player views below read
 // the draft world and the designer's in-memory answers instead of the character and the active world.
 // Edit mode frames each stored block (selectable, not usable; dragged to reorder) and ends with Add block, which clears the selection

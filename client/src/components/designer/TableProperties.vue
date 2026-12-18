@@ -4,10 +4,15 @@
             <h3 class="table-properties__title">{{ t('Designer.Table.title') }}</h3>
             <CloseButton @click="designer.clearSelection()" />
         </div>
-        <p class="table-properties__name">
-            {{ name }}
+        <form class="flex flex-col gap-3" @submit.prevent>
+            <TextInput
+                :label="t('Designer.Table.name')"
+                name="name"
+                :value="label"
+                @update="designer.renameTable(tableId, $event ?? '')"
+            />
             <Badge v-if="crucible" data-crucible-tag>{{ t('Designer.Data.crucible') }}</Badge>
-        </p>
+        </form>
         <p class="table-properties__note">{{ t('Designer.Table.id', { id: tableId }) }}</p>
         <p class="table-properties__note" data-table-read-only>{{ t('Designer.Table.read-only') }}</p>
         <details class="table-properties__details" open>
@@ -19,8 +24,10 @@
 
 <script setup lang="ts">
 import Badge from '@/components/ui/Badge.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { crucibleTableIds, rawTableName, rawTables } from '@/utils/designer-data';
+import { itemRecord } from '@/utils/designer-catalog';
+import { crucibleTableIds, rawTables } from '@/utils/designer-data';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CloseButton from './DrawerCloseButton.vue';
@@ -32,7 +39,7 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const raw = computed(() => (designer.draft ? rawTables(designer.draft)[props.tableId] : undefined));
-const name = computed(() => rawTableName(props.tableId, raw.value));
+const label = computed(() => itemRecord(raw.value).label);
 const crucible = computed(() => !!designer.draft && crucibleTableIds(designer.draft).has(props.tableId));
 const json = computed(() => JSON.stringify(raw.value, null, 4));
 </script>
@@ -49,11 +56,6 @@ const json = computed(() => JSON.stringify(raw.value, null, 4));
 
 .table-properties__summary {
     cursor: pointer;
-}
-
-.table-properties__name {
-    font-weight: bold;
-    color: var(--primary-dark);
 }
 
 .table-properties__note {
