@@ -297,6 +297,16 @@ PR #24, `feat/85-page-autofill`. Drops the book `page` field from paths, talents
 - Guess: stored worlds are cleaned only in memory and lose `page` on their next save.
 - Note: the catalog's "Page" badge on talents means "has a talent page" (blocks), not a book page, so it stays.
 
+### Designer rail list item (#86)
+
+PR #25, `feat/86-rail-item`. New `designer/RailListItem.vue`, shared by step rows (`StepRailItem`) and talent-page rows (`TalentPageRailItem`); `StepRail.vue` puts them in one `TransitionGroup`.
+
+- Checks: 291 tests pass (one designer timeout on the cold first run, clean on the rerun), build and Prettier pass, LF only.
+- Browser at 1280x720: no step numbers; every row is 37px with a 1px border (transparent, olive when selected); selected text is normal weight; no inner rectangle (the select button is transparent). The selected step grows to 73px with the four tools spread under the name; mid-transition heights (53/57px) confirm it animates, and the old row shrinks back. Moving Background down slid both rows (transforms seen mid-move). No app console errors.
+- Small flaw: starting an inline rename makes the selected row 75px instead of 73px (a 2px jump).
+- Guesses: the selected name wraps instead of ellipsis; tools stay in the DOM for every step, made `inert` when not selected; added/removed rows appear and vanish instantly (`:css="false"` on enter/leave).
+- Merge note: PR #24 adds `NO_AUTOFILL` to the old rename input in `StepRailItem.vue`; the input now lives in `RailListItem.vue`, so the conflict fix moves it there.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
