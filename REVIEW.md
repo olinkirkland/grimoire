@@ -287,6 +287,16 @@ PR #23, `feat/84-clickable-row`. New `ui/ListButton.vue` (full-width, left-align
 - Guesses to check: ListButton knows the plus/minus states by name (fine while PlusMinusList is its only stateful user); the flat hover uses a transparent border so rows don't shift.
 - Not checked: long-label ellipsis (no long labels in the default world); the hover border colour was too faint to judge in a screenshot.
 
+### Remove page fields + stop name autofill (#85)
+
+PR #24, `feat/85-page-autofill`. Drops the book `page` field from paths, talents and `text` blocks (schema, forms, default world, design doc); `utils/strip-book-pages.ts` removes it from old documents at every load boundary (`loadDocument`, stored library, imported world files, character snapshots). `utils/no-autofill.ts` gives every shared text input `autocomplete="grimoire-no-autofill"`, `autocorrect="off"` and the 1Password/LastPass/Bitwarden opt-outs.
+
+- Checks: 300 tests pass (one designer timeout on the cold first run, clean on the rerun), build and Prettier pass, LF only.
+- Browser at 1280x720: a world stored before this change (still holding `page` in localStorage) opens in the designer with No problems. Path, talent and text-block forms have no Page field. Designer inputs and the player Name/Look inputs carry the new attributes. No app console errors.
+- **Not checked (user):** whether Chrome/Edge really stop suggesting on Name fields. The made-up `autocomplete` token is the worker's recollection, not researched, and the built-in browser shows no autofill dropdown to test with.
+- Guess: stored worlds are cleaned only in memory and lose `page` on their next save.
+- Note: the catalog's "Page" badge on talents means "has a talent page" (blocks), not a book page, so it stays.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
