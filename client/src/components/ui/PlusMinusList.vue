@@ -11,16 +11,15 @@
         <Card inset>
             <ul class="plus-minus__items grid w-full">
                 <li v-for="item in items" :key="item.id">
-                    <button
-                        type="button"
-                        class="plus-minus__item w-full flex items-center gap-3 py-1.5 px-3"
-                        :class="`plus-minus__item--${stateOf(item.id)}`"
+                    <ListButton
+                        flat
+                        :state="stateOf(item.id)"
                         :aria-label="`${item.label}: ${stateLabel(item.id)}`"
                         @click="cycle(item.id)"
                     >
                         <i :class="iconOf(item.id)" aria-hidden="true"></i>
-                        <span class="overflow-hidden">{{ item.label }}</span>
-                    </button>
+                        <span class="list-button__label plus-minus__label overflow-hidden">{{ item.label }}</span>
+                    </ListButton>
                 </li>
             </ul>
         </Card>
@@ -29,6 +28,7 @@
 
 <script setup lang="ts">
 import Card from './Card.vue';
+import ListButton from './ListButton.vue';
 
 // Pick some items "you are" and some "you aren't" from one list. Each click moves an item along:
 // none → plus → minus → none, skipping a side that is full.
@@ -84,32 +84,9 @@ function cycle(id: string) {
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
 }
 
-.plus-minus__item {
-    background: none;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-style: italic;
-    text-align: left;
-
-    &:hover {
-        background-color: var(--background);
-    }
-
-    &--plus {
-        color: var(--primary-dark);
-        font-weight: bold;
-    }
-
-    &--minus span {
-        text-decoration: line-through;
-        opacity: 0.7;
-    }
-
-    > span {
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+.plus-minus__label {
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .plus-minus__tally strong {
