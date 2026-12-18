@@ -241,7 +241,9 @@
             "down": "Move down",
             "remove": "Remove step",
             "remove-title": "Remove this step?",
-            "remove-body": "“{step}” and all its blocks will be removed from the draft."
+            "remove-body": "“{step}” and all its blocks will be removed from the draft.",
+            "catalog": "Paths & Talents",
+            "talent-page": "Page of {talent}"
         },
         "Canvas": {
             "no-step": "This world has no steps. Add one in the rail.",
@@ -250,17 +252,22 @@
             "edit-block": "Edit this {type} block",
             "broken": "This {type} block has problems, so players won't see it.",
             "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",
-            "add-block": "Add block"
+            "add-block": "Add block",
+            "no-page-blocks": "This talent page has no blocks yet.",
+            "page-intro": "Players who pick this talent get its page right after the talent step.",
+            "talent-properties": "Talent properties",
+            "talent-missing": "This talent is no longer in the world."
         },
         "Drawer": {
             "label": "Properties",
             "block": "Block",
             "close": "Close",
             "hint": "Select a block on the canvas, or World Settings in the rail, to see its properties.",
-            "hint-add": "Select a block on the canvas, or World Settings in the rail, to see its properties. Or add a block to this step:",
+            "hint-add": "Select a block on the canvas, or World Settings in the rail, to see its properties. Or add a block here:",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
             "json": "JSON",
-            "problems": "No problems | 1 problem in this block | {count} problems in this block"
+            "problems": "No problems | 1 problem | {count} problems",
+            "hint-catalog": "Select a path or a talent on the canvas to see its properties."
         },
         "Settings": {
             "name": "Name",
@@ -412,6 +419,86 @@
             "path-only": "Path only",
             "open": "Open (prerequisites ignored)",
             "open-with-prerequisites": "Open, with prerequisites"
+        },
+        "Catalog": {
+            "title": "Paths & Talents",
+            "intro": "Every path of this world with its talents, core talent first. Select one to edit it.",
+            "read-only": "Every path of this world with its talents. Switch to Edit mode to change them.",
+            "no-paths": "This world has no paths yet.",
+            "no-path": "No path",
+            "no-path-intro": "These talents name a path this world doesn’t have.",
+            "no-talents": "No talents yet.",
+            "add-path": "Add path",
+            "add-talent": "Add talent",
+            "untitled-path": "Untitled path",
+            "untitled-talent": "Untitled talent",
+            "also": "Also: {names}",
+            "has-page": "Page"
+        },
+        "Path": {
+            "title": "Path",
+            "missing": "This path is no longer in the world.",
+            "name": "Name",
+            "id": "Id",
+            "id-hint": "Talents and prerequisites point at the path by this id.",
+            "also": "Other names",
+            "also-hint": "E.g. “Blademaster, Warrior, Sergeant”.",
+            "description": "Description",
+            "tags": "Tags",
+            "tags-hint": "What following this path gives (e.g. spellcaster). Tag prerequisites read them.",
+            "add-tag": "Add tag",
+            "up": "Move path up",
+            "down": "Move path down",
+            "remove": "Remove path",
+            "remove-title": "Remove this path?",
+            "remove-body": "“{name}” will be removed from the draft. | “{name}” will be removed from the draft. Its 1 talent stays, under “No path”. | “{name}” will be removed from the draft. Its {count} talents stay, under “No path”."
+        },
+        "Talent": {
+            "title": "Talent",
+            "missing": "This talent is no longer in the world.",
+            "name": "Name",
+            "id": "Id",
+            "id-hint": "Prerequisites and saved characters point at the talent by this id.",
+            "path": "Path",
+            "core": "Core talent",
+            "core-hint": "Every character on the path gets it. Each path needs exactly one.",
+            "core-none": "Path “{path}” has no core talent.",
+            "core-many": "Path “{path}” has {count} core talents; it needs exactly one.",
+            "text": "Text",
+            "growth": "Growth",
+            "growth-hint": "What the talent gains as the character grows.",
+            "tags": "Tags",
+            "tags-hint": "What holding this talent gives (e.g. spellcaster). Tag prerequisites read them.",
+            "add-tag": "Add tag",
+            "trackers": "Trackers",
+            "trackers-hint": "Boxes, die pools or counters the talent brings.",
+            "add-tracker": "Add tracker",
+            "page-section": "Talent page",
+            "page-hint": "A talent with a page gets it right after the talent step, for players who pick it.",
+            "page-none": "This talent has no page.",
+            "page-blocks": "Its page has no blocks yet. | Its page has 1 block. | Its page has {count} blocks.",
+            "add-page": "Add a page",
+            "edit-page": "Edit page",
+            "up": "Move talent up",
+            "down": "Move talent down",
+            "remove": "Remove talent",
+            "remove-title": "Remove this talent?",
+            "remove-body": "“{name}” and its page will be removed from the draft."
+        },
+        "Prerequisite": {
+            "title": "Prerequisites",
+            "hint": "All of them must hold for the talent to be picked. None means always available.",
+            "add": "Add prerequisite",
+            "kind": "Kind",
+            "kinds": {
+                "path": "Path",
+                "talent": "Talent",
+                "tag": "Tag"
+            },
+            "not": "Turn it around (must not)",
+            "message": "Message",
+            "players-see": "Players see: “{message}”",
+            "no-message": "Pick a target to see the message players get."
         }
     }
 }

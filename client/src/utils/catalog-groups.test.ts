@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { catalogGroups, indexAfterMove, indexAfterRemove, pickerStepIndex, talentPages } from './catalog-groups';
+import type { WorldDocument } from './world-library';
+
+const DOCUMENT: WorldDocument = {
+    id: 'w',
+    name: 'W',
+    paths: [{ id: 'fighter', name: 'Fighter' }, { id: 'wizard' }, { id: 'fighter', name: 'Twin' }, 'junk'],
+    talents: [
+        { id: 'bulwark', name: 'Bulwark', path: 'fighter', core: false, blocks: [] },
+        { id: 'mastery', name: 'Mastery', path: 'fighter', core: true, blocks: [{ type: 'text' }] },
+        { id: 'lost', name: 'Lost', path: 'rogue', core: true },
+        { id: 'stray', blocks: [] }
+    ],
+    steps: [{ id: 'a', blocks: [] }, { id: 'b', blocks: [{ type: 'text' }, { type: 'talent-picker' }] }, 'junk']
+};
+
+describe('catalog groups', () => {
+    it('groups talents under their path, core first, and the rest under No path', () => {
+        const groups = catalogGroups(DOCUMENT);
+        expect(groups.map((group) => group.path?.name ?? null)).toEqual(['Fighter', 'wizard', 'Twin', '', null]);
+        expect(groups[0].talents.map((talent) => talent.name)).toEqual(['Mastery', 'Bulwark']);
+        expect(groups[0].talents.map((talent) => talent.index)).toEqual([1, 0]);
+        // A second path with the same id gets no talents.
+        expect(groups[2].talents).toEqual([]);
+        expect(groups[4].talents.map((talent) => talent.index)).toEqual([2, 3]);
+        expect(catalogGroups({ id: 'w', name: 'W' })).toEqual([]);
+    });
+
+    it('lists talent pages in catalog order, and finds the step that holds the talent picker', () => {
+        expect(talentPages(DOCUMENT).map((talent) => talent.index)).toEqual([1, 0, 3]);
+        expect(pickerStepIndex(DOCUMENT)).toBe(1);
+        expect(pickerStepIndex({ id: 'w', name: 'W', steps: 'none' })).toBe(-1);
+    });
+
+    it('keeps a selected index on its item when items move or are removed', () => {
+        expect(indexAfterMove(2, 2, -1)).toBe(1);
+        expect(indexAfterMove(1, 2, -1)).toBe(2);
+        expect(indexAfterMove(5, 2, -1)).toBe(5);
+        expect(indexAfterRemove(2, 2)).toBeNull();
+        expect(indexAfterRemove(3, 2)).toBe(2);
+        expect(indexAfterRemove(1, 2)).toBe(1);
+    });
+});

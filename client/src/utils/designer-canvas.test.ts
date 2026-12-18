@@ -23,7 +23,7 @@ describe('designer canvas blocks', () => {
             }
         ]);
         expect(loaded.errors.length).toBeGreaterThan(0);
-        const items = canvasBlocks(document, loaded.world, 0);
+        const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
         expect(items.map((item) => item.type)).toEqual(['text', 'text', null, 'text', 'text']);
         expect(items.map((item) => item.block !== null)).toEqual([true, false, false, true, true]);
         expect(items[4].block).toMatchObject({ body: 'Last' });
@@ -39,7 +39,9 @@ describe('designer canvas blocks', () => {
         expect(loadedStep(document, loaded.world, 0)?.label).toBe('A');
         expect(loadedStep(document, loaded.world, 1)).toBeNull();
         expect(loadedStep(document, loaded.world, 2)).toBeNull();
-        expect(canvasBlocks(document, loaded.world, 1).map((item) => item.block)).toEqual([null]);
-        expect(canvasBlocks(document, loaded.world, 9)).toEqual([]);
+        expect(canvasBlocks(document, loaded.world, { kind: 'step', index: 1 }).map((item) => item.block)).toEqual([
+            null
+        ]);
+        expect(canvasBlocks(document, loaded.world, { kind: 'step', index: 9 })).toEqual([]);
     });
 });

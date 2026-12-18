@@ -77,6 +77,7 @@ import LockPopover from '@/components/ui/LockPopover.vue';
 import type { Prerequisite } from '@/schema/world';
 import { orderByPath, orderChosen, rowState } from '@/utils/talent-list';
 import type { PickProblem } from '@/utils/talent-picks';
+import { ruleMessage } from '@/utils/prerequisite-message';
 import { coreTalent, pickableTalents, pickBudget, pickProblem } from '@/utils/talent-picks';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -138,17 +139,14 @@ function talentName(id: string): string {
 }
 
 /** A rule's own message, or one made from it ("Needs Spellcraft", "Not for the Wizard path"). */
-function ruleMessage(rule: Prerequisite): string {
-    if (rule.message) return rule.message;
-    const name =
-        rule.kind === 'path' ? pathName(rule.path) : rule.kind === 'talent' ? talentName(rule.talent) : rule.tag;
-    return t(`Create.Talents.rule.${rule.kind}${rule.not ? '-not' : ''}`, { name });
+function messageOf(rule: Prerequisite): string {
+    return ruleMessage(rule, { path: pathName, talent: talentName }, t);
 }
 
 /** Why a talent is unavailable; empty when it is available or only out of free picks. */
 function messages(id: string): string[] {
     const problem = problems.value.get(id);
-    if (problem?.reason === 'unmet') return problem.rules.map(ruleMessage);
+    if (problem?.reason === 'unmet') return problem.rules.map(messageOf);
     if (problem?.reason === 'breaks')
         return problem.talents.map((talent) => t('Create.Talents.rule.breaks', { name: talent.name }));
     return [];

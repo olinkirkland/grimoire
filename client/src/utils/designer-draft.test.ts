@@ -18,6 +18,7 @@ import {
 import type { WorldDocument } from './world-library';
 
 const doc = (steps: unknown): WorldDocument => ({ id: 'w', name: 'W', steps });
+const step = (index: number) => ({ kind: 'step' as const, index });
 const ids = (document: WorldDocument) => (document.steps as { id: string }[]).map((step) => step.id);
 
 describe('designer draft helpers', () => {
@@ -82,9 +83,9 @@ describe('designer draft helpers', () => {
 
     it('replaces one block of a step', () => {
         const original = doc([{ id: 'a', blocks: [{ type: 'text' }, { type: 'x' }] }]);
-        const next = replaceBlock(original, 0, 1, { type: 'y' });
+        const next = replaceBlock(original, step(0), 1, { type: 'y' });
         expect((next.steps as { blocks: unknown[] }[])[0].blocks).toEqual([{ type: 'text' }, { type: 'y' }]);
-        expect(replaceBlock(original, 0, 4, {})).toBe(original);
+        expect(replaceBlock(original, step(0), 4, {})).toBe(original);
     });
 });
 
@@ -94,29 +95,29 @@ describe('designer draft block helpers', () => {
     const original = doc([{ id: 'a', blocks: [{ n: 1 }, { n: 2 }, { n: 3 }] }, 'junk']);
 
     it('inserts a block at the end or after a block, leaving the original alone', () => {
-        const atEnd = insertBlock(original, 0, { n: 4 });
+        const atEnd = insertBlock(original, step(0), { n: 4 });
         expect(atEnd.index).toBe(3);
         expect(blocks(atEnd.document)).toEqual([1, 2, 3, 4]);
-        const after = insertBlock(original, 0, { n: 4 }, 0);
+        const after = insertBlock(original, step(0), { n: 4 }, 0);
         expect(after.index).toBe(1);
         expect(blocks(after.document)).toEqual([1, 4, 2, 3]);
         expect(blocks(original)).toEqual([1, 2, 3]);
-        expect(insertBlock(original, 1, { n: 4 })).toEqual({ document: original, index: -1 });
-        const noBlocks = insertBlock(doc([{ id: 'b', blocks: 'junk' }]), 0, { n: 1 });
+        expect(insertBlock(original, step(1), { n: 4 })).toEqual({ document: original, index: -1 });
+        const noBlocks = insertBlock(doc([{ id: 'b', blocks: 'junk' }]), step(0), { n: 1 });
         expect(blocks(noBlocks.document)).toEqual([1]);
     });
 
     it('moves a block up and down, and not past either end', () => {
-        expect(blocks(moveBlock(original, 0, 2, -1))).toEqual([1, 3, 2]);
-        expect(blocks(moveBlock(original, 0, 0, 1))).toEqual([2, 1, 3]);
-        expect(moveBlock(original, 0, 0, -1)).toBe(original);
-        expect(moveBlock(original, 0, 2, 1)).toBe(original);
-        expect(moveBlock(original, 1, 0, 1)).toBe(original);
+        expect(blocks(moveBlock(original, step(0), 2, -1))).toEqual([1, 3, 2]);
+        expect(blocks(moveBlock(original, step(0), 0, 1))).toEqual([2, 1, 3]);
+        expect(moveBlock(original, step(0), 0, -1)).toBe(original);
+        expect(moveBlock(original, step(0), 2, 1)).toBe(original);
+        expect(moveBlock(original, step(1), 0, 1)).toBe(original);
     });
 
     it('removes a block', () => {
-        expect(blocks(removeBlock(original, 0, 1))).toEqual([1, 3]);
-        expect(removeBlock(original, 0, 5)).toBe(original);
-        expect(removeBlock(original, 1, 0)).toBe(original);
+        expect(blocks(removeBlock(original, step(0), 1))).toEqual([1, 3]);
+        expect(removeBlock(original, step(0), 5)).toBe(original);
+        expect(removeBlock(original, step(1), 0)).toBe(original);
     });
 });

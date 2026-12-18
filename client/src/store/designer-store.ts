@@ -15,26 +15,39 @@ import {
     renameStep as renameDraftStep,
     replaceBlock,
     setWorldSetting,
+    type BlockOwner,
     type WorldSettingKey
 } from '@/utils/designer-draft';
 import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world-library';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
+import { catalogActions } from './designer-catalog-actions';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
 /** Edit shows outlines and Edit badges; Test runs the draft like the player flow. */
 export type DesignerMode = 'edit' | 'test';
 
-/** What the properties drawer shows: World Settings, one block of the current step, or nothing. */
-export type DesignerSelection = { kind: 'settings' } | { kind: 'block'; index: number } | null;
+/** What the canvas shows: a step, the Paths & Talents overview, or a talent's page. */
+export type DesignerView = 'step' | 'catalog' | 'talent';
+
+/**
+ * What the properties drawer shows: World Settings, one block of the step or talent page on the canvas, a path or
+ * a talent (by its place in the draft's `paths` or `talents`), or nothing.
+ */
+export type DesignerSelection =
+    | { kind: 'settings' }
+    | { kind: 'block'; index: number }
+    | { kind: 'path'; index: number }
+    | { kind: 'talent'; index: number }
+    | null;
 
 /** Why a world can't be opened in the designer. */
 export type DesignerOpenResult = 'ok' | 'read-only' | 'missing';
 
 /**
  * The World Designer's working state: a draft of one library world (a deep copy of its document, kept
- * apart from the library until Save), whether it has unsaved changes, the selected step and block, the
- * mode, and the answers given in Test mode (in memory only).
+ * apart from the library until Save), whether it has unsaved changes, what the canvas shows (a step, Paths &
+ * Talents or a talent page), the selection, the mode, and the answers given in Test mode (in memory only).
  */
 export const useDesignerStore = defineStore('designer', () => {
     const worldStore = useWorldStore();
@@ -47,6 +60,9 @@ export const useDesignerStore = defineStore('designer', () => {
     const mode = ref<DesignerMode>('edit');
     /** The step shown on the canvas: its place in the draft's stored `steps`, or -1 when there is none. */
     const stepIndex = ref(-1);
+    const view = ref<DesignerView>('step');
+    /** The talent whose page the canvas shows (in the `talent` view): its place in the draft's `talents`. */
+    const talentIndex = ref(-1);
     const selection = ref<DesignerSelection>(null);
     const testFields = ref<Record<string, FieldValue>>({});
 
@@ -56,6 +72,13 @@ export const useDesignerStore = defineStore('designer', () => {
         draft.value ? loadDocument(draft.value, worldId.value ?? 'draft') : null
     );
     const steps = computed((): unknown[] => (draft.value ? rawSteps(draft.value) : []));
+    /** The step or talent page on the canvas, whose blocks the block actions change; null in the overview. */
+    const blockOwner = computed((): BlockOwner | null => {
+        if (view.value === 'talent')
+            return talentIndex.value === -1 ? null : { kind: 'talent', index: talentIndex.value };
+        if (view.value === 'step') return stepIndex.value === -1 ? null : { kind: 'step', index: stepIndex.value };
+        return null;
+    });
 
     /** Opens a library world as a fresh draft. The default world is read-only and is never opened. */
     function open(id: string): DesignerOpenResult {
@@ -76,6 +99,8 @@ export const useDesignerStore = defineStore('designer', () => {
         savedText.value = '';
         mode.value = 'edit';
         stepIndex.value = -1;
+        view.value = 'step';
+        talentIndex.value = -1;
         selection.value = null;
         testFields.value = {};
     }
@@ -98,6 +123,20 @@ export const useDesignerStore = defineStore('designer', () => {
     function selectStep(index: number) {
         if (index < 0 || index >= steps.value.length) return;
         stepIndex.value = index;
+        view.value = 'step';
+        if (selection.value?.kind === 'block') selection.value = null;
+    }
+
+    /** Shows the Paths & Talents overview. */
+    function selectCatalog() {
+        view.value = 'catalog';
+        if (selection.value?.kind === 'block') selection.value = null;
+    }
+
+    /** Shows the page of the talent at `index`. */
+    function selectTalentPage(index: number) {
+        talentIndex.value = index;
+        view.value = 'talent';
         if (selection.value?.kind === 'block') selection.value = null;
     }
 
@@ -147,32 +186,31 @@ export const useDesignerStore = defineStore('designer', () => {
         const count = steps.value.length;
         if (stepIndex.value > index || stepIndex.value >= count) stepIndex.value--;
         if (stepIndex.value === -1 && count) stepIndex.value = 0;
-        if (selection.value?.kind === 'block') selection.value = null;
+        if (view.value === 'step' && selection.value?.kind === 'block') selection.value = null;
     }
 
-    /** Replaces a block of the step on the canvas with what its designer form emitted. */
+    /** Replaces a block of the step or talent page on the canvas with what its designer form emitted. */
     function updateBlock(blockIndex: number, block: unknown) {
-        if (draft.value && stepIndex.value !== -1)
-            update(replaceBlock(draft.value, stepIndex.value, blockIndex, block));
+        if (draft.value && blockOwner.value) update(replaceBlock(draft.value, blockOwner.value, blockIndex, block));
     }
 
     /**
-     * Adds the default block of `type` to the step on the canvas, after the selected block (or at the end), and
-     * selects it.
+     * Adds the default block of `type` to the step or talent page on the canvas, after the selected block (or at
+     * the end), and selects it.
      */
     function addBlock(type: BlockTypeName) {
-        if (!draft.value || stepIndex.value === -1) return;
+        if (!draft.value || !blockOwner.value) return;
         const after = selection.value?.kind === 'block' ? selection.value.index : null;
-        const added = insertBlock(draft.value, stepIndex.value, defaultBlock(type, draftRefs(draft.value)), after);
+        const added = insertBlock(draft.value, blockOwner.value, defaultBlock(type, draftRefs(draft.value)), after);
         if (added.index === -1) return;
         update(added.document);
         selectBlock(added.index);
     }
 
-    /** Moves a block of the step on the canvas up (-1) or down (+1); the selection follows a selected block. */
+    /** Moves a block on the canvas up (-1) or down (+1); the selection follows a selected block. */
     function moveBlock(blockIndex: number, delta: number) {
-        if (!draft.value || stepIndex.value === -1) return;
-        const next = moveDraftBlock(draft.value, stepIndex.value, blockIndex, delta);
+        if (!draft.value || !blockOwner.value) return;
+        const next = moveDraftBlock(draft.value, blockOwner.value, blockIndex, delta);
         if (next === draft.value) return;
         update(next);
         const selected = selection.value?.kind === 'block' ? selection.value.index : null;
@@ -180,16 +218,18 @@ export const useDesignerStore = defineStore('designer', () => {
         else if (selected === blockIndex + delta) selectBlock(blockIndex);
     }
 
-    /** Removes a block of the step on the canvas. A selected block is unselected; a later one keeps its selection. */
+    /** Removes a block on the canvas. A selected block is unselected; a later one keeps its selection. */
     function removeBlock(blockIndex: number) {
-        if (!draft.value || stepIndex.value === -1) return;
-        const next = removeDraftBlock(draft.value, stepIndex.value, blockIndex);
+        if (!draft.value || !blockOwner.value) return;
+        const next = removeDraftBlock(draft.value, blockOwner.value, blockIndex);
         if (next === draft.value) return;
         update(next);
         const selected = selection.value?.kind === 'block' ? selection.value.index : null;
         if (selected === blockIndex) clearSelection();
         else if (selected !== null && selected > blockIndex) selectBlock(selected - 1);
     }
+
+    const catalog = catalogActions({ draft, update, view, talentIndex, selection, selectCatalog, selectTalentPage });
 
     function setSetting(key: WorldSettingKey, value: string) {
         if (draft.value) update(setWorldSetting(draft.value, key, value));
@@ -211,6 +251,9 @@ export const useDesignerStore = defineStore('designer', () => {
         steps,
         mode,
         stepIndex,
+        view,
+        talentIndex,
+        blockOwner,
         selection,
         testFields,
         open,
@@ -218,6 +261,8 @@ export const useDesignerStore = defineStore('designer', () => {
         save,
         setMode,
         selectStep,
+        selectCatalog,
+        selectTalentPage,
         selectSettings,
         selectBlock,
         clearSelection,
@@ -230,6 +275,7 @@ export const useDesignerStore = defineStore('designer', () => {
         moveBlock,
         removeBlock,
         setSetting,
-        writeTestField
+        writeTestField,
+        ...catalog
     };
 });
