@@ -110,8 +110,16 @@ describe('TheDesignerPage', () => {
         await click('[data-action="add-step"]');
         expect(railLabels()).toEqual(['One', 'New step']);
         expect(find('[data-unsaved]')).not.toBeNull();
-        expect(find('[data-rail-step="2"] [data-rail-tools]')).not.toBeNull();
-        expect(find('[data-rail-step="1"] [data-rail-tools]')).toBeNull();
+        // Rows carry no step numbers; only the selected step's tools are live, on a line under its name.
+        expect(findAll('[data-rail-step] .rail-item__select').map((row) => row.textContent?.trim())).toEqual([
+            'One',
+            'New step'
+        ]);
+        expect(find('[data-rail-step="2"] [data-rail-tools]')?.hasAttribute('inert')).toBe(false);
+        expect(find('[data-rail-step="1"] [data-rail-tools]')?.hasAttribute('inert')).toBe(true);
+        const row = find('[data-rail-step="2"]') as HTMLElement;
+        expect(row.children[0].matches('.rail-item__select')).toBe(true);
+        expect(row.children[1].contains(find('[data-rail-step="2"] [data-rail-tools]'))).toBe(true);
         await click('[data-rail-step="2"] [data-action="rename-step"]');
         const input = find('[data-rename-input]') as HTMLInputElement;
         input.value = 'Two';

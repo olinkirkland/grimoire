@@ -35,31 +35,29 @@
         </ol>
         <h3 class="step-rail__heading px-3">{{ t('Designer.Rail.steps') }}</h3>
         <p v-if="!designer.steps.length" class="step-rail__empty px-3">{{ t('Designer.Rail.no-steps') }}</p>
-        <ol class="flex flex-col gap-1.5">
-            <template v-for="(step, index) in designer.steps" :key="index">
+        <TransitionGroup tag="ol" name="rail" :css="false" move-class="rail-move" class="flex flex-col gap-1.5">
+            <template v-for="row in rows" :key="row.key">
                 <StepRailItem
-                    :label="rawStepLabel(step)"
-                    :number="index + 1"
-                    :current="designer.view === 'step' && index === designer.stepIndex"
-                    :first="index === 0"
-                    :last="index === designer.steps.length - 1"
-                    @select="designer.selectStep(index)"
-                    @rename="(label) => designer.renameStep(index, label)"
-                    @move="(delta) => designer.moveStep(index, delta)"
-                    @remove="removing = index"
+                    v-if="row.kind === 'step'"
+                    :label="rawStepLabel(row.step)"
+                    :data-rail-step="row.index + 1"
+                    :current="designer.view === 'step' && row.index === designer.stepIndex"
+                    :first="row.index === 0"
+                    :last="row.index === designer.steps.length - 1"
+                    @select="designer.selectStep(row.index)"
+                    @rename="(label) => designer.renameStep(row.index, label)"
+                    @move="(delta) => designer.moveStep(row.index, delta)"
+                    @remove="removing = row.index"
                 />
-                <template v-if="index === pickerStep">
-                    <TalentPageRailItem
-                        v-for="page in pages"
-                        :key="`talent-${page.index}`"
-                        :name="page.name"
-                        :core="page.core"
-                        :current="designer.view === 'talent' && designer.talentIndex === page.index"
-                        @select="designer.selectTalentPage(page.index)"
-                    />
-                </template>
+                <TalentPageRailItem
+                    v-else
+                    :name="row.page.name"
+                    :core="row.page.core"
+                    :current="designer.view === 'talent' && designer.talentIndex === row.page.index"
+                    @select="designer.selectTalentPage(row.page.index)"
+                />
             </template>
-        </ol>
+        </TransitionGroup>
         <Button full-width data-action="add-step" @click="designer.addStep()">
             <i class="fas fa-plus-circle"></i>
             <span>{{ t('Designer.Rail.add') }}</span>
@@ -87,7 +85,7 @@ import Modal from '@/components/ui/Modal.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { pickerStepIndex, talentPages } from '@/utils/catalog-groups';
-import { rawStepLabel } from '@/utils/designer-draft';
+import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import StepRailItem from './StepRailItem.vue';
@@ -101,6 +99,29 @@ const designer = useDesignerStore();
 
 const pages = computed(() => (designer.draft ? talentPages(designer.draft) : []));
 const pickerStep = computed(() => (designer.draft ? pickerStepIndex(designer.draft) : -1));
+
+/**
+ * The rail's rows in order: each step, then (under the step holding the talent picker) the talent pages. A step is
+ * keyed by its id, so moving it up or down slides the row instead of re-creating it; a step with no usable id, or
+ * one sharing an id, falls back to its place.
+ */
+type Row =
+    | { kind: 'step'; key: string; index: number; step: unknown }
+    | { kind: 'talent'; key: string; page: (typeof pages.value)[number] };
+const rows = computed((): Row[] => {
+    const seen = new Set<string>();
+    const result: Row[] = [];
+    designer.steps.forEach((step, index) => {
+        const id = rawStepId(step);
+        const key = id !== null && !seen.has(id) ? `step-${id}` : `step-at-${index}`;
+        seen.add(id ?? '');
+        result.push({ kind: 'step', key, index, step });
+        if (index === pickerStep.value) {
+            for (const page of pages.value) result.push({ kind: 'talent', key: `talent-${page.index}`, page });
+        }
+    });
+    return result;
+});
 
 /** The step waiting for the remove confirmation. */
 const removing = ref<number | null>(null);
@@ -119,6 +140,17 @@ function confirmRemove() {
 .step-rail {
     background-color: var(--background);
     border-right: 1px solid var(--surface-border);
+}
+
+// Rows slide past each other when a step moves; no motion for those who ask for none.
+.rail-move {
+    transition: transform 0.18s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail-move {
+        transition: none;
+    }
 }
 
 .step-rail__heading {

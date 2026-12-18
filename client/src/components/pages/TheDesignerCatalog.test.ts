@@ -56,6 +56,9 @@ describe('TheDesignerPage: Paths & Talents', () => {
     it('lists talent pages under the talent picker step, and shows paths with their talents, core first', async () => {
         await mountAt('/designer/mine');
         expect(findAll('[data-rail-talent-page]')).toHaveLength(pagedTalents);
+        // Talent rows share the step row component (and so its look), without tools.
+        expect(findAll('[data-rail-talent-page].rail-item')).toHaveLength(pagedTalents);
+        expect(find('[data-rail-talent-page] [data-rail-tools]')).toBeNull();
         await click('[data-action="paths-talents"]');
         expect(findAll('[data-catalog-path]').map((group) => group.dataset.catalogPath)).toEqual(['fighter', 'wizard']);
         const fighter = findAll('[data-catalog-path="fighter"] [data-catalog-talent]');
