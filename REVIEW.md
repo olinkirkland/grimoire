@@ -395,6 +395,17 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 - Follow-up: an empty "JSON" label shows above the red Remove block button in the block drawer.
 - Follow-up: both workers saw one flaky first `npm test` run (19 failures, errors from `ManageWorldsModal.test.ts`); reruns, and two Hub runs, all passed. Cause not found.
 
+### Home page: world panel + card carousel (#98)
+
+PR #36, branch `feat/98-home-carousel`. Reviewed 2026-12-18 at 1280x720 with 7 characters.
+
+- Works: fanned, tilted cards; arrows, mouse wheel (one card per flick), drag (a drag never opens a card), clicking a side card centres it, clicking the centred card opens it; reduced-motion turns the animation off.
+- Bug: at 1280x720 the page is 753px tall but `.app-layout` hides overflow and the home `main` doesn't scroll, so the Manage worlds button is cut off below the window and can't be reached.
+- Bug: the world panel reads "World:Grimwild (Default)" with no space after the colon.
+- 4 tests fail on `grimoire-worlds` itself, before this PR: PathCard, ChoiceView, TheDesignerPage, and TheHomePage (expects "Load Character", the button now says "Import Character"). Not caused by #98; needs its own fix.
+- Worker guess: up to 2 neighbours show on each side; further cards wait, invisible, behind the outer ones.
+- Follow-up: cards with only a path show mostly empty space; worth a look when cards get more content.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
