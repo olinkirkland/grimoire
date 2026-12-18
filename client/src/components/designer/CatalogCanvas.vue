@@ -11,7 +11,7 @@
         </p>
         <CatalogGroup v-for="group in groups" :key="group.path?.index ?? 'none'" :group="group" :editing="editing" />
         <div v-if="editing" class="flex justify-center">
-            <Button mini data-action="add-path" @click="designer.addPath()">
+            <Button data-action="add-path" @click="designer.addPath()">
                 <i class="fas fa-plus"></i>
                 <span>{{ t('Designer.Catalog.add-path') }}</span>
             </Button>

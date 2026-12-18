@@ -8,11 +8,11 @@
         <template v-else>
             <p class="talent-page__note">{{ t('Designer.Canvas.page-intro') }}</p>
             <div class="flex flex-wrap gap-3">
-                <Button mini data-action="talent-properties" @click="designer.selectTalent(index)">
+                <Button data-action="talent-properties" @click="designer.selectTalent(index)">
                     <i class="fas fa-sliders-h"></i>
                     <span>{{ t('Designer.Canvas.talent-properties') }}</span>
                 </Button>
-                <Button v-if="!page" mini primary data-action="add-page" @click="designer.startTalentPage(index)">
+                <Button v-if="!page" primary data-action="add-page" @click="designer.startTalentPage(index)">
                     <i class="fas fa-plus"></i>
                     <span>{{ t('Designer.Talent.add-page') }}</span>
                 </Button>

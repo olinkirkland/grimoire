@@ -31,19 +31,15 @@
         <Modal :open="pendingLeave !== null" :title="t('Designer.Leave.title')" data-leave @close="cancelLeave">
             <p>{{ t('Designer.Leave.body') }}</p>
             <template #actions>
-                <Button mini data-action="cancel-leave" @click="cancelLeave">{{ t('Designer.cancel') }}</Button>
-                <Button mini danger data-action="discard-leave" @click="leave">{{
-                    t('Designer.Leave.discard')
-                }}</Button>
-                <Button mini primary data-action="save-leave" @click="saveAndLeave">{{ t('Designer.save') }}</Button>
+                <Button data-action="cancel-leave" @click="cancelLeave">{{ t('Designer.cancel') }}</Button>
+                <Button danger data-action="discard-leave" @click="leave">{{ t('Designer.Leave.discard') }}</Button>
+                <Button primary data-action="save-leave" @click="saveAndLeave">{{ t('Designer.save') }}</Button>
             </template>
         </Modal>
         <Modal :open="saveFailed" :title="t('Designer.SaveFailed.title')" data-save-failed @close="saveFailed = false">
             <p>{{ t('Designer.SaveFailed.body') }}</p>
             <template #actions>
-                <Button mini data-action="close-save-failed" @click="saveFailed = false">{{
-                    t('Designer.close')
-                }}</Button>
+                <Button data-action="close-save-failed" @click="saveFailed = false">{{ t('Designer.close') }}</Button>
             </template>
         </Modal>
     </main>

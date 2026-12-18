@@ -29,15 +29,15 @@
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
             </button>
             <span v-if="designer.dirty" class="designer-bar__unsaved" data-unsaved>{{ t('Designer.unsaved') }}</span>
-            <Button mini data-action="export-world" @click="emit('export')">
+            <Button data-action="export-world" @click="emit('export')">
                 <i class="fas fa-file-download"></i>
                 <span>{{ t('Designer.export') }}</span>
             </Button>
-            <Button mini primary :disabled="!designer.dirty" data-action="save-world" @click="emit('save')">
+            <Button primary :disabled="!designer.dirty" data-action="save-world" @click="emit('save')">
                 <i class="fas fa-save"></i>
                 <span>{{ t('Designer.save') }}</span>
             </Button>
-            <Button mini data-action="exit-designer" @click="emit('exit')">
+            <Button data-action="exit-designer" @click="emit('exit')">
                 <i class="fas fa-sign-out-alt"></i>
                 <span>{{ t('Designer.exit') }}</span>
             </Button>

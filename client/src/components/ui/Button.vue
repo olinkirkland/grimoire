@@ -2,7 +2,6 @@
     <button
         class="btn"
         :class="{
-            'btn--mini': mini,
             'btn--icon': icon,
             'btn--disabled': disabled,
             'btn--primary': primary,
@@ -26,7 +25,6 @@
 // pressed, disabled (40%), icon-only, xl (the home call to action).
 defineProps({
     xl: Boolean,
-    mini: Boolean,
     icon: Boolean,
     primary: Boolean,
     danger: Boolean,
@@ -81,8 +79,9 @@ button:active > .btn__content {
     .btn__content {
         background-color: var(--primary);
         border: 1px solid var(--primary-dark);
-        * {
-            color: var(--background);
+        color: var(--background);
+        :deep(*) {
+            color: inherit;
         }
     }
     .btn__shadow {
@@ -103,8 +102,9 @@ button:active > .btn__content {
     .btn__content {
         background-color: var(--danger);
         border: 1px solid var(--danger-dark);
-        * {
-            color: var(--background);
+        color: var(--background);
+        :deep(*) {
+            color: inherit;
         }
     }
     .btn__shadow {
@@ -125,15 +125,6 @@ button:active > .btn__content {
     }
     .btn__shadow {
         background-color: transparent;
-    }
-}
-
-// Mini button
-.btn.btn--mini {
-    .btn__content {
-        padding: 0.2rem;
-        width: unset;
-        height: unset;
     }
 }
 

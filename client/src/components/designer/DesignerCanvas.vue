@@ -28,7 +28,7 @@
                 </p>
             </template>
             <div v-if="designer.mode === 'edit'" class="flex justify-center">
-                <Button mini data-action="add-block" @click="designer.clearSelection()">
+                <Button data-action="add-block" @click="designer.clearSelection()">
                     <i class="fas fa-plus"></i>
                     <span>{{ t('Designer.Canvas.add-block') }}</span>
                 </Button>

@@ -6,13 +6,12 @@
         @click="emit('select')"
     >
         <button
-            class="canvas-block__badge absolute z-10 flex items-center gap-1.5 px-2.5 py-1"
+            class="canvas-block__badge absolute z-10 flex items-center px-2.5 py-1"
             :aria-pressed="selected"
             :aria-label="t('Designer.Canvas.edit-block', { type: typeLabel })"
             data-action="edit-block"
         >
             <i class="fas fa-pen"></i>
-            <span>{{ t('Designer.Canvas.edit') }}</span>
         </button>
         <!-- The player view, shown but not usable: a click anywhere on it (or on the badge) selects the block. -->
         <div class="canvas-block__view" inert>
@@ -42,18 +41,20 @@ const typeLabel = computed(() => props.item.type ?? t('Designer.unknown-type'));
 
 <style scoped lang="scss">
 .canvas-block {
-    border: 1px dashed var(--surface-dark);
+    border: 2px dashed var(--surface-dark);
     border-radius: var(--radius);
     cursor: pointer;
 
     &:hover {
+        border-style: solid;
         border-color: var(--primary);
     }
 }
 
 .canvas-block--selected,
 .canvas-block--selected:hover {
-    border: 2px solid var(--primary-dark);
+    border-style: solid;
+    border-color: var(--primary-dark);
 }
 
 .canvas-block--broken {
@@ -68,6 +69,7 @@ const typeLabel = computed(() => props.item.type ?? t('Designer.unknown-type'));
     background-color: var(--primary);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
+    cursor: pointer;
 
     i {
         color: inherit;

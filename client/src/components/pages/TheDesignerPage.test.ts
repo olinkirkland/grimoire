@@ -79,6 +79,11 @@ describe('TheDesignerPage', () => {
         expect(find('[data-mode="test"]')?.getAttribute('aria-pressed')).toBe('false');
         const frames = findAll('[data-canvas-block]');
         expect(frames.length).toBe(testWorld.steps[0].blocks.length);
+        // The Edit badge is the pen icon alone; its aria-label names the block.
+        const badge = find('[data-action="edit-block"]');
+        expect(badge?.textContent?.trim()).toBe('');
+        expect(badge?.querySelector('.fa-pen')).not.toBeNull();
+        expect(badge?.getAttribute('aria-label')).toContain('block');
         expect(find('[data-drawer-hint]')).not.toBeNull();
         frames[0].click();
         await nextTick();
