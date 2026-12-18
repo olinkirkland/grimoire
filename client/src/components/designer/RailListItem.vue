@@ -1,15 +1,7 @@
 <template>
     <li class="rail-item flex items-stretch" :class="{ 'rail-item--current': current, 'rail-item--indent': indent }">
-        <span
-            v-if="handle"
-            class="rail-item__handle flex items-center justify-center px-2"
-            :title="handleLabel"
-            data-drag-handle
-        >
-            <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
-        </span>
         <button
-            class="rail-item__select flex items-center gap-2 grow min-w-0"
+            class="rail-item__select flex items-center gap-2 grow min-w-0 px-3 py-2"
             :class="{ 'rail-item__select--handled': handle }"
             :aria-current="current ? ariaCurrent : undefined"
             :aria-label="ariaLabel"
@@ -20,6 +12,14 @@
             <span class="rail-item__label grow">{{ label }}</span>
             <slot name="end"></slot>
         </button>
+        <span
+            v-if="handle"
+            class="rail-item__handle flex items-center justify-center px-5"
+            :title="handleLabel"
+            data-drag-handle
+        >
+            <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
+        </span>
     </li>
 </template>
 
@@ -56,7 +56,6 @@ const emit = defineEmits<{ select: [] }>();
 
 .rail-item--indent {
     margin-left: 2.4rem;
-    font-size: 1.4rem;
 }
 
 .rail-item--current {
@@ -79,16 +78,11 @@ const emit = defineEmits<{ select: [] }>();
 }
 
 .rail-item__select {
-    padding: 0.8rem 0.8rem;
     text-align: left;
     color: inherit;
     background: transparent;
     border-radius: var(--radius);
     overflow: hidden;
-}
-
-.rail-item__select--handled {
-    padding-left: 0;
 }
 
 .rail-item__label {
