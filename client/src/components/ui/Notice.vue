@@ -2,13 +2,15 @@
     <div class="notice flex items-center gap-4 py-3 px-5 w-full" role="status">
         <i class="fas fa-info-circle"></i>
         <p class="grow">{{ message }}</p>
-        <button type="button" class="notice__dismiss px-2" :aria-label="dismissLabel" @click="emit('dismiss')">
+        <Button icon type="button" :aria-label="dismissLabel" @click="emit('dismiss')">
             <i class="fas fa-times"></i>
-        </button>
+        </Button>
     </div>
 </template>
 
 <script setup lang="ts">
+import Button from './Button.vue';
+
 // A short message the player can dismiss.
 defineProps<{ message: string; dismissLabel: string }>();
 const emit = defineEmits<{ dismiss: [] }>();
@@ -29,17 +31,6 @@ const emit = defineEmits<{ dismiss: [] }>();
 
     p {
         font-size: 1.4rem;
-    }
-}
-
-.notice__dismiss {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--surface-dark);
-
-    &:hover {
-        color: var(--primary-dark);
     }
 }
 </style>

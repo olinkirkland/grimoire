@@ -4,25 +4,25 @@
         :aria-label="t('Designer.Rail.label')"
         data-step-rail
     >
-        <button
-            class="step-rail__settings flex items-center gap-2.5 px-3 py-2.5"
-            :class="{ 'step-rail__settings--current': designer.selection?.kind === 'settings' }"
+        <Button
+            full-width
+            :pressed="designer.selection?.kind === 'settings'"
             data-action="world-settings"
             @click="designer.selectSettings()"
         >
             <i class="fas fa-globe"></i>
             <span>{{ t('Designer.Rail.settings') }}</span>
-        </button>
-        <button
-            class="step-rail__settings flex items-center gap-2.5 px-3 py-2.5"
-            :class="{ 'step-rail__settings--current': designer.view === 'catalog' }"
+        </Button>
+        <Button
+            full-width
+            :pressed="designer.view === 'catalog'"
             :aria-current="designer.view === 'catalog' ? 'page' : undefined"
             data-action="paths-talents"
             @click="designer.selectCatalog()"
         >
             <TalentIcon core />
             <span>{{ t('Designer.Rail.catalog') }}</span>
-        </button>
+        </Button>
         <ol v-if="pickerStep === -1 && pages.length" class="flex flex-col gap-1.5">
             <TalentPageRailItem
                 v-for="page in pages"
@@ -119,25 +119,6 @@ function confirmRemove() {
 .step-rail {
     background-color: var(--background);
     border-right: 1px solid var(--surface-border);
-}
-
-.step-rail__settings {
-    border-radius: var(--radius);
-    color: var(--primary-dark);
-
-    i,
-    svg {
-        color: inherit;
-    }
-
-    &:hover,
-    &:focus-visible {
-        background-color: var(--overlay);
-    }
-}
-
-.step-rail__settings--current {
-    background-color: var(--primary-light);
 }
 
 .step-rail__heading {

@@ -4,15 +4,16 @@
         :class="{ 'talent-card--chosen': chosen, 'talent-card--unavailable': unavailable }"
     >
         <header class="flex items-center gap-4 w-full">
-            <button
+            <Button
+                icon
                 type="button"
-                class="talent-card__info shrink-0"
+                class="talent-card__info"
                 :aria-expanded="open"
                 :aria-label="t('Create.Talents.details', { talent: talent.name })"
                 @click="open = !open"
             >
                 <i class="fas fa-info-circle"></i>
-            </button>
+            </Button>
             <h3 class="talent-card__title flex items-center gap-2 grow min-w-0">
                 <TalentIcon
                     :core="talent.core"
@@ -38,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import Button from '@/components/ui/Button.vue';
 import RichText from '@/components/ui/RichText.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import type { Talent } from '@/schema/world';
@@ -65,10 +67,6 @@ const open = ref(false);
     box-shadow: var(--shadow-sm);
 
     .talent-card__title,
-    .talent-card__info {
-        color: var(--primary-dark);
-    }
-
     .talent-card__source {
         color: var(--primary);
     }

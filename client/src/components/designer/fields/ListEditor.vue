@@ -6,8 +6,8 @@
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>
                 <div class="flex shrink-0">
-                    <button
-                        class="list-editor__action p-1.5"
+                    <Button
+                        icon
                         type="button"
                         :disabled="index === 0"
                         :title="t('Designer.List.up')"
@@ -16,9 +16,9 @@
                         @click="move(index, -1)"
                     >
                         <i class="fas fa-arrow-up"></i>
-                    </button>
-                    <button
-                        class="list-editor__action p-1.5"
+                    </Button>
+                    <Button
+                        icon
                         type="button"
                         :disabled="index === items.length - 1"
                         :title="t('Designer.List.down')"
@@ -27,9 +27,9 @@
                         @click="move(index, 1)"
                     >
                         <i class="fas fa-arrow-down"></i>
-                    </button>
-                    <button
-                        class="list-editor__action p-1.5"
+                    </Button>
+                    <Button
+                        icon
                         type="button"
                         :title="t('Designer.List.remove')"
                         :aria-label="t('Designer.List.remove')"
@@ -37,7 +37,7 @@
                         @click="remove(index)"
                     >
                         <i class="fas fa-times"></i>
-                    </button>
+                    </Button>
                 </div>
             </li>
         </ol>
@@ -96,8 +96,6 @@ function remove(index: number) {
 </script>
 
 <style scoped lang="scss">
-@use '@/assets/scss/designer-fields' as *;
-
 .list-editor {
     list-style: none;
 }
@@ -105,10 +103,6 @@ function remove(index: number) {
 .list-editor__row {
     background-color: var(--overlay);
     border-radius: var(--radius);
-}
-
-.list-editor__action {
-    @include designer-icon-button;
 }
 
 .list-editor__empty {

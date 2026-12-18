@@ -110,6 +110,8 @@ describe('TheDesignerPage', () => {
         await click('[data-action="add-step"]');
         expect(railLabels()).toEqual(['One', 'New step']);
         expect(find('[data-unsaved]')).not.toBeNull();
+        expect(find('[data-rail-step="2"] [data-rail-tools]')).not.toBeNull();
+        expect(find('[data-rail-step="1"] [data-rail-tools]')).toBeNull();
         await click('[data-rail-step="2"] [data-action="rename-step"]');
         const input = find('[data-rename-input]') as HTMLInputElement;
         input.value = 'Two';
@@ -119,6 +121,7 @@ describe('TheDesignerPage', () => {
         expect(railLabels()).toEqual(['One', 'Two']);
         await click('[data-rail-step="2"] [data-action="move-step-up"]');
         expect(railLabels()).toEqual(['Two', 'One']);
+        await click('[data-rail-step="2"] [data-action="select-step"]');
         await click('[data-rail-step="2"] [data-action="remove-step"]');
         await click('[data-action="confirm-remove-step"]');
         expect(railLabels()).toEqual(['Two']);

@@ -10,23 +10,23 @@
     >
         <header class="flex flex-wrap items-center gap-3">
             <h2 class="json-inspector__title">{{ t('Inspector.title') }}</h2>
-            <div class="flex gap-1" role="tablist">
-                <button
-                    v-for="tab in tabs"
-                    :key="tab.id"
-                    class="json-inspector__tab px-3 py-1"
-                    type="button"
-                    role="tab"
-                    :aria-selected="tab.id === activeTab"
-                    @click="activeTab = tab.id"
-                >
-                    {{ tab.label }}
-                </button>
+            <div role="tablist">
+                <ButtonBar>
+                    <Button
+                        v-for="tab in tabs"
+                        :key="tab.id"
+                        type="button"
+                        role="tab"
+                        :pressed="tab.id === activeTab"
+                        :aria-selected="tab.id === activeTab"
+                        @click="activeTab = tab.id"
+                    >
+                        {{ tab.label }}
+                    </Button>
+                </ButtonBar>
             </div>
             <span class="json-inspector__hint grow max-md:hidden">{{ t('Inspector.hint') }}</span>
-            <button class="json-inspector__close px-3 py-1" type="button" @click="open = false">
-                {{ t('Inspector.close') }}
-            </button>
+            <Button type="button" @click="open = false">{{ t('Inspector.close') }}</Button>
         </header>
 
         <section
@@ -57,6 +57,8 @@
 </template>
 
 <script setup lang="ts">
+import Button from '@/components/ui/Button.vue';
+import ButtonBar from '@/components/ui/ButtonBar.vue';
 import JsonTree from '@/components/ui/JsonTree.vue';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
@@ -149,20 +151,6 @@ defineExpose({ open });
 .json-inspector__hint,
 .json-inspector__status {
     opacity: 0.7;
-}
-
-.json-inspector__tab,
-.json-inspector__close {
-    font: inherit;
-    border: 1px solid var(--surface-border);
-    border-radius: 0.4rem;
-    background-color: var(--surface);
-    cursor: pointer;
-
-    &[aria-selected='true'] {
-        background-color: var(--primary);
-        color: var(--background);
-    }
 }
 
 .json-inspector__errors {

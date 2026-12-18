@@ -1,7 +1,7 @@
 <template>
     <div class="flex items-center">
-        <button
-            class="item-actions__button p-1.5"
+        <Button
+            icon
             :disabled="first"
             :title="upLabel"
             :aria-label="upLabel"
@@ -9,9 +9,9 @@
             @click="emit('move', -1)"
         >
             <i class="fas fa-arrow-up"></i>
-        </button>
-        <button
-            class="item-actions__button p-1.5"
+        </Button>
+        <Button
+            icon
             :disabled="last"
             :title="downLabel"
             :aria-label="downLabel"
@@ -19,16 +19,16 @@
             @click="emit('move', 1)"
         >
             <i class="fas fa-arrow-down"></i>
-        </button>
-        <button
-            class="item-actions__button item-actions__button--danger p-1.5"
+        </Button>
+        <Button
+            icon
             :title="removeLabel"
             :aria-label="removeLabel"
             :data-action="`remove-${name}`"
             @click="removing = true"
         >
             <i class="fas fa-trash"></i>
-        </button>
+        </Button>
         <Modal :open="removing" :title="removeTitle" v-bind="{ [`data-remove-${name}`]: '' }" @close="removing = false">
             <p>{{ removeBody }}</p>
             <template #actions>
@@ -68,16 +68,3 @@ function confirmRemove() {
     emit('remove');
 }
 </script>
-
-<style scoped lang="scss">
-@use '@/assets/scss/designer-fields' as *;
-
-.item-actions__button {
-    @include designer-icon-button;
-}
-
-.item-actions__button--danger:hover:not(:disabled),
-.item-actions__button--danger:focus-visible {
-    color: var(--danger);
-}
-</style>
