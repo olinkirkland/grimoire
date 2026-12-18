@@ -38,21 +38,20 @@
                 <div class="flex flex-wrap gap-1.5">
                     <Button
                         v-if="entry.id !== worldStore.world.id"
-                        mini
                         primary
                         data-action="use-world"
                         @click="onUse(entry.id)"
                     >
                         {{ t('Worlds.Manage.use') }}
                     </Button>
-                    <Button mini data-action="duplicate-world" @click="worldStore.duplicate(entry.id)">
+                    <Button data-action="duplicate-world" @click="worldStore.duplicate(entry.id)">
                         {{ t('Worlds.Manage.duplicate') }}
                     </Button>
                     <template v-if="!entry.readOnly">
-                        <Button mini data-action="edit-world" @click="onEdit(entry.id)">{{
+                        <Button data-action="edit-world" @click="onEdit(entry.id)">{{
                             t('Worlds.Manage.edit')
                         }}</Button>
-                        <Button mini danger data-action="delete-world" @click="deleting = entry">{{
+                        <Button danger data-action="delete-world" @click="deleting = entry">{{
                             t('Worlds.Manage.delete')
                         }}</Button>
                     </template>
