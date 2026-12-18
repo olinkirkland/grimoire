@@ -165,9 +165,9 @@ A `text` block is a `body` (rich text) with an optional badge ribbon: `badge` is
 { "type": "text", "badge": "Optional", "badgeColor": "secondary", "body": "**Spell theorems**\nYou know four…" }
 ```
 
-### Migrating older documents
+### Older documents
 
-Saved worlds, imported files and character snapshots are migrated when they are read (`client/src/utils/migrate-world.ts`, before validation; `schemaVersion` stays 1). A document is in the old format if any talent has a `path` or any text block has a `title` or `variant`. Then each path gets `coreTalent` (the core talent that named it) and `talents` (its other talents), talents lose `path`, and text blocks lose `variant` (it becomes the badge: none or `plain` → "Guide", `advice` → "Advice", `optional` → "Optional", `example` → "Example", `growth` → "Growth") and `title` (it becomes a bold first line of the body). A document already in today's format is left alone.
+There is no conversion from the format before #100 (decided 2026-12-18): a saved world or character snapshot whose talents still name a `path`, or whose text blocks still carry `title` or `variant`, fails strict validation and loads leniently with problems.
 
 A talent with `blocks` gets its own page in the flow, right after the step holding the `talent-picker`. Weapon Mastery and Spellcraft work this way today.
 

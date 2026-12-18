@@ -5,7 +5,7 @@ import { entryId, tableSchema, type Table } from '@/schema/table';
 import { indexBinds } from '@/schema/world-index';
 import { pathSchema, stepSchema, talentSchema, type World } from '@/schema/world';
 import { z } from 'zod';
-import { migrateWorld } from './migrate-world';
+import { stripBookPages } from './strip-book-pages';
 
 /**
  * The part of a world one character needs to be read without that world: the world's name,
@@ -105,7 +105,7 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
 
 /** A world rebuilt from a character's snapshot, or null when it has none or it isn't valid. */
 export function snapshotWorld(character: Pick<Character, 'worldId' | 'worldSnapshot'>): World | null {
-    const result = storedSnapshotSchema.safeParse(migrateWorld(character.worldSnapshot));
+    const result = storedSnapshotSchema.safeParse(stripBookPages(character.worldSnapshot));
     if (!result.success || result.data.world.id !== character.worldId) return null;
     const { world, steps, talents, paths, tables } = result.data;
     const tableMap: Record<string, Table> = tables;
