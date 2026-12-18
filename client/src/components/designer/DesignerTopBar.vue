@@ -20,15 +20,10 @@
             </ButtonBar>
         </div>
         <div class="flex items-center justify-end gap-3 grow basis-0">
-            <button
-                class="designer-bar__problems flex items-center gap-1.5 px-2.5 py-1"
-                :class="{ 'designer-bar__problems--none': !problems }"
-                data-action="show-problems"
-                @click="emit('problems')"
-            >
+            <Button data-action="show-problems" @click="emit('problems')">
                 <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
-            </button>
+            </Button>
             <span v-if="designer.dirty" class="designer-bar__unsaved" data-unsaved>{{ t('Designer.unsaved') }}</span>
             <Button data-action="export-world" @click="emit('export')">
                 <i class="fas fa-file-download"></i>
@@ -83,25 +78,6 @@ const problems = computed(() => designer.loaded?.errors.length ?? 0);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-}
-
-.designer-bar__problems {
-    font-size: 1.4rem;
-    color: var(--color-gold);
-    border-radius: var(--radius);
-
-    i {
-        color: inherit;
-    }
-
-    &:hover,
-    &:focus-visible {
-        background-color: var(--overlay);
-    }
-}
-
-.designer-bar__problems--none {
-    color: var(--primary);
 }
 
 .designer-bar__unsaved {

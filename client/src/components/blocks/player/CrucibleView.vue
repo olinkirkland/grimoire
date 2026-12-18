@@ -26,17 +26,16 @@
             </template>
         </TableCard>
         <div v-if="words.length" class="flex flex-wrap items-center justify-center gap-3">
-            <button
+            <Button
                 v-for="(word, index) in words"
                 :key="index"
                 type="button"
-                class="crucible-view__chip py-1 px-3"
-                :class="{ 'crucible-view__chip--off': !word.on }"
+                :pressed="word.on"
                 :aria-pressed="word.on"
                 @click="toggleWord(index)"
             >
                 {{ word.label }}
-            </button>
+            </Button>
             <Button primary :disabled="!phrase || !canWrite" @click="usePhrase">
                 <i class="fas fa-arrow-down"></i>
                 <span>{{ t('Create.Crucible.use', { phrase }) }}</span>
@@ -151,21 +150,6 @@ async function copyWord(label: string) {
 </script>
 
 <style scoped lang="scss">
-.crucible-view__chip {
-    border: 1px solid var(--primary);
-    border-radius: 5px;
-    background-color: var(--primary-light);
-    color: var(--primary-dark);
-    cursor: pointer;
-
-    &--off {
-        background: none;
-        border-style: dashed;
-        color: var(--surface-dark);
-        text-decoration: line-through;
-    }
-}
-
 .crucible-view__pick {
     background: none;
     border: none;

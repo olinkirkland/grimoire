@@ -27,17 +27,17 @@
             <span class="rail-item__label">{{ label || t('Designer.Rail.untitled') }}</span>
         </button>
         <div class="rail-item__tools flex shrink-0">
-            <button
-                class="rail-item__tool p-1.5"
+            <Button
+                icon
                 :title="t('Designer.Rail.rename')"
                 :aria-label="t('Designer.Rail.rename')"
                 data-action="rename-step"
                 @click="start"
             >
                 <i class="fas fa-pen"></i>
-            </button>
-            <button
-                class="rail-item__tool p-1.5"
+            </Button>
+            <Button
+                icon
                 :disabled="first"
                 :title="t('Designer.Rail.up')"
                 :aria-label="t('Designer.Rail.up')"
@@ -45,9 +45,9 @@
                 @click="emit('move', -1)"
             >
                 <i class="fas fa-arrow-up"></i>
-            </button>
-            <button
-                class="rail-item__tool p-1.5"
+            </Button>
+            <Button
+                icon
                 :disabled="last"
                 :title="t('Designer.Rail.down')"
                 :aria-label="t('Designer.Rail.down')"
@@ -55,21 +55,22 @@
                 @click="emit('move', 1)"
             >
                 <i class="fas fa-arrow-down"></i>
-            </button>
-            <button
-                class="rail-item__tool rail-item__tool--danger p-1.5"
+            </Button>
+            <Button
+                icon
                 :title="t('Designer.Rail.remove')"
                 :aria-label="t('Designer.Rail.remove')"
                 data-action="remove-step"
                 @click="emit('remove')"
             >
                 <i class="fas fa-trash"></i>
-            </button>
+            </Button>
         </div>
     </li>
 </template>
 
 <script setup lang="ts">
+import Button from '@/components/ui/Button.vue';
 import { nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -155,30 +156,5 @@ function cancel() {
         outline: 2px solid var(--primary-dark);
         outline-offset: 2px;
     }
-}
-
-.rail-item__tool {
-    font-size: 1.2rem;
-    border-radius: var(--radius);
-    color: var(--surface-dark);
-
-    i {
-        color: inherit;
-    }
-
-    &:hover:not(:disabled),
-    &:focus-visible {
-        color: var(--primary-dark);
-        background-color: var(--overlay);
-    }
-
-    &:disabled {
-        opacity: 0.4;
-        cursor: default;
-    }
-}
-
-.rail-item__tool--danger:hover:not(:disabled) {
-    color: var(--danger);
 }
 </style>

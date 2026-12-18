@@ -14,23 +14,3 @@
         outline-offset: 2px;
     }
 }
-
-@mixin designer-icon-button {
-    border-radius: var(--radius);
-    color: var(--surface-dark);
-
-    i {
-        color: inherit;
-    }
-
-    &:hover:not(:disabled),
-    &:focus-visible {
-        color: var(--primary-dark);
-        background-color: var(--overlay);
-    }
-
-    &:disabled {
-        opacity: 0.4;
-        cursor: default;
-    }
-}
