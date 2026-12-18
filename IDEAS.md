@@ -50,12 +50,6 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
 
 - Designer: Add-a-Block selector: Create small "Skeleton" blocks here to preview what they look like.
 - Designer: New Steps should have uuids as their step ids, so should all the data items (Paths/talents/lists)
-
-- World panel (Home Screen):
-    - Remove globe icon
-    - Remove book icon from Manage Worlds button
-    - Put the current world text display on the left of the panel
-    - Put the Manage Worlds button on the right
 - Manage Worlds modal:
     - Title -> "Manage Worlds"
     - Remove Close button in footer
@@ -66,7 +60,16 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
     - name should not be bolded, but dark primary when selected as current
     - Add a <p> at the top explaining what this modal is and what Worlds are.
 
-- Home Page > Character Cards List:
-    - I want the character cards to be on a horizontal scrollable carousel, slightly overlapping, and with a central card easily visible. See reference image references\graphics\dragon-age-inquisition-cards.png
-    - Don't have hte chevrons in the middle, instead put them below the carousel. Make it scrollable with a scrollwheel, or click and drag (so mobile can scroll).
-    - The cards to the left and right of the currently selected card should rotate a tiny bit in that direction, not as extreme as in the reference image
+- Home Page layout changes:
+    - Reference image references\graphics\home-page-layout.png
+
+    - World panel:
+        - Remove globe icon
+        - Remove book icon from Manage Worlds button
+        - Put the current world text display on the left of the panel
+        - Put the Manage Worlds button on the right
+
+    - Home Page > Character Cards List:
+        - I want the character cards to be on a horizontal scrollable carousel, slightly overlapping, and with a central card easily visible.
+        - Don't have hte chevrons in the middle, instead put them below the carousel. Make it scrollable with a scrollwheel, or click and drag (so mobile can scroll).
+        - The cards to the left and right of the currently selected card should rotate a tiny bit in that direction, not as extreme as in the reference image
