@@ -307,6 +307,18 @@ PR #25, `feat/86-rail-item`. New `designer/RailListItem.vue`, shared by step row
 - Guesses: the selected name wraps instead of ellipsis; tools stay in the DOM for every step, made `inert` when not selected; added/removed rows appear and vanish instantly (`:css="false"` on enter/leave).
 - Merge note: PR #24 adds `NO_AUTOFILL` to the old rename input in `StepRailItem.vue`; the input now lives in `RailListItem.vue`, so the conflict fix moves it there.
 
+### Transitions (#87)
+
+Checked at 1280x720: route, step (by direction), modal, new-tab fade and designer canvas transitions all apply the right classes; no console errors. The Browser pane was in the background, so animation frames were throttled: classes were checked, but smoothness was not watched.
+
+- **Check:** watch the transitions yourself, at normal speed (pages, steps forward/back, Manage worlds modal, picking a path adds the core-talent tab, designer rail).
+- **Guess:** desktop modals fade (0.2s). Legacy had no desktop modal animation; below 768px the dialog also slides up 2rem.
+- **Guess:** the lock popover uses the legacy "slide in from below" (5px) and has no leave animation, like legacy tooltips.
+- **Guess:** when a tab is removed it fades in place, then the tabs after it snap left (no slide).
+- **Guess:** the designer canvas doesn't slide when a step is moved up/down (keyed by step id).
+- **Note:** `client/vitest.setup.ts` stubs `Transition`/`TransitionGroup` for all tests (no Vue Test Utils dependency); `Modal.test.ts` opts out with `vi.unmock('vue')`.
+- **Note:** a leaving page gets `position: absolute` with full size (legacy's `.page` values), so it doesn't shrink while fading.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
