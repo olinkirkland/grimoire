@@ -65,6 +65,5 @@ describe('test world content', () => {
             'mastered-theorem',
             'specialty-school'
         ]);
-        for (const talent of talents) expect(talent.page, talent.id).toBeGreaterThan(0);
     });
 });

@@ -5,6 +5,7 @@
                 v-model="query"
                 class="json-tree__search grow px-2 py-1"
                 type="search"
+                v-bind="NO_AUTOFILL"
                 :placeholder="t('Inspector.search')"
                 :aria-label="t('Inspector.search')"
                 @keydown.down.prevent="focusRow(activeIndex)"
@@ -69,6 +70,7 @@
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { flattenTree, initialExpanded, searchTree, splitMatches, type TreeRow } from '@/utils/json-tree';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';

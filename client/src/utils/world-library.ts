@@ -2,6 +2,7 @@ import { loadWorldLeniently, parseWorld, type ValidationError, type World } from
 import { idSchema } from '@/schema/primitives';
 import { v4 as uuid } from 'uuid';
 import type { StoredRead } from './storage-util';
+import { stripBookPages } from './strip-book-pages';
 
 /** A world document as the library keeps it: any JSON object with a usable id. The rest may be unfinished. */
 export type WorldDocument = Record<string, unknown> & { id: string };
@@ -17,9 +18,10 @@ export const UNTITLED_WORLD = 'Untitled World';
 
 /** Loads any document: valid ones as they are, others with what can't be used left out. */
 export function loadDocument(document: unknown, fallbackId: string): LoadedWorld {
-    const result = parseWorld(document);
+    const clean = stripBookPages(document);
+    const result = parseWorld(clean);
     if (result.ok) return { world: result.value, errors: [] };
-    return { world: loadWorldLeniently(document, { id: fallbackId, name: UNTITLED_WORLD }), errors: result.errors };
+    return { world: loadWorldLeniently(clean, { id: fallbackId, name: UNTITLED_WORLD }), errors: result.errors };
 }
 
 function isDocument(value: unknown): value is WorldDocument {
@@ -41,7 +43,7 @@ export function parseStoredWorlds(
     let dropped = false;
     for (const entry of stored.value as unknown[]) {
         if (isDocument(entry) && entry.id !== reservedId && !worlds.some((kept) => kept.id === entry.id))
-            worlds.push(entry);
+            worlds.push(stripBookPages(entry));
         else dropped = true;
     }
     return { worlds, dropped };
@@ -86,7 +88,7 @@ export type WorldImport =
 export function readWorldText(text: string): WorldImport {
     let input: unknown;
     try {
-        input = JSON.parse(text);
+        input = stripBookPages(JSON.parse(text) as unknown);
     } catch {
         return { ok: false, error: 'bad-json', errors: [] };
     }

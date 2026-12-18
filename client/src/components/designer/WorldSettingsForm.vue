@@ -6,6 +6,7 @@
                 class="world-settings__field px-2.5 py-2"
                 :value="setting('name')"
                 data-setting="name"
+                v-bind="NO_AUTOFILL"
                 @input="onInput('name', $event)"
             />
         </label>
@@ -16,6 +17,7 @@
                 rows="6"
                 :value="setting('description')"
                 data-setting="description"
+                v-bind="NO_AUTOFILL"
                 @input="onInput('description', $event)"
             ></textarea>
         </label>
@@ -24,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { useDesignerStore } from '@/store/designer-store';
 import { worldSetting, type WorldSettingKey } from '@/utils/designer-draft';
 import { useI18n } from 'vue-i18n';

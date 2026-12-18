@@ -51,7 +51,7 @@ Taken from what today's steps use (legacy `client/src/components/steps/`).
 
 | Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/`    |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------- |
-| `text`                    | Instructions, a badge (advice / optional / example), growth note, page reference                                       | every step                                                | `ReferenceCard`, `Card`     |
+| `text`                    | Instructions, a badge (advice / optional / example), growth note                                                       | every step                                                | `ReferenceCard`, `Card`     |
 | `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`                |
 | `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`                |
 | `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`    |
@@ -119,13 +119,14 @@ Text blocks, unused talents, other paths and unpicked table entries are left out
 
 ## Talents
 
+Book page numbers were removed from the format (2026-12-18): paths, talents and `text` blocks no longer have a `page` field. Old documents that still carry one are cleaned when they load.
+
 ```json
 {
     "id": "mastered-theorem",
     "name": "Mastered Theorem",
     "path": "wizard",
     "core": false,
-    "page": 87,
     "text": "Choose one of your spell theorems…",
     "growth": null,
     "prerequisites": [{ "kind": "tag", "tag": "spellcaster" }],

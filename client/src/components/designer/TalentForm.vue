@@ -70,14 +70,6 @@
                 :value="fields.growth ?? undefined"
                 @update="set('growth', $event)"
             />
-            <NumberInput
-                :label="t('Designer.Field.page')"
-                name="page"
-                optional
-                :min="1"
-                :value="fields.page"
-                @update="set('page', $event)"
-            />
             <StringListInput
                 :label="t('Designer.Talent.tags')"
                 name="tags"
@@ -117,13 +109,12 @@ import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
 import CheckboxInput from './fields/CheckboxInput.vue';
-import NumberInput from './fields/NumberInput.vue';
 import RefInput from './fields/RefInput.vue';
 import StringListInput from './fields/StringListInput.vue';
 import TextInput from './fields/TextInput.vue';
 
 // The drawer form of a talent (by its place in the draft's `talents`): every field the talent schema allows, with
-// a warning when its path doesn't have exactly one core talent, its prerequisites and trackers, its page, its
+// a warning when its path doesn't have exactly one core talent, its prerequisites and trackers, its
 // actions (move within the world's talent list, remove after a confirm) and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();

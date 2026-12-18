@@ -10,13 +10,12 @@
             <slot></slot>
         </div>
         <input
-            v-bind="attrs"
             class="block w-full overflow-hidden h-full pl-1.5"
             :value="modelValue"
             @input="onInput"
             @keydown.enter="onPressEnterKey"
             ref="input"
-            autocomplete="off"
+            v-bind="{ ...attrs, ...NO_AUTOFILL }"
             @focus="showClearButton = true"
             @blur="onBlur"
         />
@@ -35,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { computed, ref, useAttrs, useSlots } from 'vue';
 
 defineProps<{

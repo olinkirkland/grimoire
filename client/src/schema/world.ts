@@ -1,7 +1,7 @@
 import { blockSchema } from '@/blocks/registry';
 import { trackerConfig } from '@/blocks/tracker';
 import { z } from 'zod';
-import { gameTextSchema, idSchema, pageSchema } from './primitives';
+import { gameTextSchema, idSchema } from './primitives';
 import { tableSchema } from './table';
 
 export const stepSchema = z.strictObject({
@@ -16,7 +16,6 @@ export const pathSchema = z.strictObject({
     /** Other names for the path, e.g. "Blademaster, Warrior, Sergeant". */
     also: gameTextSchema.optional(),
     description: gameTextSchema,
-    page: pageSchema.optional(),
     /** What following this path gives, e.g. `spellcaster`; `tag` prerequisites read it. */
     tags: z.array(idSchema).optional()
 });
@@ -42,7 +41,6 @@ export const talentSchema = z.strictObject({
     name: gameTextSchema,
     path: idSchema,
     core: z.boolean(),
-    page: pageSchema.optional(),
     text: gameTextSchema,
     growth: gameTextSchema.nullable().optional(),
     /** What holding this talent gives, e.g. `spellcaster`; `tag` prerequisites read it. */
