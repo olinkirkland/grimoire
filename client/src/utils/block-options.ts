@@ -12,6 +12,8 @@ export interface BlockOption {
     subtitle?: string;
     text?: string;
     tags?: string[];
+    /** Set on a path option: its core talent's name, for the path card. */
+    path?: { coreTalent?: string };
     payload?: Record<string, PayloadValue>;
 }
 
@@ -43,7 +45,8 @@ export function sourceOptions(
             id: path.id,
             label: path.name,
             subtitle: path.also,
-            text: path.description
+            text: path.description,
+            path: { coreTalent: world.talents.find((talent) => talent.path === path.id && talent.core)?.name }
         }));
     }
     const value = fields[source];

@@ -2,9 +2,24 @@
     <div class="choice flex flex-col gap-3 w-full">
         <h4 v-if="block.label" class="choice__label">{{ block.label }}</h4>
         <p v-if="!options.length" class="muted">{{ t('Create.Choice.no-options') }}</p>
-        <ul v-else class="choice__options grid gap-4" :class="{ 'choice__options--wide': hasText }">
+        <ul
+            v-else
+            class="choice__options grid gap-4"
+            :class="hasPaths ? 'choice__options--paths' : { 'choice__options--wide': hasText }"
+        >
             <li v-for="option in options" :key="option.id" class="flex">
+                <PathCard
+                    v-if="option.path"
+                    :name="option.label"
+                    :also="option.subtitle"
+                    :description="option.text"
+                    :core-talent="option.path.coreTalent"
+                    :selected="selected.includes(option.id)"
+                    class="choice__option h-full w-full"
+                    @toggle="toggle(option)"
+                />
                 <ToggleCard
+                    v-else
                     :selected="selected.includes(option.id)"
                     class="choice__option h-full"
                     role="button"
@@ -34,6 +49,7 @@
 <script setup lang="ts">
 import type { ChoiceBlock } from '@/blocks/choice';
 import InputGroup from '@/components/ui/InputGroup.vue';
+import PathCard from '@/components/ui/PathCard.vue';
 import RichText from '@/components/ui/RichText.vue';
 import ToggleCard from '@/components/ui/ToggleCard.vue';
 import { filterOptions, sourceOptions, type BlockOption } from '@/utils/block-options';
@@ -52,6 +68,7 @@ const options = computed(() =>
     filterOptions(allOptions.value, props.block.filterBy ? fields.value[props.block.filterBy] : undefined)
 );
 const hasText = computed(() => options.value.some((option) => option.text));
+const hasPaths = computed(() => options.value.some((option) => option.path));
 
 /** The answer when it is the player's own words rather than one of the options. */
 const customValue = computed(() => {
@@ -97,6 +114,14 @@ function onCustom(text: string) {
 
 .choice__options {
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+
+    &--paths {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        @media (max-width: 767px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
 
     &--wide {
         grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
