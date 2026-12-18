@@ -1,7 +1,6 @@
 <template>
     <nav ref="row" class="creation-rail w-full overflow-x-auto" :aria-label="t('Create.pages')">
-        <!-- Tabs that come and go (core talent, talent pages) fade; the others slide over to make room. -->
-        <TransitionGroup tag="ol" name="rail-tab" class="flex w-fit mx-auto">
+        <ol class="flex w-fit mx-auto">
             <li v-for="(entry, index) in entries" :key="`${entry.kind}-${entry.id}`" class="flex">
                 <router-link
                     :to="entryLocation(entry)"
@@ -22,7 +21,7 @@
                     </span>
                 </router-link>
             </li>
-        </TransitionGroup>
+        </ol>
     </nav>
 </template>
 
@@ -73,28 +72,6 @@ watch(
     box-shadow: var(--shadow-sm);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-}
-
-.rail-tab-enter-active,
-.rail-tab-leave-active {
-    transition: opacity 0.2s ease;
-}
-
-.rail-tab-enter-from,
-.rail-tab-leave-to {
-    opacity: 0;
-}
-
-.rail-tab-move {
-    transition: transform 0.2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .rail-tab-enter-active,
-    .rail-tab-leave-active,
-    .rail-tab-move {
-        transition: none;
-    }
 }
 
 .creation-rail__tab {

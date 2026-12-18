@@ -115,7 +115,7 @@ describe('TheDesignerPage', () => {
         expect(find('[data-panel="steps"]')?.getAttribute('aria-pressed')).toBe('true');
         await click('[data-action="add-step"]');
         expect(railLabels()).toEqual(['One', 'New step']);
-        expect(find('[data-unsaved]')).not.toBeNull();
+        expect(find('[data-save-label]')?.textContent).toBe('Save*');
         // Rows carry no step numbers and no tools: a drag grip, then the name.
         expect(findAll('[data-rail-step] .rail-item__select').map((row) => row.textContent?.trim())).toEqual([
             'One',
@@ -141,7 +141,7 @@ describe('TheDesignerPage', () => {
         await click('[data-action="confirm-remove-step"]');
         expect(railLabels()).toEqual(['One']);
         await click('[data-action="save-world"]');
-        expect(find('[data-unsaved]')).toBeNull();
+        expect(find('[data-save-label]')?.textContent).toBe('Save');
         expect(
             useWorldStore()
                 .worldById('half')
@@ -173,7 +173,7 @@ describe('TheDesignerPage', () => {
         name.dispatchEvent(new Event('input'));
         await nextTick();
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');
-        expect(find('[data-unsaved]')).not.toBeNull();
+        expect(find('[data-save-label]')?.textContent).toBe('Save*');
         await click('[data-action="close-settings"]');
         await vi.waitFor(() => expect(find('[data-settings-modal]')).toBeNull());
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');

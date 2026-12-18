@@ -22,10 +22,7 @@
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="properties-drawer__title">{{ t('Designer.Drawer.block') }}</h3>
-                <div class="flex items-center gap-1.5">
-                    <BlockActions :index="selectedBlock.index" :type-label="typeLabel" />
-                    <CloseButton @click="designer.clearSelection()" />
-                </div>
+                <CloseButton @click="designer.clearSelection()" />
             </div>
             <p class="properties-drawer__type" data-block-type>{{ typeLabel }}</p>
             <component
@@ -41,6 +38,7 @@
                 <summary class="properties-drawer__summary">{{ t('Designer.Drawer.json') }}</summary>
                 <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
             </details>
+            <BlockActions :index="selectedBlock.index" :type-label="typeLabel" />
         </template>
         <template v-else>
             <StepProperties

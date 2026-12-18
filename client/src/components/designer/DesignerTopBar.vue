@@ -5,8 +5,7 @@
         <div class="flex items-center gap-3 grow min-w-0">
             <strong class="designer-bar__name min-w-0" data-designer-name>{{ name }}</strong>
             <Button data-action="world-settings" @click="emit('settings')">
-                <i class="fas fa-globe"></i>
-                <span>{{ t('Designer.Settings.title') }}</span>
+                {{ t('Designer.Settings.title') }}
             </Button>
         </div>
         <div class="shrink-0" role="group" :aria-label="t('Designer.mode')">
@@ -29,14 +28,18 @@
                 <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
             </Button>
-            <span v-if="designer.dirty" class="designer-bar__unsaved" data-unsaved>{{ t('Designer.unsaved') }}</span>
             <Button data-action="export-world" @click="emit('export')">
-                <i class="fas fa-file-download"></i>
-                <span>{{ t('Designer.export') }}</span>
+                {{ t('Designer.export') }}
             </Button>
-            <Button primary :disabled="!designer.dirty" data-action="save-world" @click="emit('save')">
-                <i class="fas fa-save"></i>
-                <span>{{ t('Designer.save') }}</span>
+            <Button
+                primary
+                :disabled="!designer.dirty"
+                :title="designer.dirty ? t('Designer.save-unsaved') : undefined"
+                :aria-label="designer.dirty ? t('Designer.save-unsaved') : undefined"
+                data-action="save-world"
+                @click="emit('save')"
+            >
+                <span data-save-label>{{ designer.dirty ? `${t('Designer.save')}*` : t('Designer.save') }}</span>
             </Button>
             <Button data-action="exit-designer" @click="emit('exit')">
                 <i class="fas fa-sign-out-alt"></i>
@@ -76,12 +79,5 @@ const problems = computed(() => designer.loaded?.errors.length ?? 0);
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-}
-
-.designer-bar__unsaved {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-    white-space: nowrap;
 }
 </style>
