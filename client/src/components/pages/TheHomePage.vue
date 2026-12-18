@@ -1,5 +1,5 @@
 <template>
-    <main class="home w-full grow overflow-y-auto px-8 py-12 flex flex-col items-center gap-10 max-md:px-6 max-md:py-8">
+    <main class="home w-full min-h-full px-8 py-12 flex flex-col items-center gap-10 max-md:px-6 max-md:py-8">
         <header class="flex flex-col items-center gap-2">
             <h1 class="logo">{{ t('Brand.name') }}</h1>
             <p class="muted">{{ t('Brand.tagline') }}</p>
