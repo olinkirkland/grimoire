@@ -82,7 +82,8 @@ describe('TheDesignerPage', () => {
         expect(find('[data-drawer-hint]')).not.toBeNull();
         frames[0].click();
         await nextTick();
-        expect(find('[data-block-type]')?.textContent?.trim()).toBe(testWorld.steps[0].blocks[0].type);
+        expect(find(`[data-designer-form="${testWorld.steps[0].blocks[0].type}"]`)).not.toBeNull();
+        expect(find('[data-block-json-section]')?.hasAttribute('open')).toBe(false);
         expect(JSON.parse(find('[data-block-json]')?.textContent ?? '')).toEqual(testWorld.steps[0].blocks[0]);
     });
 
@@ -152,5 +153,58 @@ describe('TheDesignerPage', () => {
         await click('[data-action="discard-leave"]');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'));
         expect(useWorldStore().worldById('half')?.steps).toHaveLength(1);
+    });
+
+    it('adds a block from the palette, edits it live and clears an optional field', async () => {
+        await mountAt('/designer/half');
+        expect(find('[data-block-palette]')).not.toBeNull();
+        await click('[data-add-block="text"]');
+        expect(findAll('[data-canvas-block]')).toHaveLength(3);
+        expect(find('[data-designer-form="text"]')).not.toBeNull();
+        const body = find('[data-field="body"]') as HTMLTextAreaElement;
+        body.value = 'Pick a name.';
+        body.dispatchEvent(new Event('input'));
+        await nextTick();
+        expect(find('[data-canvas-block="2"]')?.textContent).toContain('Pick a name.');
+        const title = find('[data-field="title"]') as HTMLInputElement;
+        title.value = 'Name';
+        title.dispatchEvent(new Event('input'));
+        await nextTick();
+        title.value = '';
+        title.dispatchEvent(new Event('input'));
+        await nextTick();
+        expect(JSON.parse(find('[data-block-json]')?.textContent ?? '')).toEqual({
+            type: 'text',
+            body: 'Pick a name.'
+        });
+    });
+
+    it('shows an invalid block in its form with its problems, and fixes it', async () => {
+        await mountAt('/designer/half');
+        await click('[data-canvas-block="1"]');
+        expect(find('[data-designer-form="text"]')).not.toBeNull();
+        expect(find('[data-block-problem]')?.textContent).toContain('body');
+        const body = find('[data-field="body"]') as HTMLTextAreaElement;
+        body.value = 'Fixed';
+        body.dispatchEvent(new Event('input'));
+        await nextTick();
+        expect(find('[data-block-problems]')).toBeNull();
+        expect(find('[data-broken-block]')).toBeNull();
+    });
+
+    it('moves a block and removes it after a confirm', async () => {
+        await mountAt('/designer/half');
+        await click('[data-canvas-block="0"]');
+        await click('[data-action="move-block-down"]');
+        expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
+        expect(find('[data-canvas-block="1"]')?.classList.contains('canvas-block--selected')).toBe(true);
+        await click('[data-action="remove-block"]');
+        await click('[data-action="cancel"]');
+        expect(findAll('[data-canvas-block]')).toHaveLength(2);
+        await click('[data-action="remove-block"]');
+        await click('[data-action="confirm-remove-block"]');
+        expect(findAll('[data-canvas-block]')).toHaveLength(1);
+        expect(find('[data-designer-canvas]')?.textContent).not.toContain('Hello there');
+        expect(find('[data-block-palette]')).not.toBeNull();
     });
 });

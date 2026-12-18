@@ -14,19 +14,32 @@
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="properties-drawer__title">{{ t('Designer.Drawer.block') }}</h3>
-                <CloseButton @click="designer.clearSelection()" />
+                <div class="flex items-center gap-1.5">
+                    <BlockActions :index="selectedBlock.index" :count="blockCount" :type-label="typeLabel" />
+                    <CloseButton @click="designer.clearSelection()" />
+                </div>
             </div>
-            <p class="properties-drawer__type" data-block-type>
-                {{ selectedBlock.type ?? t('Designer.unknown-type') }}
-            </p>
-            <!-- #64 fills `designerForms`; a type with a form gets it here instead of the JSON. -->
-            <component :is="form" v-if="form" :block="selectedBlock.raw" @update="onUpdate" />
-            <template v-else>
-                <p class="properties-drawer__note">{{ t('Designer.Drawer.forms-later') }}</p>
-                <pre class="properties-drawer__json p-3 overflow-auto" data-block-json>{{ json }}</pre>
-            </template>
+            <p class="properties-drawer__type" data-block-type>{{ typeLabel }}</p>
+            <component
+                :is="form"
+                v-if="form"
+                :key="`${designer.stepIndex}-${selectedBlock.index}`"
+                :block="selectedBlock.raw"
+                @update="onUpdate"
+            />
+            <p v-else class="properties-drawer__note" data-no-form>{{ t('Designer.Drawer.no-form') }}</p>
+            <BlockProblems :block="selectedBlock.raw" />
+            <details class="properties-drawer__details" data-block-json-section>
+                <summary class="properties-drawer__summary">{{ t('Designer.Drawer.json') }}</summary>
+                <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
+            </details>
         </template>
-        <p v-else class="properties-drawer__hint" data-drawer-hint>{{ t('Designer.Drawer.hint') }}</p>
+        <template v-else>
+            <p class="properties-drawer__hint" data-drawer-hint>
+                {{ t(designer.stepIndex === -1 ? 'Designer.Drawer.hint' : 'Designer.Drawer.hint-add') }}
+            </p>
+            <BlockPalette v-if="designer.stepIndex !== -1" />
+        </template>
     </aside>
 </template>
 
@@ -36,23 +49,33 @@ import { useDesignerStore } from '@/store/designer-store';
 import { canvasBlocks } from '@/utils/designer-canvas';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import BlockActions from './BlockActions.vue';
+import BlockPalette from './BlockPalette.vue';
+import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import WorldSettingsForm from './WorldSettingsForm.vue';
 
-// The properties drawer: World Settings, or the selected block's designer form. Until #64 brings the forms,
-// a block shows its type and its stored config as read-only JSON.
+// The properties drawer: World Settings; or the selected block's designer form, with its actions, its own
+// problems and its stored JSON (collapsed); or, with nothing selected, the block palette for the step on the canvas.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
+const blocks = computed(() =>
+    designer.draft && designer.loaded ? canvasBlocks(designer.draft, designer.loaded.world, designer.stepIndex) : []
+);
+const blockCount = computed(() => blocks.value.length);
 const selectedBlock = computed(() => {
     const selection = designer.selection;
-    if (selection?.kind !== 'block' || !designer.draft || !designer.loaded) return null;
-    return canvasBlocks(designer.draft, designer.loaded.world, designer.stepIndex)[selection.index] ?? null;
+    return selection?.kind === 'block' ? (blocks.value[selection.index] ?? null) : null;
 });
 const form = computed(() => designerFormFor(selectedBlock.value?.type ?? null));
+const typeLabel = computed(() => {
+    const type = selectedBlock.value?.type;
+    return type && form.value ? t(`Designer.Blocks.${type}.name`) : (type ?? t('Designer.unknown-type'));
+});
 const json = computed(() => JSON.stringify(selectedBlock.value?.raw, null, 4));
 
-/** The seam for #64: a form's new block replaces the stored one in the draft. */
+/** A form's new block replaces the stored one in the draft. */
 function onUpdate(block: unknown) {
     if (designer.selection?.kind === 'block') designer.updateBlock(designer.selection.index, block);
 }
@@ -81,6 +104,15 @@ function onUpdate(block: unknown) {
     font-size: 1.4rem;
     font-style: italic;
     color: var(--surface-dark);
+}
+
+.properties-drawer__summary {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--surface-dark);
+    cursor: pointer;
 }
 
 .properties-drawer__json {

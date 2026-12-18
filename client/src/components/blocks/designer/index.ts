@@ -1,22 +1,40 @@
 import type { BlockTypeName } from '@/blocks/registry';
 import type { Component } from 'vue';
+import ChoiceForm from './ChoiceForm.vue';
+import CrucibleForm from './CrucibleForm.vue';
+import PlusMinusForm from './PlusMinusForm.vue';
+import StatsForm from './StatsForm.vue';
+import TalentPickerForm from './TalentPickerForm.vue';
+import TextFieldForm from './TextFieldForm.vue';
+import TextForm from './TextForm.vue';
+import TextListForm from './TextListForm.vue';
+import TrackerForm from './TrackerForm.vue';
 
 /**
  * The designer form of every block type: the properties-drawer form that edits the block's config in the
- * World Designer. Filled in by #64; until a type has one, the drawer shows its config as read-only JSON.
+ * World Designer.
  *
  * A form gets the stored block as its `block` prop (it may be unfinished, so it is `unknown`) and emits
- * `update` with the whole new block, which the designer writes into the draft. When every type has a form,
- * this becomes a full `Record` and a test checks it like `playerViews`.
+ * `update` with the whole new block, which the designer writes into the draft.
  */
 export interface DesignerFormProps {
     block: unknown;
 }
 
-export const designerForms: Partial<Record<BlockTypeName, Component>> = {};
+export const designerForms: Record<BlockTypeName, Component> = {
+    text: TextForm,
+    'text-field': TextFieldForm,
+    'text-list': TextListForm,
+    choice: ChoiceForm,
+    'plus-minus': PlusMinusForm,
+    crucible: CrucibleForm,
+    stats: StatsForm,
+    'talent-picker': TalentPickerForm,
+    tracker: TrackerForm
+};
 
-/** The designer form for a block type, if it has one yet. */
+/** The designer form for a block type, or null when the type isn't a known one. */
 export function designerFormFor(type: string | null): Component | null {
     if (type === null || !Object.prototype.hasOwnProperty.call(designerForms, type)) return null;
-    return designerForms[type as BlockTypeName] ?? null;
+    return designerForms[type as BlockTypeName];
 }

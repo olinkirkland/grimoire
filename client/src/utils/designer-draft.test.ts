@@ -3,9 +3,12 @@ import {
     addStep,
     copyDocument,
     freshStepId,
+    insertBlock,
+    moveBlock,
     moveStep,
     NEW_STEP_LABEL,
     rawStepLabel,
+    removeBlock,
     removeStep,
     renameStep,
     replaceBlock,
@@ -82,5 +85,38 @@ describe('designer draft helpers', () => {
         const next = replaceBlock(original, 0, 1, { type: 'y' });
         expect((next.steps as { blocks: unknown[] }[])[0].blocks).toEqual([{ type: 'text' }, { type: 'y' }]);
         expect(replaceBlock(original, 0, 4, {})).toBe(original);
+    });
+});
+
+describe('designer draft block helpers', () => {
+    const blocks = (document: WorldDocument, step = 0) =>
+        (document.steps as { blocks: { n: number }[] }[])[step].blocks.map((block) => block.n);
+    const original = doc([{ id: 'a', blocks: [{ n: 1 }, { n: 2 }, { n: 3 }] }, 'junk']);
+
+    it('inserts a block at the end or after a block, leaving the original alone', () => {
+        const atEnd = insertBlock(original, 0, { n: 4 });
+        expect(atEnd.index).toBe(3);
+        expect(blocks(atEnd.document)).toEqual([1, 2, 3, 4]);
+        const after = insertBlock(original, 0, { n: 4 }, 0);
+        expect(after.index).toBe(1);
+        expect(blocks(after.document)).toEqual([1, 4, 2, 3]);
+        expect(blocks(original)).toEqual([1, 2, 3]);
+        expect(insertBlock(original, 1, { n: 4 })).toEqual({ document: original, index: -1 });
+        const noBlocks = insertBlock(doc([{ id: 'b', blocks: 'junk' }]), 0, { n: 1 });
+        expect(blocks(noBlocks.document)).toEqual([1]);
+    });
+
+    it('moves a block up and down, and not past either end', () => {
+        expect(blocks(moveBlock(original, 0, 2, -1))).toEqual([1, 3, 2]);
+        expect(blocks(moveBlock(original, 0, 0, 1))).toEqual([2, 1, 3]);
+        expect(moveBlock(original, 0, 0, -1)).toBe(original);
+        expect(moveBlock(original, 0, 2, 1)).toBe(original);
+        expect(moveBlock(original, 1, 0, 1)).toBe(original);
+    });
+
+    it('removes a block', () => {
+        expect(blocks(removeBlock(original, 0, 1))).toEqual([1, 3]);
+        expect(removeBlock(original, 0, 5)).toBe(original);
+        expect(removeBlock(original, 1, 0)).toBe(original);
     });
 });

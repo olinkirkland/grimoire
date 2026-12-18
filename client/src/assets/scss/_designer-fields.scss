@@ -1,0 +1,36 @@
+// Shared look of the designer's form inputs (the World Designer's properties drawer).
+@mixin designer-input {
+    font: inherit;
+    font-size: 1.4rem;
+    color: var(--primary);
+    background-color: var(--background);
+    border: 1px solid var(--surface-dark);
+    border-radius: var(--radius);
+    resize: vertical;
+    min-width: 0;
+
+    &:focus {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: 2px;
+    }
+}
+
+@mixin designer-icon-button {
+    border-radius: var(--radius);
+    color: var(--surface-dark);
+
+    i {
+        color: inherit;
+    }
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        color: var(--primary-dark);
+        background-color: var(--overlay);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: default;
+    }
+}

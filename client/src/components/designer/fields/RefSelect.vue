@@ -1,0 +1,78 @@
+<template>
+    <div class="ref-select flex flex-col gap-1.5">
+        <select
+            :id="id"
+            class="ref-select__input px-2 py-2"
+            :value="typing ? OTHER : current"
+            :aria-label="ariaLabel"
+            :data-field="name"
+            @change="onSelect"
+        >
+            <option v-if="optional || (current === '' && !typing)" value="">{{ t('Designer.Field.none') }}</option>
+            <option v-for="option in options" :key="option" :value="option">{{ option }}</option>
+            <option :value="OTHER">{{ t('Designer.Field.other') }}</option>
+        </select>
+        <input
+            v-if="typing"
+            class="ref-select__input px-2.5 py-2"
+            :value="current"
+            :aria-label="t('Designer.Field.other-value')"
+            :placeholder="t('Designer.Field.other-placeholder')"
+            :data-field-other="name"
+            @input="onType"
+        />
+    </div>
+</template>
+
+<script setup lang="ts">
+import { textValue } from '@/utils/block-fields';
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+// A reference to another part of the world (a table, a bind, a source): a select of what the draft offers, and
+// "Other…" for a free-text value, so an unfinished world (a table not written yet) can still be edited. A stored
+// value the draft doesn't offer opens the free-text input. Emptied, an optional reference emits `undefined`.
+const props = defineProps<{
+    value: unknown;
+    options: readonly string[];
+    id?: string;
+    name?: string;
+    optional?: boolean;
+    ariaLabel?: string;
+}>();
+const emit = defineEmits<{ update: [value: string | undefined] }>();
+const { t } = useI18n();
+
+/** The select's "Other…" entry. Never a valid reference: refs are lowercase with dots and hyphens. */
+const OTHER = '__other__';
+
+const current = computed(() => textValue(props.value));
+const offered = (value: string) => props.options.includes(value);
+const typing = ref(current.value !== '' && !offered(current.value));
+
+watch(current, (value) => {
+    if (value !== '' && !offered(value)) typing.value = true;
+});
+
+function emitValue(value: string) {
+    emit('update', props.optional && !value ? undefined : value);
+}
+
+function onSelect(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    typing.value = value === OTHER;
+    if (value !== OTHER) emitValue(value);
+}
+
+function onType(event: Event) {
+    emitValue((event.target as HTMLInputElement).value);
+}
+</script>
+
+<style scoped lang="scss">
+@use '@/assets/scss/designer-fields' as *;
+
+.ref-select__input {
+    @include designer-input;
+}
+</style>

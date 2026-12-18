@@ -111,4 +111,37 @@ describe('designer store', () => {
         store.selectStep(2);
         expect(store.selection).toEqual({ kind: 'settings' });
     });
+
+    it('adds a default block after the selected one (or at the end) and selects it', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        const blocks = () => (store.steps[0] as { blocks: { type: string }[] }).blocks.map((block) => block.type);
+        store.addBlock('tracker');
+        expect(blocks()).toEqual(['text', 'text', 'tracker']);
+        expect(store.selection).toEqual({ kind: 'block', index: 2 });
+        store.selectBlock(0);
+        store.addBlock('text-field');
+        expect(blocks()).toEqual(['text', 'text-field', 'text', 'tracker']);
+        expect(store.selection).toEqual({ kind: 'block', index: 1 });
+        expect(store.dirty).toBe(true);
+    });
+
+    it('moves and removes blocks, keeping the selection on the same block', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        const bodies = () =>
+            (store.steps[0] as { blocks: { body?: string }[] }).blocks.map((block) => block.body ?? '-');
+        store.selectBlock(0);
+        store.moveBlock(0, 1);
+        expect(bodies()).toEqual(['-', 'Hello']);
+        expect(store.selection).toEqual({ kind: 'block', index: 1 });
+        store.moveBlock(1, 1);
+        expect(bodies()).toEqual(['-', 'Hello']);
+        store.removeBlock(0);
+        expect(bodies()).toEqual(['Hello']);
+        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+        store.removeBlock(0);
+        expect(bodies()).toEqual([]);
+        expect(store.selection).toBeNull();
+    });
 });

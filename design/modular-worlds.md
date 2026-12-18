@@ -43,7 +43,7 @@ World ──► Steps ──► Blocks
 
 Adding a new block type is code. Using one is pure JSON. Because every block type ships its designer form, every creation page gets its design page for free.
 
-**Where the parts live** (decided 2026-12-17): the block module in `client/src/blocks/` holds the config schema, its links and its value schema, and has no Vue code. The views are listed per surface, keyed by block type: player views in `client/src/components/blocks/player/index.ts` and later designer forms in their own list. A test checks that every block type has an entry in each list. This lets the player flow and the designer be built in parallel. (Sheet views lived in `client/src/components/blocks/sheet/index.ts` until the sheet was removed on 2026-12-17; the redesigned sheet will bring its own surface.)
+**Where the parts live** (decided 2026-12-17): the block module in `client/src/blocks/` holds the config schema, its links and its value schema, and has no Vue code. The views are listed per surface, keyed by block type: player views in `client/src/components/blocks/player/index.ts` and designer forms in `client/src/components/blocks/designer/index.ts` (#64; each type's default block for the palette is in `client/src/utils/block-defaults.ts`). A test checks that every block type has an entry in each list. This lets the player flow and the designer be built in parallel. (Sheet views lived in `client/src/components/blocks/sheet/index.ts` until the sheet was removed on 2026-12-17; the redesigned sheet will bring its own surface.)
 
 ## Block catalogue
 

@@ -1,10 +1,16 @@
+import type { BlockTypeName } from '@/blocks/registry';
 import type { FieldValue } from '@/schema';
+import { defaultBlock } from '@/utils/block-defaults';
+import { draftRefs } from '@/utils/block-fields';
 import { isEmptyValue } from '@/utils/character-fields';
 import {
     addStep as addDraftStep,
     documentText,
+    insertBlock,
+    moveBlock as moveDraftBlock,
     moveStep as moveDraftStep,
     rawSteps,
+    removeBlock as removeDraftBlock,
     removeStep as removeDraftStep,
     renameStep as renameDraftStep,
     replaceBlock,
@@ -144,10 +150,45 @@ export const useDesignerStore = defineStore('designer', () => {
         if (selection.value?.kind === 'block') selection.value = null;
     }
 
-    /** Replaces a block of the step on the canvas (the seam for the block forms of #64). */
+    /** Replaces a block of the step on the canvas with what its designer form emitted. */
     function updateBlock(blockIndex: number, block: unknown) {
         if (draft.value && stepIndex.value !== -1)
             update(replaceBlock(draft.value, stepIndex.value, blockIndex, block));
+    }
+
+    /**
+     * Adds the default block of `type` to the step on the canvas, after the selected block (or at the end), and
+     * selects it.
+     */
+    function addBlock(type: BlockTypeName) {
+        if (!draft.value || stepIndex.value === -1) return;
+        const after = selection.value?.kind === 'block' ? selection.value.index : null;
+        const added = insertBlock(draft.value, stepIndex.value, defaultBlock(type, draftRefs(draft.value)), after);
+        if (added.index === -1) return;
+        update(added.document);
+        selectBlock(added.index);
+    }
+
+    /** Moves a block of the step on the canvas up (-1) or down (+1); the selection follows a selected block. */
+    function moveBlock(blockIndex: number, delta: number) {
+        if (!draft.value || stepIndex.value === -1) return;
+        const next = moveDraftBlock(draft.value, stepIndex.value, blockIndex, delta);
+        if (next === draft.value) return;
+        update(next);
+        const selected = selection.value?.kind === 'block' ? selection.value.index : null;
+        if (selected === blockIndex) selectBlock(blockIndex + delta);
+        else if (selected === blockIndex + delta) selectBlock(blockIndex);
+    }
+
+    /** Removes a block of the step on the canvas. A selected block is unselected; a later one keeps its selection. */
+    function removeBlock(blockIndex: number) {
+        if (!draft.value || stepIndex.value === -1) return;
+        const next = removeDraftBlock(draft.value, stepIndex.value, blockIndex);
+        if (next === draft.value) return;
+        update(next);
+        const selected = selection.value?.kind === 'block' ? selection.value.index : null;
+        if (selected === blockIndex) clearSelection();
+        else if (selected !== null && selected > blockIndex) selectBlock(selected - 1);
     }
 
     function setSetting(key: WorldSettingKey, value: string) {
@@ -185,6 +226,9 @@ export const useDesignerStore = defineStore('designer', () => {
         moveStep,
         removeStep,
         updateBlock,
+        addBlock,
+        moveBlock,
+        removeBlock,
         setSetting,
         writeTestField
     };

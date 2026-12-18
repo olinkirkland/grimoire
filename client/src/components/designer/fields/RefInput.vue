@@ -1,0 +1,30 @@
+<template>
+    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint">
+        <RefSelect
+            :id="id"
+            :value="value"
+            :options="options"
+            :name="name"
+            :optional="optional"
+            @update="emit('update', $event)"
+        />
+    </FieldShell>
+</template>
+
+<script setup lang="ts">
+import { useId } from 'vue';
+import FieldShell from './FieldShell.vue';
+import RefSelect from './RefSelect.vue';
+
+// A labelled reference field of a block form (see RefSelect).
+defineProps<{
+    label: string;
+    value: unknown;
+    options: readonly string[];
+    name?: string;
+    optional?: boolean;
+    hint?: string;
+}>();
+const emit = defineEmits<{ update: [value: string | undefined] }>();
+const id = useId();
+</script>
