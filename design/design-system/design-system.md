@@ -77,8 +77,9 @@ the logo only, Piazzolla for h2 titles. Oleo Script Swash Caps is retired. The r
 
 - **Button**: the only 3D element. A darker slab under the face; pressing drops the face onto it. Variants: default,
   primary (one per view: the next step), danger, pressed, disabled (40% opacity), icon-only, XL (home call to action).
-- **Modal** (interim, to be redesigned): a `background` card with `shadow-lg` over a 40% black backdrop; a small
-  `primary-dark` title, a body and a right-aligned row of buttons. Escape or a backdrop click closes it.
+- **Modal** (decided: Tab style, variation 2 in `design/variations/modal.html`, task #94): a `background` card with
+  `shadow-lg` over a 40% black backdrop. The `primary-dark` title sits on a `surface` folder tab rising from the top-left
+  edge; the buttons rest right-aligned in a recessed `surface` tray at the bottom. Escape or a backdrop click closes it.
 - **World panel**: a plain `background` card at the foot of Home: a `surface-dark` globe and "World" label, the world's
   name in `primary-dark`, and a **Manage worlds** button. Context, not a call to action, so no shadow.
 - **World list** (Manage worlds modal): rows split by `surface-border` rules inside one bordered box; the active world's
