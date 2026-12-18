@@ -121,54 +121,65 @@ export function setWorldSetting(document: WorldDocument, key: WorldSettingKey, v
     return { ...document, [key]: value };
 }
 
-/** Replaces the stored block at `blockIndex` of the step at `stepIndex` (what a designer form emitted). */
+/** What holds a list of blocks: a step, or a talent's page. `index` is its place in the draft's `steps` or `talents`. */
+export interface BlockOwner {
+    kind: 'step' | 'talent';
+    index: number;
+}
+
+/** The stored list an owner lives in: `steps` or `talents`. */
+function ownerList(document: WorldDocument, owner: BlockOwner): unknown[] {
+    const list = owner.kind === 'step' ? document.steps : document.talents;
+    return Array.isArray(list) ? (list as unknown[]) : [];
+}
+
+/** The stored blocks of an owner: whatever its `blocks` holds when it is a list, else none. */
+export function ownerBlocks(document: WorldDocument, owner: BlockOwner): unknown[] {
+    return rawStepBlocks(ownerList(document, owner)[owner.index]);
+}
+
+/** Applies `change` to the stored blocks of an owner; the document stays as it is when it returns null. */
+function withOwnerBlocks(
+    document: WorldDocument,
+    owner: BlockOwner,
+    change: (blocks: unknown[]) => unknown[] | null
+): WorldDocument {
+    const list = ownerList(document, owner);
+    const item = record(list[owner.index]);
+    if (!item) return document;
+    const blocks = change([...rawStepBlocks(item)]);
+    if (!blocks) return document;
+    const key = owner.kind === 'step' ? 'steps' : 'talents';
+    return { ...document, [key]: list.map((entry, i) => (i === owner.index ? { ...item, blocks } : entry)) };
+}
+
+/** Replaces the stored block at `blockIndex` of an owner (what a designer form emitted). */
 export function replaceBlock(
     document: WorldDocument,
-    stepIndex: number,
+    owner: BlockOwner,
     blockIndex: number,
     block: unknown
 ): WorldDocument {
-    const steps = rawSteps(document);
-    const step = record(steps[stepIndex]);
-    const blocks = rawStepBlocks(step);
-    if (!step || blockIndex < 0 || blockIndex >= blocks.length) return document;
-    const nextStep = { ...step, blocks: blocks.map((item, i) => (i === blockIndex ? block : item)) };
-    return withSteps(
-        document,
-        steps.map((item, i) => (i === stepIndex ? nextStep : item))
-    );
-}
-
-/** Applies `change` to the stored blocks of the step at `stepIndex`; the document stays as it is when it returns null. */
-function withStepBlocks(
-    document: WorldDocument,
-    stepIndex: number,
-    change: (blocks: unknown[]) => unknown[] | null
-): WorldDocument {
-    const steps = rawSteps(document);
-    const step = record(steps[stepIndex]);
-    if (!step) return document;
-    const blocks = change([...rawStepBlocks(step)]);
-    if (!blocks) return document;
-    return withSteps(
-        document,
-        steps.map((item, i) => (i === stepIndex ? { ...step, blocks } : item))
+    return withOwnerBlocks(document, owner, (blocks) =>
+        blockIndex < 0 || blockIndex >= blocks.length
+            ? null
+            : blocks.map((item, i) => (i === blockIndex ? block : item))
     );
 }
 
 /**
- * Inserts `block` into the step at `stepIndex`: after the block at `after`, or at the end when `after` is null or
- * out of range. Returns the new document and the block's index, or index -1 (and the same document) when the step
- * isn't an object.
+ * Inserts `block` into an owner: after the block at `after`, or at the end when `after` is null or out of range.
+ * Returns the new document and the block's index, or index -1 (and the same document) when the owner isn't an
+ * object.
  */
 export function insertBlock(
     document: WorldDocument,
-    stepIndex: number,
+    owner: BlockOwner,
     block: unknown,
     after: number | null = null
 ): { document: WorldDocument; index: number } {
     let index = -1;
-    const next = withStepBlocks(document, stepIndex, (blocks) => {
+    const next = withOwnerBlocks(document, owner, (blocks) => {
         index = after !== null && after >= 0 && after < blocks.length ? after + 1 : blocks.length;
         blocks.splice(index, 0, block);
         return blocks;
@@ -176,14 +187,14 @@ export function insertBlock(
     return { document: next, index: next === document ? -1 : index };
 }
 
-/** Moves a block of a step by `delta` places. Returns the document unchanged when it can't move. */
+/** Moves a block of an owner by `delta` places. Returns the document unchanged when it can't move. */
 export function moveBlock(
     document: WorldDocument,
-    stepIndex: number,
+    owner: BlockOwner,
     blockIndex: number,
     delta: number
 ): WorldDocument {
-    return withStepBlocks(document, stepIndex, (blocks) => {
+    return withOwnerBlocks(document, owner, (blocks) => {
         const target = blockIndex + delta;
         if (blockIndex < 0 || blockIndex >= blocks.length || target < 0 || target >= blocks.length) return null;
         const [block] = blocks.splice(blockIndex, 1);
@@ -192,9 +203,9 @@ export function moveBlock(
     });
 }
 
-/** Removes a block of a step. */
-export function removeBlock(document: WorldDocument, stepIndex: number, blockIndex: number): WorldDocument {
-    return withStepBlocks(document, stepIndex, (blocks) =>
+/** Removes a block of an owner. */
+export function removeBlock(document: WorldDocument, owner: BlockOwner, blockIndex: number): WorldDocument {
+    return withOwnerBlocks(document, owner, (blocks) =>
         blockIndex < 0 || blockIndex >= blocks.length ? null : blocks.filter((_block, i) => i !== blockIndex)
     );
 }

@@ -1,12 +1,15 @@
 <template>
     <section class="designer-canvas grow overflow-y-auto p-6" :data-canvas-mode="designer.mode" data-designer-canvas>
-        <div v-if="designer.stepIndex === -1" class="flex flex-col items-center gap-3 py-12">
+        <CatalogCanvas v-if="designer.view === 'catalog'" />
+        <div v-else-if="!owner" class="flex flex-col items-center gap-3 py-12">
             <p class="designer-canvas__empty">{{ t('Designer.Canvas.no-step') }}</p>
         </div>
+        <TalentPageHeader v-else-if="owner.kind === 'talent' && !hasPage" :index="owner.index" />
         <div v-else class="designer-canvas__page flex flex-col gap-6 mx-auto w-full">
-            <h2>{{ stepLabel || t('Designer.Rail.untitled') }}</h2>
+            <TalentPageHeader v-if="owner.kind === 'talent'" :index="owner.index" />
+            <h2 v-else>{{ stepLabel || t('Designer.Rail.untitled') }}</h2>
             <p v-if="!items.length" class="designer-canvas__empty" data-canvas-empty>
-                {{ t('Designer.Canvas.no-blocks') }}
+                {{ t(owner.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks') }}
             </p>
             <template v-else-if="designer.mode === 'edit'">
                 <CanvasBlockFrame
@@ -40,13 +43,17 @@ import { syncTalentPickers } from '@/components/blocks/player/talent-sync';
 import { provideFieldContext } from '@/components/blocks/player/use-field';
 import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
+import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import { canvasBlocks } from '@/utils/designer-canvas';
 import { rawStepLabel } from '@/utils/designer-draft';
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CanvasBlockFrame from './CanvasBlockFrame.vue';
+import CatalogCanvas from './CatalogCanvas.vue';
+import TalentPageHeader from './TalentPageHeader.vue';
 
-// The live canvas: the selected draft step rendered with the real player blocks. The player views below read
+// The live canvas: the Paths & Talents overview, or the selected draft step or talent page rendered with the real
+// player blocks (a talent with no page shows only its header, with Add a page). The player views below read
 // the draft world and the designer's in-memory answers instead of the character and the active world.
 // Edit mode frames each stored block (selectable, not usable) and ends with Add block, which clears the selection
 // so the drawer shows the block palette; Test mode runs the step like the player flow.
@@ -60,9 +67,13 @@ provideFieldContext({
     write: designer.writeTestField
 });
 
+const owner = computed(() => designer.blockOwner);
 const stepLabel = computed(() => rawStepLabel(designer.steps[designer.stepIndex]));
+const hasPage = computed(
+    () => !!designer.draft && !!owner.value && hasTalentPage(rawItems(designer.draft, 'talents')[owner.value.index])
+);
 const items = computed(() =>
-    designer.draft && world.value ? canvasBlocks(designer.draft, world.value, designer.stepIndex) : []
+    designer.draft && world.value && owner.value ? canvasBlocks(designer.draft, world.value, owner.value) : []
 );
 const testBlocks = computed(() => items.value.flatMap((item) => (item.block ? [item.block] : [])));
 

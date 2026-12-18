@@ -1,6 +1,6 @@
 import { blockSchema, type Block } from '@/blocks/registry';
-import type { Step, World } from '@/schema';
-import { rawStepBlocks, rawStepId, rawSteps } from './designer-draft';
+import type { Step, Talent, World } from '@/schema';
+import { ownerBlocks, rawStepId, rawSteps, type BlockOwner } from './designer-draft';
 import type { WorldDocument } from './world-library';
 
 /** One block of a draft step as the designer canvas shows it in Edit mode. */
@@ -32,15 +32,26 @@ export function loadedStep(document: WorldDocument, world: World, index: number)
     return world.steps.find((step) => step.id === id) ?? null;
 }
 
+/** The lenient world's version of the draft talent at `index` (matched by id, like steps), or null when it left it out. */
+export function loadedTalent(document: WorldDocument, world: World, index: number): Talent | null {
+    const talents = Array.isArray(document.talents) ? (document.talents as unknown[]) : [];
+    const id = rawStepId(talents[index]);
+    if (id === null || talents.findIndex((talent) => rawStepId(talent) === id) !== index) return null;
+    return world.talents.find((talent) => talent.id === id) ?? null;
+}
+
 /**
- * Every stored block of the draft step at `index`, paired with what the player would see. The lenient
- * world keeps a step's usable blocks in their stored order, so each stored block that passes its check is
+ * Every stored block of a draft step or talent page, paired with what the player would see. The lenient
+ * world keeps an owner's usable blocks in their stored order, so each stored block that passes its check is
  * matched, in order, against the next kept block with the same content; one with no match was left out.
  */
-export function canvasBlocks(document: WorldDocument, world: World, index: number): CanvasBlock[] {
-    const kept = loadedStep(document, world, index)?.blocks ?? [];
+export function canvasBlocks(document: WorldDocument, world: World, owner: BlockOwner): CanvasBlock[] {
+    const kept =
+        (owner.kind === 'step'
+            ? loadedStep(document, world, owner.index)?.blocks
+            : loadedTalent(document, world, owner.index)?.blocks) ?? [];
     let next = 0;
-    return rawStepBlocks(rawSteps(document)[index]).map((raw, blockIndex) => {
+    return ownerBlocks(document, owner).map((raw, blockIndex) => {
         const parsed = blockSchema.safeParse(raw);
         let block: Block | null = null;
         if (parsed.success && next < kept.length && JSON.stringify(kept[next]) === JSON.stringify(parsed.data)) {

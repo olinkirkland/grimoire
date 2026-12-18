@@ -14,15 +14,13 @@
 </template>
 
 <script setup lang="ts">
-import { blockIssues } from '@/utils/block-fields';
-import { computed } from 'vue';
+import type { BlockIssue } from '@/utils/block-fields';
 import { useI18n } from 'vue-i18n';
 
-// The problems a block's own schema finds, under its form. Links to the rest of the world are listed in the
-// top bar's Problems.
-const props = defineProps<{ block: unknown }>();
+// Problems listed under a form in the drawer: a block's own (links to the rest of the world are in the top bar's
+// Problems), or a path's or talent's, each with its key path inside the item.
+defineProps<{ issues: readonly BlockIssue[] }>();
 const { t } = useI18n();
-const issues = computed(() => blockIssues(props.block));
 </script>
 
 <style scoped lang="scss">

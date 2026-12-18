@@ -11,6 +11,16 @@
             </div>
             <WorldSettingsForm />
         </template>
+        <PathForm
+            v-else-if="designer.selection?.kind === 'path'"
+            :key="`path-${designer.selection.index}`"
+            :index="designer.selection.index"
+        />
+        <TalentForm
+            v-else-if="designer.selection?.kind === 'talent'"
+            :key="`talent-${designer.selection.index}`"
+            :index="designer.selection.index"
+        />
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="properties-drawer__title">{{ t('Designer.Drawer.block') }}</h3>
@@ -23,22 +33,20 @@
             <component
                 :is="form"
                 v-if="form"
-                :key="`${designer.stepIndex}-${selectedBlock.index}`"
+                :key="`${ownerKey}-${selectedBlock.index}`"
                 :block="selectedBlock.raw"
                 @update="onUpdate"
             />
             <p v-else class="properties-drawer__note" data-no-form>{{ t('Designer.Drawer.no-form') }}</p>
-            <BlockProblems :block="selectedBlock.raw" />
+            <BlockProblems :issues="blockIssues(selectedBlock.raw)" />
             <details class="properties-drawer__details" data-block-json-section>
                 <summary class="properties-drawer__summary">{{ t('Designer.Drawer.json') }}</summary>
                 <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
             </details>
         </template>
         <template v-else>
-            <p class="properties-drawer__hint" data-drawer-hint>
-                {{ t(designer.stepIndex === -1 ? 'Designer.Drawer.hint' : 'Designer.Drawer.hint-add') }}
-            </p>
-            <BlockPalette v-if="designer.stepIndex !== -1" />
+            <p class="properties-drawer__hint" data-drawer-hint>{{ t(hint) }}</p>
+            <BlockPalette v-if="designer.blockOwner && hasBlocks" />
         </template>
     </aside>
 </template>
@@ -46,6 +54,8 @@
 <script setup lang="ts">
 import { designerFormFor } from '@/components/blocks/designer';
 import { useDesignerStore } from '@/store/designer-store';
+import { blockIssues } from '@/utils/block-fields';
+import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import { canvasBlocks } from '@/utils/designer-canvas';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -53,16 +63,32 @@ import BlockActions from './BlockActions.vue';
 import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
+import PathForm from './PathForm.vue';
+import TalentForm from './TalentForm.vue';
 import WorldSettingsForm from './WorldSettingsForm.vue';
 
-// The properties drawer: World Settings; or the selected block's designer form, with its actions, its own
-// problems and its stored JSON (collapsed); or, with nothing selected, the block palette for the step on the canvas.
+// The properties drawer: World Settings; a path's or talent's form; or the selected block's designer form, with its
+// actions, its own problems and its stored JSON (collapsed); or, with nothing selected, the block palette for the
+// step or talent page on the canvas.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
 const blocks = computed(() =>
-    designer.draft && designer.loaded ? canvasBlocks(designer.draft, designer.loaded.world, designer.stepIndex) : []
+    designer.draft && designer.loaded && designer.blockOwner
+        ? canvasBlocks(designer.draft, designer.loaded.world, designer.blockOwner)
+        : []
 );
+const ownerKey = computed(() => `${designer.blockOwner?.kind}-${designer.blockOwner?.index}`);
+/** Whether the canvas holds a block list blocks can be added to: a step, or a talent page that was started. */
+const hasBlocks = computed(() => {
+    const owner = designer.blockOwner;
+    if (!owner || !designer.draft) return false;
+    return owner.kind === 'step' || hasTalentPage(rawItems(designer.draft, 'talents')[owner.index]);
+});
+const hint = computed(() => {
+    if (designer.view === 'catalog') return 'Designer.Drawer.hint-catalog';
+    return hasBlocks.value ? 'Designer.Drawer.hint-add' : 'Designer.Drawer.hint';
+});
 const blockCount = computed(() => blocks.value.length);
 const selectedBlock = computed(() => {
     const selection = designer.selection;
