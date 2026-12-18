@@ -219,8 +219,8 @@
             "test": "Test"
         },
         "problems": "No problems | 1 problem | {count} problems",
-        "unsaved": "Unsaved changes",
         "save": "Save",
+        "save-unsaved": "Save (unsaved changes)",
         "export": "Export JSON",
         "exit": "Exit",
         "cancel": "Cancel",
