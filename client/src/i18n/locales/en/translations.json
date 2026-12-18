@@ -75,8 +75,8 @@
         "Missing": {
             "picks": "No picks left | 1 pick left | {count} picks left",
             "points": "No points left | 1 point left to spend | {count} points left to spend",
-            "short-picks": "{count} to pick",
-            "short-points": "{count} pts"
+            "short-picks": "{count}",
+            "short-points": "{count}"
         },
         "Text": {
             "advice": "Advice",

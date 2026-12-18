@@ -133,10 +133,14 @@ watch(
 }
 
 .creation-rail__missing {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--background);
-    background-color: var(--color-gold);
-    border-radius: 1rem;
-    padding: 0 0.6rem;
+    background-color: var(--primary);
+    border-radius: 99px;
+    height: 1.75rem;
+    width: 1.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 </style>
