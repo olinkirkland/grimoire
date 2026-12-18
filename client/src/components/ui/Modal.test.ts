@@ -1,6 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref } from 'vue';
 import Modal from './Modal.vue';
+
+// The real <Transition>, not the test stub: the dialog must keep its keys and focus handling while it fades.
+vi.unmock('vue');
+
+/**
+ * Waits out a leave transition. The test run loads no styles, so Vue's <Transition> finds no CSS duration and removes
+ * a leaving element two animation frames after it starts leaving.
+ */
+async function afterLeave() {
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    await nextTick();
+}
 
 async function mountModal() {
     const root = document.createElement('div');
@@ -42,9 +54,10 @@ async function mountModal() {
         await nextTick();
         await nextTick();
     };
-    const unmount = () => {
+    const unmount = async () => {
         app.unmount();
         root.remove();
+        await afterLeave();
     };
     return { opener, open, closes, showFirst, dialog, openIt, unmount };
 }
@@ -53,7 +66,7 @@ describe('Modal', () => {
     it('renders nothing while closed', async () => {
         const modal = await mountModal();
         expect(modal.dialog()).toBeNull();
-        modal.unmount();
+        await modal.unmount();
     });
 
     it('is a labelled modal dialog that takes focus and gives it back on close', async () => {
@@ -70,9 +83,12 @@ describe('Modal', () => {
         modal.open.value = false;
         await nextTick();
         await nextTick();
-        expect(modal.dialog()).toBeNull();
+        // Focus goes back at once, while the dialog is still leaving.
+        expect(modal.dialog()).not.toBeNull();
         expect(document.activeElement).toBe(modal.opener);
-        modal.unmount();
+        await afterLeave();
+        expect(modal.dialog()).toBeNull();
+        await modal.unmount();
     });
 
     it('asks to close on Escape', async () => {
@@ -81,8 +97,9 @@ describe('Modal', () => {
         modal.dialog()?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         await nextTick();
         expect(modal.closes.count).toBe(1);
+        await afterLeave();
         expect(modal.dialog()).toBeNull();
-        modal.unmount();
+        await modal.unmount();
     });
 
     it('asks to close on a backdrop click, but not on a click inside', async () => {
@@ -94,8 +111,9 @@ describe('Modal', () => {
         document.body.querySelector<HTMLElement>('[data-modal-backdrop]')?.click();
         await nextTick();
         expect(modal.closes.count).toBe(1);
+        await afterLeave();
         expect(modal.dialog()).toBeNull();
-        modal.unmount();
+        await modal.unmount();
     });
 
     it('keeps Tab inside the dialog', async () => {
@@ -109,7 +127,7 @@ describe('Modal', () => {
             new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })
         );
         expect(document.activeElement?.id).toBe('last');
-        modal.unmount();
+        await modal.unmount();
     });
 
     it('keeps focus and Escape working when the focused control is removed', async () => {
@@ -128,7 +146,7 @@ describe('Modal', () => {
         expect(document.activeElement).toBe(document.body);
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         expect(modal.closes.count).toBe(1);
-        modal.unmount();
+        await modal.unmount();
     });
 
     it('pulls Tab back into the dialog when focus is outside it', async () => {
@@ -137,6 +155,6 @@ describe('Modal', () => {
         (document.activeElement as HTMLElement | null)?.blur();
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
         expect(modal.dialog()?.contains(document.activeElement)).toBe(true);
-        modal.unmount();
+        await modal.unmount();
     });
 });

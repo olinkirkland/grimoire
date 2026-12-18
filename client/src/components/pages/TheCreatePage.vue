@@ -1,7 +1,7 @@
 <template>
     <main class="create flex flex-col grow min-h-0">
         <CreationRail class="shrink-0" :entries="entries" :current="currentIndex" :missing="missing" :labels="labels" />
-        <section class="create__content grow overflow-y-auto p-6 max-md:p-3">
+        <section class="create__content grow overflow-y-auto overflow-x-hidden p-6 max-md:p-3">
             <div class="create__column flex flex-col gap-4 mx-auto">
                 <Notice
                     v-if="characterStore.notice"
@@ -16,19 +16,22 @@
                     :dismiss-label="t('Notice.dismiss')"
                     @dismiss="problemsDismissed = true"
                 />
-                <template v-if="current">
-                    <h3 v-if="current.kind === 'talent'" class="create__title flex items-center gap-3">
-                        <TalentIcon :core="current.talent.core" />
-                        <span>{{ current.label }}</span>
-                    </h3>
-                    <TalentCard
-                        v-if="current.kind === 'talent'"
-                        :talent="current.talent"
-                        :path-name="pathName(current.talent.path)"
-                    />
-                    <CreationDone v-if="current.kind === 'done'" :entries="entries" :missing="missing" />
-                    <BlockList v-else :key="`${current.kind}-${current.id}`" :blocks="current.blocks" />
-                </template>
+                <!-- Steps slide like the legacy flow: forward from the right, back from the left. -->
+                <Transition :name="`step-transition--${direction}`" mode="out-in">
+                    <div v-if="current" :key="`${current.kind}-${current.id}`" class="flex flex-col gap-4">
+                        <h3 v-if="current.kind === 'talent'" class="create__title flex items-center gap-3">
+                            <TalentIcon :core="current.talent.core" />
+                            <span>{{ current.label }}</span>
+                        </h3>
+                        <TalentCard
+                            v-if="current.kind === 'talent'"
+                            :talent="current.talent"
+                            :path-name="pathName(current.talent.path)"
+                        />
+                        <CreationDone v-if="current.kind === 'done'" :entries="entries" :missing="missing" />
+                        <BlockList v-else :key="`${current.kind}-${current.id}`" :blocks="current.blocks" />
+                    </div>
+                </Transition>
             </div>
         </section>
         <footer class="create__footer shrink-0 flex justify-center gap-1.5 p-4">
@@ -72,6 +75,7 @@ import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
 import { creationPages } from '@/utils/creation-pages';
 import { missingForBlocks } from '@/utils/missing-picks';
+import { useStepDirection } from '@/utils/step-direction';
 import { computed, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -116,6 +120,8 @@ const labels = computed(() =>
 const currentIndex = computed(() => entryIndex(entries.value, route.name, route.params));
 const current = computed(() => entries.value[currentIndex.value]);
 const next = computed(() => entries.value[currentIndex.value + 1]);
+// The slide follows the move along the step row, whether made by a tab or the footer buttons.
+const direction = useStepDirection(() => currentIndex.value);
 
 // `/create`, or a page that left the flow (a talent no longer chosen): resume the page the saved character was
 // last on if it still exists, else go to the first page.

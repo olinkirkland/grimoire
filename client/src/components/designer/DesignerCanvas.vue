@@ -1,39 +1,50 @@
 <template>
-    <section class="designer-canvas grow overflow-y-auto p-6" :data-canvas-mode="designer.mode" data-designer-canvas>
-        <CatalogCanvas v-if="designer.view === 'catalog'" />
-        <div v-else-if="!owner" class="flex flex-col items-center gap-3 py-12">
-            <p class="designer-canvas__empty">{{ t('Designer.Canvas.no-step') }}</p>
-        </div>
-        <TalentPageHeader v-else-if="owner.kind === 'talent' && !hasPage" :index="owner.index" />
-        <div v-else class="designer-canvas__page flex flex-col gap-6 mx-auto w-full">
-            <TalentPageHeader v-if="owner.kind === 'talent'" :index="owner.index" />
-            <h2 v-else>{{ stepLabel || t('Designer.Rail.untitled') }}</h2>
-            <p v-if="!items.length" class="designer-canvas__empty" data-canvas-empty>
-                {{ t(owner.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks') }}
-            </p>
-            <template v-else-if="designer.mode === 'edit'">
-                <CanvasBlockFrame
-                    v-for="item in items"
-                    :key="item.index"
-                    :item="item"
-                    :selected="designer.selection?.kind === 'block' && designer.selection.index === item.index"
-                    @select="designer.selectBlock(item.index)"
-                />
-            </template>
-            <template v-else>
-                <BlockList v-if="testBlocks.length" :blocks="testBlocks" />
-                <p v-if="testBlocks.length < items.length" class="designer-canvas__left-out" data-left-out>
-                    <i class="fas fa-exclamation-triangle"></i>
-                    {{ t('Designer.Canvas.left-out', items.length - testBlocks.length) }}
-                </p>
-            </template>
-            <div v-if="designer.mode === 'edit'" class="flex justify-center">
-                <Button data-action="add-block" @click="designer.clearSelection()">
-                    <i class="fas fa-plus"></i>
-                    <span>{{ t('Designer.Canvas.add-block') }}</span>
-                </Button>
+    <section
+        class="designer-canvas grow overflow-y-auto overflow-x-hidden p-6"
+        :data-canvas-mode="designer.mode"
+        data-designer-canvas
+    >
+        <!-- A new step or talent page slides in like the player flow, the way the rail order goes. -->
+        <Transition :name="`step-transition--${direction}`" mode="out-in">
+            <div :key="canvasKey">
+                <CatalogCanvas v-if="designer.view === 'catalog'" />
+                <div v-else-if="!owner" class="flex flex-col items-center gap-3 py-12">
+                    <p class="designer-canvas__empty">{{ t('Designer.Canvas.no-step') }}</p>
+                </div>
+                <TalentPageHeader v-else-if="owner.kind === 'talent' && !hasPage" :index="owner.index" />
+                <div v-else class="designer-canvas__page flex flex-col gap-6 mx-auto w-full">
+                    <TalentPageHeader v-if="owner.kind === 'talent'" :index="owner.index" />
+                    <h2 v-else>{{ stepLabel || t('Designer.Rail.untitled') }}</h2>
+                    <p v-if="!items.length" class="designer-canvas__empty" data-canvas-empty>
+                        {{
+                            t(owner.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks')
+                        }}
+                    </p>
+                    <template v-else-if="designer.mode === 'edit'">
+                        <CanvasBlockFrame
+                            v-for="item in items"
+                            :key="item.index"
+                            :item="item"
+                            :selected="designer.selection?.kind === 'block' && designer.selection.index === item.index"
+                            @select="designer.selectBlock(item.index)"
+                        />
+                    </template>
+                    <template v-else>
+                        <BlockList v-if="testBlocks.length" :blocks="testBlocks" />
+                        <p v-if="testBlocks.length < items.length" class="designer-canvas__left-out" data-left-out>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            {{ t('Designer.Canvas.left-out', items.length - testBlocks.length) }}
+                        </p>
+                    </template>
+                    <div v-if="designer.mode === 'edit'" class="flex justify-center">
+                        <Button data-action="add-block" @click="designer.clearSelection()">
+                            <i class="fas fa-plus"></i>
+                            <span>{{ t('Designer.Canvas.add-block') }}</span>
+                        </Button>
+                    </div>
+                </div>
             </div>
-        </div>
+        </Transition>
     </section>
 </template>
 
@@ -45,7 +56,9 @@ import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import { canvasBlocks } from '@/utils/designer-canvas';
-import { rawStepLabel } from '@/utils/designer-draft';
+import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
+import { railPosition } from '@/utils/designer-rail';
+import { useStepDirection } from '@/utils/step-direction';
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CanvasBlockFrame from './CanvasBlockFrame.vue';
@@ -75,6 +88,19 @@ const hasPage = computed(
 const items = computed(() =>
     designer.draft && world.value && owner.value ? canvasBlocks(designer.draft, world.value, owner.value) : []
 );
+/** The canvas content's identity: a step keeps it when moved up or down, so reordering doesn't slide the canvas. */
+const canvasKey = computed(() => {
+    if (designer.view === 'catalog') return 'catalog';
+    if (designer.view === 'talent') return `talent-${designer.talentIndex}`;
+    const id = rawStepId(designer.steps[designer.stepIndex]);
+    return id === null ? `step-at-${designer.stepIndex}` : `step-${id}`;
+});
+const direction = useStepDirection(() => {
+    if (!designer.draft) return -1;
+    if (designer.view === 'catalog') return railPosition(designer.draft, { view: 'catalog' });
+    const index = designer.view === 'talent' ? designer.talentIndex : designer.stepIndex;
+    return railPosition(designer.draft, { view: designer.view, index });
+});
 const testBlocks = computed(() => items.value.flatMap((item) => (item.block ? [item.block] : [])));
 
 // As in the player flow: talent pickers follow the chosen path.
