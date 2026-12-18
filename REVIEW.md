@@ -261,6 +261,13 @@ Hub check at 1280x720 (PR #20): primary/danger buttons now show light text on ba
 
 - **Guess:** made no layout changes for buttons that grew when `mini` was removed. Check the designer top bar, Manage worlds rows and the confirm modals look balanced.
 
+### Edit/Test toggle uses ButtonBar (#82)
+
+Hub check at 1280x720 (PR #21): the toggle is `ButtonBar` + two `Button`s, joined with rounded outer corners; the active mode sits pressed in (lower, slightly darker), as in legacy. `aria-pressed` and `data-mode` follow the mode. No console errors. `ui/ButtonBar.vue` restored unchanged from before #71; `removed-files.test.ts` now guards only `PickList`. Designer tests flaky on the cold first run again (7 timeouts), green on two reruns.
+
+- **Guess:** the pressed look is legacy's (subtle); the olive fill is gone on purpose, since using existing components means taking their look.
+- **Follow-up (grep only, not checked):** raw `<button>`s that might duplicate `ui/` components: top bar problems button; `designer/ItemActions.vue`, `StepRailItem.vue`, `StepRail.vue`, `TalentPageRailItem.vue`, `BlockPalette.vue`, `DrawerCloseButton.vue`, `CanvasBlockFrame.vue`, `fields/ListEditor.vue`; `JsonInspector.vue` close; `blocks/player/CrucibleView.vue`, `TalentCard.vue`; and in `ui/` itself `PlusMinusList.vue`, `Notice.vue`, `JsonTree.vue`, `InputGroup.vue` (some may be legitimate primitives).
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
