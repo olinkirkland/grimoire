@@ -24,6 +24,12 @@
                     {{ t('Designer.Canvas.left-out', items.length - testBlocks.length) }}
                 </p>
             </template>
+            <div v-if="designer.mode === 'edit'" class="flex justify-center">
+                <Button mini data-action="add-block" @click="designer.clearSelection()">
+                    <i class="fas fa-plus"></i>
+                    <span>{{ t('Designer.Canvas.add-block') }}</span>
+                </Button>
+            </div>
         </div>
     </section>
 </template>
@@ -32,6 +38,7 @@
 import BlockList from '@/components/blocks/player/BlockList.vue';
 import { syncTalentPickers } from '@/components/blocks/player/talent-sync';
 import { provideFieldContext } from '@/components/blocks/player/use-field';
+import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { canvasBlocks } from '@/utils/designer-canvas';
 import { rawStepLabel } from '@/utils/designer-draft';
@@ -41,7 +48,8 @@ import CanvasBlockFrame from './CanvasBlockFrame.vue';
 
 // The live canvas: the selected draft step rendered with the real player blocks. The player views below read
 // the draft world and the designer's in-memory answers instead of the character and the active world.
-// Edit mode frames each stored block (selectable, not usable); Test mode runs the step like the player flow.
+// Edit mode frames each stored block (selectable, not usable) and ends with Add block, which clears the selection
+// so the drawer shows the block palette; Test mode runs the step like the player flow.
 const { t } = useI18n();
 const designer = useDesignerStore();
 

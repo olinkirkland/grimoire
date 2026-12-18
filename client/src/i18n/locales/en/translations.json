@@ -249,14 +249,18 @@
             "edit": "Edit",
             "edit-block": "Edit this {type} block",
             "broken": "This {type} block has problems, so players won't see it.",
-            "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out."
+            "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",
+            "add-block": "Add block"
         },
         "Drawer": {
             "label": "Properties",
             "block": "Block",
             "close": "Close",
             "hint": "Select a block on the canvas, or World Settings in the rail, to see its properties.",
-            "forms-later": "Forms to edit blocks come in a later version. For now, this is the block's settings as stored:"
+            "hint-add": "Select a block on the canvas, or World Settings in the rail, to see its properties. Or add a block to this step:",
+            "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
+            "json": "JSON",
+            "problems": "No problems | 1 problem in this block | {count} problems in this block"
         },
         "Settings": {
             "name": "Name",
@@ -277,6 +281,137 @@
         "SaveFailed": {
             "title": "Couldn't save",
             "body": "The world couldn't be saved in this browser. Export it as JSON to keep your changes."
+        },
+        "Palette": {
+            "title": "Add a block",
+            "intro": "It goes at the end of the step, and its form opens here."
+        },
+        "Blocks": {
+            "text": {
+                "name": "Text",
+                "description": "Instructions, advice, an example or a growth note."
+            },
+            "text-field": {
+                "name": "Text field",
+                "description": "One labelled input, such as a name."
+            },
+            "text-list": {
+                "name": "Text list",
+                "description": "Several inputs, fixed or growable, such as features."
+            },
+            "choice": {
+                "name": "Choice",
+                "description": "Pick one or more options from a table, the paths or earlier answers."
+            },
+            "plus-minus": {
+                "name": "Plus and minus",
+                "description": "Pick what the character is and isn’t from one list, such as traits."
+            },
+            "crucible": {
+                "name": "Crucible",
+                "description": "Roll or pick a word from tables into another field."
+            },
+            "stats": {
+                "name": "Stats",
+                "description": "Spend points on stats from a base value, up to a max."
+            },
+            "talent-picker": {
+                "name": "Talent picker",
+                "description": "The path’s core talent, then a number of picks."
+            },
+            "tracker": {
+                "name": "Tracker",
+                "description": "Boxes, a die pool or a counter."
+            }
+        },
+        "Block": {
+            "up": "Move block up",
+            "down": "Move block down",
+            "remove": "Remove block",
+            "remove-title": "Remove this block?",
+            "remove-body": "This {type} block will be removed from the draft."
+        },
+        "List": {
+            "up": "Move up",
+            "down": "Move down",
+            "remove": "Remove",
+            "add": "Add",
+            "empty": "None yet."
+        },
+        "Field": {
+            "optional": "optional",
+            "none": "(none)",
+            "unknown-value": "{value} (not an option)",
+            "other": "Other…",
+            "other-value": "Other value",
+            "other-placeholder": "Type a value",
+            "title": "Title",
+            "body": "Text",
+            "markup-hint": "**bold** for game terms, _italic_ for examples.",
+            "variant": "Variant",
+            "page": "Page",
+            "id": "Block id",
+            "id-hint": "Lowercase letters, digits and hyphens. Rarely needed.",
+            "label": "Label",
+            "placeholder": "Placeholder",
+            "bind": "Bind",
+            "bind-hint": "Where the answer is stored on the character, e.g. heritage.name.",
+            "count": "Inputs",
+            "growable": "The player can add more inputs",
+            "max": "Max inputs",
+            "max-hint": "For a growable list: no limit when empty.",
+            "placeholders": "Placeholders",
+            "sources": "Options from",
+            "source": "Options from",
+            "sources-hint": "A table, the paths, or another block’s answers.",
+            "add-source": "Add source",
+            "pick": "Picks",
+            "pick-hint": "1 when empty.",
+            "filter-by": "Filter by",
+            "filter-by-hint": "Show only options tagged with the answer at this bind.",
+            "allow-custom": "The player can write their own answer",
+            "plus": "Plus picks",
+            "minus": "Minus picks",
+            "plus-label": "Plus label",
+            "minus-label": "Minus label",
+            "tables": "Tables",
+            "add-table": "Add table",
+            "target": "Target",
+            "target-hint": "The bind of the field the word goes into.",
+            "stats": "Stats",
+            "add-stat": "Add stat",
+            "stat-label": "Name",
+            "stat-id": "Id",
+            "stat-description": "Description",
+            "base": "Base",
+            "points": "Points to spend",
+            "stat-max": "Max per stat",
+            "path-from": "Path from",
+            "path-from-hint": "The bind that holds the chosen path.",
+            "mode": "Mode",
+            "picks": "Picks",
+            "picks-hint": "Talents picked besides the core talent.",
+            "kind": "Kind",
+            "tracker-count": "Count",
+            "growth": "Growth boxes",
+            "growth-hint": "Boxes unlocked by levelling up."
+        },
+        "Variant": {
+            "plain": "Plain",
+            "advice": "Advice",
+            "optional": "Optional",
+            "example": "Example",
+            "growth": "Growth"
+        },
+        "Kind": {
+            "boxes": "Boxes",
+            "pool": "Die pool",
+            "counter": "Counter"
+        },
+        "TalentMode": {
+            "path-only": "Path only",
+            "open": "Open (prerequisites ignored)",
+            "open-with-prerequisites": "Open, with prerequisites"
         }
     }
 }

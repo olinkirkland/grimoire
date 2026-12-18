@@ -121,7 +121,7 @@ export function setWorldSetting(document: WorldDocument, key: WorldSettingKey, v
     return { ...document, [key]: value };
 }
 
-/** Replaces the stored block at `blockIndex` of the step at `stepIndex` (for the block forms of #64). */
+/** Replaces the stored block at `blockIndex` of the step at `stepIndex` (what a designer form emitted). */
 export function replaceBlock(
     document: WorldDocument,
     stepIndex: number,
@@ -136,5 +136,65 @@ export function replaceBlock(
     return withSteps(
         document,
         steps.map((item, i) => (i === stepIndex ? nextStep : item))
+    );
+}
+
+/** Applies `change` to the stored blocks of the step at `stepIndex`; the document stays as it is when it returns null. */
+function withStepBlocks(
+    document: WorldDocument,
+    stepIndex: number,
+    change: (blocks: unknown[]) => unknown[] | null
+): WorldDocument {
+    const steps = rawSteps(document);
+    const step = record(steps[stepIndex]);
+    if (!step) return document;
+    const blocks = change([...rawStepBlocks(step)]);
+    if (!blocks) return document;
+    return withSteps(
+        document,
+        steps.map((item, i) => (i === stepIndex ? { ...step, blocks } : item))
+    );
+}
+
+/**
+ * Inserts `block` into the step at `stepIndex`: after the block at `after`, or at the end when `after` is null or
+ * out of range. Returns the new document and the block's index, or index -1 (and the same document) when the step
+ * isn't an object.
+ */
+export function insertBlock(
+    document: WorldDocument,
+    stepIndex: number,
+    block: unknown,
+    after: number | null = null
+): { document: WorldDocument; index: number } {
+    let index = -1;
+    const next = withStepBlocks(document, stepIndex, (blocks) => {
+        index = after !== null && after >= 0 && after < blocks.length ? after + 1 : blocks.length;
+        blocks.splice(index, 0, block);
+        return blocks;
+    });
+    return { document: next, index: next === document ? -1 : index };
+}
+
+/** Moves a block of a step by `delta` places. Returns the document unchanged when it can't move. */
+export function moveBlock(
+    document: WorldDocument,
+    stepIndex: number,
+    blockIndex: number,
+    delta: number
+): WorldDocument {
+    return withStepBlocks(document, stepIndex, (blocks) => {
+        const target = blockIndex + delta;
+        if (blockIndex < 0 || blockIndex >= blocks.length || target < 0 || target >= blocks.length) return null;
+        const [block] = blocks.splice(blockIndex, 1);
+        blocks.splice(target, 0, block);
+        return blocks;
+    });
+}
+
+/** Removes a block of a step. */
+export function removeBlock(document: WorldDocument, stepIndex: number, blockIndex: number): WorldDocument {
+    return withStepBlocks(document, stepIndex, (blocks) =>
+        blockIndex < 0 || blockIndex >= blocks.length ? null : blocks.filter((_block, i) => i !== blockIndex)
     );
 }
