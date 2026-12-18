@@ -468,6 +468,8 @@ Follow-ups:
 - Talent pages can no longer be opened from Data (canvas gone); maybe an "open page" link in `TalentForm`.
 - Unused i18n keys remain (e.g. `Designer.Path.id`).
 
+User test (1280x720): no canvas + wide panel, New Data create/rename/sort, delete/empty states, page icon and Add step dialog approved. Fixes sent: chips back to one ButtonBar row with New Data at the bottom of the left panel; an "Open page" button in TalentForm (user chose to add it now); remove unused i18n keys.
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
