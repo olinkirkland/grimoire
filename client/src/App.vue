@@ -1,7 +1,11 @@
 <template>
     <div class="app-layout relative overflow-hidden flex flex-col">
         <div class="pattern absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-        <router-view />
+        <router-view v-slot="{ Component }">
+            <Transition name="page-transition" mode="out-in">
+                <component :is="Component" />
+            </Transition>
+        </router-view>
         <JsonInspector />
     </div>
 </template>
@@ -30,5 +34,33 @@ import JsonInspector from '@/components/JsonInspector.vue';
     background-image: url('@/assets/images/floral.png');
     background-size: 20rem;
     opacity: 0.05;
+}
+
+// Page transition (as in the legacy app): the old page fades out to the right, then the new one fades in from it.
+.page-transition-enter-active,
+.page-transition-leave-active {
+    transition: all 0.2s ease;
+}
+
+.page-transition-enter-from,
+.page-transition-leave-to {
+    opacity: 0;
+    transform: translateX(2rem);
+}
+
+// Out of the flow while leaving, still filling the layout (legacy pages were always absolute and full-size)
+.page-transition-leave-active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-transition-enter-active,
+    .page-transition-leave-active {
+        transition: none;
+    }
 }
 </style>

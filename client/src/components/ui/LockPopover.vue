@@ -67,6 +67,26 @@ onBeforeUnmount(() => listen(false));
     }
 }
 
+// Slides in a few px from the button it opens below, like the legacy tooltips (keyframes copied from there).
+.lock-popover__panel {
+    animation: slide-in-bottom 0.2s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes slide-in-bottom {
+    0% {
+        transform: translateY(-5px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
 .lock-popover__backdrop {
     background-color: rgba(0, 0, 0, 0.3);
 }

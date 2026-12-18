@@ -1,31 +1,33 @@
 <template>
     <Teleport to="body">
-        <div
-            v-if="open"
-            class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-6 max-md:p-3"
-            data-modal-backdrop
-            @click.self="emit('close')"
-        >
+        <Transition name="modal-transition">
             <div
-                ref="dialog"
-                class="modal flex flex-col gap-5 p-6 w-full"
-                role="dialog"
-                aria-modal="true"
-                :aria-labelledby="titleId"
-                tabindex="-1"
-                v-bind="$attrs"
-                @keydown.esc.stop.prevent="emit('close')"
-                @keydown.tab="trapTab"
+                v-if="open"
+                class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-6 max-md:p-3"
+                data-modal-backdrop
+                @click.self="emit('close')"
             >
-                <h3 :id="titleId" class="modal__title">{{ title }}</h3>
-                <div class="modal__body flex flex-col gap-3">
-                    <slot></slot>
-                </div>
-                <div v-if="$slots.actions" class="modal__actions flex flex-wrap justify-end gap-3">
-                    <slot name="actions"></slot>
+                <div
+                    ref="dialog"
+                    class="modal flex flex-col gap-5 p-6 w-full"
+                    role="dialog"
+                    aria-modal="true"
+                    :aria-labelledby="titleId"
+                    tabindex="-1"
+                    v-bind="$attrs"
+                    @keydown.esc.stop.prevent="emit('close')"
+                    @keydown.tab="trapTab"
+                >
+                    <h3 :id="titleId" class="modal__title">{{ title }}</h3>
+                    <div class="modal__body flex flex-col gap-3">
+                        <slot></slot>
+                    </div>
+                    <div v-if="$slots.actions" class="modal__actions flex flex-wrap justify-end gap-3">
+                        <slot name="actions"></slot>
+                    </div>
                 </div>
             </div>
-        </div>
+        </Transition>
     </Teleport>
 </template>
 
@@ -148,6 +150,44 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
+// Opening and closing: the backdrop and the dialog fade together; on mobile the dialog also slides up 2rem, as in
+// the legacy app.
+.modal-transition-enter-active,
+.modal-transition-leave-active {
+    transition: opacity 0.2s ease;
+
+    .modal {
+        transition: all 0.2s ease;
+    }
+}
+
+.modal-transition-enter-from,
+.modal-transition-leave-to {
+    opacity: 0;
+
+    @media (max-width: 767px) {
+        .modal {
+            transform: translateY(2rem);
+        }
+    }
+}
+
+// A closing dialog takes no more clicks.
+.modal-transition-leave-active {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-transition-enter-active,
+    .modal-transition-leave-active {
+        transition: none;
+
+        .modal {
+            transition: none;
+        }
+    }
+}
+
 .modal-backdrop {
     background-color: rgba(0, 0, 0, 0.4);
 }
