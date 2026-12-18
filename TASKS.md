@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #82 -->
+<!-- Next available ID: #83 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -15,3 +15,4 @@ Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `
 - [x] #64 **Designer block forms + palette** (L) _(done 2026-12-18, PR #18)_ — a properties-drawer form for every block type (fills `designerForms`, with a completeness test like `playerViews`); a block palette to add blocks to a step; move up/down and remove blocks.
 - [x] #80 **Designer: Paths & Talents** (L) _(done 2026-12-18, PR #19)_ — a "Paths & Talents" rail entry to add, edit and remove paths and talents (name, text, prerequisites, core talent), and talent pages on the canvas, using #64's forms. _After #64._
 - [x] #81 **Button and designer polish** (S) _(done 2026-12-18, PR #20)_ — (1) Primary and danger buttons: text that isn't wrapped in an element shows black, because `Button.vue` sets the light color only on child elements (`.btn__content *`); set `color: var(--background)` on `.btn__content` itself (Manage worlds' Use/Delete buttons show it). (2) Remove the `mini` prop from `Button.vue` and every use (Manage worlds modal, the designer's buttons). (3) Canvas Edit badge in the designer: icon only (pen, keep the aria-label) with a pointer cursor. (4) Canvas block frame: the border keeps the hover/selected thickness (2px) at all times, so hovering only changes style and color, not size.
+- [~] #82 **Designer Edit/Test toggle uses ButtonBar** (S) _(in progress: feat/82-mode-buttonbar)_ — Restore `ui/ButtonBar.vue` (removed in #71; take it from `521df8d^` or legacy) and build the designer's Edit/Test toggle from `ButtonBar` + `Button` with `pressed`, replacing the custom olive segmented control in `DesignerTopBar.vue`. Keep icons, `aria-pressed`, `data-mode`. List other hand-rolled controls as follow-ups, don't change them.

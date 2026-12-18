@@ -31,6 +31,7 @@ Grimoire is a character keeper for the Grimwild TTRPG: a client-first Vue 3 SPA 
     - `components/steps/`, `components/modals/`, `components/tooltips/`, `components/pages/` — feature components that compose `ui/` and may use stores/controllers.
     - `store/` (Pinia), `controllers/` (modal/tooltip orchestration), `utils/` (pure helpers), `types/types.ts` (shared types).
     - Keep files under ~300 lines; split when larger. Put a new reusable visual pattern in `ui/` before duplicating it in a feature component.
+    - **Reuse existing components.** Build with the components that already exist in `client/src/components/ui/` (and, if a needed one was removed, restore it from git history or port it from `legacy/client/src/components/ui/`) rather than hand-rolling buttons, toggles, bars or other controls with custom styles. A custom solution (a new component or a one-off styled control) needs the user's permission first: workers stop and ask the Repo Hub, which asks the user.
 - **Data/API:**
     - Client persistence goes through `store/` and `utils/storage-util.ts`; share-link calls go through `utils/shortened-url-util.ts`. Components never touch `localStorage` or `fetch` directly.
     - Server SQL lives only in `legacy/server/src/database/db-helpers.ts`; routes call helpers, never `sql` directly.
