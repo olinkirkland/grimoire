@@ -48,7 +48,6 @@
                 :key="`step-${designer.stepIndex}`"
                 :index="designer.stepIndex"
             />
-            <p class="properties-drawer__hint" data-drawer-hint>{{ t(hint) }}</p>
             <BlockPalette v-if="designer.blockOwner && hasBlocks" />
         </template>
     </aside>
@@ -88,10 +87,6 @@ const hasBlocks = computed(() => {
     const owner = designer.blockOwner;
     if (!owner || !designer.draft) return false;
     return owner.kind === 'step' || hasTalentPage(rawItems(designer.draft, 'talents')[owner.index]);
-});
-const hint = computed(() => {
-    if (designer.view === 'catalog') return 'Designer.Data.hint';
-    return hasBlocks.value ? 'Designer.Drawer.hint-add' : 'Designer.Drawer.hint';
 });
 const selectedBlock = computed(() => {
     const selection = designer.selection;

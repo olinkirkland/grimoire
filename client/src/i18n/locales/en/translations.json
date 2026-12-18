@@ -255,8 +255,6 @@
             "label": "Properties",
             "block": "Block",
             "close": "Close",
-            "hint": "Select a block on the canvas to see its properties.",
-            "hint-add": "Select a block on the canvas to see its properties. Or add a block here:",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
             "json": "JSON",
             "problems": "No problems | 1 problem | {count} problems"
@@ -283,8 +281,7 @@
             "body": "The world couldn't be saved in this browser. Export it as JSON to keep your changes."
         },
         "Palette": {
-            "title": "Add a block",
-            "intro": "It goes at the end of the step, and its form opens here."
+            "title": "Add a block"
         },
         "Blocks": {
             "text": {

@@ -1,7 +1,6 @@
 <template>
     <section class="flex flex-col gap-3" :aria-label="t('Designer.Palette.title')" data-block-palette>
         <h3 class="block-palette__title">{{ t('Designer.Palette.title') }}</h3>
-        <p class="block-palette__intro">{{ t('Designer.Palette.intro') }}</p>
         <ul class="flex flex-col gap-2">
             <li v-for="type in types" :key="type">
                 <ListButton :data-add-block="type" @click="designer.addBlock(type)">
