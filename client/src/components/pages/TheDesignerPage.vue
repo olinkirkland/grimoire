@@ -27,7 +27,7 @@
                     @settings="showSettings = true"
                 />
                 <div class="designer__panes grow overflow-hidden">
-                    <StepRail />
+                    <DesignerLeftPanel />
                     <DesignerCanvas />
                     <PropertiesDrawer />
                 </div>
@@ -64,10 +64,10 @@
 
 <script setup lang="ts">
 import DesignerCanvas from '@/components/designer/DesignerCanvas.vue';
+import DesignerLeftPanel from '@/components/designer/DesignerLeftPanel.vue';
 import DesignerTopBar from '@/components/designer/DesignerTopBar.vue';
 import ProblemsModal from '@/components/designer/ProblemsModal.vue';
 import PropertiesDrawer from '@/components/designer/PropertiesDrawer.vue';
-import StepRail from '@/components/designer/StepRail.vue';
 import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
@@ -86,7 +86,7 @@ import {
 } from 'vue-router';
 
 // The World Designer for one library world (opened from Manage worlds). It edits a draft; nothing is stored
-// until Save. World Settings open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Discard / Cancel), and so does closing the tab.
+// until Save. World Settings open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Exit without saving / Cancel), and so does closing the tab.
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();

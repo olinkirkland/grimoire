@@ -1,5 +1,6 @@
 import i18n from '@/i18n/locale';
 import { router } from '@/router';
+import { useDesignerStore } from '@/store/designer-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
@@ -45,6 +46,13 @@ async function click(selector: string) {
     const element = find(selector);
     if (!element) throw new Error(`nothing matches ${selector}`);
     element.click();
+    await nextTick();
+}
+async function type(selector: string, value: string) {
+    const input = find(selector) as HTMLInputElement | null;
+    if (!input) throw new Error(`nothing matches ${selector}`);
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
     await nextTick();
 }
 const railLabels = () => findAll('[data-rail-step] .rail-item__label').map((label) => label.textContent);
@@ -102,41 +110,56 @@ describe('TheDesignerPage', () => {
         expect(find('[data-left-out]')).not.toBeNull();
     });
 
-    it('adds, renames, moves and removes steps, then saves', async () => {
+    it('adds steps, renames and removes them in Step Properties, then saves', async () => {
         await mountAt('/designer/half');
+        expect(find('[data-panel="steps"]')?.getAttribute('aria-pressed')).toBe('true');
         await click('[data-action="add-step"]');
         expect(railLabels()).toEqual(['One', 'New step']);
         expect(find('[data-unsaved]')).not.toBeNull();
-        // Rows carry no step numbers; only the selected step's tools are live, on a line under its name.
+        // Rows carry no step numbers and no tools: a drag grip, then the name.
         expect(findAll('[data-rail-step] .rail-item__select').map((row) => row.textContent?.trim())).toEqual([
             'One',
             'New step'
         ]);
-        expect(find('[data-rail-step="2"] [data-rail-tools]')?.hasAttribute('inert')).toBe(false);
-        expect(find('[data-rail-step="1"] [data-rail-tools]')?.hasAttribute('inert')).toBe(true);
-        const row = find('[data-rail-step="2"]') as HTMLElement;
-        expect(row.children[0].matches('.rail-item__select')).toBe(true);
-        expect(row.children[1].contains(find('[data-rail-step="2"] [data-rail-tools]'))).toBe(true);
-        await click('[data-rail-step="2"] [data-action="rename-step"]');
-        const input = find('[data-rename-input]') as HTMLInputElement;
-        input.value = 'Two';
-        input.dispatchEvent(new Event('input'));
-        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-        await nextTick();
+        expect(findAll('[data-rail-step] [data-drag-handle]')).toHaveLength(2);
+        expect(find('[data-rail-step] [data-action="rename-step"]')).toBeNull();
+        expect(find('[data-rail-step] [data-action="move-step-up"]')).toBeNull();
+        // The new step is shown, with its properties in the drawer (no block is selected).
+        expect(find('[data-step-properties]')).not.toBeNull();
+        await type('[data-step-properties] [data-field="step-label"]', 'Two');
         expect(railLabels()).toEqual(['One', 'Two']);
-        await click('[data-rail-step="2"] [data-action="move-step-up"]');
-        expect(railLabels()).toEqual(['Two', 'One']);
+        // An empty name is not stored.
+        await type('[data-step-properties] [data-field="step-label"]', '  ');
+        expect(railLabels()).toEqual(['One', 'Two']);
+        // A selected block replaces the step's properties.
+        await click('[data-rail-step="1"] [data-action="select-step"]');
+        await click('[data-canvas-block="0"]');
+        expect(find('[data-step-properties]')).toBeNull();
         await click('[data-rail-step="2"] [data-action="select-step"]');
-        await click('[data-rail-step="2"] [data-action="remove-step"]');
+        await click('[data-step-properties] [data-action="remove-step"]');
+        expect(find('[data-remove-step]')?.textContent).toContain('Two');
         await click('[data-action="confirm-remove-step"]');
-        expect(railLabels()).toEqual(['Two']);
+        expect(railLabels()).toEqual(['One']);
         await click('[data-action="save-world"]');
         expect(find('[data-unsaved]')).toBeNull();
         expect(
             useWorldStore()
                 .worldById('half')
                 ?.steps.map((step) => step.label)
-        ).toEqual(['Two']);
+        ).toEqual(['One']);
+    });
+
+    it('drops a dragged step and block in their new place', async () => {
+        await mountAt('/designer/half');
+        await click('[data-action="add-step"]');
+        useDesignerStore().reorderStep(1, 0);
+        await nextTick();
+        expect(railLabels()).toEqual(['New step', 'One']);
+        await click('[data-rail-step="2"] [data-action="select-step"]');
+        expect(find('[data-block-list]')?.children).toHaveLength(2);
+        useDesignerStore().reorderBlock(0, 1);
+        await nextTick();
+        expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
     });
 
     it('edits the world name in the World Settings dialog from the top bar', async () => {
@@ -200,7 +223,7 @@ describe('TheDesignerPage', () => {
         expect(selected()).not.toBeNull();
     });
 
-    it('asks before leaving with unsaved changes: Cancel stays, Discard leaves', async () => {
+    it('asks before leaving with unsaved changes: Cancel stays, Exit without saving leaves', async () => {
         await mountAt('/designer/half');
         await click('[data-action="exit-designer"]');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'));
@@ -256,12 +279,11 @@ describe('TheDesignerPage', () => {
         expect(find('[data-broken-block]')).toBeNull();
     });
 
-    it('moves a block and removes it after a confirm', async () => {
+    it('removes a block after a confirm; blocks have no move buttons (they are dragged)', async () => {
         await mountAt('/designer/half');
         await click('[data-canvas-block="0"]');
-        await click('[data-action="move-block-down"]');
-        expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
-        expect(find('[data-canvas-block="1"]')?.classList.contains('canvas-block--selected')).toBe(true);
+        expect(find('[data-action="move-block-up"]')).toBeNull();
+        expect(find('[data-action="move-block-down"]')).toBeNull();
         await click('[data-action="remove-block"]');
         await click('[data-action="cancel"]');
         expect(findAll('[data-canvas-block]')).toHaveLength(2);

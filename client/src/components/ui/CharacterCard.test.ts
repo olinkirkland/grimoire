@@ -6,10 +6,8 @@ import CharacterCard from './CharacterCard.vue';
 
 const wizard: CharacterSummary = {
     id: 'c1',
-    path: 'II • The Wizard',
-    name: 'Vera Windflower',
-    wises: ['local folklore', 'old runes'],
-    chips: ['Disciplined', 'Restless']
+    path: 'Wizard',
+    name: 'Vera Windflower'
 };
 
 async function mount(component: Parameters<typeof h>[0], props: Record<string, unknown>) {
@@ -29,17 +27,12 @@ describe('CharacterCard', () => {
             onOpen: (id: string) => opened.push(id)
         });
 
-        expect(root.querySelector('h5')?.textContent).toBe('II • The Wizard');
+        expect(root.querySelector('h5')?.textContent).toBe('Wizard');
         expect(root.querySelector('h2')?.textContent).toBe('Vera Windflower');
         // The name comes first, then the path badge
         expect(root.querySelector('h2 ~ h5')).not.toBeNull();
         // No monogram: the logo face is only for the logo
         expect(root.querySelector('.monogram')).toBeNull();
-        expect(root.querySelector('.wises')?.textContent).toContain('local folklore • old runes');
-        expect(Array.from(root.querySelectorAll('.chip')).map((chip) => chip.textContent)).toEqual([
-            'Disciplined',
-            'Restless'
-        ]);
         // No Open Sheet button: one open button, with nothing interactive inside it
         expect(root.textContent).not.toContain('Open Sheet');
         const open = root.querySelector<HTMLButtonElement>('button.open');
@@ -51,18 +44,8 @@ describe('CharacterCard', () => {
         app.unmount();
     });
 
-    it('leaves out empty wises and chips', async () => {
-        const { root, app } = await mount(CharacterCard, {
-            summary: { ...wizard, wises: [], chips: [] }
-        });
-
-        expect(root.querySelector('.wises')).toBeNull();
-        expect(root.querySelector('.chips')).toBeNull();
-        app.unmount();
-    });
-
     it('hides the badge until a path is chosen', async () => {
-        const { root, app } = await mount(CharacterCard, { summary: { ...wizard, badge: '' } });
+        const { root, app } = await mount(CharacterCard, { summary: { ...wizard, path: '' } });
         expect(root.querySelector('h5')).toBeNull();
         app.unmount();
     });

@@ -3,11 +3,13 @@
         "name": "Grimoire",
         "tagline": "A Character Keeper for Grimwild"
     },
+    "Modal": {
+        "close": "Close"
+    },
     "HomeDeck": {
         "label": "Your characters",
         "open-named": "Open {name}",
         "unnamed": "Unnamed",
-        "wises": "Wises:",
         "new": "New Character",
         "previous": "Previous characters",
         "next": "More characters",
@@ -122,6 +124,7 @@
             "added": "Added",
             "remove": "Remove",
             "show-unavailable": "Show unavailable talents",
+            "unavailable": "Unavailable",
             "why-unavailable": "Why {talent} is unavailable",
             "close": "Close",
             "rule": {
@@ -228,20 +231,14 @@
             "read-only": "The default world is read-only. Duplicate it to edit a copy."
         },
         "Rail": {
-            "label": "Steps",
-            "steps": "Steps",
             "no-steps": "No steps yet.",
             "add": "Add step",
             "untitled": "Untitled step",
-            "rename": "Rename step",
-            "rename-label": "Step name",
-            "up": "Move up",
-            "down": "Move down",
             "remove": "Remove step",
             "remove-title": "Remove this step?",
             "remove-body": "“{step}” and all its blocks will be removed from the draft.",
-            "catalog": "Paths & Talents",
-            "talent-page": "Page of {talent}"
+            "talent-page": "Page of {talent}",
+            "drag": "Drag to move"
         },
         "Canvas": {
             "no-step": "This world has no steps. Add one in the rail.",
@@ -262,8 +259,7 @@
             "hint-add": "Select a block on the canvas to see its properties. Or add a block here:",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
             "json": "JSON",
-            "problems": "No problems | 1 problem | {count} problems",
-            "hint-catalog": "Select a path or a talent on the canvas to see its properties."
+            "problems": "No problems | 1 problem | {count} problems"
         },
         "Settings": {
             "title": "World Settings",
@@ -280,7 +276,7 @@
         "Leave": {
             "title": "Save your changes?",
             "body": "This world has unsaved changes.",
-            "discard": "Discard"
+            "discard": "Exit without saving"
         },
         "SaveFailed": {
             "title": "Couldn't save",
@@ -329,8 +325,6 @@
             }
         },
         "Block": {
-            "up": "Move block up",
-            "down": "Move block down",
             "remove": "Remove block",
             "remove-title": "Remove this block?",
             "remove-body": "This {type} block will be removed from the draft."
@@ -417,19 +411,9 @@
             "open-with-prerequisites": "Open, with prerequisites"
         },
         "Catalog": {
-            "title": "Paths & Talents",
-            "intro": "Every path of this world with its talents, core talent first. Select one to edit it.",
-            "read-only": "Every path of this world with its talents. Switch to Edit mode to change them.",
-            "no-paths": "This world has no paths yet.",
-            "no-path": "No path",
-            "no-path-intro": "These talents name a path this world doesn’t have.",
-            "no-talents": "No talents yet.",
-            "add-path": "Add path",
-            "add-talent": "Add talent",
             "untitled-path": "Untitled path",
             "untitled-talent": "Untitled talent",
-            "also": "Also: {names}",
-            "has-page": "Page"
+            "also": "Also: {names}"
         },
         "Path": {
             "title": "Path",
@@ -495,6 +479,51 @@
             "message": "Message",
             "players-see": "Players see: “{message}”",
             "no-message": "Pick a target to see the message players get."
+        },
+        "Panel": {
+            "label": "World contents",
+            "steps": "Steps",
+            "data": "Data"
+        },
+        "Step": {
+            "title": "Step properties",
+            "name": "Name",
+            "id": "Step id: {id}"
+        },
+        "Table": {
+            "title": "Table",
+            "id": "Table id: {id}",
+            "read-only": "Tables can’t be edited here yet. Change them in the exported JSON."
+        },
+        "Data": {
+            "filter": {
+                "all": "All",
+                "path": "Paths",
+                "talent": "Talents",
+                "table": "Tables"
+            },
+            "kind": {
+                "path": "Path",
+                "talent": "Talent",
+                "table": "Table"
+            },
+            "untitled": {
+                "path": "Untitled path",
+                "talent": "Untitled talent",
+                "table": "Untitled table"
+            },
+            "search": "Search",
+            "search-placeholder": "Name",
+            "empty": "This world has no paths, talents or tables yet.",
+            "no-match": "Nothing matches.",
+            "crucible": "crucible",
+            "add": "Add data",
+            "hint": "Select a path, talent or table in the list to see it here.",
+            "open-page": "Open its page",
+            "broken": {
+                "talent": "This talent has problems, so players won’t see it. Fix it in the form.",
+                "table": "This table has problems, so players won’t see it."
+            }
         }
     }
 }
