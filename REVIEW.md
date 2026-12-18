@@ -323,6 +323,7 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 
 - Pure move: the nine field components went from `designer/fields/` to `components/ui/` with imports updated. No behaviour or style change.
 - Guess: TextInput and InputGroup stay separate (the worker judged their purposes different). Check whether you want them folded together later.
+- Follow-up: some moved `ui/` fields still lean on designer pieces (`utils/block-fields`, the `designer-fields` SCSS partial, and RefSelect on the designer's reference data shape). They are still props-in, events-out; renaming the SCSS partial is optional.
 
 ### Designer polish (#89)
 
