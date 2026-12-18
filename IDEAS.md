@@ -65,3 +65,8 @@ Only ideas for the current vertical slice (Fighter + Wizard on `grimoire-worlds`
     - Remove the Delete button and add it to the World Settings modal that's accessible when you edit the world.
     - name should not be bolded, but dark primary when selected as current
     - Add a <p> at the top explaining what this modal is and what Worlds are.
+
+- Home Page > Character Cards List:
+    - I want the character cards to be on a horizontal scrollable carousel, slightly overlapping, and with a central card easily visible. See reference image references\graphics\dragon-age-inquisition-cards.png
+    - Don't have hte chevrons in the middle, instead put them below the carousel. Make it scrollable with a scrollwheel, or click and drag (so mobile can scroll).
+    - The cards to the left and right of the currently selected card should rotate a tiny bit in that direction, not as extreme as in the reference image
