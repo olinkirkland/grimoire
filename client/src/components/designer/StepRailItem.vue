@@ -26,7 +26,7 @@
             <span class="rail-item__number">{{ number }}.</span>
             <span class="rail-item__label">{{ label || t('Designer.Rail.untitled') }}</span>
         </button>
-        <div class="rail-item__tools flex shrink-0">
+        <div v-if="current" class="rail-item__tools flex shrink-0" data-rail-tools>
             <Button
                 icon
                 :title="t('Designer.Rail.rename')"
