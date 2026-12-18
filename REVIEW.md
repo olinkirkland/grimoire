@@ -272,7 +272,7 @@ Hub check at 1280x720 (PR #21): the toggle is `ButtonBar` + two `Button`s, joine
 
 Hub check at 1280x720 (PR #22): top bar problems button, drawer close and move/remove, ListEditor rows, World Settings / Paths & Talents rows, canvas Edit badges (now `Button primary square`, still on the frame's top-right corner), crucible chips (on = pressed, off = raised) all work; no console errors. Didn't open the JSON inspector (couldn't find its key at 1280x720). Designer tests flaky on the cold first run again, green on rerun.
 
-- **Regression:** step rail tools are now full-size `Button icon`s (4 per row), so step names truncate ("Backgro…", "Persona…").
+- **Regression:** step rail tools are now full-size `Button icon`s (4 per row), so step names truncate ("Backgro…", "Persona…"). **Fixed** in `08e4905` (user's choice): tools show only on the selected row; other names show in full. The selected row's own long name still truncates ("Persona…").
 - **Ask (not built):** `BlockPalette` items (two-line card) and `PlusMinusList` rows (three-state, left-aligned) would need a new `Button` variant or a clickable-card component.
 - **Guesses:** icon buttons lost their hover tint (incl. danger-red on remove); the problems button now looks like Export, with only its icon showing problems vs none; the two top rail rows are centred.
 - **Kept:** rail rows (StepRailItem select, TalentPageRailItem), crucible table pick rows, InputGroup clear, JsonTree copy-path, whole-card click targets.
