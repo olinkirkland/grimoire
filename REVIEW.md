@@ -332,6 +332,47 @@ Checked at 1280x720: route, step (by direction), modal, new-tab fade and designe
 - Guess: side panels are `min(36rem, 28vw)` each (360px at 1280px, about 287px at 1024px).
 - Guess: Escape does nothing to the block selection while a modal is open (it closes the modal instead); presses inside the properties drawer keep the selection.
 
+### Designer: Steps/Data modes + drag (#90)
+
+- Guess: Step Properties sits above the block palette instead of replacing it.
+- Guess: Add data is an always-visible ButtonBar (+ Path / + Talent / + Table). + Talent goes to the selected path, else the selected talent's path, else the first path.
+- Guess: the crucible tag also counts crucible blocks on talent pages.
+- Guess: with no talent picker step, talent-page rows go at the top of the Steps list. Adding a talent page from Data switches to Steps.
+- Guess: a path previews from stored data (a plain Card, not the new PathCard); talents and tables preview from the checked world.
+- Guess: the drop line is the dragged row shrunk; the see-through copy is an inserted clone. Hub check at 1280x720: step drag and block drag both work.
+- Follow-up: no table form yet (read-only, no remove).
+- Follow-up: PathForm/TalentForm still have up/down arrows.
+- Follow-up: `store/designer-store.ts` is 312 lines.
+- Follow-up: filter chips may be tight at 1024px.
+- Follow-up: npm audit reports 6 vulnerabilities (2 critical) in existing dependencies.
+- Follow-up (Hub): Data mode path preview should use PathCard once #92 is in.
+
+### Global popover, Ink style (#91)
+
+- Guess: the anchor slot exposes `attrs`; clicks are caught on the wrapper span.
+- Guess: 32rem default width with a `width` prop; the talent lock uses 26rem.
+- Guess: placement is measured after render, so a flip may flash for one frame.
+- Guess: on phones the modal uses `label` as its title and the content keeps the ink styling.
+- Guess: `.title`, `.muted`, `.facts` are class conventions for slotted sections.
+- Follow-up: designer tooltips are not converted (folder was off limits).
+- Follow-up: no reposition on scroll or resize.
+- Follow-up (Hub): `Popover.test.ts` mounts Modal without i18n, which fails once #94 is in.
+
+### Path cards, Book plate style (#92)
+
+- Guess: path options are marked by a `path` flag on the option, not by the block's source.
+- Guess: description and also-known-as are plain text, not RichText.
+- Hub check: cards rendered 184px wide because `.choice__options` sets fixed grid columns that override `grid-cols-2`. Sent back.
+
+### Modals, Tab style (#94)
+
+- Guess: no icon prop; an `<i>` in the title is only styled.
+- Guess: new i18n key `Modal.close`.
+- Guess: Close is last in the DOM, so it is last in Tab order.
+- Guess: long titles wrap inside the tab.
+- Hub check: the title shows uppercase small ("WORLDS") because the global h3 style is uppercase; the mockup had sentence case.
+- Follow-up: comment in `TheDesignerPage.vue` still says "Discard"; a test title still says "Discard leaves".
+
 ## Possible future fixes
 
 - A list block pairing each theorem with its school would replace the separate lists (#67).
