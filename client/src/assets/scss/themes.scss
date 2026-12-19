@@ -1,0 +1,81 @@
+// The themes besides Grimwild Light (variables.scss), from design/variations/themes.html. The active theme is a
+// `data-theme` attribute on <html> (utils/theme.ts); a Theme Card sets the same attribute on itself to show its theme.
+// Each theme sets the colour tokens and the three font roles. Tokens the design doesn't name (surface-dark, overlay,
+// danger, shadows) are picked to sit with its palette.
+
+[data-theme='grimwild-dark'] {
+    // Same fonts as Grimwild Light; candle-lit paper at night
+    --logo: 'Grenze Gotisch', serif;
+    --title: 'Piazzolla', serif;
+    --body: 'Arvo', serif;
+
+    --background: #1f1b16;
+    --surface: #2a251e;
+    --surface-border: #4a4237;
+    --surface-dark: #8c8070;
+    --primary-light: #3a3d2c;
+    --primary: #8f976c;
+    --primary-dark: #c4cba5;
+    --secondary-light: #3b3124;
+    --secondary: #b08f5f;
+    --secondary-dark: #d6b98a;
+    --ink: #ede4d3;
+    --text: #e6dfd2;
+    --on-primary: #15130f;
+    --badge-color: var(--surface-dark);
+    --on-surface: var(--text);
+    --overlay: rgba(255, 255, 255, 0.05);
+    --danger: #b5564b;
+    --danger-dark: #e3a79c;
+
+    --shadow-sm: rgba(0, 0, 0, 0.4) 0px 1px 3px;
+    --shadow-md: rgba(0, 0, 0, 0.7) 0px 2px 12px;
+    --shadow-lg: rgba(0, 0, 0, 0.7) 0px 10px 15px;
+    --shadow-text: rgba(0, 0, 0, 0.7) 2px 2px 2px;
+}
+
+[data-theme='high-fantasy'] {
+    // Royal blue and gold on cream; carved-stone capitals
+    --logo: 'Cinzel Decorative', serif;
+    --title: 'Cinzel', serif;
+    --body: 'EB Garamond', serif;
+
+    --background: #f4efe2;
+    --surface: #e7dfcb;
+    --surface-border: #cbbf9f;
+    --surface-dark: #9a8c6c;
+    --primary-light: #d6deec;
+    --primary: #2f4a7a;
+    --primary-dark: #1f3358;
+    --secondary-light: #efe2c2;
+    --secondary: #a8822f;
+    --secondary-dark: #7a5c1c;
+    --ink: #1c2440;
+    --text: #111111;
+    --on-primary: #ffffff;
+    --badge-color: var(--surface-dark);
+    --on-surface: var(--text);
+}
+
+[data-theme='woodland'] {
+    // Moss and bark on pale lichen; insular-hand logo
+    --logo: 'Uncial Antiqua', serif;
+    --title: 'Fraunces', serif;
+    --body: 'Lora', serif;
+
+    --background: #e9ecdf;
+    --surface: #d8dcc8;
+    --surface-border: #b9bfa4;
+    --surface-dark: #8f9479;
+    --primary-light: #d5e0c6;
+    --primary: #4f6b3a;
+    --primary-dark: #3a5229;
+    --secondary-light: #eadccc;
+    --secondary: #8a5a34;
+    --secondary-dark: #6a4224;
+    --ink: #2e2a1f;
+    --text: #111111;
+    --on-primary: #ffffff;
+    --badge-color: var(--surface-dark);
+    --on-surface: var(--text);
+}

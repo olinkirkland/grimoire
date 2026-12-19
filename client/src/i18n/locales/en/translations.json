@@ -249,7 +249,9 @@
             "name": "Name",
             "description": "Description",
             "id": "World id: {id}",
-            "delete": "Delete world"
+            "delete": "Delete world",
+            "theme": "Default Theme",
+            "theme-hint": "The theme the app shows while this world is active."
         },
         "Problems": {
             "title": "Problems in this world",
@@ -544,5 +546,21 @@
             "create": "Create",
             "step-title": "New step"
         }
+    },
+    "Themes": {
+        "grimwild-light": "Grimwild Light",
+        "grimwild-dark": "Grimwild Dark",
+        "high-fantasy": "High Fantasy",
+        "woodland": "Woodland"
+    },
+    "AppSettings": {
+        "open": "Settings",
+        "title": "Settings",
+        "data": "Saved data",
+        "data-intro": "Kept in this browser only. Sizes are estimates.",
+        "characters": "No characters | 1 character | {count} characters",
+        "worlds": "No worlds of your own | 1 world of your own | {count} worlds of your own",
+        "total": "Total",
+        "close": "Done"
     }
 }

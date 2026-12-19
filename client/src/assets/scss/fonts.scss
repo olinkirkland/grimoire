@@ -1,7 +1,14 @@
-// Self-hosted fonts (latin subset, woff2 only) from @fontsource (Arvo is hint-free, see assets/fonts/README.md). Family names match --logo / --title / --body.
+// Self-hosted fonts (latin subset, woff2 only) from @fontsource (Arvo is hint-free, see assets/fonts/README.md). Family names match --logo / --title / --body of each theme.
 $arvo: '@/assets/fonts/arvo-latin';
 $grenze: '@fontsource/grenze-gotisch/files/grenze-gotisch-latin';
 $piazzolla: '@fontsource/piazzolla/files/piazzolla-latin';
+// Theme fonts (themes.scss): High Fantasy and Woodland
+$cinzel-decorative: '@fontsource/cinzel-decorative/files/cinzel-decorative-latin';
+$cinzel: '@fontsource/cinzel/files/cinzel-latin';
+$garamond: '@fontsource/eb-garamond/files/eb-garamond-latin';
+$uncial: '@fontsource/uncial-antiqua/files/uncial-antiqua-latin';
+$fraunces: '@fontsource/fraunces/files/fraunces-latin';
+$lora: '@fontsource/lora/files/lora-latin';
 
 @mixin face($family, $file, $weight, $style: normal) {
     @font-face {
@@ -19,3 +26,19 @@ $piazzolla: '@fontsource/piazzolla/files/piazzolla-latin';
 @include face('Arvo', '#{$arvo}-700-italic.woff2', 700, italic);
 @include face('Grenze Gotisch', '#{$grenze}-900-normal.woff2', 900);
 @include face('Piazzolla', '#{$piazzolla}-700-normal.woff2', 700);
+
+// High Fantasy
+@include face('Cinzel Decorative', '#{$cinzel-decorative}-700-normal.woff2', 700);
+@include face('Cinzel', '#{$cinzel}-700-normal.woff2', 700);
+@include face('EB Garamond', '#{$garamond}-400-normal.woff2', 400);
+@include face('EB Garamond', '#{$garamond}-700-normal.woff2', 700);
+@include face('EB Garamond', '#{$garamond}-400-italic.woff2', 400, italic);
+@include face('EB Garamond', '#{$garamond}-700-italic.woff2', 700, italic);
+
+// Woodland (Uncial Antiqua has one weight)
+@include face('Uncial Antiqua', '#{$uncial}-400-normal.woff2', 400);
+@include face('Fraunces', '#{$fraunces}-700-normal.woff2', 700);
+@include face('Lora', '#{$lora}-400-normal.woff2', 400);
+@include face('Lora', '#{$lora}-700-normal.woff2', 700);
+@include face('Lora', '#{$lora}-400-italic.woff2', 400, italic);
+@include face('Lora', '#{$lora}-700-italic.woff2', 700, italic);

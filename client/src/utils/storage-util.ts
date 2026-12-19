@@ -105,3 +105,9 @@ export function readActiveWorldId(): string | null {
 export function writeActiveWorldId(id: string) {
     writeRaw(ACTIVE_WORLD_KEY, id);
 }
+
+/** About how many bytes a key's value takes in storage (two per UTF-16 code unit, as browsers count); 0 when unset. */
+export function storedBytes(key: string): number {
+    const raw = storage()?.getItem(key) ?? null;
+    return raw === null ? 0 : raw.length * 2;
+}

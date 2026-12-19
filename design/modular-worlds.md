@@ -290,6 +290,12 @@ There is no bundled world. Worlds live in a **world library** in the browser (lo
 - **Characters:** Home shows every character, from every world. Opening one made in another world asks first ("This character belongs to {world}. Switch to that world?"); if its world is gone, it opens on its character page only.
 - **Deleting a world** warns how many characters were made in it; they stay (character page, export, share) but can't be edited. Deleting the active world makes the default active.
 
+## Themes (decided 2026-12-18, #107)
+
+A world may name the theme the app shows while it is active: an optional top-level `theme`, one of `grimwild-light`, `grimwild-dark`, `high-fantasy` or `woodland` (`"theme": "woodland"`). Without one, the world shows **Grimwild Light**, today's look. Older saved worlds need no change. The lenient loader drops an unknown value (the world falls back to Grimwild Light); the strict check lists it as a problem. World Settings picks it as **Default Theme**.
+
+Each theme sets the colour tokens and the logo, title and body fonts (`assets/scss/variables.scss` for Grimwild Light, `themes.scss` for the rest, as designed in `design/variations/themes.html`); the active one is a `data-theme` attribute on `<html>` (`utils/theme.ts`). **The theme always comes from the active world**: its `theme`, else Grimwild Light. There is no player-wide theme or override (decided 2026-12-18). App **Settings** (a button on Home) only lists the saved characters and worlds with their estimated sizes.
+
 ## World Designer (after the player side works)
 
 Per `_prompts/world-builder-wysiwyg.md`: desktop ≥1024px, three panes.

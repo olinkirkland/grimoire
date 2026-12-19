@@ -139,4 +139,15 @@ describe('TheHomePage', () => {
         expect(labels.some((label) => label.includes('Delete'))).toBe(false);
         unmount();
     });
+    it('opens the app Settings modal from its button', async () => {
+        const { root, unmount } = await mountHome();
+        expect(document.body.querySelector('[data-app-settings]')).toBeNull();
+        root.querySelector<HTMLButtonElement>('[data-action="open-settings"]')?.click();
+        await nextTick();
+        expect(document.body.querySelector('[data-app-settings] [data-storage-usage]')).not.toBeNull();
+        document.body.querySelector<HTMLButtonElement>('[data-action="close-settings"]')?.click();
+        await nextTick();
+        await vi.waitFor(() => expect(document.body.querySelector('[data-app-settings]')).toBeNull());
+        unmount();
+    });
 });

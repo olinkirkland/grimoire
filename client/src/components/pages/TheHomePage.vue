@@ -34,6 +34,10 @@
                 <i class="fas fa-folder-open"></i>
                 <span>{{ t('HomeDeck.load') }}</span>
             </Button>
+            <Button data-action="open-settings" @click="settingsOpen = true">
+                <i class="fas fa-cog"></i>
+                <span>{{ t('AppSettings.open') }}</span>
+            </Button>
         </div>
         <input
             ref="fileInput"
@@ -44,11 +48,13 @@
             @change="onImportFile"
         />
         <WorldPanel class="mt-auto" />
+        <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
         <SwitchWorldModal :pending="opener.pending.value" @confirm="opener.confirm" @cancel="opener.cancel" />
     </main>
 </template>
 
 <script setup lang="ts">
+import SettingsModal from '@/components/modals/SettingsModal.vue';
 import SwitchWorldModal from '@/components/modals/SwitchWorldModal.vue';
 import Button from '@/components/ui/Button.vue';
 import CardDeck from '@/components/ui/CardDeck.vue';
@@ -69,6 +75,7 @@ const { t } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
 const worldStore = useWorldStore();
+const settingsOpen = ref(false);
 
 const opener = useOpenCharacter();
 
