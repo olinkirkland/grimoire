@@ -31,7 +31,7 @@
                     :theme="id"
                     :name="t(`Themes.${id}`)"
                     :selected="theme === id"
-                    @select="onTheme"
+                    @select="designer.setTheme"
                 />
             </div>
         </fieldset>
@@ -44,7 +44,7 @@ import ThemeCard from '@/components/ui/ThemeCard.vue';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { useDesignerStore } from '@/store/designer-store';
 import { worldSetting, type WorldSettingKey } from '@/utils/designer-draft';
-import { documentTheme, THEME_IDS, withDocumentTheme, type ThemeId } from '@/utils/theme';
+import { documentTheme, THEME_IDS, type ThemeId } from '@/utils/theme';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -58,10 +58,6 @@ function setting(key: WorldSettingKey): string {
 }
 
 const theme = computed((): ThemeId => (designer.draft ? documentTheme(designer.draft) : 'grimwild-light'));
-
-function onTheme(id: ThemeId) {
-    if (designer.draft) designer.update(withDocumentTheme(designer.draft, id));
-}
 
 function onInput(key: WorldSettingKey, event: Event) {
     const target = event.target;

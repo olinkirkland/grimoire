@@ -14,6 +14,7 @@ import {
 } from '@/utils/designer-draft';
 import type { DataKind } from '@/utils/designer-data';
 import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world-library';
+import { withDocumentTheme, type ThemeId } from '@/utils/theme';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
 import { blockActions } from './designer-block-actions';
@@ -227,6 +228,11 @@ export const useDesignerStore = defineStore('designer', () => {
         if (draft.value) update(setWorldSetting(draft.value, key, value));
     }
 
+    /** Sets the world's Default Theme (its `theme`). */
+    function setTheme(id: ThemeId) {
+        if (draft.value) update(withDocumentTheme(draft.value, id));
+    }
+
     /** Writes a Test mode answer, or removes it when empty. */
     function writeTestField(bind: string, value: FieldValue | undefined) {
         const next = { ...testFields.value };
@@ -265,7 +271,7 @@ export const useDesignerStore = defineStore('designer', () => {
         reorderStep,
         removeStep,
         setSetting,
-        update,
+        setTheme,
         writeTestField,
         ...blocks,
         ...catalog

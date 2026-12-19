@@ -59,6 +59,19 @@ describe('designer store', () => {
         expect(store.loaded?.world.name).toBe('Renamed');
     });
 
+    it("sets the world's Default Theme in the draft, saved with the world", () => {
+        const store = useDesignerStore();
+        const worlds = useWorldStore();
+        store.open('broken');
+        store.setTheme('woodland');
+        expect(store.draft?.theme).toBe('woodland');
+        expect(store.dirty).toBe(true);
+        expect(store.save()).toBe(true);
+        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0].theme).toBe('woodland');
+        worlds.setActive('broken');
+        expect(worlds.world.theme).toBe('woodland');
+    });
+
     it('adds, renames, reorders and removes steps, keeping the shown step in view', () => {
         const store = useDesignerStore();
         store.open('broken');
