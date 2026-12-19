@@ -1,10 +1,10 @@
 # Project Overview
 
-Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (`localStorage` persistence, printable sheets, full-state share links). On `grimoire-worlds`, it is being rebuilt so a World JSON document defines the character-creation flow and content (`design/modular-worlds.md`); the character sheet is set aside for later.
+Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (`localStorage` persistence, printable sheets, full-state share links). On `main`, it is being rebuilt so a World JSON document defines the character-creation flow and content (`design/modular-worlds.md`); the character sheet is set aside for later.
 
 - **Active App (`client/`):** Vue 3 (`<script setup>` + TS), Vite, Pinia, vue-router, vue-i18n, SCSS (`sass-embedded`), Tailwind v4 (layout only), Vitest. No backend or deploy scripts.
 - **Legacy (`legacy/`):** Frozen `legacy/client/` (deployed via `gh-pages`) and `legacy/server/` (Express + Postgres URL shortener). Do not touch unless asked; if touched, read `legacy/AGENTS.md` first.
-- **State Files (on `grimoire-worlds`):** `TASKS.md` (active backlog; if >20 tasks, archive overflow to `archived-tasks/tasks_YYYY-MM-DD.md`), `IDEAS.md` (raw idea inbox).
+- **State Files (on `main`):** `TASKS.md` (active backlog; if >20 tasks, archive overflow to `archived-tasks/tasks_YYYY-MM-DD.md`), `IDEAS.md` (raw idea inbox).
 
 # Commands
 
@@ -34,7 +34,7 @@ Run from root or `client/`:
 # Multi-Agent Roles & Manual Verification
 
 - **Repo Hub (Main Session):** Plan, orchestrate, and review only—**never write implementation code or build design files** (variation pages, design-system changes); dispatch all of that to workers. Only approved `Fast-Path` edits to state docs (`TASKS.md`, `IDEAS.md`, `.agents/`) stay with the Hub. Read `.agents/ORCHESTRATION.md` before operating.
-- **Worker (Worktree Session):** Edit only assigned files (plus new non-overlapping files under `components/ui/` or `utils/` if extracting helpers). Never touch `TASKS.md`, `IDEAS.md`, `main`, or `grimoire-worlds` directly. Rename branch to `feat/<id>-<slug>` (`feat/60-61-slug` for bundles), run full verification, commit, push, and open a PR into `grimoire-worlds`. Never merge PRs.
+- **Worker (Worktree Session):** Edit only assigned files (plus new non-overlapping files under `components/ui/` or `utils/` if extracting helpers). Never touch `TASKS.md`, `IDEAS.md`, or `main` directly. Rename branch to `feat/<id>-<slug>` (`feat/60-61-slug` for bundles), run full verification, commit, push, and open a PR into `main`. Never merge PRs.
 - **Manual Feedback (Required for UI/flow changes):** Workers must never run browsers or screenshot tools. When a task introduces or alters visual layouts, responsiveness, or interactive user flows (skip for copy-only or non-visual refactors):
     1. Tell the user the exact command (`npm run dev`) and URL/steps to open the feature in their browser.
     2. Present a short numbered list of **multiple-choice questions** (A/B/C/D, always including an "Other / Describe issue" option) checking layout, spacing, responsiveness, and interactive states.
@@ -45,4 +45,4 @@ Run from root or `client/`:
 - **No Headless Browsers/MCP Tools:** Never launch Playwright, Puppeteer, or external browser/screenshot MCP tools. This includes the Repo Hub: no browser, preview pane or screenshots for anyone; visual checks go to the user as Manual Feedback questions.
 - Never commit `.env` or secrets; put template keys in `.env.example`.
 - Never alter shared core interfaces (`client/src/types/types.ts`, saved-character format) or dependencies without user approval.
-- Never run `git reset --hard`, `git push --force`, or merge to `main` or `grimoire-worlds` without explicit user approval.
+- Never run `git reset --hard`, `git push --force`, or merge to `main` without explicit user approval.

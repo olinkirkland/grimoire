@@ -4,9 +4,9 @@
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
-## P1 — Grimoire Worlds (branch `grimoire-worlds`)
+## P1 — Grimoire Worlds (branch `main`)
 
-Design: `design/modular-worlds.md`. Workers branch from `grimoire-worlds` (not `main`) and are reviewed into it. Thin slice: Fighter + Wizard, no Arcs/Bonds/Review step.
+Design: `design/modular-worlds.md`. Workers branch from `main` and are reviewed into it. Thin slice: Fighter + Wizard, no Arcs/Bonds/Review step.
 
 - [x] #97 **Modals + Manage Worlds** (M) _(done 2026-12-18, PR #37)_ — Every modal: the X moves into a full-width header with a thin bottom border, far right and centered; title in black (`--ink`), not green, with equal padding on all sides; remove a footer whose only button is "Close" (check every modal, incl. World Problems). Manage Worlds: title "Manage Worlds"; a short intro `<p>` on what worlds are; wider; each row has a "Use" button on the right that turns disabled "Current" for the active world; drop the "In use" label; the current world's name is `--primary-dark`, not bold; Delete moves out of this modal into the designer's World Settings modal; the default world is called "Grimwild" (not "Grimwild (Default)"). World Problems: the top-bar button is disabled when there are no problems; each problem row gets an icon-only button on the far right that selects the path/talent/list/step/block it is about.
 - [x] #98 **Home page: world panel + card carousel** (M) _(done 2026-12-18, PR #36)_ — Reference `references/graphics/home-page-layout.png`. World panel: no globe icon, no book icon on Manage Worlds; current world text on the left, Manage Worlds button on the right. Character cards: a horizontal carousel, cards slightly overlapping, the centred card fully visible; neighbours tilt slightly away (less than the reference); chevrons below the carousel, not in the middle; scroll with the wheel and click-and-drag (touch too).
