@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import type { SortableEvent } from 'sortablejs';
 import { describe, expect, it, vi } from 'vitest';
-import { finishDrop, ORIGIN_CLASS, originCopy } from './use-sortable';
+import { finishDrop, matchGhostLook, ORIGIN_CLASS, originCopy } from './use-sortable';
 
 function list(...names: string[]): HTMLElement {
     const element = document.createElement('ol');
@@ -52,5 +53,38 @@ describe('use-sortable', () => {
         expect(copy.classList.contains('sortable-chosen')).toBe(false);
         expect(copy.getAttribute('aria-hidden')).toBe('true');
         expect(copy.textContent).toBe('a');
+    });
+});
+
+describe('ghost look', () => {
+    const look = {
+        width: 200,
+        height: 48,
+        backgroundColor: 'rgb(1, 2, 3)',
+        border: '1px solid red',
+        borderRadius: '4px'
+    };
+
+    it('locks the ghost to the tile box and keeps its background and border', () => {
+        const ghost = document.createElement('div');
+        ghost.classList.add('sortable-drop');
+        matchGhostLook(ghost, look);
+        expect(ghost.style.width).toBe('200px');
+        expect(ghost.style.height).toBe('48px');
+        expect(ghost.style.backgroundColor).toBe('rgb(1, 2, 3)');
+        expect(ghost.classList.contains('sortable-drop')).toBe(false);
+    });
+
+    it('falls back to the page background for a transparent tile', () => {
+        const ghost = document.createElement('div');
+        matchGhostLook(ghost, { ...look, backgroundColor: 'rgba(0, 0, 0, 0)' });
+        expect(ghost.style.backgroundColor).toBe('var(--background)');
+    });
+});
+
+describe('canvas sortable', () => {
+    it('drags blocks only by the handle', () => {
+        const source = readFileSync('src/components/designer/DesignerCanvas.vue', 'utf8');
+        expect(source).toMatch(/rowAttribute: 'data-canvas-block',\s*handle: '\[data-drag-handle\]'/);
     });
 });

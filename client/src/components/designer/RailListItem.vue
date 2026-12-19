@@ -1,7 +1,7 @@
 <template>
     <li
         class="rail-item flex items-center"
-        :class="{ 'rail-item--current': current, 'rail-item--indent px-5': indent }"
+        :class="{ 'rail-item--current': current, 'rail-item--indent px-5': indent, 'drag-host': handle }"
     >
         <button
             class="rail-item__select flex items-center gap-2 grow min-w-0 px-3 py-2"
@@ -15,21 +15,16 @@
             <span class="rail-item__label grow">{{ label }}</span>
             <slot name="end"></slot>
         </button>
-        <span
-            v-if="handle"
-            class="rail-item__handle flex items-center justify-center px-5"
-            :title="handleLabel"
-            data-drag-handle
-        >
-            <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
-        </span>
+        <DragHandle v-if="handle" class="rail-item__handle px-5" :label="handleLabel ?? ''" />
     </li>
 </template>
 
 <script setup lang="ts">
 // One row of the designer's left panel, shared by steps, talent pages and data items: a single rounded shape
-// (olive when current) with a full-bleed select button. With `handle` (steps) a ⋮ grip on its left drags it to a
+// (olive when current) with a full-bleed select button. With `handle` (steps) a grip, shown on hover, drags it to a
 // new place; the list does the dragging (`use-sortable`).
+import DragHandle from '@/components/ui/DragHandle.vue';
+
 withDefaults(
     defineProps<{
         label: string;
@@ -77,12 +72,9 @@ const emit = defineEmits<{ select: [] }>();
 }
 
 .rail-item__handle {
+    align-self: stretch;
     color: inherit;
     touch-action: none;
-
-    i {
-        color: inherit;
-    }
 }
 
 .rail-item__select {

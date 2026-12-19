@@ -28,13 +28,34 @@
 
 // The copy following the pointer.
 .sortable-fallback {
+    // Size, background and border are copied from the tile picked up (`matchGhostLook`).
     opacity: 0.9;
     box-shadow: var(--shadow-md);
-    background-color: var(--background);
-    border-radius: var(--radius);
     cursor: grabbing;
 }
 
 [data-drag-handle] {
     cursor: grab;
+}
+
+// The grip (`ui/DragHandle.vue`) shows while its row is hovered or focused, and always during a drag. Touch has no hover.
+.drag-handle {
+    opacity: 0;
+    transition: opacity 0.12s;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    @media (hover: none) {
+        opacity: 1;
+    }
+}
+
+.drag-host:hover .drag-handle,
+.drag-host:focus-within .drag-handle,
+.sortable-chosen .drag-handle,
+.sortable-fallback .drag-handle,
+.sortable-origin .drag-handle {
+    opacity: 1;
 }
