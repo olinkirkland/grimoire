@@ -1,4 +1,4 @@
-import type { Block } from '@/blocks/registry';
+import { flatBlocks, type Block } from '@/blocks/registry';
 import type { FieldValue } from '@/schema/character';
 import type { World } from '@/schema/world';
 import { syncTalentPicks } from '@/utils/talent-picks';
@@ -7,7 +7,7 @@ type Write = (bind: string, value: FieldValue | undefined) => void;
 
 function pickers(world: World) {
     return world.steps.flatMap((step) =>
-        step.blocks.filter(
+        flatBlocks(step.blocks).filter(
             (block): block is Extract<Block, { type: 'talent-picker' }> => block.type === 'talent-picker'
         )
     );

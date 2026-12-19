@@ -1,24 +1,10 @@
 import type { BlockTypeName } from '@/blocks/registry';
 import type { Component } from 'vue';
-import ChoiceView from './ChoiceView.vue';
-import CrucibleView from './CrucibleView.vue';
-import PlusMinusView from './PlusMinusView.vue';
-import StatsView from './StatsView.vue';
-import TalentPickerView from './TalentPickerView.vue';
-import TextFieldView from './TextFieldView.vue';
-import TextListView from './TextListView.vue';
-import TextView from './TextView.vue';
-import TrackerView from './TrackerView.vue';
+import FrameView from './FrameView.vue';
+import { leafViews } from './leaf-views';
 
 /** The player view of every block type: the input the player uses during creation. */
 export const playerViews: Record<BlockTypeName, Component> = {
-    text: TextView,
-    'text-field': TextFieldView,
-    'text-list': TextListView,
-    choice: ChoiceView,
-    'plus-minus': PlusMinusView,
-    crucible: CrucibleView,
-    stats: StatsView,
-    'talent-picker': TalentPickerView,
-    tracker: TrackerView
+    ...leafViews,
+    frame: FrameView
 };

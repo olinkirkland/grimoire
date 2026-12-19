@@ -11,7 +11,17 @@ export interface SortableListOptions {
     disabled?: () => boolean;
     /** Called once a row is dropped somewhere else: its place before and after, among the rows that move. */
     onReorder: (from: number, to: number) => void;
+    /**
+     * Lets rows move between the lists that share this group's `name` (a block into or out of a frame). `accepts`
+     * says whether a row may be dropped into this list.
+     */
+    group?: { name: string; accepts?: (row: HTMLElement) => boolean };
+    /** Called once a row is dropped into another list of the group: the two lists and its place in each. */
+    onTransfer?: Transfer;
 }
+
+/** A row moved from one list to another: the lists, and its place among the rows that move in each. */
+export type Transfer = (fromList: HTMLElement, from: number, toList: HTMLElement, to: number) => void;
 
 /** The classes SortableJS puts on rows, styled in `assets/scss/sortable.scss`. */
 export const SORTABLE_CLASSES = {
@@ -30,16 +40,18 @@ export function prefersReducedMotion(): boolean {
 
 /**
  * Ends a drop: puts the dragged row back where it was, so Vue (which owns the list) moves it when the world
- * changes, and reports the move among the rows that move, when there was one.
+ * changes, and reports the move among the rows that move, when there was one: a reorder within the list, or a
+ * transfer when the row landed in another list.
  */
-export function finishDrop(event: SortableEvent, onReorder: (from: number, to: number) => void) {
-    const { item, from, oldIndex, oldDraggableIndex, newDraggableIndex } = event;
+export function finishDrop(event: SortableEvent, onReorder: (from: number, to: number) => void, onTransfer?: Transfer) {
+    const { item, from, to, oldIndex, oldDraggableIndex, newDraggableIndex } = event;
     if (oldIndex !== undefined && item.parentElement) {
         item.parentElement.removeChild(item);
         from.insertBefore(item, from.children[oldIndex] ?? null);
     }
     if (oldDraggableIndex === undefined || newDraggableIndex === undefined) return;
-    if (oldDraggableIndex !== newDraggableIndex) onReorder(oldDraggableIndex, newDraggableIndex);
+    if (to && to !== from) onTransfer?.(from, oldDraggableIndex, to, newDraggableIndex);
+    else if (oldDraggableIndex !== newDraggableIndex) onReorder(oldDraggableIndex, newDraggableIndex);
 }
 
 /** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
@@ -89,6 +101,16 @@ export function matchGhostLook(ghost: HTMLElement, look: TileLook) {
     ghost.style.borderRadius = look.borderRadius;
 }
 
+/** A SortableJS group: rows leave freely and come in when `accepts` lets them. */
+function sortableGroup(group: NonNullable<SortableListOptions['group']>): Sortable.GroupOptions {
+    const accepts = group.accepts;
+    return {
+        name: group.name,
+        pull: true,
+        put: accepts ? (_to, _from, row) => accepts(row) : true
+    };
+}
+
 /**
  * Lets the rows of `list` be reordered by dragging (SortableJS): a translucent copy stays where the row was, a
  * dashed drop line shows where it will land, and the other rows slide aside (no slide for reduced motion).
@@ -113,6 +135,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
             sortable = Sortable.create(element, {
                 ...SORTABLE_CLASSES,
                 draggable: `[${options.rowAttribute}]`,
+                ...(options.group ? { group: sortableGroup(options.group) } : {}),
                 handle: options.handle,
                 disabled: options.disabled?.() ?? false,
                 animation: prefersReducedMotion() ? 0 : 180,
@@ -131,7 +154,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                 onEnd(event) {
                     origin?.remove();
                     origin = null;
-                    finishDrop(event, options.onReorder);
+                    finishDrop(event, options.onReorder, options.onTransfer);
                 }
             });
         },

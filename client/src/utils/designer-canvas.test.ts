@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canvasBlocks, loadedStep } from './designer-canvas';
+import { canvasBlockAt, canvasBlocks, frameNumber, loadedStep } from './designer-canvas';
 import { loadDocument, newWorldDocument, type WorldDocument } from './world-library';
 
 function world(steps: unknown): { document: WorldDocument; loaded: ReturnType<typeof loadDocument> } {
@@ -43,5 +43,28 @@ describe('designer canvas blocks', () => {
             null
         ]);
         expect(canvasBlocks(document, loaded.world, { kind: 'step', index: 9 })).toEqual([]);
+    });
+
+    it('pairs the blocks inside a frame and numbers frames by position', () => {
+        const { document, loaded } = world([
+            {
+                id: 'one',
+                label: 'One',
+                blocks: [
+                    { type: 'frame', style: 'plain', blocks: [{ type: 'text', body: 'In' }, { type: 'text' }] },
+                    { type: 'text', body: 'Out' },
+                    { type: 'frame', style: 'glass', blocks: [] }
+                ]
+            }
+        ]);
+        const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
+        expect(items[0].block).toMatchObject({ type: 'frame', blocks: [{ body: 'In' }] });
+        expect(items[0].children?.map((child) => [child.index, child.inner, child.block !== null])).toEqual([
+            [0, 0, true],
+            [0, 1, false]
+        ]);
+        expect(canvasBlockAt(items, 0, 0)?.block).toMatchObject({ body: 'In' });
+        expect(canvasBlockAt(items, 1, 0)).toBeNull();
+        expect([0, 2].map((index) => frameNumber(items, index))).toEqual([1, 2]);
     });
 });

@@ -1,20 +1,13 @@
-import type { BlockTypeName } from '@/blocks/registry';
 import type { FieldValue } from '@/schema';
-import { defaultBlock } from '@/utils/block-defaults';
 import { indexAfterReorder } from '@/utils/catalog-groups';
-import { draftRefs } from '@/utils/block-fields';
 import { isEmptyValue } from '@/utils/character-fields';
 import {
     addStep as addDraftStep,
     documentText,
-    insertBlock,
-    moveBlock as moveDraftBlock,
     moveStep as moveDraftStep,
     rawSteps,
-    removeBlock as removeDraftBlock,
     removeStep as removeDraftStep,
     renameStep as renameDraftStep,
-    replaceBlock,
     setWorldSetting,
     type BlockOwner,
     type WorldSettingKey
@@ -23,6 +16,7 @@ import type { DataKind } from '@/utils/designer-data';
 import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world-library';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
+import { blockActions } from './designer-block-actions';
 import { catalogActions } from './designer-catalog-actions';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
@@ -36,12 +30,13 @@ export type DesignerPanel = 'steps' | 'data';
 export type DesignerView = 'step' | 'catalog' | 'talent';
 
 /**
- * What the properties drawer shows: one block of the step or talent page on the canvas, a path or a talent (by its
+ * What the properties drawer shows: one block of the step or talent page on the canvas (with `inner`, the block at
+ * `inner` inside the frame at `index`), a path or a talent (by its
  * place in the draft's `paths` or `talents`), a list (by its id), or nothing (the step's properties). World
  * Settings open in a dialog from the top bar.
  */
 export type DesignerSelection =
-    | { kind: 'block'; index: number }
+    | { kind: 'block'; index: number; inner?: number }
     | { kind: 'path'; index: number }
     | { kind: 'talent'; index: number }
     | { kind: 'list'; id: string }
@@ -171,10 +166,6 @@ export const useDesignerStore = defineStore('designer', () => {
         if (selection.value?.kind === 'block') selection.value = null;
     }
 
-    function selectBlock(index: number) {
-        selection.value = { kind: 'block', index };
-    }
-
     function clearSelection() {
         selection.value = null;
     }
@@ -219,49 +210,7 @@ export const useDesignerStore = defineStore('designer', () => {
         if (view.value === 'step' && selection.value?.kind === 'block') selection.value = null;
     }
 
-    /** Replaces a block of the step or talent page on the canvas with what its designer form emitted. */
-    function updateBlock(blockIndex: number, block: unknown) {
-        if (draft.value && blockOwner.value) update(replaceBlock(draft.value, blockOwner.value, blockIndex, block));
-    }
-
-    /**
-     * Adds the default block of `type` to the step or talent page on the canvas, after the selected block (or at
-     * the end), and selects it.
-     */
-    function addBlock(type: BlockTypeName) {
-        if (!draft.value || !blockOwner.value) return;
-        const after = selection.value?.kind === 'block' ? selection.value.index : null;
-        const added = insertBlock(draft.value, blockOwner.value, defaultBlock(type, draftRefs(draft.value)), after);
-        if (added.index === -1) return;
-        update(added.document);
-        selectBlock(added.index);
-    }
-
-    /** Moves a block on the canvas by `delta` places; the selection follows a selected block. */
-    function moveBlock(blockIndex: number, delta: number) {
-        if (!draft.value || !blockOwner.value) return;
-        const next = moveDraftBlock(draft.value, blockOwner.value, blockIndex, delta);
-        if (next === draft.value) return;
-        update(next);
-        if (selection.value?.kind === 'block')
-            selectBlock(indexAfterReorder(selection.value.index, blockIndex, blockIndex + delta));
-    }
-
-    /** Moves the block at `from` to `to` (a drag on the canvas). */
-    function reorderBlock(from: number, to: number) {
-        moveBlock(from, to - from);
-    }
-
-    /** Removes a block on the canvas. A selected block is unselected; a later one keeps its selection. */
-    function removeBlock(blockIndex: number) {
-        if (!draft.value || !blockOwner.value) return;
-        const next = removeDraftBlock(draft.value, blockOwner.value, blockIndex);
-        if (next === draft.value) return;
-        update(next);
-        const selected = selection.value?.kind === 'block' ? selection.value.index : null;
-        if (selected === blockIndex) clearSelection();
-        else if (selected !== null && selected > blockIndex) selectBlock(selected - 1);
-    }
+    const blocks = blockActions({ draft, update, blockOwner, selection });
 
     const catalog = catalogActions({
         draft,
@@ -309,20 +258,15 @@ export const useDesignerStore = defineStore('designer', () => {
         selectStep,
         selectCatalog,
         selectTalentPage,
-        selectBlock,
         clearSelection,
         addStep,
         renameStep,
         moveStep,
         reorderStep,
         removeStep,
-        updateBlock,
-        addBlock,
-        moveBlock,
-        reorderBlock,
-        removeBlock,
         setSetting,
         writeTestField,
+        ...blocks,
         ...catalog
     };
 });

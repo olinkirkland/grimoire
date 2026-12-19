@@ -1,3 +1,4 @@
+import { flatBlocks } from '@/blocks/registry';
 import type { Path, Talent, World } from '@/schema/world';
 
 /**
@@ -39,7 +40,7 @@ export function talentPath(world: World, talentId: string, preferred?: string): 
 /** The path the character follows: the answer a talent picker reads its path from, when it is a string. */
 export function characterPathId(world: World, fields: Readonly<Record<string, unknown>>): string | undefined {
     for (const step of world.steps) {
-        for (const block of step.blocks) {
+        for (const block of flatBlocks(step.blocks)) {
             if (block.type !== 'talent-picker') continue;
             const value = fields[block.pathFrom];
             if (typeof value === 'string' && value) return value;

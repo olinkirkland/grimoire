@@ -1,4 +1,4 @@
-import { getBlockType, type Block } from '@/blocks/registry';
+import { flatBlocks, getBlockType, isFrame, type Block } from '@/blocks/registry';
 import type { Character, FieldValue } from '@/schema/character';
 import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import { itemId, listSchema, type List } from '@/schema/list';
@@ -72,16 +72,20 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
         lists: {}
     };
 
+    const filled = (block: Block) => 'bind' in block && block.bind !== undefined && block.bind in fields;
     for (const step of world.steps) {
-        const blocks = step.blocks.filter(
-            (block) => 'bind' in block && block.bind !== undefined && block.bind in fields
-        );
+        // A frame is kept with only its filled blocks, and left out when none is.
+        const blocks = step.blocks.flatMap((block): Block[] => {
+            if (!isFrame(block)) return filled(block) ? [block] : [];
+            const inner = block.blocks.filter(filled);
+            return inner.length ? [{ ...block, blocks: inner }] : [];
+        });
         if (blocks.length) snapshot.steps.push({ ...step, blocks });
     }
 
     // Talents the character took (any talent-picker answer) or answered a talent block for.
     const talentIds = new Set<string>();
-    for (const block of world.steps.flatMap((step) => step.blocks)) {
+    for (const block of world.steps.flatMap((step) => flatBlocks(step.blocks))) {
         if (block.type === 'talent-picker') asStrings(fields[block.bind]).forEach((id) => talentIds.add(id));
     }
     for (const bind of Object.keys(fields)) {

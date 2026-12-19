@@ -130,7 +130,7 @@ export function ownerBlocks(document: WorldDocument, owner: BlockOwner): unknown
 }
 
 /** Applies `change` to the stored blocks of an owner; the document stays as it is when it returns null. */
-function withOwnerBlocks(
+export function withOwnerBlocks(
     document: WorldDocument,
     owner: BlockOwner,
     change: (blocks: unknown[]) => unknown[] | null

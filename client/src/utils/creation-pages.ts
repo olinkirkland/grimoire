@@ -1,4 +1,4 @@
-import type { Block } from '@/blocks/registry';
+import { flatBlocks, type Block } from '@/blocks/registry';
 import type { Step, Talent, World } from '@/schema/world';
 
 /** One page of the creation flow: a world step, or the page of a chosen talent that has blocks. */
@@ -21,7 +21,7 @@ export function creationPages(world: World, fields: Readonly<Record<string, unkn
     const shown = new Set<string>();
     for (const step of world.steps) {
         pages.push({ kind: 'step', id: step.id, label: step.label, step, blocks: step.blocks });
-        for (const block of step.blocks) {
+        for (const block of flatBlocks(step.blocks)) {
             if (block.type !== 'talent-picker') continue;
             for (const id of chosenTalents(fields, block.bind)) {
                 const talent = world.talents.find((candidate) => candidate.id === id);

@@ -1,0 +1,60 @@
+import { WORLDS_KEY } from '@/utils/storage-util';
+import { createPinia, setActivePinia } from 'pinia';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useDesignerStore } from './designer-store';
+
+const WORLD = {
+    schemaVersion: 1,
+    id: 'mine',
+    name: 'Mine',
+    paths: [],
+    talents: [],
+    steps: [
+        {
+            id: 'one',
+            label: 'One',
+            blocks: [
+                { type: 'text', body: 'A' },
+                { type: 'frame', style: 'plain', blocks: [{ type: 'text', body: 'X' }] }
+            ]
+        }
+    ]
+};
+
+const stored = (store: ReturnType<typeof useDesignerStore>) =>
+    (store.steps[0] as { blocks: { type: string; body?: string; blocks?: { body: string }[] }[] }).blocks.map(
+        (block) => (block.type === 'frame' ? block.blocks?.map((inner) => inner.body) : block.body)
+    );
+
+describe('designer block actions with frames', () => {
+    beforeEach(() => {
+        localStorage.clear();
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
+        setActivePinia(createPinia());
+    });
+
+    it('drags a selected block into a frame and back out, the selection following it', () => {
+        const store = useDesignerStore();
+        store.open('mine');
+        store.selectBlock(0);
+        store.transferBlock({ frame: null, index: 0 }, { frame: 1, index: 1 });
+        expect(stored(store)).toEqual([['X', 'A']]);
+        expect(store.selection).toMatchObject({ kind: 'block', index: 0, inner: 1 });
+        store.transferBlock({ frame: 0, index: 1 }, { frame: null, index: 0 });
+        expect(stored(store)).toEqual(['A', ['X']]);
+        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+    });
+
+    it('adds, edits and removes blocks inside the frame of the selected block', () => {
+        const store = useDesignerStore();
+        store.open('mine');
+        store.selectBlock(1, 0);
+        store.updateBlock(1, { type: 'text', body: 'Y' }, 0);
+        store.addBlock('text');
+        expect(stored(store)[1]).toHaveLength(2);
+        expect(store.selection).toMatchObject({ index: 1, inner: 1 });
+        store.removeBlock(1, 1);
+        expect(stored(store)).toEqual(['A', ['Y']]);
+        expect(store.selection?.kind).not.toBe('block');
+    });
+});

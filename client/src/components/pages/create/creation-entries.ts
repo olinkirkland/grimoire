@@ -1,3 +1,4 @@
+import { flatBlocks } from '@/blocks/registry';
 import { PageName } from '@/router';
 import { PATHS_SOURCE } from '@/schema/primitives';
 import type { World } from '@/schema/world';
@@ -33,7 +34,7 @@ export function entryIndex(
  */
 export function pickedPathName(entry: CreationEntry, world: World, fields: Readonly<Record<string, unknown>>) {
     if (entry.kind !== 'step') return undefined;
-    for (const block of entry.blocks) {
+    for (const block of flatBlocks(entry.blocks)) {
         if (block.type !== 'choice' || block.pick !== 1) continue;
         const sources = Array.isArray(block.source) ? block.source : [block.source];
         if (!sources.includes(PATHS_SOURCE)) continue;

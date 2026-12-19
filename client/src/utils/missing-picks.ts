@@ -1,4 +1,4 @@
-import type { Block } from '@/blocks/registry';
+import { flatBlocks, type Block } from '@/blocks/registry';
 import type { World } from '@/schema/world';
 import { coreTalent, pickBudget } from './talent-picks';
 
@@ -65,14 +65,14 @@ export function missingFor(block: Block, fields: Readonly<Record<string, unknown
     return missing && missing.count > 0 ? missing : null;
 }
 
-/** Everything a list of blocks still needs, added up by kind. */
+/** Everything a list of blocks (and the blocks inside its frames) still needs, added up by kind. */
 export function missingForBlocks(
     blocks: readonly Block[],
     fields: Readonly<Record<string, unknown>>,
     world: World
 ): Missing[] {
     const totals = { picks: 0, points: 0 };
-    for (const block of blocks) {
+    for (const block of flatBlocks(blocks)) {
         const missing = missingFor(block, fields, world);
         if (missing) totals[missing.kind] += missing.count;
     }

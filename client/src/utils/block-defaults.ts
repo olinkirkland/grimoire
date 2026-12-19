@@ -56,5 +56,7 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
             };
         case 'tracker':
             return { type, label: 'Tracker', kind: 'boxes', count: 3 };
+        case 'frame':
+            return { type, style: 'plain', blocks: [] };
     }
 }

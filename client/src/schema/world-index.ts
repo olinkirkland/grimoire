@@ -1,4 +1,4 @@
-import type { Block } from '@/blocks/registry';
+import { isFrame, type Block } from '@/blocks/registry';
 import type { JsonPathSegment } from '@/utils/json-path';
 import type { World } from './world';
 
@@ -7,13 +7,20 @@ export interface BlockSite {
     path: JsonPathSegment[];
 }
 
-/** Every block in a world: step blocks, talent blocks and talent trackers. */
-export function* walkBlocks(world: World): Generator<BlockSite> {
-    for (const [s, step] of world.steps.entries()) {
-        for (const [b, block] of step.blocks.entries()) yield { block, path: ['steps', s, 'blocks', b] };
+/** The blocks of one list and, right after each frame, the blocks inside it. */
+function* walkList(blocks: readonly Block[], path: JsonPathSegment[]): Generator<BlockSite> {
+    for (const [b, block] of blocks.entries()) {
+        yield { block, path: [...path, b] };
+        if (isFrame(block))
+            for (const [i, inner] of block.blocks.entries()) yield { block: inner, path: [...path, b, 'blocks', i] };
     }
+}
+
+/** Every block in a world: step blocks, talent blocks (frames and the blocks inside them) and talent trackers. */
+export function* walkBlocks(world: World): Generator<BlockSite> {
+    for (const [s, step] of world.steps.entries()) yield* walkList(step.blocks, ['steps', s, 'blocks']);
     for (const [t, talent] of world.talents.entries()) {
-        for (const [b, block] of (talent.blocks ?? []).entries()) yield { block, path: ['talents', t, 'blocks', b] };
+        yield* walkList(talent.blocks ?? [], ['talents', t, 'blocks']);
         for (const [k, tracker] of (talent.trackers ?? []).entries())
             yield { block: tracker, path: ['talents', t, 'trackers', k] };
     }
