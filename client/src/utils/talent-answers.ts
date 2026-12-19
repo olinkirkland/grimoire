@@ -1,6 +1,7 @@
 import type { FieldValue } from '@/schema/character';
 import type { World } from '@/schema/world';
 import { sourceList } from '@/blocks/options';
+import { flatBlocks } from '@/blocks/registry';
 import { walkBlocks } from '@/schema/world-index';
 import { syncTalentPicks } from './talent-picks';
 
@@ -9,7 +10,7 @@ export function heldTalentIds(world: World, fields: Readonly<Record<string, Fiel
     const held = new Set<string>();
     let found = false;
     for (const step of world.steps) {
-        for (const block of step.blocks) {
+        for (const block of flatBlocks(step.blocks)) {
             if (block.type !== 'talent-picker') continue;
             found = true;
             const path = fields[block.pathFrom];
@@ -35,14 +36,14 @@ export function withoutStaleTalentAnswers(
     const stale = new Set<string>();
     for (const talent of world.talents) {
         if (held.has(talent.id)) continue;
-        for (const block of [...(talent.blocks ?? []), ...(talent.trackers ?? [])]) {
+        for (const block of [...flatBlocks(talent.blocks ?? []), ...(talent.trackers ?? [])]) {
             if ('bind' in block && block.bind) stale.add(block.bind);
         }
     }
     // A bind shared with a held talent's block stays.
     for (const talent of world.talents) {
         if (!held.has(talent.id)) continue;
-        for (const block of [...(talent.blocks ?? []), ...(talent.trackers ?? [])]) {
+        for (const block of [...flatBlocks(talent.blocks ?? []), ...(talent.trackers ?? [])]) {
             if ('bind' in block && block.bind) stale.delete(block.bind);
         }
     }

@@ -306,7 +306,25 @@
             "tracker": {
                 "name": "Tracker",
                 "description": "Boxes, a die pool or a counter."
+            },
+            "frame": {
+                "name": "Frame",
+                "description": "A panel around other blocks. Drag blocks into it on the canvas."
             }
+        },
+        "Frame": {
+            "name": "Frame {n}",
+            "inside": "Inside Frame {n}",
+            "select": "Select frame",
+            "style": "Style",
+            "styles": {
+                "plain": "Plain card",
+                "glass": "Glass"
+            },
+            "blocks": "Blocks",
+            "blocks-hint": "Drag blocks into and out of the frame on the canvas. Click one to select it.",
+            "no-blocks": "No blocks yet.",
+            "drop-here": "Drag blocks here."
         },
         "Block": {
             "remove": "Remove block",

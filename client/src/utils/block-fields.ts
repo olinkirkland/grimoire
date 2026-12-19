@@ -62,14 +62,16 @@ export function blockIssues(block: unknown): BlockIssue[] {
 export interface DraftRefs {
     /** List ids (without `lists.`). */
     lists: string[];
-    /** Every bind a block of the draft writes, in steps and talent pages, without repeats. */
+    /** Every bind a block of the draft writes, in steps and talent pages (inside frames too), without repeats. */
     binds: string[];
 }
 
+/** The binds of stored blocks, those inside frames included. */
 function blockBinds(blocks: unknown): string[] {
     return listValue(blocks).flatMap((block) => {
-        const bind = blockRecord(block).bind;
-        return typeof bind === 'string' && bind ? [bind] : [];
+        const item = blockRecord(block);
+        if (item.type === 'frame') return blockBinds(item.blocks);
+        return typeof item.bind === 'string' && item.bind ? [item.bind] : [];
     });
 }
 

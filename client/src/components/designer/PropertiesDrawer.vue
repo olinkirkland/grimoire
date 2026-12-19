@@ -24,11 +24,22 @@
                 <h3 class="properties-drawer__title">{{ t('Designer.Drawer.block') }}</h3>
                 <CloseButton @click="designer.clearSelection()" />
             </div>
+            <div
+                v-if="selectedBlock.inner !== undefined"
+                class="properties-drawer__frame flex items-center justify-between gap-3 p-2.5"
+                data-inside-frame
+            >
+                <span>{{ t('Designer.Frame.inside', { n: frameNumber(blocks, selectedBlock.index) }) }}</span>
+                <Button data-action="select-frame" @click="designer.selectBlock(selectedBlock.index)">
+                    <i class="fas fa-border-all"></i>
+                    <span>{{ t('Designer.Frame.select') }}</span>
+                </Button>
+            </div>
             <p class="properties-drawer__type" data-block-type>{{ typeLabel }}</p>
             <component
                 :is="form"
                 v-if="form"
-                :key="`${ownerKey}-${selectedBlock.index}`"
+                :key="`${ownerKey}-${selectedBlock.index}-${selectedBlock.inner ?? ''}`"
                 :block="selectedBlock.raw"
                 @update="onUpdate"
             />
@@ -38,7 +49,7 @@
                 <summary class="properties-drawer__summary">{{ t('Designer.Drawer.json') }}</summary>
                 <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
             </details>
-            <BlockActions :index="selectedBlock.index" :type-label="typeLabel" />
+            <BlockActions :index="selectedBlock.index" :inner="selectedBlock.inner" :type-label="typeLabel" />
         </template>
         <template v-else>
             <StepProperties
@@ -56,7 +67,8 @@ import { designerFormFor } from '@/components/blocks/designer';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockIssues } from '@/utils/block-fields';
 import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
-import { canvasBlocks } from '@/utils/designer-canvas';
+import Button from '@/components/ui/Button.vue';
+import { canvasBlockAt, canvasBlocks, frameNumber } from '@/utils/designer-canvas';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockActions from './BlockActions.vue';
@@ -69,7 +81,8 @@ import ListProperties from './ListProperties.vue';
 import TalentForm from './TalentForm.vue';
 
 // The properties drawer: a path's or talent's form, or a list (read-only); or the selected block's designer form,
-// with its remove action, its own problems and its stored JSON (collapsed); or, with nothing selected, the step's
+// with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
+// naming the frame with a button that selects it; or, with nothing selected, the step's
 // properties (for a step) and the block palette for the step or talent page on the canvas.
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -88,18 +101,22 @@ const hasBlocks = computed(() => {
 });
 const selectedBlock = computed(() => {
     const selection = designer.selection;
-    return selection?.kind === 'block' ? (blocks.value[selection.index] ?? null) : null;
+    return selection?.kind === 'block' ? canvasBlockAt(blocks.value, selection.index, selection.inner) : null;
 });
 const form = computed(() => designerFormFor(selectedBlock.value?.type ?? null));
 const typeLabel = computed(() => {
-    const type = selectedBlock.value?.type;
+    const block = selectedBlock.value;
+    const type = block?.type;
+    if (block && type === 'frame' && block.inner === undefined)
+        return t('Designer.Frame.name', { n: frameNumber(blocks.value, block.index) });
     return type && form.value ? t(`Designer.Blocks.${type}.name`) : (type ?? t('Designer.unknown-type'));
 });
 const json = computed(() => JSON.stringify(selectedBlock.value?.raw, null, 4));
 
 /** A form's new block replaces the stored one in the draft. */
 function onUpdate(block: unknown) {
-    if (designer.selection?.kind === 'block') designer.updateBlock(designer.selection.index, block);
+    const selection = designer.selection;
+    if (selection?.kind === 'block') designer.updateBlock(selection.index, block, selection.inner);
 }
 </script>
 
@@ -114,6 +131,13 @@ function onUpdate(block: unknown) {
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--surface-dark);
+}
+
+.properties-drawer__frame {
+    font-size: 1.4rem;
+    background-color: var(--overlay);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
 }
 
 .properties-drawer__type {

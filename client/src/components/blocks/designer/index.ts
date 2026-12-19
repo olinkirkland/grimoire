@@ -2,6 +2,7 @@ import type { BlockTypeName } from '@/blocks/registry';
 import type { Component } from 'vue';
 import ChoiceForm from './ChoiceForm.vue';
 import CrucibleForm from './CrucibleForm.vue';
+import FrameForm from './FrameForm.vue';
 import PlusMinusForm from './PlusMinusForm.vue';
 import StatsForm from './StatsForm.vue';
 import TalentPickerForm from './TalentPickerForm.vue';
@@ -30,7 +31,8 @@ export const designerForms: Record<BlockTypeName, Component> = {
     crucible: CrucibleForm,
     stats: StatsForm,
     'talent-picker': TalentPickerForm,
-    tracker: TrackerForm
+    tracker: TrackerForm,
+    frame: FrameForm
 };
 
 /** The designer form for a block type, or null when the type isn't a known one. */

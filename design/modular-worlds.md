@@ -60,10 +60,33 @@ Taken from what today's steps use (legacy `client/src/components/steps/`).
 | `stats`                   | Base value, points to spend, max per stat                                                                              | Stats step                                                | —                          |
 | `talent-picker`           | The core talent is given automatically, then N picks; its `mode` is path-only, open, or open with talent prerequisites | Talents step                                              | —                          |
 | `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                                          | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                   |
+| `frame`                   | A panel (plain card or glass) around other blocks; one level deep                                                      | groups related fields on a step or talent page            | `Card`                     |
 | _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                                                | bonds, arcs, Monster Menagerie                            | —                          |
 | _later:_ `name-generator` | Markov name lists                                                                                                      | name step                                                 | `NamePicker`               |
 
 Anything that truly doesn't fit later gets a `builtin` block that names a code component. This is an escape hatch, not the default.
+
+### Frames (decided 2026-12-18, #105)
+
+A `frame` is a block that holds other blocks in its own `blocks` list and draws one panel around them. Its `style` is `plain` (a card) or `glass` (a translucent card with `backdrop-filter: blur(2px)`). The blocks inside drop their own panel and padding; the frame provides it.
+
+- Frames go **one level deep**: a frame inside a frame fails validation ("A frame can't hold another frame").
+- Frames have **no name**. The designer calls them "Frame 1", "Frame 2"… by their position among the frames of the step or talent page.
+- Frames are allowed in steps and on talent pages.
+- Everything that walks blocks sees the blocks inside frames: binds and answers, missing picks, talent pickers and talent pages, cross-refs and problems, the world snapshot. A block inside a frame has the JSON path `steps[0].blocks[1].blocks[2]` (or `talents[0].blocks[1].blocks[2]`).
+- The snapshot keeps a frame only with its filled blocks, and drops a frame left with none.
+- In the designer, blocks drag into and out of a frame by their drag handles; a frame itself never drops into another. A block inside a frame shows "Inside Frame N" with a button that selects the frame; the frame's properties list its blocks and its style.
+
+```json
+{
+    "type": "frame",
+    "style": "glass",
+    "blocks": [
+        { "type": "text-field", "label": "Name", "bind": "name" },
+        { "type": "text", "body": "Pick a name your people would know." }
+    ]
+}
+```
 
 ## Links between blocks
 

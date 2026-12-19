@@ -12,7 +12,8 @@ describe('block registry', () => {
             'crucible',
             'stats',
             'talent-picker',
-            'tracker'
+            'tracker',
+            'frame'
         ]);
         for (const { type } of blockTypes) expect(getBlockType(type)?.type).toBe(type);
     });

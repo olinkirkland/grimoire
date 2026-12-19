@@ -65,6 +65,13 @@
             </div>
             <span class="sk sk-box sk-h-4 sk-w-5"></span>
         </template>
+        <template v-else-if="type === 'frame'">
+            <div class="sk-frame sk-col">
+                <span class="sk sk-bar sk-w-7"></span>
+                <span class="sk sk-box sk-h-3 sk-w-10"></span>
+                <span class="sk sk-box sk-h-3 sk-w-10"></span>
+            </div>
+        </template>
     </div>
 </template>
 
@@ -146,6 +153,12 @@ defineProps<{
 .sk-dots {
     display: flex;
     gap: 0.3rem;
+}
+
+.sk-frame {
+    padding: 0.4rem;
+    border: 1px solid var(--surface-dark);
+    border-radius: 0.3rem;
 }
 
 .sk-grow {
