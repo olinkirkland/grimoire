@@ -11,6 +11,19 @@
                 :value="label"
                 @update="designer.renameList(listId, $event ?? '')"
             />
+            <TagPicker
+                :label="t('Designer.ListData.tags')"
+                name="tags"
+                optional
+                :suggestions="suggestions"
+                :hint="t('Designer.ListData.tags-hint')"
+                :placeholder="t('Designer.Tags.placeholder')"
+                :remove-label="t('Designer.Tags.remove')"
+                :chip-title="t('Designer.Tags.chip-title')"
+                :value="tags"
+                @update="designer.setListTags(listId, $event)"
+                @select="designer.setDataQuery($event)"
+            />
         </form>
         <p class="list-properties__note">{{ t('Designer.ListData.id', { id: listId }) }}</p>
         <div class="flex flex-col gap-2.5">
@@ -46,11 +59,12 @@
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
 import ListItemRow from '@/components/ui/ListItemRow.vue';
+import TagPicker from '@/components/ui/TagPicker.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { draftRefs } from '@/utils/block-fields';
 import { itemRecord } from '@/utils/designer-catalog';
-import { rawLists } from '@/utils/designer-data';
+import { allTags, rawLists, rawTags } from '@/utils/designer-data';
 import { listItemFields, rawListItems } from '@/utils/list-items';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -64,6 +78,8 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const label = computed(() => itemRecord(designer.draft ? rawLists(designer.draft)[props.listId] : undefined).label);
+const tags = computed(() => rawTags(designer.draft ? rawLists(designer.draft)[props.listId] : undefined));
+const suggestions = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const items = computed(() => (designer.draft ? rawListItems(designer.draft, props.listId).map(listItemFields) : []));
 const binds = computed(() => draftRefs(designer.draft).binds);
 

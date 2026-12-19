@@ -13,12 +13,13 @@ import {
     dataItems,
     isSelectedData,
     setListLabel,
+    setListTags,
     sortedDataItems,
     type DataKind
 } from '@/utils/designer-data';
 import { addListItem as addDraftListItem, moveListItem, removeListItem, setListItemField } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
-import type { Ref, ShallowRef } from 'vue';
+import { ref, type Ref, type ShallowRef } from 'vue';
 import type { DesignerSelection, DesignerView } from './designer-store';
 
 /** What the Paths & Talents actions need from the designer store. */
@@ -45,6 +46,9 @@ const kindOf = (key: CatalogKey) => (key === 'paths' ? 'path' : 'talent');
  */
 export function catalogActions(context: CatalogContext) {
     const { draft, update, view, talentIndex, selection, dataFilter } = context;
+
+    /** The Data search box's text: filters the listed category by name or tag. Clicking a tag chip sets it. */
+    const dataQuery = ref('');
 
     function selectedIndex(key: CatalogKey): number | null {
         const current = selection.value;
@@ -156,6 +160,11 @@ export function catalogActions(context: CatalogContext) {
         if (draft.value) update(setListLabel(draft.value, id, label));
     }
 
+    /** Sets a list's tags (an empty list removes them). */
+    function setListTagList(id: string, tags: string[]) {
+        if (draft.value) update(setListTags(draft.value, id, tags));
+    }
+
     /** Appends a new item to list `id`. */
     function addListItem(id: string) {
         if (draft.value) update(addDraftListItem(draft.value, id));
@@ -190,6 +199,11 @@ export function catalogActions(context: CatalogContext) {
         ensureDataSelection,
         setDataFilter,
         renameList,
+        dataQuery,
+        setDataQuery: (query: string) => {
+            dataQuery.value = query;
+        },
+        setListTags: setListTagList,
         addListItem,
         setListItem,
         moveListItem: (id: string, from: number, to: number) => {

@@ -47,15 +47,18 @@
                 :value="fields.growth ?? undefined"
                 @update="set('growth', $event)"
             />
-            <StringListInput
+            <TagPicker
                 :label="t('Designer.Talent.tags')"
                 name="tags"
                 optional
-                :options="tags"
+                :suggestions="tags"
                 :hint="t('Designer.Talent.tags-hint')"
-                :add-label="t('Designer.Talent.add-tag')"
+                :placeholder="t('Designer.Tags.placeholder')"
+                :remove-label="t('Designer.Tags.remove')"
+                :chip-title="t('Designer.Tags.chip-title')"
                 :value="fields.tags"
                 @update="set('tags', $event.length ? $event : undefined)"
+                @select="designer.setDataQuery($event)"
             />
             <PrerequisiteList :index="index" :value="fields.prerequisites" @update="set('prerequisites', $event)" />
             <TalentTrackers :value="fields.trackers" @update="set('trackers', $event)" />
@@ -68,7 +71,8 @@
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
-import { draftTags, itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
+import { allTags } from '@/utils/designer-data';
+import { itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
@@ -78,7 +82,7 @@ import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
-import StringListInput from '@/components/ui/StringListInput.vue';
+import TagPicker from '@/components/ui/TagPicker.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
 // The drawer form of a talent (by its place in the draft's `talents`): every field the talent schema allows (it
@@ -93,7 +97,7 @@ const raw = computed(() => talents.value[props.index]);
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));
 const shownName = computed(() => rawItemName(raw.value) || t('Designer.Catalog.untitled-talent'));
-const tags = computed(() => (designer.draft ? draftTags(designer.draft) : []));
+const tags = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).talents.get(props.index) ?? []) : []));
 
 function set(field: string, value: unknown) {

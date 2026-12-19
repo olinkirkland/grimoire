@@ -470,7 +470,14 @@
             "name": "Name",
             "id": "List id: {id}",
             "items": "Items",
-            "add-item": "Add item"
+            "add-item": "Add item",
+            "tags": "Tags",
+            "tags-hint": "Only help you find this list (e.g. names). They don't count for tag prerequisites."
+        },
+        "Tags": {
+            "placeholder": "Add a tag, then press Enter",
+            "remove": "Remove tag",
+            "chip-title": "Search the Data list for this tag"
         },
         "ListItem": {
             "label": "Item {n}",
@@ -505,7 +512,7 @@
                 "list": "Untitled list"
             },
             "search": "Search",
-            "search-placeholder": "Name",
+            "search-placeholder": "Name or tag",
             "empty": "No items of this kind yet.",
             "no-match": "Nothing matches.",
             "new": "New Data",
