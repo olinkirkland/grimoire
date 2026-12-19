@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { addTable, crucibleTableIds, dataItems, filterDataItems, rawTableName, setTableLabel } from './designer-data';
+import { addList, dataItems, filterDataItems, rawListName, setListLabel } from './designer-data';
 import type { WorldDocument } from './world-library';
 
 const DOCUMENT: WorldDocument = {
     id: 'w',
     name: 'W',
-    tables: {
-        origins: { label: 'Weapon origins', entries: ['forged'] },
-        styles: { label: 'Styles', entries: ['bold'] },
-        unused: { entries: ['x'] }
+    lists: {
+        origins: { label: 'Weapon origins', items: ['forged'] },
+        styles: { label: 'Styles', items: ['bold'] },
+        unused: { items: ['x'] }
     },
     paths: [{ id: 'fighter', name: 'Fighter', coreTalent: 'mastery', talents: ['bulwark'] }, { id: 'wizard' }],
     talents: [
@@ -16,36 +16,31 @@ const DOCUMENT: WorldDocument = {
         {
             id: 'bulwark',
             name: 'Bulwark',
-            blocks: [{ type: 'crucible', tables: ['tables.styles'], target: 'x' }]
+            blocks: [{ type: 'crucible', lists: ['lists.styles'], target: 'x' }]
         }
     ],
     steps: [
-        { id: 'a', blocks: [{ type: 'crucible', tables: ['tables.origins', 'tables.origins', 'paths'] }] },
-        { id: 'b', blocks: [{ type: 'choice', source: 'tables.unused' }] },
+        { id: 'a', blocks: [{ type: 'crucible', lists: ['lists.origins', 'lists.origins', 'paths'] }] },
+        { id: 'b', blocks: [{ type: 'choice', source: 'lists.unused' }] },
         'junk'
     ]
 };
 
 describe('designer data', () => {
-    it('finds the tables a crucible block rolls on, in steps and talent pages', () => {
-        expect([...crucibleTableIds(DOCUMENT)].sort()).toEqual(['origins', 'styles']);
-        expect(crucibleTableIds({ id: 'w', name: 'W', steps: 'none' }).size).toBe(0);
-    });
-
-    it('lists paths, core talents, talents and tables in order, tables tagged when a crucible uses them', () => {
+    it('lists paths, core talents, talents and lists in order, with no crucible tag on lists', () => {
         const items = dataItems(DOCUMENT);
         expect(items.map((item) => `${item.kind}:${item.name}`)).toEqual([
             'path:Fighter',
             'path:wizard',
             'core:Weapon Mastery',
             'talent:Bulwark',
-            'table:Weapon origins',
-            'table:Styles',
-            'table:unused'
+            'list:Weapon origins',
+            'list:Styles',
+            'list:unused'
         ]);
-        const tables = items.filter((item) => item.kind === 'table');
-        expect(tables.map((item) => item.kind === 'table' && item.crucible)).toEqual([true, true, false]);
-        expect(dataItems({ id: 'w', name: 'W', tables: [] })).toEqual([]);
+        const lists = items.filter((item) => item.kind === 'list');
+        expect(lists.every((item) => !('crucible' in item))).toBe(true);
+        expect(dataItems({ id: 'w', name: 'W', lists: [] })).toEqual([]);
     });
 
     it('filters by one kind at a time and searches names in any case', () => {
@@ -56,20 +51,20 @@ describe('designer data', () => {
         expect(names('core', '')).toEqual(['Weapon Mastery']);
         expect(names('talent', '')).toEqual(['Bulwark']);
         expect(names('core', '  WEAPON ')).toEqual(['Weapon Mastery']);
-        expect(names('table', 'weapon')).toEqual(['Weapon origins']);
+        expect(names('list', 'weapon')).toEqual(['Weapon origins']);
         expect(names('path', 'nothing')).toEqual([]);
     });
 
-    it('adds a table named as typed, with a slug id, leaving the document it was given alone', () => {
-        const first = addTable({ id: 'w', name: 'W' }, 'Loot Drops');
+    it('adds a list named as typed, with a slug id, leaving the document it was given alone', () => {
+        const first = addList({ id: 'w', name: 'W' }, 'Loot Drops');
         expect(first.id).toMatch(/^loot-drops-[a-z0-9]{4}$/);
-        expect(first.document.tables).toEqual({ [first.id]: { label: 'Loot Drops', entries: ['new entry'] } });
-        const second = addTable(first.document, 'Loot Drops');
+        expect(first.document.lists).toEqual({ [first.id]: { label: 'Loot Drops', items: ['new item'] } });
+        const second = addList(first.document, 'Loot Drops');
         expect(second.id).not.toBe(first.id);
-        expect(Object.keys(first.document.tables as object)).toEqual([first.id]);
-        const renamed = setTableLabel(first.document, first.id, 'Spoils');
-        expect(rawTableName(first.id, (renamed.tables as Record<string, unknown>)[first.id])).toBe('Spoils');
-        expect(setTableLabel(first.document, 'missing', 'X')).toBe(first.document);
-        expect(rawTableName('x', { label: '  ' })).toBe('x');
+        expect(Object.keys(first.document.lists as object)).toEqual([first.id]);
+        const renamed = setListLabel(first.document, first.id, 'Spoils');
+        expect(rawListName(first.id, (renamed.lists as Record<string, unknown>)[first.id])).toBe('Spoils');
+        expect(setListLabel(first.document, 'missing', 'X')).toBe(first.document);
+        expect(rawListName('x', { label: '  ' })).toBe('x');
     });
 });

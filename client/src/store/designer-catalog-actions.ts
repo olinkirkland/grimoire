@@ -9,13 +9,14 @@ import {
     type CatalogKey
 } from '@/utils/designer-catalog';
 import {
-    addTable as addDraftTable,
+    addList as addDraftList,
     dataItems,
     isSelectedData,
-    setTableLabel,
+    setListLabel,
     sortedDataItems,
     type DataKind
 } from '@/utils/designer-data';
+import { addListItem as addDraftListItem, moveListItem, removeListItem, setListItemField } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
 import type { Ref, ShallowRef } from 'vue';
 import type { DesignerSelection, DesignerView } from './designer-store';
@@ -33,10 +34,12 @@ export interface CatalogContext {
     selectTalentPage: (index: number) => void;
 }
 
+type ListItemValue = string | Record<string, unknown> | undefined;
+
 const kindOf = (key: CatalogKey) => (key === 'paths' ? 'path' : 'talent');
 
 /**
- * The designer store's Data actions: add, move, remove and edit paths and talents, add and select tables, and
+ * The designer store's Data actions: add, move, remove and edit paths and talents, add, select and edit lists, and
  * start a talent's page. A selected path or talent, and the talent page on the canvas, follow the item they point at when items move
  * or are removed; a removed talent's page leaves the canvas for the overview.
  */
@@ -60,8 +63,8 @@ export function catalogActions(context: CatalogContext) {
         select('talents', index);
     }
 
-    function selectTable(id: string) {
-        selection.value = { kind: 'table', id };
+    function selectList(id: string) {
+        selection.value = { kind: 'list', id };
     }
 
     /**
@@ -74,7 +77,7 @@ export function catalogActions(context: CatalogContext) {
         if (list.some((item) => isSelectedData(item, selection.value))) return;
         const first = list[0];
         if (!first) selection.value = null;
-        else if (first.kind === 'table') selectTable(first.id);
+        else if (first.kind === 'list') selectList(first.id);
         else if (first.kind === 'path') selectPath(first.index);
         else selectTalent(first.index);
     }
@@ -131,26 +134,36 @@ export function catalogActions(context: CatalogContext) {
         selectTalent(added.index);
     }
 
-    /** Adds a table labelled `name` with one entry, shows the Data view and selects it. */
-    function addTable(name: string) {
+    /** Adds a list labelled `name` with one item, shows the Data view and selects it. */
+    function addList(name: string) {
         if (!draft.value) return;
-        const added = addDraftTable(draft.value, name);
-        dataFilter.value = 'table';
+        const added = addDraftList(draft.value, name);
+        dataFilter.value = 'list';
         update(added.document);
         context.selectCatalog();
-        selectTable(added.id);
+        selectList(added.id);
     }
 
-    /** New Data in the Data panel: a path, a core talent, a talent or a table called `name`, shown and selected. */
+    /** New Data in the Data panel: a path, a core talent, a talent or a list called `name`, shown and selected. */
     function addData(kind: DataKind, name: string) {
         if (kind === 'path') return addPath(name);
-        if (kind === 'table') return addTable(name);
+        if (kind === 'list') return addList(name);
         addTalent(kind === 'core', name);
     }
 
-    /** Relabels a table (its id stays). */
-    function renameTable(id: string, label: string) {
-        if (draft.value) update(setTableLabel(draft.value, id, label));
+    /** Relabels a list (its id stays). */
+    function renameList(id: string, label: string) {
+        if (draft.value) update(setListLabel(draft.value, id, label));
+    }
+
+    /** Appends a new item to list `id`. */
+    function addListItem(id: string) {
+        if (draft.value) update(addDraftListItem(draft.value, id));
+    }
+
+    /** Sets an item's label, text or payload (`undefined` removes text or payload). */
+    function setListItem(id: string, index: number, field: 'label' | 'text' | 'payload', value: ListItemValue) {
+        if (draft.value) update(setListItemField(draft.value, id, index, field, value));
     }
 
     /** Sets one field of a path or talent (`undefined` removes it). */
@@ -173,12 +186,20 @@ export function catalogActions(context: CatalogContext) {
     return {
         selectPath,
         selectTalent,
-        selectTable,
+        selectList,
         ensureDataSelection,
         setDataFilter,
-        renameTable,
+        renameList,
+        addListItem,
+        setListItem,
+        moveListItem: (id: string, from: number, to: number) => {
+            if (draft.value) update(moveListItem(draft.value, id, from, to));
+        },
+        removeListItem: (id: string, index: number) => {
+            if (draft.value) update(removeListItem(draft.value, id, index));
+        },
         addPath,
-        addTable,
+        addList,
         addData,
         addTalent,
         movePath: (index: number, delta: number) => move('paths', index, delta),

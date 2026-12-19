@@ -53,7 +53,7 @@ import InputGroup from '@/components/ui/InputGroup.vue';
 import PathCard from '@/components/ui/PathCard.vue';
 import RichText from '@/components/ui/RichText.vue';
 import ToggleCard from '@/components/ui/ToggleCard.vue';
-import { filterOptions, sourceOptions, type BlockOption } from '@/utils/block-options';
+import { sourceOptions, type BlockOption } from '@/utils/block-options';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { applyPayload } from './payload';
@@ -64,10 +64,7 @@ const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();
 const selected = useStringListField(() => props.block.bind);
 
-const allOptions = computed(() => (world.value ? sourceOptions(props.block.source, world.value, fields.value) : []));
-const options = computed(() =>
-    filterOptions(allOptions.value, props.block.filterBy ? fields.value[props.block.filterBy] : undefined)
-);
+const options = computed(() => (world.value ? sourceOptions(props.block.source, world.value, fields.value) : []));
 const hasText = computed(() => options.value.some((option) => option.text));
 const atLimit = computed(() => selected.value.length >= props.block.pick);
 const hasPaths = computed(() => options.value.some((option) => option.path));
@@ -75,11 +72,11 @@ const hasPaths = computed(() => options.value.some((option) => option.path));
 /** The answer when it is the player's own words rather than one of the options. */
 const customValue = computed(() => {
     const [value] = selected.value;
-    return value !== undefined && !allOptions.value.some((option) => option.id === value) ? value : '';
+    return value !== undefined && !options.value.some((option) => option.id === value) ? value : '';
 });
 
 function optionById(id: string | undefined): BlockOption | undefined {
-    return allOptions.value.find((option) => option.id === id);
+    return options.value.find((option) => option.id === id);
 }
 
 function toggle(option: BlockOption) {

@@ -72,45 +72,54 @@ describe('parseWorld', () => {
         expectError(w, `steps[${s}].blocks[3].bind`, /already binds "heritage.wises"/);
     });
 
-    it('rejects a source that is neither a table nor a bind', () => {
+    it('rejects a source that is neither a list nor a bind', () => {
         const w = world();
         const t = talentIndex(w, 'mastered-theorem');
         const block = w.talents[t].blocks?.[0];
         if (block?.type !== 'choice') throw new Error('fixture changed');
         block.source = 'talents.spellcraft.spells';
-        expectError(w, `talents[${t}].blocks[0].source`, /not an existing table or bind/);
+        expectError(w, `talents[${t}].blocks[0].source`, /not an existing list or bind/);
 
-        const missingTable = world();
-        const b = stepIndex(missingTable, 'background');
-        const choice = missingTable.steps[b].blocks[1];
+        const missingList = world();
+        const b = stepIndex(missingList, 'background');
+        const choice = missingList.steps[b].blocks[1];
         if (choice.type !== 'choice') throw new Error('fixture changed');
-        choice.source = 'tables.professions';
-        expectError(missingTable, `steps[${b}].blocks[1].source`);
+        choice.source = 'lists.professions';
+        expectError(missingList, `steps[${b}].blocks[1].source`);
     });
 
-    it('accepts a filterBy that is a bind, and rejects one that is not', () => {
-        // The test world filters nothing, so this fixture adds a filter to its backgrounds.
-        const ok = world();
-        const ob = stepIndex(ok, 'background');
-        const filtered = ok.steps[ob].blocks[1];
-        if (filtered.type !== 'choice') throw new Error('fixture changed');
-        filtered.filterBy = 'heritage.name';
-        expect(errorsOf(parseWorld(ok))).toEqual([]);
+    it('reads lists (not tables): items are words or objects, at least one, ids unique', () => {
+        const { lists, ...rest } = world();
+        expect(errorsOf(parseWorld({ ...rest, tables: lists })).length).toBeGreaterThan(0);
 
         const w = world();
-        const b = stepIndex(w, 'background');
-        const choice = w.steps[b].blocks[1];
-        if (choice.type !== 'choice') throw new Error('fixture changed');
-        choice.filterBy = 'heritage.id';
-        expectError(w, `steps[${b}].blocks[1].filterBy`, /not an existing bind/);
+        w.lists.extra = { label: 'Extra', items: ['Same', { id: 'same', label: 'Same' }] };
+        expect(errorsOf(parseWorld(w))).toEqual([]);
+        w.lists.extra.items.push('Same');
+        expectError(w, 'lists.extra.items[2]', /Duplicate item id/);
+        w.lists.extra = { items: [] };
+        expectError(w, 'lists.extra.items');
     });
 
-    it('rejects a crucible table that does not exist', () => {
+    it('rejects a choice filterBy and per-item tags (both removed)', () => {
+        const w = world();
+        const b = stepIndex(w, 'background');
+        (w.steps[b].blocks[1] as Record<string, unknown>).filterBy = 'heritage.name';
+        expectError(w, `steps[${b}].blocks[1]`, /filterBy/);
+
+        const tagged = world();
+        const item = tagged.lists.backgrounds.items[0];
+        if (typeof item === 'string') throw new Error('fixture changed');
+        (item as Record<string, unknown>).tags = ['elves'];
+        expectError(tagged, 'lists.backgrounds.items[0]', /tags/);
+    });
+
+    it('rejects a crucible list that does not exist', () => {
         const w = world();
         const crucible = w.steps[0].blocks[1];
         if (crucible.type !== 'crucible') throw new Error('fixture changed');
-        crucible.tables[1] = 'tables.nowhere';
-        expectError(w, 'steps[0].blocks[1].tables[1]', /not an existing table/);
+        crucible.lists[1] = 'lists.nowhere';
+        expectError(w, 'steps[0].blocks[1].lists[1]', /not an existing list/);
     });
 
     it('rejects a talent that names a path: paths name their talents', () => {
@@ -149,11 +158,11 @@ describe('parseWorld', () => {
 
     it('rejects payloads that write to unknown binds or with wrong values', () => {
         const w = world();
-        const entry = w.tables.backgrounds.entries[0];
+        const entry = w.lists.backgrounds.items[0];
         if (typeof entry === 'string') throw new Error('fixture changed');
         entry.payload = { 'background.knacks': ['x'], 'background.wises': ['a', 'b', 'c', 'd'] };
-        expectError(w, 'tables.backgrounds.entries[0].payload["background.knacks"]', /not an existing bind/);
-        expectError(w, 'tables.backgrounds.entries[0].payload["background.wises"]');
+        expectError(w, 'lists.backgrounds.items[0].payload["background.knacks"]', /not an existing bind/);
+        expectError(w, 'lists.backgrounds.items[0].payload["background.wises"]');
     });
 
     it('reports shape errors with JSON paths', () => {

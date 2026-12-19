@@ -8,7 +8,7 @@ const BROKEN = {
     schemaVersion: 1,
     id: 'broken',
     name: 'Broken',
-    tables: {},
+    lists: {},
     paths: 'none',
     talents: [],
     steps: [
@@ -124,8 +124,8 @@ describe('designer store', () => {
         expect(store.view).toBe('catalog');
         expect(store.selection).toBeNull();
         expect(store.blockOwner).toBeNull();
-        store.selectTable('words');
-        expect(store.selection).toEqual({ kind: 'table', id: 'words' });
+        store.selectList('words');
+        expect(store.selection).toEqual({ kind: 'list', id: 'words' });
         store.setPanel('steps');
         expect(store.view).toBe('step');
         expect(store.stepIndex).toBe(1);

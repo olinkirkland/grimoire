@@ -9,10 +9,8 @@ function parsed() {
 }
 
 describe('test world content', () => {
-    it('carries the full legacy Grimwild tables', () => {
-        const sizes = Object.fromEntries(
-            Object.entries(parsed().tables).map(([id, table]) => [id, table.entries.length])
-        );
+    it('carries the full legacy Grimwild lists', () => {
+        const sizes = Object.fromEntries(Object.entries(parsed().lists).map(([id, list]) => [id, list.items.length]));
         expect(sizes).toEqual({
             'heritage-folk': 36,
             'heritage-land': 36,
@@ -36,7 +34,7 @@ describe('test world content', () => {
     });
 
     it('gives every background three wises', () => {
-        for (const entry of parsed().tables.backgrounds?.entries ?? []) {
+        for (const entry of parsed().lists.backgrounds?.items ?? []) {
             if (typeof entry === 'string') throw new Error(`Background "${entry}" has no wises`);
             expect(entry.payload?.['background.wises'], entry.id).toHaveLength(3);
         }

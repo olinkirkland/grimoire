@@ -25,15 +25,6 @@
             :value="fields.pick"
             @update="set('pick', $event)"
         />
-        <RefInput
-            :label="t('Designer.Field.filter-by')"
-            name="filterBy"
-            optional
-            :options="binds"
-            :hint="t('Designer.Field.filter-by-hint')"
-            :value="fields.filterBy"
-            @update="set('filterBy', $event)"
-        />
         <CheckboxInput
             :label="t('Designer.Field.allow-custom')"
             name="allowCustom"
@@ -61,7 +52,6 @@
 <script setup lang="ts">
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
-import RefInput from '@/components/ui/RefInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
@@ -72,7 +62,7 @@ const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
-const { binds, sources } = useDraftRefs(props);
+const { sources } = useDraftRefs(props);
 
 /** One source is stored as a string, several as a list; none removes the key (which then shows as a problem). */
 function onSources(list: string[]) {

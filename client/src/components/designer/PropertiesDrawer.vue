@@ -14,10 +14,10 @@
             :key="`talent-${designer.selection.index}`"
             :index="designer.selection.index"
         />
-        <TableProperties
-            v-else-if="designer.selection?.kind === 'table'"
-            :key="`table-${designer.selection.id}`"
-            :table-id="designer.selection.id"
+        <ListProperties
+            v-else-if="designer.selection?.kind === 'list'"
+            :key="`list-${designer.selection.id}`"
+            :list-id="designer.selection.id"
         />
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
@@ -65,10 +65,10 @@ import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import PathForm from './PathForm.vue';
 import StepProperties from './StepProperties.vue';
-import TableProperties from './TableProperties.vue';
+import ListProperties from './ListProperties.vue';
 import TalentForm from './TalentForm.vue';
 
-// The properties drawer: a path's or talent's form, or a table (read-only); or the selected block's designer form,
+// The properties drawer: a path's or talent's form, or a list (read-only); or the selected block's designer form,
 // with its remove action, its own problems and its stored JSON (collapsed); or, with nothing selected, the step's
 // properties (for a step) and the block palette for the step or talent page on the canvas.
 const { t } = useI18n();

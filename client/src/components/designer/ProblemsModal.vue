@@ -66,7 +66,7 @@ function goTo(path: string) {
         designer.selectCatalog();
         if (target.kind === 'path') designer.selectPath(target.index);
         else if (target.kind === 'talent') designer.selectTalent(target.index);
-        else designer.selectTable(target.id);
+        else designer.selectList(target.id);
     }
 }
 </script>

@@ -2,8 +2,8 @@ import { blockSchema, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
 import { gameTextSchema, idSchema } from './primitives';
-import type { Table, TableEntry } from './table';
-import { tableSchema } from './table';
+import type { List, ListItem } from './list';
+import { listSchema } from './list';
 import { pathSchema, talentSchema, trackerSchema, type Path, type Step, type Talent, type Tracker } from './world';
 import type { World } from './world';
 
@@ -60,7 +60,7 @@ function readStep(input: unknown): Step | null {
 }
 
 /**
- * A usable world from any document, valid or not: every step, block, talent, path and table that fails
+ * A usable world from any document, valid or not: every step, block, talent, path and list that fails
  * its own check is left out, then whatever still points at something missing is left out too, until the
  * rest holds together. A valid world comes back as it is. The strict `parseWorld` still lists every problem.
  */
@@ -69,10 +69,10 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
     const id = idSchema.safeParse(doc.id);
     const name = gameTextSchema.safeParse(doc.name);
     const description = gameTextSchema.safeParse(doc.description);
-    const tables: Record<string, Table> = {};
-    for (const [key, value] of Object.entries(record(doc.tables) ?? {})) {
-        const table = tableSchema.safeParse(value);
-        if (idSchema.safeParse(key).success && table.success) tables[key] = table.data;
+    const lists: Record<string, List> = {};
+    for (const [key, value] of Object.entries(record(doc.lists) ?? {})) {
+        const list = listSchema.safeParse(value);
+        if (idSchema.safeParse(key).success && list.success) lists[key] = list.data;
     }
     const world: World = {
         schemaVersion: 1,
@@ -80,7 +80,7 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
         name: name.success ? name.data : fallback.name,
         ...(typeof doc.version === 'string' ? { version: doc.version } : {}),
         ...(description.success ? { description: description.data } : {}),
-        tables,
+        lists,
         paths: uniqueById(valid<Path>(doc.paths, pathSchema)),
         talents: uniqueById(list(doc.talents).flatMap((item) => readTalent(item) ?? [])),
         steps: uniqueById(list(doc.steps).flatMap((item) => readStep(item) ?? []))
@@ -115,18 +115,18 @@ function keep<T>(items: readonly T[], gone: Set<number> | undefined): T[] {
 
 /**
  * The world without what each issue points at: a block or tracker when the issue is inside one, a
- * table entry's payload value, one entry of a path's `talents`, else the whole step, talent, path or table.
+ * list item's payload value, one entry of a path's `talents`, else the whole step, talent, path or list.
  */
 function without(world: World, issues: CrossRefIssue[]): World {
     const steps = new Set<number>();
     const talents = new Set<number>();
     const paths = new Set<number>();
-    const tables = new Set<string>();
+    const lists = new Set<string>();
     const stepBlocks: IndexSets = new Map();
     const talentBlocks: IndexSets = new Map();
     const talentTrackers: IndexSets = new Map();
     const pathTalents: IndexSets = new Map();
-    const payloads: { table: string; entry: number; bind: string }[] = [];
+    const payloads: { list: string; entry: number; bind: string }[] = [];
 
     for (const { path } of issues) {
         const [root, at, key, index, inner, bind] = path;
@@ -140,39 +140,39 @@ function without(world: World, issues: CrossRefIssue[]): World {
         } else if (root === 'paths' && typeof at === 'number') {
             if (key === 'talents' && typeof index === 'number') mark(pathTalents, at, index);
             else paths.add(at);
-        } else if (root === 'tables' && typeof at === 'string') {
-            if (key === 'entries' && typeof index === 'number' && inner === 'payload' && typeof bind === 'string')
-                payloads.push({ table: at, entry: index, bind });
-            else tables.add(at);
+        } else if (root === 'lists' && typeof at === 'string') {
+            if (key === 'items' && typeof index === 'number' && inner === 'payload' && typeof bind === 'string')
+                payloads.push({ list: at, entry: index, bind });
+            else lists.add(at);
         }
     }
     const found =
         steps.size +
         talents.size +
         paths.size +
-        tables.size +
+        lists.size +
         stepBlocks.size +
         talentBlocks.size +
         talentTrackers.size +
         pathTalents.size;
     if (!found && !payloads.length) return world;
 
-    const tableMap: Record<string, Table> = {};
-    for (const [id, table] of Object.entries(world.tables)) {
-        if (tables.has(id)) continue;
-        const entries = table.entries.map((entry, e): TableEntry => {
-            const drop = payloads.filter((item) => item.table === id && item.entry === e).map((item) => item.bind);
+    const listMap: Record<string, List> = {};
+    for (const [id, list] of Object.entries(world.lists)) {
+        if (lists.has(id)) continue;
+        const entries = list.items.map((entry, e): ListItem => {
+            const drop = payloads.filter((item) => item.list === id && item.entry === e).map((item) => item.bind);
             if (!drop.length || typeof entry === 'string' || !entry.payload) return entry;
             const payload = Object.fromEntries(Object.entries(entry.payload).filter(([key]) => !drop.includes(key)));
             const { payload: _old, ...rest } = entry;
             return Object.keys(payload).length ? { ...rest, payload } : rest;
         });
-        tableMap[id] = { ...table, entries };
+        listMap[id] = { ...list, items: entries };
     }
 
     return {
         ...world,
-        tables: tableMap,
+        lists: listMap,
         paths: world.paths.flatMap((path, p) => {
             if (paths.has(p)) return [];
             const gone = pathTalents.get(p);

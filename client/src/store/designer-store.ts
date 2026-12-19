@@ -29,7 +29,7 @@ import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 /** Edit shows outlines and Edit badges; Test runs the draft like the player flow. */
 export type DesignerMode = 'edit' | 'test';
 
-/** What the left panel lists: the steps (with talent pages), or the world's data (paths, talents, tables). */
+/** What the left panel lists: the steps (with talent pages), or the world's data (paths, talents, lists). */
 export type DesignerPanel = 'steps' | 'data';
 
 /** What the canvas shows: a step, the selected data item (`catalog`, in Data mode), or a talent's page. */
@@ -37,14 +37,14 @@ export type DesignerView = 'step' | 'catalog' | 'talent';
 
 /**
  * What the properties drawer shows: one block of the step or talent page on the canvas, a path or a talent (by its
- * place in the draft's `paths` or `talents`), a table (by its id), or nothing (the step's properties). World
+ * place in the draft's `paths` or `talents`), a list (by its id), or nothing (the step's properties). World
  * Settings open in a dialog from the top bar.
  */
 export type DesignerSelection =
     | { kind: 'block'; index: number }
     | { kind: 'path'; index: number }
     | { kind: 'talent'; index: number }
-    | { kind: 'table'; id: string }
+    | { kind: 'list'; id: string }
     | null;
 
 /** Why a world can't be opened in the designer. */
@@ -133,7 +133,7 @@ export const useDesignerStore = defineStore('designer', () => {
 
     /**
      * Switches the left panel. Steps shows the step it showed last (with its properties); Data shows the selected
-     * path, talent or table (the first of the category when none is), or nothing when the category is empty.
+     * path, talent or list (the first of the category when none is), or nothing when the category is empty.
      */
     function setPanel(next: DesignerPanel) {
         if (next === panel.value) return;
@@ -155,7 +155,7 @@ export const useDesignerStore = defineStore('designer', () => {
         selection.value = null;
     }
 
-    /** Shows the Data view: the selected path, talent or table. */
+    /** Shows the Data view: the selected path, talent or list. */
     function selectCatalog() {
         view.value = 'catalog';
         panel.value = 'data';

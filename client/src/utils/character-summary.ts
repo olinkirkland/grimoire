@@ -26,7 +26,7 @@ function strings(value: unknown): string[] {
 }
 
 /**
- * Builds a card summary. Labels come from the world: an answer picked from a table or the paths
+ * Builds a card summary. Labels come from the world: an answer picked from a list or the paths
  * shows that option's label; anything typed shows as written. `unnamed` is shown without a name.
  */
 export function characterSummary(character: Character, world: World, unnamed: string): CharacterSummary {

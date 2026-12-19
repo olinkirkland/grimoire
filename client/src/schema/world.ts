@@ -2,7 +2,7 @@ import { blockSchema } from '@/blocks/registry';
 import { trackerConfig } from '@/blocks/tracker';
 import { z } from 'zod';
 import { gameTextSchema, idSchema } from './primitives';
-import { tableSchema } from './table';
+import { listSchema } from './list';
 
 export const stepSchema = z.strictObject({
     id: idSchema,
@@ -62,7 +62,7 @@ export const worldSchema = z.strictObject({
     name: gameTextSchema,
     version: z.string().optional(),
     description: gameTextSchema.optional(),
-    tables: z.record(idSchema, tableSchema),
+    lists: z.record(idSchema, listSchema),
     paths: z.array(pathSchema),
     talents: z.array(talentSchema),
     steps: z.array(stepSchema)

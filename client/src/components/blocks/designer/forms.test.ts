@@ -11,7 +11,7 @@ const WORLD = {
     schemaVersion: 1,
     id: 'mine',
     name: 'Mine',
-    tables: { folk: { label: 'Folk', entries: ['elf'] } },
+    lists: { folk: { label: 'Folk', items: ['elf'] } },
     paths: [],
     talents: [],
     steps: [{ id: 'one', label: 'One', blocks: [{ type: 'text-field', label: 'Name', bind: 'name' }] }]
@@ -74,7 +74,7 @@ describe('designer block forms', () => {
             type,
             label: 3,
             source: { a: 1 },
-            tables: 'x',
+            lists: 'x',
             stats: 'none',
             count: '3',
             placeholders: [1, null],
@@ -126,27 +126,27 @@ describe('designer block forms', () => {
         expect(last()).not.toHaveProperty('growable');
     });
 
-    it('offers the draft tables, paths and binds as sources, with a free-text fallback', async () => {
-        const { root, last } = mountForm('choice', { type: 'choice', source: 'tables.folk', bind: 'pick' });
+    it('offers the draft lists, paths and binds as sources, with a free-text fallback', async () => {
+        const { root, last } = mountForm('choice', { type: 'choice', source: 'lists.folk', bind: 'pick' });
         const options = Array.from(root.querySelectorAll('[data-list="source"] select option')).map(
             (option) => (option as HTMLOptionElement).value
         );
-        expect(options).toEqual(expect.arrayContaining(['paths', 'tables.folk', 'name']));
+        expect(options).toEqual(expect.arrayContaining(['paths', 'lists.folk', 'name']));
         expect(options).not.toContain('pick');
         await choose(root, '[data-list="source"] select', '__other__');
-        await type(root, '[data-list="source"] input', 'tables.mood');
-        expect(last()).toMatchObject({ source: 'tables.mood' });
+        await type(root, '[data-list="source"] input', 'lists.mood');
+        expect(last()).toMatchObject({ source: 'lists.mood' });
     });
 
     it('stores one source as a string and several as a list; none removes it', async () => {
         const { root, last } = mountForm('choice', { type: 'choice', source: 'paths', bind: 'pick' });
         (root.querySelector('[data-action="list-add"]') as HTMLElement).click();
         await nextTick();
-        await choose(root, '[data-list="source"] li:nth-child(2) select', 'tables.folk');
-        expect(last()).toMatchObject({ source: ['paths', 'tables.folk'] });
+        await choose(root, '[data-list="source"] li:nth-child(2) select', 'lists.folk');
+        expect(last()).toMatchObject({ source: ['paths', 'lists.folk'] });
         (root.querySelector('[data-action="list-up"]:not([disabled])') as HTMLElement).click();
         await nextTick();
-        expect(last()).toMatchObject({ source: ['tables.folk', 'paths'] });
+        expect(last()).toMatchObject({ source: ['lists.folk', 'paths'] });
         (root.querySelector('[data-action="list-remove"]') as HTMLElement).click();
         await nextTick();
         expect(last()).toMatchObject({ source: 'paths' });
@@ -156,8 +156,8 @@ describe('designer block forms', () => {
     });
 
     it('shows a reference the draft does not offer in the free-text input', () => {
-        const { root } = mountForm('crucible', { type: 'crucible', tables: ['tables.gone'], target: 'name' });
-        expect(root.querySelector<HTMLInputElement>('[data-list="tables"] input')?.value).toBe('tables.gone');
+        const { root } = mountForm('crucible', { type: 'crucible', lists: ['lists.gone'], target: 'name' });
+        expect(root.querySelector<HTMLInputElement>('[data-list="lists"] input')?.value).toBe('lists.gone');
         expect(root.querySelector<HTMLSelectElement>('[data-field="target"]')?.value).toBe('name');
     });
 

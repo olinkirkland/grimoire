@@ -1,7 +1,7 @@
 import { getBlockType } from '@/blocks/registry';
 import type { RefSite } from '@/blocks/block-type';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
-import { PATHS_SOURCE, TABLE_PREFIX } from './primitives';
+import { PATHS_SOURCE, LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
 import { indexBinds, walkBlocks } from './world-index';
 import type { World } from './world';
@@ -58,7 +58,7 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         binds.add(refs.bind);
     }
 
-    const tableExists = (ref: string) => ref.startsWith(TABLE_PREFIX) && ref.slice(TABLE_PREFIX.length) in world.tables;
+    const listExists = (ref: string) => ref.startsWith(LIST_PREFIX) && ref.slice(LIST_PREFIX.length) in world.lists;
     const check = (
         path: JsonPathSegment[],
         list: RefSite[] | undefined,
@@ -71,10 +71,10 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         check(
             path,
             refs.sources,
-            (ref) => (ref.startsWith(TABLE_PREFIX) ? tableExists(ref) : ref === PATHS_SOURCE || binds.has(ref)),
-            'an existing table or bind'
+            (ref) => (ref.startsWith(LIST_PREFIX) ? listExists(ref) : ref === PATHS_SOURCE || binds.has(ref)),
+            'an existing list or bind'
         );
-        check(path, refs.tables, tableExists, 'an existing table');
+        check(path, refs.lists, listExists, 'an existing list');
         check(path, refs.binds, (ref) => binds.has(ref), 'an existing bind');
     }
 
@@ -141,11 +141,11 @@ function checkPrerequisites(world: World): CrossRefIssue[] {
 function checkPayloads(world: World): CrossRefIssue[] {
     const errors: CrossRefIssue[] = [];
     const binds = indexBinds(world);
-    for (const [tableId, table] of Object.entries(world.tables)) {
-        table.entries.forEach((entry, e) => {
+    for (const [listId, list] of Object.entries(world.lists)) {
+        list.items.forEach((entry, e) => {
             if (typeof entry === 'string' || !entry.payload) return;
             for (const [bind, value] of Object.entries(entry.payload)) {
-                const path = ['tables', tableId, 'entries', e, 'payload', bind];
+                const path = ['lists', listId, 'items', e, 'payload', bind];
                 const site = binds.get(bind);
                 if (!site) {
                     errors.push({ path, message: `"${bind}" is not an existing bind` });

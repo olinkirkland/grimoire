@@ -3,7 +3,7 @@ import { parseWorld, type World } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
-import { filterOptions, sourceOptions } from './block-options';
+import { sourceOptions } from './block-options';
 import { validFields } from './character-fields';
 import { creationPages } from './creation-pages';
 import { missingFor, missingForBlocks } from './missing-picks';
@@ -21,9 +21,9 @@ const picker = world.steps
     .find((block): block is TalentPickerBlock => block.type === 'talent-picker');
 if (!picker) throw new Error('The test world has no talent picker');
 
-describe('sourceOptions and filterOptions', () => {
-    it('reads tables, paths and other binds', () => {
-        expect(sourceOptions('tables.traits', world, {})[0]).toEqual({ id: 'Brave', label: 'Brave' });
+describe('sourceOptions', () => {
+    it('reads lists, paths and other binds', () => {
+        expect(sourceOptions('lists.traits', world, {})[0]).toEqual({ id: 'Brave', label: 'Brave' });
         expect(sourceOptions('paths', world, {}).map((option) => option.label)).toEqual(['Fighter', 'Wizard']);
         const theorems = sourceOptions('talents.spellcraft.theorems', world, {
             'talents.spellcraft.theorems': ['Slime Wall', '', 'Slime Wall', 'Spirit Gate']
@@ -40,16 +40,13 @@ describe('sourceOptions and filterOptions', () => {
         expect(options.map((option) => option.id)).toEqual(['Slime Wall', 'Thorn Aura']);
     });
 
-    it('filters by tags, keeping untagged options', () => {
-        // The test world no longer tags any options, so this uses its own.
-        const backgrounds = [
-            { id: 'hunter', label: 'Hunter', tags: ['elves', 'forestfolk'] },
-            { id: 'sage', label: 'Sage' },
-            { id: 'crafter', label: 'Crafter', tags: ['dwarves'] }
-        ];
-        const ids = filterOptions(backgrounds, 'elves').map((option) => option.id);
-        expect(ids).toEqual(['hunter', 'sage']);
-        expect(filterOptions(backgrounds, undefined)).toHaveLength(backgrounds.length);
+    it("carries a list item's text and payload (backgrounds give wises)", () => {
+        const [first] = sourceOptions('lists.backgrounds', world, {});
+        expect(first?.text).toBeTruthy();
+        expect(first?.payload?.['background.wises']).toHaveLength(3);
+        const schools = sourceOptions('lists.magic-schools', world, {});
+        expect(schools.length).toBeGreaterThan(0);
+        expect(schools.every((option) => option.text)).toBe(true);
     });
 });
 

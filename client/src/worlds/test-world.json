@@ -4,10 +4,10 @@
     "name": "Grimwild",
     "version": "0.1.0",
     "description": "A thin slice of Grimwild: the Fighter and the Wizard, used to build and test the world-driven app.",
-    "tables": {
+    "lists": {
         "heritage-folk": {
             "label": "Folk",
-            "entries": [
+            "items": [
                 {
                     "id": "vagrants",
                     "label": "Vagrants"
@@ -156,7 +156,7 @@
         },
         "heritage-land": {
             "label": "Land",
-            "entries": [
+            "items": [
                 "Peaks",
                 "Kingdom",
                 "Desert",
@@ -197,7 +197,7 @@
         },
         "heritage-mood": {
             "label": "Mood",
-            "entries": [
+            "items": [
                 "Twisted",
                 "Lush",
                 "Scorched",
@@ -238,7 +238,7 @@
         },
         "backgrounds": {
             "label": "Backgrounds",
-            "entries": [
+            "items": [
                 {
                     "id": "charlatan",
                     "label": "Charlatan, Spy, or Swindler",
@@ -379,7 +379,7 @@
         },
         "traits": {
             "label": "Traits",
-            "entries": [
+            "items": [
                 "Brave",
                 "Caring",
                 "Confident",
@@ -396,7 +396,7 @@
         },
         "desires": {
             "label": "Desires",
-            "entries": [
+            "items": [
                 "Belonging",
                 "Glory",
                 "Harmony",
@@ -413,7 +413,7 @@
         },
         "look-age": {
             "label": "Age",
-            "entries": [
+            "items": [
                 "upstart youth",
                 "experienced",
                 "sober",
@@ -454,7 +454,7 @@
         },
         "look-body": {
             "label": "Body",
-            "entries": [
+            "items": [
                 "curvy",
                 "strapping",
                 "rail-thin",
@@ -495,7 +495,7 @@
         },
         "look-clothing": {
             "label": "Clothing",
-            "entries": [
+            "items": [
                 "ill-fitting",
                 "loose-fitting",
                 "outrageous",
@@ -536,7 +536,7 @@
         },
         "look-eyes": {
             "label": "Eyes",
-            "entries": [
+            "items": [
                 "tormented",
                 "haunted",
                 "questioning",
@@ -577,7 +577,7 @@
         },
         "look-hair": {
             "label": "Hair Style",
-            "entries": [
+            "items": [
                 "buzz cut",
                 "messy curls",
                 "shoulder-length",
@@ -618,7 +618,7 @@
         },
         "look-voice": {
             "label": "Voice",
-            "entries": [
+            "items": [
                 "lilting",
                 "melodious",
                 "soft",
@@ -659,7 +659,7 @@
         },
         "weapon-styles": {
             "label": "Fighting Style",
-            "entries": [
+            "items": [
                 {
                     "id": "brawling",
                     "label": "Brawling"
@@ -684,7 +684,7 @@
         },
         "weapon-origins": {
             "label": "Weapon Origin",
-            "entries": [
+            "items": [
                 "etched with words of loss",
                 "stolen from a family member",
                 "marked by a secret society",
@@ -707,7 +707,7 @@
         },
         "spell-style": {
             "label": "Style",
-            "entries": [
+            "items": [
                 "Binding",
                 "Soothing",
                 "Grasping",
@@ -748,7 +748,7 @@
         },
         "spell-essence": {
             "label": "Essence",
-            "entries": [
+            "items": [
                 "Oil",
                 "Earth",
                 "Lore",
@@ -789,7 +789,7 @@
         },
         "spell-form": {
             "label": "Form",
-            "entries": [
+            "items": [
                 "Beacon",
                 "Servant",
                 "Vision",
@@ -830,7 +830,7 @@
         },
         "magic-schools": {
             "label": "Magic Schools",
-            "entries": [
+            "items": [
                 {
                     "id": "abjuration",
                     "label": "Abjuration",
@@ -928,7 +928,7 @@
                 {
                     "type": "choice",
                     "label": "Fighting Style",
-                    "source": "tables.weapon-styles",
+                    "source": "lists.weapon-styles",
                     "pick": 1,
                     "bind": "talents.weapon-mastery.style"
                 },
@@ -940,7 +940,7 @@
                 {
                     "type": "crucible",
                     "label": "Weapon Origin",
-                    "tables": ["tables.weapon-origins", "tables.weapon-origins"],
+                    "lists": ["lists.weapon-origins", "lists.weapon-origins"],
                     "target": "talents.weapon-mastery.origin"
                 },
                 {
@@ -993,7 +993,7 @@
                 {
                     "type": "crucible",
                     "label": "Spell",
-                    "tables": ["tables.spell-style", "tables.spell-essence", "tables.spell-form"],
+                    "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
                     "target": "talents.arcane-training.theorems"
                 },
                 {
@@ -1013,7 +1013,7 @@
                 {
                     "type": "crucible",
                     "label": "Magic School",
-                    "tables": ["tables.magic-schools"],
+                    "lists": ["lists.magic-schools"],
                     "target": "talents.arcane-training.schools"
                 },
                 {
@@ -1135,7 +1135,7 @@
                 {
                     "type": "crucible",
                     "label": "Spell",
-                    "tables": ["tables.spell-style", "tables.spell-essence", "tables.spell-form"],
+                    "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
                     "target": "talents.spellcraft.theorems"
                 },
                 {
@@ -1155,7 +1155,7 @@
                 {
                     "type": "crucible",
                     "label": "Magic School",
-                    "tables": ["tables.magic-schools"],
+                    "lists": ["lists.magic-schools"],
                     "target": "talents.spellcraft.schools"
                 },
                 {
@@ -1191,7 +1191,7 @@
                 {
                     "type": "crucible",
                     "label": "Spell",
-                    "tables": ["tables.spell-style", "tables.spell-essence", "tables.spell-form"],
+                    "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
                     "target": "talents.alchemist.recipes"
                 },
                 {
@@ -1211,7 +1211,7 @@
                 {
                     "type": "crucible",
                     "label": "Magic School",
-                    "tables": ["tables.magic-schools"],
+                    "lists": ["lists.magic-schools"],
                     "target": "talents.alchemist.schools"
                 },
                 {
@@ -1315,7 +1315,7 @@
                 {
                     "type": "choice",
                     "label": "Magic School",
-                    "source": "tables.magic-schools",
+                    "source": "lists.magic-schools",
                     "pick": 1,
                     "bind": "talents.specialty-school.school"
                 }
@@ -1335,7 +1335,7 @@
                 {
                     "type": "crucible",
                     "label": "Heritage",
-                    "tables": ["tables.heritage-folk", "tables.heritage-land", "tables.heritage-mood"],
+                    "lists": ["lists.heritage-folk", "lists.heritage-land", "lists.heritage-mood"],
                     "target": "heritage.name"
                 },
                 {
@@ -1374,7 +1374,7 @@
                 {
                     "type": "choice",
                     "label": "Background",
-                    "source": "tables.backgrounds",
+                    "source": "lists.backgrounds",
                     "pick": 1,
                     "allowCustom": true,
                     "bind": "background"
@@ -1415,7 +1415,7 @@
                 {
                     "type": "plus-minus",
                     "label": "Traits",
-                    "source": "tables.traits",
+                    "source": "lists.traits",
                     "plus": 2,
                     "minus": 1,
                     "plusLabel": "You are",
@@ -1430,7 +1430,7 @@
                 {
                     "type": "plus-minus",
                     "label": "Desires",
-                    "source": "tables.desires",
+                    "source": "lists.desires",
                     "plus": 2,
                     "minus": 1,
                     "plusLabel": "You want",
@@ -1456,13 +1456,13 @@
                 {
                     "type": "crucible",
                     "label": "Look",
-                    "tables": [
-                        "tables.look-age",
-                        "tables.look-body",
-                        "tables.look-clothing",
-                        "tables.look-eyes",
-                        "tables.look-hair",
-                        "tables.look-voice"
+                    "lists": [
+                        "lists.look-age",
+                        "lists.look-body",
+                        "lists.look-clothing",
+                        "lists.look-eyes",
+                        "lists.look-hair",
+                        "lists.look-voice"
                     ],
                     "target": "personality.features"
                 }

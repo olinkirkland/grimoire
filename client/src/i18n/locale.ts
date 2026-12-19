@@ -1,7 +1,7 @@
 import { createI18n } from 'vue-i18n';
 import en from './locales/en/translations.json';
 
-// Only the app's own interface text lives here. Game content (steps, talents, tables, sheet labels)
+// Only the app's own interface text lives here. Game content (steps, talents, lists, sheet labels)
 // is plain English inside world JSON.
 type MessageSchema = typeof en;
 

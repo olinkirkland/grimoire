@@ -5,8 +5,8 @@ import { defaultBlock, freshBind } from './block-defaults';
 describe('block defaults', () => {
     it('gives every block type a default its own schema accepts', () => {
         for (const refs of [
-            { tables: [], binds: [] },
-            { tables: ['folk'], binds: ['path', 'name'] }
+            { lists: [], binds: [] },
+            { lists: ['folk'], binds: ['path', 'name'] }
         ]) {
             for (const { type } of blockTypes) {
                 const block = defaultBlock(type, refs);
@@ -16,12 +16,12 @@ describe('block defaults', () => {
         }
     });
 
-    it('picks a bind no block uses and the first table or bind of the draft', () => {
-        const refs = { tables: ['folk', 'mood'], binds: ['name', 'name-2', 'path'] };
+    it('picks a bind no block uses and the first list or bind of the draft', () => {
+        const refs = { lists: ['folk', 'mood'], binds: ['name', 'name-2', 'path'] };
         expect(defaultBlock('text-field', refs)).toMatchObject({ bind: 'name-3' });
-        expect(defaultBlock('choice', refs)).toMatchObject({ source: 'tables.folk' });
-        expect(defaultBlock('choice', { tables: [], binds: [] })).toMatchObject({ source: 'paths' });
-        expect(defaultBlock('crucible', refs)).toMatchObject({ tables: ['tables.folk'], target: 'name' });
+        expect(defaultBlock('choice', refs)).toMatchObject({ source: 'lists.folk' });
+        expect(defaultBlock('choice', { lists: [], binds: [] })).toMatchObject({ source: 'paths' });
+        expect(defaultBlock('crucible', refs)).toMatchObject({ lists: ['lists.folk'], target: 'name' });
         expect(defaultBlock('talent-picker', refs)).toMatchObject({ pathFrom: 'path' });
     });
 

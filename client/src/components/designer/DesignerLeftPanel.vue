@@ -28,7 +28,7 @@ import DataPanel from './DataPanel.vue';
 import StepRail from './StepRail.vue';
 
 // The designer's left panel: Steps / Data at the top, then the steps (with talent pages) or the world's paths,
-// talents and tables. Each list scrolls between its fixed head and its Add button pinned at the bottom.
+// talents and lists. Each list scrolls between its fixed head and its Add button pinned at the bottom.
 const { t } = useI18n();
 const designer = useDesignerStore();
 

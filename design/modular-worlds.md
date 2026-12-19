@@ -10,27 +10,27 @@ We start with a **thin end-to-end slice**: one test world with the Fighter and W
 
 ## Decisions
 
-| #   | Question                                    | Decision                                                                                                                                                                                                                            |
-| --- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Where does the old app go?                  | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server also moved to `legacy/server/` (2026-12-17); the new app has no server for now. |
-| 2   | Where does game text live?                  | **Confirmed (2026-12-16):** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                                                                                            |
-| 3   | Are `bind`, `source` and `filterBy` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                                                                                           |
-| 4   | Slice scope                                 | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                                                                                     |
-| 5   | Snapshots                                   | A character embeds the definitions of the steps, blocks and talents it uses, so share links and imports work without the world. Measure size once save/share exists.                                                                |
-| 6   | Workflow                                    | Workers branch from `grimoire-worlds` and are reviewed into it with the user's approval. `main` stays deployable and is merged into `grimoire-worlds` now and then.                                                                 |
+| #   | Question                        | Decision                                                                                                                                                                                                                            |
+| --- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Where does the old app go?      | Move the whole `client/` package to `legacy/client/` (still builds and runs). Scaffold a fresh `client/`, copying reusable `ui/` pieces. The server also moved to `legacy/server/` (2026-12-17); the new app has no server for now. |
+| 2   | Where does game text live?      | **Confirmed (2026-12-16):** plain English inside world JSON; i18n only for the app's own interface text. See "Game text and i18n" below.                                                                                            |
+| 3   | Are `bind` and `source` enough? | Yes for the slice; no conditions or formulas. See "Links between blocks".                                                                                                                                                           |
+| 4   | Slice scope                     | No Arcs, no Bonds, no Review step. Add a **read-only JSON tree overlay** opened with the tilde key (see below).                                                                                                                     |
+| 5   | Snapshots                       | A character embeds the definitions of the steps, blocks and talents it uses, so share links and imports work without the world. Measure size once save/share exists.                                                                |
+| 6   | Workflow                        | Workers branch from `grimoire-worlds` and are reviewed into it with the user's approval. `main` stays deployable and is merged into `grimoire-worlds` now and then.                                                                 |
 
 ## Three layers
 
 ```
 World ──► Steps ──► Blocks
   │                   ▲
-  ├─ tables           │  (blocks read tables and other fields)
+  ├─ lists            │  (blocks read lists and other fields)
   └─ paths ──► talents ──► blocks + trackers
 ```
 
 (The world's sheet layout was removed on 2026-12-17, together with the sheet; see [Sheet](#sheet).)
 
-1. **World:** settings, content tables, paths, talents, an ordered list of steps, labels and (later) the theme. (The sheet layout is removed for now; see [Sheet](#sheet).)
+1. **World:** settings, content lists, paths, talents, an ordered list of steps, labels and (later) the theme. (The sheet layout is removed for now; see [Sheet](#sheet).)
 2. **Step:** `{ id, label, blocks[] }`. Steps are data, so a world can add, remove, rename and reorder them. No step is special in code.
 3. **Block:** the only unit written in code. Each **block type** is one module with four parts:
 
@@ -49,19 +49,19 @@ Adding a new block type is code. Using one is pure JSON. Because every block typ
 
 Taken from what today's steps use (legacy `client/src/components/steps/`).
 
-| Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/`    |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------- |
-| `text`                    | Instructions, with an optional badge ribbon (free text, three colours)                                                 | every step                                                | `ReferenceCard`, `Card`     |
-| `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`                |
-| `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`                |
-| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`    |
-| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                                                      | traits, desires                                           | —                           |
-| `crucible`                | Click or roll a word from 1+ tables into a target field                                                                | heritage, look, weapon origin, theorem words              | `CrucibleCard`, `TableCard` |
-| `stats`                   | Base value, points to spend, max per stat                                                                              | Stats step                                                | —                           |
-| `talent-picker`           | The core talent is given automatically, then N picks; its `mode` is path-only, open, or open with talent prerequisites | Talents step                                              | —                           |
-| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                                          | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                    |
-| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                                                | bonds, arcs, Monster Menagerie                            | —                           |
-| _later:_ `name-generator` | Markov name tables                                                                                                     | name step                                                 | `NamePicker`                |
+| Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/`   |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------- |
+| `text`                    | Instructions, with an optional badge ribbon (free text, three colours)                                                 | every step                                                | `ReferenceCard`, `Card`    |
+| `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`               |
+| `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`               |
+| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`   |
+| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                                                      | traits, desires                                           | —                          |
+| `crucible`                | Click or roll a word from 1+ lists into a target field                                                                 | heritage, look, weapon origin, theorem words              | `CrucibleCard`, `ListCard` |
+| `stats`                   | Base value, points to spend, max per stat                                                                              | Stats step                                                | —                          |
+| `talent-picker`           | The core talent is given automatically, then N picks; its `mode` is path-only, open, or open with talent prerequisites | Talents step                                              | —                          |
+| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                                          | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                   |
+| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                                                | bonds, arcs, Monster Menagerie                            | —                          |
+| _later:_ `name-generator` | Markov name lists                                                                                                      | name step                                                 | `NamePicker`               |
 
 Anything that truly doesn't fit later gets a `builtin` block that names a code component. This is an escape hatch, not the default.
 
@@ -70,8 +70,8 @@ Anything that truly doesn't fit later gets a `builtin` block that names a code c
 Every input block declares where its value lives, and blocks connect in only three ways. There are **no conditions, formulas or scripts**: once the JSON needs `if`, the designer turns into a programming tool.
 
 - **`bind`** says where a block **writes** its answer on the character. A `text-list` with `"bind": "talents.spellcraft.theorems"` stores the four theorem names there.
-- **`source`** says where a block **reads its options** from. It is either a world table (`"tables.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft. A `choice` may list several sources (`"source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"]`); their options are offered together, without repeats, so Mastered Theorem offers the theorems of whichever spellcasting talent the character holds. Every entry is checked like a single source.
-- **`filterBy`** **narrows** the options using another answer: options whose `tags` include that answer (and options with no tags) show. A world could tag backgrounds with the folk they belong to and set `"filterBy": "heritage.folk"`. The test world no longer does (2026-12-17: the rules give no basis for it), but the engine keeps `filterBy`.
+- **`source`** says where a block **reads its options** from. It is either a world list (`"lists.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft. A `choice` may list several sources (`"source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"]`); their options are offered together, without repeats, so Mastered Theorem offers the theorems of whichever spellcasting talent the character holds. Every entry is checked like a single source.
+- **Lists** (`lists`, renamed from `tables` on 2026-12-18) are 1D columns of `items`. An item is a plain word (its own id and label) or an object `{ id, label, text?, payload? }`; picking an item with a payload writes those values into other binds (a background's three wises). A crucible block only displays lists: it rolls or picks a word from each. The choice block's `filterBy` and per-item `tags` were removed on 2026-12-18; tags return later as a global feature (#108).
 
 Anything beyond these three (for example "show this block only if you picked Wizard") is out on purpose until a concrete case needs it.
 
@@ -105,13 +105,13 @@ Values are validated against the block definitions on load (imports, share links
     "steps": [{ "id": "path", "label": "Path", "blocks": ["only blocks whose bind the character fills"] }],
     "talents": ["the full definitions of the talents taken (or whose blocks hold an answer)"],
     "paths": ["only the paths the answers name"],
-    "tables": { "backgrounds": { "label": "…", "entries": ["only the entries the answers name"] } }
+    "lists": { "backgrounds": { "label": "…", "items": ["only the items the answers name"] } }
 }
 ```
 
 Snapshots made before 2026-12-17 also carry a `sheet` key (the world's sheet layout); the reader ignores it, so those files and share links still load. New snapshots don't write it.
 
-Text blocks, unused talents, other paths and unpicked table entries are left out. A character of the live world is always checked against the live world; the snapshot is used only when its `worldId` is a different world, and then it is rebuilt into a world (`snapshotWorld`) to validate the answers. Such a character can be viewed (shared link) but not added to the saved list, which only keeps characters of the live world. For the test world the snapshot of a full Wizard (the sample character) is about 6 KB of JSON, and its share link is about 3,300 characters (about 620 without the snapshot); dropping the sheet layout on 2026-12-17 saved about 120 characters.
+Text blocks, unused talents, other paths and unpicked list items are left out. A character of the live world is always checked against the live world; the snapshot is used only when its `worldId` is a different world, and then it is rebuilt into a world (`snapshotWorld`) to validate the answers. Such a character can be viewed (shared link) but not added to the saved list, which only keeps characters of the live world. For the test world the snapshot of a full Wizard (the sample character) is about 6 KB of JSON, and its share link is about 3,300 characters (about 620 without the snapshot); dropping the sheet layout on 2026-12-17 saved about 120 characters.
 
 ### Share links
 
@@ -213,7 +213,7 @@ Core talents are never picked, only given: the character gets their path's `core
         { "type": "text", "body": "Your background represents your profession or social class…" },
         {
             "type": "choice",
-            "source": "tables.backgrounds",
+            "source": "lists.backgrounds",
             "pick": 1,
             "bind": "background",
             "allowCustom": true
@@ -248,11 +248,11 @@ A developer and designer aid, available everywhere in the new app:
 - "All user-facing UI strings go through vue-i18n (`client/src/i18n/locales/en/translations.json`)."
 - "Game data lives in `client/src/assets/data/*.json`; don't hardcode game content in components."
 
-In practice this means game text sits in `translations.json`: its `Step` section holds about 2,700 strings (talent names, rules text, step instructions), and `Sheet` holds about 115. The data JSON files hold tables and ids.
+In practice this means game text sits in `translations.json`: its `Step` section holds about 2,700 strings (talent names, rules text, step instructions), and `Sheet` holds about 115. The data JSON files hold lists and ids.
 
 **Rule for `grimoire-worlds` (confirmed 2026-12-16):**
 
-- All game content (step labels and instructions, talent names and text, table entries, sheet labels) lives as plain English in the world JSON, so the designer can edit it.
+- All game content (step labels and instructions, talent names and text, list items, sheet labels) lives as plain English in the world JSON, so the designer can edit it.
 - vue-i18n keeps only the app's own interface text (buttons, menus, errors, designer UI).
 - Translating a world becomes a world-level concern later (for example a translated copy of the world).
 
@@ -272,7 +272,7 @@ There is no bundled world. Worlds live in a **world library** in the browser (lo
 Per `_prompts/world-builder-wysiwyg.md`: desktop ≥1024px, three panes.
 
 - **Step rail:** add, reorder, rename and remove steps; Paths & Talents.
-- **Data mode** of the left panel: one category at a time (Paths, Core talents, Talents, Tables; there is no "All"), a search box, and Add buttons per category. Adding an item shows its category. The path form picks the core talent and the path's talents; the talent form has no path field.
+- **Data mode** of the left panel: one category at a time (Paths, Core talents, Talents, Lists; there is no "All"), a search box, and Add buttons per category. A list is edited in the properties panel: one row per item (label, a 2×3-dot grip to drag it, an expand button for its optional text and payload, remove) and Add item. Adding an item shows its category. The path form picks the core talent and the path's talents; the talent form has no path field.
 - **Live canvas:** renders the real player blocks from the draft world.
     - Edit mode: dashed outlines; click a block to select it, click outside it or press Escape to let it go.
     - Test mode: click through it like a player.
@@ -316,7 +316,7 @@ Themes (`_prompts/builder-theme.md`) come later.
     - The registry interface (config, player view, designer form, sheet view).
     - `test-world.json`.
 3. **JSON inspector overlay** (S): the tilde overlay above. It's small and helps every later task, so it goes early.
-4. **Player renderer + creation flow** (L): step renderer, block player views for the catalogue (minus later ones), `bind`/`source`/`filterBy`, talent pages, and a character store with a new localStorage key.
+4. **Player renderer + creation flow** (L): step renderer, block player views for the catalogue (minus later ones), `bind`/`source`, talent pages, and a character store with a new localStorage key.
 5. **Sheet renderer** (M): frame + regions, block sheet views, trackers, print. Can run beside 4 once 2 is merged. _(Built, then removed on 2026-12-17 to be redesigned; see [Sheet](#sheet).)_
 6. **Save / export / share** (M): JSON export and import, a share link that carries the character in the URL; no shortener for now, and the character snapshot. It also adds the `/sheet` page and route, the Finish → sheet link, and switches the sheet's talent text to `RichText`.
 7. **Designer shell** (L): three panes, Edit/Test, step rail (add, reorder, rename, remove), save and export the world.

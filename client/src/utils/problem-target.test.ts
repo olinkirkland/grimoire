@@ -6,14 +6,14 @@ describe('problemTarget', () => {
         expect(problemTarget('steps[2].blocks[1].bind')).toEqual({ kind: 'step', index: 2, block: 1 });
         expect(problemTarget('steps[0].id')).toEqual({ kind: 'step', index: 0, block: null });
     });
-    it('finds talents, talent page blocks, paths and tables', () => {
+    it('finds talents, talent page blocks, paths and lists', () => {
         expect(problemTarget('talents[3].prerequisites[0].x')).toEqual({ kind: 'talent', index: 3 });
         expect(problemTarget('talents[3].blocks[2]')).toEqual({ kind: 'talent-page', index: 3, block: 2 });
         expect(problemTarget('paths[1].id')).toEqual({ kind: 'path', index: 1 });
         expect(problemTarget('paths[0].coreTalent')).toEqual({ kind: 'path', index: 0 });
         expect(problemTarget('paths[0].talents[2]')).toEqual({ kind: 'path', index: 0 });
-        expect(problemTarget('tables.heritage-folk.entries[0]')).toEqual({ kind: 'table', id: 'heritage-folk' });
-        expect(problemTarget('tables["a b"].label')).toEqual({ kind: 'table', id: 'a b' });
+        expect(problemTarget('lists.heritage-folk.items[0]')).toEqual({ kind: 'list', id: 'heritage-folk' });
+        expect(problemTarget('lists["a b"].label')).toEqual({ kind: 'list', id: 'a b' });
     });
     it('is null for anything else', () => {
         expect(problemTarget('')).toBeNull();

@@ -285,7 +285,7 @@
             },
             "choice": {
                 "name": "Choice",
-                "description": "Pick one or more options from a table, the paths or earlier answers."
+                "description": "Pick one or more options from a list, the paths or earlier answers."
             },
             "plus-minus": {
                 "name": "Plus and minus",
@@ -293,7 +293,7 @@
             },
             "crucible": {
                 "name": "Crucible",
-                "description": "Roll or pick a word from tables into another field."
+                "description": "Roll or pick a word from lists into another field."
             },
             "stats": {
                 "name": "Stats",
@@ -345,19 +345,17 @@
             "placeholders": "Placeholders",
             "sources": "Options from",
             "source": "Options from",
-            "sources-hint": "A table, the paths, or another block’s answers.",
+            "sources-hint": "A list, the paths, or another block’s answers.",
             "add-source": "Add source",
             "pick": "Picks",
             "pick-hint": "1 when empty.",
-            "filter-by": "Filter by",
-            "filter-by-hint": "Show only options tagged with the answer at this bind.",
             "allow-custom": "The player can write their own answer",
             "plus": "Plus picks",
             "minus": "Minus picks",
             "plus-label": "Plus label",
             "minus-label": "Minus label",
-            "tables": "Tables",
-            "add-table": "Add table",
+            "lists": "Lists",
+            "add-list": "Add list",
             "target": "Target",
             "target-hint": "The bind of the field the word goes into.",
             "stats": "Stats",
@@ -467,36 +465,49 @@
             "name": "Name",
             "id": "Step id: {id}"
         },
-        "Table": {
-            "title": "Table",
+        "ListData": {
+            "title": "List",
             "name": "Name",
-            "id": "Table id: {id}",
-            "read-only": "Tables can’t be edited here yet. Change them in the exported JSON."
+            "id": "List id: {id}",
+            "items": "Items",
+            "add-item": "Add item"
+        },
+        "ListItem": {
+            "label": "Item {n}",
+            "drag": "Drag to reorder",
+            "expand": "Show text and payload",
+            "collapse": "Hide text and payload",
+            "text": "Text",
+            "payload": "Payload",
+            "payload-hint": "Picking this item writes these values into other fields, e.g. a background’s wises.",
+            "payload-bind": "Payload field {n}",
+            "payload-values": "Values",
+            "add-payload": "Add field",
+            "add-value": "Add value"
         },
         "Data": {
             "filter": {
                 "path": "Paths",
                 "core": "Core",
                 "talent": "Talents",
-                "table": "Tables"
+                "list": "Lists"
             },
             "kind": {
                 "path": "Path",
                 "core": "Core",
                 "talent": "Talent",
-                "table": "Table"
+                "list": "List"
             },
             "untitled": {
                 "path": "Untitled path",
                 "core": "Untitled core talent",
                 "talent": "Untitled talent",
-                "table": "Untitled table"
+                "list": "Untitled list"
             },
             "search": "Search",
             "search-placeholder": "Name",
             "empty": "No items of this kind yet.",
             "no-match": "Nothing matches.",
-            "crucible": "crucible",
             "new": "New Data",
             "new-title": "New data",
             "empty-cta": "Nothing here yet. Add the first one.",
