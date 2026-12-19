@@ -4,7 +4,7 @@ import { useDesignerStore } from '@/store/designer-store';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
 
@@ -59,6 +59,14 @@ const talentIndex = (id: string) => testWorld.talents.findIndex((talent) => tale
 const dataNames = () => findAll('[data-data-item] .rail-item__label').map((label) => label.textContent);
 
 describe('TheDesignerPage: Data', () => {
+    // The designer route is lazy-loaded, so the first mount pays for importing and transforming the whole page
+    // (seconds under a loaded full run). Pay it once here, outside any test's own timeout.
+    beforeAll(async () => {
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
+        await mountAt('/designer/mine');
+        unmount();
+    }, 60_000);
+
     beforeEach(() => {
         localStorage.clear();
         localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
