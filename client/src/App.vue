@@ -12,13 +12,13 @@
 
 <script setup lang="ts">
 import JsonInspector from '@/components/JsonInspector.vue';
-import { useSettingsStore } from '@/store/settings-store';
-import { applyTheme } from '@/utils/theme';
+import { useWorldStore } from '@/store/world-store';
+import { applyTheme, resolveTheme } from '@/utils/theme';
 import { watchEffect } from 'vue';
 
-// The theme the settings and the active world pick, shown app-wide.
-const settings = useSettingsStore();
-watchEffect(() => applyTheme(settings.activeTheme));
+// The active world's Default Theme (else Grimwild Light), shown app-wide.
+const worldStore = useWorldStore();
+watchEffect(() => applyTheme(resolveTheme(worldStore.world.theme)));
 </script>
 
 <style lang="scss">

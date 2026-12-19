@@ -1,32 +1,5 @@
 <template>
     <Modal :open="open" :title="t('AppSettings.title')" class="app-settings" data-app-settings @close="emit('close')">
-        <Notice
-            v-if="settings.notice"
-            data-settings-notice
-            :message="t(`AppSettings.Notice.${settings.notice}`)"
-            :dismiss-label="t('Notice.dismiss')"
-            @dismiss="settings.dismissNotice()"
-        />
-        <section class="flex flex-col gap-4">
-            <h4 class="app-settings__label">{{ t('AppSettings.theme') }}</h4>
-            <div class="flex flex-wrap gap-4">
-                <ThemeCard
-                    v-for="id in THEME_IDS"
-                    :key="id"
-                    :theme="id"
-                    :name="t(`Themes.${id}`)"
-                    :selected="settings.theme === id"
-                    @select="settings.setTheme"
-                />
-            </div>
-            <CheckboxInput
-                name="always-use-theme"
-                :label="t('AppSettings.always-use')"
-                :hint="t('AppSettings.always-use-hint')"
-                :value="settings.alwaysUseTheme"
-                @update="settings.setAlwaysUseTheme($event === true)"
-            />
-        </section>
         <section class="flex flex-col gap-2" data-storage-usage>
             <h4 class="app-settings__label">{{ t('AppSettings.data') }}</h4>
             <p class="app-settings__hint">{{ t('AppSettings.data-intro') }}</p>
@@ -52,17 +25,13 @@
 </template>
 
 <script setup lang="ts">
-// App-wide settings: the theme (and whether it beats the world's), and what this browser keeps.
+// App-wide settings: what this browser keeps. (The theme is each world's Default Theme, set in World Settings.)
 import Button from '@/components/ui/Button.vue';
-import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import Modal from '@/components/ui/Modal.vue';
-import Notice from '@/components/ui/Notice.vue';
-import ThemeCard from '@/components/ui/ThemeCard.vue';
 import { useCharacterStore } from '@/store/character-store';
 import { useSettingsStore, type StorageUsage } from '@/store/settings-store';
 import { useWorldStore } from '@/store/world-store';
-import { THEME_IDS } from '@/utils/theme';
-import { formatBytes } from '@/utils/theme-settings';
+import { formatBytes } from '@/utils/format-bytes';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -88,11 +57,6 @@ watch(
 </script>
 
 <style scoped lang="scss">
-// The dialog is teleported, so its width is set from outside the scope: wide enough for the four Theme Cards in a row.
-:global(.modal.app-settings[role='dialog']) {
-    max-width: 90rem;
-}
-
 .app-settings__label {
     font-size: 1.2rem;
     font-weight: bold;

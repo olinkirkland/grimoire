@@ -294,7 +294,7 @@ There is no bundled world. Worlds live in a **world library** in the browser (lo
 
 A world may name the theme the app shows while it is active: an optional top-level `theme`, one of `grimwild-light`, `grimwild-dark`, `high-fantasy` or `woodland` (`"theme": "woodland"`). Without one, the world shows **Grimwild Light**, today's look. Older saved worlds need no change. The lenient loader drops an unknown value (the world falls back to Grimwild Light); the strict check lists it as a problem. World Settings picks it as **Default Theme**.
 
-Each theme sets the colour tokens and the logo, title and body fonts (`assets/scss/variables.scss` for Grimwild Light, `themes.scss` for the rest, as designed in `design/variations/themes.html`); the active one is a `data-theme` attribute on `<html>` (`utils/theme.ts`). App **Settings** (a button on Home) holds the player's own theme and an "Always use this theme, whatever the world picks" checkbox, kept in localStorage (`grimoire-worlds.settings`). The shown theme is the player's when that box is ticked, else the active world's `theme`, else Grimwild Light. The modal also lists the saved characters and worlds with their estimated sizes.
+Each theme sets the colour tokens and the logo, title and body fonts (`assets/scss/variables.scss` for Grimwild Light, `themes.scss` for the rest, as designed in `design/variations/themes.html`); the active one is a `data-theme` attribute on `<html>` (`utils/theme.ts`). **The theme always comes from the active world**: its `theme`, else Grimwild Light. There is no player-wide theme or override (decided 2026-12-18). App **Settings** (a button on Home) only lists the saved characters and worlds with their estimated sizes.
 
 ## World Designer (after the player side works)
 

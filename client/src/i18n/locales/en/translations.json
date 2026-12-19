@@ -251,7 +251,7 @@
             "id": "World id: {id}",
             "delete": "Delete world",
             "theme": "Default Theme",
-            "theme-hint": "The theme the app shows while this world is active, unless a player always uses their own."
+            "theme-hint": "The theme the app shows while this world is active."
         },
         "Problems": {
             "title": "Problems in this world",
@@ -548,7 +548,6 @@
         }
     },
     "Themes": {
-        "label": "Theme",
         "grimwild-light": "Grimwild Light",
         "grimwild-dark": "Grimwild Dark",
         "high-fantasy": "High Fantasy",
@@ -557,18 +556,11 @@
     "AppSettings": {
         "open": "Settings",
         "title": "Settings",
-        "theme": "Theme",
-        "always-use": "Always use this theme, whatever the world picks",
-        "always-use-hint": "Off: each world shows its own Default Theme.",
         "data": "Saved data",
         "data-intro": "Kept in this browser only. Sizes are estimates.",
         "characters": "No characters | 1 character | {count} characters",
         "worlds": "No worlds of your own | 1 world of your own | {count} worlds of your own",
         "total": "Total",
-        "close": "Done",
-        "Notice": {
-            "invalid-settings": "Your saved settings couldn't be read, so some were reset.",
-            "settings-save-failed": "Your settings couldn't be saved in this browser."
-        }
+        "close": "Done"
     }
 }

@@ -4,28 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { applyTheme, documentTheme, isThemeId, resolveTheme, THEME_IDS, withDocumentTheme } from './theme';
 
 describe('resolveTheme', () => {
-    it('uses the app theme when "always use" is on, whatever the world picks', () => {
-        expect(resolveTheme({ appTheme: 'woodland', alwaysUseAppTheme: true, worldTheme: 'high-fantasy' })).toBe(
-            'woodland'
-        );
-        expect(resolveTheme({ appTheme: 'grimwild-dark', alwaysUseAppTheme: true, worldTheme: undefined })).toBe(
-            'grimwild-dark'
-        );
-    });
-
-    it("uses the world's theme when 'always use' is off", () => {
-        expect(resolveTheme({ appTheme: 'woodland', alwaysUseAppTheme: false, worldTheme: 'high-fantasy' })).toBe(
-            'high-fantasy'
-        );
+    it("uses the active world's theme", () => {
+        expect(resolveTheme('high-fantasy')).toBe('high-fantasy');
+        expect(resolveTheme('woodland')).toBe('woodland');
     });
 
     it('falls back to Grimwild Light when the world names none, or an unknown one', () => {
-        expect(resolveTheme({ appTheme: 'woodland', alwaysUseAppTheme: false, worldTheme: undefined })).toBe(
-            'grimwild-light'
-        );
-        expect(resolveTheme({ appTheme: 'woodland', alwaysUseAppTheme: false, worldTheme: 'neon' })).toBe(
-            'grimwild-light'
-        );
+        expect(resolveTheme(undefined)).toBe('grimwild-light');
+        expect(resolveTheme('neon')).toBe('grimwild-light');
     });
 });
 

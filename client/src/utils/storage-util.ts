@@ -106,18 +106,6 @@ export function writeActiveWorldId(id: string) {
     writeRaw(ACTIVE_WORLD_KEY, id);
 }
 
-/** The app settings (theme, …): a JSON object. */
-export const SETTINGS_KEY = 'grimoire-worlds.settings';
-
-export function readSettings(): StoredRead {
-    return readJson(SETTINGS_KEY);
-}
-
-/** Returns false when storage is unavailable or full. */
-export function writeSettings(value: Record<string, unknown>): boolean {
-    return writeRaw(SETTINGS_KEY, JSON.stringify(value));
-}
-
 /** About how many bytes a key's value takes in storage (two per UTF-16 code unit, as browsers count); 0 when unset. */
 export function storedBytes(key: string): number {
     const raw = storage()?.getItem(key) ?? null;

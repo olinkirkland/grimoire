@@ -14,20 +14,9 @@ export function isThemeId(value: unknown): value is ThemeId {
     return typeof value === 'string' && (THEME_IDS as readonly string[]).includes(value);
 }
 
-/** What decides the shown theme. */
-export interface ThemeChoice {
-    /** The theme picked in app Settings. */
-    appTheme: ThemeId;
-    /** "Always use this theme, whatever the world picks". */
-    alwaysUseAppTheme: boolean;
-    /** The active world's `theme`, as its document has it (anything, or nothing). */
-    worldTheme: unknown;
-}
-
-/** The app theme when "always use" is on, else the world's theme when it names one, else Grimwild Light. */
-export function resolveTheme(choice: ThemeChoice): ThemeId {
-    if (choice.alwaysUseAppTheme) return choice.appTheme;
-    return isThemeId(choice.worldTheme) ? choice.worldTheme : DEFAULT_THEME;
+/** The theme to show: the active world's `theme` (as its document has it, anything or nothing) when it names one, else Grimwild Light. */
+export function resolveTheme(worldTheme: unknown): ThemeId {
+    return isThemeId(worldTheme) ? worldTheme : DEFAULT_THEME;
 }
 
 /** Shows `theme` app-wide. */

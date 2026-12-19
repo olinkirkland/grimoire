@@ -1,6 +1,5 @@
 import i18n from '@/i18n/locale';
-import { useSettingsStore } from '@/store/settings-store';
-import { SETTINGS_KEY, WORLDS_KEY } from '@/utils/storage-util';
+import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -23,7 +22,6 @@ function mount() {
     app.use(i18n);
     app.use(pinia);
     app.mount(root);
-    return useSettingsStore();
 }
 
 /** The modal is teleported to the body. */
@@ -36,45 +34,12 @@ describe('SettingsModal', () => {
         root.remove();
     });
 
-    it('shows the four Theme Cards with the saved theme selected', async () => {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ theme: 'high-fantasy', alwaysUseTheme: false }));
+    it('shows only the saved data: no theme picker', async () => {
         mount();
         await nextTick();
-        const cards = Array.from(document.body.querySelectorAll<HTMLElement>('[data-app-settings] [data-theme-card]'));
-        expect(cards.map((card) => card.dataset.themeCard)).toEqual([
-            'grimwild-light',
-            'grimwild-dark',
-            'high-fantasy',
-            'woodland'
-        ]);
-        expect(cards.map((card) => card.querySelector('.theme-card__name')?.textContent)).toEqual([
-            'Grimwild Light',
-            'Grimwild Dark',
-            'High Fantasy',
-            'Woodland'
-        ]);
-        expect(find('[data-theme-card="high-fantasy"]')?.getAttribute('aria-pressed')).toBe('true');
-    });
-
-    it('picks a theme and the "always use" box, and saves them', async () => {
-        const settings = mount();
-        await nextTick();
-        find('[data-theme-card="woodland"]')?.click();
-        await nextTick();
-        expect(settings.theme).toBe('woodland');
-        expect(find('[data-theme-card="woodland"]')?.getAttribute('aria-pressed')).toBe('true');
-        const box = find<HTMLInputElement>('[data-field="always-use-theme"]');
-        expect(box?.closest('label')?.textContent).toContain('Always use this theme, whatever the world picks');
-        if (!box) throw new Error('no checkbox');
-        box.checked = true;
-        box.dispatchEvent(new Event('change'));
-        await nextTick();
-        expect(settings.alwaysUseTheme).toBe(true);
-        expect(settings.activeTheme).toBe('woodland');
-        expect(JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}')).toEqual({
-            theme: 'woodland',
-            alwaysUseTheme: true
-        });
+        expect(find('[data-app-settings] [data-theme-card]')).toBeNull();
+        expect(find('[data-app-settings] input[type="checkbox"]')).toBeNull();
+        expect(find('[data-storage-usage]')).not.toBeNull();
     });
 
     it('lists the saved characters and worlds with their sizes', async () => {

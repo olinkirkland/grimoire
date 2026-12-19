@@ -265,6 +265,7 @@ export const useDesignerStore = defineStore('designer', () => {
         reorderStep,
         removeStep,
         setSetting,
+        update,
         writeTestField,
         ...blocks,
         ...catalog

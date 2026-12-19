@@ -18,13 +18,6 @@
                 @dismiss="worldStore.dismissNotice()"
             />
         </div>
-        <div v-if="settingsStore.notice" class="w-full max-w-xl" data-settings-home-notice>
-            <Notice
-                :message="t(`AppSettings.Notice.${settingsStore.notice}`)"
-                :dismiss-label="t('Notice.dismiss')"
-                @dismiss="settingsStore.dismissNotice()"
-            />
-        </div>
         <div v-if="importError" class="w-full max-w-xl" data-import-error>
             <Notice :message="importError" :dismiss-label="t('Notice.dismiss')" @dismiss="importError = null" />
         </div>
@@ -69,7 +62,6 @@ import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
-import { useSettingsStore } from '@/store/settings-store';
 import { useWorldStore } from '@/store/world-store';
 import { characterSummary } from '@/utils/character-summary';
 import { readCharacterText } from '@/utils/character-io';
@@ -83,7 +75,6 @@ const { t } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
 const worldStore = useWorldStore();
-const settingsStore = useSettingsStore();
 const settingsOpen = ref(false);
 
 const opener = useOpenCharacter();

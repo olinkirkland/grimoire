@@ -60,7 +60,7 @@ function setting(key: WorldSettingKey): string {
 const theme = computed((): ThemeId => (designer.draft ? documentTheme(designer.draft) : 'grimwild-light'));
 
 function onTheme(id: ThemeId) {
-    if (designer.draft) designer.draft = withDocumentTheme(designer.draft, id);
+    if (designer.draft) designer.update(withDocumentTheme(designer.draft, id));
 }
 
 function onInput(key: WorldSettingKey, event: Event) {

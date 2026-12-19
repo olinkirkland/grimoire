@@ -144,7 +144,7 @@ describe('TheHomePage', () => {
         expect(document.body.querySelector('[data-app-settings]')).toBeNull();
         root.querySelector<HTMLButtonElement>('[data-action="open-settings"]')?.click();
         await nextTick();
-        expect(document.body.querySelectorAll('[data-app-settings] [data-theme-card]')).toHaveLength(4);
+        expect(document.body.querySelector('[data-app-settings] [data-storage-usage]')).not.toBeNull();
         document.body.querySelector<HTMLButtonElement>('[data-action="close-settings"]')?.click();
         await nextTick();
         await vi.waitFor(() => expect(document.body.querySelector('[data-app-settings]')).toBeNull());
