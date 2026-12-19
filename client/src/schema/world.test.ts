@@ -101,6 +101,19 @@ describe('parseWorld', () => {
         expectError(w, 'lists.extra.items');
     });
 
+    it('accepts list tags, which never satisfy a tag prerequisite', () => {
+        const w = world();
+        w.lists.backgrounds.tags = ['names'];
+        expect(errorsOf(parseWorld(w))).toEqual([]);
+        w.lists.backgrounds.tags = [''];
+        expectError(w, 'lists.backgrounds.tags[0]');
+        const only = world();
+        only.lists.backgrounds.tags = ['only-on-a-list'];
+        const t = talentIndex(only, 'weapon-mastery');
+        only.talents[t].prerequisites = [{ kind: 'tag', tag: 'only-on-a-list' }];
+        expectError(only, `talents[${t}].prerequisites[0].tag`, /No path or talent gives/);
+    });
+
     it('rejects a choice filterBy and per-item tags (both removed)', () => {
         const w = world();
         const b = stepIndex(w, 'background');

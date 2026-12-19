@@ -71,7 +71,7 @@ Every input block declares where its value lives, and blocks connect in only thr
 
 - **`bind`** says where a block **writes** its answer on the character. A `text-list` with `"bind": "talents.spellcraft.theorems"` stores the four theorem names there.
 - **`source`** says where a block **reads its options** from. It is either a world list (`"lists.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft. A `choice` may list several sources (`"source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"]`); their options are offered together, without repeats, so Mastered Theorem offers the theorems of whichever spellcasting talent the character holds. Every entry is checked like a single source.
-- **Lists** (`lists`, renamed from `tables` on 2026-12-18) are 1D columns of `items`. An item is a plain word (its own id and label) or an object `{ id, label, text?, payload? }`; picking an item with a payload writes those values into other binds (a background's three wises). A crucible block only displays lists: it rolls or picks a word from each. The choice block's `filterBy` and per-item `tags` were removed on 2026-12-18; tags return later as a global feature (#108).
+- **Lists** (`lists`, renamed from `tables` on 2026-12-18) are 1D columns of `items`. An item is a plain word (its own id and label) or an object `{ id, label, text?, payload? }`; picking an item with a payload writes those values into other binds (a background's three wises). A crucible block only displays lists: it rolls or picks a word from each. A list may also have an optional `tags` list (ids like path and talent tags): editor-only labels that help find lists in the Designer's Data search; they never count for `tag` prerequisites. The choice block's `filterBy` and per-item `tags` were removed on 2026-12-18; tags return later as a global feature (#108).
 
 Anything beyond these three (for example "show this block only if you picked Wizard") is out on purpose until a concrete case needs it.
 
@@ -192,7 +192,7 @@ Core talents are never picked, only given: the character gets their path's `core
 ```
 
 - `path`: the character follows that path. `talent`: they hold that talent (core or picked). `tag`: their path or one of their other talents gives that tag.
-- **Tags** come from the optional `tags` list on paths and talents (Spellcraft and Arcane Training give `spellcaster`).
+- **Tags** come from the optional `tags` list on paths and talents (list tags don't count; Spellcraft and Arcane Training give `spellcaster`).
 - `"not": true` turns the rule around (not this path, not with this talent, not with this tag).
 - A talent never counts towards its own rules, so Arcane Training can give `spellcaster` and still forbid it: a Fighter may take it, a Wizard (Spellcraft gives `spellcaster`) may not. That is its "[Prohibited: Wizard]".
 - **Messages** are generated from the rule by the app (i18n): "Needs Spellcraft", "Not for the Wizard path", "Needs spellcaster", "Not for characters with spellcaster". A rule's optional `message` (game text) replaces it. Tags have no labels yet, so they show as written.

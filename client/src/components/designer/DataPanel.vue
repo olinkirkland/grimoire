@@ -17,8 +17,8 @@
                 :label="t('Designer.Data.search')"
                 name="data-search"
                 :placeholder="t('Designer.Data.search-placeholder')"
-                :value="query"
-                @update="query = $event ?? ''"
+                :value="designer.dataQuery"
+                @update="designer.setDataQuery($event ?? '')"
             />
         </div>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
@@ -100,7 +100,7 @@ import NewItemModal from './NewItemModal.vue';
 import RailListItem from './RailListItem.vue';
 
 // Data mode of the left panel: the category chips (paths, core talents, talents, lists; one at a time) and a
-// search box above a scrolling list of that category sorted by name (a talent with a page shows a page icon). An empty
+// search box (by name or tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (a talent with a page shows a page icon). An empty
 // category shows an add button where the list would be. New Data (a dialog: pick path, talent or list, type a name)
 // is pinned at the bottom. Something in the list is always selected; its form fills the
 // wide properties panel.
@@ -108,11 +108,10 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const NEW_KINDS: DataKind[] = ['path', 'talent', 'list'];
-const query = ref('');
 const showNew = ref(false);
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
-const shown = computed(() => filterDataItems(items.value, designer.dataFilter, query.value));
+const shown = computed(() => filterDataItems(items.value, designer.dataFilter, designer.dataQuery));
 /** The dialog starts on the listed category (a core talent is made as a talent). */
 const initialKind = computed((): DataKind => (designer.dataFilter === 'core' ? 'talent' : designer.dataFilter));
 
@@ -124,7 +123,7 @@ function select(item: DataItem) {
 
 function create(kind: DataKind, name: string) {
     showNew.value = false;
-    query.value = '';
+    designer.setDataQuery('');
     designer.addData(kind, name);
 }
 </script>

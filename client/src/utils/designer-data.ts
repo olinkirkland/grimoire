@@ -16,9 +16,9 @@ export type DataKind = (typeof DATA_KINDS)[number];
 
 /** One item of the Data list. Paths and talents carry their place in the draft; lists are keyed by id. */
 export type DataItem =
-    | { kind: 'path'; key: string; index: number; name: string }
-    | { kind: 'core' | 'talent'; key: string; index: number; name: string; page: boolean }
-    | { kind: 'list'; key: string; id: string; name: string };
+    | { kind: 'path'; key: string; index: number; name: string; tags: string[] }
+    | { kind: 'core' | 'talent'; key: string; index: number; name: string; page: boolean; tags: string[] }
+    | { kind: 'list'; key: string; id: string; name: string; tags: string[] };
 
 function record(value: unknown): Record<string, unknown> | null {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -37,26 +37,45 @@ export function rawListName(id: string, list: unknown): string {
     return typeof label === 'string' && label.trim() ? label : id;
 }
 
+/** The strings of a stored `tags` value; anything else gives none. */
+export function rawTags(item: unknown): string[] {
+    const tags = record(item)?.tags;
+    return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string' && !!tag) : [];
+}
+
+/** Every tag used in the draft by paths, talents and lists, each once, sorted. For suggestions only. */
+export function allTags(document: WorldDocument): string[] {
+    const stored = [
+        ...rawItems(document, 'paths'),
+        ...rawItems(document, 'talents'),
+        ...Object.values(rawLists(document))
+    ];
+    return [...new Set(stored.flatMap(rawTags))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+}
+
 /** Every path, then every talent (core or not), then every list of the draft, each in stored order. */
 export function dataItems(document: WorldDocument): DataItem[] {
     const paths = rawItems(document, 'paths').map((raw, index): DataItem => ({
         kind: 'path',
         key: `path-${index}`,
         index,
-        name: rawItemName(raw)
+        name: rawItemName(raw),
+        tags: rawTags(raw)
     }));
     const talents = rawItems(document, 'talents').map((raw, index): DataItem => ({
         kind: rawTalentCore(raw) ? 'core' : 'talent',
         key: `talent-${index}`,
         index,
         name: rawItemName(raw),
-        page: hasTalentPage(raw)
+        page: hasTalentPage(raw),
+        tags: rawTags(raw)
     }));
     const lists = Object.entries(rawLists(document)).map(([id, raw]): DataItem => ({
         kind: 'list',
         key: `list-${id}`,
         id,
-        name: rawListName(id, raw)
+        name: rawListName(id, raw),
+        tags: rawTags(raw)
     }));
     return [...paths, ...talents, ...lists];
 }
@@ -68,10 +87,11 @@ export function sortedDataItems(items: readonly DataItem[], filter: DataKind): D
         .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 }
 
-/** The items of one kind whose name holds `query` (any case, spaces around it ignored), sorted by name. */
+/** The items of one kind whose name or a tag holds `query` (any case, spaces around it ignored), sorted by name. */
 export function filterDataItems(items: readonly DataItem[], filter: DataKind, query: string): DataItem[] {
     const needle = query.trim().toLowerCase();
-    return sortedDataItems(items, filter).filter((item) => !needle || item.name.toLowerCase().includes(needle));
+    const has = (text: string) => text.toLowerCase().includes(needle);
+    return sortedDataItems(items, filter).filter((item) => !needle || has(item.name) || item.tags.some(has));
 }
 
 /** Adds a list labelled `name` (its id: the name's slug and a random suffix) with one item. Returns the new document and the list's id. */
@@ -88,6 +108,15 @@ export function setListLabel(document: WorldDocument, id: string, label: string)
     const list = record(lists[id]);
     if (!list) return document;
     return { ...document, lists: { ...lists, [id]: { ...list, label } } };
+}
+
+/** Sets a list's tags (an empty list removes the key). A list that isn't an object is left alone. */
+export function setListTags(document: WorldDocument, id: string, tags: string[]): WorldDocument {
+    const lists = rawLists(document);
+    const list = record(lists[id]);
+    if (!list) return document;
+    const { tags: _old, ...rest } = list;
+    return { ...document, lists: { ...lists, [id]: tags.length ? { ...rest, tags } : rest } };
 }
 
 /** Whether a Data item is the one a selection points at (a path or talent by place, a list by id). */

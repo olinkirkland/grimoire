@@ -57,15 +57,18 @@
                 :value="fields.talents"
                 @update="set('talents', $event.length ? $event : undefined)"
             />
-            <StringListInput
+            <TagPicker
                 :label="t('Designer.Path.tags')"
                 name="tags"
                 optional
-                :options="tags"
+                :suggestions="tags"
                 :hint="t('Designer.Path.tags-hint')"
-                :add-label="t('Designer.Path.add-tag')"
+                :placeholder="t('Designer.Tags.placeholder')"
+                :remove-label="t('Designer.Tags.remove')"
+                :chip-title="t('Designer.Tags.chip-title')"
                 :value="fields.tags"
                 @update="set('tags', $event.length ? $event : undefined)"
+                @select="designer.setDataQuery($event)"
             />
         </form>
         <BlockProblems :issues="issues" />
@@ -75,13 +78,15 @@
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
-import { draftTags, itemRecord, rawItemName, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
+import { allTags } from '@/utils/designer-data';
+import { itemRecord, rawItemName, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import ItemActions from './ItemActions.vue';
 import RefInput from '@/components/ui/RefInput.vue';
+import TagPicker from '@/components/ui/TagPicker.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
@@ -96,7 +101,7 @@ const paths = computed(() => (designer.draft ? rawItems(designer.draft, 'paths')
 const raw = computed(() => paths.value[props.index]);
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));
-const tags = computed(() => (designer.draft ? draftTags(designer.draft) : []));
+const tags = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).paths.get(props.index) ?? []) : []));
 
 const coreTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, true) : []));

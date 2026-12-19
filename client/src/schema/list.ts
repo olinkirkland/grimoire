@@ -15,6 +15,8 @@ export const listItemSchema = z.union([z.string().min(1), itemObjectSchema]);
 export const listSchema = z
     .strictObject({
         label: gameTextSchema.optional(),
+        /** Editor-only labels that help find the list; they never count for `tag` prerequisites. */
+        tags: z.array(idSchema).optional(),
         items: z.array(listItemSchema).min(1)
     })
     .superRefine((list, ctx) => {

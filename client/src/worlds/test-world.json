@@ -7,6 +7,7 @@
     "lists": {
         "heritage-folk": {
             "label": "Folk",
+            "tags": ["names"],
             "items": [
                 {
                     "id": "vagrants",
@@ -577,6 +578,7 @@
         },
         "look-hair": {
             "label": "Hair Style",
+            "tags": ["look"],
             "items": [
                 "buzz cut",
                 "messy curls",
