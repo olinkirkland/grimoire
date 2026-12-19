@@ -1,7 +1,7 @@
 import type { PayloadValue } from '@/schema/primitives';
-import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
+import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import { sourceList } from '@/blocks/options';
-import { entryId, entryLabel, type TableEntry } from '@/schema/table';
+import { itemId, itemLabel, type ListItem } from '@/schema/list';
 import type { World } from '@/schema/world';
 import { coreTalent } from './path-talents';
 
@@ -12,19 +12,18 @@ export interface BlockOption {
     /** A second line: other names for a path ("Blademaster, Warrior…"). */
     subtitle?: string;
     text?: string;
-    tags?: string[];
     /** Set on a path option: its core talent's name, for the path card. */
     path?: { coreTalent?: string };
     payload?: Record<string, PayloadValue>;
 }
 
-function fromEntry(entry: TableEntry): BlockOption {
+function fromItem(entry: ListItem): BlockOption {
     if (typeof entry === 'string') return { id: entry, label: entry };
-    return { id: entry.id, label: entry.label, text: entry.text, tags: entry.tags, payload: entry.payload };
+    return { id: entry.id, label: entry.label, text: entry.text, payload: entry.payload };
 }
 
 /**
- * The options at `source`: a world table, the world's paths, or the strings another block wrote.
+ * The options at `source`: a world list, the world's paths, or the strings another block wrote.
  * Several sources are offered together, without repeats.
  */
 export function sourceOptions(
@@ -38,8 +37,8 @@ export function sourceOptions(
             .flatMap((one) => sourceOptions(one, world, fields))
             .filter((option) => !seen.has(option.id) && Boolean(seen.add(option.id)));
     }
-    if (source.startsWith(TABLE_PREFIX)) {
-        return (world.tables[source.slice(TABLE_PREFIX.length)]?.entries ?? []).map(fromEntry);
+    if (source.startsWith(LIST_PREFIX)) {
+        return (world.lists[source.slice(LIST_PREFIX.length)]?.items ?? []).map(fromItem);
     }
     if (source === PATHS_SOURCE) {
         return world.paths.map((path) => ({
@@ -59,17 +58,8 @@ export function sourceOptions(
         .map((word) => ({ id: word, label: word }));
 }
 
-/**
- * Keeps options whose tags include the answer at `filterBy`. Options without tags always show, and
- * nothing is filtered until that answer is a string.
- */
-export function filterOptions(options: BlockOption[], filterValue: unknown): BlockOption[] {
-    if (typeof filterValue !== 'string' || filterValue === '') return options;
-    return options.filter((option) => !option.tags?.length || option.tags.includes(filterValue));
-}
-
-/** Option labels of a table, keyed by id (crucible words are written as labels). */
-export function tableLabels(world: World, tableRef: string): { ids: string[]; labels: Map<string, string> } {
-    const entries = world.tables[tableRef.slice(TABLE_PREFIX.length)]?.entries ?? [];
-    return { ids: entries.map(entryId), labels: new Map(entries.map((entry) => [entryId(entry), entryLabel(entry)])) };
+/** Option labels of a list, keyed by id (crucible words are written as labels). */
+export function listLabels(world: World, listRef: string): { ids: string[]; labels: Map<string, string> } {
+    const entries = world.lists[listRef.slice(LIST_PREFIX.length)]?.items ?? [];
+    return { ids: entries.map(itemId), labels: new Map(entries.map((entry) => [itemId(entry), itemLabel(entry)])) };
 }

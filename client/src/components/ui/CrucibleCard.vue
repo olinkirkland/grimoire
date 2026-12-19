@@ -56,7 +56,7 @@ const props = defineProps({
 
 const emit = defineEmits<{
     (e: 'update:modelValue', value: string): void;
-    /** The player wants to pick from the whole table; the parent opens the picker. */
+    /** The player wants to pick from the whole list; the parent opens the picker. */
     (e: 'choose'): void;
     /** The player wants to copy the current value (its label); the parent writes it to the clipboard. */
     (e: 'copy', label: string): void;

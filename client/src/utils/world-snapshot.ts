@@ -1,7 +1,7 @@
 import { getBlockType, type Block } from '@/blocks/registry';
 import type { Character, FieldValue } from '@/schema/character';
-import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
-import { entryId, tableSchema, type Table } from '@/schema/table';
+import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
+import { itemId, listSchema, type List } from '@/schema/list';
 import { indexBinds } from '@/schema/world-index';
 import { pathSchema, stepSchema, talentSchema, type World } from '@/schema/world';
 import { z } from 'zod';
@@ -10,14 +10,14 @@ import { stripBookPages } from './strip-book-pages';
 /**
  * The part of a world one character needs to be read without that world: the world's name,
  * the steps (only the blocks the character fills), the talents it took or filled in,
- * and the paths and table entries its answers name.
+ * and the paths and list items its answers name.
  */
 export const worldSnapshotSchema = z.strictObject({
     world: z.strictObject({ id: z.string().min(1), name: z.string().min(1), version: z.string().optional() }),
     steps: z.array(stepSchema),
     talents: z.array(talentSchema),
     paths: z.array(pathSchema),
-    tables: z.record(z.string(), tableSchema)
+    lists: z.record(z.string(), listSchema)
 });
 
 export type WorldSnapshot = z.infer<typeof worldSnapshotSchema>;
@@ -31,7 +31,7 @@ function asStrings(value: unknown): string[] {
     return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
-/** Every string inside a field value (option ids, list entries, plus/minus words). */
+/** Every string inside a field value (option ids, list items, plus/minus words). */
 function strings(value: FieldValue | undefined): string[] {
     if (value === undefined) return [];
     if (typeof value === 'object' && !Array.isArray(value) && 'plus' in value && 'minus' in value)
@@ -39,7 +39,7 @@ function strings(value: FieldValue | undefined): string[] {
     return asStrings(value);
 }
 
-/** The table and path options `block`'s answer names, added to `tables` and `paths`. */
+/** The list and path options `block`'s answer names, added to `lists` and `paths`. */
 function collectOptions(block: Block, value: FieldValue | undefined, world: World, snapshot: WorldSnapshot) {
     const picked = new Set(strings(value));
     if (!picked.size) return;
@@ -49,13 +49,13 @@ function collectOptions(block: Block, value: FieldValue | undefined, world: Worl
             for (const path of world.paths) {
                 if (picked.has(path.id) && !snapshot.paths.includes(path)) snapshot.paths.push(path);
             }
-        } else if (ref.startsWith(TABLE_PREFIX)) {
-            const id = ref.slice(TABLE_PREFIX.length);
-            const table = world.tables[id];
-            if (!table) continue;
-            const kept = snapshot.tables[id]?.entries ?? [];
-            const entries = table.entries.filter((entry) => kept.includes(entry) || picked.has(entryId(entry)));
-            if (entries.length) snapshot.tables[id] = { ...(table.label ? { label: table.label } : {}), entries };
+        } else if (ref.startsWith(LIST_PREFIX)) {
+            const id = ref.slice(LIST_PREFIX.length);
+            const list = world.lists[id];
+            if (!list) continue;
+            const kept = snapshot.lists[id]?.items ?? [];
+            const entries = list.items.filter((entry) => kept.includes(entry) || picked.has(itemId(entry)));
+            if (entries.length) snapshot.lists[id] = { ...(list.label ? { label: list.label } : {}), items: entries };
         }
     }
 }
@@ -69,7 +69,7 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
         steps: [],
         talents: [],
         paths: [],
-        tables: {}
+        lists: {}
     };
 
     for (const step of world.steps) {
@@ -107,7 +107,7 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
 export function snapshotWorld(character: Pick<Character, 'worldId' | 'worldSnapshot'>): World | null {
     const result = storedSnapshotSchema.safeParse(stripBookPages(character.worldSnapshot));
     if (!result.success || result.data.world.id !== character.worldId) return null;
-    const { world, steps, talents, paths, tables } = result.data;
-    const tableMap: Record<string, Table> = tables;
-    return { schemaVersion: 1, ...world, steps, talents, paths, tables: tableMap };
+    const { world, steps, talents, paths, lists } = result.data;
+    const listMap: Record<string, List> = lists;
+    return { schemaVersion: 1, ...world, steps, talents, paths, lists: listMap };
 }

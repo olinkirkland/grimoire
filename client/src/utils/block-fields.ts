@@ -60,8 +60,8 @@ export function blockIssues(block: unknown): BlockIssue[] {
 
 /** What a draft world offers to a block form's reference fields. */
 export interface DraftRefs {
-    /** Table ids (without `tables.`). */
-    tables: string[];
+    /** List ids (without `lists.`). */
+    lists: string[];
     /** Every bind a block of the draft writes, in steps and talent pages, without repeats. */
     binds: string[];
 }
@@ -73,12 +73,12 @@ function blockBinds(blocks: unknown): string[] {
     });
 }
 
-/** The tables and binds of a stored world document, read leniently so an unfinished world still offers them. */
+/** The lists and binds of a stored world document, read leniently so an unfinished world still offers them. */
 export function draftRefs(document: unknown): DraftRefs {
     const world = blockRecord(document);
     const binds = [
         ...listValue(world.steps).flatMap((step) => blockBinds(blockRecord(step).blocks)),
         ...listValue(world.talents).flatMap((talent) => blockBinds(blockRecord(talent).blocks))
     ];
-    return { tables: Object.keys(blockRecord(world.tables)), binds: [...new Set(binds)] };
+    return { lists: Object.keys(blockRecord(world.lists)), binds: [...new Set(binds)] };
 }

@@ -63,7 +63,7 @@ export function newWorldDocument(id: string): WorldDocument {
         schemaVersion: 1,
         id,
         name: UNTITLED_WORLD,
-        tables: {},
+        lists: {},
         paths: [],
         talents: [],
         steps: [{ id: 'step-1', label: 'Step 1', blocks: [] }]

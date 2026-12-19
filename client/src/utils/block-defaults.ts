@@ -1,10 +1,10 @@
 import type { Block, BlockTypeName } from '@/blocks/registry';
-import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
+import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import type { DraftRefs } from './block-fields';
 
 /**
  * The block the palette adds for each type: valid by its own schema, with a bind no other block of the draft
- * uses, and references to the draft's first table or bind where it has one. The texts are world content (like
+ * uses, and references to the draft's first list or bind where it has one. The texts are world content (like
  * `NEW_STEP_LABEL`), written into the world, not app text.
  */
 
@@ -18,8 +18,8 @@ export function freshBind(base: string, taken: readonly string[]): string {
 
 export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
     const bind = (base: string) => freshBind(base, refs.binds);
-    const table = `${TABLE_PREFIX}${refs.tables[0] ?? 'words'}`;
-    const source = refs.tables.length ? table : PATHS_SOURCE;
+    const list = `${LIST_PREFIX}${refs.lists[0] ?? 'words'}`;
+    const source = refs.lists.length ? list : PATHS_SOURCE;
     switch (type) {
         case 'text':
             return { type, badge: 'Guide', body: 'Tell the player what to do here.' };
@@ -32,7 +32,7 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
         case 'plus-minus':
             return { type, label: 'Traits', source, plus: 2, minus: 1, bind: bind('traits') };
         case 'crucible':
-            return { type, label: 'Roll a word', tables: [table], target: refs.binds[0] ?? 'name' };
+            return { type, label: 'Roll a word', lists: [list], target: refs.binds[0] ?? 'name' };
         case 'stats':
             return {
                 type,

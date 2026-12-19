@@ -1,6 +1,6 @@
 <template>
-    <Card class="table-card" :class="{ 'table-card--many': props.many }">
-        <header v-if="title" class="table-header w-full py-1.5 px-3">
+    <Card class="list-card" :class="{ 'list-card--many': props.many }">
+        <header v-if="title" class="list-header w-full py-1.5 px-3">
             <h2 class="mx-auto">{{ title }}</h2>
         </header>
         <ul class="w-full" :class="{ 'grid grid-cols-6 p-8 gap-0 max-md:grid-cols-2': props.many }">
@@ -42,7 +42,7 @@ const props = defineProps({
     gap: 0;
 }
 
-.table-card--many > ul > li {
+.list-card--many > ul > li {
     background-color: unset;
 }
 

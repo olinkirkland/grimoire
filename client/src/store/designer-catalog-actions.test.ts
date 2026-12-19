@@ -8,7 +8,7 @@ const CATALOG = {
     schemaVersion: 1,
     id: 'catalog',
     name: 'Catalog',
-    tables: {},
+    lists: {},
     paths: [
         { id: 'fighter', name: 'Fighter', description: 'Fights.' },
         { id: 'wizard', name: 'Wizard', description: 'Casts.' }
@@ -135,15 +135,15 @@ describe('designer store: paths & talents', () => {
         expect(store.view).toBe('catalog');
     });
 
-    it('adds data from the Data panel: a talent gets the chosen kind, a table gets a fresh id', () => {
+    it('adds data from the Data panel: a talent gets the chosen kind, a list gets a fresh id', () => {
         const store = useDesignerStore();
         store.open('catalog');
-        store.addData('table', 'Loot');
+        store.addData('list', 'Loot');
         expect(store.panel).toBe('data');
-        expect(store.dataFilter).toBe('table');
-        const table = store.selection as { kind: string; id: string };
-        expect(table.kind).toBe('table');
-        expect(table.id).toMatch(/^loot-[a-z0-9]{4}$/);
+        expect(store.dataFilter).toBe('list');
+        const list = store.selection as { kind: string; id: string };
+        expect(list.kind).toBe('list');
+        expect(list.id).toMatch(/^loot-[a-z0-9]{4}$/);
         store.selectPath(1);
         store.addData('talent', 'Dodge');
         const talents = store.draft?.talents as { id: string; core: boolean; name: string }[];
@@ -164,7 +164,7 @@ describe('designer store: paths & talents', () => {
         expect(store.selection).toEqual({ kind: 'path', index: 0 });
         store.setDataFilter('core');
         expect(store.selection).toEqual({ kind: 'talent', index: 0 });
-        store.setDataFilter('table');
+        store.setDataFilter('list');
         expect(store.selection).toBeNull();
         store.setDataFilter('path');
         store.selectPath(1);
@@ -174,7 +174,7 @@ describe('designer store: paths & talents', () => {
         expect(store.selection).toBeNull();
     });
 
-    it('keeps listing a talent whose core flag changes, and renames a table without changing its id', () => {
+    it('keeps listing a talent whose core flag changes, and renames a list without changing its id', () => {
         const store = useDesignerStore();
         store.open('catalog');
         store.setPanel('data');
@@ -182,10 +182,10 @@ describe('designer store: paths & talents', () => {
         store.setTalentField(0, 'core', false);
         expect(store.dataFilter).toBe('talent');
         expect(store.selection).toEqual({ kind: 'talent', index: 0 });
-        store.addData('table', 'Loot');
+        store.addData('list', 'Loot');
         const id = (store.selection as { id: string }).id;
-        store.renameTable(id, 'Spoils');
-        expect((store.draft?.tables as Record<string, { label: string }>)[id].label).toBe('Spoils');
+        store.renameList(id, 'Spoils');
+        expect((store.draft?.lists as Record<string, { label: string }>)[id].label).toBe('Spoils');
     });
 
     it('sets and removes path and talent fields', () => {
@@ -197,5 +197,45 @@ describe('designer store: paths & talents', () => {
         expect((store.draft?.talents as object[])[0]).toMatchObject({ core: false });
         store.setPathField(0, 'also', undefined);
         expect('also' in (store.draft?.paths as object[])[0]).toBe(false);
+    });
+
+    it('edits, expands, reorders and removes list items', () => {
+        const store = useDesignerStore();
+        store.open('catalog');
+        store.addData('list', 'Origins');
+        const id = (store.selection as { id: string }).id;
+        const items = () => (store.draft?.lists as Record<string, { items: unknown[] }>)[id].items;
+        expect(items()).toEqual(['new item']);
+        store.addListItem(id);
+        store.addListItem(id);
+        expect(items()).toEqual(['new item', 'new item 2', 'new item 3']);
+
+        // A word stays a word while it only has a label.
+        store.setListItem(id, 0, 'label', 'Forged');
+        expect(items()[0]).toBe('Forged');
+
+        // Text or a payload turns it into an object with a slug id; the id then stays when the label changes.
+        store.setListItem(id, 0, 'text', 'Hammered out of a star.');
+        store.setListItem(id, 0, 'payload', { 'weapon.origin': ['star'] });
+        store.setListItem(id, 0, 'label', 'Star-forged');
+        expect(items()[0]).toEqual({
+            id: 'forged',
+            label: 'Star-forged',
+            text: 'Hammered out of a star.',
+            payload: { 'weapon.origin': ['star'] }
+        });
+        store.setListItem(id, 0, 'payload', undefined);
+        expect(items()[0]).toEqual({ id: 'forged', label: 'Star-forged', text: 'Hammered out of a star.' });
+
+        store.moveListItem(id, 0, 2);
+        expect(items().map((item) => (typeof item === 'string' ? item : (item as { id: string }).id))).toEqual([
+            'new item 2',
+            'new item 3',
+            'forged'
+        ]);
+        store.moveListItem(id, 2, 0);
+        store.removeListItem(id, 1);
+        expect(items()).toHaveLength(2);
+        expect(items()[1]).toBe('new item 3');
     });
 });

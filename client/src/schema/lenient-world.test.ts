@@ -30,7 +30,7 @@ describe('loading a world leniently', () => {
     });
 
     it('skips a block whose reference points at nothing, and what depended on it', () => {
-        const doc = broken((world) => (world.steps[3].blocks[1].source = 'tables.missing'));
+        const doc = broken((world) => (world.steps[3].blocks[1].source = 'lists.missing'));
         const world = loadWorldLeniently(doc, fallback);
         expect(parseWorld(world).ok).toBe(true);
         // The path choice is gone; the talent picker reads the path, so it goes with it.
@@ -76,7 +76,7 @@ describe('loading a world leniently', () => {
                 schemaVersion: 1,
                 id: 'fallback-id',
                 name: 'Fallback',
-                tables: {},
+                lists: {},
                 paths: [],
                 talents: [],
                 steps: []

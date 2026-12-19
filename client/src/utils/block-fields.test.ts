@@ -33,7 +33,7 @@ describe('block field helpers', () => {
         expect(numberValue(NaN)).toBeNull();
         expect(numberValue(2)).toBe(2);
         expect(listValue('x')).toEqual([]);
-        expect(stringsValue('tables.a')).toEqual(['tables.a']);
+        expect(stringsValue('lists.a')).toEqual(['lists.a']);
         expect(stringsValue(['a', 2])).toEqual(['a', '2']);
         expect(stringsValue(undefined)).toEqual([]);
     });
@@ -48,13 +48,13 @@ describe('block field helpers', () => {
         expect(blockIssues('junk')).not.toEqual([]);
     });
 
-    it('collects the tables and binds of an unfinished draft', () => {
+    it('collects the lists and binds of an unfinished draft', () => {
         const document = {
-            tables: { folk: {}, mood: {} },
+            lists: { folk: {}, mood: {} },
             steps: [{ blocks: [{ bind: 'name' }, { bind: 3 }, 'junk'] }, 'junk', { blocks: 'junk' }],
             talents: [{ blocks: [{ bind: 'spell' }, { bind: 'name' }] }]
         };
-        expect(draftRefs(document)).toEqual({ tables: ['folk', 'mood'], binds: ['name', 'spell'] });
-        expect(draftRefs({})).toEqual({ tables: [], binds: [] });
+        expect(draftRefs(document)).toEqual({ lists: ['folk', 'mood'], binds: ['name', 'spell'] });
+        expect(draftRefs({})).toEqual({ lists: [], binds: [] });
     });
 });

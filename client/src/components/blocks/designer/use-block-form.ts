@@ -1,4 +1,4 @@
-import { PATHS_SOURCE, TABLE_PREFIX } from '@/schema/primitives';
+import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, draftRefs, setField } from '@/utils/block-fields';
 import { computed } from 'vue';
@@ -17,14 +17,14 @@ export function useBlockForm(props: DesignerFormProps, emit: (event: 'update', b
 }
 
 /**
- * What the draft world offers to a form's reference fields: its tables as `tables.<id>`, the binds of its other
- * blocks (the block's own bind left out), and option sources (`paths`, the tables and the binds).
+ * What the draft world offers to a form's reference fields: its lists as `lists.<id>`, the binds of its other
+ * blocks (the block's own bind left out), and option sources (`paths`, the lists and the binds).
  */
 export function useDraftRefs(props: DesignerFormProps) {
     const designer = useDesignerStore();
     const refs = computed(() => draftRefs(designer.draft));
     const binds = computed(() => refs.value.binds.filter((bind) => bind !== blockRecord(props.block).bind));
-    const tables = computed(() => refs.value.tables.map((id) => `${TABLE_PREFIX}${id}`));
-    const sources = computed(() => [PATHS_SOURCE, ...tables.value, ...binds.value]);
-    return { binds, tables, sources };
+    const lists = computed(() => refs.value.lists.map((id) => `${LIST_PREFIX}${id}`));
+    const sources = computed(() => [PATHS_SOURCE, ...lists.value, ...binds.value]);
+    return { binds, lists, sources };
 }

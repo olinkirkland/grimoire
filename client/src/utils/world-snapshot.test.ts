@@ -31,16 +31,16 @@ describe('world snapshot', () => {
         expect(snapshot.talents.map((talent) => talent.id)).toEqual(['spellcraft', 'mastered-theorem']);
     });
 
-    it('keeps only the chosen path and the chosen table entries', () => {
+    it('keeps only the chosen path and the chosen list items', () => {
         expect(snapshot.paths.map((path) => path.id)).toEqual(['wizard']);
         // The path lists only the talents the snapshot keeps, so it still validates.
         expect(snapshot.paths[0].coreTalent).toBe('spellcraft');
         expect(snapshot.paths[0].talents).toEqual(['mastered-theorem']);
-        for (const [id, table] of Object.entries(snapshot.tables)) {
-            expect(table.entries.length).toBeLessThanOrEqual(world.tables[id]?.entries.length ?? 0);
+        for (const [id, list] of Object.entries(snapshot.lists)) {
+            expect(list.items.length).toBeLessThanOrEqual(world.lists[id]?.items.length ?? 0);
         }
-        const ids = Object.values(snapshot.tables).flatMap((table) =>
-            table.entries.map((entry) => (typeof entry === 'string' ? entry : entry.id))
+        const ids = Object.values(snapshot.lists).flatMap((list) =>
+            list.items.map((entry) => (typeof entry === 'string' ? entry : entry.id))
         );
         expect(ids).toContain('hunter');
         expect(ids).toContain('Curious');

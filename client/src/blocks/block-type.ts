@@ -1,4 +1,4 @@
-import type { TableEntry } from '@/schema/table';
+import type { ListItem } from '@/schema/list';
 import type { JsonPathSegment } from '@/utils/json-path';
 import type { z } from 'zod';
 
@@ -7,7 +7,7 @@ import type { z } from 'zod';
  * type (which is built from them).
  */
 export interface WorldLookup {
-    tables: Readonly<Record<string, { entries: readonly TableEntry[] }>>;
+    lists: Readonly<Record<string, { items: readonly ListItem[] }>>;
     paths: readonly { id: string }[];
     talents: readonly { id: string }[];
 }
@@ -29,11 +29,11 @@ export interface RefSite {
 export interface BlockRefs {
     /** Where the block writes its answer. */
     bind?: string;
-    /** Option sources: `tables.<id>`, `paths` or another block's bind. */
+    /** Option sources: `lists.<id>`, `paths` or another block's bind. */
     sources?: RefSite[];
-    /** References that must name a world table. */
-    tables?: RefSite[];
-    /** References that must name another block's bind (`filterBy`, crucible `target`…). */
+    /** References that must name a world list. */
+    lists?: RefSite[];
+    /** References that must name another block's bind (the crucible `target`…). */
     binds?: RefSite[];
 }
 

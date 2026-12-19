@@ -1,5 +1,5 @@
 /**
- * Ids for what the World Designer creates (steps, paths, talents, tables): a slug of the name typed at creation and
+ * Ids for what the World Designer creates (steps, paths, talents, lists): a slug of the name typed at creation and
  * a short random suffix, like `fighter-x7k2`. The id is fixed once made, so renaming never changes it.
  */
 

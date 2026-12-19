@@ -8,12 +8,12 @@
             @update="set('label', $event)"
         />
         <StringListInput
-            :label="t('Designer.Field.tables')"
-            name="tables"
-            :options="tables"
-            :add-label="t('Designer.Field.add-table')"
-            :value="fields.tables"
-            @update="set('tables', $event.length ? $event : undefined)"
+            :label="t('Designer.Field.lists')"
+            name="lists"
+            :options="lists"
+            :add-label="t('Designer.Field.add-list')"
+            :value="fields.lists"
+            @update="set('lists', $event.length ? $event : undefined)"
         />
         <RefInput
             :label="t('Designer.Field.target')"
@@ -41,10 +41,10 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
-// The designer form of a `crucible` block: roll or pick a word from one or more tables into another block's field.
+// The designer form of a `crucible` block: roll or pick a word from one or more lists into another block's field.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
-const { binds, tables } = useDraftRefs(props);
+const { binds, lists } = useDraftRefs(props);
 </script>

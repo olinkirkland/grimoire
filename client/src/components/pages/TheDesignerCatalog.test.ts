@@ -48,7 +48,7 @@ async function type(selector: string, value: string) {
 }
 
 /** New Data: opens the dialog, picks the kind, types the name and creates it. */
-async function newData(kind: 'path' | 'talent' | 'table', name: string) {
+async function newData(kind: 'path' | 'talent' | 'list', name: string) {
     await click('[data-action="new-data"]');
     await click(`[data-new-item-modal] [data-kind="${kind}"]`);
     await type('[data-new-item-modal] [data-field="new-name"]', name);
@@ -89,20 +89,19 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-data-item][data-kind="core"] .talent-icon')).not.toBeNull();
         await click('[data-filter="talent"]');
         expect(findAll('[data-data-item][data-kind="talent"]')).toHaveLength(testWorld.talents.length - cores);
-        await click('[data-filter="table"]');
-        expect(findAll('[data-data-item]')).toHaveLength(Object.keys(testWorld.tables).length);
-        expect(find('[data-data-item][data-kind="table"] .fa-table')).not.toBeNull();
+        await click('[data-filter="list"]');
+        expect(findAll('[data-data-item]')).toHaveLength(Object.keys(testWorld.lists).length);
+        expect(find('[data-data-item][data-kind="list"] .fa-list')).not.toBeNull();
         await click('[data-panel="steps"]');
         expect(find('[data-steps-panel]')).not.toBeNull();
     });
 
-    it('filters and searches the data, and tags the tables a crucible uses', async () => {
+    it('filters and searches the data, with no crucible tag on lists', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
-        await click('[data-filter="table"]');
-        expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'table')).toBe(true);
-        expect(find('[data-data-item="table-weapon-origins"] [data-crucible-tag]')).not.toBeNull();
-        expect(find('[data-data-item="table-weapon-styles"] [data-crucible-tag]')).toBeNull();
+        await click('[data-filter="list"]');
+        expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'list')).toBe(true);
+        expect(find('[data-crucible-tag]')).toBeNull();
         await click('[data-filter="core"]');
         await type('[data-field="data-search"]', 'mastery');
         expect(dataNames()).toEqual(['Weapon Mastery']);
@@ -143,13 +142,26 @@ describe('TheDesignerPage: Data', () => {
         expect(find(`[data-data-item="talent-${index}"] [data-talent-page-icon]`)).not.toBeNull();
     });
 
-    it('shows a picked table in the properties panel, with its name editable', async () => {
+    it('edits a picked list in the properties panel: labels, expanded text and payload, add and remove', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
-        await click('[data-filter="table"]');
-        await click('[data-data-item="table-weapon-origins"] [data-action="select-data"]');
-        expect(find('[data-table-properties] [data-table-read-only]')).not.toBeNull();
-        expect(find('[data-table-properties] [data-crucible-tag]')).not.toBeNull();
+        await click('[data-filter="list"]');
+        await click('[data-data-item="list-backgrounds"] [data-action="select-data"]');
+        const rows = () => findAll('[data-list-properties] [data-list-item]');
+        expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length);
+        expect(find('[data-list-properties] [data-drag-handle] .fa-grip-vertical')).not.toBeNull();
+        expect(find('[data-list-properties] pre, [data-crucible-tag]')).toBeNull();
+        await type('[data-list-item]:first-child [data-list-item-label]', 'Ash Walker');
+        const stored = () => (useDesignerStore().draft?.lists as Record<string, { items: unknown[] }>).backgrounds;
+        expect(stored().items[0]).toMatchObject({ label: 'Ash Walker' });
+        expect(find('[data-list-item-details]')).toBeNull();
+        await click('[data-list-item]:first-child [data-action="list-item-expand"]');
+        expect(find('[data-list-item]:first-child [data-list-item-details] [data-field="text"]')).not.toBeNull();
+        expect(find('[data-list-item]:first-child [data-list="payload"]')).not.toBeNull();
+        await click('[data-list-properties] [data-action="list-item-add"]');
+        expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length + 1);
+        await click('[data-list-item]:last-child [data-action="list-item-remove"]');
+        expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length);
     });
 
     it('adds a path with a core talent and talents, and removes it after a confirm', async () => {
@@ -212,16 +224,16 @@ describe('TheDesignerPage: Data', () => {
         expect(dataNames()).toEqual([...dataNames()].sort((a, b) => a!.localeCompare(b!)));
     });
 
-    it('adds a table from New Data', async () => {
+    it('adds a list from New Data', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
-        await newData('table', 'Loot');
-        const ids = Object.keys(useDesignerStore().draft?.tables as object);
+        await newData('list', 'Loot');
+        const ids = Object.keys(useDesignerStore().draft?.lists as object);
         const id = ids[ids.length - 1];
-        expect(find(`[data-data-item="table-${id}"]`)?.classList.contains('rail-item--current')).toBe(true);
-        await type('[data-table-properties] [data-field="name"]', 'Spoils');
+        expect(find(`[data-data-item="list-${id}"]`)?.classList.contains('rail-item--current')).toBe(true);
+        await type('[data-list-properties] [data-field="name"]', 'Spoils');
         expect(dataNames()).toContain('Spoils');
-        expect(find(`[data-data-item="table-${id}"]`)).not.toBeNull();
+        expect(find(`[data-data-item="list-${id}"]`)).not.toBeNull();
     });
 
     it('starts a page for a talent and adds a block to it', async () => {

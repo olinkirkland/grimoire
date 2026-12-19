@@ -55,7 +55,7 @@ export function catalogIssues(document: WorldDocument): CatalogIssues {
         schemaVersion: 1,
         id: 'draft',
         name: 'Draft',
-        tables: {},
+        lists: {},
         steps: [],
         paths: paths.map((item) => item.value),
         talents: talents.map((item) => item.value)

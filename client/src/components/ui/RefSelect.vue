@@ -31,8 +31,8 @@ import { textValue } from '@/utils/block-fields';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// A reference to another part of the world (a table, a bind, a source): a select of what the draft offers, and
-// "Other…" for a free-text value, so an unfinished world (a table not written yet) can still be edited. A stored
+// A reference to another part of the world (a list, a bind, a source): a select of what the draft offers, and
+// "Other…" for a free-text value, so an unfinished world (a list not written yet) can still be edited. A stored
 // value the draft doesn't offer opens the free-text input. Emptied, an optional reference emits `undefined`.
 const props = defineProps<{
     value: unknown;

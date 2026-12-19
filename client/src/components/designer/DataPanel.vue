@@ -52,14 +52,11 @@
                         />
                         <i
                             v-else
-                            :class="item.kind === 'path' ? 'fas fa-route' : 'fas fa-table'"
+                            :class="item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
                             :title="t(`Designer.Data.kind.${item.kind}`)"
                         ></i>
                     </template>
-                    <template v-if="item.kind === 'table' && item.crucible" #end>
-                        <Badge data-crucible-tag>{{ t('Designer.Data.crucible') }}</Badge>
-                    </template>
-                    <template v-else-if="(item.kind === 'core' || item.kind === 'talent') && item.page" #end>
+                    <template v-if="(item.kind === 'core' || item.kind === 'talent') && item.page" #end>
                         <i class="fas fa-file-alt" :title="t('Designer.Data.has-page')" data-talent-page-icon></i>
                     </template>
                 </RailListItem>
@@ -83,7 +80,6 @@
 </template>
 
 <script setup lang="ts">
-import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
@@ -103,15 +99,15 @@ import { useI18n } from 'vue-i18n';
 import NewItemModal from './NewItemModal.vue';
 import RailListItem from './RailListItem.vue';
 
-// Data mode of the left panel: the category chips (paths, core talents, talents, tables; one at a time) and a
-// search box above a scrolling list of that category sorted by name (a table a crucible rolls on is tagged, a talent with a page shows a page icon). An empty
-// category shows an add button where the list would be. New Data (a dialog: pick path, talent or table, type a name)
+// Data mode of the left panel: the category chips (paths, core talents, talents, lists; one at a time) and a
+// search box above a scrolling list of that category sorted by name (a talent with a page shows a page icon). An empty
+// category shows an add button where the list would be. New Data (a dialog: pick path, talent or list, type a name)
 // is pinned at the bottom. Something in the list is always selected; its form fills the
 // wide properties panel.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const NEW_KINDS: DataKind[] = ['path', 'talent', 'table'];
+const NEW_KINDS: DataKind[] = ['path', 'talent', 'list'];
 const query = ref('');
 const showNew = ref(false);
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
@@ -122,7 +118,7 @@ const initialKind = computed((): DataKind => (designer.dataFilter === 'core' ? '
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
-    else if (item.kind === 'table') designer.selectTable(item.id);
+    else if (item.kind === 'list') designer.selectList(item.id);
     else designer.selectTalent(item.index);
 }
 

@@ -2,29 +2,29 @@
     <div class="crucible-view flex flex-col gap-4 w-full">
         <div class="flex flex-wrap gap-4 justify-center">
             <CrucibleCard
-                v-for="(table, index) in tables"
+                v-for="(list, index) in lists"
                 :key="index"
-                :title="table.title"
-                :items="table.ids"
-                :label-function="(id: string) => table.labels.get(id) ?? id"
+                :title="list.title"
+                :items="list.ids"
+                :label-function="(id: string) => list.labels.get(id) ?? id"
                 :model-value="rolled[index] ?? ''"
                 @update:model-value="(id: string) => setWord(index, id)"
                 @choose="choosing = choosing === index ? null : index"
                 @copy="copyWord"
             />
         </div>
-        <TableCard
-            v-if="choosingTable"
-            :title="choosingTable.title"
-            :items="choosingTable.ids"
-            :many="choosingTable.ids.length > 12"
+        <ListCard
+            v-if="choosingList"
+            :title="choosingList.title"
+            :items="choosingList.ids"
+            :many="choosingList.ids.length > 12"
         >
             <template #item="{ item }">
                 <button type="button" class="crucible-view__pick w-full text-left" @click="pickWord(String(item))">
-                    {{ choosingTable.labels.get(String(item)) ?? item }}
+                    {{ choosingList.labels.get(String(item)) ?? item }}
                 </button>
             </template>
-        </TableCard>
+        </ListCard>
         <div v-if="words.length" class="flex flex-wrap items-center justify-center gap-3">
             <Button
                 v-for="(word, index) in words"
@@ -50,10 +50,10 @@ import type { CrucibleBlock } from '@/blocks/crucible';
 import { textListLimit } from '@/blocks/text-list';
 import Button from '@/components/ui/Button.vue';
 import CrucibleCard from '@/components/ui/CrucibleCard.vue';
-import TableCard from '@/components/ui/TableCard.vue';
-import { TABLE_PREFIX } from '@/schema/primitives';
+import ListCard from '@/components/ui/ListCard.vue';
+import { LIST_PREFIX } from '@/schema/primitives';
 import { indexBinds } from '@/schema/world-index';
-import { tableLabels } from '@/utils/block-options';
+import { listLabels } from '@/utils/block-options';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields, useStringListField } from './use-field';
@@ -63,25 +63,25 @@ const { t } = useI18n();
 const { world, write } = useCharacterFields();
 const targetValues = useStringListField(() => props.block.target);
 
-/** The rolled or chosen word id of each table, and whether it goes into the phrase. */
+/** The rolled or chosen word id of each list, and whether it goes into the phrase. */
 const rolled = ref<string[]>([]);
 const off = ref(new Set<number>());
 const choosing = ref<number | null>(null);
 
-const tables = computed(() => {
+const lists = computed(() => {
     const current = world.value;
     if (!current) return [];
-    return props.block.tables.map((tableRef) => ({
-        ref: tableRef,
-        title: current.tables[tableRef.slice(TABLE_PREFIX.length)]?.label ?? props.block.label ?? '',
-        ...tableLabels(current, tableRef)
+    return props.block.lists.map((listRef) => ({
+        ref: listRef,
+        title: current.lists[listRef.slice(LIST_PREFIX.length)]?.label ?? props.block.label ?? '',
+        ...listLabels(current, listRef)
     }));
 });
-const choosingTable = computed(() => (choosing.value === null ? null : tables.value[choosing.value]));
+const choosingList = computed(() => (choosing.value === null ? null : lists.value[choosing.value]));
 
 const words = computed(() =>
     rolled.value
-        .map((id, index) => ({ index, id, label: tables.value[index]?.labels.get(id) ?? id }))
+        .map((id, index) => ({ index, id, label: lists.value[index]?.labels.get(id) ?? id }))
         .filter((word) => word.id)
         .map((word) => ({ ...word, on: !off.value.has(word.index) }))
 );

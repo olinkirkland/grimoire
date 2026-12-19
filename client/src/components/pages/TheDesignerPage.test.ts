@@ -14,7 +14,7 @@ const HALF = {
     schemaVersion: 1,
     id: 'half',
     name: 'Half',
-    tables: {},
+    lists: {},
     paths: [],
     talents: [],
     steps: [{ id: 'one', label: 'One', blocks: [{ type: 'text', body: 'Hello there' }, { type: 'text' }] }]

@@ -15,8 +15,9 @@ function mount(predicate: (block: ChoiceBlock) => boolean) {
     document.body.appendChild(root);
     const pinia = createPinia();
     setActivePinia(pinia);
-    const block = useWorldStore()
-        .world?.steps.flatMap((step) => step.blocks)
+    const world = useWorldStore().world;
+    const block = [...(world?.steps ?? []), ...(world?.talents ?? [])]
+        .flatMap((owner) => owner.blocks ?? [])
         .find((candidate): candidate is ChoiceBlock => candidate.type === 'choice' && predicate(candidate));
     if (!block) throw new Error('fixture changed');
     app = createApp({ render: () => h(ChoiceView, { block }) });
@@ -74,5 +75,24 @@ describe('ChoiceView', () => {
         cards()[0].click();
         await nextTick();
         expect(cards().some((card) => card.classList.contains('dimmed'))).toBe(false);
+    });
+
+    it('offers Backgrounds from their list with text, and a pick writes the payload wises', async () => {
+        mount((candidate) => candidate.source === 'lists.backgrounds');
+        const cards = () => [...root.querySelectorAll<HTMLElement>('.toggle-card')];
+        expect(cards().length).toBe(useWorldStore().world?.lists.backgrounds?.items.length);
+        cards()[0].click();
+        await nextTick();
+        const wises = useCharacterStore().character.fields['background.wises'];
+        expect(Array.isArray(wises) && wises.length).toBe(3);
+    });
+
+    it('offers Magic schools from their list with their text', () => {
+        mount((candidate) => candidate.source === 'lists.magic-schools');
+        const schools = useWorldStore().world?.lists['magic-schools']?.items ?? [];
+        expect(root.querySelectorAll('.toggle-card').length).toBe(schools.length);
+        const first = schools[0];
+        if (typeof first === 'string' || !first?.text) throw new Error('fixture changed');
+        expect(root.textContent).toContain(first.label);
     });
 });

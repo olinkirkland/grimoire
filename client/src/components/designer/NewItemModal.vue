@@ -35,7 +35,7 @@ import { nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // "New" dialog: type a name and (with more than one `kinds`) pick what to make. Used for New Data (path, talent,
-// table) and for a new step (no kind choice). Create emits the kind and the trimmed name; the parent adds it.
+// list) and for a new step (no kind choice). Create emits the kind and the trimmed name; the parent adds it.
 const props = defineProps<{ open: boolean; title: string; kinds: DataKind[]; initialKind?: DataKind }>();
 const emit = defineEmits<{ close: []; create: [kind: DataKind, name: string] }>();
 const { t } = useI18n();
