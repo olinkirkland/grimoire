@@ -1,10 +1,12 @@
 <template>
     <div
-        class="canvas-block relative p-3"
+        class="canvas-block drag-host relative p-3"
         :class="{ 'canvas-block--selected': selected, 'canvas-block--broken': !item.block }"
         :data-canvas-block="item.index"
         @click="emit('select')"
     >
+        <!-- Outside the block, in the left gutter, centred; the only place a block is grabbed. -->
+        <DragHandle class="canvas-block__handle" :label="t('Designer.Rail.drag')" />
         <!-- The player view, shown but not usable: a click anywhere on it selects the block. -->
         <div class="canvas-block__view" inert>
             <component :is="playerViews[item.block.type]" v-if="item.block" :block="item.block" />
@@ -19,6 +21,7 @@
 <script setup lang="ts">
 import { playerViews } from '@/components/blocks/player';
 import type { CanvasBlock } from '@/utils/designer-canvas';
+import DragHandle from '@/components/ui/DragHandle.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -41,6 +44,17 @@ const typeLabel = computed(() => props.item.type ?? t('Designer.unknown-type'));
         border-style: solid;
         border-color: var(--primary);
     }
+}
+
+.canvas-block__handle {
+    position: absolute;
+    top: 50%;
+    left: -2.4rem;
+    width: 2rem;
+    transform: translateY(-50%);
+    padding: 0.8rem 0;
+    color: var(--surface-dark);
+    touch-action: none;
 }
 
 .canvas-block--selected,

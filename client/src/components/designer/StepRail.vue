@@ -55,7 +55,7 @@ import StepRailItem from './StepRailItem.vue';
 import TalentPageRailItem from './TalentPageRailItem.vue';
 import { useSortableList } from './use-sortable';
 
-// Steps mode of the left panel: the draft's steps, each dragged to a new place by its ⋮ grip, then Add step
+// Steps mode of the left panel: the draft's steps, each dragged to a new place by its grip, then Add step
 // pinned at the bottom (the panel's call to action; it asks for the new step's name). With no steps, the add button takes the list's place. Talent pages are listed under the first step holding a talent
 // picker (where players meet them), or at the top when no step holds one; they follow their talent, so they
 // don't drag.

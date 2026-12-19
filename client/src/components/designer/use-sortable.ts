@@ -53,6 +53,42 @@ export function originCopy(item: HTMLElement, rowAttribute: string): HTMLElement
     return copy;
 }
 
+/** What the tile looked like when picked up: its box and the look the ghost copies. */
+export interface TileLook {
+    width: number;
+    height: number;
+    backgroundColor: string;
+    border: string;
+    borderRadius: string;
+}
+
+/** Reads a tile's bounding box and look (before dragging changes its classes). */
+export function readTileLook(item: HTMLElement): TileLook {
+    const { width, height } = item.getBoundingClientRect();
+    const style = getComputedStyle(item);
+    return {
+        width,
+        height,
+        backgroundColor: style.backgroundColor,
+        border: style.border,
+        borderRadius: style.borderRadius
+    };
+}
+
+/** Locks the dragged ghost to the tile's box and keeps its background (page color when the tile has none) and border. */
+export function matchGhostLook(ghost: HTMLElement, look: TileLook) {
+    const transparent = !look.backgroundColor || look.backgroundColor === 'rgba(0, 0, 0, 0)';
+    ghost.classList.remove(SORTABLE_CLASSES.ghostClass);
+    ghost.style.boxSizing = 'border-box';
+    ghost.style.width = `${look.width}px`;
+    ghost.style.height = `${look.height}px`;
+    ghost.style.minHeight = `${look.height}px`;
+    ghost.style.margin = '0';
+    ghost.style.backgroundColor = transparent ? 'var(--background)' : look.backgroundColor;
+    ghost.style.border = look.border;
+    ghost.style.borderRadius = look.borderRadius;
+}
+
 /**
  * Lets the rows of `list` be reordered by dragging (SortableJS): a translucent copy stays where the row was, a
  * dashed drop line shows where it will land, and the other rows slide aside (no slide for reduced motion).
@@ -60,6 +96,7 @@ export function originCopy(item: HTMLElement, rowAttribute: string): HTMLElement
 export function useSortableList(list: Ref<HTMLElement | null>, options: SortableListOptions) {
     let sortable: Sortable | null = null;
     let origin: HTMLElement | null = null;
+    let look: TileLook | null = null;
 
     function destroy() {
         origin?.remove();
@@ -83,7 +120,11 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                 // A press that barely moves stays a click (selecting a block), not a drag.
                 fallbackTolerance: 5,
                 fallbackOnBody: true,
+                onChoose(event) {
+                    look = readTileLook(event.item);
+                },
                 onStart(event) {
+                    if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
                     origin = originCopy(event.item, options.rowAttribute);
                     event.item.after(origin);
                 },

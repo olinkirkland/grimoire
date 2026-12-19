@@ -1,13 +1,7 @@
 <template>
-    <li class="list-item-row flex flex-col gap-2 p-2" data-list-item>
+    <li class="list-item-row drag-host flex flex-col gap-2 p-2" data-list-item>
         <div class="flex items-center gap-1.5">
-            <span
-                class="list-item-row__handle flex items-center justify-center px-2 py-2"
-                :title="t('Designer.ListItem.drag')"
-                data-drag-handle
-            >
-                <i class="fas fa-grip-vertical" aria-hidden="true"></i>
-            </span>
+            <DragHandle class="list-item-row__handle px-2 py-2" :label="t('Designer.ListItem.drag')" />
             <input
                 class="list-item-row__label grow px-2.5 py-2"
                 :value="label"
@@ -58,6 +52,7 @@
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { useI18n } from 'vue-i18n';
 import Button from './Button.vue';
+import DragHandle from './DragHandle.vue';
 import PayloadEditor from './PayloadEditor.vue';
 import TextInput from './TextInput.vue';
 
@@ -93,7 +88,6 @@ const { t } = useI18n();
 
 .list-item-row__handle {
     color: var(--surface-dark);
-    cursor: grab;
     touch-action: none;
 }
 
