@@ -18,6 +18,13 @@
                 @dismiss="worldStore.dismissNotice()"
             />
         </div>
+        <div v-if="settingsStore.notice" class="w-full max-w-xl" data-settings-home-notice>
+            <Notice
+                :message="t(`AppSettings.Notice.${settingsStore.notice}`)"
+                :dismiss-label="t('Notice.dismiss')"
+                @dismiss="settingsStore.dismissNotice()"
+            />
+        </div>
         <div v-if="importError" class="w-full max-w-xl" data-import-error>
             <Notice :message="importError" :dismiss-label="t('Notice.dismiss')" @dismiss="importError = null" />
         </div>
@@ -34,6 +41,10 @@
                 <i class="fas fa-folder-open"></i>
                 <span>{{ t('HomeDeck.load') }}</span>
             </Button>
+            <Button data-action="open-settings" @click="settingsOpen = true">
+                <i class="fas fa-cog"></i>
+                <span>{{ t('AppSettings.open') }}</span>
+            </Button>
         </div>
         <input
             ref="fileInput"
@@ -44,11 +55,13 @@
             @change="onImportFile"
         />
         <WorldPanel class="mt-auto" />
+        <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
         <SwitchWorldModal :pending="opener.pending.value" @confirm="opener.confirm" @cancel="opener.cancel" />
     </main>
 </template>
 
 <script setup lang="ts">
+import SettingsModal from '@/components/modals/SettingsModal.vue';
 import SwitchWorldModal from '@/components/modals/SwitchWorldModal.vue';
 import Button from '@/components/ui/Button.vue';
 import CardDeck from '@/components/ui/CardDeck.vue';
@@ -56,6 +69,7 @@ import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
+import { useSettingsStore } from '@/store/settings-store';
 import { useWorldStore } from '@/store/world-store';
 import { characterSummary } from '@/utils/character-summary';
 import { readCharacterText } from '@/utils/character-io';
@@ -69,6 +83,8 @@ const { t } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
 const worldStore = useWorldStore();
+const settingsStore = useSettingsStore();
+const settingsOpen = ref(false);
 
 const opener = useOpenCharacter();
 

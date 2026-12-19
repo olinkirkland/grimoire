@@ -12,12 +12,20 @@
 
 <script setup lang="ts">
 import JsonInspector from '@/components/JsonInspector.vue';
+import { useSettingsStore } from '@/store/settings-store';
+import { applyTheme } from '@/utils/theme';
+import { watchEffect } from 'vue';
+
+// The theme the settings and the active world pick, shown app-wide.
+const settings = useSettingsStore();
+watchEffect(() => applyTheme(settings.activeTheme));
 </script>
 
 <style lang="scss">
 @use '@/assets/scss/reset.scss';
 @use '@/assets/scss/fonts.scss';
 @use '@/assets/scss/variables.scss';
+@use '@/assets/scss/themes.scss';
 @use '@/assets/scss/styles.scss';
 @use '@/assets/scss/sortable.scss';
 

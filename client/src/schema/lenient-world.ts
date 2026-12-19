@@ -2,6 +2,7 @@ import { frameConfig } from '@/blocks/frame';
 import { leafBlockSchema, type LeafBlock } from '@/blocks/leaf-blocks';
 import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
+import { isThemeId } from '@/utils/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
 import { gameTextSchema, idSchema } from './primitives';
 import type { List, ListItem } from './list';
@@ -95,6 +96,7 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
         name: name.success ? name.data : fallback.name,
         ...(typeof doc.version === 'string' ? { version: doc.version } : {}),
         ...(description.success ? { description: description.data } : {}),
+        ...(isThemeId(doc.theme) ? { theme: doc.theme } : {}),
         lists,
         paths: uniqueById(valid<Path>(doc.paths, pathSchema)),
         talents: uniqueById(list(doc.talents).flatMap((item) => readTalent(item) ?? [])),

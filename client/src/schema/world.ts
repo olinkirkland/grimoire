@@ -1,5 +1,6 @@
 import { blockSchema } from '@/blocks/registry';
 import { trackerConfig } from '@/blocks/tracker';
+import { THEME_IDS } from '@/utils/theme';
 import { z } from 'zod';
 import { gameTextSchema, idSchema } from './primitives';
 import { listSchema } from './list';
@@ -62,6 +63,8 @@ export const worldSchema = z.strictObject({
     name: gameTextSchema,
     version: z.string().optional(),
     description: gameTextSchema.optional(),
+    /** The theme the app shows while this world is active. None means Grimwild Light. */
+    theme: z.enum(THEME_IDS).optional(),
     lists: z.record(idSchema, listSchema),
     paths: z.array(pathSchema),
     talents: z.array(talentSchema),

@@ -1,13 +1,18 @@
+// Grimwild Light, the default theme. The other themes (themes.scss) override these tokens under `data-theme`;
+// this one is also named, so a Theme Card can show it inside another theme.
+
 // Typography (faces are declared in fonts.scss)
 
-:root {
+:root,
+[data-theme='grimwild-light'] {
     --logo: 'Grenze Gotisch', serif; // The logo only
     --title: 'Piazzolla', serif; // h2 titles
     --body: 'Arvo', serif;
 }
 
 // Colors & Shadows
-:root {
+:root,
+[data-theme='grimwild-light'] {
     // Core
     // Olive is the only accent: it marks what is chosen, active or primary
     --primary-light: #dde0d2; // Fill of a selected card
@@ -27,6 +32,7 @@
     --secondary: #7d643f; // Bronze, for bronze-marked accents
     --secondary-dark: #5e4b2e; // The h2 title colour
     --ink: #3a3228; // Espresso: the logo colour and the popover panel
+    --on-primary: #ffffff; // Text on a primary or secondary fill
 
     // Additional
     --danger: #7a2727; // Only buttons that delete or discard
