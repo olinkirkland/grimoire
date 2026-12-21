@@ -32,11 +32,12 @@ Read only files needed for planning and review. Never write implementation code 
 1. Inspect `git diff main...<branch> --stat` and review changed files against the brief and Guardrails.
 2. Verify typecheck/lint/tests/build pass and zero CRLF (`\r`) or NUL bytes exist.
 3. **Visual checks:** The Repo Hub **never opens a browser** (no Browser pane, no preview_start, no screenshots). When a change is visible in the app, ask the user the Manual Verification Questions (step 4) instead, for a **1280x720** desktop window only. Skip narrow/mobile checks—the user tests those separately.
-4. Report per bundle: **Branch/PR**, **Changes**, and **Manual Verification Questions** (when required by `AGENTS.md` for layout/flow changes; wait for user answers before step 5).
-5. **Merge only through the pull request, and only with explicit user approval:**
+4. Report per bundle: **Branch/PR** and **Changes**.
+5. **Merge first, then ask (standing user approval, 2026-12-21):** once steps 1–2 pass, merge without asking. Merge only through the pull request:
     - Run `gh pr merge <n> --merge`, then `git pull --ff-only origin main`. Never merge worker branches locally.
     - Delete the branch on GitHub (`git push origin --delete <branch>`) and locally (`git branch -d <branch>`, after the worker's worktree is archived or detached).
     - Mark completed tasks `- [x] #ID <task>` in `TASKS.md`, commit on `main`, and push.
+    - Verify `main`, **then** ask the **Manual Verification Questions** (when required by `AGENTS.md` for layout/flow changes), naming `main` as the branch to test. Fixes from the answers go to a follow-up worker/PR (message the same worker if it is still open).
 6. **Archiving workers:** Auto-archive (on) archives a worker session and its worktree when its PR merges. If a PR wasn't bound to its worker session, archive the worker manually after the merge. Never archive while a worker is waiting on the user or still running.
 
 ## 4. Archiving `TASKS.md`

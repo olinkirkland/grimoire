@@ -40,7 +40,7 @@ Run from root or `client/`:
 - **Manual Feedback (Required for UI/flow changes):** Workers must never run browsers or screenshot tools. When a task introduces or alters visual layouts, responsiveness, or interactive user flows (skip for copy-only or non-visual refactors):
     1. Tell the user the exact command (`npm run dev`) and URL/steps to open the feature in their browser.
     2. Present a short numbered list of **multiple-choice questions** (A/B/C/D, always including an "Other / Describe issue" option) checking layout, spacing, responsiveness, and interactive states.
-    3. Wait for the user's responses before merging the PR.
+    3. The Repo Hub merges the PR first (standing user approval, once review and verification pass), then asks the questions; fixes from the answers go in a follow-up PR.
 
 # Guardrails
 
