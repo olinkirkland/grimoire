@@ -9,6 +9,7 @@ import {
     matchGhostLook,
     ORIGIN_CLASS,
     originCopy,
+    followAwaySpot,
     rowsBefore
 } from './use-sortable';
 
@@ -165,7 +166,43 @@ describe('drop spot', () => {
             /prefers-reduced-motion: reduce\) \{\s*animation: none !important;\s*opacity: 0\.25 !important;/
         );
         expect(frame).not.toContain('dashed var(--primary)');
-        for (const file of ['CanvasBlockFrame.vue', 'DesignerCanvas.vue', 'BlockPalette.vue'])
+        for (const file of ['CanvasBlockFrame.vue', 'DesignerCanvas.vue'])
             expect(readFileSync(`src/components/designer/${file}`, 'utf8'), file).toContain('dropSpot: true');
+    });
+});
+
+describe('away drop spot (palette tiles)', () => {
+    const flush = () => new Promise((resolve) => setTimeout(resolve));
+
+    it('hides the tile in its own list and draws the drop spot only in another, back and forth', async () => {
+        const palette = list('text', 'frame');
+        const canvas = document.createElement('div');
+        const tile = palette.children[0] as HTMLElement;
+        const stop = followAwaySpot(tile, palette);
+        // Still in the palette: hidden (its translucent copy stands in), no drop spot.
+        expect(tile.style.getPropertyValue('display')).toBe('none');
+        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
+        // Over the canvas: the drop spot.
+        canvas.appendChild(tile);
+        await flush();
+        expect(tile.style.getPropertyValue('display')).toBe('');
+        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(true);
+        // Back in the palette (SortableJS reverts it there without an event): hidden again.
+        palette.insertBefore(tile, palette.firstChild);
+        await flush();
+        expect(tile.style.getPropertyValue('display')).toBe('none');
+        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
+        stop();
+        expect(tile.getAttribute('style') ?? '').toBe('');
+        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
+    });
+
+    it('stops following once the drag ends', async () => {
+        const palette = list('text');
+        const tile = palette.children[0] as HTMLElement;
+        followAwaySpot(tile, palette)();
+        document.createElement('div').appendChild(tile);
+        await flush();
+        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
     });
 });

@@ -25,8 +25,12 @@ export interface SortableListOptions {
      * dropped among canvas blocks); a transfer's target place counts those.
      */
     targetRow?: string;
-    /** Draws the dragged row as the drop spot, whatever its own outline (see `markDropSpot`). */
-    dropSpot?: boolean;
+    /**
+     * Draws the dragged row as the drop spot, whatever its own outline (see `markDropSpot`). With `'away'`, only
+     * while it is in another list: in its own it is hidden, so the list shows just its translucent copy (palette
+     * tiles, which are only dropped elsewhere).
+     */
+    dropSpot?: boolean | 'away';
 }
 
 /** A row moved from one list to another: the lists, and its place among the rows that move in each. */
@@ -114,6 +118,35 @@ export function clearDropSpot(item: HTMLElement) {
     for (const property of Object.keys(DROP_SPOT_STYLE)) item.style.removeProperty(property);
 }
 
+/**
+ * Keeps a row dragged out of `home` drawn right: hidden while it is still in `home` (its translucent copy stands in
+ * for it there), the drop spot once it is in another list.
+ */
+export function syncAwaySpot(item: HTMLElement, home: HTMLElement) {
+    if (item.parentElement === home) {
+        clearDropSpot(item);
+        item.style.setProperty('display', 'none', 'important');
+    } else {
+        item.style.removeProperty('display');
+        markDropSpot(item);
+    }
+}
+
+/**
+ * Follows a row dragged out of `home` (see `syncAwaySpot`) until the returned stop is called. SortableJS sends no
+ * event when a row goes back to a list it can't reorder, so the list's children are watched instead.
+ */
+export function followAwaySpot(item: HTMLElement, home: HTMLElement): () => void {
+    syncAwaySpot(item, home);
+    const observer = new MutationObserver(() => syncAwaySpot(item, home));
+    observer.observe(home, { childList: true });
+    return () => {
+        observer.disconnect();
+        item.style.removeProperty('display');
+        clearDropSpot(item);
+    };
+}
+
 /** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
 export function originCopy(item: HTMLElement, rowAttribute: string): HTMLElement {
     const copy = item.cloneNode(true) as HTMLElement;
@@ -179,10 +212,13 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
     let sortable: Sortable | null = null;
     let origin: HTMLElement | null = null;
     let look: TileLook | null = null;
+    let stopFollowing: (() => void) | null = null;
 
     function destroy() {
         origin?.remove();
         origin = null;
+        stopFollowing?.();
+        stopFollowing = null;
         sortable?.destroy();
         sortable = null;
     }
@@ -211,11 +247,14 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
                     origin = originCopy(event.item, options.rowAttribute);
                     event.item.after(origin);
-                    if (options.dropSpot) markDropSpot(event.item);
+                    if (options.dropSpot === 'away') stopFollowing = followAwaySpot(event.item, event.from);
+                    else if (options.dropSpot) markDropSpot(event.item);
                 },
                 onEnd(event) {
                     origin?.remove();
                     origin = null;
+                    stopFollowing?.();
+                    stopFollowing = null;
                     if (options.dropSpot) clearDropSpot(event.item);
                     finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
                 }

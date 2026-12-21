@@ -24,16 +24,14 @@ function mountPalette() {
 }
 
 describe('BlockPalette', () => {
-    it('shows a skeleton preview and a drag hint for every block type, with no heading or plus icon', () => {
+    it('shows a skeleton preview for every block type, with no heading, plus icon or hover overlay', () => {
         const { root, unmount } = mountPalette();
         for (const { type } of blockTypes) {
             const tile = root.querySelector(`[data-add-block="${type}"]`);
             expect(tile, type).not.toBeNull();
             expect(tile?.querySelector(`[data-skeleton="${type}"]`), type).not.toBeNull();
-            const hint = tile?.querySelector('[data-palette-hint]');
-            // A hand icon only: no text label.
-            expect(hint?.querySelector('.fa-hand-pointer'), type).not.toBeNull();
-            expect(hint?.textContent?.trim(), type).toBe('');
+            expect(tile?.querySelector('.fa-hand-pointer'), type).toBeNull();
+            expect(tile?.getAttribute('class'), type).toBe('block-palette__tile');
         }
         expect(root.querySelector('h3')).toBeNull();
         expect(root.querySelector('.fa-plus')).toBeNull();
@@ -58,6 +56,9 @@ describe('BlockPalette', () => {
         expect(source).toContain("targetRow: '[data-canvas-block]'");
         expect(source).toContain('designer.dropBlock(');
         expect(source).not.toContain('@click');
-        expect(source).toMatch(/\.block-palette__tile:hover \.block-palette__overlay \{\s*opacity: 0\.5;/);
+        expect(source).not.toContain('overlay');
+        expect(source).toMatch(/\.block-palette__tile \{\s*cursor: grab;/);
+        // The drop spot shows only once a tile is over the canvas, never in the palette.
+        expect(source).toContain("dropSpot: 'away'");
     });
 });

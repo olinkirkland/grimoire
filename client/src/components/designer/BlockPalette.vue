@@ -1,7 +1,7 @@
 <template>
     <section :aria-label="t('Designer.Palette.title')" data-block-palette>
         <ul ref="tileList" class="flex flex-col gap-2">
-            <li v-for="type in types" :key="type" class="block-palette__tile relative" :data-add-block="type">
+            <li v-for="type in types" :key="type" class="block-palette__tile" :data-add-block="type">
                 <ListButton :aria-label="t('Designer.Palette.tile', { name: t(`Designer.Blocks.${type}.name`) })">
                     <BlockSkeleton :type="type" />
                     <span class="flex flex-col gap-1">
@@ -9,13 +9,6 @@
                         <span class="block-palette__description">{{ t(`Designer.Blocks.${type}.description`) }}</span>
                     </span>
                 </ListButton>
-                <span
-                    class="block-palette__overlay absolute inset-0 flex items-center justify-center"
-                    aria-hidden="true"
-                    data-palette-hint
-                >
-                    <i class="fas fa-hand-pointer"></i>
-                </span>
             </li>
         </ul>
     </section>
@@ -45,7 +38,7 @@ useSortableList(tileList, {
     group: { name: CANVAS_GROUP, accepts: () => false },
     sort: false,
     targetRow: '[data-canvas-block]',
-    dropSpot: true,
+    dropSpot: 'away',
     onReorder: () => {},
     onTransfer: (_fromList, from, toList, to) => {
         const type = types[from];
@@ -62,33 +55,5 @@ useSortableList(tileList, {
 .block-palette__description {
     font-size: 1.2rem;
     color: var(--surface-dark);
-}
-
-// A hand over the tile while it is hovered, hinting it is dragged; never on the copies a drag makes.
-.block-palette__overlay {
-    border-radius: var(--radius);
-    background-color: var(--primary);
-    color: var(--background);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.12s;
-
-    i {
-        color: inherit;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
-}
-
-.block-palette__tile:hover .block-palette__overlay {
-    opacity: 0.5;
-}
-
-.sortable-chosen .block-palette__overlay,
-.sortable-fallback .block-palette__overlay,
-.sortable-origin .block-palette__overlay {
-    opacity: 0;
 }
 </style>
