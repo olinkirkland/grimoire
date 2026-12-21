@@ -90,12 +90,14 @@ useSortableList(innerList, {
 
 <style lang="scss">
 // A row drawn as the drop spot (`markDropSpot` in use-sortable.ts sets its size, colour and no border inline): a
-// narrow tile that pulses calmly, steady for reduced motion. Nothing inside or around it takes room or paints.
+// tile that pulses calmly between 10% and 25% opacity, steady at 25% for reduced motion. Nothing inside or around
+// it takes room or paints.
 [data-drop-spot] {
     animation: drop-spot-pulse 1.2s ease-in-out infinite alternate !important;
 
     @media (prefers-reduced-motion: reduce) {
         animation: none !important;
+        opacity: 0.25 !important;
     }
 
     > * {
@@ -110,11 +112,11 @@ useSortableList(innerList, {
 
 @keyframes drop-spot-pulse {
     from {
-        opacity: 0.25;
+        opacity: 0.1;
     }
 
     to {
-        opacity: 1;
+        opacity: 0.25;
     }
 }
 </style>

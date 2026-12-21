@@ -139,12 +139,12 @@ describe('palette drop', () => {
 });
 
 describe('drop spot', () => {
-    it('draws the dragged row as a narrow solid tile with no border, overriding its own outline, and gives its look back', () => {
+    it('draws the dragged row as a solid tile with no border, overriding its own outline, and gives its look back', () => {
         const row = document.createElement('div');
         row.innerHTML = '<span class="drag-handle"></span><div class="panel"></div>';
         markDropSpot(row);
         expect(row.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(true);
-        expect(row.style.getPropertyValue('height')).toBe('0.5rem');
+        expect(row.style.getPropertyValue('height')).toBe('2rem');
         expect(row.style.getPropertyPriority('height')).toBe('important');
         expect(row.style.getPropertyValue('padding-top')).toBe('0px');
         // No dashed edges, outline or picture: only the tile's colour.
@@ -160,8 +160,10 @@ describe('drop spot', () => {
     it('hides everything inside the drop spot and pulses it, on every canvas list and the palette', () => {
         const frame = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
         expect(frame).toMatch(/> \* \{\s*display: none !important;/);
-        expect(frame).toMatch(/opacity: 0\.25;[\s\S]*opacity: 1;/);
-        expect(frame).toMatch(/prefers-reduced-motion: reduce\) \{\s*animation: none !important;/);
+        expect(frame).toMatch(/opacity: 0\.1;[\s\S]*opacity: 0\.25;/);
+        expect(frame).toMatch(
+            /prefers-reduced-motion: reduce\) \{\s*animation: none !important;\s*opacity: 0\.25 !important;/
+        );
         expect(frame).not.toContain('dashed var(--primary)');
         for (const file of ['CanvasBlockFrame.vue', 'DesignerCanvas.vue', 'BlockPalette.vue'])
             expect(readFileSync(`src/components/designer/${file}`, 'utf8'), file).toContain('dropSpot: true');
