@@ -2,7 +2,7 @@
     <div class="ref-select flex flex-col gap-1.5">
         <select
             :id="id"
-            class="ref-select__input px-2 py-2"
+            class="ref-select__select px-2 py-2"
             :value="typing ? OTHER : current"
             :aria-label="ariaLabel"
             :data-field="name"
@@ -76,5 +76,9 @@ function onType(event: Event) {
 
 .ref-select__input {
     @include designer-input;
+}
+
+.ref-select__select {
+    @include designer-select;
 }
 </style>

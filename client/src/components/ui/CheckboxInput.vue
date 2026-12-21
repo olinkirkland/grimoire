@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col gap-1">
-        <label class="checkbox-input flex items-center gap-2.5">
+        <label class="checkbox-input flex items-center gap-3 py-1">
             <input type="checkbox" :checked="value === true" :data-field="name" @change="onChange" />
             <span>{{ label }}</span>
         </label>
@@ -24,7 +24,12 @@ function onChange(event: Event) {
     cursor: pointer;
 
     input {
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        margin: 0.2rem;
         accent-color: var(--primary);
+        cursor: pointer;
     }
 }
 

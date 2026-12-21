@@ -46,6 +46,6 @@ function onChange(event: Event) {
 @use '@/assets/scss/designer-fields' as *;
 
 .select-input {
-    @include designer-input;
+    @include designer-select;
 }
 </style>
