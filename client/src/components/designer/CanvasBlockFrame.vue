@@ -88,15 +88,30 @@ useSortableList(innerList, {
 </script>
 
 <style lang="scss">
-// The drop spot while a block or a palette tile is dragged over the canvas: one dashed line, nothing around it.
+// The drop spot while a block or a palette tile is dragged over the canvas: one dashed olive line, nothing around it.
 // Unscoped and `!important` so it wins over a block's own outline (scoped, and solid on hover or when selected).
+// The dashes are painted, not a dashed border: a dashed border on a box with no height can render as a solid line.
 [data-designer-canvas] .sortable-drop {
+    position: relative !important;
     height: 0 !important;
+    min-height: 0 !important;
     padding: 0 !important;
     border: none !important;
-    border-top: 2px dashed var(--primary) !important;
     border-radius: 0 !important;
+    outline: none !important;
     background: none !important;
+    box-shadow: none !important;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: repeating-linear-gradient(to right, var(--primary) 0 0.8rem, transparent 0.8rem 1.4rem);
+        visibility: visible;
+    }
 }
 </style>
 
