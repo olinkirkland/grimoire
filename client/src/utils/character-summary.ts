@@ -1,11 +1,13 @@
 import type { Character } from '@/schema/character';
 import type { World } from '@/schema/world';
 
-/** What a home deck card shows about one saved character. */
+/** What a Home character card shows about one saved character. */
 export interface CharacterSummary {
     id: string;
     path: string;
     name: string;
+    /** The name of the world the character was made in. */
+    world: string;
     /** When the character was last changed (ISO time), if known. */
     editedAt?: string;
 }
@@ -41,6 +43,7 @@ export function characterSummary(character: Character, world: World, unnamed: st
         id: character.id,
         path: path ? path.name : '',
         name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed,
+        world: world.name,
         ...(character.editedAt ? { editedAt: character.editedAt } : {})
     };
 }

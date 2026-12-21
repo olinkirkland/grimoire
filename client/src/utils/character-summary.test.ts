@@ -19,7 +19,7 @@ function character(fields: Record<string, unknown>): Character {
 describe('characterSummary', () => {
     it('summarizes a complete character with the path name from the world', () => {
         const summary = characterSummary(character(sampleCharacter().fields), world(), 'Unnamed');
-        expect(summary).toEqual({ id: 'sample-ilsa', path: 'Wizard', name: 'Ilsa' });
+        expect(summary).toEqual({ id: 'sample-ilsa', path: 'Wizard', name: 'Ilsa', world: world().name });
     });
 
     it('carries the time the character was last edited, when it has one', () => {
@@ -30,7 +30,7 @@ describe('characterSummary', () => {
 
     it('leaves the path empty when none is chosen', () => {
         const summary = characterSummary(character({ 'identity.name': ' Vera ' }), world(), 'Unnamed');
-        expect(summary).toEqual({ id: 'sample-ilsa', path: '', name: 'Vera' });
+        expect(summary).toEqual({ id: 'sample-ilsa', path: '', name: 'Vera', world: world().name });
     });
 
     it('names a blank character with the fallback', () => {

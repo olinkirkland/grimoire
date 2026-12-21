@@ -1,5 +1,7 @@
-import { CHARACTERS_KEY, storedBytes, WORLDS_KEY } from '@/utils/storage-util';
+import { DEFAULT_CHARACTER_SORT, isCharacterSort, type CharacterSort } from '@/utils/character-sort';
+import { CHARACTERS_KEY, readHomeSort, storedBytes, WORLDS_KEY, writeHomeSort } from '@/utils/storage-util';
 import { defineStore } from 'pinia';
+import { ref } from 'vue';
 
 /** About how much each kind of saved data takes in localStorage, in bytes. */
 export interface StorageUsage {
@@ -7,12 +9,24 @@ export interface StorageUsage {
     worlds: number;
 }
 
-/** What app Settings shows about this browser's saved data. The theme comes from the active world (utils/theme.ts). */
+/**
+ * App preferences kept in this browser, and what app Settings shows about its saved data. The theme comes from
+ * the active world (utils/theme.ts).
+ */
 export const useSettingsStore = defineStore('settings', () => {
     /** What the saved characters and worlds take now. Read when asked, since storage isn't reactive. */
     function storageUsage(): StorageUsage {
         return { characters: storedBytes(CHARACTERS_KEY), worlds: storedBytes(WORLDS_KEY) };
     }
 
-    return { storageUsage };
+    /** How Home sorts the characters; remembered, and an unknown saved value falls back to the default. */
+    const stored = readHomeSort();
+    const homeSort = ref<CharacterSort>(isCharacterSort(stored) ? stored : DEFAULT_CHARACTER_SORT);
+
+    function setHomeSort(sort: CharacterSort) {
+        homeSort.value = sort;
+        writeHomeSort(sort);
+    }
+
+    return { storageUsage, homeSort, setHomeSort };
 });

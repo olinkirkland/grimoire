@@ -1,4 +1,4 @@
-import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage-util';
+import { CHARACTERS_KEY, HOME_SORT_KEY, WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -18,5 +18,20 @@ describe('settings store', () => {
     it('counts nothing stored as 0', () => {
         setActivePinia(createPinia());
         expect(useSettingsStore().storageUsage()).toEqual({ characters: 0, worlds: 0 });
+    });
+
+    it('remembers how Home sorts, defaulting to last modified', () => {
+        setActivePinia(createPinia());
+        expect(useSettingsStore().homeSort).toBe('edited');
+        useSettingsStore().setHomeSort('name');
+        expect(localStorage.getItem(HOME_SORT_KEY)).toBe('name');
+        setActivePinia(createPinia());
+        expect(useSettingsStore().homeSort).toBe('name');
+    });
+
+    it('ignores an unknown saved sort', () => {
+        localStorage.setItem(HOME_SORT_KEY, 'level');
+        setActivePinia(createPinia());
+        expect(useSettingsStore().homeSort).toBe('edited');
     });
 });

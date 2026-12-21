@@ -1,85 +1,92 @@
 <template>
-    <main class="home w-full min-h-full px-8 py-12 flex flex-col items-center gap-10 max-md:px-6 max-md:py-8">
-        <header class="flex flex-col items-center gap-2">
-            <h1 class="logo">{{ t('Brand.name') }}</h1>
-            <p class="muted">{{ t('Brand.tagline') }}</p>
-        </header>
-        <div v-if="characterStore.notice" class="w-full max-w-xl">
-            <Notice
-                :message="t(`Notice.${characterStore.notice}`)"
-                :dismiss-label="t('Notice.dismiss')"
-                @dismiss="characterStore.dismissNotice()"
+    <main class="home w-full min-h-full flex flex-col items-center">
+        <HomeHeader @manage-worlds="manageOpen = true" @settings="settingsOpen = true" />
+        <div class="home__body w-full px-8 py-10 flex flex-col gap-10 grow max-md:px-6 max-md:py-8">
+            <div v-if="notices.length" class="flex flex-col gap-3">
+                <div v-for="notice in notices" :key="notice.key" v-bind="{ [notice.attr]: '' }">
+                    <Notice :message="notice.message" :dismiss-label="t('Notice.dismiss')" @dismiss="notice.dismiss" />
+                </div>
+            </div>
+            <QuickActionPanel
+                :last="last"
+                :edited="lastEdited"
+                @continue="opener.open"
+                @new="starter.start"
+                @import-character="characterInput?.click()"
+                @import-world="worldInput?.click()"
+            />
+            <CharacterGrid
+                v-if="sorted.length"
+                :summaries="sorted"
+                :sort="settingsStore.homeSort"
+                :now="now"
+                @open="opener.open"
+                @sort="settingsStore.setHomeSort"
             />
         </div>
-        <div v-if="worldStore.notice" class="w-full max-w-xl" data-world-notice>
-            <Notice
-                :message="t(`Worlds.Notice.${worldStore.notice}`)"
-                :dismiss-label="t('Notice.dismiss')"
-                @dismiss="worldStore.dismissNotice()"
-            />
-        </div>
-        <div v-if="importError" class="w-full max-w-xl" data-import-error>
-            <Notice :message="importError" :dismiss-label="t('Notice.dismiss')" @dismiss="importError = null" />
-        </div>
-        <Button v-if="!summaries.length" class="my-auto" primary xl data-action="new-character" @click="onCreate">
-            <span>{{ t('HomeDeck.new') }}</span>
-        </Button>
-        <CardDeck v-else class="deck" :summaries="summaries" @open="opener.open" />
-        <div class="flex flex-wrap items-center justify-center gap-4">
-            <Button v-if="summaries.length" primary data-action="new-character" @click="onCreate">
-                <i class="fas fa-plus-circle"></i>
-                <span>{{ t('HomeDeck.new') }}</span>
-            </Button>
-            <Button data-action="load" @click="fileInput?.click()">
-                <i class="fas fa-folder-open"></i>
-                <span>{{ t('HomeDeck.load') }}</span>
-            </Button>
-            <Button data-action="open-settings" @click="settingsOpen = true">
-                <i class="fas fa-cog"></i>
-                <span>{{ t('AppSettings.open') }}</span>
-            </Button>
-        </div>
+        <footer class="home__footer w-full px-8 py-6 flex justify-center">
+            <p>{{ t('Home.footer') }}</p>
+        </footer>
         <input
-            ref="fileInput"
+            ref="characterInput"
             class="hidden"
             type="file"
             accept=".json,application/json"
             data-import-input
-            @change="onImportFile"
+            @change="onImportCharacter"
         />
-        <WorldPanel class="mt-auto" />
+        <input
+            ref="worldInput"
+            class="hidden"
+            type="file"
+            accept=".json,application/json"
+            data-home-world-import-input
+            @change="worldImport.onInputChange"
+        />
         <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
+        <ManageWorldsModal :open="manageOpen" @close="manageOpen = false" />
         <PickWorldModal :open="starter.picking.value" @close="starter.cancel" @pick="starter.pick" />
     </main>
 </template>
 
 <script setup lang="ts">
-import SettingsModal from '@/components/modals/SettingsModal.vue';
+// Home: the header, the quick action panel (continue the last character, or start one) and every saved character.
+// It always shows Grimwild Light; only a world's own pages carry its theme.
+import ManageWorldsModal from '@/components/modals/ManageWorldsModal.vue';
 import PickWorldModal from '@/components/modals/PickWorldModal.vue';
-import Button from '@/components/ui/Button.vue';
-import CardDeck from '@/components/ui/CardDeck.vue';
+import SettingsModal from '@/components/modals/SettingsModal.vue';
 import Notice from '@/components/ui/Notice.vue';
+import { useImportWorld } from '@/controllers/import-world';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { useStartCharacter } from '@/controllers/start-character';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
+import { useSettingsStore } from '@/store/settings-store';
 import { useWorldStore } from '@/store/world-store';
-import { characterSummary } from '@/utils/character-summary';
 import { readCharacterText } from '@/utils/character-io';
+import { sortCharacters } from '@/utils/character-sort';
+import { characterSummary } from '@/utils/character-summary';
 import { readFileText } from '@/utils/file-util';
+import { relativeTime } from '@/utils/relative-time';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import WorldPanel from './home/WorldPanel.vue';
+import CharacterGrid from './home/CharacterGrid.vue';
+import HomeHeader from './home/HomeHeader.vue';
+import QuickActionPanel from './home/QuickActionPanel.vue';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
 const worldStore = useWorldStore();
+const settingsStore = useSettingsStore();
 const settingsOpen = ref(false);
+const manageOpen = ref(false);
+const now = new Date();
 
 const opener = useOpenCharacter();
 const starter = useStartCharacter();
+const worldImport = useImportWorld();
 
 // Every character, each read with its own world (or the copy of it the character carries).
 const summaries = computed(() =>
@@ -88,19 +95,60 @@ const summaries = computed(() =>
         return world ? [characterSummary(character, world, t('HomeDeck.unnamed'))] : [];
     })
 );
+const sorted = computed(() => sortCharacters(summaries.value, settingsStore.homeSort));
 
-function onCreate() {
-    starter.start();
-}
+// The character to continue: the one edited last, whatever the grid's sort.
+const last = computed(() => sortCharacters(summaries.value, 'edited')[0] ?? null);
+const lastEdited = computed(() => {
+    const time = relativeTime(last.value?.editedAt, now, locale.value);
+    return time ? t('Home.last-edited', { time }) : null;
+});
 
-function openSheet(id: string) {
-    void router.push({ name: PageName.SHEET, params: { characterId: id } });
-}
-
-const fileInput = ref<HTMLInputElement | null>(null);
+const characterInput = ref<HTMLInputElement | null>(null);
+const worldInput = ref<HTMLInputElement | null>(null);
 const importError = ref<string | null>(null);
 
-async function onImportFile(event: Event) {
+interface ShownNotice {
+    key: string;
+    attr: string;
+    message: string;
+    dismiss: () => void;
+}
+
+const notices = computed((): ShownNotice[] => {
+    const list: ShownNotice[] = [];
+    if (characterStore.notice)
+        list.push({
+            key: 'character',
+            attr: 'data-character-notice',
+            message: t(`Notice.${characterStore.notice}`),
+            dismiss: () => characterStore.dismissNotice()
+        });
+    if (worldStore.notice)
+        list.push({
+            key: 'world',
+            attr: 'data-world-notice',
+            message: t(`Worlds.Notice.${worldStore.notice}`),
+            dismiss: () => worldStore.dismissNotice()
+        });
+    if (importError.value)
+        list.push({
+            key: 'import',
+            attr: 'data-import-error',
+            message: importError.value,
+            dismiss: () => (importError.value = null)
+        });
+    if (worldImport.error.value)
+        list.push({
+            key: 'world-import',
+            attr: 'data-home-world-import-error',
+            message: worldImport.error.value,
+            dismiss: worldImport.dismiss
+        });
+    return list;
+});
+
+async function onImportCharacter(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     input.value = '';
@@ -117,12 +165,18 @@ async function onImportFile(event: Event) {
         return;
     }
     importError.value = null;
-    openSheet(characterStore.add(read.character));
+    void router.push({ name: PageName.SHEET, params: { characterId: characterStore.add(read.character) } });
 }
 </script>
 
 <style scoped lang="scss">
-.deck {
+.home__body {
     max-width: 120rem;
+}
+
+.home__footer {
+    font-size: 1.3rem;
+    color: var(--surface-dark);
+    border-top: 1px solid var(--surface-border);
 }
 </style>

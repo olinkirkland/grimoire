@@ -22,7 +22,7 @@
             data-world-import-error
             :message="importError"
             :dismiss-label="t('Notice.dismiss')"
-            @dismiss="importError = null"
+            @dismiss="dismissImportError"
         />
         <ul class="manage-worlds__list flex flex-col">
             <li
@@ -62,9 +62,9 @@
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
+import { useImportWorld } from '@/controllers/import-world';
 import { PageName } from '@/router';
 import { useWorldStore, type LibraryEntry } from '@/store/world-store';
-import { readFileText } from '@/utils/file-util';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -77,7 +77,7 @@ const router = useRouter();
 const worldStore = useWorldStore();
 
 const fileInput = ref<HTMLInputElement | null>(null);
-const importError = ref<string | null>(null);
+const { error: importError, onInputChange: onImportFile, dismiss: dismissImportError } = useImportWorld();
 
 /** "Read-only · 3 problems", whichever apply. */
 function meta(entry: LibraryEntry): string {
@@ -94,30 +94,6 @@ function onCreate() {
 function onEdit(id: string) {
     emit('close');
     void router.push({ name: PageName.DESIGNER, params: { worldId: id } });
-}
-
-async function onImportFile(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) return;
-    const text = await readFileText(file);
-    const result = text === null ? null : worldStore.importText(text);
-    if (result?.ok) {
-        importError.value = null;
-        return;
-    }
-    if (!result) importError.value = t('Worlds.Import.unreadable');
-    else if (result.error === 'bad-json') importError.value = t('Worlds.Import.bad-json');
-    else {
-        const first = result.errors[0];
-        const where = first ? `${first.path || '(root)'}: ${first.message}` : '';
-        importError.value = t(
-            'Worlds.Import.invalid',
-            { count: result.errors.length, first: where },
-            result.errors.length
-        );
-    }
 }
 </script>
 
