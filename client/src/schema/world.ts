@@ -63,7 +63,7 @@ export const worldSchema = z.strictObject({
     name: gameTextSchema,
     version: z.string().optional(),
     description: gameTextSchema.optional(),
-    /** The theme the app shows while this world is active. None means Grimwild Light. */
+    /** The theme this world's own pages (creation, sheet) show. None means Grimwild Light. */
     theme: z.enum(THEME_IDS).optional(),
     lists: z.record(idSchema, listSchema),
     paths: z.array(pathSchema),

@@ -22,6 +22,12 @@ describe('characterSummary', () => {
         expect(summary).toEqual({ id: 'sample-ilsa', path: 'Wizard', name: 'Ilsa' });
     });
 
+    it('carries the time the character was last edited, when it has one', () => {
+        const edited = { ...character({}), editedAt: '2026-03-01T10:00:00.000Z' };
+        expect(characterSummary(edited, world(), 'Unnamed').editedAt).toBe('2026-03-01T10:00:00.000Z');
+        expect('editedAt' in characterSummary(character({}), world(), 'Unnamed')).toBe(false);
+    });
+
     it('leaves the path empty when none is chosen', () => {
         const summary = characterSummary(character({ 'identity.name': ' Vera ' }), world(), 'Unnamed');
         expect(summary).toEqual({ id: 'sample-ilsa', path: '', name: 'Vera' });

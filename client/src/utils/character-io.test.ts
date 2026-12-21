@@ -13,6 +13,8 @@ function loadWorld(): World {
 }
 
 const world = loadWorld();
+/** A library that holds only the test world. */
+const library = (id: string) => (id === world.id ? world : null);
 
 function exported() {
     const result = parseCharacter(sampleCharacter(), world);
@@ -21,39 +23,39 @@ function exported() {
 }
 
 describe('reading a character from outside', () => {
-    it('accepts a good file and checks it against the live world', () => {
-        const read = readCharacterText(JSON.stringify(exported()), world);
+    it('accepts a good file and checks it against its library world', () => {
+        const read = readCharacterText(JSON.stringify(exported()), library);
         expect(read.ok && read.fromSnapshot).toBe(false);
         expect(read.ok && read.world).toBe(world);
         expect(read.ok && read.character.fields['identity.name']).toBe('Ilsa');
     });
 
     it('rejects bad JSON', () => {
-        expect(readCharacterText('{ "schemaVersion": 1,', world)).toEqual({ ok: false, error: 'bad-json' });
+        expect(readCharacterText('{ "schemaVersion": 1,', library)).toEqual({ ok: false, error: 'bad-json' });
     });
 
     it('rejects the wrong shape', () => {
-        expect(readCharacter({ name: 'Ilsa' }, world)).toEqual({ ok: false, error: 'bad-shape' });
-        expect(readCharacter([], world)).toEqual({ ok: false, error: 'bad-shape' });
+        expect(readCharacter({ name: 'Ilsa' }, library)).toEqual({ ok: false, error: 'bad-shape' });
+        expect(readCharacter([], library)).toEqual({ ok: false, error: 'bad-shape' });
     });
 
     it('rejects answers the world does not allow', () => {
         const bad = { ...exported(), fields: { path: 'bard' } };
-        expect(readCharacter(bad, world)).toEqual({ ok: false, error: 'invalid' });
+        expect(readCharacter(bad, library)).toEqual({ ok: false, error: 'invalid' });
     });
 
-    it('reads a character of another world through its snapshot', () => {
+    it('reads a character whose world is not in the library through its snapshot', () => {
         const character = exported();
         const foreign = {
             ...character,
             worldId: 'elsewhere',
             worldSnapshot: { ...character.worldSnapshot, world: { id: 'elsewhere', name: 'Elsewhere' } }
         };
-        const read = readCharacter(foreign, world);
+        const read = readCharacter(foreign, library);
         expect(read.ok && read.fromSnapshot).toBe(true);
         expect(read.ok && read.world.name).toBe('Elsewhere');
         // Without the snapshot it can't be read at all.
-        expect(readCharacter({ ...foreign, worldSnapshot: {} }, world)).toEqual({ ok: false, error: 'no-world' });
+        expect(readCharacter({ ...foreign, worldSnapshot: {} }, library)).toEqual({ ok: false, error: 'no-world' });
     });
 
     it('fills the snapshot and drops stale answers on the way out', () => {

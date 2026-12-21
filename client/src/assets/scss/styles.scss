@@ -21,6 +21,15 @@ i:not([class*='fa']) {
     color: inherit;
 }
 
+// The root of a world's own page (creation, sheet), which carries the world's `data-theme`: it repaints the app's
+// surface and worn-paper pattern (App.vue) in that theme. The top layer is the surface at 95%, like the pattern's 5%.
+.world-page {
+    background-color: var(--surface);
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--surface) 95%, transparent) 0 0), url('@/assets/images/floral.png');
+    background-size: auto, 20rem;
+}
+
 html,
 body {
     /* Disables pull-to-refresh and overscroll glow effect.

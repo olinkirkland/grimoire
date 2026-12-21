@@ -10,22 +10,26 @@ export type CharacterRead =
     | {
           ok: true;
           character: Character;
-          /** The world to show it with: the live one, or one rebuilt from the snapshot. */
+          /** The world to show it with: its library world, or one rebuilt from the snapshot. */
           world: World;
-          /** True when the live world is a different one and the snapshot was used. */
+          /** True when its world isn't in the library and the snapshot was used. */
           fromSnapshot: boolean;
       }
     | { ok: false; error: CharacterReadError };
 
+/** Finds a library world by id; null when the library has none. */
+export type WorldLookup = (id: string) => World | null;
+
 /**
- * Validates a character from outside the app (an imported file, a share link). A character of the
- * live world is checked against it; one of another world is checked against its own snapshot.
+ * Validates a character from outside the app (an imported file, a share link). A character whose world is
+ * in the library is checked against that world; one whose world isn't is checked against its own snapshot.
  */
-export function readCharacter(input: unknown, liveWorld: World | null): CharacterRead {
+export function readCharacter(input: unknown, worldById: WorldLookup): CharacterRead {
     const shape = characterSchema.safeParse(input);
     if (!shape.success) return { ok: false, error: 'bad-shape' };
-    const fromSnapshot = liveWorld?.id !== shape.data.worldId;
-    const world = fromSnapshot ? snapshotWorld(shape.data) : liveWorld;
+    const library = worldById(shape.data.worldId);
+    const fromSnapshot = library === null;
+    const world = library ?? snapshotWorld(shape.data);
     if (!world) return { ok: false, error: 'no-world' };
     const result = parseCharacter(input, world);
     if (!result.ok) {
@@ -36,14 +40,14 @@ export function readCharacter(input: unknown, liveWorld: World | null): Characte
 }
 
 /** Like `readCharacter`, from the text of a file. */
-export function readCharacterText(text: string, liveWorld: World | null): CharacterRead {
+export function readCharacterText(text: string, worldById: WorldLookup): CharacterRead {
     let input: unknown;
     try {
         input = JSON.parse(text);
     } catch {
         return { ok: false, error: 'bad-json' };
     }
-    return readCharacter(input, liveWorld);
+    return readCharacter(input, worldById);
 }
 
 /** The character as it leaves the app (saved, exported, shared): valid answers and a fresh snapshot. */

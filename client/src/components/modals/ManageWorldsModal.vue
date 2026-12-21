@@ -29,7 +29,6 @@
                 v-for="entry in worldStore.entries"
                 :key="entry.id"
                 class="manage-worlds__row flex flex-wrap items-center gap-4 px-5 py-4"
-                :class="{ 'manage-worlds__row--active': entry.id === worldStore.world.id }"
                 :data-world-row="entry.id"
             >
                 <div class="flex flex-col grow">
@@ -37,14 +36,6 @@
                     <span v-if="meta(entry)" class="manage-worlds__meta">{{ meta(entry) }}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                    <Button
-                        :primary="entry.id !== worldStore.world.id"
-                        :disabled="entry.id === worldStore.world.id"
-                        data-action="use-world"
-                        @click="onUse(entry.id)"
-                    >
-                        {{ entry.id === worldStore.world.id ? t('Worlds.Manage.current') : t('Worlds.Manage.use') }}
-                    </Button>
                     <Button data-action="duplicate-world" @click="worldStore.duplicate(entry.id)">
                         {{ t('Worlds.Manage.duplicate') }}
                     </Button>
@@ -66,7 +57,8 @@
 </template>
 
 <script setup lang="ts">
-// The world library: every world, the current one marked, and what can be done with each (a world is deleted in its designer).
+// The world library: every world and what can be done with each (a world is deleted in its designer). There is no
+// current world: a character's world is picked when it is started.
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
@@ -97,10 +89,6 @@ function meta(entry: LibraryEntry): string {
 
 function onCreate() {
     worldStore.create();
-}
-
-function onUse(id: string) {
-    worldStore.setActive(id);
 }
 
 function onEdit(id: string) {
@@ -144,10 +132,6 @@ async function onImportFile(event: Event) {
     color: var(--surface-dark);
 }
 
-.manage-worlds__row--active .manage-worlds__name {
-    color: var(--primary-dark);
-}
-
 .manage-worlds__list {
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
@@ -155,10 +139,6 @@ async function onImportFile(event: Event) {
 
 .manage-worlds__row + .manage-worlds__row {
     border-top: 1px solid var(--surface-border);
-}
-
-.manage-worlds__row--active {
-    background-color: var(--primary-light);
 }
 
 .manage-worlds__meta {

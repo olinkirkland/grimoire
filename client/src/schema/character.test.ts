@@ -34,6 +34,12 @@ describe('parseCharacter', () => {
         for (const junk of [null, 'x', { schemaVersion: 2 }]) expect(parseCharacter(junk, world).ok).toBe(false);
     });
 
+    it('takes an optional ISO editedAt, and refuses one that is not an ISO time', () => {
+        const edited = parseCharacter({ ...sampleCharacter(), editedAt: '2026-03-01T10:00:00.000Z' }, world);
+        expect(edited.ok && edited.value.editedAt).toBe('2026-03-01T10:00:00.000Z');
+        expect(errorPaths({ ...sampleCharacter(), editedAt: 'yesterday' })).toEqual(['editedAt']);
+    });
+
     it('rejects a character from another world', () => {
         const character = { ...sampleCharacter(), worldId: 'other-world' };
         expect(errorPaths(character)).toEqual(['worldId']);

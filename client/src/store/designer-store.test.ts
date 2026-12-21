@@ -68,8 +68,7 @@ describe('designer store', () => {
         expect(store.dirty).toBe(true);
         expect(store.save()).toBe(true);
         expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0].theme).toBe('woodland');
-        worlds.setActive('broken');
-        expect(worlds.world.theme).toBe('woodland');
+        expect(worlds.worldById('broken')?.theme).toBe('woodland');
     });
 
     it('adds, renames, reorders and removes steps, keeping the shown step in view', () => {

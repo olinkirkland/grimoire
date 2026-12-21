@@ -16,7 +16,9 @@ export const characterSchema = z.strictObject({
     /** The definitions this character uses. Its exact shape is decided with save/share (#62). */
     worldSnapshot: z.record(z.string(), z.unknown()),
     /** Answers keyed by bind path, e.g. `heritage.name`. */
-    fields: z.record(z.string(), z.unknown())
+    fields: z.record(z.string(), z.unknown()),
+    /** When the character was last changed, as an ISO time. Older characters don't have it. */
+    editedAt: z.iso.datetime().optional()
 });
 
 export type Character = Omit<z.infer<typeof characterSchema>, 'fields'> & { fields: Record<string, FieldValue> };

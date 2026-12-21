@@ -64,46 +64,38 @@ describe('world panel and Manage worlds', () => {
         document.body.innerHTML = '';
     });
 
-    it('shows the current world at the foot of Home', async () => {
+    it('shows the way into the world library at the foot of Home, with no current world', async () => {
         const { root, unmount } = await mountHome();
-        expect(root.querySelector('[data-world-name]')?.textContent).toBe('Grimwild');
+        expect(root.querySelector('[data-world-panel]')?.textContent).toContain('Worlds');
+        expect(root.querySelector('[data-world-name]')).toBeNull();
         unmount();
     });
 
-    it('lists the worlds; the default has no Edit and shows Current, the others Use and Edit; none has Delete', async () => {
+    it('lists the worlds with no current marker; the default has no Edit, the others do; none has Delete', async () => {
         localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { unmount } = await mountHome();
         await openManage();
         expect(rowNames()).toEqual(['Grimwild', 'Other World']);
+        expect(document.body.querySelector('.manage-worlds__row--active')).toBeNull();
+        expect(document.body.querySelector('[data-action="use-world"]')).toBeNull();
         const defaultRow = find(`[data-world-row="${DEFAULT_WORLD_ID}"]`);
-        expect(defaultRow?.classList.contains('manage-worlds__row--active')).toBe(true);
-        expect(defaultRow?.textContent).not.toContain('In use');
+        expect(defaultRow?.textContent).not.toContain('Current');
         expect(defaultRow?.querySelector('[data-action="edit-world"]')).toBeNull();
         expect(defaultRow?.querySelector('[data-action="delete-world"]')).toBeNull();
-        const current = defaultRow?.querySelector<HTMLButtonElement>('[data-action="use-world"]');
-        expect(current?.textContent?.trim()).toBe('Current');
-        expect(current?.disabled).toBe(true);
         const otherRow = find('[data-world-row="other-world"]');
         expect(otherRow?.querySelector('[data-action="edit-world"]')).not.toBeNull();
         expect(otherRow?.querySelector('[data-action="delete-world"]')).toBeNull();
-        const use = otherRow?.querySelector<HTMLButtonElement>('[data-action="use-world"]');
-        expect(use?.textContent?.trim()).toBe('Use');
-        expect(use?.disabled).toBe(false);
         expect(find('[data-manage-worlds] [data-action="close-worlds"]')).toBeNull();
         expect(find('[data-manage-worlds]')?.textContent).toContain('A world defines');
         unmount();
     });
 
-    it('makes a new world, duplicates one and switches to it', async () => {
-        const { root, worlds, unmount } = await mountHome();
+    it('makes a new world and duplicates one', async () => {
+        const { unmount } = await mountHome();
         await openManage();
         await click('[data-action="new-world"]');
         await click(`[data-world-row="${DEFAULT_WORLD_ID}"] [data-action="duplicate-world"]`);
         expect(rowNames()).toEqual(['Grimwild', 'Untitled World', 'Grimwild (copy)']);
-        const copyId = worlds.entries[2]?.id ?? '';
-        await click(`[data-world-row="${copyId}"] [data-action="use-world"]`);
-        expect(worlds.world.id).toBe(copyId);
-        expect(root.querySelector('[data-world-name]')?.textContent).toBe('Grimwild (copy)');
         unmount();
     });
 
@@ -142,30 +134,20 @@ describe('world panel and Manage worlds', () => {
     });
 });
 
-describe('opening a character of another world', () => {
+describe('opening a character', () => {
     beforeEach(() => {
         localStorage.clear();
         document.body.innerHTML = '';
     });
 
-    it('asks to switch; Cancel stays, Switch makes that world active and opens the editor', async () => {
+    it('opens a character of another library world straight in the editor, in its own world', async () => {
         localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         localStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'other-world' }]));
-        const { root, worlds, characters, unmount } = await mountHome();
+        const { root, characters, unmount } = await mountHome();
         openCard(root, 'Ilsa');
         await nextTick();
-        expect(find('[data-switch-world]')?.textContent).toContain(
-            'This character belongs to Other World. Switch to that world?'
-        );
-        await click('[data-action="cancel-switch"]');
-        expect(find('[data-switch-world]')).toBeNull();
-        expect(worlds.world.id).toBe(DEFAULT_WORLD_ID);
-
-        openCard(root, 'Ilsa');
-        await nextTick();
-        await click('[data-action="switch-world"]');
-        expect(worlds.world.id).toBe('other-world');
         expect(characters.character.id).toBe('sample-ilsa');
+        expect(characters.world?.name).toBe('Other World');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toMatch(/^\/create\/step\//), {
             timeout: 10000
         });
@@ -181,23 +163,23 @@ describe('opening a character of another world', () => {
         expect(characters.characters).toHaveLength(1);
         openCard(root, 'Ilsa');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/sheet/sample-ilsa'), { timeout: 10000 });
-        expect(find('[data-switch-world]')).toBeNull();
         await vi.waitFor(() => expect(root.querySelector('[data-action="export"]')).not.toBeNull());
         expect(root.querySelector('[data-action="edit"]')).toBeNull();
         unmount();
     }, 15000);
 
     it('runs an empty world: the flow has only Done, and a world with problems shows a notice', async () => {
-        const { root, worlds, unmount } = await mountHome();
-        worlds.setActive(worlds.create());
+        const { root, worlds, characters, unmount } = await mountHome();
+        const id = worlds.create();
+        characters.startNew(id);
         await router.push('/create');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/create/step/step-1'), { timeout: 10000 });
         expect(root.querySelector('[data-world-problems]')).toBeNull();
 
-        worlds.saveWorld(worlds.world.id, { name: 'Broken', steps: [{ id: 'one', label: 'One', blocks: [{}] }] });
+        worlds.saveWorld(id, { name: 'Broken', steps: [{ id: 'one', label: 'One', blocks: [{}] }] });
         await router.push('/create');
         await vi.waitFor(() => expect(root.querySelector('[data-world-problems]')?.textContent).toContain('inspector'));
-        expect(worlds.world.steps).toEqual([{ id: 'one', label: 'One', blocks: [] }]);
+        expect(worlds.worldById(id)?.steps).toEqual([{ id: 'one', label: 'One', blocks: [] }]);
         unmount();
     }, 15000);
 });

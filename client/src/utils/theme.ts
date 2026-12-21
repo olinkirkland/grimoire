@@ -1,6 +1,10 @@
 /**
  * The app's themes (colors and fonts live in assets/scss/variables.scss and themes.scss) and which one is shown.
- * A theme is applied as a `data-theme` attribute on <html>.
+ * A theme is a `data-theme` attribute: it themes the element that carries it and everything inside it.
+ * <html> always carries Grimwild Light, so Home, the app chrome and every modal (modals are teleported to <body>)
+ * show it. A world's theme shows only on that world's own pages: the creation page and the character sheet set
+ * `data-theme` on their root from the world of the character in hand. Popovers stay inside the page, so they
+ * show the page's theme.
  */
 
 export const THEME_IDS = ['grimwild-light', 'grimwild-dark', 'high-fantasy', 'woodland'] as const;
@@ -14,12 +18,12 @@ export function isThemeId(value: unknown): value is ThemeId {
     return typeof value === 'string' && (THEME_IDS as readonly string[]).includes(value);
 }
 
-/** The theme to show: the active world's `theme` (as its document has it, anything or nothing) when it names one, else Grimwild Light. */
+/** The theme a world's pages show: the world's `theme` (as its document has it, anything or nothing) when it names one, else Grimwild Light. */
 export function resolveTheme(worldTheme: unknown): ThemeId {
     return isThemeId(worldTheme) ? worldTheme : DEFAULT_THEME;
 }
 
-/** Shows `theme` app-wide. */
+/** Puts `theme` on an element (by default <html>, where the app always shows Grimwild Light). */
 export function applyTheme(theme: ThemeId, root: HTMLElement = document.documentElement) {
     root.dataset.theme = theme;
 }

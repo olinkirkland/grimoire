@@ -49,17 +49,18 @@
         />
         <WorldPanel class="mt-auto" />
         <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
-        <SwitchWorldModal :pending="opener.pending.value" @confirm="opener.confirm" @cancel="opener.cancel" />
+        <PickWorldModal :open="starter.picking.value" @close="starter.cancel" @pick="starter.pick" />
     </main>
 </template>
 
 <script setup lang="ts">
 import SettingsModal from '@/components/modals/SettingsModal.vue';
-import SwitchWorldModal from '@/components/modals/SwitchWorldModal.vue';
+import PickWorldModal from '@/components/modals/PickWorldModal.vue';
 import Button from '@/components/ui/Button.vue';
 import CardDeck from '@/components/ui/CardDeck.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
+import { useStartCharacter } from '@/controllers/start-character';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
@@ -78,6 +79,7 @@ const worldStore = useWorldStore();
 const settingsOpen = ref(false);
 
 const opener = useOpenCharacter();
+const starter = useStartCharacter();
 
 // Every character, each read with its own world (or the copy of it the character carries).
 const summaries = computed(() =>
@@ -88,8 +90,7 @@ const summaries = computed(() =>
 );
 
 function onCreate() {
-    characterStore.startNew();
-    void router.push({ name: PageName.CREATE });
+    starter.start();
 }
 
 function openSheet(id: string) {
@@ -105,12 +106,12 @@ async function onImportFile(event: Event) {
     input.value = '';
     if (!file) return;
     const text = await readFileText(file);
-    const read = text === null ? null : readCharacterText(text, worldStore.world);
+    const read = text === null ? null : readCharacterText(text, worldStore.worldById);
     if (!read?.ok) {
         importError.value = t(read ? `CharacterIO.${read.error}` : 'CharacterIO.unreadable');
         return;
     }
-    // The saved list only keeps characters of the live world; another world's can only be viewed.
+    // The saved list only keeps characters of library worlds; one whose world is missing isn't saved.
     if (read.fromSnapshot) {
         importError.value = t('CharacterIO.other-world-import', { world: read.world.name });
         return;
