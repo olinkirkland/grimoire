@@ -6,6 +6,8 @@ export interface CharacterSummary {
     id: string;
     path: string;
     name: string;
+    /** When the character was last changed (ISO time), if known. */
+    editedAt?: string;
 }
 
 /**
@@ -38,6 +40,7 @@ export function characterSummary(character: Character, world: World, unnamed: st
     return {
         id: character.id,
         path: path ? path.name : '',
-        name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed
+        name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed,
+        ...(character.editedAt ? { editedAt: character.editedAt } : {})
     };
 }

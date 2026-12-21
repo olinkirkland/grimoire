@@ -1,5 +1,5 @@
 import type { ValidationError, World } from '@/schema';
-import { readActiveWorldId, readWorlds, writeActiveWorldId, writeWorlds } from '@/utils/storage-util';
+import { readWorlds, writeWorlds } from '@/utils/storage-util';
 import {
     duplicateDocument,
     freshWorldId,
@@ -25,6 +25,8 @@ export type WorldNotice = 'invalid-library' | 'library-save-failed';
 export interface LibraryEntry {
     id: string;
     name: string;
+    /** The world's description, as plain text; '' when it has none. */
+    description: string;
     readOnly: boolean;
     /** How many problems the strict check finds; 0 for a valid world. */
     problems: number;
@@ -35,14 +37,13 @@ export type WorldImportResult =
 
 /**
  * The world library: the read-only default world and the worlds the player made or imported (kept in
- * localStorage), and which one is active. Any world can be active, even an unfinished one: it is loaded
- * leniently, leaving out what can't be used, and its problems are kept for the inspector.
+ * localStorage). There is no active world: each character names its own. Every world is loaded leniently,
+ * leaving out what can't be used, and its problems are kept for the inspector and the world picker.
  */
 export const useWorldStore = defineStore('world', () => {
     const notice = ref<WorldNotice | null>(null);
     /** The player's worlds, as stored. Each document is replaced, never changed in place. */
     const userWorlds = shallowRef<WorldDocument[]>([]);
-    const activeId = ref<string>(DEFAULT_WORLD_ID);
 
     const documents = computed((): WorldDocument[] => [defaultWorld as WorldDocument, ...userWorlds.value]);
 
@@ -53,26 +54,13 @@ export const useWorldStore = defineStore('world', () => {
         return map;
     });
 
-    const active = computed((): LoadedWorld => {
-        const found = loaded.value.get(activeId.value) ?? loaded.value.get(DEFAULT_WORLD_ID);
-        if (!found) throw new Error('The default world is missing');
-        return found;
-    });
-
-    /** The active world's document as stored, valid or not, so the inspector shows what the errors point at. */
-    const raw = computed((): unknown => documents.value.find((document) => document.id === activeId.value));
-    /** The active world, with anything it can't use left out. */
-    const world = computed((): World => active.value.world);
-    /** Every problem the strict check finds in the active world's document. */
-    const errors = computed((): ValidationError[] => active.value.errors);
-    const isValid = computed(() => errors.value.length === 0);
-
     const entries = computed((): LibraryEntry[] =>
         documents.value.map((document) => {
             const item = loaded.value.get(document.id);
             return {
                 id: document.id,
                 name: item?.world.name ?? document.id,
+                description: item?.world.description ?? '',
                 readOnly: document.id === DEFAULT_WORLD_ID,
                 problems: item?.errors.length ?? 0
             };
@@ -88,6 +76,16 @@ export const useWorldStore = defineStore('world', () => {
         return loaded.value.get(id)?.world ?? null;
     }
 
+    /** Every problem the strict check finds in a library world's document; empty for a valid or unknown world. */
+    function errorsOf(id: string): ValidationError[] {
+        return loaded.value.get(id)?.errors ?? [];
+    }
+
+    /** A library world's document as stored, valid or not, so the inspector shows what the errors point at. */
+    function rawOf(id: string): unknown {
+        return documents.value.find((document) => document.id === id) ?? null;
+    }
+
     /**
      * A copy of a player's world document as stored, valid or not, for the World Designer to edit as a
      * draft. Null for the read-only default world and for an id the library doesn't have.
@@ -100,8 +98,6 @@ export const useWorldStore = defineStore('world', () => {
     function load() {
         const { worlds, dropped } = parseStoredWorlds(readWorlds(), DEFAULT_WORLD_ID);
         userWorlds.value = worlds;
-        const savedId = readActiveWorldId();
-        activeId.value = savedId !== null && has(savedId) ? savedId : DEFAULT_WORLD_ID;
         if (dropped) {
             notice.value = 'invalid-library';
             save();
@@ -110,14 +106,6 @@ export const useWorldStore = defineStore('world', () => {
 
     function save() {
         if (!writeWorlds(userWorlds.value)) notice.value = 'library-save-failed';
-    }
-
-    /** Makes a library world the active one. Returns false if there is none by that id. */
-    function setActive(id: string): boolean {
-        if (!has(id)) return false;
-        activeId.value = id;
-        writeActiveWorldId(id);
-        return true;
     }
 
     function add(document: WorldDocument): string {
@@ -161,12 +149,11 @@ export const useWorldStore = defineStore('world', () => {
         return true;
     }
 
-    /** Deletes a player's world; the default world can't be. Deleting the active world makes the default active. */
+    /** Deletes a player's world; the default world can't be. Its characters keep the copy of it they carry. */
     function remove(id: string): boolean {
         if (id === DEFAULT_WORLD_ID || !userWorlds.value.some((candidate) => candidate.id === id)) return false;
         userWorlds.value = userWorlds.value.filter((candidate) => candidate.id !== id);
         save();
-        if (activeId.value === id) setActive(DEFAULT_WORLD_ID);
         return true;
     }
 
@@ -177,17 +164,13 @@ export const useWorldStore = defineStore('world', () => {
     load();
 
     return {
-        activeId,
         entries,
-        raw,
-        world,
-        errors,
-        isValid,
         notice,
         has,
         worldById,
+        errorsOf,
+        rawOf,
         editableDocument,
-        setActive,
         create,
         duplicate,
         importText,

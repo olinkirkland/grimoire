@@ -35,7 +35,6 @@ import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';
-import { useWorldStore } from '@/store/world-store';
 import { characterSummary } from '@/utils/character-summary';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -44,14 +43,13 @@ import { useRouter } from 'vue-router';
 const { t } = useI18n();
 const router = useRouter();
 const characterStore = useCharacterStore();
-const worldStore = useWorldStore();
 
 const settingsOpen = ref(false);
 const confirmOpen = ref(false);
 
 // The name as the home card shows it.
 const name = computed(() => {
-    const world = worldStore.world;
+    const world = characterStore.world;
     const unnamed = t('HomeDeck.unnamed');
     return world ? characterSummary(characterStore.character, world, unnamed).name : unnamed;
 });

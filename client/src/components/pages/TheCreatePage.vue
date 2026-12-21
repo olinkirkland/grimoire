@@ -1,5 +1,5 @@
 <template>
-    <main class="create flex flex-col grow min-h-0">
+    <main class="create world-page flex flex-col grow min-h-0" :data-theme="theme">
         <CreationRail class="shrink-0" :entries="entries" :current="currentIndex" :missing="missing" :labels="labels" />
         <section class="create__content grow overflow-y-auto overflow-x-hidden p-6 max-md:p-3">
             <div class="create__column flex flex-col gap-4 mx-auto">
@@ -10,9 +10,9 @@
                     @dismiss="characterStore.dismissNotice()"
                 />
                 <Notice
-                    v-if="worldStore.errors.length && !problemsDismissed"
+                    v-if="worldErrors.length && !problemsDismissed"
                     data-world-problems
-                    :message="t('Create.world-problems', { count: worldStore.errors.length }, worldStore.errors.length)"
+                    :message="t('Create.world-problems', { count: worldErrors.length }, worldErrors.length)"
                     :dismiss-label="t('Notice.dismiss')"
                     @dismiss="problemsDismissed = true"
                 />
@@ -77,6 +77,7 @@ import { useWorldStore } from '@/store/world-store';
 import { creationPages } from '@/utils/creation-pages';
 import { missingForBlocks } from '@/utils/missing-picks';
 import { useStepDirection } from '@/utils/step-direction';
+import { resolveTheme } from '@/utils/theme';
 import { computed, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -92,10 +93,14 @@ const characterStore = useCharacterStore();
 const worldStore = useWorldStore();
 const { fields, world, write } = useCharacterFields();
 
-// The active world is unfinished: say so once per world, and where to look.
+// The page shows its character's world's theme.
+const theme = computed(() => resolveTheme(world.value?.theme));
+
+// The character's world is unfinished: say so once per world, and where to look.
+const worldErrors = computed(() => worldStore.errorsOf(characterStore.character.worldId));
 const problemsDismissed = ref(false);
 watch(
-    () => worldStore.world.id,
+    () => characterStore.character.worldId,
     () => (problemsDismissed.value = false)
 );
 

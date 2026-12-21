@@ -85,9 +85,6 @@ export function writeLastPages(value: Record<string, unknown>): boolean {
 /** The worlds the player made or imported: a JSON array of world documents, valid or not. The default world is never stored. */
 export const WORLDS_KEY = 'grimoire-worlds.worlds';
 
-/** The id of the active world, the one new characters are made in. */
-export const ACTIVE_WORLD_KEY = 'grimoire-worlds.active-world';
-
 export function readWorlds(): StoredRead {
     return readJson(WORLDS_KEY);
 }
@@ -95,15 +92,6 @@ export function readWorlds(): StoredRead {
 /** Saves the whole library. Returns false when storage is unavailable or full. */
 export function writeWorlds(value: unknown[]): boolean {
     return writeRaw(WORLDS_KEY, JSON.stringify(value));
-}
-
-export function readActiveWorldId(): string | null {
-    const raw = storage()?.getItem(ACTIVE_WORLD_KEY) ?? null;
-    return raw === null || raw === '' ? null : raw;
-}
-
-export function writeActiveWorldId(id: string) {
-    writeRaw(ACTIVE_WORLD_KEY, id);
 }
 
 /** About how many bytes a key's value takes in storage (two per UTF-16 code unit, as browsers count); 0 when unset. */

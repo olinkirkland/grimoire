@@ -1,7 +1,7 @@
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
-import { useWorldStore } from '@/store/world-store';
+import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp, h, nextTick, type App } from 'vue';
@@ -15,7 +15,7 @@ function mount(fields: Record<string, string | string[]>, mode?: TalentPickerBlo
     document.body.appendChild(root);
     const pinia = createPinia();
     setActivePinia(pinia);
-    const world = useWorldStore().world;
+    const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
     const block = world?.steps.flatMap((step) => step.blocks).find((candidate) => candidate.type === 'talent-picker');
     if (!block) throw new Error('fixture changed');
     const store = useCharacterStore();

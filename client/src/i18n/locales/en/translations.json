@@ -140,7 +140,7 @@
         "copy-failed": "Couldn't copy the link. You can copy it from here:",
         "save": "Save to my characters",
         "shared": "A shared character, read-only.",
-        "other-world": "This character was made in another world ({world}). It can be viewed but not saved here.",
+        "other-world": "This character was made in a world that isn't in your library ({world}). It can be viewed but not saved here.",
         "loading": "Opening the character…",
         "not-found": "There's no saved character here. It may have been deleted.",
         "back-home": "Back to your characters",
@@ -154,22 +154,20 @@
         "invalid": "That character doesn't match its world: some answers aren't valid.",
         "unreadable": "The file couldn't be read.",
         "bad-link": "This share link is broken or incomplete.",
-        "other-world-import": "That character was made in another world ({world}), so it can only be viewed, not saved here."
+        "other-world-import": "That character was made in a world that isn't in your library ({world}), so it can't be saved here."
     },
     "Worlds": {
         "Panel": {
-            "label": "World",
+            "label": "Worlds",
             "manage": "Manage worlds"
         },
         "Manage": {
             "title": "Manage Worlds",
-            "intro": "A world defines the steps and content for making a character. Every character is made in a world: use one to build characters in it, or edit your own.",
+            "intro": "A world defines the steps and content for making a character. Each character is made in the world you pick when you start it. Duplicate a world to build on it, or edit your own.",
             "new": "New world",
             "import": "Import",
             "read-only": "Read-only",
             "problems": "No problems | 1 problem | {count} problems",
-            "use": "Use",
-            "current": "Current",
             "duplicate": "Duplicate",
             "edit": "Edit"
         },
@@ -185,11 +183,11 @@
             "unreadable": "The file couldn't be read.",
             "invalid": "That world isn't valid, so it wasn't imported. {first} | That world has {count} problems, so it wasn't imported. The first: {first}"
         },
-        "Switch": {
-            "title": "Switch worlds?",
-            "body": "This character belongs to {world}. Switch to that world?",
-            "confirm": "Switch",
-            "cancel": "Cancel"
+        "Pick": {
+            "title": "Choose a World",
+            "intro": "Pick the world to make this character in.",
+            "start": "Start",
+            "invalid": "Can't be used yet: it has 1 problem. | Can't be used yet: it has {count} problems."
         },
         "Notice": {
             "invalid-library": "A saved world couldn't be read, so it was removed.",
