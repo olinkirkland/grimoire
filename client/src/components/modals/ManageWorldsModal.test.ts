@@ -50,23 +50,24 @@ async function openManage() {
 }
 
 function openCard(root: HTMLElement, name: string) {
-    const card = Array.from(root.querySelectorAll('.character-card')).find(
-        (candidate) => candidate.querySelector('h2')?.textContent === name
+    const button = Array.from(root.querySelectorAll<HTMLButtonElement>('button.character-card')).find(
+        (candidate) => candidate.querySelector('[data-card-name]')?.textContent === name
     );
-    const button = card?.querySelector<HTMLButtonElement>('button.open');
     if (!button) throw new Error(`no card for ${name}`);
     button.click();
 }
 
-describe('world panel and Manage worlds', () => {
+describe('Manage worlds', () => {
     beforeEach(() => {
         localStorage.clear();
         document.body.innerHTML = '';
     });
 
-    it('shows the way into the world library at the foot of Home, with no current world', async () => {
+    it('shows the way into the world library in the Home header, with no current world', async () => {
         const { root, unmount } = await mountHome();
-        expect(root.querySelector('[data-world-panel]')?.textContent).toContain('Worlds');
+        expect(root.querySelector('[data-home-header] [data-action="manage-worlds"]')?.textContent).toContain(
+            'Manage Worlds'
+        );
         expect(root.querySelector('[data-world-name]')).toBeNull();
         unmount();
     });

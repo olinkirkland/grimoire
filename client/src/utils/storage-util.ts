@@ -99,3 +99,14 @@ export function storedBytes(key: string): number {
     const raw = storage()?.getItem(key) ?? null;
     return raw === null ? 0 : raw.length * 2;
 }
+
+/** How Home sorts the characters (a sort id, validated by the caller). */
+export const HOME_SORT_KEY = 'grimoire-worlds.home-sort';
+
+export function readHomeSort(): string | null {
+    return storage()?.getItem(HOME_SORT_KEY) ?? null;
+}
+
+export function writeHomeSort(sort: string): boolean {
+    return writeRaw(HOME_SORT_KEY, sort);
+}

@@ -11,9 +11,21 @@
         "open-named": "Open {name}",
         "unnamed": "Unnamed",
         "new": "New Character",
-        "previous": "Previous characters",
-        "next": "More characters",
         "load": "Import Character"
+    },
+    "Home": {
+        "manage-worlds": "Manage Worlds",
+        "continue-heading": "Continue Last Session",
+        "continue": "Continue",
+        "continue-named": "Continue {name}",
+        "getting-started": "Getting Started",
+        "import-world": "Import World",
+        "characters": "Your Characters ({count})",
+        "sort-by": "Sort by",
+        "sort-edited": "Last modified",
+        "sort-name": "A–Z",
+        "last-edited": "Last edited {time}",
+        "footer": "Grimoire keeps your characters and worlds in this browser."
     },
     "Crucible": {
         "choose": "Choose",
@@ -157,10 +169,6 @@
         "other-world-import": "That character was made in a world that isn't in your library ({world}), so it can't be saved here."
     },
     "Worlds": {
-        "Panel": {
-            "label": "Worlds",
-            "manage": "Manage worlds"
-        },
         "Manage": {
             "title": "Manage Worlds",
             "intro": "A world defines the steps and content for making a character. Each character is made in the world you pick when you start it. Duplicate a world to build on it, or edit your own.",
