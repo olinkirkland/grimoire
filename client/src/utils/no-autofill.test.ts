@@ -24,6 +24,8 @@ function expectQuiet(element: Element | null) {
     expect(element?.getAttribute('data-1p-ignore')).not.toBeNull();
     expect(element?.getAttribute('data-lpignore')).toBe('true');
     expect(element?.getAttribute('data-form-type')).toBe('other');
+    expect(element?.getAttribute('data-bwignore')).not.toBeNull();
+    expect(element?.getAttribute('data-np-skip')).not.toBeNull();
 }
 
 describe('shared text inputs', () => {

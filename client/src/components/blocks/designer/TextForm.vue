@@ -4,7 +4,7 @@
             :label="t('Designer.Field.body')"
             name="body"
             multiline
-            :hint="t('Designer.Field.markup-hint')"
+            :hint="t('Designer.Field.text-body-hint')"
             :value="fields.body"
             @update="set('body', $event)"
         />

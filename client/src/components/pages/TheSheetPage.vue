@@ -29,7 +29,13 @@
 
         <div v-if="message" class="sheet-page__notice w-full flex flex-col gap-2">
             <Notice :message="message" :dismiss-label="t('Notice.dismiss')" @dismiss="dismiss" />
-            <input v-if="fallbackLink" class="sheet-page__link w-full p-2" readonly :value="fallbackLink" />
+            <input
+                v-if="fallbackLink"
+                class="sheet-page__link w-full p-2"
+                readonly
+                :value="fallbackLink"
+                v-bind="NO_AUTOFILL"
+            />
         </div>
 
         <p v-if="view.status === 'loading'" class="muted">{{ t('SheetPage.loading') }}</p>
@@ -64,6 +70,7 @@ import { useWorldStore } from '@/store/world-store';
 import { exportFileName, readCharacter, withSnapshot } from '@/utils/character-io';
 import { SUMMARY_BINDS } from '@/utils/character-summary';
 import { copyText, downloadJson } from '@/utils/file-util';
+import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { decodeSharePayload, encodeSharePayload, shareUrl } from '@/utils/share-link';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';

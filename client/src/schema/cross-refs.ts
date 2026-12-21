@@ -1,6 +1,8 @@
 import { getBlockType } from '@/blocks/registry';
 import type { RefSite } from '@/blocks/block-type';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
+import { markupVariables } from '@/utils/markup';
+import { variableProblem } from '@/utils/text-variables';
 import { PATHS_SOURCE, LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
 import { indexBinds, walkBlocks } from './world-index';
@@ -74,9 +76,27 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         check(path, refs.binds, (ref) => binds.has(ref), 'an existing bind');
     }
 
+    errors.push(...checkTextVariables(world));
     errors.push(...checkPathTalents(world));
     errors.push(...checkPrerequisites(world));
     errors.push(...checkPayloads(world));
+    return errors;
+}
+
+/**
+ * Every `{{bind.path}}` in a Text block's body must name a bind (or a part of one, like `stats.brawn`), or it
+ * would show nothing. Brace text that isn't shaped like a path is plain text, not a variable, so it isn't checked.
+ */
+function checkTextVariables(world: World): CrossRefIssue[] {
+    const errors: CrossRefIssue[] = [];
+    const binds = indexBinds(world);
+    for (const { block, path } of walkBlocks(world)) {
+        if (block.type !== 'text') continue;
+        for (const variable of new Set(markupVariables(block.body))) {
+            const message = variableProblem(world, variable, binds);
+            if (message) errors.push({ path: [...path, 'body'], message });
+        }
+    }
     return errors;
 }
 

@@ -1,14 +1,42 @@
 /**
- * The tiny markup world text may use: `**bold**`, `_italic_` and line breaks. Parsed into nodes that
- * a component renders as elements, so world text is never treated as HTML.
+ * The tiny markup world text may use: `**bold**`, `_italic_`, line breaks and `{{bind.path}}` variables (a
+ * character's answer, filled in when the text is shown). Parsed into nodes that a component renders as elements,
+ * so world text, and the answers put into it, are never treated as HTML or markup.
  */
 export type MarkupNode =
     | { type: 'text'; text: string }
+    | { type: 'variable'; path: string }
     | { type: 'strong'; children: MarkupNode[] }
     | { type: 'em'; children: MarkupNode[] }
     | { type: 'break' };
 
 type Closer = '**' | '_' | null;
+
+/**
+ * A variable: a bind path (dot-separated ids) in double braces, spaces allowed inside them. Anything else in
+ * braces (`{{ two words }}`, `{{}}`) is not a variable and stays as written.
+ */
+const VARIABLE = /\{\{\s*([a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*)\s*\}\}/y;
+
+/** The variable starting at `index`, if there is one. */
+function variableAt(text: string, index: number): { path: string; end: number } | null {
+    VARIABLE.lastIndex = index;
+    const match = VARIABLE.exec(text);
+    return match ? { path: match[1], end: VARIABLE.lastIndex } : null;
+}
+
+/** The bind paths of every variable in `text`, in order, repeats kept. */
+export function markupVariables(text: string): string[] {
+    const paths: string[] = [];
+    const walk = (nodes: MarkupNode[]) => {
+        for (const node of nodes) {
+            if (node.type === 'variable') paths.push(node.path);
+            else if (node.type === 'strong' || node.type === 'em') walk(node.children);
+        }
+    };
+    walk(parseMarkup(text));
+    return paths;
+}
 
 interface ParseState {
     nodes: MarkupNode[];
@@ -74,6 +102,15 @@ function parseFrom(text: string, start: number, closer: Closer): ParseState {
             continue;
         }
 
+        if (char === '{') {
+            const variable = variableAt(text, index);
+            if (variable) {
+                nodes.push({ type: 'variable', path: variable.path });
+                index = variable.end;
+                continue;
+            }
+        }
+
         if (char === '\n') {
             nodes.push({ type: 'break' });
             index += 1;
@@ -98,6 +135,7 @@ export function plainText(nodes: MarkupNode[]): string {
         .map((node) => {
             if (node.type === 'text') return node.text;
             if (node.type === 'break') return '\n';
+            if (node.type === 'variable') return `{{${node.path}}}`;
             return plainText(node.children);
         })
         .join('');
