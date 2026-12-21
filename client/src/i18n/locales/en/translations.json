@@ -349,6 +349,7 @@
             "other-placeholder": "Type a value",
             "body": "Text",
             "markup-hint": "**bold** for game terms, _italic_ for examples.",
+            "text-body-hint": "Supports **bold**, _italic_ and {'{{'}bind.path{'}}'} variables, which show the character’s answer at that bind: “Born {'{{'}heritage.name{'}}'}.”",
             "badge": "Badge",
             "badge-hint": "The ribbon’s text, such as “Guide” or “Optional”. Leave it empty for no ribbon.",
             "badge-color": "Badge colour",
