@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #140 -->
+<!-- Next available ID: #142 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -29,3 +29,5 @@ Design: `design/modular-worlds.md`.
 - [ ] #137 **Remove the Crucible block** (S, after #135): delete the crucible block type, player view, designer form, palette tile, `ui/CrucibleCard`, its uses in the default Grimwild world and test world, and its tests. Format change, no migration.
 - [ ] #138 **Suggestions on Input Text / Input Text List** (L, after #137): optional `suggestion` on both blocks (enabled checkbox, designer text, World Data list ids, optional string templates like "{weapon_type} of {weapon_damage_type}"; no templates = words side by side). Player view: after the field, a frame at 10% opacity with no border holding a gray "Suggestion" badge, the designer's text, a randomize button (Input Text: replaces the value; Input Text List: adds an entry or fills the first empty one) and a button opening a modal. Modal: template picker (only with 2+ templates), one row per list with its current word, re-roll and lock, a live preview, "Use" (fills like randomize), and each list's words expandable read-only. No modal button when there's one list and no templates. Validation: templates only name assigned lists.
 - [ ] #139 **Nested blocks without their own panel in Edit mode** (S, after #135): on the Designer canvas, a block inside a Frame drops its own panel in Edit mode too, as in Test mode; selection outline, drag handle and hover still work.
+- [ ] #140 **World picker as a list** (S): `PickWorldModal` shows worlds as a vertical, scrollable list of full-width cards (name + full description); clicking a card starts the character, no Start button. Broken worlds stay listed, faded with their reason and not clickable. Cancel/close stays.
+- [ ] #141 **Home tidy** (S): drop the "Sort by" label (keep the dropdown, with an accessible label); drop Import World from the quick action panel (stays in Manage Worlds); no icon on the header's Manage Worlds button; Settings icon-only with tooltip and aria-label "Settings"; no play icon on the Continue button.
