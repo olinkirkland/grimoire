@@ -11,7 +11,6 @@
             :label="t('Designer.Field.source')"
             name="source"
             :options="sources"
-            :hint="t('Designer.Field.sources-hint')"
             :value="fields.source"
             @update="set('source', $event)"
         />

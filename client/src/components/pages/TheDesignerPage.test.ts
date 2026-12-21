@@ -108,7 +108,7 @@ describe('TheDesignerPage', () => {
         await click('[data-action="show-problems"]');
         expect(findAll('[data-problem]')[0]?.textContent).toContain('steps[0].blocks[1]');
         await click('[data-problems] .modal__close');
-        expect(find('[data-broken-block]')).not.toBeNull();
+        expect(find('[data-broken-block]')?.textContent).toContain('This Text block has problems');
         await click('[data-mode="test"]');
         expect(find('[data-canvas-block]')).toBeNull();
         expect(find('[data-designer-canvas]')?.textContent).toContain('Hello there');
@@ -287,12 +287,19 @@ describe('TheDesignerPage', () => {
 
     it('adds a block from the palette, edits it live and clears an optional field', async () => {
         await mountAt('/designer/half');
-        expect(find('[data-block-palette]')).not.toBeNull();
+        // The palette names block types in title case, from the same strings as the drawer's heading.
+        const palette = find('[data-block-palette]')?.textContent ?? '';
+        for (const name of ['Input Text', 'Input Text List', 'Plus and Minus', 'Talent Picker']) {
+            expect(palette).toContain(name);
+        }
         // Dragging is SortableJS's; the palette's drop hands the tile to dropBlock.
         useDesignerStore().dropBlock('text', { frame: null, index: 2 });
         await nextTick();
         expect(findAll('[data-canvas-block]')).toHaveLength(3);
         expect(find('[data-designer-form="text"]')).not.toBeNull();
+        // The drawer is headed by the block's type name, with no separate type line under it.
+        expect(findAll('[data-block-type]')).toHaveLength(1);
+        expect(find('h3[data-block-type]')?.textContent).toBe('Text');
         const body = find('[data-field="body"]') as HTMLTextAreaElement;
         body.value = 'Pick a name.';
         body.dispatchEvent(new Event('input'));

@@ -43,7 +43,6 @@
                 name="growth"
                 optional
                 multiline
-                :hint="t('Designer.Talent.growth-hint')"
                 :value="fields.growth ?? undefined"
                 @update="set('growth', $event)"
             />

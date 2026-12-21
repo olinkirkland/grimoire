@@ -26,7 +26,6 @@
                 :label="t('Designer.Path.tagline')"
                 name="tagline"
                 optional
-                :hint="t('Designer.Path.tagline-hint')"
                 :value="fields.tagline"
                 @update="set('tagline', $event)"
             />
@@ -42,7 +41,6 @@
             <RefInput
                 :label="t('Designer.Path.core-talent')"
                 name="coreTalent"
-                :hint="t('Designer.Path.core-talent-hint')"
                 :options="coreTalents"
                 :value="fields.coreTalent"
                 @update="set('coreTalent', $event ?? '')"

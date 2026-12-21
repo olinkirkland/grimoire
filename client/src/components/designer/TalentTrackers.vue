@@ -3,7 +3,6 @@
         :label="t('Designer.Talent.trackers')"
         name="trackers"
         optional
-        :hint="t('Designer.Talent.trackers-hint')"
         :add-label="t('Designer.Talent.add-tracker')"
         :items="trackers"
         :create="create"

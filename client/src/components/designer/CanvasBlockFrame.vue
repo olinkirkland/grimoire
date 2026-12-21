@@ -47,6 +47,7 @@
 
 <script setup lang="ts">
 import { playerViews } from '@/components/blocks/player';
+import { getBlockType } from '@/blocks/registry';
 import DragHandle from '@/components/ui/DragHandle.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord } from '@/utils/block-fields';
@@ -64,7 +65,11 @@ const emit = defineEmits<{ select: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const typeLabel = computed(() => props.item.type ?? t('Designer.unknown-type'));
+const typeLabel = computed(() => {
+    const type = props.item.type;
+    if (!type) return t('Designer.unknown-type');
+    return getBlockType(type) ? t(`Designer.Blocks.${type}.name`) : type;
+});
 const frameStyle = computed(() => blockRecord(props.item.raw).style);
 
 function isSelected(child: CanvasBlock): boolean {

@@ -237,7 +237,6 @@
         },
         "Drawer": {
             "label": "Properties",
-            "block": "Block",
             "close": "Close",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
             "json": "JSON",
@@ -275,14 +274,14 @@
         "Blocks": {
             "text": {
                 "name": "Text",
-                "description": "Instructions, advice, an example or a growth note."
+                "description": "A block of markdown text with an optional badge."
             },
             "text-field": {
-                "name": "Text field",
+                "name": "Input Text",
                 "description": "One labelled input, such as a name."
             },
             "text-list": {
-                "name": "Text list",
+                "name": "Input Text List",
                 "description": "Several inputs, fixed or growable, such as features."
             },
             "choice": {
@@ -290,8 +289,8 @@
                 "description": "Pick one or more options from a list, the paths or earlier answers."
             },
             "plus-minus": {
-                "name": "Plus and minus",
-                "description": "Pick what the character is and isn’t from one list, such as traits."
+                "name": "Plus and Minus",
+                "description": "Checklist with additional 'negative' states. E.g., Pick two things you are and one thing you are not"
             },
             "crucible": {
                 "name": "Crucible",
@@ -302,7 +301,7 @@
                 "description": "Spend points on stats from a base value, up to a max."
             },
             "talent-picker": {
-                "name": "Talent picker",
+                "name": "Talent Picker",
                 "description": "The path’s core talent, then a number of picks."
             },
             "tracker": {
@@ -324,7 +323,6 @@
                 "glass": "Glass"
             },
             "blocks": "Blocks",
-            "blocks-hint": "Drag blocks into and out of the frame on the canvas. Click one to select it.",
             "no-blocks": "No blocks yet.",
             "drop-here": "Drag blocks here."
         },
@@ -363,7 +361,6 @@
             "placeholders": "Placeholders",
             "sources": "Options from",
             "source": "Options from",
-            "sources-hint": "A list, the paths, or another block’s answers.",
             "add-source": "Add source",
             "pick": "Picks",
             "pick-hint": "1 when empty.",
@@ -419,10 +416,8 @@
             "missing": "This path is no longer in the world.",
             "name": "Name",
             "tagline": "Tagline",
-            "tagline-hint": "A short line under the name, such as “Blademaster, Warrior, Sergeant”.",
             "description": "Description",
             "core-talent": "Core talent",
-            "core-talent-hint": "The talent every character on this path is given. Pick one of the core talents; several paths may share one.",
             "talents": "Talents",
             "talents-hint": "Other talents tied to this path. A path-only talent picker offers only these.",
             "add-talent": "Add talent",
@@ -441,12 +436,10 @@
             "core-hint": "Paths name a core talent as the talent they are based on; players are given it, never pick it.",
             "text": "Text",
             "growth": "Growth",
-            "growth-hint": "What the talent gains as the character grows.",
             "tags": "Tags",
             "tags-hint": "What holding this talent gives (e.g. spellcaster). Tag prerequisites read them.",
             "add-tag": "Add tag",
             "trackers": "Trackers",
-            "trackers-hint": "Boxes, die pools or counters the talent brings.",
             "add-tracker": "Add tracker",
             "page-section": "Talent page",
             "page-hint": "A talent with a page gets it right after the talent step, for players who pick it.",
