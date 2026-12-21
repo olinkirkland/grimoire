@@ -25,6 +25,8 @@ export interface SortableListOptions {
      * dropped among canvas blocks); a transfer's target place counts those.
      */
     targetRow?: string;
+    /** Draws the dragged row as one dashed drop line, whatever its own outline (see `markDropLine`). */
+    dropLine?: boolean;
 }
 
 /** A row moved from one list to another: the lists, and its place among the rows that move in each. */
@@ -75,6 +77,42 @@ export function rowsBefore(item: HTMLElement, selector: string): number {
     for (let sibling = item.previousElementSibling; sibling; sibling = sibling.previousElementSibling)
         if (sibling.matches(selector)) count++;
     return count;
+}
+
+/** The attribute on a row while it is drawn as the drop line; its children are hidden by it. */
+export const DROP_LINE_ATTRIBUTE = 'data-drop-line';
+
+/** The drop line's look, set inline with `!important` so no outline of the row (scoped, hovered, selected) shows. */
+const DROP_LINE_STYLE: Record<string, string> = {
+    height: '0',
+    'min-height': '0',
+    padding: '0',
+    'border-right-style': 'none',
+    'border-bottom-style': 'none',
+    'border-left-style': 'none',
+    'border-top-style': 'dashed',
+    'border-top-width': '2px',
+    'border-top-color': 'var(--primary)',
+    'border-radius': '0',
+    outline: 'none',
+    background: 'none',
+    'box-shadow': 'none'
+};
+
+/**
+ * Draws a dragged row as the drop line: a box with no height and only a dashed top edge, so one line shows (a
+ * dashed border all round would show its top and bottom edges as two lines on top of each other).
+ */
+export function markDropLine(item: HTMLElement) {
+    item.setAttribute(DROP_LINE_ATTRIBUTE, '');
+    for (const [property, value] of Object.entries(DROP_LINE_STYLE))
+        item.style.setProperty(property, value, 'important');
+}
+
+/** Gives a row its own look back after a drag. */
+export function clearDropLine(item: HTMLElement) {
+    item.removeAttribute(DROP_LINE_ATTRIBUTE);
+    for (const property of Object.keys(DROP_LINE_STYLE)) item.style.removeProperty(property);
 }
 
 /** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
@@ -174,10 +212,12 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
                     origin = originCopy(event.item, options.rowAttribute);
                     event.item.after(origin);
+                    if (options.dropLine) markDropLine(event.item);
                 },
                 onEnd(event) {
                     origin?.remove();
                     origin = null;
+                    if (options.dropLine) clearDropLine(event.item);
                     finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
                 }
             });

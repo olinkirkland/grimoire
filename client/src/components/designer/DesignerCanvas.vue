@@ -113,7 +113,8 @@ useSortableList(blockList, {
     handle: '[data-drag-handle]',
     group: { name: CANVAS_GROUP },
     onReorder: (from, to) => designer.reorderBlock(from, to),
-    onTransfer: canvasTransfer(designer.transferBlock)
+    onTransfer: canvasTransfer(designer.transferBlock),
+    dropLine: true
 });
 const emptyText = computed(() =>
     t(owner.value?.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks')

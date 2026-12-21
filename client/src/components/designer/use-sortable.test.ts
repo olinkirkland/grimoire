@@ -1,7 +1,16 @@
 import { readFileSync } from 'node:fs';
 import type { SortableEvent } from 'sortablejs';
 import { describe, expect, it, vi } from 'vitest';
-import { finishDrop, matchGhostLook, ORIGIN_CLASS, originCopy, rowsBefore } from './use-sortable';
+import {
+    clearDropLine,
+    DROP_LINE_ATTRIBUTE,
+    finishDrop,
+    markDropLine,
+    matchGhostLook,
+    ORIGIN_CLASS,
+    originCopy,
+    rowsBefore
+} from './use-sortable';
 
 function list(...names: string[]): HTMLElement {
     const element = document.createElement('ol');
@@ -126,5 +135,32 @@ describe('palette drop', () => {
     it('keeps the palette frame tile out of frames', () => {
         const source = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
         expect(source).toContain("row.getAttribute('data-add-block') !== 'frame'");
+    });
+});
+
+describe('drop line', () => {
+    it('draws the dragged row as one dashed top edge, overriding its own outline, and gives its look back', () => {
+        const row = document.createElement('div');
+        row.innerHTML = '<span class="drag-handle"></span><div class="panel"></div>';
+        markDropLine(row);
+        expect(row.hasAttribute(DROP_LINE_ATTRIBUTE)).toBe(true);
+        expect(row.style.getPropertyValue('height')).toBe('0px');
+        expect(row.style.getPropertyPriority('height')).toBe('important');
+        // No box: no border but the top one, no padding, no outline.
+        expect(row.style.getPropertyValue('border-bottom-style')).toBe('none');
+        expect(row.style.getPropertyValue('border-left-style')).toBe('none');
+        expect(row.style.getPropertyValue('border-top-style')).toBe('dashed');
+        expect(row.style.getPropertyValue('border-top-width')).toBe('2px');
+        expect(row.style.getPropertyValue('padding-top')).toBe('0px');
+        clearDropLine(row);
+        expect(row.hasAttribute(DROP_LINE_ATTRIBUTE)).toBe(false);
+        expect(row.getAttribute('style') ?? '').toBe('');
+    });
+
+    it('hides everything inside the drop line, on every canvas list and the palette', () => {
+        const frame = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
+        expect(frame).toMatch(/\[data-drop-line\] > \* \{\s*display: none !important;/);
+        for (const file of ['CanvasBlockFrame.vue', 'DesignerCanvas.vue', 'BlockPalette.vue'])
+            expect(readFileSync(`src/components/designer/${file}`, 'utf8'), file).toContain('dropLine: true');
     });
 });
