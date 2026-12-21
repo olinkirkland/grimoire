@@ -1,5 +1,7 @@
 # Ideas
 
+- Rename 
+
 # Ideas for later, only for user
 
 - Selection components to replace the Crucible block (suggestions 2026-12-20; the World JSON block types change, so this needs user approval and a design variation page first):
