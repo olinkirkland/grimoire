@@ -35,7 +35,13 @@
             </div>
         </div>
         <!-- The player view, shown but not usable: a click anywhere on it selects the block. -->
-        <div v-else class="canvas-block__view" inert>
+        <div
+            v-else
+            class="canvas-block__view"
+            :class="{ 'canvas-block__view--bare': item.inner !== undefined }"
+            data-canvas-view
+            inert
+        >
             <component :is="playerViews[item.block.type]" v-if="item.block" :block="item.block" />
             <p v-else class="canvas-block__problem flex items-center gap-2.5" data-broken-block>
                 <i class="fas fa-exclamation-triangle"></i>
@@ -157,6 +163,14 @@ useSortableList(innerList, {
 
 .canvas-block--broken {
     border-color: var(--color-gold);
+}
+
+// A block inside a frame drops its own panel (its root card), as in Test mode: the frame is the panel.
+.canvas-block__view--bare > :deep(.card) {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
 }
 
 .canvas-block__problem {

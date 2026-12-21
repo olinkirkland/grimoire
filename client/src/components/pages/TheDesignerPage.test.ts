@@ -302,6 +302,24 @@ describe('TheDesignerPage', () => {
         expect(useWorldStore().worldById('half')?.steps).toHaveLength(1);
     });
 
+    it('drops the panel of a block nested in a frame on the Edit canvas, keeping the block selectable', async () => {
+        await mountAt('/designer/half');
+        useDesignerStore().dropBlock('frame', { frame: null, index: 2 });
+        useDesignerStore().dropBlock('text', { frame: 2, index: 0 });
+        await nextTick();
+        const nested = find('[data-canvas-frame="2"] [data-canvas-block="2.0"]');
+        expect(nested).not.toBeNull();
+        expect(nested?.querySelector('[data-canvas-view]')?.classList.contains('canvas-block__view--bare')).toBe(true);
+        expect(nested?.querySelector('[data-drag-handle]')).not.toBeNull();
+        (nested as HTMLElement).click();
+        await nextTick();
+        expect(nested?.classList.contains('canvas-block--selected')).toBe(true);
+        // A block on the page itself keeps its panel.
+        expect(find('[data-canvas-block="0"] [data-canvas-view]')?.classList.contains('canvas-block__view--bare')).toBe(
+            false
+        );
+    });
+
     it('adds a block from the palette, edits it live and clears an optional field', async () => {
         await mountAt('/designer/half');
         // The palette names block types in title case, from the same strings as the drawer's heading.

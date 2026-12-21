@@ -33,7 +33,7 @@ export interface BlockRefs {
     sources?: RefSite[];
     /** References that must name a world list. */
     lists?: RefSite[];
-    /** References that must name another block's bind (the crucible `target`…). */
+    /** References that must name another block's bind. */
     binds?: RefSite[];
 }
 

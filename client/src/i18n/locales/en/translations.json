@@ -27,13 +27,6 @@
         "last-edited": "Last edited {time}",
         "footer": "Grimoire keeps your characters and worlds in this browser."
     },
-    "Crucible": {
-        "choose": "Choose",
-        "copy": "Copy",
-        "heading": "{title} Crucible",
-        "no-data": "Roll to start",
-        "roll": "Roll"
-    },
     "Inspector": {
         "title": "JSON inspector",
         "hint": "~ toggles · Esc closes · arrows move · Enter expands · C copies a path",
@@ -97,10 +90,6 @@
             "plus": "You are",
             "minus": "You aren't",
             "none": "Not chosen"
-        },
-        "Crucible": {
-            "use": "Use “{phrase}”",
-            "full": "The list is full. Clear an entry to add another."
         },
         "Stats": {
             "points-left": "No points left to spend (of {total}) | 1 point left to spend (of {total}) | {left} points left to spend (of {total})",
@@ -297,10 +286,6 @@
             "plus-minus": {
                 "name": "Plus and Minus",
                 "description": "Checklist with additional 'negative' states. E.g., Pick two things you are and one thing you are not"
-            },
-            "crucible": {
-                "name": "Crucible",
-                "description": "Roll or pick a word from lists into another field."
             },
             "stats": {
                 "name": "Stats",

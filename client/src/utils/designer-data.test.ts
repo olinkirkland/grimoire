@@ -16,18 +16,18 @@ const DOCUMENT: WorldDocument = {
         {
             id: 'bulwark',
             name: 'Bulwark',
-            blocks: [{ type: 'crucible', lists: ['lists.styles'], target: 'x' }]
+            blocks: [{ type: 'choice', source: 'lists.styles' }]
         }
     ],
     steps: [
-        { id: 'a', blocks: [{ type: 'crucible', lists: ['lists.origins', 'lists.origins', 'paths'] }] },
+        { id: 'a', blocks: [{ type: 'choice', source: ['lists.origins', 'lists.origins', 'paths'] }] },
         { id: 'b', blocks: [{ type: 'choice', source: 'lists.unused' }] },
         'junk'
     ]
 };
 
 describe('designer data', () => {
-    it('lists paths, core talents, talents and lists in order, with no crucible tag on lists', () => {
+    it('lists paths, core talents, talents and lists in order', () => {
         const items = dataItems(DOCUMENT);
         expect(items.map((item) => `${item.kind}:${item.name}`)).toEqual([
             'path:Fighter',
@@ -38,8 +38,6 @@ describe('designer data', () => {
             'list:Styles',
             'list:unused'
         ]);
-        const lists = items.filter((item) => item.kind === 'list');
-        expect(lists.every((item) => !('crucible' in item))).toBe(true);
         expect(dataItems({ id: 'w', name: 'W', lists: [] })).toEqual([]);
     });
 

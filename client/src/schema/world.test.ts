@@ -34,7 +34,6 @@ describe('parseWorld', () => {
             'text-list',
             'choice',
             'plus-minus',
-            'crucible',
             'stats',
             'talent-picker',
             'tracker'
@@ -125,14 +124,6 @@ describe('parseWorld', () => {
         if (typeof item === 'string') throw new Error('fixture changed');
         (item as Record<string, unknown>).tags = ['elves'];
         expectError(tagged, 'lists.backgrounds.items[0]', /tags/);
-    });
-
-    it('rejects a crucible list that does not exist', () => {
-        const w = world();
-        const crucible = w.steps[0].blocks[1];
-        if (crucible.type !== 'crucible') throw new Error('fixture changed');
-        crucible.lists[1] = 'lists.nowhere';
-        expectError(w, 'steps[0].blocks[1].lists[1]', /not an existing list/);
     });
 
     it('rejects a talent that names a path: paths name their talents', () => {

@@ -58,7 +58,7 @@ export function sourceOptions(
         .map((word) => ({ id: word, label: word }));
 }
 
-/** Option labels of a list, keyed by id (crucible words are written as labels). */
+/** Option labels of a list, keyed by id. */
 export function listLabels(world: World, listRef: string): { ids: string[]; labels: Map<string, string> } {
     const entries = world.lists[listRef.slice(LIST_PREFIX.length)]?.items ?? [];
     return { ids: entries.map(itemId), labels: new Map(entries.map((entry) => [itemId(entry), itemLabel(entry)])) };
