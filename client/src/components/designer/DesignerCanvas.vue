@@ -1,6 +1,7 @@
 <template>
     <section
-        class="designer-canvas grow overflow-y-auto overflow-x-hidden p-6"
+        class="designer-canvas world-page grow overflow-y-auto overflow-x-hidden p-6"
+        :data-theme="theme"
         :data-canvas-mode="designer.mode"
         data-designer-canvas
     >
@@ -57,6 +58,7 @@ import { canvasBlocks, frameNumber } from '@/utils/designer-canvas';
 import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
 import { railPosition } from '@/utils/designer-rail';
 import { useStepDirection } from '@/utils/step-direction';
+import { DEFAULT_THEME, documentTheme } from '@/utils/theme';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CanvasBlockFrame from './CanvasBlockFrame.vue';
@@ -79,6 +81,8 @@ provideFieldContext({
     write: designer.writeTestField
 });
 
+// The world's own theme paints the canvas only; the rest of the designer stays Grimwild Light.
+const theme = computed(() => (designer.draft ? documentTheme(designer.draft) : DEFAULT_THEME));
 const owner = computed(() => designer.blockOwner);
 const stepLabel = computed(() => rawStepLabel(designer.steps[designer.stepIndex]));
 const hasPage = computed(

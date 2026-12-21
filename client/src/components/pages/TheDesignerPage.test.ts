@@ -134,7 +134,7 @@ describe('TheDesignerPage', () => {
         await vi.waitFor(() => expect(find('[data-problems]')).toBeNull());
     });
 
-    it('deletes the world being edited from World Settings and goes Home', async () => {
+    it('deletes the world being edited from Properties and goes Home', async () => {
         await mountAt('/designer/half');
         await click('[data-designer-bar] [data-action="world-settings"]');
         await vi.waitFor(() => expect(find('[data-settings-modal] [data-action="delete-world"]')).not.toBeNull());
@@ -205,7 +205,7 @@ describe('TheDesignerPage', () => {
         expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
     });
 
-    it('edits the world name in the World Settings dialog from the top bar', async () => {
+    it('edits the world name in the Properties dialog from the top bar', async () => {
         await mountAt('/designer/half');
         expect(find('[data-step-rail] [data-action="world-settings"]')).toBeNull();
         expect(find('[data-settings-modal]')).toBeNull();
@@ -220,6 +220,23 @@ describe('TheDesignerPage', () => {
         await click('[data-settings-modal] .modal__close');
         await vi.waitFor(() => expect(find('[data-settings-modal]')).toBeNull());
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');
+    });
+
+    it('picks the world theme from Properties and themes only the canvas', async () => {
+        await mountAt('/designer/half');
+        expect(find('[data-designer-canvas]')?.getAttribute('data-theme')).toBe('grimwild-light');
+        await click('[data-designer-bar] [data-action="world-settings"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal] [data-action="pick-theme"]')).not.toBeNull());
+        expect(find('[data-settings-modal] [data-action="pick-theme"]')?.textContent).toContain('Grimwild Light');
+        expect(find('[data-theme-picker]')).toBeNull();
+        await click('[data-settings-modal] [data-action="pick-theme"]');
+        await vi.waitFor(() => expect(find('[data-theme-picker]')).not.toBeNull());
+        await click('[data-theme-picker] [data-theme-card="woodland"]');
+        expect(useDesignerStore().draft?.theme).toBe('woodland');
+        await vi.waitFor(() => expect(find('[data-theme-picker]')).toBeNull());
+        expect(find('[data-designer-canvas]')?.getAttribute('data-theme')).toBe('woodland');
+        expect(find('[data-settings-modal] [data-action="pick-theme"]')?.textContent).toContain('Woodland');
+        expect(find('[data-designer-bar]')?.closest('[data-theme]')).toBeNull();
     });
 
     it('lets go of a selected block on a press outside it or on Escape, but not in the drawer or a dialog', async () => {

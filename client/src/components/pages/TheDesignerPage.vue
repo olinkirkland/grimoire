@@ -102,7 +102,7 @@ import {
 } from 'vue-router';
 
 // The World Designer for one library world (opened from Manage worlds). It edits a draft; nothing is stored
-// until Save. World Settings open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Exit without saving / Cancel), and so does closing the tab.
+// until Save. Properties open in a dialog from the top bar and write into the draft as they are typed. Leaving with unsaved changes asks first (Save / Exit without saving / Cancel), and so does closing the tab.
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -149,7 +149,7 @@ function onExport() {
     downloadJson(`${designer.worldId ?? 'world'}.json`, designer.draft);
 }
 
-/** World Settings hand over to the confirmation, so Cancel doesn't land back on the form. */
+/** Properties hand over to the confirmation, so Cancel doesn't land back on the form. */
 function askDelete() {
     showSettings.value = false;
     confirmDelete.value = true;

@@ -1,6 +1,6 @@
 <template>
     <header class="designer-bar flex items-center gap-5 px-5 py-2.5" data-designer-bar>
-        <!-- Name and World Settings take the space left over (the name shortens with an ellipsis); the mode toggle
+        <!-- Name and Properties take the space left over (the name shortens with an ellipsis); the mode toggle
              and the actions keep their full width, so nothing overlaps from 1024px up. -->
         <div class="flex items-center gap-3 grow min-w-0">
             <strong class="designer-bar__name min-w-0" data-designer-name>{{ name }}</strong>
@@ -56,7 +56,7 @@ import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: the world's name and World Settings, the Edit/Test toggle, the problem count, Export, Save
+// The designer's top bar: the world's name and Properties, the Edit/Test toggle, the problem count, Export, Save
 // and Exit. Each button is the page's to carry out (they may need a dialog).
 const emit = defineEmits<{ save: []; export: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
