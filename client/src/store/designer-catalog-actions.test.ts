@@ -189,12 +189,12 @@ describe('designer store: paths & talents', () => {
     it('sets and removes path and talent fields', () => {
         const store = useDesignerStore();
         store.open('catalog');
-        store.setPathField(0, 'also', 'Warrior');
+        store.setPathField(0, 'tagline', 'Warrior');
         store.setTalentField(0, 'core', false);
-        expect((store.draft?.paths as object[])[0]).toMatchObject({ also: 'Warrior' });
+        expect((store.draft?.paths as object[])[0]).toMatchObject({ tagline: 'Warrior' });
         expect((store.draft?.talents as object[])[0]).toMatchObject({ core: false });
-        store.setPathField(0, 'also', undefined);
-        expect('also' in (store.draft?.paths as object[])[0]).toBe(false);
+        store.setPathField(0, 'tagline', undefined);
+        expect('tagline' in (store.draft?.paths as object[])[0]).toBe(false);
     });
 
     it('edits, expands, reorders and removes list items', () => {

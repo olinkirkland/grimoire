@@ -46,10 +46,6 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         ...site,
         refs: getBlockType(site.block.type)?.refs(site.block) ?? {}
     }));
-    unique(
-        'block',
-        sites.flatMap(({ block, path }) => (block.id ? [{ id: block.id, path: [...path, 'id'] }] : []))
-    );
 
     const binds = new Set<string>();
     for (const { refs, path } of sites) {

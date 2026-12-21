@@ -12,7 +12,6 @@ const statSchema = z.strictObject({
 export const statsConfig = z
     .strictObject({
         type: z.literal('stats'),
-        id: idSchema.optional(),
         stats: z.array(statSchema).min(1),
         base: z.int().min(0),
         points: z.int().min(0),

@@ -44,7 +44,7 @@ export function sourceOptions(
         return world.paths.map((path) => ({
             id: path.id,
             label: path.name,
-            subtitle: path.also,
+            subtitle: path.tagline,
             text: path.description,
             path: { coreTalent: coreTalent(world, path.id)?.name }
         }));

@@ -880,7 +880,7 @@
         {
             "id": "fighter",
             "name": "Fighter",
-            "also": "Blademaster, Warrior, Sergeant",
+            "tagline": "Blademaster, Warrior, Sergeant",
             "description": "You become one with your weapon, and through it, you find your real purpose in this life.",
             "coreTalent": "weapon-mastery",
             "talents": [
@@ -896,7 +896,7 @@
         {
             "id": "wizard",
             "name": "Wizard",
-            "also": "Diviner, Evoker, Abjurer",
+            "tagline": "Diviner, Evoker, Abjurer",
             "description": "You wield arcane power through precise knowledge, casting spells from an ever-expanding repertoire.",
             "coreTalent": "spellcraft",
             "talents": [

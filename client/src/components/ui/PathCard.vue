@@ -11,7 +11,7 @@
     >
         <div class="path-card__plate flex flex-col items-center grow gap-2.5 p-6.5">
             <h1 class="path-card__name">{{ name }}</h1>
-            <p v-if="also" class="path-card__also">{{ also }}</p>
+            <p v-if="tagline" class="path-card__tagline">{{ tagline }}</p>
             <p class="path-card__ornament" aria-hidden="true">⬥⬥⬥</p>
             <p v-if="description" class="path-card__description">{{ description }}</p>
             <p v-if="coreTalent" class="path-card__core mt-auto flex gap-2 items-center">
@@ -30,7 +30,7 @@ import TalentIcon from './TalentIcon.vue';
 defineProps<{
     name: string;
     /** Other names for the path ("Blademaster, Warrior, Sergeant"). */
-    also?: string;
+    tagline?: string;
     description?: string;
     /** Name of the path's core talent. */
     coreTalent?: string;
@@ -55,7 +55,7 @@ const emit = defineEmits<{ toggle: [] }>();
         border-radius: 0.3rem;
     }
 
-    &__also {
+    &__tagline {
         font-style: italic;
         color: var(--surface-dark);
     }
@@ -82,7 +82,7 @@ const emit = defineEmits<{ toggle: [] }>();
         .path-card__plate {
             border-color: var(--primary);
         }
-        .path-card__also {
+        .path-card__tagline {
             color: var(--primary);
         }
         .path-card__ornament {

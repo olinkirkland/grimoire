@@ -1,4 +1,4 @@
-import { gameTextSchema, idSchema } from '@/schema/primitives';
+import { gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
@@ -9,7 +9,6 @@ export type BadgeColor = (typeof BADGE_COLORS)[number];
 /** Instructions, advice, an example or a growth note, with an optional badge ("Guide") in one of the colours. */
 export const textConfig = z.strictObject({
     type: z.literal('text'),
-    id: idSchema.optional(),
     body: gameTextSchema,
     /** The ribbon's text, game text the designer types. Missing or empty: no ribbon. */
     badge: z.string().optional(),

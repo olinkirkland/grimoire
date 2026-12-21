@@ -15,7 +15,7 @@ export const pathSchema = z.strictObject({
     id: idSchema,
     name: gameTextSchema,
     /** Other names for the path, e.g. "Blademaster, Warrior, Sergeant". */
-    also: gameTextSchema.optional(),
+    tagline: gameTextSchema.optional(),
     description: gameTextSchema,
     /** The core talent the path is based on: a talent with `core: true`. Several paths may share one. */
     coreTalent: idSchema,

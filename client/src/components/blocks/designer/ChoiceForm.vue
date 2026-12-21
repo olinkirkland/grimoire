@@ -38,14 +38,6 @@
             :value="fields.bind"
             @update="set('bind', $event)"
         />
-        <TextInput
-            :label="t('Designer.Field.id')"
-            name="id"
-            optional
-            :hint="t('Designer.Field.id-hint')"
-            :value="fields.id"
-            @update="set('id', $event)"
-        />
     </div>
 </template>
 
