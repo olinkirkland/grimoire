@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, idSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
@@ -6,7 +6,6 @@ import type { BlockType } from './block-type';
 export const textListConfig = z
     .strictObject({
         type: z.literal('text-list'),
-        id: idSchema.optional(),
         label: gameTextSchema.optional(),
         count: z.int().min(1),
         growable: z.boolean().optional(),

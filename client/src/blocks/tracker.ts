@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, idSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
@@ -10,7 +10,6 @@ import type { BlockType } from './block-type';
  */
 export const trackerConfig = z.strictObject({
     type: z.literal('tracker'),
-    id: idSchema.optional(),
     label: gameTextSchema,
     kind: z.enum(['boxes', 'pool', 'counter']),
     count: z.int().min(0),

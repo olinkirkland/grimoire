@@ -11,7 +11,7 @@
                 <PathCard
                     v-if="option.path"
                     :name="option.label"
-                    :also="option.subtitle"
+                    :tagline="option.subtitle"
                     :description="option.text"
                     :core-talent="option.path.coreTalent"
                     :selected="selected.includes(option.id)"

@@ -1,11 +1,10 @@
-import { bindPathSchema, gameTextSchema, idSchema, listRefSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema, listRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
 /** Click or roll a word from one or more lists into the field at `target`. Stores nothing itself. */
 export const crucibleConfig = z.strictObject({
     type: z.literal('crucible'),
-    id: idSchema.optional(),
     label: gameTextSchema.optional(),
     lists: z.array(listRefSchema).min(1),
     target: bindPathSchema

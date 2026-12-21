@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, idSchema, sourceRefSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema, sourceRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
@@ -6,7 +6,6 @@ import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 /** Pick `plus` options "you are" and `minus` "you aren't" from one list. */
 export const plusMinusConfig = z.strictObject({
     type: z.literal('plus-minus'),
-    id: idSchema.optional(),
     label: gameTextSchema.optional(),
     source: sourceRefSchema,
     plus: z.int().min(0),

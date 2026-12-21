@@ -23,12 +23,12 @@
                 @update="set('name', $event)"
             />
             <TextInput
-                :label="t('Designer.Path.also')"
-                name="also"
+                :label="t('Designer.Path.tagline')"
+                name="tagline"
                 optional
-                :hint="t('Designer.Path.also-hint')"
-                :value="fields.also"
-                @update="set('also', $event)"
+                :hint="t('Designer.Path.tagline-hint')"
+                :value="fields.tagline"
+                @update="set('tagline', $event)"
             />
             <TextInput
                 :label="t('Designer.Path.description')"

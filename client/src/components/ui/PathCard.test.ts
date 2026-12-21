@@ -6,7 +6,13 @@ let app: App | null = null;
 let root: HTMLElement;
 let toggles = 0;
 
-function mount(props: { name: string; also?: string; description?: string; coreTalent?: string; selected?: boolean }) {
+function mount(props: {
+    name: string;
+    tagline?: string;
+    description?: string;
+    coreTalent?: string;
+    selected?: boolean;
+}) {
     toggles = 0;
     root = document.createElement('div');
     document.body.appendChild(root);
@@ -17,7 +23,7 @@ function mount(props: { name: string; also?: string; description?: string; coreT
 
 const fighter = {
     name: 'Fighter',
-    also: 'Blademaster, Warrior',
+    tagline: 'Blademaster, Warrior',
     description: 'You become one with your weapon.',
     coreTalent: 'Weapon Mastery'
 };
@@ -31,7 +37,7 @@ describe('PathCard', () => {
     it('renders the name, other names, description and core talent', () => {
         const card = mount(fighter);
         expect(card.querySelector('h1')?.textContent).toBe('Fighter');
-        expect(card.querySelector('.path-card__also')?.textContent).toBe('Blademaster, Warrior');
+        expect(card.querySelector('.path-card__tagline')?.textContent).toBe('Blademaster, Warrior');
         expect(card.querySelector('.path-card__description')?.textContent).toBe('You become one with your weapon.');
         expect(card.querySelector('.path-card__core')?.textContent).toContain('Weapon Mastery');
         expect(card.querySelector('.path-card__core svg')).not.toBeNull();
@@ -39,7 +45,7 @@ describe('PathCard', () => {
 
     it('omits the other names and core talent when absent', () => {
         const card = mount({ name: 'Fighter', description: 'x' });
-        expect(card.querySelector('.path-card__also')).toBeNull();
+        expect(card.querySelector('.path-card__tagline')).toBeNull();
         expect(card.querySelector('.path-card__core')).toBeNull();
     });
 

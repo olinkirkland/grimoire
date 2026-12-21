@@ -23,14 +23,6 @@
                 </li>
             </ul>
         </FieldShell>
-        <TextInput
-            :label="t('Designer.Field.id')"
-            name="id"
-            optional
-            :hint="t('Designer.Field.id-hint')"
-            :value="fields.id"
-            @update="set('id', $event)"
-        />
     </div>
 </template>
 
@@ -40,7 +32,6 @@ import { getBlockType } from '@/blocks/registry';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import ListButton from '@/components/ui/ListButton.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
-import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, listValue } from '@/utils/block-fields';
 import { computed } from 'vue';

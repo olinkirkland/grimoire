@@ -32,7 +32,7 @@ World ──► Steps ──► Blocks
 
 1. **World:** settings, content lists, paths, talents, an ordered list of steps, labels and (later) the theme. (The sheet layout is removed for now; see [Sheet](#sheet).)
 2. **Step:** `{ id, label, blocks[] }`. Steps are data, so a world can add, remove, rename and reorder them. No step is special in code.
-3. **Block:** the only unit written in code. Each **block type** is one module with four parts:
+3. **Block:** the only unit written in code. Blocks have no `id` (removed 2026-12-20, #116); a block is found by its position and its `bind`. Each **block type** is one module with four parts:
 
 | Part              | What it is                                                                      |
 | ----------------- | ------------------------------------------------------------------------------- |
@@ -156,6 +156,8 @@ Book page numbers were removed from the format (2026-12-18): paths, talents and 
     "tags": ["spellcaster"]
 }
 ```
+
+A path may also carry an optional `tagline` (renamed from `also` on 2026-12-20, #113): a short italic line under its name, such as "Blademaster, Warrior, Sergeant".
 
 Validation (and the World Problems list) flags a `coreTalent` that is missing or not a core talent, and a `talents` entry that is missing or is a core talent. When a world loads leniently, a bad `talents` entry is dropped on its own; a bad `coreTalent` drops the path.
 

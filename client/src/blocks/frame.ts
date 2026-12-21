@@ -1,4 +1,4 @@
-import { idSchema } from '@/schema/primitives';
+import {} from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { leafBlockSchema } from './leaf-blocks';
@@ -13,7 +13,6 @@ export type FrameStyle = (typeof FRAME_STYLES)[number];
  */
 export const frameConfig = z.strictObject({
     type: z.literal('frame'),
-    id: idSchema.optional(),
     style: z.enum(FRAME_STYLES),
     blocks: z.array(leafBlockSchema)
 });

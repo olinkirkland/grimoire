@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, idSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { optionIdSchema, uniqueArray } from './options';
@@ -19,7 +19,6 @@ export type TalentMode = z.infer<typeof talentModeSchema>;
  */
 export const talentPickerConfig = z.strictObject({
     type: z.literal('talent-picker'),
-    id: idSchema.optional(),
     label: gameTextSchema.optional(),
     pathFrom: bindPathSchema,
     mode: talentModeSchema,
