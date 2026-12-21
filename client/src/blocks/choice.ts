@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, sourceRefSchema } from '@/schema/primitives';
+import { bindPathSchema, sourceRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType, RefSite } from './block-type';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
@@ -9,7 +9,6 @@ import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
  */
 export const choiceConfig = z.strictObject({
     type: z.literal('choice'),
-    label: gameTextSchema.optional(),
     /** One source, or several whose options are offered together (Mastered Theorem reads every theorem list). */
     source: z.union([sourceRefSchema, z.array(sourceRefSchema).min(1)]),
     pick: z.int().min(1).default(1),

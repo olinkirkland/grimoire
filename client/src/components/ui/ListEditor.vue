@@ -36,7 +36,7 @@
                         data-action="list-remove"
                         @click="remove(index)"
                     >
-                        <i class="fas fa-times"></i>
+                        <i class="fas fa-trash"></i>
                     </Button>
                 </div>
             </li>

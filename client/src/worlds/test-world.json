@@ -929,7 +929,6 @@
             "blocks": [
                 {
                     "type": "choice",
-                    "label": "Fighting Style",
                     "source": "lists.weapon-styles",
                     "pick": 1,
                     "bind": "talents.weapon-mastery.style"
@@ -1295,7 +1294,6 @@
             "blocks": [
                 {
                     "type": "choice",
-                    "label": "Mastered theorem",
                     "source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"],
                     "pick": 1,
                     "bind": "talents.mastered-theorem.theorem"
@@ -1316,7 +1314,6 @@
             "blocks": [
                 {
                     "type": "choice",
-                    "label": "Magic School",
                     "source": "lists.magic-schools",
                     "pick": 1,
                     "bind": "talents.specialty-school.school"
@@ -1375,7 +1372,6 @@
                 },
                 {
                     "type": "choice",
-                    "label": "Background",
                     "source": "lists.backgrounds",
                     "pick": 1,
                     "allowCustom": true,
@@ -1481,7 +1477,6 @@
                 },
                 {
                     "type": "choice",
-                    "label": "Path",
                     "source": "paths",
                     "pick": 1,
                     "bind": "path"

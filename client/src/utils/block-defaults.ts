@@ -28,7 +28,7 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
         case 'text-list':
             return { type, label: 'List', count: 3, bind: bind('list') };
         case 'choice':
-            return { type, label: 'Choose one', source, pick: 1, bind: bind('choice') };
+            return { type, source, pick: 1, bind: bind('choice') };
         case 'plus-minus':
             return { type, label: 'Traits', source, plus: 2, minus: 1, bind: bind('traits') };
         case 'crucible':

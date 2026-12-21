@@ -17,7 +17,7 @@
                     :aria-label="t('Create.TextList.remove')"
                     @click="onRemove(index)"
                 >
-                    <i class="fas fa-times"></i>
+                    <i class="fas fa-trash"></i>
                 </Button>
             </li>
         </ul>

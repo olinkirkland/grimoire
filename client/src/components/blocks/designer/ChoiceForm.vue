@@ -1,12 +1,5 @@
 <template>
     <div class="flex flex-col gap-5" data-designer-form="choice">
-        <TextInput
-            :label="t('Designer.Field.label')"
-            name="label"
-            optional
-            :value="fields.label"
-            @update="set('label', $event)"
-        />
         <StringListInput
             :label="t('Designer.Field.sources')"
             name="source"

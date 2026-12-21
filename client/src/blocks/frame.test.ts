@@ -97,7 +97,7 @@ describe('frame block', () => {
     it('leaves out only the broken block inside a frame when loading leniently', () => {
         const doc = structuredClone(frameWorld()) as unknown as { steps: { blocks: { blocks: unknown[] }[] }[] };
         doc.steps[0].blocks[0].blocks.push({ type: 'frame', style: 'plain', blocks: [] }, { type: 'nope' });
-        doc.steps[0].blocks[0].blocks.push({ type: 'choice', label: 'Pick', source: 'lists.none', pick: 1, bind: 'x' });
+        doc.steps[0].blocks[0].blocks.push({ type: 'choice', source: 'lists.none', pick: 1, bind: 'x' });
         const world = loadWorldLeniently(doc, { id: 'x', name: 'X' });
         expect(world.steps[0].blocks[0]).toEqual({ type: 'frame', style: 'plain', blocks: [name, look] });
         expect(world.steps[0].blocks).toHaveLength(2);
