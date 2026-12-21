@@ -26,13 +26,13 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
         case 'text-field':
             return { type, label: 'Name', bind: bind('name') };
         case 'text-list':
-            return { type, label: 'List', count: 3, bind: bind('list') };
+            return { type, count: 3, bind: bind('list') };
         case 'choice':
             return { type, source, pick: 1, bind: bind('choice') };
         case 'plus-minus':
-            return { type, label: 'Traits', source, plus: 2, minus: 1, bind: bind('traits') };
+            return { type, source, plus: 2, minus: 1, bind: bind('traits') };
         case 'crucible':
-            return { type, label: 'Roll a word', lists: [list], target: refs.binds[0] ?? 'name' };
+            return { type, lists: [list], target: refs.binds[0] ?? 'name' };
         case 'stats':
             return {
                 type,
@@ -48,7 +48,6 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
         case 'talent-picker':
             return {
                 type,
-                label: 'Talents',
                 pathFrom: refs.binds.includes('path') ? 'path' : (refs.binds[0] ?? 'path'),
                 mode: 'path-only',
                 picks: 2,

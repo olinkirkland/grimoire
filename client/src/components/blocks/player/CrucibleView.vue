@@ -73,7 +73,7 @@ const lists = computed(() => {
     if (!current) return [];
     return props.block.lists.map((listRef) => ({
         ref: listRef,
-        title: current.lists[listRef.slice(LIST_PREFIX.length)]?.label ?? props.block.label ?? '',
+        title: current.lists[listRef.slice(LIST_PREFIX.length)]?.label ?? '',
         ...listLabels(current, listRef)
     }));
 });

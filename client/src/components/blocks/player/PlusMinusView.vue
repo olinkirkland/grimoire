@@ -1,6 +1,5 @@
 <template>
     <Card class="plus-minus-view">
-        <h4 v-if="block.label" class="plus-minus-view__label">{{ block.label }}</h4>
         <PlusMinusList
             :items="items"
             :plus="value.plus"
@@ -45,9 +44,3 @@ function onChange(next: { plus: string[]; minus: string[] }) {
     write(props.block.bind, next.plus.length || next.minus.length ? next : undefined);
 }
 </script>
-
-<style scoped lang="scss">
-.plus-minus-view__label {
-    text-align: left;
-}
-</style>

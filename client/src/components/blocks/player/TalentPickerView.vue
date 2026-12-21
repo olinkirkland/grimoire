@@ -21,6 +21,7 @@
             </Card>
             <Card overflow class="talent-picker__all">
                 <CheckboxInput
+                    v-if="block.mode !== 'open'"
                     class="self-end"
                     name="show-unavailable"
                     :label="t('Create.Talents.show-unavailable', { count: unavailableCount })"

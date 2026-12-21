@@ -387,7 +387,7 @@
             "mode": "Mode",
             "picks": "Picks",
             "picks-hint": "Talents picked besides the core talent.",
-            "kind": "Kind",
+            "kind": "Type",
             "tracker-count": "Count",
             "growth": "Growth boxes",
             "growth-hint": "Boxes unlocked by levelling up."
@@ -404,8 +404,8 @@
         },
         "TalentMode": {
             "path-only": "Path only",
-            "open": "Open (prerequisites ignored)",
-            "open-with-prerequisites": "Open, with prerequisites"
+            "open-with-prerequisites": "Open (with prerequisites)",
+            "open": "Open (ignore prerequisites)"
         },
         "Catalog": {
             "untitled-path": "Untitled path",

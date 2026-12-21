@@ -1,12 +1,5 @@
 <template>
     <div class="flex flex-col gap-5" data-designer-form="crucible">
-        <TextInput
-            :label="t('Designer.Field.label')"
-            name="label"
-            optional
-            :value="fields.label"
-            @update="set('label', $event)"
-        />
         <StringListInput
             :label="t('Designer.Field.lists')"
             name="lists"
@@ -29,7 +22,6 @@
 <script setup lang="ts">
 import RefInput from '@/components/ui/RefInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
-import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 

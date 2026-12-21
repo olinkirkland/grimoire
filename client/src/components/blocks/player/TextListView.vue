@@ -1,6 +1,5 @@
 <template>
     <Card class="text-list">
-        <h4 v-if="block.label" class="text-list__label">{{ block.label }}</h4>
         <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
             <li v-for="(item, index) in slots" :key="index" class="flex gap-2">
                 <InputGroup
@@ -78,9 +77,3 @@ function onRemove(index: number) {
     );
 }
 </script>
-
-<style scoped lang="scss">
-.text-list__label {
-    text-align: left;
-}
-</style>
