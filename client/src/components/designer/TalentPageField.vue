@@ -4,11 +4,11 @@
             {{ page ? t('Designer.Talent.page-blocks', { count: blocks }, blocks) : t('Designer.Talent.page-none') }}
         </p>
         <div>
-            <Button v-if="page" data-action="edit-page" @click="designer.selectTalentPage(index)">
+            <Button v-if="page" full-width data-action="edit-page" @click="designer.selectTalentPage(index)">
                 <i class="fas fa-file-alt"></i>
                 <span>{{ t('Designer.Talent.edit-page') }}</span>
             </Button>
-            <Button v-else data-action="add-page" @click="designer.startTalentPage(index)">
+            <Button v-else full-width data-action="add-page" @click="designer.startTalentPage(index)">
                 <i class="fas fa-plus"></i>
                 <span>{{ t('Designer.Talent.add-page') }}</span>
             </Button>

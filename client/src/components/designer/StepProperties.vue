@@ -5,7 +5,7 @@
             <TextInput :label="t('Designer.Step.name')" name="step-label" :value="label" @update="rename" />
         </form>
         <div>
-            <Button danger data-action="remove-step" @click="removing = true">
+            <Button danger full-width data-action="remove-step" @click="removing = true">
                 <i class="fas fa-trash"></i>
                 <span>{{ t('Designer.Rail.remove') }}</span>
             </Button>
