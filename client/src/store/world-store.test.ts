@@ -1,4 +1,4 @@
-import { ACTIVE_WORLD_KEY, WORLDS_KEY } from '@/utils/storage-util';
+import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -20,25 +20,28 @@ describe('world library store', () => {
         setActivePinia(createPinia());
     });
 
-    it('always has the default world, active and read-only, and never stores it', () => {
+    it('always has the default world, valid and read-only, and never stores it', () => {
         const store = useWorldStore();
-        expect(store.entries).toEqual([{ id: DEFAULT_WORLD_ID, name: 'Grimwild', readOnly: true, problems: 0 }]);
-        expect(store.world.id).toBe(DEFAULT_WORLD_ID);
-        expect(store.isValid).toBe(true);
+        expect(store.entries).toEqual([
+            { id: DEFAULT_WORLD_ID, name: 'Grimwild', description: testWorld.description, readOnly: true, problems: 0 }
+        ]);
+        expect(store.errorsOf(DEFAULT_WORLD_ID)).toEqual([]);
         expect(store.saveWorld(DEFAULT_WORLD_ID, { ...testWorld, name: 'Changed' })).toBe(false);
         expect(store.remove(DEFAULT_WORLD_ID)).toBe(false);
-        expect(store.world.name).toBe('Grimwild');
+        expect(store.worldById(DEFAULT_WORLD_ID)?.name).toBe('Grimwild');
         expect(localStorage.getItem(WORLDS_KEY)).toBeNull();
     });
 
-    it('makes a new, empty world that can be active and shows an empty flow', () => {
+    it('makes a new, empty world with an empty flow', () => {
         const store = useWorldStore();
         const id = store.create();
         expect(store.entries.map((entry) => entry.name)).toEqual(['Grimwild', 'Untitled World']);
-        expect(store.setActive(id)).toBe(true);
-        expect(store.world).toMatchObject({ id, name: 'Untitled World', steps: [{ id: 'step-1', blocks: [] }] });
+        expect(store.worldById(id)).toMatchObject({
+            id,
+            name: 'Untitled World',
+            steps: [{ id: 'step-1', blocks: [] }]
+        });
         expect(stored()).toHaveLength(1);
-        expect(localStorage.getItem(ACTIVE_WORLD_KEY)).toBe(id);
     });
 
     it('duplicates a world under a new id, named "… (copy)"', () => {
@@ -93,55 +96,50 @@ describe('world library store', () => {
         expect(store.editableDocument('nope')).toBeNull();
     });
 
-    it('deletes a world; deleting the active one makes the default active', () => {
+    it('deletes a world', () => {
         const store = useWorldStore();
         const keep = store.create();
         const gone = store.create();
-        store.setActive(gone);
         expect(store.remove(gone)).toBe(true);
-        expect(store.world.id).toBe(DEFAULT_WORLD_ID);
-        expect(localStorage.getItem(ACTIVE_WORLD_KEY)).toBe(DEFAULT_WORLD_ID);
+        expect(store.worldById(gone)).toBeNull();
         expect(stored().map((world) => world.id)).toEqual([keep]);
         expect(store.has(gone)).toBe(false);
     });
 
-    it('keeps the library and the active world across a reload', () => {
+    it('keeps the library across a reload', () => {
         const first = useWorldStore();
         const id = first.duplicate(DEFAULT_WORLD_ID) ?? '';
-        first.setActive(id);
         const second = reload();
         expect(second.entries.map((entry) => entry.id)).toEqual([DEFAULT_WORLD_ID, id]);
-        expect(second.world.id).toBe(id);
+        expect(second.worldById(id)?.name).toBe('Grimwild (copy)');
     });
 
-    it('drops unreadable stored worlds, says so, and falls back to the default when the active one is gone', () => {
+    it('drops unreadable stored worlds and says so', () => {
         localStorage.setItem(
             WORLDS_KEY,
             JSON.stringify([{ id: 'ok-world', name: 'Fine' }, 'junk', { name: 'No id' }, { id: DEFAULT_WORLD_ID }])
         );
-        localStorage.setItem(ACTIVE_WORLD_KEY, 'missing');
         const store = useWorldStore();
         expect(store.entries.map((entry) => entry.id)).toEqual([DEFAULT_WORLD_ID, 'ok-world']);
         expect(store.notice).toBe('invalid-library');
-        expect(store.world.id).toBe(DEFAULT_WORLD_ID);
         expect(stored()).toEqual([{ id: 'ok-world', name: 'Fine' }]);
 
         localStorage.setItem(WORLDS_KEY, '{ not json');
         expect(reload().entries).toHaveLength(1);
     });
 
-    it('can make a broken world active: it loads what it can and keeps every problem', () => {
+    it('loads a broken world as far as it can and keeps every problem', () => {
         const store = useWorldStore();
         const id = store.importText(JSON.stringify({ ...testWorld, id: 'half' }));
         expect(id.ok).toBe(true);
         const steps = JSON.parse(JSON.stringify(testWorld.steps)) as { blocks: unknown[] }[];
         steps[1].blocks[0] = { type: 'nope' };
         store.saveWorld('half', { ...testWorld, steps });
-        store.setActive('half');
-        expect(store.isValid).toBe(false);
-        expect(store.errors.length).toBeGreaterThan(0);
-        expect(store.world.steps).toHaveLength(testWorld.steps.length);
-        expect(store.entries.find((entry) => entry.id === 'half')?.problems).toBe(store.errors.length);
-        expect((store.raw as { id: string }).id).toBe('half');
+        const errors = store.errorsOf('half');
+        expect(errors.length).toBeGreaterThan(0);
+        expect(store.worldById('half')?.steps).toHaveLength(testWorld.steps.length);
+        expect(store.entries.find((entry) => entry.id === 'half')?.problems).toBe(errors.length);
+        expect((store.rawOf('half') as { id: string }).id).toBe('half');
+        expect(store.rawOf('nope')).toBeNull();
     });
 });

@@ -1,5 +1,8 @@
 <template>
-    <main class="sheet-page grow overflow-y-auto flex flex-col items-center gap-6 p-6 max-md:p-3">
+    <main
+        class="sheet-page world-page grow overflow-y-auto flex flex-col items-center gap-6 p-6 max-md:p-3"
+        :data-theme="theme"
+    >
         <nav class="sheet-page__bar w-full flex flex-wrap items-center gap-3">
             <Button data-action="home" @click="router.push({ name: PageName.HOME })">
                 <i class="fas fa-home"></i>
@@ -54,12 +57,10 @@
                 <p class="muted">{{ t('SheetPage.coming-later') }}</p>
             </section>
         </template>
-        <SwitchWorldModal :pending="opener.pending.value" @confirm="opener.confirm" @cancel="opener.cancel" />
     </main>
 </template>
 
 <script setup lang="ts">
-import SwitchWorldModal from '@/components/modals/SwitchWorldModal.vue';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
@@ -69,6 +70,7 @@ import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
 import { exportFileName, readCharacter, withSnapshot } from '@/utils/character-io';
 import { SUMMARY_BINDS } from '@/utils/character-summary';
+import { resolveTheme } from '@/utils/theme';
 import { copyText, downloadJson } from '@/utils/file-util';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { decodeSharePayload, encodeSharePayload, shareUrl } from '@/utils/share-link';
@@ -112,13 +114,16 @@ watch(
         if (hash === null) return;
         sharedView.value = { status: 'loading' };
         const decoded = await decodeSharePayload(hash.replace(/^#/, ''));
-        const read = decoded.ok ? readCharacter(decoded.value, worldStore.world) : null;
+        const read = decoded.ok ? readCharacter(decoded.value, worldStore.worldById) : null;
         sharedView.value = read?.ok
             ? { status: 'ok', character: read.character, world: read.world, fromSnapshot: read.fromSnapshot }
             : { status: 'error', message: read ? `CharacterIO.${read.error}` : 'CharacterIO.bad-link' };
     },
     { immediate: true }
 );
+
+// The sheet shows its character's world's theme; Grimwild Light until there is one.
+const theme = computed(() => resolveTheme(view.value.status === 'ok' ? view.value.world.theme : undefined));
 
 const characterName = computed(() => {
     const value = view.value;

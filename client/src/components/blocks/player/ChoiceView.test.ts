@@ -1,7 +1,7 @@
 import type { ChoiceBlock } from '@/blocks/choice';
 import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
-import { useWorldStore } from '@/store/world-store';
+import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp, h, nextTick, type App } from 'vue';
@@ -15,7 +15,7 @@ function mount(predicate: (block: ChoiceBlock) => boolean) {
     document.body.appendChild(root);
     const pinia = createPinia();
     setActivePinia(pinia);
-    const world = useWorldStore().world;
+    const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
     const block = [...(world?.steps ?? []), ...(world?.talents ?? [])]
         .flatMap((owner) => owner.blocks ?? [])
         .find((candidate): candidate is ChoiceBlock => candidate.type === 'choice' && predicate(candidate));
@@ -80,7 +80,7 @@ describe('ChoiceView', () => {
     it('offers Backgrounds from their list with text, and a pick writes the payload wises', async () => {
         mount((candidate) => candidate.source === 'lists.backgrounds');
         const cards = () => [...root.querySelectorAll<HTMLElement>('.toggle-card')];
-        expect(cards().length).toBe(useWorldStore().world?.lists.backgrounds?.items.length);
+        expect(cards().length).toBe(useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists.backgrounds?.items.length);
         cards()[0].click();
         await nextTick();
         const wises = useCharacterStore().character.fields['background.wises'];
@@ -89,7 +89,7 @@ describe('ChoiceView', () => {
 
     it('offers Magic schools from their list with their text', () => {
         mount((candidate) => candidate.source === 'lists.magic-schools');
-        const schools = useWorldStore().world?.lists['magic-schools']?.items ?? [];
+        const schools = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists['magic-schools']?.items ?? [];
         expect(root.querySelectorAll('.toggle-card').length).toBe(schools.length);
         const first = schools[0];
         if (typeof first === 'string' || !first?.text) throw new Error('fixture changed');

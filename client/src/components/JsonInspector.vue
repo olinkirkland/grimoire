@@ -29,16 +29,10 @@
             <Button type="button" @click="open = false">{{ t('Inspector.close') }}</Button>
         </header>
 
-        <section
-            v-if="activeTab === 'world' && worldStore.errors.length"
-            class="json-inspector__errors p-3"
-            role="alert"
-        >
-            <strong>{{
-                t('Inspector.world-errors', { count: worldStore.errors.length }, worldStore.errors.length)
-            }}</strong>
+        <section v-if="activeTab === 'world' && worldErrors.length" class="json-inspector__errors p-3" role="alert">
+            <strong>{{ t('Inspector.world-errors', { count: worldErrors.length }, worldErrors.length) }}</strong>
             <ul class="mt-1">
-                <li v-for="(error, index) in worldStore.errors" :key="index">
+                <li v-for="(error, index) in worldErrors" :key="index">
                     <code>{{ error.path || '(root)' }}</code> {{ error.message }}
                 </li>
             </ul>
@@ -80,11 +74,14 @@ const status = ref('');
 const dialogEl = ref<HTMLElement>();
 let returnFocus: HTMLElement | null = null;
 
+/** The world of the character in hand, and its problems. */
+const worldErrors = computed(() => worldStore.errorsOf(characterStore.character.worldId));
+
 /** The open step, if the current route names one (`:stepId`). */
 const step = computed(() => {
     const stepId = route.params.stepId;
     if (typeof stepId !== 'string') return null;
-    return worldStore.world?.steps.find((candidate) => candidate.id === stepId) ?? null;
+    return characterStore.world?.steps.find((candidate) => candidate.id === stepId) ?? null;
 });
 
 const tabs = computed(() => {
@@ -100,7 +97,7 @@ const current = computed(() => {
     if (activeTab.value === 'character') return { data: characterStore.character, label: 'character' };
     if (activeTab.value === 'step' && step.value) return { data: step.value, label: 'step' };
     // The document as stored, so error paths point at what is there even when parts of it are left out.
-    return { data: worldStore.raw, label: 'world' };
+    return { data: worldStore.rawOf(characterStore.character.worldId), label: 'world' };
 });
 
 watch(step, (value) => {

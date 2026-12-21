@@ -2,7 +2,6 @@ import type { World } from '@/schema';
 import type { FieldValue } from '@/schema/character';
 import { isEmptyValue } from '@/utils/character-fields';
 import { useCharacterStore } from '@/store/character-store';
-import { useWorldStore } from '@/store/world-store';
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue';
 
 /** What player views read and write: the answers, the world they come from, and a way to write an answer. */
@@ -17,7 +16,7 @@ const fieldContextKey: InjectionKey<FieldContext> = Symbol('field-context');
 
 /**
  * Makes the player views below this component read and write `context` instead of the current character
- * and the active world. The World Designer uses it to run its draft world with answers kept in memory.
+ * and its world. The World Designer uses it to run its draft world with answers kept in memory.
  */
 export function provideFieldContext(context: FieldContext) {
     provide(fieldContextKey, context);
@@ -28,9 +27,8 @@ export function useCharacterFields(): FieldContext {
     const provided = inject(fieldContextKey, null);
     if (provided) return provided;
     const characterStore = useCharacterStore();
-    const worldStore = useWorldStore();
     const fields = computed(() => characterStore.character.fields);
-    const world = computed((): World | null => worldStore.world);
+    const world = computed((): World | null => characterStore.world);
 
     /** Writes a value, or removes the field when the value is empty. */
     function write(bind: string, value: FieldValue | undefined) {

@@ -1,6 +1,6 @@
 import type { CrucibleBlock } from '@/blocks/crucible';
 import i18n from '@/i18n/locale';
-import { useWorldStore } from '@/store/world-store';
+import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp, h, type App } from 'vue';
@@ -15,7 +15,8 @@ function mount(predicate: (block: CrucibleBlock) => boolean) {
     const pinia = createPinia();
     setActivePinia(pinia);
     const block = useWorldStore()
-        .world?.steps.flatMap((step) => step.blocks)
+        .worldById(DEFAULT_WORLD_ID)
+        ?.steps.flatMap((step) => step.blocks)
         .find((candidate): candidate is CrucibleBlock => candidate.type === 'crucible' && predicate(candidate));
     if (!block) throw new Error('fixture changed');
     app = createApp({ render: () => h(CrucibleView, { block }) });
@@ -34,7 +35,7 @@ describe('CrucibleView', () => {
 
     it('shows one crucible card per list it rolls on, titled with the list’s label', () => {
         const block = mount((candidate) => candidate.lists.length > 1);
-        const world = useWorldStore().world;
+        const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
         const cards = root.querySelectorAll('.crucible');
         expect(cards.length).toBe(block.lists.length);
         const first = world?.lists[block.lists[0].slice('lists.'.length)];

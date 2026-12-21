@@ -1,8 +1,7 @@
 <template>
     <section class="world-panel w-full flex items-center justify-between gap-4 py-3 px-5" data-world-panel>
         <p class="grow">
-            <span class="world-panel__label">{{ t('Worlds.Panel.label') }}:&#32;</span>
-            <strong class="world-panel__name" data-world-name>{{ worldStore.world.name }}</strong>
+            <span class="world-panel__label">{{ t('Worlds.Panel.label') }}</span>
         </p>
         <Button data-action="manage-worlds" @click="manageOpen = true">
             <span>{{ t('Worlds.Panel.manage') }}</span>
@@ -12,15 +11,13 @@
 </template>
 
 <script setup lang="ts">
-// The current world at the foot of Home, and the way into the world library.
+// The way into the world library, at the foot of Home.
 import ManageWorldsModal from '@/components/modals/ManageWorldsModal.vue';
 import Button from '@/components/ui/Button.vue';
-import { useWorldStore } from '@/store/world-store';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
-const worldStore = useWorldStore();
 const manageOpen = ref(false);
 </script>
 
@@ -35,9 +32,5 @@ const manageOpen = ref(false);
 
 .world-panel__label {
     color: var(--surface-dark);
-}
-
-.world-panel__name {
-    color: var(--primary-dark);
 }
 </style>

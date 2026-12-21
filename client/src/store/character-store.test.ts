@@ -12,7 +12,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { useCharacterStore } from './character-store';
-import { useWorldStore } from './world-store';
+import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
 function savedList(): { id: string; fields: Record<string, unknown> }[] {
     return JSON.parse(localStorage.getItem(CHARACTERS_KEY) ?? 'null') as {
@@ -62,7 +62,7 @@ describe('character store', () => {
         const store = useCharacterStore();
         store.setField('identity.name', 'Ilsa');
         const first = store.character.id;
-        store.startNew();
+        store.startNew(DEFAULT_WORLD_ID);
         expect(store.character.fields).toEqual({});
         store.setField('identity.name', 'Bram');
         await nextTick();
@@ -155,8 +155,8 @@ describe('character store', () => {
         const mine = { ...testWorld, id: 'mine', name: 'Mine' };
         localStorage.setItem(WORLDS_KEY, JSON.stringify([mine]));
         const worlds = useWorldStore();
-        worlds.setActive('mine');
         const store = useCharacterStore();
+        store.startNew('mine');
         store.setField('identity.name', 'Ilsa');
         store.setField('path', 'wizard');
         await nextTick();
@@ -264,24 +264,43 @@ describe('character store', () => {
         });
     });
 
-    it('keeps characters of every world, and only edits those of the active world', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...testWorld, id: 'other-world' }]));
+    it('edits a character of any library world in its own world, and resumes it', () => {
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...testWorld, id: 'other-world', name: 'Other' }]));
         const other = { ...sample('o', 'Bram'), worldId: 'other-world' };
         localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa'), other]));
         localStorage.setItem(CURRENT_CHARACTER_KEY, 'o');
         const store = useCharacterStore();
         expect(store.characters.map((entry) => entry.id)).toEqual(['a', 'o']);
-        // The saved current character belongs to another world, so the flow starts fresh.
-        expect(store.character.id).not.toBe('o');
-        expect(store.select('o')).toBe(false);
+        // The last character is resumed whatever its world.
+        expect(store.character.id).toBe('o');
+        expect(store.world?.name).toBe('Other');
         expect(store.select('a')).toBe(true);
+        expect(store.world?.id).toBe(DEFAULT_WORLD_ID);
+        expect(store.select('missing')).toBe(false);
+    });
 
-        // Switching worlds sets aside the character of the old one.
-        useWorldStore().setActive('other-world');
-        await nextTick();
-        expect(store.character.fields).toEqual({});
+    it('starts a new character in the world asked for', () => {
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...testWorld, id: 'other-world', name: 'Other' }]));
+        const store = useCharacterStore();
+        store.startNew('other-world');
         expect(store.character.worldId).toBe('other-world');
-        expect(store.select('o')).toBe(true);
+        expect(store.world?.name).toBe('Other');
+        expect(store.character.fields).toEqual({});
+    });
+
+    it('can only view, not edit, a character whose world left the library, and starts over if its world goes', async () => {
+        const mine = { ...testWorld, id: 'mine', name: 'Mine' };
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([mine]));
+        const store = useCharacterStore();
+        store.startNew('mine');
+        store.setField('identity.name', 'Ilsa');
+        const id = store.character.id;
+        useWorldStore().remove('mine');
+        await nextTick();
+        // The flow leaves the deleted world's character; it stays in the list, readable from its snapshot.
+        expect(store.character.id).not.toBe(id);
+        expect(store.character.worldId).toBe(DEFAULT_WORLD_ID);
+        expect(store.select(id)).toBe(false);
     });
 
     it('saves characters nobody edited as they were read', async () => {
