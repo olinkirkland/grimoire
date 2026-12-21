@@ -104,7 +104,7 @@ describe('designer store: paths & talents', () => {
         expect(store.dataFilter).toBe('talent');
         store.addTalent(true, 'Grit');
         expect((store.draft?.talents as { core: boolean }[])[4].core).toBe(true);
-        expect(store.dataFilter).toBe('core');
+        expect(store.dataFilter).toBe('talent');
         expect(store.talentIndex).toBe(2);
     });
 
@@ -149,8 +149,6 @@ describe('designer store: paths & talents', () => {
         const talents = store.draft?.talents as { id: string; core: boolean; name: string }[];
         expect(talents[3]).toMatchObject({ name: 'Dodge', core: false });
         expect('path' in talents[3]).toBe(false);
-        store.addData('core', 'Grit');
-        expect((store.draft?.talents as { core: boolean }[])[4].core).toBe(true);
         store.addData('path', 'Rogue');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
         expect(store.dataFilter).toBe('path');
@@ -162,7 +160,7 @@ describe('designer store: paths & talents', () => {
         store.setPanel('data');
         // Paths are listed by name: Fighter, Wizard.
         expect(store.selection).toEqual({ kind: 'path', index: 0 });
-        store.setDataFilter('core');
+        store.setDataFilter('talent');
         expect(store.selection).toEqual({ kind: 'talent', index: 0 });
         store.setDataFilter('list');
         expect(store.selection).toBeNull();
@@ -174,11 +172,11 @@ describe('designer store: paths & talents', () => {
         expect(store.selection).toBeNull();
     });
 
-    it('keeps listing a talent whose core flag changes, and renames a list without changing its id', () => {
+    it('keeps a talent selected when its core flag changes, and renames a list without changing its id', () => {
         const store = useDesignerStore();
         store.open('catalog');
         store.setPanel('data');
-        store.setDataFilter('core');
+        store.setDataFilter('talent');
         store.setTalentField(0, 'core', false);
         expect(store.dataFilter).toBe('talent');
         expect(store.selection).toEqual({ kind: 'talent', index: 0 });

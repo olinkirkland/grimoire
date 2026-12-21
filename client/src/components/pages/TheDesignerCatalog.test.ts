@@ -90,13 +90,15 @@ describe('TheDesignerPage: Data', () => {
         expect(findAll('[data-data-item]')).toHaveLength(testWorld.paths.length);
         expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'path')).toBe(true);
         expect(find('[data-data-item][data-kind="path"] .fa-route')).not.toBeNull();
-        // Core talents and talents are their own categories, with the talent marker.
-        const cores = testWorld.talents.filter((talent) => talent.core).length;
-        await click('[data-filter="core"]');
-        expect(findAll('[data-data-item][data-kind="core"]')).toHaveLength(cores);
-        expect(find('[data-data-item][data-kind="core"] .talent-icon')).not.toBeNull();
+        // Core and other talents are one category: core first, then a rule, then the rest.
+        expect(find('[data-filter="core"]')).toBeNull();
         await click('[data-filter="talent"]');
-        expect(findAll('[data-data-item][data-kind="talent"]')).toHaveLength(testWorld.talents.length - cores);
+        expect(findAll('[data-data-item][data-kind="talent"]')).toHaveLength(testWorld.talents.length);
+        expect(find('[data-data-item][data-kind="talent"] .talent-icon')).not.toBeNull();
+        const cores = testWorld.talents.filter((talent) => talent.core).length;
+        const rows = findAll('[data-data-item], [data-core-rule]');
+        expect(findAll('[data-core-rule]')).toHaveLength(cores > 0 && cores < testWorld.talents.length ? 1 : 0);
+        expect(rows.findIndex((row) => row.hasAttribute('data-core-rule'))).toBe(cores);
         await click('[data-filter="list"]');
         expect(findAll('[data-data-item]')).toHaveLength(Object.keys(testWorld.lists).length);
         expect(find('[data-data-item][data-kind="list"] .fa-list')).not.toBeNull();
@@ -110,9 +112,13 @@ describe('TheDesignerPage: Data', () => {
         await click('[data-filter="list"]');
         expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'list')).toBe(true);
         expect(find('[data-crucible-tag]')).toBeNull();
-        await click('[data-filter="core"]');
+        await click('[data-filter="talent"]');
         await type('[data-field="data-search"]', 'mastery');
         expect(dataNames()).toEqual(['Weapon Mastery']);
+        // Search spans both groups; the rule hides when one group is empty.
+        expect(find('[data-core-rule]')).toBeNull();
+        await type('[data-field="data-search"]', 'a');
+        expect(dataNames().length).toBeGreaterThan(1);
         await type('[data-field="data-search"]', 'zzz');
         expect(find('[data-data-no-match]')).not.toBeNull();
     });
@@ -132,7 +138,7 @@ describe('TheDesignerPage: Data', () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         const paged = testWorld.talents.find((talent) => 'blocks' in talent)!;
-        await click(`[data-filter="${paged.core ? 'core' : 'talent'}"]`);
+        await click('[data-filter="talent"]');
         await click(`[data-data-item="talent-${talentIndex(paged.id)}"] [data-action="select-data"]`);
         expect(find('[data-talent-form] [data-action="edit-page"]')?.textContent).toContain('Open page');
         await click('[data-talent-form] [data-action="edit-page"]');
@@ -141,13 +147,14 @@ describe('TheDesignerPage: Data', () => {
         expect(find(`[data-rail-talent-page].rail-item--current`)).not.toBeNull();
     });
 
-    it('shows a page icon on talents that have a page', async () => {
+    it('shows a Page badge on talents that have a page', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         const paged = testWorld.talents.find((talent) => 'blocks' in talent)!;
-        await click(`[data-filter="${paged.core ? 'core' : 'talent'}"]`);
+        await click('[data-filter="talent"]');
         const index = talentIndex(paged.id);
-        expect(find(`[data-data-item="talent-${index}"] [data-talent-page-icon]`)).not.toBeNull();
+        expect(find(`[data-data-item="talent-${index}"] [data-talent-page-badge]`)?.textContent?.trim()).toBe('Page');
+        expect(find(`[data-data-item="talent-${index}"] .fa-file-alt`)).toBeNull();
     });
 
     it('edits a picked list in the properties panel: labels, expanded text and payload, add and remove', async () => {
@@ -217,19 +224,28 @@ describe('TheDesignerPage: Data', () => {
         await newData('talent', 'Grit');
         expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
         expect(find('[data-talent-form] [data-field="path"]')).toBeNull();
-        // Ticking core moves it to the Core category, still selected.
+        // Ticking core lists it with the core talents (above the rule), still selected.
         const core = find('[data-talent-form] [data-field="core"]') as HTMLInputElement;
         core.click();
         await nextTick();
-        expect(find('[data-filter="core"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
         expect(dataNames()).toContain('Grit');
+        const rows = findAll('[data-data-item], [data-core-rule]');
+        const grit = rows.findIndex((row) => row.textContent?.includes('Grit'));
+        expect(grit).toBeLessThan(rows.findIndex((row) => row.hasAttribute('data-core-rule')));
         await newData('talent', 'Dodge');
         expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
         expect((find('[data-talent-form] [data-field="core"]') as HTMLInputElement).checked).toBe(false);
         expect(find(`[data-data-item="talent-${testWorld.talents.length + 1}"]`)?.classList).toContain(
             'rail-item--current'
         );
-        expect(dataNames()).toEqual([...dataNames()].sort((a, b) => a!.localeCompare(b!)));
+        // Core talents first, then the rest, each group sorted by name.
+        const names = dataNames();
+        const coreCount = names.indexOf('Alchemist') >= 0 ? findAll('[data-core-rule] ~ *').length : 0;
+        const split = names.length - coreCount;
+        const sorted = (list: (string | null)[]) => [...list].sort((a, b) => a!.localeCompare(b!));
+        expect(names.slice(0, split)).toEqual(sorted(names.slice(0, split)));
+        expect(names.slice(split)).toEqual(sorted(names.slice(split)));
     });
 
     it('adds a list from New Data', async () => {
@@ -248,7 +264,7 @@ describe('TheDesignerPage: Data', () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         const plain = testWorld.talents.findIndex((talent) => !('blocks' in talent));
-        await click(`[data-filter="${testWorld.talents[plain].core ? 'core' : 'talent'}"]`);
+        await click('[data-filter="talent"]');
         await click(`[data-data-item="talent-${plain}"] [data-action="select-data"]`);
         expect(find('[data-talent-page-status]')).not.toBeNull();
         await click('[data-talent-form] [data-action="add-page"]');

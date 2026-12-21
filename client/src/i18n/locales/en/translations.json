@@ -515,19 +515,16 @@
         "Data": {
             "filter": {
                 "path": "Paths",
-                "core": "Core",
                 "talent": "Talents",
                 "list": "Lists"
             },
             "kind": {
                 "path": "Path",
-                "core": "Core",
                 "talent": "Talent",
                 "list": "List"
             },
             "untitled": {
                 "path": "Untitled path",
-                "core": "Untitled core talent",
                 "talent": "Untitled talent",
                 "list": "Untitled list"
             },
@@ -538,7 +535,7 @@
             "new": "New Data",
             "new-title": "New data",
             "empty-cta": "Nothing here yet. Add the first one.",
-            "has-page": "Has a page",
+            "page-badge": "Page",
             "id": "Id: {id}"
         },
         "New": {

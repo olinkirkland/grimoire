@@ -132,7 +132,7 @@ export function catalogActions(context: CatalogContext) {
     function addTalent(core: boolean, name: string) {
         if (!draft.value) return;
         const added = addDraftTalent(draft.value, core, name);
-        dataFilter.value = core ? 'core' : 'talent';
+        dataFilter.value = 'talent';
         update(added.document);
         context.selectCatalog();
         selectTalent(added.index);
@@ -148,11 +148,11 @@ export function catalogActions(context: CatalogContext) {
         selectList(added.id);
     }
 
-    /** New Data in the Data panel: a path, a core talent, a talent or a list called `name`, shown and selected. */
+    /** New Data in the Data panel: a path, a talent or a list called `name`, shown and selected. */
     function addData(kind: DataKind, name: string) {
         if (kind === 'path') return addPath(name);
         if (kind === 'list') return addList(name);
-        addTalent(kind === 'core', name);
+        addTalent(false, name);
     }
 
     /** Relabels a list (its id stays). */
@@ -179,9 +179,6 @@ export function catalogActions(context: CatalogContext) {
     function setField(key: CatalogKey, index: number, field: string, value: unknown) {
         if (!draft.value) return;
         update(setItemField(draft.value, key, index, field, value));
-        // A talent that turns core (or stops being) moves to the other category: keep listing it.
-        if (key === 'talents' && field === 'core' && selectedIndex('talents') === index)
-            dataFilter.value = value === true ? 'core' : 'talent';
     }
 
     /** Gives the talent at `index` an empty page (when it has none) and shows it, with nothing selected. */

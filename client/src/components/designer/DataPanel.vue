@@ -33,33 +33,39 @@
                 {{ t('Designer.Data.no-match') }}
             </p>
             <ul class="flex flex-col gap-1.5">
-                <RailListItem
-                    v-for="item in shown"
-                    :key="item.key"
-                    :label="item.name || t(`Designer.Data.untitled.${item.kind}`)"
-                    :current="isSelectedData(item, designer.selection)"
-                    aria-current="true"
-                    select-action="select-data"
-                    :data-data-item="item.key"
-                    :data-kind="item.kind"
-                    @select="select(item)"
-                >
-                    <template #icon>
-                        <TalentIcon
-                            v-if="item.kind === 'core' || item.kind === 'talent'"
-                            :core="item.kind === 'core'"
-                            :label="t(item.kind === 'core' ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
-                        />
-                        <i
-                            v-else
-                            :class="item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
-                            :title="t(`Designer.Data.kind.${item.kind}`)"
-                        ></i>
-                    </template>
-                    <template v-if="(item.kind === 'core' || item.kind === 'talent') && item.page" #end>
-                        <i class="fas fa-file-alt" :title="t('Designer.Data.has-page')" data-talent-page-icon></i>
-                    </template>
-                </RailListItem>
+                <template v-for="(item, at) in shown" :key="item.key">
+                    <li
+                        v-if="at > 0 && isCoreItem(shown[at - 1]) && !isCoreItem(item)"
+                        class="data-panel__rule"
+                        role="separator"
+                        data-core-rule
+                    ></li>
+                    <RailListItem
+                        :label="item.name || t(`Designer.Data.untitled.${item.kind}`)"
+                        :current="isSelectedData(item, designer.selection)"
+                        aria-current="true"
+                        select-action="select-data"
+                        :data-data-item="item.key"
+                        :data-kind="item.kind"
+                        @select="select(item)"
+                    >
+                        <template #icon>
+                            <TalentIcon
+                                v-if="item.kind === 'talent'"
+                                :core="item.core"
+                                :label="t(item.core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
+                            />
+                            <i
+                                v-else
+                                :class="item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
+                                :title="t(`Designer.Data.kind.${item.kind}`)"
+                            ></i>
+                        </template>
+                        <template v-if="item.kind === 'talent' && item.page" #end>
+                            <Badge data-talent-page-badge>{{ t('Designer.Data.page-badge') }}</Badge>
+                        </template>
+                    </RailListItem>
+                </template>
             </ul>
         </div>
         <div class="data-panel__foot p-3">
@@ -80,6 +86,7 @@
 </template>
 
 <script setup lang="ts">
+import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
@@ -89,6 +96,7 @@ import {
     DATA_KINDS,
     dataItems,
     filterDataItems,
+    isCoreItem,
     isSelectedData,
     sortedDataItems,
     type DataItem,
@@ -99,8 +107,8 @@ import { useI18n } from 'vue-i18n';
 import NewItemModal from './NewItemModal.vue';
 import RailListItem from './RailListItem.vue';
 
-// Data mode of the left panel: the category chips (paths, core talents, talents, lists; one at a time) and a
-// search box (by name or tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (a talent with a page shows a page icon). An empty
+// Data mode of the left panel: the category chips (paths, talents, lists; one at a time) and a
+// search box (by name or tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (talents: core first, a rule, then the rest; a talent with a page shows a Page badge). An empty
 // category shows an add button where the list would be. New Data (a dialog: pick path, talent or list, type a name)
 // is pinned at the bottom. Something in the list is always selected; its form fills the
 // wide properties panel.
@@ -112,8 +120,8 @@ const showNew = ref(false);
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
 const shown = computed(() => filterDataItems(items.value, designer.dataFilter, designer.dataQuery));
-/** The dialog starts on the listed category (a core talent is made as a talent). */
-const initialKind = computed((): DataKind => (designer.dataFilter === 'core' ? 'talent' : designer.dataFilter));
+/** The dialog starts on the listed category. */
+const initialKind = computed((): DataKind => designer.dataFilter);
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
@@ -131,6 +139,11 @@ function create(kind: DataKind, name: string) {
 <style scoped lang="scss">
 .data-panel__foot {
     border-top: 1px solid var(--surface-border);
+}
+
+.data-panel__rule {
+    border-top: 1px solid var(--surface-border);
+    margin: 0.4rem 0;
 }
 
 .data-panel__empty {
