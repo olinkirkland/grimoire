@@ -271,8 +271,7 @@
         },
         "Palette": {
             "title": "Add a block",
-            "tile": "{name}: drag onto the canvas to add",
-            "drag-hint": "Drag onto the canvas to add"
+            "tile": "{name}: drag onto the canvas to add"
         },
         "Blocks": {
             "text": {

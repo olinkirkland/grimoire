@@ -10,12 +10,11 @@
                     </span>
                 </ListButton>
                 <span
-                    class="block-palette__overlay absolute inset-0 flex items-center justify-center gap-2 p-3"
+                    class="block-palette__overlay absolute inset-0 flex items-center justify-center"
                     aria-hidden="true"
                     data-palette-hint
                 >
                     <i class="fas fa-hand-pointer"></i>
-                    <span>{{ t('Designer.Palette.drag-hint') }}</span>
                 </span>
             </li>
         </ul>
@@ -65,13 +64,11 @@ useSortableList(tileList, {
     color: var(--surface-dark);
 }
 
-// Says how to add the block while the tile is hovered; never on the copies a drag makes.
+// A hand over the tile while it is hovered, hinting it is dragged; never on the copies a drag makes.
 .block-palette__overlay {
     border-radius: var(--radius);
     background-color: var(--primary);
     color: var(--background);
-    font-weight: bold;
-    text-align: center;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.12s;
@@ -86,7 +83,7 @@ useSortableList(tileList, {
 }
 
 .block-palette__tile:hover .block-palette__overlay {
-    opacity: 0.92;
+    opacity: 0.5;
 }
 
 .sortable-chosen .block-palette__overlay,

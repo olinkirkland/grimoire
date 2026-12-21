@@ -30,7 +30,10 @@ describe('BlockPalette', () => {
             const tile = root.querySelector(`[data-add-block="${type}"]`);
             expect(tile, type).not.toBeNull();
             expect(tile?.querySelector(`[data-skeleton="${type}"]`), type).not.toBeNull();
-            expect(tile?.querySelector('[data-palette-hint]'), type).not.toBeNull();
+            const hint = tile?.querySelector('[data-palette-hint]');
+            // A hand icon only: no text label.
+            expect(hint?.querySelector('.fa-hand-pointer'), type).not.toBeNull();
+            expect(hint?.textContent?.trim(), type).toBe('');
         }
         expect(root.querySelector('h3')).toBeNull();
         expect(root.querySelector('.fa-plus')).toBeNull();
@@ -55,5 +58,6 @@ describe('BlockPalette', () => {
         expect(source).toContain("targetRow: '[data-canvas-block]'");
         expect(source).toContain('designer.dropBlock(');
         expect(source).not.toContain('@click');
+        expect(source).toMatch(/\.block-palette__tile:hover \.block-palette__overlay \{\s*opacity: 0\.5;/);
     });
 });
