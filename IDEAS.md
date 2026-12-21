@@ -1,10 +1,13 @@
 # Ideas
 
-# Ideas for later, only for user
-
-- Selection components to replace the Crucible block (suggestions 2026-12-20; the World JSON block types change, so this needs user approval and a design variation page first):
-    1. **Suggest field (recommended):** a text field with a die button that rolls a word into it and a dropdown of list words to pick from; replaces the separate crucible block. Covers Look, weapon origin, theorem words.
-    2. **Draw and keep (recommended):** mirrors the book rule "roll three, keep two": one button draws a word from each list as three cards; pin the ones you like, redraw the rest; kept words fill the field or sit beside it as a prompt. Suits Heritage.
-    3. **Word slots:** one row per list showing its current word; click a word to reroll that row, plus "Roll all". A compact version of today's crucible, still separate from the field.
-    4. **Chip picker:** every word of every list as clickable chips, one column per list. Fast to scan when lists are short; noisy when they are long.
-    5. **Table roll:** the list laid out as the book's numbered grid; a roll lights up one square. Feels like the book, but takes the most space.
+- Crucible Block: Remove it, it will be replaced.
+- Replace it with a new feature: The Suggestion add-on option to the Text Input or the Text List.
+    - Checkbox "Suggestion": If enabled, it adds a frame to the component, a 10% opacity frame with no border. this frame contains, after the compoennt:
+        -   1. Always a badge in gray "Suggestion".
+        -   2. Some text describing the suggestion, designer defines it.
+        -   3. A button to randomize, and a button to open a modal to view the list(s) being used to generate the randomization.
+    - The Modal: Player can see the list(s) and string template(s) being used. Buttons let them randomly choose from each list or lock once they like a word they found.
+        - Player can choose from a list of string templates. (e.g., {weapon_type} of {weapon_damage_type}, {weapon_damage_type} {weapon_type})
+        - If there's just one list, pick randomly from it and don't show the modal button
+    - Designer assigns the lists and string templates (string templates are optional, if none are assigned, just show words next to each other)
+- Designer > Frame: When a block is inside a frame, it loses its 'personal' frame, to neatly nest in the frame. However, the 'personal' frame is still rendered in Edit mode (test mode looks correct). I want this 'personal' frame (that prevents the block's components from floating on the empty background) to be hidden in Edit mode when that block is nested in a Frame, to better represent what the block will look like later.
