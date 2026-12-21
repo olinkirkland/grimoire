@@ -67,12 +67,8 @@ const meta = computed(() => [props.last?.world, props.edited].filter(Boolean).jo
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
     background-color: var(--overlay);
+    // Clickable, but no hover state of its own; the Continue button keeps its usual one.
     cursor: pointer;
-    transition: border-color 0.15s ease-in-out;
-
-    &:hover {
-        border-color: var(--primary-dark);
-    }
 }
 
 .quick-actions__name {
