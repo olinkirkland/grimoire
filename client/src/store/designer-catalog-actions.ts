@@ -3,6 +3,7 @@ import {
     addPath as addDraftPath,
     addTalent as addDraftTalent,
     moveItem,
+    rawItems,
     removeItem,
     setItemField,
     startTalentPage as startDraftTalentPage,
@@ -181,6 +182,15 @@ export function catalogActions(context: CatalogContext) {
         update(setItemField(draft.value, key, index, field, value));
     }
 
+    /** Shows the Data view listing talents, with the talent at `index` selected so its form opens there. */
+    function openTalentProperties(index: number) {
+        if (!draft.value || index < 0 || index >= rawItems(draft.value, 'talents').length) return;
+        dataFilter.value = 'talent';
+        dataQuery.value = '';
+        selectTalent(index);
+        context.selectCatalog();
+    }
+
     /** Gives the talent at `index` an empty page (when it has none) and shows it, with nothing selected. */
     function startTalentPage(index: number) {
         if (!draft.value) return;
@@ -192,6 +202,7 @@ export function catalogActions(context: CatalogContext) {
     return {
         selectPath,
         selectTalent,
+        openTalentProperties,
         selectList,
         ensureDataSelection,
         setDataFilter,

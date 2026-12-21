@@ -230,7 +230,6 @@
             "no-blocks": "This step has no blocks yet. Drag one here from the block palette.",
             "broken": "This {type} block has problems, so players won't see it.",
             "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",
-            "add-block": "Add block",
             "no-page-blocks": "This talent page has no blocks yet. Drag one here from the block palette.",
             "page-intro": "Players who pick this talent get its page right after the talent step.",
             "talent-properties": "Talent properties",
@@ -481,8 +480,7 @@
         },
         "Step": {
             "title": "Step properties",
-            "name": "Name",
-            "id": "Step id: {id}"
+            "name": "Name"
         },
         "ListData": {
             "title": "List",

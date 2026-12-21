@@ -159,12 +159,12 @@ export const useDesignerStore = defineStore('designer', () => {
         catalog.ensureDataSelection();
     }
 
-    /** Shows the page of the talent at `index` (a row of the Steps list). */
+    /** Shows the page of the talent at `index` (a row of the Steps list), with nothing selected. */
     function selectTalentPage(index: number) {
         talentIndex.value = index;
         view.value = 'talent';
         panel.value = 'steps';
-        if (selection.value?.kind === 'block') selection.value = null;
+        selection.value = null;
     }
 
     function clearSelection() {

@@ -62,6 +62,23 @@ describe('designer store: paths & talents', () => {
         expect(store.talentIndex).toBe(-1);
     });
 
+    it('opens a talent’s properties in Data mode, and a talent page with nothing selected', () => {
+        const store = useDesignerStore();
+        store.open('catalog');
+        store.setDataQuery('zzz');
+        store.selectTalentPage(2);
+        store.openTalentProperties(2);
+        expect(store.view).toBe('catalog');
+        expect(store.panel).toBe('data');
+        expect(store.dataFilter).toBe('talent');
+        expect(store.dataQuery).toBe('');
+        expect(store.selection).toEqual({ kind: 'talent', index: 2 });
+        store.selectTalentPage(2);
+        expect(store.selection).toBeNull();
+        store.openTalentProperties(99);
+        expect(store.view).toBe('talent');
+    });
+
     it('edits a talent page’s blocks with the same actions as a step’s', () => {
         const store = useDesignerStore();
         store.open('catalog');

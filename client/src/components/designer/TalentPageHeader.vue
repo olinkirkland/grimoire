@@ -7,12 +7,8 @@
         <p v-if="!exists" class="talent-page__note" data-talent-missing>{{ t('Designer.Canvas.talent-missing') }}</p>
         <template v-else>
             <p class="talent-page__note">{{ t('Designer.Canvas.page-intro') }}</p>
-            <div class="flex flex-wrap gap-3">
-                <Button data-action="talent-properties" @click="designer.selectTalent(index)">
-                    <i class="fas fa-sliders-h"></i>
-                    <span>{{ t('Designer.Canvas.talent-properties') }}</span>
-                </Button>
-                <Button v-if="!page" primary data-action="add-page" @click="designer.startTalentPage(index)">
+            <div v-if="!page" class="flex flex-wrap gap-3">
+                <Button primary data-action="add-page" @click="designer.startTalentPage(index)">
                     <i class="fas fa-plus"></i>
                     <span>{{ t('Designer.Talent.add-page') }}</span>
                 </Button>
@@ -29,8 +25,8 @@ import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from '@/utils/des
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The top of a talent page on the canvas: the talent's diamond and name, a button to its properties and, while it
-// has no page, Add a page (which starts an empty block list).
+// The top of a talent page on the canvas: the talent's diamond and name and, while it has no page, Add a page
+// (which starts an empty block list). Its properties are a button in the drawer, which opens them in Data mode.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
