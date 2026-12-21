@@ -40,7 +40,7 @@ const { t } = useI18n();
     font-size: 1rem;
     font-style: italic;
     line-height: 1.4;
-    color: color-mix(in srgb, var(--surface-dark) 80%, transparent);
+    color: var(--surface-dark);
     background-color: rgba(0, 0, 0, 0.05);
     border-radius: var(--radius);
 }
