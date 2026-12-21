@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col gap-1">
-        <label class="checkbox-input flex items-center gap-2.5">
+        <label class="checkbox-input flex items-center gap-3 py-1">
             <input type="checkbox" :checked="value === true" :data-field="name" @change="onChange" />
             <span>{{ label }}</span>
         </label>
@@ -24,7 +24,48 @@ function onChange(event: Event) {
     cursor: pointer;
 
     input {
-        accent-color: var(--primary);
+        flex: none;
+        appearance: none;
+        position: relative;
+        width: 2rem;
+        height: 2rem;
+        margin: 0.2rem;
+        background-color: var(--background);
+        border: 2px solid var(--surface-dark);
+        border-radius: var(--radius);
+        cursor: pointer;
+
+        // The tick keeps its natural size (1rem box), centred with about 0.5rem of space around it.
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            width: 0.4rem;
+            height: 0.8rem;
+            border: solid var(--primary);
+            border-width: 0 0.2rem 0.2rem 0;
+            transform: translate(-50%, -50%) rotate(45deg);
+            opacity: 0;
+        }
+
+        &:checked {
+            border-color: var(--primary);
+
+            &::after {
+                opacity: 1;
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary-dark);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
     }
 }
 

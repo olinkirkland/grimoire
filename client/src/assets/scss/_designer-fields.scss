@@ -14,3 +14,23 @@
         outline-offset: 2px;
     }
 }
+
+// A select with its own chevron, so the chevron's right padding can match the text's left padding (0.5rem) and
+// long option text never runs under it.
+@mixin designer-select {
+    @include designer-input;
+    appearance: none;
+    padding-right: 2.6rem;
+    text-overflow: ellipsis;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--primary) 50%),
+        linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+    background-position:
+        calc(100% - 1.3rem) 50%,
+        calc(100% - 0.8rem) 50%;
+    background-size:
+        0.5rem 0.5rem,
+        0.5rem 0.5rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
