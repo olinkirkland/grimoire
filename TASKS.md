@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #132 -->
+<!-- Next available ID: #133 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -21,3 +21,4 @@ Design: `design/modular-worlds.md`.
 - [x] #129 **Variables in Text blocks** (M): `{{bind.path}}` in a Text body (e.g. `{{heritage.name}}`) shows the character's answer inline. A list shows comma-separated; a choice answer shows the option's name, not its id. An empty answer shows a muted italic placeholder. The validator flags a variable that names no bind path in the world. The Text form's Body hint explains variables alongside **bold** and _italic_.
 - [x] #130 **No optional block labels** (S): remove the optional `label` from Input Text List, Plus and Minus, Crucible and Talent Picker (schema, designer forms, player views and their heading styles, test world, block defaults, tests). Input Text, Stats and Tracker keep their required label. No migration.
 - [x] #131 **Tracker and Talent Picker labels** (S): the Tracker form's "Kind" label reads "Type" (JSON key `kind` stays). Talent Picker modes read "Open (with prerequisites)" and "Open (ignore prerequisites)". In the player view, a Talent Picker in `open` mode (prerequisites ignored) hides the "Show unavailable talents" checkbox.
+- [ ] #132 **Hint panel restyle** (S): in `ui/FieldShell.vue`, the hint panel has no border (keep the 5% darker background and rounded corners). The ? icon is larger (about 1.6rem), with more padding from the panel's top and left edges (about 0.75rem; right and bottom about 0.5rem). Hint text is smaller (about 1.1rem) and italic.
