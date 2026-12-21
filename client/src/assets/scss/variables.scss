@@ -22,7 +22,7 @@
     --surface: #ded9cf; // The page behind everything, under the floral pattern
     --surface-border: #c4bfb2; // Card borders, dividers, the button's under-shadow
     --surface-dark: #a5998d; // Section titles, table headers, unpicked hints, input borders, ribbons
-    --badge-color: var(--surface-dark); // Fill colour of the ribbon badges (h5)
+    --badge-color: var(--surface-dark); // Fill color of the ribbon badges (h5)
     --text: #000000; // Body text: always pure black
     --on-surface: var(--text); // Text on any paper surface (same as --text)
     --overlay: rgba(0, 0, 0, 0.05); // Inset areas inside a card: pick lists, zebra rows
@@ -30,8 +30,8 @@
     // Secondary: bronze, for titles
     --secondary-light: #e6ddd0; // Light bronze tint for bronze-marked cards or badges
     --secondary: #7d643f; // Bronze, for bronze-marked accents
-    --secondary-dark: #5e4b2e; // The h2 title colour
-    --ink: #3a3228; // Espresso: the logo colour and the popover panel
+    --secondary-dark: #5e4b2e; // The h2 title color
+    --ink: #3a3228; // Espresso: the logo color and the popover panel
     --on-primary: #ffffff; // Text on a primary or secondary fill
 
     // Additional

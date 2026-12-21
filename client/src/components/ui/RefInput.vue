@@ -16,7 +16,7 @@ import { useId } from 'vue';
 import FieldShell from './FieldShell.vue';
 import RefSelect from './RefSelect.vue';
 
-// A labelled reference field of a block form (see RefSelect).
+// A labeled reference field of a block form (see RefSelect).
 defineProps<{
     label: string;
     value: unknown;

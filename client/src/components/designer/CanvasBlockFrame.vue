@@ -6,7 +6,7 @@
         :data-canvas-frame="item.children ? item.index : undefined"
         @click.stop="emit('select')"
     >
-        <!-- Outside the block, in the left gutter, centred; the only place a block is grabbed. -->
+        <!-- Outside the block, in the left gutter, centerd; the only place a block is grabbed. -->
         <DragHandle class="canvas-block__handle" :label="t('Designer.Rail.drag')" />
         <!-- A frame: its panel, holding its own blocks, each selectable and dragged into, out of or within it. -->
         <div
@@ -94,7 +94,7 @@ useSortableList(innerList, {
 </script>
 
 <style lang="scss">
-// A row drawn as the drop spot (`markDropSpot` in use-sortable.ts sets its size, colour and no border inline): a
+// A row drawn as the drop spot (`markDropSpot` in use-sortable.ts sets its size, color and no border inline): a
 // tile that pulses calmly between 10% and 25% opacity, steady at 25% for reduced motion. Nothing inside or around
 // it takes room or paints.
 [data-drop-spot] {

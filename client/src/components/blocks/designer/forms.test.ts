@@ -96,14 +96,27 @@ describe('designer block forms', () => {
         expect(last()).toEqual({ type: 'text', body: 'Hi', extra: true, badge: 'Read first' });
         await type(root, '[data-field="badge"]', '');
         expect(last()).toEqual({ type: 'text', body: 'Hi', extra: true });
-        const colors = Array.from(root.querySelectorAll('[data-field="badgeColor"] option')).map(
-            (option) => (option as HTMLOptionElement).value
-        );
-        expect(colors).toEqual(['', 'primary', 'secondary', 'surface']);
-        await choose(root, '[data-field="badgeColor"]', 'primary');
-        expect(last()).toMatchObject({ badgeColor: 'primary' });
-        await choose(root, '[data-field="badgeColor"]', '');
+    });
+
+    it('enables the badge color only while the badge has text, and resets it when emptied', async () => {
+        const { root, last } = mountForm('text', { type: 'text', body: 'Hi', badgeColor: 'primary' });
+        const select = () => root.querySelector<HTMLSelectElement>('[data-field="badgeColor"]');
+        const values = () => Array.from(select()?.options ?? []).map((option) => option.value);
+        expect(select()?.disabled).toBe(true);
+        expect(select()?.value).toBe('');
+        await type(root, '[data-field="badge"]', '   ');
         expect(last()).not.toHaveProperty('badgeColor');
+        expect(select()?.disabled).toBe(true);
+        await type(root, '[data-field="badge"]', 'Read first');
+        expect(select()?.disabled).toBe(false);
+        expect(values()).toEqual(['primary', 'secondary', 'surface']);
+        expect(select()?.value).toBe('surface');
+        await choose(root, '[data-field="badgeColor"]', 'primary');
+        expect(last()).toMatchObject({ badge: 'Read first', badgeColor: 'primary' });
+        await type(root, '[data-field="badge"]', '');
+        expect(last()).toEqual({ type: 'text', body: 'Hi' });
+        expect(select()?.disabled).toBe(true);
+        expect(values()).toEqual(['', 'primary', 'secondary', 'surface']);
     });
 
     it('writes whole numbers and removes an emptied number', async () => {

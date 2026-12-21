@@ -278,7 +278,7 @@
             },
             "text-field": {
                 "name": "Input Text",
-                "description": "One labelled input, such as a name."
+                "description": "One labeled input, such as a name."
             },
             "text-list": {
                 "name": "Input Text List",
@@ -350,7 +350,7 @@
             "text-body-hint": "Supports **bold**, _italic_ and {'{{'}bind.path{'}}'} variables, which show the character’s answer at that bind: “Born {'{{'}heritage.name{'}}'}.”",
             "badge": "Badge",
             "badge-hint": "The ribbon’s text, such as “Guide” or “Optional”. Leave it empty for no ribbon.",
-            "badge-color": "Badge colour",
+            "badge-color": "Badge color",
             "label": "Label",
             "placeholder": "Placeholder",
             "bind": "Bind",
@@ -395,7 +395,7 @@
         "BadgeColor": {
             "primary": "Primary (green)",
             "secondary": "Secondary (bronze)",
-            "surface": "Surface (grey, the default)"
+            "surface": "Surface (gray)"
         },
         "Kind": {
             "boxes": "Boxes",

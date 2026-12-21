@@ -73,7 +73,7 @@ h2 {
     width: fit-content;
     max-width: 100%;
 
-    // The universal rule above would give nested elements their own font and colour
+    // The universal rule above would give nested elements their own font and color
     * {
         font: inherit;
         color: inherit;
@@ -105,7 +105,7 @@ h5,
     font-size: 1rem;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
-    // Ribbon: the colour fills the box, a mask of three SVG pieces (notched left end, flat middle,
+    // Ribbon: the color fills the box, a mask of three SVG pieces (notched left end, flat middle,
     // notched right end) cuts the V notches so they never stretch with the label width.
     background-color: var(--badge-color);
     color: var(--background);

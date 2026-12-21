@@ -101,7 +101,7 @@ export function filterDataItems(items: readonly DataItem[], filter: DataKind, qu
     return sortedDataItems(items, filter).filter((item) => !needle || has(item.name) || item.tags.some(has));
 }
 
-/** Adds a list labelled `name` (its id: the name's slug and a random suffix) with one item. Returns the new document and the list's id. */
+/** Adds a list labeled `name` (its id: the name's slug and a random suffix) with one item. Returns the new document and the list's id. */
 export function addList(document: WorldDocument, name: string): { document: WorldDocument; id: string } {
     const lists = rawLists(document);
     const id = newId(name, Object.keys(lists));

@@ -2,7 +2,7 @@
     <ItemActions
         name="block"
         :movable="false"
-        labelled
+        labeled
         :remove-label="t('Designer.Block.remove')"
         :remove-title="t('Designer.Block.remove-title')"
         :remove-body="t('Designer.Block.remove-body', { type: typeLabel })"

@@ -139,7 +139,7 @@ export function catalogActions(context: CatalogContext) {
         selectTalent(added.index);
     }
 
-    /** Adds a list labelled `name` with one item, shows the Data view and selects it. */
+    /** Adds a list labeled `name` with one item, shows the Data view and selects it. */
     function addList(name: string) {
         if (!draft.value) return;
         const added = addDraftList(draft.value, name);

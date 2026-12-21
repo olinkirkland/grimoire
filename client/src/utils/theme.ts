@@ -1,5 +1,5 @@
 /**
- * The app's themes (colours and fonts live in assets/scss/variables.scss and themes.scss) and which one is shown.
+ * The app's themes (colors and fonts live in assets/scss/variables.scss and themes.scss) and which one is shown.
  * A theme is applied as a `data-theme` attribute on <html>.
  */
 

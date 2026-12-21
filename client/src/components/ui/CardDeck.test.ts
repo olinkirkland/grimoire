@@ -19,7 +19,7 @@ async function mountDeck(count: number) {
     app.mount(root);
     await nextTick();
     const slots = () => Array.from(root.querySelectorAll<HTMLElement>('.slot'));
-    const centre = () => slots().findIndex((slot) => slot.classList.contains('slot--center'));
+    const center = () => slots().findIndex((slot) => slot.classList.contains('slot--center'));
     const stage = root.querySelector<HTMLElement>('.stage') as HTMLElement;
     const deck = root.querySelector<HTMLElement>('.card-deck') as HTMLElement;
     const buttons = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.pager > button'));
@@ -29,16 +29,16 @@ async function mountDeck(count: number) {
         app.unmount();
         root.remove();
     };
-    return { root, events, slots, centre, stage, deck, buttons, pointer, unmount };
+    return { root, events, slots, center, stage, deck, buttons, pointer, unmount };
 }
 
 afterEach(() => vi.useRealTimers());
 
 describe('CardDeck carousel', () => {
-    it('with one character shows just it, centred, without chevrons', async () => {
+    it('with one character shows just it, centerd, without chevrons', async () => {
         const d = await mountDeck(1);
         expect(d.slots()).toHaveLength(1);
-        expect(d.centre()).toBe(0);
+        expect(d.center()).toBe(0);
         expect(d.root.querySelector('.pager')).toBeNull();
         d.slots()[0].querySelector<HTMLButtonElement>('button.open')?.click();
         expect(d.events.open).toEqual(['c1']);
@@ -51,15 +51,15 @@ describe('CardDeck carousel', () => {
         expect(prev.disabled).toBe(true);
         next.click();
         await nextTick();
-        expect(d.centre()).toBe(1);
+        expect(d.center()).toBe(1);
         expect(next.disabled).toBe(true);
         prev.click();
         await nextTick();
-        expect(d.centre()).toBe(0);
+        expect(d.center()).toBe(0);
         d.unmount();
     });
 
-    it('fans only two neighbours each side and hides the rest', async () => {
+    it('fans only two neighbors each side and hides the rest', async () => {
         const d = await mountDeck(8);
         const hidden = d.slots().map((slot) => slot.classList.contains('slot--hidden'));
         expect(hidden).toEqual([false, false, false, true, true, true, true, true]);
@@ -72,15 +72,15 @@ describe('CardDeck carousel', () => {
         const d = await mountDeck(5);
         d.stage.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true, cancelable: true }));
         await nextTick();
-        expect(d.centre()).toBe(1);
+        expect(d.center()).toBe(1);
         vi.setSystemTime(Date.now() + 1000);
         d.stage.dispatchEvent(new WheelEvent('wheel', { deltaX: 100, bubbles: true, cancelable: true }));
         await nextTick();
-        expect(d.centre()).toBe(2);
+        expect(d.center()).toBe(2);
         vi.setSystemTime(Date.now() + 1000);
         d.stage.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
         await nextTick();
-        expect(d.centre()).toBe(1);
+        expect(d.center()).toBe(1);
         d.unmount();
     });
 
@@ -88,10 +88,10 @@ describe('CardDeck carousel', () => {
         const d = await mountDeck(3);
         d.deck.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
         await nextTick();
-        expect(d.centre()).toBe(1);
+        expect(d.center()).toBe(1);
         d.deck.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
         await nextTick();
-        expect(d.centre()).toBe(0);
+        expect(d.center()).toBe(0);
         d.unmount();
     });
 
@@ -102,16 +102,16 @@ describe('CardDeck carousel', () => {
         d.pointer('pointerup', 200);
         d.slots()[1].querySelector<HTMLButtonElement>('button.open')?.click();
         await nextTick();
-        expect(d.centre()).toBe(1);
+        expect(d.center()).toBe(1);
         expect(d.events.open).toEqual([]);
         d.unmount();
     });
 
-    it('centres a side card on click and opens the centred card on click', async () => {
+    it('centers a side card on click and opens the centerd card on click', async () => {
         const d = await mountDeck(3);
         d.slots()[2].querySelector<HTMLButtonElement>('button.open')?.click();
         await nextTick();
-        expect(d.centre()).toBe(2);
+        expect(d.center()).toBe(2);
         expect(d.events.open).toEqual([]);
         d.slots()[2].querySelector<HTMLButtonElement>('button.open')?.click();
         expect(d.events.open).toEqual(['c3']);

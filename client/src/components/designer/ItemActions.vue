@@ -22,7 +22,7 @@
         >
             <i class="fas fa-arrow-down"></i>
         </Button>
-        <Button v-if="labelled" danger :full-width="!movable" :data-action="`remove-${name}`" @click="removing = true">
+        <Button v-if="labeled" danger :full-width="!movable" :data-action="`remove-${name}`" @click="removing = true">
             {{ removeLabel }}
         </Button>
         <Button
@@ -55,12 +55,12 @@ import { useI18n } from 'vue-i18n';
 
 // Move up, move down and remove (after a confirm) for the item in the drawer header: a block, a path or a talent.
 // `name` names the item in the buttons' data attributes (`move-block-up`, `confirm-remove-path`…). With
-// `movable` false (blocks, which move by dragging) only remove shows; `labelled` makes that a red text button.
+// `movable` false (blocks, which move by dragging) only remove shows; `labeled` makes that a red text button.
 withDefaults(
     defineProps<{
         name: string;
         movable?: boolean;
-        labelled?: boolean;
+        labeled?: boolean;
         first?: boolean;
         last?: boolean;
         upLabel?: string;
@@ -69,7 +69,7 @@ withDefaults(
         removeTitle: string;
         removeBody: string;
     }>(),
-    { movable: true, labelled: false, first: false, last: false, upLabel: '', downLabel: '' }
+    { movable: true, labeled: false, first: false, last: false, upLabel: '', downLabel: '' }
 );
 const emit = defineEmits<{ move: [delta: number]; remove: [] }>();
 const { t } = useI18n();

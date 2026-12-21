@@ -28,7 +28,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
 
-// The designer form of a `text-field` block: one labelled input.
+// The designer form of a `text-field` block: one labeled input.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();

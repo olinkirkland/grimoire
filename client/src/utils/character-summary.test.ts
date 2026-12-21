@@ -17,7 +17,7 @@ function character(fields: Record<string, unknown>): Character {
 }
 
 describe('characterSummary', () => {
-    it('summarises a complete character with the path name from the world', () => {
+    it('summarizes a complete character with the path name from the world', () => {
         const summary = characterSummary(character(sampleCharacter().fields), world(), 'Unnamed');
         expect(summary).toEqual({ id: 'sample-ilsa', path: 'Wizard', name: 'Ilsa' });
     });

@@ -1,6 +1,13 @@
 <template>
     <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint">
-        <select :id="id" class="select-input px-2 py-2" :value="current" :data-field="name" @change="onChange">
+        <select
+            :id="id"
+            class="select-input px-2 py-2"
+            :value="current"
+            :disabled="disabled"
+            :data-field="name"
+            @change="onChange"
+        >
             <option v-if="optional || current === ''" value="">{{ t('Designer.Field.none') }}</option>
             <option v-if="unknown" :value="current">{{ t('Designer.Field.unknown-value', { value: current }) }}</option>
             <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
@@ -28,6 +35,7 @@ const props = defineProps<{
     name?: string;
     optional?: boolean;
     hint?: string;
+    disabled?: boolean;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined] }>();
 const { t } = useI18n();

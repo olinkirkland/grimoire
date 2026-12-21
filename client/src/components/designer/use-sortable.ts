@@ -103,7 +103,7 @@ const DROP_SPOT_STYLE: Record<string, string> = {
 };
 
 /**
- * Draws a dragged row as the drop spot: a solid tile in the theme colour, as wide as the list, with no border
+ * Draws a dragged row as the drop spot: a solid tile in the theme color, as wide as the list, with no border
  * (a canvas block's own dashed outline, at no height, showed as two dashed lines on top of each other).
  */
 export function markDropSpot(item: HTMLElement) {

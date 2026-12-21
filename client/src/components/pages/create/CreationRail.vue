@@ -45,7 +45,7 @@ const { t } = useI18n();
 
 const row = ref<HTMLElement | null>(null);
 
-// Keep the current tab in view: centre it in the row on load and whenever the step changes.
+// Keep the current tab in view: center it in the row on load and whenever the step changes.
 // Only the row scrolls sideways (never the page), and without animation for reduced motion.
 function revealCurrent(smooth: boolean) {
     const nav = row.value;

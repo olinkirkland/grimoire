@@ -76,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-// A tiny grey sketch of a block's shape (bars, boxes, chips), for the designer's block palette. Presentational only.
+// A tiny gray sketch of a block's shape (bars, boxes, chips), for the designer's block palette. Presentational only.
 // A type without a sketch renders an empty wrapper; BlockSkeleton.test.ts fails for any registry type that has none.
 defineProps<{
     type: string;

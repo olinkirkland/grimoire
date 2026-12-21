@@ -14,14 +14,15 @@
             optional
             :hint="t('Designer.Field.badge-hint')"
             :value="fields.badge"
-            @update="set('badge', $event)"
+            @update="setBadge"
         />
         <SelectInput
             :label="t('Designer.Field.badge-color')"
             name="badgeColor"
-            optional
+            :optional="!hasBadge"
+            :disabled="!hasBadge"
             :options="colors"
-            :value="fields.badgeColor"
+            :value="hasBadge ? (fields.badgeColor ?? 'surface') : ''"
             @update="set('badgeColor', $event)"
         />
     </div>
@@ -31,16 +32,26 @@
 import { BADGE_COLORS } from '@/blocks/text';
 import SelectInput from '@/components/ui/SelectInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { setField, textValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
 
 // The designer form of a `text` block: its text, an optional badge (free text, empty for none) and the badge's
-// colour family (none chosen means `surface`).
+// color family (none chosen means `surface`).
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
+
+// The color only applies to a badge: without badge text the select is disabled and shows (none), and emptying the
+// badge drops the stored color. With badge text there is no (none); a missing color shows as `surface`.
+const hasBadge = computed(() => textValue(fields.value.badge).trim() !== '');
+
+function setBadge(value: string | undefined) {
+    const next = setField(props.block, 'badge', value);
+    emit('update', (value ?? '').trim() === '' ? setField(next, 'badgeColor', undefined) : next);
+}
 
 const colors = computed(() => BADGE_COLORS.map((value) => ({ value, label: t(`Designer.BadgeColor.${value}`) })));
 </script>
