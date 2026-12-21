@@ -227,11 +227,11 @@
         },
         "Canvas": {
             "no-step": "This world has no steps. Add one in the rail.",
-            "no-blocks": "This step has no blocks yet.",
+            "no-blocks": "This step has no blocks yet. Drag one here from the block palette.",
             "broken": "This {type} block has problems, so players won't see it.",
             "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",
             "add-block": "Add block",
-            "no-page-blocks": "This talent page has no blocks yet.",
+            "no-page-blocks": "This talent page has no blocks yet. Drag one here from the block palette.",
             "page-intro": "Players who pick this talent get its page right after the talent step.",
             "talent-properties": "Talent properties",
             "talent-missing": "This talent is no longer in the world."
@@ -270,7 +270,8 @@
             "body": "The world couldn't be saved in this browser. Export it as JSON to keep your changes."
         },
         "Palette": {
-            "title": "Add a block"
+            "title": "Add a block",
+            "tile": "{name}: drag onto the canvas to add"
         },
         "Blocks": {
             "text": {

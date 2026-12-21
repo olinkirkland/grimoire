@@ -14,17 +14,8 @@
                 <div v-else class="designer-canvas__page flex flex-col gap-6 mx-auto w-full">
                     <TalentPageHeader v-if="owner.kind === 'talent'" :index="owner.index" />
                     <h2 v-else>{{ stepLabel || t('Designer.Rail.untitled') }}</h2>
-                    <p v-if="!items.length" class="designer-canvas__empty" data-canvas-empty>
-                        {{
-                            t(owner.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks')
-                        }}
-                    </p>
-                    <div
-                        v-else-if="designer.mode === 'edit'"
-                        ref="blockList"
-                        class="flex flex-col gap-6"
-                        data-block-list
-                    >
+                    <!-- Always there in Edit mode, even empty, so palette tiles can be dropped into it. -->
+                    <div v-if="designer.mode === 'edit'" ref="blockList" class="flex flex-col gap-6" data-block-list>
                         <CanvasBlockFrame
                             v-for="item in items"
                             :key="item.index"
@@ -37,7 +28,11 @@
                             :frame-number="frameNumber(items, item.index)"
                             @select="designer.selectBlock(item.index)"
                         />
+                        <p v-if="!items.length" class="designer-canvas__empty" data-canvas-empty>
+                            {{ emptyText }}
+                        </p>
                     </div>
+                    <p v-else-if="!items.length" class="designer-canvas__empty" data-canvas-empty>{{ emptyText }}</p>
                     <template v-else>
                         <BlockList v-if="testBlocks.length" :blocks="testBlocks" />
                         <p v-if="testBlocks.length < items.length" class="designer-canvas__left-out" data-left-out>
@@ -79,8 +74,8 @@ import { useSortableList } from './use-sortable';
 // player blocks (a talent with no page shows only its header, with Add a page). The player views below read
 // the draft world and the designer's in-memory answers instead of the character and the active world.
 // Edit mode frames each stored block (selectable, not usable; dragged by the grip in its left gutter to reorder, or
-// into and out of a frame's panel) and ends with Add block, which clears the selection
-// so the drawer shows the block palette; Test mode runs the step like the player flow.
+// into and out of a frame's panel; palette tiles are dropped into the same lists to add blocks) and ends with Add
+// block, which clears the selection so the drawer shows the block palette; Test mode runs the step like the player flow.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
@@ -118,8 +113,12 @@ useSortableList(blockList, {
     handle: '[data-drag-handle]',
     group: { name: CANVAS_GROUP },
     onReorder: (from, to) => designer.reorderBlock(from, to),
-    onTransfer: canvasTransfer(designer.transferBlock)
+    onTransfer: canvasTransfer(designer.transferBlock),
+    dropSpot: true
 });
+const emptyText = computed(() =>
+    t(owner.value?.kind === 'talent' ? 'Designer.Canvas.no-page-blocks' : 'Designer.Canvas.no-blocks')
+);
 const testBlocks = computed(() => items.value.flatMap((item) => (item.block ? [item.block] : [])));
 
 // As in the player flow: talent pickers follow the chosen path.

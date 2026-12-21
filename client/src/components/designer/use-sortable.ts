@@ -18,6 +18,19 @@ export interface SortableListOptions {
     group?: { name: string; accepts?: (row: HTMLElement) => boolean };
     /** Called once a row is dropped into another list of the group: the two lists and its place in each. */
     onTransfer?: Transfer;
+    /** Whether rows reorder within this list (default true); off for a list rows are only dragged out of. */
+    sort?: boolean;
+    /**
+     * The selector of the rows of the lists rows are dropped into, when they differ from this list's (palette tiles
+     * dropped among canvas blocks); a transfer's target place counts those.
+     */
+    targetRow?: string;
+    /**
+     * Draws the dragged row as the drop spot, whatever its own outline (see `markDropSpot`). With `'away'`, only
+     * while it is in another list: in its own it is hidden, so the list shows just its translucent copy (palette
+     * tiles, which are only dropped elsewhere).
+     */
+    dropSpot?: boolean | 'away';
 }
 
 /** A row moved from one list to another: the lists, and its place among the rows that move in each. */
@@ -43,8 +56,16 @@ export function prefersReducedMotion(): boolean {
  * changes, and reports the move among the rows that move, when there was one: a reorder within the list, or a
  * transfer when the row landed in another list.
  */
-export function finishDrop(event: SortableEvent, onReorder: (from: number, to: number) => void, onTransfer?: Transfer) {
-    const { item, from, to, oldIndex, oldDraggableIndex, newDraggableIndex } = event;
+export function finishDrop(
+    event: SortableEvent,
+    onReorder: (from: number, to: number) => void,
+    onTransfer?: Transfer,
+    targetRow?: string
+) {
+    const { item, from, to, oldIndex, oldDraggableIndex } = event;
+    const transferred = !!to && to !== from && item.parentElement === to;
+    // SortableJS counts the target's rows with this list's selector; rows of another kind are counted here.
+    const newDraggableIndex = transferred && targetRow ? rowsBefore(item, targetRow) : event.newDraggableIndex;
     if (oldIndex !== undefined && item.parentElement) {
         item.parentElement.removeChild(item);
         from.insertBefore(item, from.children[oldIndex] ?? null);
@@ -52,6 +73,78 @@ export function finishDrop(event: SortableEvent, onReorder: (from: number, to: n
     if (oldDraggableIndex === undefined || newDraggableIndex === undefined) return;
     if (to && to !== from) onTransfer?.(from, oldDraggableIndex, to, newDraggableIndex);
     else if (oldDraggableIndex !== newDraggableIndex) onReorder(oldDraggableIndex, newDraggableIndex);
+}
+
+/** How many rows matching `selector` come before `item` in its list. */
+export function rowsBefore(item: HTMLElement, selector: string): number {
+    let count = 0;
+    for (let sibling = item.previousElementSibling; sibling; sibling = sibling.previousElementSibling)
+        if (sibling.matches(selector)) count++;
+    return count;
+}
+
+/** The attribute on a row while it is drawn as the drop spot; its children are hidden and it pulses by it. */
+export const DROP_SPOT_ATTRIBUTE = 'data-drop-spot';
+
+/** The drop spot's look, set inline with `!important` so no outline of the row (scoped, hovered, selected) shows. */
+const DROP_SPOT_STYLE: Record<string, string> = {
+    height: '2rem',
+    'min-height': '2rem',
+    padding: '0',
+    'border-top-style': 'none',
+    'border-right-style': 'none',
+    'border-bottom-style': 'none',
+    'border-left-style': 'none',
+    'border-radius': '0.25rem',
+    outline: 'none',
+    'background-image': 'none',
+    'background-color': 'var(--primary)',
+    'box-shadow': 'none'
+};
+
+/**
+ * Draws a dragged row as the drop spot: a solid tile in the theme colour, as wide as the list, with no border
+ * (a canvas block's own dashed outline, at no height, showed as two dashed lines on top of each other).
+ */
+export function markDropSpot(item: HTMLElement) {
+    item.setAttribute(DROP_SPOT_ATTRIBUTE, '');
+    for (const [property, value] of Object.entries(DROP_SPOT_STYLE))
+        item.style.setProperty(property, value, 'important');
+}
+
+/** Gives a row its own look back after a drag. */
+export function clearDropSpot(item: HTMLElement) {
+    item.removeAttribute(DROP_SPOT_ATTRIBUTE);
+    for (const property of Object.keys(DROP_SPOT_STYLE)) item.style.removeProperty(property);
+}
+
+/**
+ * Keeps a row dragged out of `home` drawn right: hidden while it is still in `home` (its translucent copy stands in
+ * for it there), the drop spot once it is in another list.
+ */
+export function syncAwaySpot(item: HTMLElement, home: HTMLElement) {
+    if (item.parentElement === home) {
+        clearDropSpot(item);
+        item.style.setProperty('display', 'none', 'important');
+    } else {
+        item.style.removeProperty('display');
+        markDropSpot(item);
+    }
+}
+
+/**
+ * Follows a row dragged out of `home` (see `syncAwaySpot`) until the returned stop is called. SortableJS sends no
+ * event when a row goes back to a list it can't reorder, so the list's children are watched instead.
+ */
+export function followAwaySpot(item: HTMLElement, home: HTMLElement): () => void {
+    syncAwaySpot(item, home);
+    const observer = new MutationObserver(() => syncAwaySpot(item, home));
+    observer.observe(home, { childList: true });
+    return () => {
+        observer.disconnect();
+        item.style.removeProperty('display');
+        clearDropSpot(item);
+    };
 }
 
 /** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
@@ -113,16 +206,19 @@ function sortableGroup(group: NonNullable<SortableListOptions['group']>): Sortab
 
 /**
  * Lets the rows of `list` be reordered by dragging (SortableJS): a translucent copy stays where the row was, a
- * dashed drop line shows where it will land, and the other rows slide aside (no slide for reduced motion).
+ * drop spot shows where it will land, and the other rows slide aside (no slide for reduced motion).
  */
 export function useSortableList(list: Ref<HTMLElement | null>, options: SortableListOptions) {
     let sortable: Sortable | null = null;
     let origin: HTMLElement | null = null;
     let look: TileLook | null = null;
+    let stopFollowing: (() => void) | null = null;
 
     function destroy() {
         origin?.remove();
         origin = null;
+        stopFollowing?.();
+        stopFollowing = null;
         sortable?.destroy();
         sortable = null;
     }
@@ -138,6 +234,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                 ...(options.group ? { group: sortableGroup(options.group) } : {}),
                 handle: options.handle,
                 disabled: options.disabled?.() ?? false,
+                sort: options.sort ?? true,
                 animation: prefersReducedMotion() ? 0 : 180,
                 forceFallback: true,
                 // A press that barely moves stays a click (selecting a block), not a drag.
@@ -150,11 +247,16 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
                     origin = originCopy(event.item, options.rowAttribute);
                     event.item.after(origin);
+                    if (options.dropSpot === 'away') stopFollowing = followAwaySpot(event.item, event.from);
+                    else if (options.dropSpot) markDropSpot(event.item);
                 },
                 onEnd(event) {
                     origin?.remove();
                     origin = null;
-                    finishDrop(event, options.onReorder, options.onTransfer);
+                    stopFollowing?.();
+                    stopFollowing = null;
+                    if (options.dropSpot) clearDropSpot(event.item);
+                    finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
                 }
             });
         },

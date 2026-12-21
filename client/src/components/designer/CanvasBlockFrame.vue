@@ -76,13 +76,50 @@ const innerList = ref<HTMLElement | null>(null);
 useSortableList(innerList, {
     rowAttribute: 'data-canvas-block',
     handle: '[data-drag-handle]',
-    // A frame never goes inside a frame.
-    group: { name: CANVAS_GROUP, accepts: (row) => !row.hasAttribute('data-canvas-frame') },
+    // A frame never goes inside a frame: neither a frame of the canvas nor the palette's frame tile.
+    group: {
+        name: CANVAS_GROUP,
+        accepts: (row) => !row.hasAttribute('data-canvas-frame') && row.getAttribute('data-add-block') !== 'frame'
+    },
     onReorder: (from, to) =>
         designer.transferBlock({ frame: props.item.index, index: from }, { frame: props.item.index, index: to }),
-    onTransfer: canvasTransfer(designer.transferBlock)
+    onTransfer: canvasTransfer(designer.transferBlock),
+    dropSpot: true
 });
 </script>
+
+<style lang="scss">
+// A row drawn as the drop spot (`markDropSpot` in use-sortable.ts sets its size, colour and no border inline): a
+// tile that pulses calmly between 10% and 25% opacity, steady at 25% for reduced motion. Nothing inside or around
+// it takes room or paints.
+[data-drop-spot] {
+    animation: drop-spot-pulse 1.2s ease-in-out infinite alternate !important;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none !important;
+        opacity: 0.25 !important;
+    }
+
+    > * {
+        display: none !important;
+    }
+
+    &::before,
+    &::after {
+        content: none !important;
+    }
+}
+
+@keyframes drop-spot-pulse {
+    from {
+        opacity: 0.1;
+    }
+
+    to {
+        opacity: 0.25;
+    }
+}
+</style>
 
 <style scoped lang="scss">
 .canvas-block {
