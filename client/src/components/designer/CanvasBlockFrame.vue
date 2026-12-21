@@ -84,20 +84,38 @@ useSortableList(innerList, {
     onReorder: (from, to) =>
         designer.transferBlock({ frame: props.item.index, index: from }, { frame: props.item.index, index: to }),
     onTransfer: canvasTransfer(designer.transferBlock),
-    dropLine: true
+    dropSpot: true
 });
 </script>
 
 <style lang="scss">
-// A row drawn as the drop line (`markDropLine` in use-sortable.ts, which also styles the row itself): nothing inside
-// it takes room or paints, so its dashed top edge is the only line.
-[data-drop-line] > * {
-    display: none !important;
+// A row drawn as the drop spot (`markDropSpot` in use-sortable.ts sets its size, colour and no border inline): a
+// narrow tile that pulses calmly, steady for reduced motion. Nothing inside or around it takes room or paints.
+[data-drop-spot] {
+    animation: drop-spot-pulse 1.2s ease-in-out infinite alternate !important;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none !important;
+    }
+
+    > * {
+        display: none !important;
+    }
+
+    &::before,
+    &::after {
+        content: none !important;
+    }
 }
 
-[data-drop-line]::before,
-[data-drop-line]::after {
-    content: none !important;
+@keyframes drop-spot-pulse {
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 </style>
 

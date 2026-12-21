@@ -33,7 +33,7 @@ import { useI18n } from 'vue-i18n';
 import { useSortableList } from './use-sortable';
 
 // The block palette: every block type with a skeleton preview and a short description. A tile adds its type's
-// default block only by being dragged onto the canvas (the page or a frame's panel) and dropped at the drop line;
+// default block only by being dragged onto the canvas (the page or a frame's panel) and dropped at the drop spot;
 // the new block is then selected, so its form opens. A click does nothing.
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -46,7 +46,7 @@ useSortableList(tileList, {
     group: { name: CANVAS_GROUP, accepts: () => false },
     sort: false,
     targetRow: '[data-canvas-block]',
-    dropLine: true,
+    dropSpot: true,
     onReorder: () => {},
     onTransfer: (_fromList, from, toList, to) => {
         const type = types[from];

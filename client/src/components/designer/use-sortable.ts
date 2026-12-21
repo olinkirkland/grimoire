@@ -25,8 +25,8 @@ export interface SortableListOptions {
      * dropped among canvas blocks); a transfer's target place counts those.
      */
     targetRow?: string;
-    /** Draws the dragged row as one dashed drop line, whatever its own outline (see `markDropLine`). */
-    dropLine?: boolean;
+    /** Draws the dragged row as the drop spot, whatever its own outline (see `markDropSpot`). */
+    dropSpot?: boolean;
 }
 
 /** A row moved from one list to another: the lists, and its place among the rows that move in each. */
@@ -79,40 +79,39 @@ export function rowsBefore(item: HTMLElement, selector: string): number {
     return count;
 }
 
-/** The attribute on a row while it is drawn as the drop line; its children are hidden by it. */
-export const DROP_LINE_ATTRIBUTE = 'data-drop-line';
+/** The attribute on a row while it is drawn as the drop spot; its children are hidden and it pulses by it. */
+export const DROP_SPOT_ATTRIBUTE = 'data-drop-spot';
 
-/** The drop line's look, set inline with `!important` so no outline of the row (scoped, hovered, selected) shows. */
-const DROP_LINE_STYLE: Record<string, string> = {
-    height: '0',
-    'min-height': '0',
+/** The drop spot's look, set inline with `!important` so no outline of the row (scoped, hovered, selected) shows. */
+const DROP_SPOT_STYLE: Record<string, string> = {
+    height: '0.5rem',
+    'min-height': '0.5rem',
     padding: '0',
+    'border-top-style': 'none',
     'border-right-style': 'none',
     'border-bottom-style': 'none',
     'border-left-style': 'none',
-    'border-top-style': 'dashed',
-    'border-top-width': '2px',
-    'border-top-color': 'var(--primary)',
-    'border-radius': '0',
+    'border-radius': '0.25rem',
     outline: 'none',
-    background: 'none',
+    'background-image': 'none',
+    'background-color': 'var(--primary)',
     'box-shadow': 'none'
 };
 
 /**
- * Draws a dragged row as the drop line: a box with no height and only a dashed top edge, so one line shows (a
- * dashed border all round would show its top and bottom edges as two lines on top of each other).
+ * Draws a dragged row as the drop spot: a narrow solid tile in the theme colour, as wide as the list, with no border
+ * (a canvas block's own dashed outline, at no height, showed as two dashed lines on top of each other).
  */
-export function markDropLine(item: HTMLElement) {
-    item.setAttribute(DROP_LINE_ATTRIBUTE, '');
-    for (const [property, value] of Object.entries(DROP_LINE_STYLE))
+export function markDropSpot(item: HTMLElement) {
+    item.setAttribute(DROP_SPOT_ATTRIBUTE, '');
+    for (const [property, value] of Object.entries(DROP_SPOT_STYLE))
         item.style.setProperty(property, value, 'important');
 }
 
 /** Gives a row its own look back after a drag. */
-export function clearDropLine(item: HTMLElement) {
-    item.removeAttribute(DROP_LINE_ATTRIBUTE);
-    for (const property of Object.keys(DROP_LINE_STYLE)) item.style.removeProperty(property);
+export function clearDropSpot(item: HTMLElement) {
+    item.removeAttribute(DROP_SPOT_ATTRIBUTE);
+    for (const property of Object.keys(DROP_SPOT_STYLE)) item.style.removeProperty(property);
 }
 
 /** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
@@ -174,7 +173,7 @@ function sortableGroup(group: NonNullable<SortableListOptions['group']>): Sortab
 
 /**
  * Lets the rows of `list` be reordered by dragging (SortableJS): a translucent copy stays where the row was, a
- * dashed drop line shows where it will land, and the other rows slide aside (no slide for reduced motion).
+ * drop spot shows where it will land, and the other rows slide aside (no slide for reduced motion).
  */
 export function useSortableList(list: Ref<HTMLElement | null>, options: SortableListOptions) {
     let sortable: Sortable | null = null;
@@ -212,12 +211,12 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
                     origin = originCopy(event.item, options.rowAttribute);
                     event.item.after(origin);
-                    if (options.dropLine) markDropLine(event.item);
+                    if (options.dropSpot) markDropSpot(event.item);
                 },
                 onEnd(event) {
                     origin?.remove();
                     origin = null;
-                    if (options.dropLine) clearDropLine(event.item);
+                    if (options.dropSpot) clearDropSpot(event.item);
                     finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
                 }
             });
