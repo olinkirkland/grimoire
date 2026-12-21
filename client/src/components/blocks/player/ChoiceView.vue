@@ -1,6 +1,5 @@
 <template>
     <div class="choice flex flex-col gap-3 w-full">
-        <h4 v-if="block.label" class="choice__label">{{ block.label }}</h4>
         <p v-if="!options.length" class="muted">{{ t('Create.Choice.no-options') }}</p>
         <ul
             v-else
@@ -107,10 +106,6 @@ function onCustom(text: string) {
 </script>
 
 <style scoped lang="scss">
-.choice__label {
-    text-align: left;
-}
-
 .choice__options {
     // Paths keep their own gapped grid; ledger variants below are one ruled box.
     &--paths {

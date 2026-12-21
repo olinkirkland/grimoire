@@ -31,7 +31,7 @@
                 data-action="list-item-remove"
                 @click="emit('remove')"
             >
-                <i class="fas fa-times"></i>
+                <i class="fas fa-trash"></i>
             </Button>
         </div>
         <div v-if="expanded" class="flex flex-col gap-3 pl-8" data-list-item-details>
