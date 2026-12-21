@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { SortableEvent } from 'sortablejs';
 import { describe, expect, it, vi } from 'vitest';
-import { finishDrop, matchGhostLook, ORIGIN_CLASS, originCopy } from './use-sortable';
+import { finishDrop, matchGhostLook, ORIGIN_CLASS, originCopy, rowsBefore } from './use-sortable';
 
 function list(...names: string[]): HTMLElement {
     const element = document.createElement('ol');
@@ -86,5 +86,45 @@ describe('canvas sortable', () => {
     it('drags blocks only by the handle', () => {
         const source = readFileSync('src/components/designer/DesignerCanvas.vue', 'utf8');
         expect(source).toMatch(/rowAttribute: 'data-canvas-block',\s*handle: '\[data-drag-handle\]'/);
+    });
+});
+
+describe('palette drop', () => {
+    it('counts the target list rows a tile from another list lands among', () => {
+        const palette = list('text', 'frame');
+        const canvas = document.createElement('div');
+        for (const name of ['a', 'b', 'c']) {
+            const row = document.createElement('div');
+            row.setAttribute('data-canvas-block', name);
+            canvas.appendChild(row);
+        }
+        const tile = palette.children[1] as HTMLElement;
+        // SortableJS moved the "frame" tile between "a" and "b" of the canvas.
+        canvas.insertBefore(tile, canvas.children[1]);
+        const onTransfer = vi.fn();
+        const event = {
+            item: tile,
+            from: palette,
+            to: canvas,
+            oldIndex: 1,
+            oldDraggableIndex: 1,
+            newDraggableIndex: 0
+        };
+        finishDrop(event as unknown as SortableEvent, vi.fn(), onTransfer, '[data-canvas-block]');
+        expect(onTransfer).toHaveBeenCalledWith(palette, 1, canvas, 1);
+        // The tile is back in the palette and the canvas is as Vue left it.
+        expect(texts(palette)).toEqual(['text', 'frame']);
+        expect(canvas.children).toHaveLength(3);
+    });
+
+    it('counts only the rows that match', () => {
+        const parent = document.createElement('div');
+        parent.innerHTML = '<p data-row></p><p></p><p data-row></p><span id="item"></span>';
+        expect(rowsBefore(parent.querySelector('#item') as HTMLElement, '[data-row]')).toBe(2);
+    });
+
+    it('keeps the palette frame tile out of frames', () => {
+        const source = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
+        expect(source).toContain("row.getAttribute('data-add-block') !== 'frame'");
     });
 });

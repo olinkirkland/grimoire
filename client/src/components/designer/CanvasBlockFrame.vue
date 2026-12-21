@@ -76,13 +76,29 @@ const innerList = ref<HTMLElement | null>(null);
 useSortableList(innerList, {
     rowAttribute: 'data-canvas-block',
     handle: '[data-drag-handle]',
-    // A frame never goes inside a frame.
-    group: { name: CANVAS_GROUP, accepts: (row) => !row.hasAttribute('data-canvas-frame') },
+    // A frame never goes inside a frame: neither a frame of the canvas nor the palette's frame tile.
+    group: {
+        name: CANVAS_GROUP,
+        accepts: (row) => !row.hasAttribute('data-canvas-frame') && row.getAttribute('data-add-block') !== 'frame'
+    },
     onReorder: (from, to) =>
         designer.transferBlock({ frame: props.item.index, index: from }, { frame: props.item.index, index: to }),
     onTransfer: canvasTransfer(designer.transferBlock)
 });
 </script>
+
+<style lang="scss">
+// The drop spot while a block or a palette tile is dragged over the canvas: one dashed line, nothing around it.
+// Unscoped and `!important` so it wins over a block's own outline (scoped, and solid on hover or when selected).
+[data-designer-canvas] .sortable-drop {
+    height: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-top: 2px dashed var(--primary) !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
+</style>
 
 <style scoped lang="scss">
 .canvas-block {

@@ -57,4 +57,37 @@ describe('designer block actions with frames', () => {
         expect(stored(store)).toEqual(['A', ['Y']]);
         expect(store.selection?.kind).not.toBe('block');
     });
+
+    it('adds a dropped palette block at its spot in the step and selects it', () => {
+        const store = useDesignerStore();
+        store.open('mine');
+        store.dropBlock('text', { frame: null, index: 1 });
+        expect(stored(store)).toEqual(['A', expect.any(String), ['X']]);
+        expect(store.selection).toEqual({ kind: 'block', index: 1 });
+        store.dropBlock('text', { frame: null, index: 0 });
+        expect(stored(store)).toHaveLength(4);
+        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+    });
+
+    it('adds a dropped palette block inside a frame and selects it', () => {
+        const store = useDesignerStore();
+        store.open('mine');
+        store.dropBlock('text', { frame: 1, index: 0 });
+        const frame = stored(store)[1] as string[];
+        expect(frame).toHaveLength(2);
+        expect(frame[1]).toBe('X');
+        expect(store.selection).toEqual({ kind: 'block', index: 1, inner: 0 });
+    });
+
+    it('refuses a frame dropped inside a frame, and a spot out of range', () => {
+        const store = useDesignerStore();
+        store.open('mine');
+        const before = store.draft;
+        store.dropBlock('frame', { frame: 1, index: 0 });
+        store.dropBlock('text', { frame: null, index: 9 });
+        expect(store.draft).toBe(before);
+        expect(store.selection).toBeNull();
+        store.dropBlock('frame', { frame: null, index: 2 });
+        expect(stored(store)).toHaveLength(3);
+    });
 });

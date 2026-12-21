@@ -280,7 +280,9 @@ describe('TheDesignerPage', () => {
     it('adds a block from the palette, edits it live and clears an optional field', async () => {
         await mountAt('/designer/half');
         expect(find('[data-block-palette]')).not.toBeNull();
-        await click('[data-add-block="text"]');
+        // Dragging is SortableJS's; the palette's drop hands the tile to dropBlock.
+        useDesignerStore().dropBlock('text', { frame: null, index: 2 });
+        await nextTick();
         expect(findAll('[data-canvas-block]')).toHaveLength(3);
         expect(find('[data-designer-form="text"]')).not.toBeNull();
         const body = find('[data-field="body"]') as HTMLTextAreaElement;

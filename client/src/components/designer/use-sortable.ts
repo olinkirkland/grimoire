@@ -18,6 +18,13 @@ export interface SortableListOptions {
     group?: { name: string; accepts?: (row: HTMLElement) => boolean };
     /** Called once a row is dropped into another list of the group: the two lists and its place in each. */
     onTransfer?: Transfer;
+    /** Whether rows reorder within this list (default true); off for a list rows are only dragged out of. */
+    sort?: boolean;
+    /**
+     * The selector of the rows of the lists rows are dropped into, when they differ from this list's (palette tiles
+     * dropped among canvas blocks); a transfer's target place counts those.
+     */
+    targetRow?: string;
 }
 
 /** A row moved from one list to another: the lists, and its place among the rows that move in each. */
@@ -43,8 +50,16 @@ export function prefersReducedMotion(): boolean {
  * changes, and reports the move among the rows that move, when there was one: a reorder within the list, or a
  * transfer when the row landed in another list.
  */
-export function finishDrop(event: SortableEvent, onReorder: (from: number, to: number) => void, onTransfer?: Transfer) {
-    const { item, from, to, oldIndex, oldDraggableIndex, newDraggableIndex } = event;
+export function finishDrop(
+    event: SortableEvent,
+    onReorder: (from: number, to: number) => void,
+    onTransfer?: Transfer,
+    targetRow?: string
+) {
+    const { item, from, to, oldIndex, oldDraggableIndex } = event;
+    const transferred = !!to && to !== from && item.parentElement === to;
+    // SortableJS counts the target's rows with this list's selector; rows of another kind are counted here.
+    const newDraggableIndex = transferred && targetRow ? rowsBefore(item, targetRow) : event.newDraggableIndex;
     if (oldIndex !== undefined && item.parentElement) {
         item.parentElement.removeChild(item);
         from.insertBefore(item, from.children[oldIndex] ?? null);
@@ -52,6 +67,14 @@ export function finishDrop(event: SortableEvent, onReorder: (from: number, to: n
     if (oldDraggableIndex === undefined || newDraggableIndex === undefined) return;
     if (to && to !== from) onTransfer?.(from, oldDraggableIndex, to, newDraggableIndex);
     else if (oldDraggableIndex !== newDraggableIndex) onReorder(oldDraggableIndex, newDraggableIndex);
+}
+
+/** How many rows matching `selector` come before `item` in its list. */
+export function rowsBefore(item: HTMLElement, selector: string): number {
+    let count = 0;
+    for (let sibling = item.previousElementSibling; sibling; sibling = sibling.previousElementSibling)
+        if (sibling.matches(selector)) count++;
+    return count;
 }
 
 /** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
@@ -138,6 +161,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                 ...(options.group ? { group: sortableGroup(options.group) } : {}),
                 handle: options.handle,
                 disabled: options.disabled?.() ?? false,
+                sort: options.sort ?? true,
                 animation: prefersReducedMotion() ? 0 : 180,
                 forceFallback: true,
                 // A press that barely moves stays a click (selecting a block), not a drag.
@@ -154,7 +178,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                 onEnd(event) {
                     origin?.remove();
                     origin = null;
-                    finishDrop(event, options.onReorder, options.onTransfer);
+                    finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
                 }
             });
         },

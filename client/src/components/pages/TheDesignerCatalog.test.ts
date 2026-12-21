@@ -257,7 +257,9 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-talent-page-header]')).not.toBeNull();
         expect(findAll('[data-rail-talent-page]')).toHaveLength(pagedTalents + 1);
         expect(find('[data-block-palette]')).not.toBeNull();
-        await click('[data-add-block="text"]');
+        // Dragging is SortableJS's; the palette's drop hands the tile to dropBlock.
+        useDesignerStore().dropBlock('text', { frame: null, index: 0 });
+        await nextTick();
         expect(findAll('[data-canvas-block]')).toHaveLength(1);
     });
 
