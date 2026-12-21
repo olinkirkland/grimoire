@@ -5,7 +5,7 @@
             <small v-if="optional" class="field__optional">{{ t('Designer.Field.optional') }}</small>
         </component>
         <slot></slot>
-        <div v-if="hint" class="field__hint flex items-start gap-2 p-2">
+        <div v-if="hint" class="field__hint flex items-start gap-3 pt-3 pl-3 pr-2 pb-2">
             <i class="field__hint-icon fas fa-question-circle" aria-hidden="true"></i>
             <p>{{ hint }}</p>
         </div>
@@ -40,17 +40,19 @@ const { t } = useI18n();
 }
 
 .field__hint {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    font-style: italic;
     line-height: 1.4;
     color: var(--surface-dark);
     background-color: rgba(0, 0, 0, 0.05);
-    border: 1px solid var(--surface-border);
     border-radius: var(--radius);
 }
 
-// The icon shares the text's line height, so the panel's padding is the same above it and to its left.
+// The icon is 1.6rem tall (line-height 1) and the first text line is 1.1rem * 1.4 = 1.54rem, so they align at the
+// top left with equal padding above and beside the icon.
 .field__hint-icon {
-    line-height: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
     flex-shrink: 0;
 }
 </style>
