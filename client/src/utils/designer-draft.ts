@@ -8,7 +8,7 @@ import type { WorldDocument } from './world-library';
  * object) are kept as they are wherever the change doesn't touch them.
  */
 
-/** The world fields World Settings edits. */
+/** The world fields Properties edits. */
 export type WorldSettingKey = 'name' | 'description';
 
 /** A deep copy of a document, so the draft shares nothing with the library. */

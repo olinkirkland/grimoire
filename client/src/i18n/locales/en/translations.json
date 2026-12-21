@@ -241,13 +241,13 @@
             "problems": "No problems | 1 problem | {count} problems"
         },
         "Settings": {
-            "title": "World Settings",
+            "title": "Properties",
             "name": "Name",
             "description": "Description",
             "id": "World id: {id}",
             "delete": "Delete world",
-            "theme": "Default Theme",
-            "theme-hint": "The theme the app shows while this world is active."
+            "theme": "Theme",
+            "pick-theme": "Choose a theme"
         },
         "Problems": {
             "title": "Problems in this world",

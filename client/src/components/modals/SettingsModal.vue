@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-// App-wide settings: what this browser keeps. (The theme is each world's Default Theme, set in World Settings.)
+// App-wide settings: what this browser keeps. (The theme is each world's own, set in the designer's Properties.)
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { useCharacterStore } from '@/store/character-store';
