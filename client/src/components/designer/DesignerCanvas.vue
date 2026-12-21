@@ -40,12 +40,6 @@
                             {{ t('Designer.Canvas.left-out', items.length - testBlocks.length) }}
                         </p>
                     </template>
-                    <div v-if="designer.mode === 'edit'" class="flex justify-center">
-                        <Button data-action="add-block" @click="designer.clearSelection()">
-                            <i class="fas fa-plus"></i>
-                            <span>{{ t('Designer.Canvas.add-block') }}</span>
-                        </Button>
-                    </div>
                 </div>
             </div>
         </Transition>
@@ -56,7 +50,6 @@
 import BlockList from '@/components/blocks/player/BlockList.vue';
 import { syncTalentPickers } from '@/components/blocks/player/talent-sync';
 import { provideFieldContext } from '@/components/blocks/player/use-field';
-import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import { CANVAS_GROUP, canvasTransfer } from '@/utils/canvas-transfer';
@@ -74,8 +67,8 @@ import { useSortableList } from './use-sortable';
 // player blocks (a talent with no page shows only its header, with Add a page). The player views below read
 // the draft world and the designer's in-memory answers instead of the character and the active world.
 // Edit mode frames each stored block (selectable, not usable; dragged by the grip in its left gutter to reorder, or
-// into and out of a frame's panel; palette tiles are dropped into the same lists to add blocks) and ends with Add
-// block, which clears the selection so the drawer shows the block palette; Test mode runs the step like the player flow.
+// into and out of a frame's panel; palette tiles are dropped into the same lists to add blocks; closing a block's
+// drawer brings the palette back); Test mode runs the step like the player flow.
 const { t } = useI18n();
 const designer = useDesignerStore();
 

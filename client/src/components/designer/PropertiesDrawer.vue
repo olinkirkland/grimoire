@@ -57,7 +57,19 @@
                 :key="`step-${designer.stepIndex}`"
                 :index="designer.stepIndex"
             />
-            <BlockPalette v-if="designer.blockOwner && hasBlocks" />
+            <div v-else-if="designer.blockOwner?.kind === 'talent' && talentExists">
+                <Button
+                    data-action="talent-properties"
+                    @click="designer.openTalentProperties(designer.blockOwner.index)"
+                >
+                    <i class="fas fa-sliders-h"></i>
+                    <span>{{ t('Designer.Canvas.talent-properties') }}</span>
+                </Button>
+            </div>
+            <template v-if="designer.blockOwner && hasBlocks">
+                <hr class="properties-drawer__rule" data-drawer-rule />
+                <BlockPalette />
+            </template>
         </template>
     </aside>
 </template>
@@ -83,7 +95,8 @@ import TalentForm from './TalentForm.vue';
 // The properties drawer: a path's or talent's form, or a list (read-only); or the selected block's designer form,
 // with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
 // naming the frame with a button that selects it; or, with nothing selected, the step's
-// properties (for a step) and the block palette for the step or talent page on the canvas.
+// properties (for a step) or a button that opens the talent's properties in Data mode (for a talent page), then a
+// rule and the block palette for the step or talent page on the canvas.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
@@ -98,6 +111,13 @@ const hasBlocks = computed(() => {
     const owner = designer.blockOwner;
     if (!owner || !designer.draft) return false;
     return owner.kind === 'step' || hasTalentPage(rawItems(designer.draft, 'talents')[owner.index]);
+});
+/** Whether the talent page on the canvas still has its talent (a removed one leaves nothing to open). */
+const talentExists = computed(() => {
+    const owner = designer.blockOwner;
+    if (owner?.kind !== 'talent' || !designer.draft) return false;
+    const raw = rawItems(designer.draft, 'talents')[owner.index];
+    return typeof raw === 'object' && raw !== null && !Array.isArray(raw);
 });
 const selectedBlock = computed(() => {
     const selection = designer.selection;
@@ -131,6 +151,11 @@ function onUpdate(block: unknown) {
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--surface-dark);
+}
+
+.properties-drawer__rule {
+    border: 0;
+    border-top: 1px solid var(--surface-border);
 }
 
 .properties-drawer__frame {

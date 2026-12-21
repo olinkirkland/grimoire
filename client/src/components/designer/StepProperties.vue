@@ -2,13 +2,7 @@
     <section class="flex flex-col gap-5" data-step-properties>
         <h3 class="step-properties__title">{{ t('Designer.Step.title') }}</h3>
         <form class="flex flex-col gap-5" @submit.prevent>
-            <TextInput
-                :label="t('Designer.Step.name')"
-                name="step-label"
-                :value="label"
-                :hint="t('Designer.Step.id', { id: stepId })"
-                @update="rename"
-            />
+            <TextInput :label="t('Designer.Step.name')" name="step-label" :value="label" @update="rename" />
         </form>
         <div>
             <Button danger data-action="remove-step" @click="removing = true">
@@ -33,19 +27,19 @@ import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
+import { rawStepLabel } from '@/utils/designer-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // Step Properties in the drawer, for the step on the canvas while no block is selected: its name (written into
-// the draft as it is typed; an empty name is not stored) and Remove step, after a confirm.
+// the draft as it is typed; an empty name is not stored) and Remove step, after a confirm. The step's id stays out
+// of sight: the designer makes a unique one when it adds a step, and nothing here shows or changes it.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 
 const step = computed(() => designer.steps[props.index]);
 const label = computed(() => rawStepLabel(step.value));
-const stepId = computed(() => rawStepId(step.value) ?? '');
 const removing = ref(false);
 
 function rename(value: string | undefined) {

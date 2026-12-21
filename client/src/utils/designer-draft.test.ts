@@ -39,6 +39,13 @@ describe('designer draft helpers', () => {
         expect(addStep(doc('broken'), 'A').document.steps).toHaveLength(1);
     });
 
+    it('gives every added step its own id, even with the same name', () => {
+        let document = doc([]);
+        for (let i = 0; i < 20; i++) document = addStep(document, 'Origin').document;
+        const stepIds = (document.steps as { id: string }[]).map((step) => step.id);
+        expect(new Set(stepIds).size).toBe(20);
+    });
+
     it('renames a step without touching its id; a step that is not an object stays', () => {
         const original = doc([{ id: 'a', label: 'A', blocks: [] }, 'junk']);
         expect(renameStep(original, 0, 'Origin').steps).toEqual([{ id: 'a', label: 'Origin', blocks: [] }, 'junk']);

@@ -147,6 +147,38 @@ describe('TheDesignerPage: Data', () => {
         expect(find(`[data-rail-talent-page].rail-item--current`)).not.toBeNull();
     });
 
+    it('opens a talent page’s properties from the drawer in Data mode', async () => {
+        await mountAt('/designer/mine');
+        const paged = talentIndex(testWorld.talents.find((talent) => 'blocks' in talent)!.id);
+        // Data mode last listed paths; the button still lands on the talent.
+        await click('[data-panel="data"]');
+        await click('[data-panel="steps"]');
+        useDesignerStore().selectTalentPage(paged);
+        await nextTick();
+        expect(find('[data-talent-page-header] [data-action="talent-properties"]')).toBeNull();
+        expect(find('[data-talent-form]')).toBeNull();
+        const button = find('[data-properties-drawer] [data-action="talent-properties"]');
+        expect(button?.textContent).toContain('Talent properties');
+        expect(button?.querySelector('.fa-sliders-h')).not.toBeNull();
+        expect(find('[data-drawer-rule] + [data-block-palette]')).not.toBeNull();
+        await click('[data-properties-drawer] [data-action="talent-properties"]');
+        expect(find('[data-steps-panel]')).toBeNull();
+        expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(find(`[data-data-item="talent-${paged}"]`)?.classList.contains('rail-item--current')).toBe(true);
+        expect(find('[data-properties-drawer] [data-talent-form]')).not.toBeNull();
+    });
+
+    it('shows the Talent properties button but no palette on a talent page not yet started', async () => {
+        await mountAt('/designer/mine');
+        const plain = testWorld.talents.findIndex((talent) => !('blocks' in talent));
+        useDesignerStore().selectTalentPage(plain);
+        await nextTick();
+        expect(find('[data-talent-page-header] [data-action="add-page"]')).not.toBeNull();
+        expect(find('[data-properties-drawer] [data-action="talent-properties"]')).not.toBeNull();
+        expect(find('[data-drawer-rule]')).toBeNull();
+        expect(find('[data-block-palette]')).toBeNull();
+    });
+
     it('shows a Page badge on talents that have a page', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');

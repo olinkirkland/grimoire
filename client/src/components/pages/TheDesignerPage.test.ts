@@ -161,6 +161,14 @@ describe('TheDesignerPage', () => {
         expect(find('[data-rail-step] [data-action="move-step-up"]')).toBeNull();
         // The new step is shown, with its properties in the drawer (no block is selected).
         expect(find('[data-step-properties]')).not.toBeNull();
+        // The step's id stays hidden: the name field has no hint, and nothing in the drawer shows the id.
+        const newId = (useDesignerStore().steps[1] as { id: string }).id;
+        expect(newId).toMatch(/^new-step-[a-z0-9]{4}$/);
+        expect(find('[data-step-properties] .field__hint')).toBeNull();
+        expect(find('[data-properties-drawer]')?.textContent).not.toContain(newId);
+        // A rule parts the properties from the palette; the canvas has no Add block button.
+        expect(find('[data-step-properties] + [data-drawer-rule] + [data-block-palette]')).not.toBeNull();
+        expect(find('[data-designer-canvas] [data-action="add-block"]')).toBeNull();
         await type('[data-step-properties] [data-field="step-label"]', 'Two');
         expect(railLabels()).toEqual(['One', 'Two']);
         // An empty name is not stored.
