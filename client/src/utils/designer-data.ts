@@ -10,14 +10,14 @@ import type { WorldDocument } from './world-library';
 /** The first item of a list the designer adds. World content, not app text. */
 export const NEW_LIST_ITEM = 'new item';
 
-/** The Data categories: a talent marked core is listed under `core`, the others under `talent`. */
-export const DATA_KINDS = ['path', 'core', 'talent', 'list'] as const;
+/** The Data categories. Talents are one category; core talents are listed first, then a rule, then the rest. */
+export const DATA_KINDS = ['path', 'talent', 'list'] as const;
 export type DataKind = (typeof DATA_KINDS)[number];
 
 /** One item of the Data list. Paths and talents carry their place in the draft; lists are keyed by id. */
 export type DataItem =
     | { kind: 'path'; key: string; index: number; name: string; tags: string[] }
-    | { kind: 'core' | 'talent'; key: string; index: number; name: string; page: boolean; tags: string[] }
+    | { kind: 'talent'; key: string; index: number; name: string; core: boolean; page: boolean; tags: string[] }
     | { kind: 'list'; key: string; id: string; name: string; tags: string[] };
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -63,10 +63,11 @@ export function dataItems(document: WorldDocument): DataItem[] {
         tags: rawTags(raw)
     }));
     const talents = rawItems(document, 'talents').map((raw, index): DataItem => ({
-        kind: rawTalentCore(raw) ? 'core' : 'talent',
+        kind: 'talent',
         key: `talent-${index}`,
         index,
         name: rawItemName(raw),
+        core: rawTalentCore(raw),
         page: hasTalentPage(raw),
         tags: rawTags(raw)
     }));
@@ -80,14 +81,20 @@ export function dataItems(document: WorldDocument): DataItem[] {
     return [...paths, ...talents, ...lists];
 }
 
-/** The items of one kind, sorted by name (any case). */
-export function sortedDataItems(items: readonly DataItem[], filter: DataKind): DataItem[] {
-    return items
-        .filter((item) => item.kind === filter)
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+/** Whether an item is a core talent. */
+export function isCoreItem(item: DataItem): boolean {
+    return item.kind === 'talent' && item.core;
 }
 
-/** The items of one kind whose name or a tag holds `query` (any case, spaces around it ignored), sorted by name. */
+/** The items of one kind, sorted by name (any case); talents list the core ones first, each group by name. */
+export function sortedDataItems(items: readonly DataItem[], filter: DataKind): DataItem[] {
+    const byName = (a: DataItem, b: DataItem) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+    const kept = items.filter((item) => item.kind === filter);
+    if (filter !== 'talent') return kept.sort(byName);
+    return [...kept.filter(isCoreItem).sort(byName), ...kept.filter((item) => !isCoreItem(item)).sort(byName)];
+}
+
+/** The items of one kind whose name or a tag holds `query` (any case, spaces around it ignored), in list order. */
 export function filterDataItems(items: readonly DataItem[], filter: DataKind, query: string): DataItem[] {
     const needle = query.trim().toLowerCase();
     const has = (text: string) => text.toLowerCase().includes(needle);

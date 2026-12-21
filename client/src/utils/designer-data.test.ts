@@ -32,7 +32,7 @@ describe('designer data', () => {
         expect(items.map((item) => `${item.kind}:${item.name}`)).toEqual([
             'path:Fighter',
             'path:wizard',
-            'core:Weapon Mastery',
+            'talent:Weapon Mastery',
             'talent:Bulwark',
             'list:Weapon origins',
             'list:Styles',
@@ -48,9 +48,10 @@ describe('designer data', () => {
         const names = (filter: Parameters<typeof filterDataItems>[1], query: string) =>
             filterDataItems(items, filter, query).map((item) => item.name);
         expect(names('path', '')).toEqual(['Fighter', 'wizard']);
-        expect(names('core', '')).toEqual(['Weapon Mastery']);
-        expect(names('talent', '')).toEqual(['Bulwark']);
-        expect(names('core', '  WEAPON ')).toEqual(['Weapon Mastery']);
+        // Core talents first, then the rest.
+        expect(names('talent', '')).toEqual(['Weapon Mastery', 'Bulwark']);
+        expect(names('talent', '  WEAPON ')).toEqual(['Weapon Mastery']);
+        expect(names('talent', 'a')).toEqual(['Weapon Mastery', 'Bulwark']);
         expect(names('list', 'weapon')).toEqual(['Weapon origins']);
         expect(names('path', 'nothing')).toEqual([]);
     });
