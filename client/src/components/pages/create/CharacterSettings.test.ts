@@ -58,7 +58,7 @@ describe('CharacterSettings', () => {
         unmount();
     }, 15000);
 
-    it('keeps the character when the confirmation is cancelled', async () => {
+    it('keeps the character when the confirmation is canceled', async () => {
         const { store, unmount } = await mountEditor();
         await click('[data-action="settings"]');
         await click('[data-action="delete-character"]');

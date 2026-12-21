@@ -94,7 +94,7 @@ export function removeListItem(document: WorldDocument, id: string, index: numbe
     );
 }
 
-/** An id for an item labelled `label` that turns into an object: its slug, unused by the other items. */
+/** An id for an item labeled `label` that turns into an object: its slug, unused by the other items. */
 function objectId(label: string, others: Set<string>): string {
     const base = slugify(label) || 'item';
     if (!others.has(base)) return base;

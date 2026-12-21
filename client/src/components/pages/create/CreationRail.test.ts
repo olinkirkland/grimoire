@@ -57,7 +57,7 @@ describe('CreationRail', () => {
 });
 
 describe('CreationRail scrolling', () => {
-    it('scrolls the row (never the page) to centre the current tab, on load and on change', async () => {
+    it('scrolls the row (never the page) to center the current tab, on load and on change', async () => {
         const scrollTo = vi.fn();
         Element.prototype.scrollTo = scrollTo;
         // A 100px-wide row; every tab 80px wide, laid out side by side
@@ -73,7 +73,7 @@ describe('CreationRail scrolling', () => {
         const { root, app } = await mountRail(entries, [], current);
 
         expect(root.querySelector('[aria-current="step"]')?.textContent?.trim()).toBe('Path');
-        // Tab 3 starts at 240px; centred in a 100px row: 240 + 40 - 50
+        // Tab 3 starts at 240px; centerd in a 100px row: 240 + 40 - 50
         expect(scrollTo).toHaveBeenLastCalledWith({ left: 230, behavior: 'auto' });
 
         current.value = 5;

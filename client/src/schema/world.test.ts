@@ -192,13 +192,13 @@ describe('text blocks', () => {
         return w;
     };
 
-    it('takes a free-text badge and a badge colour, both optional', () => {
+    it('takes a free-text badge and a badge color, both optional', () => {
         expect(errorsOf(parseWorld(withText({})))).toEqual([]);
         expect(errorsOf(parseWorld(withText({ badge: 'Read me', badgeColor: 'secondary' })))).toEqual([]);
         expect(errorsOf(parseWorld(withText({ badge: '' })))).toEqual([]);
     });
 
-    it('rejects a title, a variant and an unknown badge colour', () => {
+    it('rejects a title, a variant and an unknown badge color', () => {
         expectError(withText({ title: 'Old' }), 'steps[0].blocks[0]');
         expectError(withText({ variant: 'advice' }), 'steps[0].blocks[0]');
         expectError(withText({ badgeColor: 'gold' }), 'steps[0].blocks[0].badgeColor');

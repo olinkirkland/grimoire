@@ -25,7 +25,7 @@ defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface' }>();
 
 .reference-card__ribbon {
     float: left;
-    margin-top: 0.2rem; // centres the 2rem ribbon on the first 2.24rem line
+    margin-top: 0.2rem; // centers the 2rem ribbon on the first 2.24rem line
 }
 
 .reference-card__ribbon--primary {

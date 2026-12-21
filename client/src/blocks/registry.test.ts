@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { blockSchema, blockTypes, getBlockType } from './registry';
 
 describe('block registry', () => {
-    it('registers every catalogue type', () => {
+    it('registers every catalog type', () => {
         expect(blockTypes.map((blockType) => blockType.type)).toEqual([
             'text',
             'text-field',

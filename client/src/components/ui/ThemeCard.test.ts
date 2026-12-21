@@ -22,7 +22,7 @@ describe('ThemeCard', () => {
         root.remove();
     });
 
-    it('shows the specimen, the name and five colour circles in its own theme', () => {
+    it('shows the specimen, the name and five color circles in its own theme', () => {
         const card = mount({ theme: 'woodland', name: 'Woodland', selected: false });
         expect(card.getAttribute('data-theme')).toBe('woodland');
         expect(card.querySelectorAll('.theme-card__specimen > span')).toHaveLength(3);

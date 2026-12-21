@@ -61,7 +61,7 @@ const props = defineProps<{ summaries: CharacterSummary[] }>();
 const emit = defineEmits<{ open: [id: string] }>();
 const { t } = useI18n();
 
-// Neighbours fanned out on each side; further cards wait invisibly behind the outer ones.
+// Neighbors fanned out on each side; further cards wait invisibly behind the outer ones.
 const VISIBLE = 2;
 const DRAG_START = 6; // px before a press counts as a drag
 const DRAG_STEP = 70; // px of drag per card
@@ -92,7 +92,7 @@ function onKeydown(event: KeyboardEvent) {
     move(by);
 }
 
-// Tabbing onto a side card centres it. A mouse press also focuses, but then the click does the centring.
+// Tabbing onto a side card centers it. A mouse press also focuses, but then the click does the centring.
 function onFocusIn(event: FocusEvent) {
     const target = event.target as Element;
     const slot = target.closest('.slot');
@@ -164,7 +164,7 @@ function onStageClick(event: MouseEvent) {
     event.stopPropagation();
     event.preventDefault();
 }
-// A side card is centred by a click; only the centred card opens.
+// A side card is centerd by a click; only the centerd card opens.
 function onCardClick(event: MouseEvent, i: number) {
     if (swallowClick || i === index.value) return;
     event.stopPropagation();
@@ -211,7 +211,7 @@ function onCardClick(event: MouseEvent, i: number) {
     }
 }
 
-// The chevrons sit over the tilted neighbours, level with the middle of the centred card.
+// The chevrons sit over the tilted neighbors, level with the middle of the centerd card.
 .pager__button {
     position: absolute;
     top: 17.5rem; // slot top (4rem) + half the card height

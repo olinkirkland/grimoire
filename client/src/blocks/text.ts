@@ -2,11 +2,11 @@ import { gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
-/** The colour families a text block's badge can take; `surface` is the default. */
+/** The color families a text block's badge can take; `surface` is the default. */
 export const BADGE_COLORS = ['primary', 'secondary', 'surface'] as const;
 export type BadgeColor = (typeof BADGE_COLORS)[number];
 
-/** Instructions, advice, an example or a growth note, with an optional badge ("Guide") in one of the colours. */
+/** Instructions, advice, an example or a growth note, with an optional badge ("Guide") in one of the colors. */
 export const textConfig = z.strictObject({
     type: z.literal('text'),
     body: gameTextSchema,

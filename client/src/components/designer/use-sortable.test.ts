@@ -148,7 +148,7 @@ describe('drop spot', () => {
         expect(row.style.getPropertyValue('height')).toBe('2rem');
         expect(row.style.getPropertyPriority('height')).toBe('important');
         expect(row.style.getPropertyValue('padding-top')).toBe('0px');
-        // No dashed edges, outline or picture: only the tile's colour.
+        // No dashed edges, outline or picture: only the tile's color.
         for (const side of ['top', 'right', 'bottom', 'left'])
             expect(row.style.getPropertyValue(`border-${side}-style`), side).toBe('none');
         expect(row.style.getPropertyValue('outline-style') || row.style.getPropertyValue('outline')).toMatch(/none/);

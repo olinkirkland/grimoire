@@ -2,7 +2,7 @@ import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
-/** One labelled input. */
+/** One labeled input. */
 export const textFieldConfig = z.strictObject({
     type: z.literal('text-field'),
     label: gameTextSchema,

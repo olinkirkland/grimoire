@@ -35,7 +35,7 @@ function onChange(event: Event) {
         border-radius: var(--radius);
         cursor: pointer;
 
-        // The tick keeps its natural size (1rem box), centred with about 0.5rem of space around it.
+        // The tick keeps its natural size (1rem box), centerd with about 0.5rem of space around it.
         &::after {
             content: '';
             position: absolute;

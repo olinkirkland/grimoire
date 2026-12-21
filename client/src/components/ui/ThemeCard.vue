@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 // A theme as a specimen (design/variations/themes.html, card 1): its logo, title and body fonts on its own
-// background, its name, then its colours as overlapping circles. The card carries `data-theme`, so every token
+// background, its name, then its colors as overlapping circles. The card carries `data-theme`, so every token
 // inside it is the theme's own. The selected card has an olive ring.
 import type { ThemeId } from '@/utils/theme';
 

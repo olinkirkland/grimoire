@@ -17,6 +17,7 @@ Run from root or `client/`:
 # Conventions & Hygiene
 
 - **TypeScript:** Strict mode. No `any` without a justifying comment; no `!` non-null assertions on external input.
+- **Spelling:** Always use American English spelling (color, gray, center, labeled, catalog), in UI strings, code, comments and docs.
 - **Formatting:** Prettier via root `.prettierrc` (4 spaces, single quotes, semicolons, no trailing commas, 120 cols). LF (`\n`) line endings only; never commit `.DS_Store`.
 - **Structure (`client/src/`):**
     - `components/ui/` — presentational only (props in, events out; no store/router access).

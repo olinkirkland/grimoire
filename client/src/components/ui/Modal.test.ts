@@ -71,7 +71,7 @@ describe('Modal', () => {
         await modal.unmount();
     });
 
-    it('is a labelled modal dialog that takes focus and gives it back on close', async () => {
+    it('is a labeled modal dialog that takes focus and gives it back on close', async () => {
         const modal = await mountModal();
         await modal.openIt();
         const dialog = modal.dialog();
