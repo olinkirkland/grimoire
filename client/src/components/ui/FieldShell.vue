@@ -39,9 +39,8 @@ const { t } = useI18n();
 .field__hint {
     font-size: 1rem;
     font-style: italic;
-    opacity: 0.6;
     line-height: 1.4;
-    color: var(--surface-dark);
+    color: color-mix(in srgb, var(--surface-dark) 80%, transparent);
     background-color: rgba(0, 0, 0, 0.05);
     border-radius: var(--radius);
 }
