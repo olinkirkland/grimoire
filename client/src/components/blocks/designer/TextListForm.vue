@@ -1,12 +1,5 @@
 <template>
     <div class="flex flex-col gap-5" data-designer-form="text-list">
-        <TextInput
-            :label="t('Designer.Field.label')"
-            name="label"
-            optional
-            :value="fields.label"
-            @update="set('label', $event)"
-        />
         <NumberInput
             :label="t('Designer.Field.count')"
             name="count"

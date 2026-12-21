@@ -6,7 +6,6 @@ import type { BlockType } from './block-type';
 export const textListConfig = z
     .strictObject({
         type: z.literal('text-list'),
-        label: gameTextSchema.optional(),
         count: z.int().min(1),
         growable: z.boolean().optional(),
         max: z.int().min(1).optional(),

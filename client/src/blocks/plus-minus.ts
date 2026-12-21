@@ -6,7 +6,6 @@ import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 /** Pick `plus` options "you are" and `minus` "you aren't" from one list. */
 export const plusMinusConfig = z.strictObject({
     type: z.literal('plus-minus'),
-    label: gameTextSchema.optional(),
     source: sourceRefSchema,
     plus: z.int().min(0),
     minus: z.int().min(0),

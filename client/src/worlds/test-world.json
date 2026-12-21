@@ -940,7 +940,6 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Weapon Origin",
                     "lists": ["lists.weapon-origins", "lists.weapon-origins"],
                     "target": "talents.weapon-mastery.origin"
                 },
@@ -993,13 +992,11 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Spell",
                     "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
                     "target": "talents.arcane-training.theorems"
                 },
                 {
                     "type": "text-list",
-                    "label": "Spell Theorems",
                     "count": 3,
                     "growable": true,
                     "max": 7,
@@ -1013,13 +1010,11 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Magic School",
                     "lists": ["lists.magic-schools"],
                     "target": "talents.arcane-training.schools"
                 },
                 {
                     "type": "text-list",
-                    "label": "Magic Schools",
                     "count": 3,
                     "growable": true,
                     "max": 7,
@@ -1135,13 +1130,11 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Spell",
                     "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
                     "target": "talents.spellcraft.theorems"
                 },
                 {
                     "type": "text-list",
-                    "label": "Spell Theorems",
                     "count": 4,
                     "growable": true,
                     "max": 7,
@@ -1155,13 +1148,11 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Magic School",
                     "lists": ["lists.magic-schools"],
                     "target": "talents.spellcraft.schools"
                 },
                 {
                     "type": "text-list",
-                    "label": "Magic Schools",
                     "count": 4,
                     "growable": true,
                     "max": 7,
@@ -1191,13 +1182,11 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Spell",
                     "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
                     "target": "talents.alchemist.recipes"
                 },
                 {
                     "type": "text-list",
-                    "label": "Recipes",
                     "count": 2,
                     "growable": true,
                     "max": 7,
@@ -1211,13 +1200,11 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Magic School",
                     "lists": ["lists.magic-schools"],
                     "target": "talents.alchemist.schools"
                 },
                 {
                     "type": "text-list",
-                    "label": "Magic Schools",
                     "count": 2,
                     "growable": true,
                     "max": 7,
@@ -1333,7 +1320,6 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Heritage",
                     "lists": ["lists.heritage-folk", "lists.heritage-land", "lists.heritage-mood"],
                     "target": "heritage.name"
                 },
@@ -1350,7 +1336,6 @@
                 },
                 {
                     "type": "text-list",
-                    "label": "Wises",
                     "count": 3,
                     "placeholders": [
                         "e.g., alchemicals, trade contacts",
@@ -1384,7 +1369,6 @@
                 },
                 {
                     "type": "text-list",
-                    "label": "Wises",
                     "count": 3,
                     "bind": "background.wises",
                     "placeholders": [
@@ -1412,7 +1396,6 @@
                 },
                 {
                     "type": "plus-minus",
-                    "label": "Traits",
                     "source": "lists.traits",
                     "plus": 2,
                     "minus": 1,
@@ -1427,7 +1410,6 @@
                 },
                 {
                     "type": "plus-minus",
-                    "label": "Desires",
                     "source": "lists.desires",
                     "plus": 2,
                     "minus": 1,
@@ -1442,7 +1424,6 @@
                 },
                 {
                     "type": "text-list",
-                    "label": "Features",
                     "count": 3,
                     "placeholders": [
                         "e.g., Warm smile, icy stare",
@@ -1453,7 +1434,6 @@
                 },
                 {
                     "type": "crucible",
-                    "label": "Look",
                     "lists": [
                         "lists.look-age",
                         "lists.look-body",
@@ -1494,7 +1474,6 @@
                 },
                 {
                     "type": "talent-picker",
-                    "label": "Talents",
                     "pathFrom": "path",
                     "mode": "open-with-prerequisites",
                     "picks": 1,

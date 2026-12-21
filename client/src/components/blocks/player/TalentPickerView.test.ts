@@ -10,7 +10,7 @@ import TalentPickerView from './TalentPickerView.vue';
 let app: App | null = null;
 let root: HTMLElement;
 
-function mount(fields: Record<string, string | string[]>) {
+function mount(fields: Record<string, string | string[]>, mode?: TalentPickerBlock['mode']) {
     root = document.createElement('div');
     document.body.appendChild(root);
     const pinia = createPinia();
@@ -20,7 +20,9 @@ function mount(fields: Record<string, string | string[]>) {
     if (!block) throw new Error('fixture changed');
     const store = useCharacterStore();
     for (const [bind, value] of Object.entries(fields)) store.setField(bind, value);
-    app = createApp({ render: () => h(TalentPickerView, { block: block as TalentPickerBlock }) });
+    app = createApp({
+        render: () => h(TalentPickerView, { block: { ...(block as TalentPickerBlock), ...(mode ? { mode } : {}) } })
+    });
     app.use(i18n);
     app.use(pinia);
     app.mount(root);
@@ -87,6 +89,13 @@ describe('TalentPickerView', () => {
         await nextTick();
         expect(card('Mastered Theorem')).toBeUndefined();
         expect(card('Countermagic')).toBeDefined();
+    });
+
+    it('hides the unavailable toggle in open mode, where nothing is unavailable', async () => {
+        mount({ path: 'wizard', 'talents.chosen': ['spellcraft'] }, 'open');
+        await nextTick();
+        expect(root.querySelector('input[type="checkbox"]')).toBeNull();
+        expect(root.querySelectorAll('.talent-card--unavailable').length).toBe(0);
     });
 
     it('puts the core talent first on top and marks chosen rows as Added', async () => {

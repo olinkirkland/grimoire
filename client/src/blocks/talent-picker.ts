@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
+import { bindPathSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { optionIdSchema, uniqueArray } from './options';
@@ -9,7 +9,7 @@ import { optionIdSchema, uniqueArray } from './options';
  * - `open`: any non-core talent, prerequisites ignored;
  * - `open-with-prerequisites`: any non-core talent whose prerequisites hold.
  */
-export const talentModeSchema = z.enum(['path-only', 'open', 'open-with-prerequisites']);
+export const talentModeSchema = z.enum(['path-only', 'open-with-prerequisites', 'open']);
 
 export type TalentMode = z.infer<typeof talentModeSchema>;
 
@@ -19,7 +19,6 @@ export type TalentMode = z.infer<typeof talentModeSchema>;
  */
 export const talentPickerConfig = z.strictObject({
     type: z.literal('talent-picker'),
-    label: gameTextSchema.optional(),
     pathFrom: bindPathSchema,
     mode: talentModeSchema,
     picks: z.int().min(0),
