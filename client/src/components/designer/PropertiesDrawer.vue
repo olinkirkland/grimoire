@@ -59,6 +59,7 @@
             />
             <div v-else-if="designer.blockOwner?.kind === 'talent' && talentExists">
                 <Button
+                    full-width
                     data-action="talent-properties"
                     @click="designer.openTalentProperties(designer.blockOwner.index)"
                 >

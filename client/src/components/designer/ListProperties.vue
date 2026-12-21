@@ -47,7 +47,7 @@
                 />
             </ol>
             <div>
-                <Button type="button" data-action="list-item-add" @click="designer.addListItem(listId)">
+                <Button type="button" full-width data-action="list-item-add" @click="designer.addListItem(listId)">
                     <i class="fas fa-plus"></i>
                     <span>{{ t('Designer.ListData.add-item') }}</span>
                 </Button>

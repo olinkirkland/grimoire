@@ -22,7 +22,7 @@
         >
             <i class="fas fa-arrow-down"></i>
         </Button>
-        <Button v-if="labelled" danger :data-action="`remove-${name}`" @click="removing = true">
+        <Button v-if="labelled" danger :full-width="!movable" :data-action="`remove-${name}`" @click="removing = true">
             {{ removeLabel }}
         </Button>
         <Button

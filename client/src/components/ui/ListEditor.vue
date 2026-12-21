@@ -43,7 +43,7 @@
         </ol>
         <p v-else class="list-editor__empty">{{ t('Designer.List.empty') }}</p>
         <div>
-            <Button type="button" data-action="list-add" @click="emit('update', [...items, create()])">
+            <Button type="button" full-width data-action="list-add" @click="emit('update', [...items, create()])">
                 <i class="fas fa-plus"></i>
                 <span>{{ addLabel ?? t('Designer.List.add') }}</span>
             </Button>
