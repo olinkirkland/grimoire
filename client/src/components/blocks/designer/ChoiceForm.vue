@@ -4,7 +4,6 @@
             :label="t('Designer.Field.sources')"
             name="source"
             :options="sources"
-            :hint="t('Designer.Field.sources-hint')"
             :add-label="t('Designer.Field.add-source')"
             :value="fields.source"
             @update="onSources"

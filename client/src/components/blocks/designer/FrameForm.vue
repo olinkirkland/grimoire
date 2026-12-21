@@ -7,7 +7,7 @@
             :value="fields.style"
             @update="set('style', $event)"
         />
-        <FieldShell :label="t('Designer.Frame.blocks')" :hint="t('Designer.Frame.blocks-hint')">
+        <FieldShell :label="t('Designer.Frame.blocks')">
             <p v-if="!inner.length" class="frame-form__empty" data-frame-blocks-empty>
                 {{ t('Designer.Frame.no-blocks') }}
             </p>

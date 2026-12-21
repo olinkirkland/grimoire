@@ -21,7 +21,7 @@
         />
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
-                <h3 class="properties-drawer__title">{{ t('Designer.Drawer.block') }}</h3>
+                <h3 class="properties-drawer__title" data-block-type>{{ typeLabel }}</h3>
                 <CloseButton @click="designer.clearSelection()" />
             </div>
             <div
@@ -35,7 +35,6 @@
                     <span>{{ t('Designer.Frame.select') }}</span>
                 </Button>
             </div>
-            <p class="properties-drawer__type" data-block-type>{{ typeLabel }}</p>
             <component
                 :is="form"
                 v-if="form"
@@ -94,7 +93,7 @@ import ListProperties from './ListProperties.vue';
 import TalentForm from './TalentForm.vue';
 
 // The properties drawer: a path's or talent's form, or a list (read-only); or the selected block's designer form,
-// with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
+// headed by its type's name, with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
 // naming the frame with a button that selects it; or, with nothing selected, the step's
 // properties (for a step) or a button that opens the talent's properties in Data mode (for a talent page), then a
 // rule and the block palette for the step or talent page on the canvas.
@@ -164,11 +163,6 @@ function onUpdate(block: unknown) {
     background-color: var(--overlay);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
-}
-
-.properties-drawer__type {
-    font-weight: bold;
-    color: var(--primary-dark);
 }
 
 .properties-drawer__note,
