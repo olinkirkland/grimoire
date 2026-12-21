@@ -49,20 +49,19 @@ Adding a new block type is code. Using one is pure JSON. Because every block typ
 
 Taken from what today's steps use (legacy `client/src/components/steps/`).
 
-| Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/`   |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------- |
-| `text`                    | Instructions, with an optional badge ribbon (free text, three colours)                                                 | every step                                                | `ReferenceCard`, `Card`    |
-| `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`               |
-| `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`               |
-| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList`   |
-| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                                                      | traits, desires                                           | —                          |
-| `crucible`                | Click or roll a word from 1+ lists into a target field                                                                 | heritage, look, weapon origin, theorem words              | `CrucibleCard`, `ListCard` |
-| `stats`                   | Base value, points to spend, max per stat                                                                              | Stats step                                                | —                          |
-| `talent-picker`           | The core talent is given automatically, then N picks; its `mode` is path-only, open, or open with talent prerequisites | Talents step                                              | —                          |
-| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                                          | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                   |
-| `frame`                   | A panel (plain card or glass) around other blocks; one level deep                                                      | groups related fields on a step or talent page            | `Card`                     |
-| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                                                | bonds, arcs, Monster Menagerie                            | —                          |
-| _later:_ `name-generator` | Markov name lists                                                                                                      | name step                                                 | `NamePicker`               |
+| Block                     | Purpose                                                                                                                | Today's uses                                              | Reuses from legacy `ui/` |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------ |
+| `text`                    | Instructions, with an optional badge ribbon (free text, three colours)                                                 | every step                                                | `ReferenceCard`, `Card`  |
+| `text-field`              | One labelled input                                                                                                     | name, heritage name, weapon origin                        | `InputGroup`             |
+| `text-list`               | N inputs (fixed or growable)                                                                                           | 3 features, spell theorems                                | `InputGroup`             |
+| `choice`                  | Pick N of M cards; an option may carry a payload (e.g. 3 wises) that fills other fields                                | backgrounds, weapon style, path picker, curated heritages | `ToggleCard`, `PickList` |
+| `plus-minus`              | Pick N "you are" and M "you aren't" from one list                                                                      | traits, desires                                           | —                        |
+| `stats`                   | Base value, points to spend, max per stat                                                                              | Stats step                                                | —                        |
+| `talent-picker`           | The core talent is given automatically, then N picks; its `mode` is path-only, open, or open with talent prerequisites | Talents step                                              | —                        |
+| `tracker`                 | Boxes / die pool / counter: shape, count, growth boxes, label                                                          | all 57 tracker uses today (39 checkboxes, 18 pools)       | `Bubble`                 |
+| `frame`                   | A panel (plain card or glass) around other blocks; one level deep                                                      | groups related fields on a step or talent page            | `Card`                   |
+| _later:_ `repeat`         | A repeating group of blocks (one per PC, per creature…)                                                                | bonds, arcs, Monster Menagerie                            | —                        |
+| _later:_ `name-generator` | Markov name lists                                                                                                      | name step                                                 | `NamePicker`             |
 
 Anything that truly doesn't fit later gets a `builtin` block that names a code component. This is an escape hatch, not the default.
 
@@ -94,7 +93,7 @@ Every input block declares where its value lives, and blocks connect in only thr
 
 - **`bind`** says where a block **writes** its answer on the character. A `text-list` with `"bind": "talents.spellcraft.theorems"` stores the four theorem names there.
 - **`source`** says where a block **reads its options** from. It is either a world list (`"lists.weapon-styles"`) or another answer already on the character (`"talents.spellcraft.theorems"`). The second form is how Mastered Theorem lets you pick one of the theorems you just wrote in Spellcraft. A `choice` may list several sources (`"source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"]`); their options are offered together, without repeats, so Mastered Theorem offers the theorems of whichever spellcasting talent the character holds. Every entry is checked like a single source.
-- **Lists** (`lists`, renamed from `tables` on 2026-12-18) are 1D columns of `items`. An item is a plain word (its own id and label) or an object `{ id, label, text?, payload? }`; picking an item with a payload writes those values into other binds (a background's three wises). A crucible block only displays lists: it rolls or picks a word from each. A list may also have an optional `tags` list (ids like path and talent tags): editor-only labels that help find lists in the Designer's Data search; they never count for `tag` prerequisites. The choice block's `filterBy` and per-item `tags` were removed on 2026-12-18; tags return later as a global feature (#108).
+- **Lists** (`lists`, renamed from `tables` on 2026-12-18) are 1D columns of `items`. An item is a plain word (its own id and label) or an object `{ id, label, text?, payload? }`; picking an item with a payload writes those values into other binds (a background's three wises). Lists are only read by blocks that name them as a `source`; word suggestions for text inputs return later (#138). A list may also have an optional `tags` list (ids like path and talent tags): editor-only labels that help find lists in the Designer's Data search; they never count for `tag` prerequisites. The choice block's `filterBy` and per-item `tags` were removed on 2026-12-18; tags return later as a global feature (#108).
 
 Anything beyond these three (for example "show this block only if you picked Wizard") is out on purpose until a concrete case needs it.
 
@@ -317,19 +316,19 @@ Themes (`_prompts/builder-theme.md`) come later.
 **Test world** (`test-world.json`):
 
 - **Steps:**
-    - Heritage: `crucible` + `text-field` + `text-list` (3 wises).
+    - Heritage: `text-field` + `text-list` (3 wises).
     - Background: `choice` with wise payloads.
-    - Personality: `plus-minus` ×2, `text-list` (features), `crucible`.
+    - Personality: `plus-minus` ×2, `text-list` (features).
     - Path: `choice` of Fighter or Wizard.
     - Talents: `talent-picker` + talent pages.
     - Stats.
 - **The end of the flow is the sheet**; there is no separate Review step. (Until the new sheet, the Done page's button opens the character page.)
 - **Fighter:**
-    - Weapon Mastery: `choice` + `text-field` + `crucible`, plus a box tracker with growth boxes.
+    - Weapon Mastery: `choice` + `text-field`, plus a box tracker with growth boxes.
     - Bulwark: pool.
     - Tactician: one box.
 - **Wizard:**
-    - Spellcraft: `text-list` + `crucible`, two box trackers with growth.
+    - Spellcraft: `text-list`, two box trackers with growth.
     - Countermagic: pool.
     - Mastered Theorem: a `choice` sourced from Spellcraft, which tests `source`.
 - **Plus:** the tilde JSON inspector.

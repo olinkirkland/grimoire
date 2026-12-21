@@ -31,8 +31,6 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
             return { type, source, pick: 1, bind: bind('choice') };
         case 'plus-minus':
             return { type, source, plus: 2, minus: 1, bind: bind('traits') };
-        case 'crucible':
-            return { type, lists: [list], target: refs.binds[0] ?? 'name' };
         case 'stats':
             return {
                 type,

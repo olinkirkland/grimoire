@@ -1,7 +1,6 @@
 import type { BlockTypeName } from '@/blocks/registry';
 import type { Component } from 'vue';
 import ChoiceForm from './ChoiceForm.vue';
-import CrucibleForm from './CrucibleForm.vue';
 import FrameForm from './FrameForm.vue';
 import PlusMinusForm from './PlusMinusForm.vue';
 import StatsForm from './StatsForm.vue';
@@ -28,7 +27,6 @@ export const designerForms: Record<BlockTypeName, Component> = {
     'text-list': TextListForm,
     choice: ChoiceForm,
     'plus-minus': PlusMinusForm,
-    crucible: CrucibleForm,
     stats: StatsForm,
     'talent-picker': TalentPickerForm,
     tracker: TrackerForm,

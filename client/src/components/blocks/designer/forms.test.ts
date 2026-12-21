@@ -169,9 +169,8 @@ describe('designer block forms', () => {
     });
 
     it('shows a reference the draft does not offer in the free-text input', () => {
-        const { root } = mountForm('crucible', { type: 'crucible', lists: ['lists.gone'], target: 'name' });
-        expect(root.querySelector<HTMLInputElement>('[data-list="lists"] input')?.value).toBe('lists.gone');
-        expect(root.querySelector<HTMLSelectElement>('[data-field="target"]')?.value).toBe('name');
+        const { root } = mountForm('choice', { type: 'choice', source: 'lists.gone', bind: 'pick' });
+        expect(root.querySelector<HTMLInputElement>('[data-list="source"] input')?.value).toBe('lists.gone');
     });
 
     it('edits the stats list', async () => {

@@ -106,12 +106,11 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-steps-panel]')).not.toBeNull();
     });
 
-    it('filters and searches the data, with no crucible tag on lists', async () => {
+    it('filters and searches the data', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="list"]');
         expect(findAll('[data-data-item]').every((item) => item.dataset.kind === 'list')).toBe(true);
-        expect(find('[data-crucible-tag]')).toBeNull();
         await click('[data-filter="talent"]');
         await type('[data-field="data-search"]', 'mastery');
         expect(dataNames()).toEqual(['Weapon Mastery']);
@@ -197,7 +196,7 @@ describe('TheDesignerPage: Data', () => {
         const rows = () => findAll('[data-list-properties] [data-list-item]');
         expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length);
         expect(find('[data-list-properties] [data-drag-handle] .fa-grip-vertical')).not.toBeNull();
-        expect(find('[data-list-properties] pre, [data-crucible-tag]')).toBeNull();
+        expect(find('[data-list-properties] pre')).toBeNull();
         await type('[data-list-item]:first-child [data-list-item-label]', 'Ash Walker');
         const stored = () => (useDesignerStore().draft?.lists as Record<string, { items: unknown[] }>).backgrounds;
         expect(stored().items[0]).toMatchObject({ label: 'Ash Walker' });

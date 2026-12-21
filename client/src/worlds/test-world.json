@@ -939,11 +939,6 @@
                     "badge": "Optional"
                 },
                 {
-                    "type": "crucible",
-                    "lists": ["lists.weapon-origins", "lists.weapon-origins"],
-                    "target": "talents.weapon-mastery.origin"
-                },
-                {
                     "type": "text-field",
                     "label": "Origin",
                     "placeholder": "e.g., etched with words of loss",
@@ -960,7 +955,7 @@
             "id": "arcane-training",
             "name": "Arcane Training",
             "core": false,
-            "text": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, created with the Spell Crucible, and can learn new spells from scrolls. [Prohibited: Wizard]",
+            "text": "You have spellcasting as the Spellcraft talent. You can cast 3 spells and 1 potent spell per session. You know 3 spell theorems, and can learn new spells from scrolls. [Prohibited: Wizard]",
             "tags": ["spellcaster"],
             "prerequisites": [
                 {
@@ -991,11 +986,6 @@
                     "badge": "Guide"
                 },
                 {
-                    "type": "crucible",
-                    "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
-                    "target": "talents.arcane-training.theorems"
-                },
-                {
                     "type": "text-list",
                     "count": 3,
                     "growable": true,
@@ -1007,11 +997,6 @@
                     "type": "text",
                     "body": "**Magic Schools**\n**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties",
                     "badge": "Guide"
-                },
-                {
-                    "type": "crucible",
-                    "lists": ["lists.magic-schools"],
-                    "target": "talents.arcane-training.schools"
                 },
                 {
                     "type": "text-list",
@@ -1103,7 +1088,7 @@
             "id": "spellcraft",
             "name": "Spellcraft",
             "core": true,
-            "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook, created using the Spell Crucible (below). Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.\nYou can learn new theorems from studying and experimenting with scrolls, consuming them.",
+            "text": "You have spellcasting ability. You roll Wits to cast and the spell theorem you are casting serves as its touchstone. You know **4 spell theorems** inscribed in your spellbook. Each session, you can cast **4 spells** and **2 potent spells**. You choose which spell theorem to use when you cast, interpreting it as you see fit. Spells cast with no risk require no roll and don't count against your limited number per session, unless potent.\nYou can learn new theorems from studying and experimenting with scrolls, consuming them.",
             "growth": "At levels 2, 4, and 6, gain +1 spell and potent spell per session, +1 theorem.",
             "tags": ["spellcaster"],
             "trackers": [
@@ -1129,11 +1114,6 @@
                     "badge": "Guide"
                 },
                 {
-                    "type": "crucible",
-                    "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
-                    "target": "talents.spellcraft.theorems"
-                },
-                {
                     "type": "text-list",
                     "count": 4,
                     "growable": true,
@@ -1145,11 +1125,6 @@
                     "type": "text",
                     "body": "**Magic Schools**\n**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties",
                     "badge": "Guide"
-                },
-                {
-                    "type": "crucible",
-                    "lists": ["lists.magic-schools"],
-                    "target": "talents.spellcraft.schools"
                 },
                 {
                     "type": "text-list",
@@ -1181,11 +1156,6 @@
                     "badge": "Guide"
                 },
                 {
-                    "type": "crucible",
-                    "lists": ["lists.spell-style", "lists.spell-essence", "lists.spell-form"],
-                    "target": "talents.alchemist.recipes"
-                },
-                {
                     "type": "text-list",
                     "count": 2,
                     "growable": true,
@@ -1197,11 +1167,6 @@
                     "type": "text",
                     "body": "**Magic Schools**\n**Abjuration**: Protects, blocks, dispels, or banishes\n**Conjuration**: Summons creatures, objects, and teleports\n**Divination**: Reveals information, predicts the future, and reads minds\n**Enchantment**: Charms, influences, and curses sentient creatures\n**Evocation**: Creates and controls elemental and magical forces\n**Illusion**: Generates false images and sensory deceptions\n**Necromancy**: Manipulates life, death, and the undead\n**Transmutation**: Transforms matter and alters physical properties",
                     "badge": "Guide"
-                },
-                {
-                    "type": "crucible",
-                    "lists": ["lists.magic-schools"],
-                    "target": "talents.alchemist.schools"
                 },
                 {
                     "type": "text-list",
@@ -1315,13 +1280,8 @@
             "blocks": [
                 {
                     "type": "text",
-                    "body": "**Heritage** reflects your culture, ancestry, and homeland. You can use the heritage _crucibles_ for inspiration: roll three words, pick two, and combine them literally or figuratively.",
+                    "body": "**Heritage** reflects your culture, ancestry, and homeland. Roll three words if you want inspiration, pick two, and combine them literally or figuratively.",
                     "badge": "Guide"
-                },
-                {
-                    "type": "crucible",
-                    "lists": ["lists.heritage-folk", "lists.heritage-land", "lists.heritage-mood"],
-                    "target": "heritage.name"
                 },
                 {
                     "type": "text-field",
@@ -1431,18 +1391,6 @@
                         "e.g., Quick wit, messy curls"
                     ],
                     "bind": "personality.features"
-                },
-                {
-                    "type": "crucible",
-                    "lists": [
-                        "lists.look-age",
-                        "lists.look-body",
-                        "lists.look-clothing",
-                        "lists.look-eyes",
-                        "lists.look-hair",
-                        "lists.look-voice"
-                    ],
-                    "target": "personality.features"
                 }
             ]
         },

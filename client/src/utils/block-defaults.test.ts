@@ -21,7 +21,6 @@ describe('block defaults', () => {
         expect(defaultBlock('text-field', refs)).toMatchObject({ bind: 'name-3' });
         expect(defaultBlock('choice', refs)).toMatchObject({ source: 'lists.folk' });
         expect(defaultBlock('choice', { lists: [], binds: [] })).toMatchObject({ source: 'paths' });
-        expect(defaultBlock('crucible', refs)).toMatchObject({ lists: ['lists.folk'], target: 'name' });
         expect(defaultBlock('talent-picker', refs)).toMatchObject({ pathFrom: 'path' });
     });
 

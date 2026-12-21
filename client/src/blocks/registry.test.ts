@@ -9,7 +9,6 @@ describe('block registry', () => {
             'text-list',
             'choice',
             'plus-minus',
-            'crucible',
             'stats',
             'talent-picker',
             'tracker',

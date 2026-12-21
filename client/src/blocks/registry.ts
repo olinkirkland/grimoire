@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { choiceBlock } from './choice';
-import { crucibleBlock } from './crucible';
 import { frameBlock, type FrameBlock } from './frame';
 import { inputType, leafBlockTypes, type LeafBlock } from './leaf-blocks';
 import { plusMinusBlock } from './plus-minus';
@@ -30,7 +29,6 @@ export const blockSchema = z.discriminatedUnion(
         textListBlock.config,
         choiceBlock.config,
         plusMinusBlock.config,
-        crucibleBlock.config,
         statsBlock.config,
         talentPickerBlock.config,
         trackerBlock.config,

@@ -57,14 +57,6 @@
                 <span v-for="box in 5" :key="box" class="sk sk-box sk-square"></span>
             </div>
         </template>
-        <template v-else-if="type === 'crucible'">
-            <div class="sk-row sk-wrap">
-                <span class="sk sk-chip sk-w-3"></span>
-                <span class="sk sk-chip sk-w-4"></span>
-                <span class="sk sk-chip sk-w-3"></span>
-            </div>
-            <span class="sk sk-box sk-h-4 sk-w-5"></span>
-        </template>
         <template v-else-if="type === 'frame'">
             <div class="sk-frame sk-col">
                 <span class="sk sk-bar sk-w-7"></span>
