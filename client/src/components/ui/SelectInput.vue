@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint">
+    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint" :hide-label="hideLabel">
         <select
             :id="id"
             class="select-input px-2 py-2"
@@ -35,6 +35,8 @@ const props = defineProps<{
     name?: string;
     optional?: boolean;
     hint?: string;
+    /** Hides the visible label; it stays for assistive tech. */
+    hideLabel?: boolean;
     disabled?: boolean;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined] }>();

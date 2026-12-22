@@ -2,9 +2,7 @@ import i18n from '@/i18n/locale';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
-import { useWorldStore } from '@/store/world-store';
-import { CHARACTERS_KEY, HOME_SORT_KEY, WORLDS_KEY } from '@/utils/storage-util';
-import testWorld from '@/worlds/test-world.json';
+import { CHARACTERS_KEY, HOME_SORT_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick } from 'vue';
@@ -63,6 +61,11 @@ describe('TheHomePage', () => {
         expect(header?.querySelector('[data-action="manage-worlds"]')).not.toBeNull();
         expect(header?.querySelector('[data-action="open-settings"]')).not.toBeNull();
         expect(root.querySelectorAll('[data-action="open-settings"]')).toHaveLength(1);
+        const settings = header?.querySelector('[data-action="open-settings"]');
+        expect(settings?.getAttribute('aria-label')).toBe('Settings');
+        expect(settings?.getAttribute('title')).toBe('Settings');
+        expect(settings?.textContent?.trim()).toBe('');
+        expect(header?.querySelector('[data-action="manage-worlds"] i')).toBeNull();
         expect(root.querySelector('[data-world-panel]')).toBeNull();
         unmount();
     });
@@ -77,7 +80,7 @@ describe('TheHomePage', () => {
         const newButton = panel?.querySelector<HTMLButtonElement>('[data-action="new-character"]');
         expect(newButton?.classList.contains('btn--primary')).toBe(true);
         expect(panel?.querySelector('[data-action="load"]')?.textContent).toContain('Import Character');
-        expect(panel?.querySelector('[data-action="import-world"]')?.textContent).toContain('Import World');
+        expect(panel?.querySelector('[data-action="import-world"]')).toBeNull();
 
         newButton?.click();
         expect(store.character.fields).toEqual({});
@@ -219,22 +222,6 @@ describe('TheHomePage', () => {
         await importFile(root, text);
         await vi.waitFor(() => expect(root.querySelector('[data-import-error]')?.textContent).toContain(message));
         expect(store.characters).toHaveLength(0);
-        unmount();
-    });
-
-    it('imports a world from Import World, and says why an invalid one was refused', async () => {
-        const { root, unmount } = await mountHome();
-        const worlds = useWorldStore();
-        const input = '[data-home-world-import-input]';
-        await importFile(root, JSON.stringify({ ...testWorld, id: 'bad', paths: 'none' }), input);
-        await vi.waitFor(() =>
-            expect(root.querySelector('[data-home-world-import-error]')?.textContent).toContain('paths')
-        );
-        expect(worlds.entries).toHaveLength(1);
-        await importFile(root, JSON.stringify({ ...testWorld, id: 'other', name: 'Other World' }), input);
-        await vi.waitFor(() => expect(worlds.entries.map((entry) => entry.name)).toContain('Other World'));
-        expect(root.querySelector('[data-home-world-import-error]')).toBeNull();
-        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')).toHaveLength(1);
         unmount();
     });
 

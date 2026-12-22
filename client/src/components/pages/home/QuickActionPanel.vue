@@ -14,7 +14,6 @@
                     <span class="quick-actions__meta" data-continue-meta>{{ meta }}</span>
                 </div>
                 <Button primary data-action="continue" :aria-label="t('Home.continue-named', { name: last.name })">
-                    <i class="fas fa-play"></i>
                     <span>{{ t('Home.continue') }}</span>
                 </Button>
             </div>
@@ -30,10 +29,6 @@
                 <i class="fas fa-folder-open"></i>
                 <span>{{ t('HomeDeck.load') }}</span>
             </Button>
-            <Button data-action="import-world" @click="emit('import-world')">
-                <i class="fas fa-globe"></i>
-                <span>{{ t('Home.import-world') }}</span>
-            </Button>
         </div>
     </Card>
 </template>
@@ -48,7 +43,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{ last: CharacterSummary | null; edited?: string | null }>();
-const emit = defineEmits<{ continue: [id: string]; new: []; 'import-character': []; 'import-world': [] }>();
+const emit = defineEmits<{ continue: [id: string]; new: []; 'import-character': [] }>();
 const { t } = useI18n();
 
 /** "Ilsa (Wizard)", or just the name before a path is picked. */

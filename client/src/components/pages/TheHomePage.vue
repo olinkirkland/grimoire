@@ -13,7 +13,6 @@
                 @continue="opener.open"
                 @new="starter.start"
                 @import-character="characterInput?.click()"
-                @import-world="worldInput?.click()"
             />
             <CharacterGrid
                 v-if="sorted.length"
@@ -35,14 +34,6 @@
             data-import-input
             @change="onImportCharacter"
         />
-        <input
-            ref="worldInput"
-            class="hidden"
-            type="file"
-            accept=".json,application/json"
-            data-home-world-import-input
-            @change="worldImport.onInputChange"
-        />
         <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
         <ManageWorldsModal :open="manageOpen" @close="manageOpen = false" />
         <PickWorldModal :open="starter.picking.value" @close="starter.cancel" @pick="starter.pick" />
@@ -56,7 +47,6 @@ import ManageWorldsModal from '@/components/modals/ManageWorldsModal.vue';
 import PickWorldModal from '@/components/modals/PickWorldModal.vue';
 import SettingsModal from '@/components/modals/SettingsModal.vue';
 import Notice from '@/components/ui/Notice.vue';
-import { useImportWorld } from '@/controllers/import-world';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { useStartCharacter } from '@/controllers/start-character';
 import { PageName } from '@/router';
@@ -86,7 +76,6 @@ const now = new Date();
 
 const opener = useOpenCharacter();
 const starter = useStartCharacter();
-const worldImport = useImportWorld();
 
 // Every character, each read with its own world (or the copy of it the character carries).
 const summaries = computed(() =>
@@ -105,7 +94,6 @@ const lastEdited = computed(() => {
 });
 
 const characterInput = ref<HTMLInputElement | null>(null);
-const worldInput = ref<HTMLInputElement | null>(null);
 const importError = ref<string | null>(null);
 
 interface ShownNotice {
@@ -137,13 +125,6 @@ const notices = computed((): ShownNotice[] => {
             attr: 'data-import-error',
             message: importError.value,
             dismiss: () => (importError.value = null)
-        });
-    if (worldImport.error.value)
-        list.push({
-            key: 'world-import',
-            attr: 'data-home-world-import-error',
-            message: worldImport.error.value,
-            dismiss: worldImport.dismiss
         });
     return list;
 });

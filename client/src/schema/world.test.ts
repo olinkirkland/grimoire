@@ -71,6 +71,16 @@ describe('parseWorld', () => {
         expectError(w, `steps[${s}].blocks[3].bind`, /already binds "heritage.wises"/);
     });
 
+    it('rejects suggestion lists missing from World Data', () => {
+        const w = world();
+        const s = stepIndex(w, 'heritage');
+        const b = w.steps[s].blocks.findIndex((block) => block.type === 'text-field');
+        const block = w.steps[s].blocks[b];
+        if (block.type !== 'text-field') throw new Error('fixture changed');
+        block.suggestion = { enabled: true, lists: ['heritage-folk', 'nope'] };
+        expectError(w, `steps[${s}].blocks[${b}].suggestion.lists[1]`, /Suggestion list "nope" is not in World Data/);
+    });
+
     it('rejects a source that is neither a list nor a bind', () => {
         const w = world();
         const t = talentIndex(w, 'mastered-theorem');

@@ -73,9 +73,10 @@ describe('the world picker', () => {
         const broken = find('[data-pick-row="broken"]');
         expect(broken?.dataset.disabled).toBe('true');
         expect(broken?.querySelector('[data-pick-reason]')?.textContent).toContain("Can't be used yet");
-        const start = broken?.querySelector<HTMLButtonElement>('[data-action="pick-world"]');
-        expect(start?.disabled).toBe(true);
-        start?.click();
+        expect(broken?.tagName).toBe('BUTTON');
+        expect((broken as HTMLButtonElement).disabled).toBe(true);
+        expect(document.body.querySelector('[data-action="pick-world"]')).toBeNull();
+        broken?.click();
         await nextTick();
         expect(find('[data-pick-world]')).not.toBeNull();
         expect(router.currentRoute.value.path).toBe('/');
@@ -86,7 +87,7 @@ describe('the world picker', () => {
         localStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
         const { root, characters, unmount } = await mountApp();
         await newCharacter(root);
-        find('[data-pick-row="woods"] [data-action="pick-world"]')?.click();
+        find('[data-pick-row="woods"]')?.click();
         await nextTick();
         expect(find('[data-pick-world]')).toBeNull();
         expect(characters.character.worldId).toBe('woods');

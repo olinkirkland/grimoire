@@ -1,5 +1,6 @@
 import { getBlockType } from '@/blocks/registry';
 import type { RefSite } from '@/blocks/block-type';
+import { suggestionListIssues } from '@/blocks/suggestion';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
 import { markupVariables } from '@/utils/markup';
 import { variableProblem } from '@/utils/text-variables';
@@ -75,6 +76,8 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         check(path, refs.lists, listExists, 'an existing list');
         check(path, refs.binds, (ref) => binds.has(ref), 'an existing bind');
     }
+    for (const { block, path } of sites)
+        if ('suggestion' in block) errors.push(...suggestionListIssues(block.suggestion, world.lists, path));
 
     errors.push(...checkTextVariables(world));
     errors.push(...checkPathTalents(world));
