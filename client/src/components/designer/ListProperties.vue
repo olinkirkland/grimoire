@@ -1,15 +1,16 @@
 <template>
     <section class="flex flex-col gap-5" data-list-properties>
         <form class="flex flex-col gap-3" @submit.prevent>
-            <TagPicker
+            <ComboBox
                 :label="t('Designer.ListData.tags')"
                 name="tags"
                 optional
-                :suggestions="suggestions"
+                :options="suggestions"
+                allow-custom
                 :hint="t('Designer.ListData.tags-hint')"
                 :placeholder="t('Designer.Tags.placeholder')"
                 :remove-label="t('Designer.Tags.remove')"
-                :chip-title="t('Designer.Tags.chip-title')"
+                :chip-action="t('Designer.Tags.chip-action')"
                 :value="tags"
                 @update="designer.setListTags(listId, $event)"
                 @select="designer.setDataQuery($event)"
@@ -48,7 +49,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
 import ListItemRow from '@/components/ui/ListItemRow.vue';
-import TagPicker from '@/components/ui/TagPicker.vue';
+import ComboBox from '@/components/ui/ComboBox.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { draftRefs } from '@/utils/block-fields';
 import { allTags, rawLists, rawTags } from '@/utils/designer-data';

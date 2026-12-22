@@ -6,7 +6,9 @@ describe('removed components', () => {
         const importers = Object.entries(sources)
             .filter(([path]) => !path.endsWith('removed-files.test.ts'))
             .filter(([, source]) =>
-                /\b(PickList|CardDeck|WorldPanel|CrucibleCard|CrucibleView|CrucibleForm)\b/.test(source as string)
+                /\b(PickList|CardDeck|WorldPanel|CrucibleCard|CrucibleView|CrucibleForm|TagPicker)\b/.test(
+                    source as string
+                )
             )
             .map(([path]) => path);
         expect(Object.keys(sources).length).toBeGreaterThan(10);
