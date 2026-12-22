@@ -14,7 +14,7 @@ Run from root or `client/`:
 
 - **Install / Dev:** `npm install` (root installs all packages) | `npm run dev` (starts `client/` at `http://localhost:5173/grimoire/`)
 - **Test:** `cd client && npm test` (single file: `npx vitest run <path>`)
-- **Verify (required before completion):** `cd client && npm test && npm run build && npx prettier --check src`
+- **Verify (required before completion):** `cd client && npm run verify` (runs tests, build and Prettier; GitHub runs it on every PR)
 
 # Conventions & Hygiene
 
