@@ -6,8 +6,6 @@ import { describe, expect, it } from 'vitest';
 // `aria-label`. `title` stays allowed on <img> (its alt-like caption) and on components whose `title` is a prop.
 const SRC = join(__dirname, '..');
 const ALLOWED_TAGS = new Set(['img', 'Modal', 'ListCard']);
-// Being replaced by other open tasks: TagPicker by ui/ComboBox (#143), the text-list trash button by a link (#149).
-const PENDING_FILES = new Set(['components/ui/TagPicker.vue', 'components/blocks/player/TextListView.vue']);
 
 function vueFiles(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
@@ -57,13 +55,11 @@ describe('no native title attributes', () => {
     it('no .vue file in src uses a native title', () => {
         const files = vueFiles(SRC);
         expect(files.length).toBeGreaterThan(10);
-        const found = files
-            .filter((file) => !PENDING_FILES.has(relative(SRC, file).replace(/\\/g, '/')))
-            .flatMap((file) =>
-                openingTags(readFileSync(file, 'utf-8'))
-                    .filter(hasNativeTitle)
-                    .map((tag) => `${relative(SRC, file)}: ${tag.replace(/\s+/g, ' ')}`)
-            );
+        const found = files.flatMap((file) =>
+            openingTags(readFileSync(file, 'utf-8'))
+                .filter(hasNativeTitle)
+                .map((tag) => `${relative(SRC, file)}: ${tag.replace(/\s+/g, ' ')}`)
+        );
         expect(found).toEqual([]);
     });
 });
