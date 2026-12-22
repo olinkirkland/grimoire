@@ -109,6 +109,19 @@ describe('character store', () => {
         expect(savedList().map((entry) => entry.id)).toEqual(['a']);
     });
 
+    it('loads a character whose portrait is an old flat id without that portrait, and says nothing', () => {
+        const old = sample('a', 'Ilsa');
+        localStorage.setItem(
+            CHARACTERS_KEY,
+            JSON.stringify([{ ...old, fields: { ...old.fields, 'identity.portrait': 'dwarf-cleric' } }])
+        );
+        const store = useCharacterStore();
+        expect(store.characters.map((entry) => entry.id)).toEqual(['a']);
+        expect(store.notice).toBeNull();
+        expect(store.characters[0].fields).not.toHaveProperty('identity.portrait');
+        expect(store.characters[0].fields).toEqual(old.fields);
+    });
+
     it('drops an unreadable or non-list save', () => {
         localStorage.setItem(CHARACTERS_KEY, '{not json');
         expect(useCharacterStore().notice).toBe('invalid-save');
