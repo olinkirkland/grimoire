@@ -5,15 +5,12 @@
             <span>{{ name || t('Designer.Catalog.untitled-talent') }}</span>
         </h2>
         <p v-if="!exists" class="talent-page__note" data-talent-missing>{{ t('Designer.Canvas.talent-missing') }}</p>
-        <template v-else>
-            <p class="talent-page__note">{{ t('Designer.Canvas.page-intro') }}</p>
-            <div v-if="!page" class="flex flex-wrap gap-3">
-                <Button primary data-action="add-page" @click="designer.startTalentPage(index)">
-                    <i class="fas fa-plus"></i>
-                    <span>{{ t('Designer.Talent.add-page') }}</span>
-                </Button>
-            </div>
-        </template>
+        <div v-else-if="!page" class="flex flex-wrap gap-3">
+            <Button primary data-action="add-page" @click="designer.startTalentPage(index)">
+                <i class="fas fa-plus"></i>
+                <span>{{ t('Designer.Talent.add-page') }}</span>
+            </Button>
+        </div>
     </div>
 </template>
 

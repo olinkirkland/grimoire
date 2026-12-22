@@ -86,9 +86,9 @@ describe('designer data', () => {
         expect(setListTags(DOCUMENT, 'nope', ['x'])).toBe(DOCUMENT);
     });
 
-    it('adds a list named as typed, with a slug id, leaving the document it was given alone', () => {
+    it('adds a list named as typed, with a uuid id, leaving the document it was given alone', () => {
         const first = addList({ id: 'w', name: 'W' }, 'Loot Drops');
-        expect(first.id).toMatch(/^loot-drops-[a-z0-9]{4}$/);
+        expect(first.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
         expect(first.document.lists).toEqual({ [first.id]: { label: 'Loot Drops', items: ['new item'] } });
         const second = addList(first.document, 'Loot Drops');
         expect(second.id).not.toBe(first.id);

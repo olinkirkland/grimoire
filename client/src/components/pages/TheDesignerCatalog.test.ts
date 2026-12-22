@@ -47,12 +47,18 @@ async function type(selector: string, value: string) {
     await nextTick();
 }
 
-/** New Data: opens the dialog, picks the kind, types the name and creates it. */
+/** Types a name into the drawer's Name field and leaves it (which makes the name unique within its kind). */
+async function rename(name: string) {
+    await type('[data-data-properties] [data-field="name"]', name);
+    find('[data-data-properties] [data-field="name"]')?.dispatchEvent(new Event('blur'));
+    await nextTick();
+}
+
+/** New Data: lists the kind, presses its New button (which adds an "Untitled …" item) and renames it. */
 async function newData(kind: 'path' | 'talent' | 'list', name: string) {
+    await click(`[data-filter="${kind}"]`);
     await click('[data-action="new-data"]');
-    await click(`[data-new-item-modal] [data-kind="${kind}"]`);
-    await type('[data-new-item-modal] [data-field="new-name"]', name);
-    await click('[data-new-item-modal] [data-action="create-new"]');
+    await rename(name);
 }
 
 const talentIndex = (id: string) => testWorld.talents.findIndex((talent) => talent.id === id);
@@ -82,9 +88,12 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-data-panel]')).toBeNull();
         await click('[data-panel="data"]');
         expect(find('[data-steps-panel]')).toBeNull();
-        // Data mode has no canvas; the first path is selected with its form in the properties panel.
+        // Data mode has no block canvas; the first path is selected, its form on the canvas and its name in the drawer.
         expect(find('[data-designer-canvas]')).toBeNull();
-        expect(find('[data-path-form]')).not.toBeNull();
+        expect(find('[data-data-canvas] [data-path-form]')).not.toBeNull();
+        expect(find('[data-properties-drawer] [data-data-properties] [data-field="name"]')).not.toBeNull();
+        expect(find('[data-properties-drawer] [data-item-id]')).not.toBeNull();
+        expect(find('[data-data-canvas] [data-field="name"]')).toBeNull();
         // One category at a time, paths first; there is no "All".
         expect(find('[data-filter="all"]')).toBeNull();
         expect(findAll('[data-data-item]')).toHaveLength(testWorld.paths.length);
@@ -129,8 +138,10 @@ describe('TheDesignerPage: Data', () => {
         await nextTick();
         expect(find('[data-data-empty] [data-action="add-first"]')).not.toBeNull();
         expect(find('[data-properties-drawer]')).toBeNull();
+        expect(find('[data-data-empty] [data-action="add-first"]')?.textContent).toContain('New Path');
         await click('[data-data-empty] [data-action="add-first"]');
-        expect(find('[data-new-item-modal]')).not.toBeNull();
+        expect(dataNames()).toEqual(['Untitled Path']);
+        expect(find('[data-data-canvas] [data-path-form]')).not.toBeNull();
     });
 
     it('opens a talent’s page in Steps mode from its form', async () => {
@@ -156,6 +167,11 @@ describe('TheDesignerPage: Data', () => {
         await nextTick();
         expect(find('[data-talent-page-header] [data-action="talent-properties"]')).toBeNull();
         expect(find('[data-talent-form]')).toBeNull();
+        // The note on when players see the page sits in the drawer above the button, not in the canvas header.
+        expect(find('[data-talent-page-header]')?.textContent).not.toContain('right after the talent step');
+        expect(
+            find('[data-properties-drawer] [data-talent-page-note] + [data-action="talent-properties"]')
+        ).not.toBeNull();
         const button = find('[data-properties-drawer] [data-action="talent-properties"]');
         expect(button?.textContent).toContain('Talent properties');
         expect(button?.querySelector('.fa-sliders-h')).not.toBeNull();
@@ -164,7 +180,8 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-steps-panel]')).toBeNull();
         expect(find('[data-filter="talent"]')?.getAttribute('aria-pressed')).toBe('true');
         expect(find(`[data-data-item="talent-${paged}"]`)?.classList.contains('rail-item--current')).toBe(true);
-        expect(find('[data-properties-drawer] [data-talent-form]')).not.toBeNull();
+        expect(find('[data-data-canvas] [data-talent-form]')).not.toBeNull();
+        expect(find('[data-properties-drawer] [data-data-properties][data-kind="talent"]')).not.toBeNull();
     });
 
     it('shows the Talent properties button but no palette on a talent page not yet started', async () => {
@@ -216,12 +233,13 @@ describe('TheDesignerPage: Data', () => {
         await newData('path', 'Rogue');
         expect(find('[data-path-form]')).not.toBeNull();
         expect(dataNames()).toContain('Rogue');
-        // The id is the name's slug and a suffix, and renaming leaves it alone.
+        // The id is a uuid, shown in the drawer, and renaming leaves it alone.
         const rogueId = (useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id;
-        expect(rogueId).toMatch(/^rogue-[a-z0-9]{4}$/);
-        await type('[data-path-form] [data-field="name"]', 'Rogues');
+        expect(rogueId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+        expect(find('[data-data-properties] [data-item-id]')?.textContent).toContain(rogueId);
+        await rename('Rogues');
         expect((useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id).toBe(rogueId);
-        await type('[data-path-form] [data-field="name"]', 'Rogue');
+        await rename('Rogue');
         expect(find('[data-path-form] [data-field="id"]')).toBeNull();
         // The core talent select offers only core talents and starts on the first one.
         const core = find('[data-path-form] [data-field="coreTalent"]') as HTMLSelectElement;
@@ -286,9 +304,33 @@ describe('TheDesignerPage: Data', () => {
         const ids = Object.keys(useDesignerStore().draft?.lists as object);
         const id = ids[ids.length - 1];
         expect(find(`[data-data-item="list-${id}"]`)?.classList.contains('rail-item--current')).toBe(true);
-        await type('[data-list-properties] [data-field="name"]', 'Spoils');
+        expect(find('[data-action="new-data"]')?.textContent).toContain('New List');
+        await rename('Spoils');
         expect(dataNames()).toContain('Spoils');
         expect(find(`[data-data-item="list-${id}"]`)).not.toBeNull();
+    });
+
+    it('names new data "Untitled …", numbering clashes, and numbers a clashing rename on blur', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-filter="talent"]');
+        expect(find('[data-action="new-data"]')?.textContent).toContain('New Talent');
+        await click('[data-action="new-data"]');
+        await click('[data-action="new-data"]');
+        expect(dataNames()).toEqual(expect.arrayContaining(['Untitled Talent', 'Untitled Talent (2)']));
+        expect(find('[data-data-heading]')?.textContent).toBe('Untitled Talent (2)');
+        const name = () => (find('[data-data-properties] [data-field="name"]') as HTMLInputElement).value;
+        // Typing keeps the clash until the field is left; then it is numbered.
+        await type('[data-data-properties] [data-field="name"]', 'Untitled Talent');
+        expect(name()).toBe('Untitled Talent');
+        find('[data-data-properties] [data-field="name"]')?.dispatchEvent(new Event('blur'));
+        await nextTick();
+        expect(name()).toBe('Untitled Talent (2)');
+        // Paths and talents are named apart: a path may share a talent's name.
+        await click('[data-filter="path"]');
+        await click('[data-action="new-data"]');
+        await rename('Untitled Talent');
+        expect(name()).toBe('Untitled Talent');
     });
 
     it('starts a page for a talent and adds a block to it', async () => {

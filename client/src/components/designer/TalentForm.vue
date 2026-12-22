@@ -1,28 +1,6 @@
 <template>
     <div class="flex flex-col gap-5" data-talent-form>
-        <div class="flex items-center justify-between gap-3">
-            <h3 class="talent-form__title">{{ t('Designer.Talent.title') }}</h3>
-            <div class="flex items-center gap-1.5">
-                <ItemActions
-                    name="talent"
-                    :movable="false"
-                    :remove-label="t('Designer.Talent.remove')"
-                    :remove-title="t('Designer.Talent.remove-title')"
-                    :remove-body="t('Designer.Talent.remove-body', { name: shownName })"
-                    @remove="designer.removeTalent(index)"
-                />
-                <CloseButton @click="designer.clearSelection()" />
-            </div>
-        </div>
-        <p v-if="!exists" class="talent-form__note" data-item-missing>{{ t('Designer.Talent.missing') }}</p>
-        <form v-else class="flex flex-col gap-5" @submit.prevent>
-            <TextInput
-                :label="t('Designer.Talent.name')"
-                name="name"
-                :value="fields.name"
-                @update="set('name', $event)"
-            />
-            <p class="talent-form__note" data-item-id>{{ t('Designer.Data.id', { id: fields.id }) }}</p>
+        <form v-if="exists" class="flex flex-col gap-5" @submit.prevent>
             <CheckboxInput
                 :label="t('Designer.Talent.core')"
                 name="core"
@@ -71,12 +49,10 @@
 import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
 import { allTags } from '@/utils/designer-data';
-import { itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
+import { itemRecord, rawItems } from '@/utils/designer-catalog';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
-import CloseButton from './DrawerCloseButton.vue';
-import ItemActions from './ItemActions.vue';
 import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
@@ -84,9 +60,9 @@ import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import TagPicker from '@/components/ui/TagPicker.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
-// The drawer form of a talent (by its place in the draft's `talents`): every field the talent schema allows (it
-// names no path: paths name their talents), its prerequisites and trackers, its actions (move within the world's
-// talent list, remove after a confirm) and its problems.
+// A talent's form on the Data canvas (by its place in the draft's `talents`): every field the talent schema allows but
+// its name and id (those are in the drawer, `DataProperties`; it names no path: paths name their talents), its
+// prerequisites, trackers and page, and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -95,7 +71,6 @@ const talents = computed(() => (designer.draft ? rawItems(designer.draft, 'talen
 const raw = computed(() => talents.value[props.index]);
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));
-const shownName = computed(() => rawItemName(raw.value) || t('Designer.Catalog.untitled-talent'));
 const tags = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).talents.get(props.index) ?? []) : []));
 
@@ -103,18 +78,3 @@ function set(field: string, value: unknown) {
     designer.setTalentField(props.index, field, value);
 }
 </script>
-
-<style scoped lang="scss">
-.talent-form__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.talent-form__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-</style>

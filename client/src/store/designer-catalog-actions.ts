@@ -12,12 +12,15 @@ import {
 import {
     addList as addDraftList,
     dataItems,
+    dataNames,
     isSelectedData,
     setListLabel,
     setListTags,
     sortedDataItems,
+    UNTITLED_DATA,
     type DataKind
 } from '@/utils/designer-data';
+import { uniqueName } from '@/utils/unique-name';
 import { addListItem as addDraftListItem, moveListItem, removeListItem, setListItemField } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
 import { ref, type Ref, type ShallowRef } from 'vue';
@@ -149,11 +152,33 @@ export function catalogActions(context: CatalogContext) {
         selectList(added.id);
     }
 
-    /** New Data in the Data panel: a path, a talent or a list called `name`, shown and selected. */
-    function addData(kind: DataKind, name: string) {
-        if (kind === 'path') return addPath(name);
-        if (kind === 'list') return addList(name);
-        addTalent(false, name);
+    /**
+     * New Data in the Data panel: a path, a talent or a list called `name` (by default "Untitled Path" and so on),
+     * numbered when another item of its kind has that name; shown and selected.
+     */
+    function addData(kind: DataKind, name: string = UNTITLED_DATA[kind]) {
+        if (!draft.value) return;
+        const unique = uniqueName(name, dataNames(draft.value, kind)) || UNTITLED_DATA[kind];
+        if (kind === 'path') return addPath(unique);
+        if (kind === 'list') return addList(unique);
+        addTalent(false, unique);
+    }
+
+    /**
+     * Makes the name of a path or talent (by place) or a list (by id) unique within its kind, once typing is done:
+     * a clash is numbered ("Countermagic (2)").
+     */
+    function settleDataName(kind: DataKind, at: number | string) {
+        if (!draft.value) return;
+        const own = dataItems(draft.value).find(
+            (item) => item.kind === kind && (item.kind === 'list' ? item.id : item.index) === at
+        );
+        if (!own || !own.name.trim()) return;
+        const unique = uniqueName(own.name, dataNames(draft.value, kind, at));
+        if (unique === own.name) return;
+        if (kind === 'list' && typeof at === 'string') renameList(at, unique);
+        else if (kind !== 'list' && typeof at === 'number')
+            setField(kind === 'path' ? 'paths' : 'talents', at, 'name', unique);
     }
 
     /** Relabels a list (its id stays). */
@@ -223,6 +248,7 @@ export function catalogActions(context: CatalogContext) {
         addPath,
         addList,
         addData,
+        settleDataName,
         addTalent,
         movePath: (index: number, delta: number) => move('paths', index, delta),
         moveTalent: (index: number, delta: number) => move('talents', index, delta),

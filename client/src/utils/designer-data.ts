@@ -1,5 +1,5 @@
 import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
-import { newId } from './slug-id';
+import { v4 as uuid } from 'uuid';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -101,10 +101,10 @@ export function filterDataItems(items: readonly DataItem[], filter: DataKind, qu
     return sortedDataItems(items, filter).filter((item) => !needle || has(item.name) || item.tags.some(has));
 }
 
-/** Adds a list labeled `name` (its id: the name's slug and a random suffix) with one item. Returns the new document and the list's id. */
+/** Adds a list labeled `name` (its id: a uuid) with one item. Returns the new document and the list's id. */
 export function addList(document: WorldDocument, name: string): { document: WorldDocument; id: string } {
     const lists = rawLists(document);
-    const id = newId(name, Object.keys(lists));
+    const id = uuid();
     const list = { label: name.trim(), items: [NEW_LIST_ITEM] };
     return { document: { ...document, lists: { ...lists, [id]: list } }, id };
 }
@@ -124,6 +124,20 @@ export function setListTags(document: WorldDocument, id: string, tags: string[])
     if (!list) return document;
     const { tags: _old, ...rest } = list;
     return { ...document, lists: { ...lists, [id]: tags.length ? { ...rest, tags } : rest } };
+}
+
+/** Stored names new Data gets, before `uniqueName` numbers them. Plain English: they go into the World JSON. */
+export const UNTITLED_DATA: Record<DataKind, string> = {
+    path: 'Untitled Path',
+    talent: 'Untitled Talent',
+    list: 'Untitled List'
+};
+
+/** The names of the draft's items of `kind`, leaving out the item at `except` (a path's or talent's place, a list's id). */
+export function dataNames(document: WorldDocument, kind: DataKind, except?: number | string): string[] {
+    return dataItems(document)
+        .filter((item) => item.kind === kind && (item.kind === 'list' ? item.id : item.index) !== except)
+        .map((item) => item.name);
 }
 
 /** Whether a Data item is the one a selection points at (a path or talent by place, a list by id). */

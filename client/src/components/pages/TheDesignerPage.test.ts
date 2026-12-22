@@ -57,8 +57,8 @@ async function type(selector: string, value: string) {
 }
 async function addStep(name: string) {
     await click('[data-action="add-step"]');
-    await type('[data-new-item-modal] [data-field="new-name"]', name);
-    await click('[data-new-item-modal] [data-action="create-new"]');
+    await type('[data-new-step-modal] [data-field="new-name"]', name);
+    await click('[data-new-step-modal] [data-action="create-new"]');
 }
 const railLabels = () => findAll('[data-rail-step] .rail-item__label').map((label) => label.textContent);
 
