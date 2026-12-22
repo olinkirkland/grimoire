@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #159 -->
+<!-- Next available ID: #161 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -11,3 +11,5 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 - [x] #156 **Hint panel: icon + darker text** (S): in `ui/FieldShell`, the hint keeps its panel background and italic text, but the text uses the full body-text color and gets a small (i) icon (`fa-info-circle`) on the left, with the text wrapping beside it rather than under it.
 - [ ] #157 **Problems tooltip layout** (S): the Designer header's problems tooltip (`ui/Tooltip`, used with multi-line text) is narrow and center-aligned, so long messages wrap awkwardly. Left-align multi-line tooltip text and give it a wider max width (about 32rem), keeping short tooltips unchanged.
 - [ ] #158 **Keyboard reordering** (M): every drag-to-reorder list (blocks on the canvas, steps in the rail, list items, `ui/ListEditor` rows) can only be reordered with a mouse. Make the drag grip focusable and let Alt+ArrowUp / Alt+ArrowDown move the focused row, keeping focus on it and announcing the new position via an aria-live region.
+- [ ] #159 **Payload target moves to the block** (M): a list item's `payload` stops naming its target field and becomes a plain JSON value (e.g. `["social graces", "spotting marks"]`). The Choice block gets an optional `payloadTarget` bind ("Payload goes to" in its form); picking an option writes the item's payload there (same clear/replace rules as `applyPayload` today). Validation moves to the block: the Problems panel flags a target that isn't a bind in the world, or item payloads that bind can't accept. Update `schema/list.ts`, `cross-refs.ts`, `lenient-world.ts`, `ChoiceView`, `PayloadEditor`/`ListItemRow`, the test world's Backgrounds list and Background step, and tests. No migration.
+- [ ] #160 **Lists as a table** (M, after #159): in Designer > Data > Lists, items show as a table (id, name, description, payload as minified JSON), each cell cut to 2 lines with "…", no expand/collapse. Rows reorder by a grip floating over their left side, like canvas blocks. Selecting a row opens it in the right drawer: id, name, description, and the payload as a monospace JSON editor with a live validator (no new dependency). Rename the item key `text` to `description` (schema, UI "Description", test world, tests; no migration).
