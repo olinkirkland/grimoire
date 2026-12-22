@@ -52,15 +52,17 @@ describe('SuggestionFrame', () => {
         root.remove();
     });
 
-    it('shows the badge, the prompt and both buttons on the heritage field', () => {
+    it('shows the badge and prompt in the frame, and both buttons inside the input', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
         const frame = root.querySelector('[data-suggestion]');
         expect(frame?.textContent).toContain('Suggestion');
         expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
-        expect(frame?.querySelector('[data-action="randomize"]')).not.toBeNull();
-        expect(frame?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
+        expect(frame?.querySelector('button')).toBeNull();
+        const group = root.querySelector('.input-group .append');
+        expect(group?.querySelector('[data-action="randomize"]')).not.toBeNull();
+        expect(group?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
     });
 
     it('randomize replaces an Input Text value with a filled template', async () => {
@@ -92,7 +94,7 @@ describe('SuggestionFrame', () => {
         expect(root.querySelector('[data-suggestion]')).toBeNull();
     });
 
-    it('puts the frame above an Input Text List, with buttons beside each entry instead', () => {
+    it('puts the frame above an Input Text List, with buttons inside the entries inputs', () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
         mount(TextListView, block, pinia);
@@ -103,7 +105,7 @@ describe('SuggestionFrame', () => {
         const entries = [...root.querySelectorAll('li')];
         expect(entries).toHaveLength(3);
         for (const [index, entry] of entries.entries()) {
-            const randomize = entry.querySelector('[data-action="randomize"]');
+            const randomize = entry.querySelector('.input-group .append [data-action="randomize"]');
             expect(randomize?.getAttribute('aria-label')).toBe(`Randomize entry #${index + 1}`);
             expect(entry.querySelector('[data-action="suggestion-modal"]')?.getAttribute('aria-label')).toBe(
                 `More options for entry #${index + 1}`
