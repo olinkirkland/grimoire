@@ -29,6 +29,20 @@ describe('loading a world leniently', () => {
         expect(world.talents).toHaveLength(testWorld.talents.length);
     });
 
+    it('drops only the suggestion that names a missing list, keeping its block', () => {
+        const find = (world: any) =>
+            world.steps.flatMap((step: any) => step.blocks).find((block: any) => block.bind === 'heritage.name');
+        const doc = broken((world) => {
+            delete world.lists['heritage-land'];
+        });
+        expect(parseWorld(doc).ok).toBe(false);
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        const block = find(world);
+        expect(block.type).toBe('text-field');
+        expect('suggestion' in block).toBe(false);
+    });
+
     it('skips a block whose reference points at nothing, and what depended on it', () => {
         const doc = broken((world) => (world.steps[3].blocks[1].source = 'lists.missing'));
         const world = loadWorldLeniently(doc, fallback);

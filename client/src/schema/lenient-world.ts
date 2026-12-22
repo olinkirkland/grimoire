@@ -109,13 +109,31 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
 function pruneBrokenRefs(world: World): World {
     let current = world;
     for (let pass = 0; pass < 100; pass++) {
-        const issues = crossRefIssues(current);
-        if (!issues.length) return current;
-        const next = without(current, issues);
+        const found = crossRefIssues(current);
+        if (!found.length) return current;
+        // A suggestion that names a missing list loses only the suggestion, never its block.
+        const issues = found.filter(({ path }) => !path.includes('suggestion'));
+        const bare = withoutSuggestions(current, found);
+        const next = issues.length ? without(bare, issues) : bare;
         if (next === current) return current;
         current = next;
     }
     return current;
+}
+
+/** The world with `suggestion` removed from each block an issue points into one of; itself when none do. */
+function withoutSuggestions(world: World, issues: CrossRefIssue[]): World {
+    const sites = issues.map(({ path }) => path.indexOf('suggestion')).map((at, i) => ({ at, path: issues[i].path }));
+    if (!sites.some(({ at }) => at >= 0)) return world;
+    const copy = structuredClone(world) as unknown as Record<string, unknown>;
+    for (const { at, path } of sites) {
+        if (at < 0) continue;
+        let node: unknown = copy;
+        for (const segment of path.slice(0, at))
+            node = (node as Record<string | number, unknown> | undefined)?.[segment];
+        if (record(node)) delete (node as Record<string, unknown>).suggestion;
+    }
+    return copy as unknown as World;
 }
 
 type IndexSets = Map<number, Set<number>>;
