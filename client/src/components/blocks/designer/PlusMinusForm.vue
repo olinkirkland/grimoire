@@ -1,5 +1,22 @@
 <template>
     <div class="flex flex-col gap-5" data-designer-form="plus-minus">
+        <TextInput
+            :label="t('Designer.Field.pick-prompt')"
+            name="prompt"
+            optional
+            multiline
+            :hint="t('Designer.Field.pick-prompt-hint')"
+            :value="fields.prompt"
+            @update="set('prompt', $event)"
+        />
+        <TextInput
+            :label="t('Designer.Field.pick-example')"
+            name="example"
+            optional
+            :hint="t('Designer.Field.pick-example-hint')"
+            :value="fields.example"
+            @update="set('example', $event)"
+        />
         <RefInput
             :label="t('Designer.Field.source')"
             name="source"
@@ -52,7 +69,8 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
-// The designer form of a `plus-minus` block: pick `plus` options "you are" and `minus` "you aren't" from one source.
+// The designer form of a `plus-minus` ("Pick and Reject") block: a prompt and example, then `plus` options to pick
+// and `minus` to reject from one source.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();

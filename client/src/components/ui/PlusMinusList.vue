@@ -1,37 +1,38 @@
 <template>
-    <div class="plus-minus flex flex-col gap-3 w-full">
-        <div class="flex flex-wrap gap-4">
-            <p class="plus-minus__tally">
-                <i class="fas fa-circle"></i> {{ plusLabel }} <strong>{{ plus.length }}/{{ plusMax }}</strong>
-            </p>
-            <p v-if="minusMax > 0" class="plus-minus__tally">
-                <i class="fas fa-ban"></i> {{ minusLabel }} <strong>{{ minus.length }}/{{ minusMax }}</strong>
-            </p>
-        </div>
+    <div class="pick-reject flex flex-col gap-3 w-full">
         <Card inset>
-            <ul class="plus-minus__items grid w-full">
-                <li v-for="item in items" :key="item.id">
-                    <ListButton
-                        flat
-                        :state="stateOf(item.id)"
+            <ul class="pick-reject__items grid grid-cols-3 max-md:grid-cols-2 gap-x-2 w-full">
+                <li v-for="item in items" :key="item.id" class="overflow-hidden">
+                    <button
+                        type="button"
+                        class="pick-reject__item flex items-center gap-3 w-full py-1 px-2"
+                        :data-state="stateOf(item.id)"
                         :aria-label="`${item.label}: ${stateLabel(item.id)}`"
                         @click="cycle(item.id)"
                     >
-                        <i :class="iconOf(item.id)" aria-hidden="true"></i>
-                        <span class="list-button__label plus-minus__label overflow-hidden">{{ item.label }}</span>
-                    </ListButton>
+                        <i class="pick-reject__mark" :class="iconOf(item.id)" aria-hidden="true"></i>
+                        <span class="pick-reject__label overflow-hidden">{{ item.label }}</span>
+                    </button>
                 </li>
             </ul>
         </Card>
+        <p class="pick-reject__tally muted flex flex-wrap gap-4">
+            <span>
+                <i class="fas fa-circle" aria-hidden="true"></i> {{ plusLabel }} {{ plus.length }}/{{ plusMax }}
+            </span>
+            <span v-if="minusMax > 0">
+                <i class="fas fa-ban" aria-hidden="true"></i> {{ minusLabel }} {{ minus.length }}/{{ minusMax }}
+            </span>
+        </p>
     </div>
 </template>
 
 <script setup lang="ts">
 import Card from './Card.vue';
-import ListButton from './ListButton.vue';
 
-// Pick some items "you are" and some "you aren't" from one list. Each click moves an item along:
-// none → plus → minus → none, skipping a side that is full.
+// "Pick and Reject" (ported from the legacy pick list): an inset grid of italic options, each with a small circle that
+// is empty, filled when picked or crossed when rejected. Each click moves an item along: none → picked → rejected →
+// none, skipping a side that is full. A muted tally under the grid counts each side.
 const props = defineProps<{
     items: { id: string; label: string }[];
     plus: string[];
@@ -80,16 +81,41 @@ function cycle(id: string) {
 </script>
 
 <style scoped lang="scss">
-.plus-minus__items {
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+.pick-reject__item {
+    background: none;
+    border: none;
+    border-radius: var(--radius);
+    color: var(--ink);
+    cursor: pointer;
+    font-style: italic;
+    text-align: left;
+
+    &:hover {
+        background-color: var(--background);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: 0.1rem;
+    }
 }
 
-.plus-minus__label {
+.pick-reject__mark {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    font-style: normal;
+}
+
+.pick-reject__label {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.plus-minus__tally strong {
-    color: var(--primary-dark);
+.pick-reject__tally {
+    font-size: 1.2rem;
+
+    i {
+        font-size: 1rem;
+    }
 }
 </style>

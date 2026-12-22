@@ -3,9 +3,14 @@ import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 
-/** Pick `plus` options "you are" and `minus` "you aren't" from one list. */
+/**
+ * "Pick and Reject": pick `plus` options and reject `minus` from one list. `prompt` sits above the options and
+ * `example` follows it in muted italics.
+ */
 export const plusMinusConfig = z.strictObject({
     type: z.literal('plus-minus'),
+    prompt: gameTextSchema.optional(),
+    example: gameTextSchema.optional(),
     source: sourceRefSchema,
     plus: z.int().min(0),
     minus: z.int().min(0),

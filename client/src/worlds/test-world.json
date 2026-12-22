@@ -1331,12 +1331,9 @@
                     "bind": "identity.name"
                 },
                 {
-                    "type": "text",
-                    "body": "**Traits**\nChoose 2 **traits** that strongly describe you and 1 that definitely doesn't. _e.g., Brave and rash, **not** quiet._",
-                    "badge": "Guide"
-                },
-                {
                     "type": "plus-minus",
+                    "prompt": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't.",
+                    "example": "e.g., Brave and rash, **not** quiet.",
                     "source": "lists.traits",
                     "plus": 2,
                     "minus": 1,
@@ -1345,12 +1342,9 @@
                     "bind": "personality.traits"
                 },
                 {
-                    "type": "text",
-                    "body": "**Desires**\nChoose 2 **desires** that you strongly desire and 1 that you don't at all. _e.g., Love and thrills, **not** wealth._",
-                    "badge": "Guide"
-                },
-                {
                     "type": "plus-minus",
+                    "prompt": "Choose 2 **desires** that you strongly desire and 1 that you don't at all.",
+                    "example": "e.g., Love and thrills, **not** wealth.",
                     "source": "lists.desires",
                     "plus": 2,
                     "minus": 1,
