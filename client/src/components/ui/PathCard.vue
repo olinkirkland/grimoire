@@ -43,12 +43,16 @@ const emit = defineEmits<{ toggle: [] }>();
 .path-card {
     padding: 0.6rem;
     border-radius: var(--radius);
-    background: var(--background);
-    border: 1px solid var(--surface-border);
+    background: var(--option-fill);
+    border: 1px solid var(--option-edge);
     box-shadow: var(--shadow-sm);
     cursor: pointer;
     text-align: center;
     transition: box-shadow 0.2s ease-in-out;
+
+    &:hover:not(.path-card--selected) {
+        background: var(--option-fill-hover);
+    }
 
     &__plate {
         border: 1px solid var(--surface-border);

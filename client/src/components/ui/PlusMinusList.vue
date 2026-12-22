@@ -97,7 +97,20 @@ function cycle(id: string) {
     text-align: left;
 
     &:hover {
-        background-color: var(--background);
+        background-color: var(--pick-fill-hover);
+    }
+
+    // `--text` colors the mark and the label (the universal rule in styles.scss)
+    &[data-state='plus'] {
+        --text: var(--pick-plus);
+    }
+
+    &[data-state='minus'] {
+        --text: var(--pick-minus);
+
+        .pick-reject__label {
+            text-decoration: var(--pick-minus-line);
+        }
     }
 
     &:focus-visible {

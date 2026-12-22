@@ -22,12 +22,14 @@ i:not([class*='fa']) {
 }
 
 // The root of a world's own page (creation, sheet), which carries the world's `data-theme`: it repaints the app's
-// surface and worn-paper pattern (App.vue) in that theme. The top layer is the surface at 95%, like the pattern's 5%.
+// surface and worn-paper pattern (App.vue) in that theme. The surface at 95% lies over the pattern, like the
+// pattern's 5%; a theme may put a glow on top (`--page-glow`).
 .world-page {
     background-color: var(--surface);
     background-image:
-        linear-gradient(color-mix(in srgb, var(--surface) 95%, transparent) 0 0), url('@/assets/images/floral.png');
-    background-size: auto, 20rem;
+        var(--page-glow), linear-gradient(color-mix(in srgb, var(--surface) 95%, transparent) 0 0),
+        url('@/assets/images/floral.png');
+    background-size: auto, auto, 20rem;
 }
 
 html,
@@ -45,7 +47,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--ink);
-    text-shadow: 2.5px 2.5px 0 rgba(101, 109, 81, 0.38);
+    text-shadow: var(--shadow-logo);
     line-height: 1.1;
     font-size: 6.4rem;
 }
@@ -70,7 +72,7 @@ h1 {
     font-size: 4rem;
 }
 
-// Title: solid dark bronze
+// Title: solid dark bronze in Grimwild Light
 h2 {
     font-family: var(--title);
     font-weight: 700;
@@ -78,7 +80,7 @@ h2 {
     letter-spacing: 0.03em;
     line-height: 1.25;
     color: var(--secondary-dark);
-    filter: drop-shadow(1.5px 1.5px 0 rgba(110, 88, 55, 0.22));
+    filter: drop-shadow(var(--shadow-title));
     width: fit-content;
     max-width: 100%;
 
@@ -97,7 +99,7 @@ h3 {
 }
 
 h4 {
-    opacity: 0.5;
+    opacity: var(--muted-opacity);
     font-size: 1.2rem;
     text-align: center;
     font-weight: normal;
@@ -192,7 +194,7 @@ pre {
 }
 
 .muted {
-    opacity: 0.5;
+    opacity: var(--muted-opacity);
 }
 
 // Secondary text: labels, "also known as" lines, badges

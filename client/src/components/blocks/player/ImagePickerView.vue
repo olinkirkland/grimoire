@@ -83,6 +83,6 @@ function onUrl(text: string | undefined) {
 <style scoped lang="scss">
 .image-picker__image {
     display: block;
-    width: 6rem;
+    width: var(--image-size);
 }
 </style>

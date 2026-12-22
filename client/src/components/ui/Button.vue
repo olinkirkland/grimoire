@@ -20,7 +20,8 @@
 </template>
 
 <script setup lang="ts">
-// The only 3D element: a darker slab under the face; pressing drops the face onto it.
+// The only 3D element: a darker slab under the face; pressing drops the face onto it. A theme can flatten and recolor
+// it with the `--button-*` tokens (variables.scss).
 // Variants (design system): default, primary (one per view: the next step), danger (delete or discard),
 // pressed, disabled (40%), icon-only, xl (the home call to action).
 defineProps({
@@ -41,7 +42,7 @@ button {
     position: relative;
     background-color: transparent;
     flex-shrink: 0;
-    border-radius: var(--radius);
+    border-radius: var(--button-radius);
 
     &:focus-visible {
         outline: 2px solid var(--primary-dark);
@@ -54,10 +55,12 @@ button {
 }
 
 .btn__content {
+    top: var(--button-lift);
     height: 3.2rem;
-    border-radius: var(--radius);
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
+    padding: 0 var(--button-padding);
+    border-radius: var(--button-radius);
+    background-color: var(--button-fill);
+    border: 1px solid var(--button-edge);
     cursor: pointer;
     transition: all 0.1s ease-in-out;
 }
@@ -69,23 +72,39 @@ button:not(:disabled):active > .btn__content {
     top: 0;
 }
 
+button:not(:disabled):active > .btn__content {
+    scale: var(--button-press-scale);
+}
+
 .btn__shadow {
-    border-radius: var(--radius);
+    display: var(--button-slab);
+    border-radius: var(--button-radius);
     background-color: var(--surface-border);
+}
+
+// Hover swaps the tokens the face reads; `--text` colors whatever is on it (the universal rule in styles.scss)
+.btn:not(:disabled):hover {
+    --button-fill: var(--button-fill-hover);
+    --button-edge: var(--button-edge-hover);
+    --text: var(--button-text-hover);
 }
 
 // Primary button
 .btn--primary {
     .btn__content {
-        background-color: var(--primary);
-        border: 1px solid var(--primary-dark);
-        color: var(--background);
+        background-color: var(--button-primary-fill);
+        border: 1px solid var(--button-primary-edge);
+        color: var(--button-primary-text);
         :deep(*) {
             color: inherit;
         }
     }
     .btn__shadow {
         background-color: var(--primary-dark);
+    }
+    &:not(:disabled):hover {
+        --button-primary-fill: var(--button-primary-fill-hover);
+        --button-primary-edge: var(--button-primary-edge-hover);
     }
 }
 
@@ -100,15 +119,20 @@ button:not(:disabled):active > .btn__content {
 // Danger button
 .btn--danger {
     .btn__content {
-        background-color: var(--danger);
-        border: 1px solid var(--danger-dark);
-        color: var(--background);
+        background-color: var(--button-danger-fill);
+        border: 1px solid var(--button-danger-edge);
+        color: var(--button-danger-text);
         :deep(*) {
             color: inherit;
         }
     }
     .btn__shadow {
         background-color: var(--danger-dark);
+    }
+    &:not(:disabled):hover {
+        --button-danger-fill: var(--button-danger-fill-hover);
+        --button-danger-edge: var(--button-danger-edge-hover);
+        --button-danger-text: var(--button-danger-text-hover);
     }
 }
 
@@ -117,6 +141,7 @@ button:not(:disabled):active > .btn__content {
     .btn__content {
         width: 3.2rem;
         height: 3.2rem;
+        padding: 0 1.25rem; // Wider pill padding would stretch it
         background-color: transparent;
         border: none;
         top: 0;

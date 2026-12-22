@@ -2,37 +2,107 @@
 // attribute (utils/theme.ts): <html> carries Grimwild Light, a world's own pages carry the world's theme, and a Theme
 // Card sets the same attribute on itself to show its theme.
 // Each theme sets the color tokens and the three font roles. Tokens the design doesn't name (surface-dark, overlay,
-// danger, shadows) are picked to sit with its palette.
+// danger, shadows) are picked to sit with its palette. A theme may also set the component tokens (variables.scss),
+// which shape the buttons, cards, inputs and options.
 
-[data-theme='grimwild-dark'] {
-    // Same fonts as Grimwild Light; candle-lit paper at night
+[data-theme='haunted-city'] {
+    // Gaslight (design/haunted-city/1-gaslight.html): charcoal, lamp orange and white, flat round shapes.
+    // Same fonts as Grimwild Light
     --logo: 'Grenze Gotisch', serif;
     --title: 'Piazzolla', serif;
     --body: 'Arvo', serif;
 
-    --background: #1f1b16;
-    --surface: #2a251e;
-    --surface-border: #4a4237;
-    --surface-dark: #8c8070;
-    --primary-light: #3a3d2c;
-    --primary: #8f976c;
-    --primary-dark: #c4cba5;
-    --secondary-light: #3b3124;
-    --secondary: #b08f5f;
-    --secondary-dark: #d6b98a;
-    --ink: #ede4d3;
-    --text: #e6dfd2;
-    --on-primary: #15130f;
+    --background: #333333;
+    --surface: #242424;
+    --surface-border: #4d4d4d;
+    --surface-dark: #bababa;
+    --primary-light: #43372b;
+    --primary: #ff9838;
+    --primary-dark: #ffb873;
+    --secondary-light: #3f3f3f;
+    --secondary: #cfcfcf;
+    --secondary-dark: #f4f4f4;
+    --ink: #f0f0f0;
+    --text: #ebebeb;
+    --on-primary: #1d1d1d;
     --badge-color: var(--surface-dark);
     --on-surface: var(--text);
-    --overlay: rgba(255, 255, 255, 0.05);
-    --danger: #b5564b;
-    --danger-dark: #e3a79c;
+    --overlay: rgba(0, 0, 0, 0.18);
+    --danger: #ff9f93;
+    --danger-dark: #ffc4bc;
+    --error: #ff8a80;
+    --color-gold: #dba95f; // The shared gold is too dark to read on charcoal
 
-    --shadow-sm: rgba(0, 0, 0, 0.4) 0px 1px 3px;
-    --shadow-md: rgba(0, 0, 0, 0.7) 0px 2px 12px;
-    --shadow-lg: rgba(0, 0, 0, 0.7) 0px 10px 15px;
-    --shadow-text: rgba(0, 0, 0, 0.7) 2px 2px 2px;
+    --shadow-sm: rgba(0, 0, 0, 0.35) 0px 1px 4px;
+    --shadow-md: rgba(0, 0, 0, 0.5) 0px 4px 14px;
+    --shadow-lg: rgba(0, 0, 0, 0.55) 0px 12px 28px;
+    --shadow-text: rgba(0, 0, 0, 0.5) 1px 1px 2px;
+    --shadow-logo: 0 0 2.4rem rgba(255, 152, 56, 0.35); // A lamp glow
+    --shadow-title: 0 0 0 transparent;
+
+    --radius: 10px;
+    --muted-opacity: 0.75;
+    --page-glow: radial-gradient(70rem 32rem at 50% 6rem, rgba(255, 176, 102, 0.1), transparent 70%);
+
+    // Flat outlined pills; the primary one is white and lights up orange
+    --button-radius: 99px;
+    --button-padding: 1.8rem;
+    --button-lift: 0;
+    --button-slab: none;
+    --button-press-scale: 0.97;
+    --button-fill: transparent;
+    --button-edge: #d8d8d8;
+    --button-fill-hover: var(--primary-light);
+    --button-edge-hover: var(--primary);
+    --button-text-hover: var(--primary-dark);
+    --button-primary-fill: var(--secondary-dark);
+    --button-primary-edge: var(--secondary-dark);
+    --button-primary-text: var(--on-primary);
+    --button-primary-fill-hover: var(--primary);
+    --button-primary-edge-hover: var(--primary);
+    --button-danger-fill: transparent;
+    --button-danger-edge: var(--danger);
+    --button-danger-text: var(--danger);
+    --button-danger-fill-hover: var(--danger);
+    --button-danger-edge-hover: var(--danger);
+    --button-danger-text-hover: var(--on-primary);
+
+    --card-edge: transparent;
+    --card-shadow: var(--shadow-sm);
+    --bar-fill: transparent;
+    --bar-edge: transparent;
+    --bar-shadow: none;
+
+    --input-fill: var(--surface);
+    --input-edge: #8a8a8a;
+    --input-edge-hover: var(--primary);
+    --input-font-style: italic;
+
+    --option-fill: #3d3d3d;
+    --option-fill-hover: #464646;
+    --option-edge: transparent;
+    --chip-fill: var(--option-fill);
+    --pick-fill-hover: var(--overlay);
+    --pick-plus: var(--primary);
+    --pick-minus: var(--surface-dark);
+    --pick-minus-line: line-through;
+    --image-radius: 99rem;
+    --image-ratio: 1;
+    --image-size: 10rem;
+
+    // The popover panel is pale here
+    --popover-muted: var(--background);
+    --popover-rule: rgba(0, 0, 0, 0.2);
+    --popover-tint: rgba(0, 0, 0, 0.06);
+
+    // The browser's own parts: scrollbars and unstyled fields
+    color-scheme: dark;
+    scrollbar-color: var(--surface-border) transparent;
+
+    ::placeholder {
+        color: var(--surface-dark);
+        opacity: 1;
+    }
 }
 
 [data-theme='high-fantasy'] {
@@ -56,6 +126,9 @@
     --on-primary: #ffffff;
     --badge-color: var(--surface-dark);
     --on-surface: var(--text);
+
+    --shadow-logo: 2.5px 2.5px 0 rgba(47, 74, 122, 0.38); // Royal blue
+    --shadow-title: 1.5px 1.5px 0 rgba(168, 130, 47, 0.22); // Gold
 }
 
 [data-theme='woodland'] {
@@ -79,4 +152,7 @@
     --on-primary: #ffffff;
     --badge-color: var(--surface-dark);
     --on-surface: var(--text);
+
+    --shadow-logo: 2.5px 2.5px 0 rgba(79, 107, 58, 0.38); // Moss
+    --shadow-title: 1.5px 1.5px 0 rgba(138, 90, 52, 0.22); // Bark
 }

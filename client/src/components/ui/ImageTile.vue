@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import ImageFrame from './ImageFrame.vue';
 
-// One image to pick: a fixed 6x8rem (3:4) thumbnail with no caption; `label` names it for screen readers only.
+// One image to pick: a fixed thumbnail (6x8rem, or the theme's `--image-*` size and shape) with no caption; `label` names it for screen readers only.
 // `selected` outlines it in the theme's primary color. Attributes (data-*) and the click go to the button.
 defineProps<{ src: string | null; label: string; selected?: boolean }>();
 </script>
@@ -25,7 +25,7 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
     display: block;
     background-color: var(--background);
     border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
+    border-radius: var(--image-radius);
     cursor: pointer;
     transition: border-color 0.15s ease-in-out;
 
@@ -50,6 +50,6 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
 
 .image-tile__image {
     display: block;
-    width: 6rem;
+    width: var(--image-size);
 }
 </style>

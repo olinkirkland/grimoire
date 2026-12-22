@@ -155,6 +155,47 @@ function onCustom(text: string) {
     text-align: center;
 }
 
+// Haunted City: separate cards instead of one ruled box
+[data-theme='haunted-city'] {
+    .choice__options--short,
+    .choice__options--long {
+        gap: 0.8rem;
+        border: none;
+        background: none;
+        overflow: visible;
+
+        .choice__cell {
+            margin: 0;
+            border: none;
+        }
+
+        .choice__option {
+            border: 1px solid var(--option-edge);
+            border-radius: var(--radius);
+            background-color: var(--option-fill);
+
+            &:hover:not(.dimmed, .selected) {
+                background-color: var(--option-fill-hover);
+            }
+
+            &.selected {
+                border-color: var(--primary);
+                background-color: var(--primary-light);
+
+                // The note's usual 70% is too faint on this fill
+                :deep(em) {
+                    opacity: 1;
+                }
+            }
+
+            &:focus-visible {
+                outline-color: var(--primary-dark);
+                outline-offset: 2px;
+            }
+        }
+    }
+}
+
 .choice__text {
     font-size: 1.4rem;
 }

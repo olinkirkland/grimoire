@@ -16,7 +16,7 @@
 import { anonymousUrl } from '@/utils/images';
 import { computed, ref, watch } from 'vue';
 
-// A 3:4 image that fills its box, cropped from the top: the image at `src`, or Anonymous when there is none or it
+// A 3:4 image (or the theme's `--image-*` shape) that fills its box, cropped from the top: the image at `src`, or Anonymous when there is none or it
 // fails to load (and a neutral person icon if even Anonymous fails). Presentational only; the parent sets its width.
 const props = defineProps<{ src: string | null; alt: string }>();
 const anonymous = anonymousUrl();
@@ -44,10 +44,10 @@ function onError() {
     align-items: center;
     justify-content: center;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: var(--image-ratio);
     overflow: hidden;
     background-color: var(--surface);
-    border-radius: var(--radius);
+    border-radius: var(--image-radius);
 
     img {
         width: 100%;

@@ -64,6 +64,7 @@
 <script setup lang="ts">
 import { textValue } from '@/utils/block-fields';
 import * as listboxUtil from '@/utils/select-listbox';
+import { themeAround } from '@/utils/theme';
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import FieldShell from './FieldShell.vue';
@@ -132,7 +133,7 @@ function optionId(index: number): string {
 
 function show(highlight?: number) {
     if (props.disabled) return;
-    theme.value = trigger.value?.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined;
+    theme.value = themeAround(trigger.value);
     active.value = highlight ?? entries.value.findIndex((entry) => entry.value === current.value);
     open.value = true;
 }

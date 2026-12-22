@@ -43,7 +43,7 @@ function onChange(event: Event) {
         margin: 0.2rem;
         background-color: var(--background);
         border: 2px solid var(--surface-dark);
-        border-radius: var(--radius);
+        border-radius: min(var(--radius), 5px); // A rounder one would pass for a radio button
         cursor: pointer;
 
         // The tick keeps its natural size (1rem box), centered with about 0.5rem of space around it.

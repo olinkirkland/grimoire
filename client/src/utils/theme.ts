@@ -7,7 +7,7 @@
  * show the page's theme.
  */
 
-export const THEME_IDS = ['grimwild-light', 'grimwild-dark', 'high-fantasy', 'woodland'] as const;
+export const THEME_IDS = ['grimwild-light', 'haunted-city', 'high-fantasy', 'woodland'] as const;
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
@@ -26,6 +26,20 @@ export function resolveTheme(worldTheme: unknown): ThemeId {
 /** Puts `theme` on an element (by default <html>, where the app always shows Grimwild Light). */
 export function applyTheme(theme: ThemeId, root: HTMLElement = document.documentElement) {
     root.dataset.theme = theme;
+}
+
+/** The theme shown around an element (its own or its nearest themed parent's), for a part of it teleported to <body>. */
+export function themeAround(element: Element | null): string | undefined {
+    return element?.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined;
+}
+
+/** Dark themes, on whose pages Grimwild Light's dark tooltip would hardly show. */
+const OWN_TOOLTIP_THEMES: readonly string[] = ['haunted-city'] satisfies ThemeId[];
+
+/** The theme of a tooltip on `anchor`: the page's when it needs its own tooltips, else none (Grimwild Light). */
+export function tooltipTheme(anchor: Element | null): string | undefined {
+    const theme = themeAround(anchor);
+    return theme && OWN_TOOLTIP_THEMES.includes(theme) ? theme : undefined;
 }
 
 /** A world document's theme: the one it names, else Grimwild Light. */
