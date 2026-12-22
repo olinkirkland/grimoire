@@ -68,6 +68,29 @@ describe('loading a world leniently', () => {
         expect(world.steps.map((step) => step.id)).toEqual(testWorld.steps.map((step) => step.id));
     });
 
+    it('drops only the missing source of a block that has several', () => {
+        const theorem = (world: any) =>
+            world.talents.find((talent: { id: string }) => talent.id === 'mastered-theorem').blocks[0];
+        const doc = broken((world) => theorem(world).source.splice(1, 0, 'lists.gone'));
+        expect(parseWorld(doc).ok).toBe(false);
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        expect(theorem(world)).toEqual(theorem(testWorld));
+    });
+
+    it('keeps the rest of the world when a removed list is still used', () => {
+        const doc = broken((world) => delete world.lists['magic-schools']);
+        expect(parseWorld(doc).ok).toBe(false);
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        expect(world.steps.map((step) => step.id)).toEqual(testWorld.steps.map((step) => step.id));
+        expect(world.talents).toHaveLength(testWorld.talents.length);
+        expect(world.paths).toHaveLength(testWorld.paths.length);
+        const blocks = (doc: any) => doc.talents.flatMap((talent: any) => talent.blocks ?? []).length;
+        // The choice reading the list goes; the suggestion naming it loses only the suggestion.
+        expect(blocks(world)).toBe(blocks(testWorld) - 1);
+    });
+
     it('drops a path talent that points at nothing, and a duplicate step', () => {
         const doc = broken((world) => {
             world.paths[0].talents.push('nowhere');

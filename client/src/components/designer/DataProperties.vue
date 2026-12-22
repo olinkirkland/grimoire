@@ -14,15 +14,23 @@
                     @update="rename($event ?? '')"
                     @blur="designer.settleDataName(kind, at)"
                 />
+                <TextInput
+                    :label="t('Designer.Data.id-label')"
+                    name="id"
+                    :value="idText"
+                    :hint="t('Designer.Data.id-hint')"
+                    :error="idError"
+                    data-item-id
+                    @update="idText = $event ?? ''"
+                    @blur="commitId"
+                />
             </form>
-            <p class="data-properties__note" data-item-id>{{ t('Designer.Data.id', { id }) }}</p>
             <ItemActions
-                v-if="kind !== 'list'"
                 :name="kind"
                 :movable="false"
                 labeled
-                :remove-label="t(kind === 'path' ? 'Designer.Path.remove' : 'Designer.Talent.remove')"
-                :remove-title="t(kind === 'path' ? 'Designer.Path.remove-title' : 'Designer.Talent.remove-title')"
+                :remove-label="t(`${SECTIONS[kind]}.remove`)"
+                :remove-title="t(`${SECTIONS[kind]}.remove-title`)"
                 :remove-body="removeBody"
                 @remove="remove"
             />
@@ -34,15 +42,19 @@
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
-import { rawLists, type DataKind } from '@/utils/designer-data';
-import { computed } from 'vue';
+import { dataIdProblem } from '@/utils/data-id';
+import { countListReferences, dataIds } from '@/utils/data-refs';
+import { rawListName, rawLists, type DataKind } from '@/utils/designer-data';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CloseButton from './DrawerCloseButton.vue';
 import ItemActions from './ItemActions.vue';
 
 // The drawer's Properties for the selected Data item, laid out like Step Properties: its kind, its name (written
 // as it is typed; made unique within its kind on blur, so a second "Countermagic" becomes "Countermagic (2)"), its
-// id, and Remove (paths and talents, after a confirm). The rest of its form is on the canvas (`DataCanvas`).
+// id (checked as it is typed; on blur a valid new id is given to the item and to every reference in the world, any
+// other text goes back to the old id), and Remove (after a confirm; a list's says how many places still use it).
+// The rest of its form is on the canvas (`DataCanvas`).
 const props = defineProps<{ kind: DataKind; at: number | string }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -61,12 +73,35 @@ const raw = computed(() => {
 const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
 const fields = computed(() => itemRecord(raw.value));
 const name = computed(() => (props.kind === 'list' ? fields.value.label : fields.value.name));
-const id = computed(() => (props.kind === 'list' ? String(props.at) : fields.value.id));
-const removeBody = computed(() =>
-    props.kind === 'path'
+const id = computed(() => {
+    const stored = props.kind === 'list' ? String(props.at) : fields.value.id;
+    return typeof stored === 'string' ? stored : '';
+});
+const removeBody = computed(() => {
+    if (props.kind === 'list') {
+        const name = rawListName(String(props.at), raw.value);
+        const uses = designer.draft ? countListReferences(designer.draft, String(props.at)) : 0;
+        return t('Designer.ListData.remove-body', { name, n: uses }, uses);
+    }
+    return props.kind === 'path'
         ? t('Designer.Path.remove-body', { name: rawItemName(raw.value) || t('Designer.Catalog.untitled-path') })
-        : t('Designer.Talent.remove-body', { name: rawItemName(raw.value) || t('Designer.Catalog.untitled-talent') })
-);
+        : t('Designer.Talent.remove-body', { name: rawItemName(raw.value) || t('Designer.Catalog.untitled-talent') });
+});
+
+/** The id as typed; it follows the stored id whenever that changes (another item, a commit, an undo). */
+const idText = ref(id.value);
+watch([id, () => props.at], ([stored]) => (idText.value = stored));
+const idError = computed(() => {
+    if (idText.value === id.value || !designer.draft) return undefined;
+    const problem = dataIdProblem(idText.value, dataIds(designer.draft, props.kind, props.at));
+    return problem ? t(`Designer.Data.id-problem.${problem}`) : undefined;
+});
+
+/** Gives the item the typed id when it can be used; otherwise the field shows the old id again. */
+function commitId() {
+    if (idText.value !== id.value && !designer.renameDataId(props.kind, props.at, idText.value))
+        idText.value = id.value;
+}
 
 function rename(value: string) {
     if (props.kind === 'list') designer.renameList(String(props.at), value);
@@ -77,6 +112,7 @@ function rename(value: string) {
 function remove() {
     if (props.kind === 'path') designer.removePath(Number(props.at));
     else if (props.kind === 'talent') designer.removeTalent(Number(props.at));
+    else designer.removeList(String(props.at));
 }
 </script>
 

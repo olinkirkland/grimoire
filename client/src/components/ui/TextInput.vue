@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint">
+    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint" :error="error">
         <textarea
             v-if="multiline"
             :id="id"
@@ -19,6 +19,7 @@
             :value="textValue(value)"
             :placeholder="placeholder"
             :data-field="name"
+            :aria-invalid="error ? 'true' : undefined"
             v-bind="NO_AUTOFILL"
             @input="onInput"
             @blur="emit('blur')"
@@ -42,6 +43,8 @@ const props = defineProps<{
     multiline?: boolean;
     hint?: string;
     placeholder?: string;
+    /** Shown under the field (and marks it invalid) while what is typed can't be used. */
+    error?: string;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined]; blur: [] }>();
 const id = useId();

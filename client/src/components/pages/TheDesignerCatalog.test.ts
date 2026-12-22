@@ -236,7 +236,7 @@ describe('TheDesignerPage: Data', () => {
         // The id is a uuid, shown in the drawer, and renaming leaves it alone.
         const rogueId = (useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id;
         expect(rogueId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
-        expect(find('[data-data-properties] [data-item-id]')?.textContent).toContain(rogueId);
+        expect((find('[data-data-properties] [data-field="id"]') as HTMLInputElement).value).toBe(rogueId);
         await rename('Rogues');
         expect((useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id).toBe(rogueId);
         await rename('Rogue');
