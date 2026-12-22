@@ -13,7 +13,7 @@
             :value="fields.placeholder"
             @update="set('placeholder', $event)"
         />
-        <SuggestionFields :value="fields.suggestion" @update="set('suggestion', $event)" />
+        <TextSuggestionFields :value="fields.suggestion" @update="set('suggestion', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
-import SuggestionFields from './SuggestionFields.vue';
+import TextSuggestionFields from './TextSuggestionFields.vue';
 import { useBlockForm } from './use-block-form';
 
 // The designer form of a `text-field` block: one labeled input.

@@ -90,7 +90,7 @@ function bindRenamer(from: string, to: string, talentIds: readonly string[]): (b
 const VARIABLE = /\{\{(\s*)([a-z0-9.-]+)(\s*)\}\}/g;
 const SLOT = /\{([^{}]+)\}/g;
 
-/** Renames list `from` to `to` in sources, suggestion lists and template braces. */
+/** Renames list `from` to `to` in sources, suggestion lists (and Markov `ticked`) and template braces. */
 function renameListRefs(document: Node, from: string, to: string) {
     const source = (ref: unknown) => (ref === LIST_PREFIX + from ? LIST_PREFIX + to : ref);
     eachBlock(document, (block) => {
@@ -99,6 +99,8 @@ function renameListRefs(document: Node, from: string, to: string) {
         for (const suggestion of suggestionSources(block)) {
             if (Array.isArray(suggestion.lists))
                 suggestion.lists = suggestion.lists.map((id) => (id === from ? to : id));
+            if (Array.isArray(suggestion.ticked))
+                suggestion.ticked = suggestion.ticked.map((id) => (id === from ? to : id));
             if (Array.isArray(suggestion.templates))
                 suggestion.templates = suggestion.templates.map((template) =>
                     typeof template === 'string'

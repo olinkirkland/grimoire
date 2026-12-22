@@ -80,16 +80,16 @@ describe('SuggestionFrame', () => {
     it('hides the modal button with one list and no templates', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
-        block.suggestion = { enabled: true, lists: ['traits'] };
+        block.suggestion = { type: 'list', lists: ['traits'] };
         mount(TextFieldView, block, pinia);
         expect(root.querySelector('[data-action="randomize"]')).not.toBeNull();
         expect(root.querySelector('[data-action="suggestion-modal"]')).toBeNull();
     });
 
-    it('shows nothing when the suggestion is off', () => {
+    it('shows nothing without a suggestion', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
-        block.suggestion = { enabled: false, lists: ['traits'] };
+        delete block.suggestion;
         mount(TextFieldView, block, pinia);
         expect(root.querySelector('[data-suggestion]')).toBeNull();
     });

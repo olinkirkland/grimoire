@@ -77,18 +77,40 @@ describe('rolling', () => {
 
 describe('suggestionSchema', () => {
     it('accepts a suggestion whose templates name its lists', () => {
-        const result = suggestionSchema.safeParse({ enabled: true, lists: ['style'], templates: ['{style}'] });
+        const result = suggestionSchema.safeParse({ type: 'list', lists: ['style'], templates: ['{style}'] });
         expect(result.success).toBe(true);
     });
 
-    it('rejects an enabled suggestion with no lists', () => {
-        const result = suggestionSchema.safeParse({ enabled: true, lists: [] });
+    it('rejects a list suggestion with no lists', () => {
+        const result = suggestionSchema.safeParse({ type: 'list', lists: [] });
         expect(result.error?.issues[0].message).toBe('A suggestion needs at least one list');
     });
 
     it('rejects templates naming lists that are not assigned', () => {
-        const result = suggestionSchema.safeParse({ enabled: false, lists: ['style'], templates: ['{origin}'] });
+        const result = suggestionSchema.safeParse({ type: 'list', lists: ['style'], templates: ['{origin}'] });
         expect(result.error?.issues[0]).toMatchObject({ path: ['templates', 0] });
         expect(result.error?.issues[0].message).toContain('"{origin}"');
+    });
+
+    it('rejects an unknown type and the old on/off shape', () => {
+        expect(suggestionSchema.safeParse({ type: 'other', lists: ['style'] }).success).toBe(false);
+        expect(suggestionSchema.safeParse({ enabled: true, lists: ['style'] }).success).toBe(false);
+    });
+
+    it('accepts a Markov suggestion with ticked lists among its lists', () => {
+        const markov = { type: 'markov', badge: 'Names', text: '_Roll_', lists: ['a', 'b'], ticked: ['b'] };
+        expect(suggestionSchema.safeParse(markov).success).toBe(true);
+        expect(suggestionSchema.safeParse({ type: 'markov', lists: ['a'] }).success).toBe(true);
+    });
+
+    it('rejects a Markov suggestion with no lists, a stray ticked list or templates', () => {
+        const empty = suggestionSchema.safeParse({ type: 'markov', lists: [] });
+        expect(empty.error?.issues[0]).toMatchObject({
+            path: ['lists'],
+            message: 'A suggestion needs at least one list'
+        });
+        const stray = suggestionSchema.safeParse({ type: 'markov', lists: ['a'], ticked: ['b'] });
+        expect(stray.error?.issues[0]).toMatchObject({ path: ['ticked', 0] });
+        expect(suggestionSchema.safeParse({ type: 'markov', lists: ['a'], templates: ['{a}'] }).success).toBe(false);
     });
 });

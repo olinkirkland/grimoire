@@ -60,7 +60,7 @@ describe('designer canvas blocks', () => {
                 label: 'One',
                 blocks: [
                     { type: 'choice', source: ['paths', 'lists.gone'], bind: 'pick' },
-                    { type: 'text-field', label: 'Name', bind: 'name', suggestion: { enabled: true, lists: ['gone'] } },
+                    { type: 'text-field', label: 'Name', bind: 'name', suggestion: { type: 'list', lists: ['gone'] } },
                     { type: 'text', body: 'Last' }
                 ]
             }
