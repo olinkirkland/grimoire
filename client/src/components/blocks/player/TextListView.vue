@@ -26,6 +26,7 @@
                 <span>{{ t('Create.TextList.add') }}</span>
             </Button>
         </div>
+        <SuggestionFrame v-if="block.suggestion?.enabled" :suggestion="block.suggestion" @fill="onSuggestion" />
     </Card>
 </template>
 
@@ -34,8 +35,10 @@ import { textListLimit, type TextListBlock } from '@/blocks/text-list';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
+import { fillSlots } from '@/utils/suggestion';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import SuggestionFrame from './SuggestionFrame.vue';
 import { useCharacterFields, useStringListField } from './use-field';
 
 // One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile.
@@ -64,6 +67,12 @@ function onInput(index: number, text: string) {
     const list = [...slots.value];
     list[index] = text;
     store(list, slotCount.value);
+}
+
+/** A suggestion fills the first empty slot, else a new one (or the last one once the list is full). */
+function onSuggestion(text: string) {
+    const list = fillSlots(slots.value, limit.value, text);
+    store(list, list.length);
 }
 
 function onAdd() {

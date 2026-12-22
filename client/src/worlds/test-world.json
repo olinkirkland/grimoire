@@ -1287,7 +1287,16 @@
                     "type": "text-field",
                     "label": "Heritage",
                     "placeholder": "e.g., Elves of Boomtown, Cityfolk of the Serene Kingdom, Vagrants of the Burning Barrens",
-                    "bind": "heritage.name"
+                    "bind": "heritage.name",
+                    "suggestion": {
+                        "enabled": true,
+                        "text": "Stuck? Roll a folk and the land they hail from.",
+                        "lists": ["heritage-folk", "heritage-mood", "heritage-land"],
+                        "templates": [
+                            "{heritage-folk} of the {heritage-mood} {heritage-land}",
+                            "{heritage-folk} of the {heritage-land}"
+                        ]
+                    }
                 },
                 {
                     "type": "text",
@@ -1390,7 +1399,12 @@
                         "e.g., Deep laugh, calloused hands",
                         "e.g., Quick wit, messy curls"
                     ],
-                    "bind": "personality.features"
+                    "bind": "personality.features",
+                    "suggestion": {
+                        "enabled": true,
+                        "text": "Roll a look from age, body, clothing, eyes, hair or voice.",
+                        "lists": ["look-age", "look-body", "look-clothing", "look-eyes", "look-hair", "look-voice"]
+                    }
                 }
             ]
         },

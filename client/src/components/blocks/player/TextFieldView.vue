@@ -3,6 +3,7 @@
         <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
             <span>{{ block.label }}</span>
         </InputGroup>
+        <SuggestionFrame v-if="block.suggestion?.enabled" :suggestion="block.suggestion" @fill="onInput" />
     </Card>
 </template>
 
@@ -10,6 +11,7 @@
 import type { TextFieldBlock } from '@/blocks/text-field';
 import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
+import SuggestionFrame from './SuggestionFrame.vue';
 import { useCharacterFields, useStringField } from './use-field';
 
 const props = defineProps<{ block: TextFieldBlock }>();

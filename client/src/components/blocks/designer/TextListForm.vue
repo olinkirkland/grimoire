@@ -29,6 +29,7 @@
             :value="fields.placeholders"
             @update="set('placeholders', $event.length ? $event : undefined)"
         />
+        <SuggestionFields :value="fields.suggestion" @update="set('suggestion', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -45,6 +46,7 @@ import NumberInput from '@/components/ui/NumberInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
+import SuggestionFields from './SuggestionFields.vue';
 import { useBlockForm } from './use-block-form';
 
 // The designer form of a `text-list` block: `count` inputs, optionally growable up to `max`.

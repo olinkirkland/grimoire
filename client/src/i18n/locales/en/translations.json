@@ -124,7 +124,21 @@
                 "breaks": "Can't be taken with {name}"
             }
         },
-        "world-problems": "This world has 1 problem, so part of it is left out. Open the inspector (~) for details. | This world has {count} problems, so parts of it are left out. Open the inspector (~) for details."
+        "world-problems": "This world has 1 problem, so part of it is left out. Open the inspector (~) for details. | This world has {count} problems, so parts of it are left out. Open the inspector (~) for details.",
+        "Suggestion": {
+            "badge": "Suggestion",
+            "randomize": "Randomize",
+            "more": "More options",
+            "title": "Suggestion",
+            "template": "Template",
+            "reroll": "Re-roll {list}",
+            "lock": "Lock {list}",
+            "unlock": "Unlock {list}",
+            "preview": "Result",
+            "words": "Words in {list}",
+            "use": "Use",
+            "cancel": "Cancel"
+        }
     },
     "Notice": {
         "invalid-save": "A saved character couldn't be read, so it was removed.",
@@ -522,6 +536,18 @@
             "name": "Name",
             "create": "Create",
             "step-title": "New step"
+        },
+        "Suggestion": {
+            "title": "Suggestion",
+            "enabled": "Offer a suggestion",
+            "text": "Prompt",
+            "lists": "Lists",
+            "lists-placeholder": "Type a list id",
+            "remove-list": "Remove list",
+            "templates": "Templates",
+            "templates-hint": "List ids in braces: “{'{'}heritage-folk{'}'} of the {'{'}heritage-land{'}'}”. Without templates, one word from a random list.",
+            "template": "Template {n}",
+            "add-template": "Add template"
         }
     },
     "Themes": {
