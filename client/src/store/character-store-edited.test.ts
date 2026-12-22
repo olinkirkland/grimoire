@@ -1,4 +1,5 @@
 import type { Character } from '@/schema';
+import { testStorage } from '@/utils/test-storage';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { CHARACTERS_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
@@ -7,7 +8,7 @@ import { nextTick } from 'vue';
 import { useCharacterStore } from './character-store';
 
 function savedList(): Record<string, unknown>[] {
-    return JSON.parse(localStorage.getItem(CHARACTERS_KEY) ?? 'null') as Record<string, unknown>[];
+    return JSON.parse(testStorage.getItem(CHARACTERS_KEY) ?? 'null') as Record<string, unknown>[];
 }
 
 function sample(id: string, name: string) {
@@ -43,7 +44,7 @@ describe('character store: editedAt', () => {
     });
 
     it('reads characters saved without editedAt and does not stamp them when untouched', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa')]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa')]));
         const store = useCharacterStore();
         expect(store.characters[0]?.editedAt).toBeUndefined();
         await nextTick();

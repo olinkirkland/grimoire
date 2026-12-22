@@ -1,12 +1,18 @@
 <template>
     <div class="app-layout relative overflow-hidden flex flex-col">
         <div class="pattern absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-        <router-view v-slot="{ Component }">
-            <Transition name="page-transition" mode="out-in">
-                <component :is="Component" />
-            </Transition>
-        </router-view>
-        <JsonInspector />
+        <!-- Saved data is read from IndexedDB first, so no page shows an empty library before it arrives. -->
+        <template v-if="loaded">
+            <router-view v-slot="{ Component }">
+                <Transition name="page-transition" mode="out-in">
+                    <component :is="Component" />
+                </Transition>
+            </router-view>
+            <JsonInspector />
+        </template>
+        <p v-else class="app-loading grow flex items-center justify-center" role="status">
+            <span v-if="slow">{{ t('App.loading') }}</span>
+        </p>
         <Tooltip :id="TOOLTIP_ID" :text="tooltipState.text" :anchor="tooltipState.anchor" />
     </div>
 </template>
@@ -15,7 +21,19 @@
 import JsonInspector from '@/components/JsonInspector.vue';
 import Tooltip from '@/components/ui/Tooltip.vue';
 import { TOOLTIP_ID, tooltipState } from '@/controllers/tooltip';
+import { isStorageLoaded, loadStorage } from '@/utils/storage-util';
 import { applyTheme, DEFAULT_THEME } from '@/utils/theme';
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
+// Stores read saved data from memory, so they are made only once it is loaded (pages and the inspector wait).
+const loaded = ref(isStorageLoaded());
+void loadStorage().then(() => (loaded.value = true));
+// Most loads take a few milliseconds: the text only appears if one takes long enough to notice.
+const slow = ref(false);
+setTimeout(() => (slow.value = true), 300);
 
 // The app shows Grimwild Light; a world's theme is set only on that world's own pages (utils/theme.ts).
 applyTheme(DEFAULT_THEME);
@@ -35,6 +53,13 @@ applyTheme(DEFAULT_THEME);
     min-height: -webkit-fill-available; // Fallback for iOS Safari
     background-color: var(--surface);
     isolation: isolate; // Own stacking context, so the pattern can sit under the pages (z-index -1) yet over this fill
+}
+
+// Shown for the moment saved data takes to load
+.app-loading {
+    color: var(--text);
+    font-family: var(--body);
+    opacity: 0.7;
 }
 
 // The worn-paper floral pattern behind every page

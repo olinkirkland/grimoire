@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { parseWorld, type Character } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
@@ -73,7 +74,7 @@ describe('Manage worlds', () => {
     });
 
     it('lists the worlds with no current marker; the default has no Edit or Delete, the others do', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { unmount } = await mountHome();
         await openManage();
         expect(rowNames()).toEqual(['Grimwild', 'Other World']);
@@ -118,7 +119,7 @@ describe('Manage worlds', () => {
     });
 
     it('Edit opens the designer for that world', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { root, unmount } = await mountHome();
         await openManage();
         const push = vi.spyOn(router, 'push');
@@ -144,7 +145,7 @@ describe('Deleting a world', () => {
     const confirmModal = () => find('[data-delete-world]');
 
     it('confirms, then removes the world; cancel keeps it', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { worlds, unmount } = await mountHome();
         await openManage();
         await click('[data-world-row="other-world"] [data-action="delete-world"]');
@@ -160,9 +161,9 @@ describe('Deleting a world', () => {
     });
 
     it('says how many characters use the world, and keeps them', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const mine = (id: string) => ({ ...sampleCharacter(), id, worldId: 'other-world' });
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([mine('a'), mine('b')]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([mine('a'), mine('b')]));
         const { characters, unmount } = await mountHome();
         await openManage();
         await click('[data-world-row="other-world"] [data-action="delete-world"]');
@@ -181,8 +182,8 @@ describe('opening a character', () => {
     });
 
     it('opens a character of another library world straight in the editor, in its own world', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'other-world' }]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'other-world' }]));
         const { root, characters, unmount } = await mountHome();
         openCard(root, 'Ilsa');
         await nextTick();
@@ -198,7 +199,7 @@ describe('opening a character', () => {
         const parsed = parseWorld({ ...testWorld, id: 'gone-world' });
         if (!parsed.ok) throw new Error('bad world');
         const orphan = withSnapshot({ ...sampleCharacter(), worldId: 'gone-world' } as Character, parsed.value);
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([orphan]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([orphan]));
         const { root, characters, unmount } = await mountHome();
         expect(characters.characters).toHaveLength(1);
         openCard(root, 'Ilsa');

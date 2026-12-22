@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
@@ -65,7 +66,7 @@ const railLabels = () => findAll('[data-rail-step] .rail-item__label').map((labe
 describe('TheDesignerPage', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE, HALF]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE, HALF]));
     });
     afterEach(() => unmount());
 

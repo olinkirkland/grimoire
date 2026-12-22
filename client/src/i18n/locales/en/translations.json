@@ -3,6 +3,9 @@
         "name": "Grimoire",
         "tagline": "A Character Keeper for Grimwild"
     },
+    "App": {
+        "loading": "Loading your characters…"
+    },
     "Sortable": {
         "reorder": "Reorder {item}",
         "hint-vertical": "Drag, or press Alt+↑/↓, to reorder",
@@ -54,7 +57,15 @@
         "copied": "Copied {path}",
         "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This system has 1 error | This system has {count} errors",
-        "no-world": "No system is loaded."
+        "no-world": "No system is loaded.",
+        "Reset": {
+            "button": "Reset IndexedDB",
+            "title": "Reset IndexedDB?",
+            "confirm": "This deletes every saved character and system in this browser, then reloads the page. It can't be undone.",
+            "cancel": "Cancel",
+            "reset": "Delete and reload",
+            "failed": "Couldn't delete the database."
+        }
     },
     "Settings": {
         "open": "Settings",

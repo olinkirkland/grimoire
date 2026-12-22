@@ -1,11 +1,13 @@
-import { WORLDS_KEY } from '@/utils/storage-util';
+import { memoryBackend } from '@/utils/idb';
+import { flushStorage, setStorageBackend, WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/utils/test-storage';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
 function stored(): { id: string; name?: string }[] {
-    return JSON.parse(localStorage.getItem(WORLDS_KEY) ?? 'null') as { id: string; name?: string }[];
+    return JSON.parse(testStorage.getItem(WORLDS_KEY) ?? 'null') as { id: string; name?: string }[];
 }
 
 /** A fresh store reading what the last one saved, as after a reload. */
@@ -29,7 +31,7 @@ describe('world library store', () => {
         expect(store.saveWorld(DEFAULT_WORLD_ID, { ...testWorld, name: 'Changed' })).toBe(false);
         expect(store.remove(DEFAULT_WORLD_ID)).toBe(false);
         expect(store.worldById(DEFAULT_WORLD_ID)?.name).toBe('Grimwild');
-        expect(localStorage.getItem(WORLDS_KEY)).toBeNull();
+        expect(testStorage.getItem(WORLDS_KEY)).toBeNull();
     });
 
     it('makes a new, empty world with an empty flow', () => {
@@ -115,7 +117,7 @@ describe('world library store', () => {
     });
 
     it('drops unreadable stored worlds and says so', () => {
-        localStorage.setItem(
+        testStorage.setItem(
             WORLDS_KEY,
             JSON.stringify([{ id: 'ok-world', name: 'Fine' }, 'junk', { name: 'No id' }, { id: DEFAULT_WORLD_ID }])
         );
@@ -124,7 +126,7 @@ describe('world library store', () => {
         expect(store.notice).toBe('invalid-library');
         expect(stored()).toEqual([{ id: 'ok-world', name: 'Fine' }]);
 
-        localStorage.setItem(WORLDS_KEY, '{ not json');
+        testStorage.setItem(WORLDS_KEY, '{ not json');
         expect(reload().entries).toHaveLength(1);
     });
 
@@ -141,5 +143,19 @@ describe('world library store', () => {
         expect(store.entries.find((entry) => entry.id === 'half')?.problems).toBe(errors.length);
         expect((store.rawOf('half') as { id: string }).id).toBe('half');
         expect(store.rawOf('nope')).toBeNull();
+    });
+
+    it('tells the player when the library could not be saved', async () => {
+        const backend = memoryBackend();
+        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        setStorageBackend(backend, true);
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        const store = useWorldStore();
+        const id = store.create();
+        expect(store.saveWorld(id, { ...testWorld, id, name: 'Changed' })).toBe(true);
+        expect(store.notice).toBeNull();
+        await flushStorage();
+        expect(store.notice).toBe('library-save-failed');
+        vi.restoreAllMocks();
     });
 });

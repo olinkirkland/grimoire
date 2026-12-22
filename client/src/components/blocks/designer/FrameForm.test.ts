@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
 import { chooseOption, selectValues } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
@@ -58,7 +59,7 @@ function mountForm(block: unknown) {
 describe('FrameForm', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
     afterEach(() => unmount());
 

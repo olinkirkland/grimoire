@@ -1,4 +1,5 @@
 import { WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/utils/test-storage';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useDesignerStore } from './designer-store';
@@ -24,7 +25,7 @@ const labels = (store: ReturnType<typeof useDesignerStore>) =>
 describe('designer store', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
         setActivePinia(createPinia());
     });
 
@@ -54,7 +55,7 @@ describe('designer store', () => {
         expect(store.dirty).toBe(false);
         expect(worlds.worldById('broken')?.name).toBe('Renamed');
         // A half-finished world saves as it is, problems and all.
-        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0]).toMatchObject({ paths: 'none' });
+        expect(JSON.parse(testStorage.getItem(WORLDS_KEY) ?? '[]')[0]).toMatchObject({ paths: 'none' });
         expect(store.open('broken')).toBe('ok');
         expect(store.loaded?.world.name).toBe('Renamed');
     });
@@ -67,7 +68,7 @@ describe('designer store', () => {
         expect(store.draft?.theme).toBe('woodland');
         expect(store.dirty).toBe(true);
         expect(store.save()).toBe(true);
-        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0].theme).toBe('woodland');
+        expect(JSON.parse(testStorage.getItem(WORLDS_KEY) ?? '[]')[0].theme).toBe('woodland');
         expect(worlds.worldById('broken')?.theme).toBe('woodland');
     });
 

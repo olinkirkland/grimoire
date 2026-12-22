@@ -1,17 +1,20 @@
 import i18n from '@/i18n/locale';
 import { router } from '@/router';
-import { createPinia } from 'pinia';
-import { afterEach, describe, expect, it } from 'vitest';
+import { useDebugStore } from '@/store/debug-store';
+import { createPinia, type Pinia } from 'pinia';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, type App } from 'vue';
 import JsonInspector from './JsonInspector.vue';
 
 let app: App | undefined;
+let pinia: Pinia;
 
 async function mount() {
     const root = document.createElement('div');
     document.body.append(root);
     app = createApp(JsonInspector);
-    app.use(createPinia()).use(i18n).use(router);
+    pinia = createPinia();
+    app.use(pinia).use(i18n).use(router);
     app.mount(root);
     await nextTick();
     return root;
@@ -23,6 +26,7 @@ const tilde = { key: '~', code: 'Backquote' };
 const dialog = () => document.querySelector('[role="dialog"]');
 
 afterEach(() => {
+    vi.restoreAllMocks();
     app?.unmount();
     document.body.innerHTML = '';
 });
@@ -56,5 +60,51 @@ describe('JsonInspector', () => {
         press(tilde, input);
         await nextTick();
         expect(dialog()).toBeNull();
+    });
+
+    it('in debug mode, offers Reset IndexedDB, which asks first and then resets', async () => {
+        await mount();
+        const debug = useDebugStore(pinia);
+        const reset = vi.spyOn(debug, 'resetDatabase').mockResolvedValue();
+        press(tilde);
+        await nextTick();
+        const button = document.querySelector<HTMLButtonElement>('[data-action="reset-db"]');
+        expect(button?.textContent?.trim()).toBe('Reset IndexedDB');
+
+        button?.click();
+        await nextTick();
+        expect(document.querySelector('[data-modal="reset-db"]')).not.toBeNull();
+        document.querySelector<HTMLButtonElement>('[data-action="cancel-reset-db"]')?.click();
+        await nextTick();
+        expect(document.querySelector('[data-modal="reset-db"]')).toBeNull();
+        expect(reset).not.toHaveBeenCalled();
+
+        button?.click();
+        await nextTick();
+        document.querySelector<HTMLButtonElement>('[data-action="confirm-reset-db"]')?.click();
+        await nextTick();
+        expect(reset).toHaveBeenCalledOnce();
+    });
+
+    it('says so when the reset fails', async () => {
+        await mount();
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        vi.spyOn(useDebugStore(pinia), 'resetDatabase').mockRejectedValue(new Error('blocked'));
+        press(tilde);
+        await nextTick();
+        document.querySelector<HTMLButtonElement>('[data-action="reset-db"]')?.click();
+        await nextTick();
+        document.querySelector<HTMLButtonElement>('[data-action="confirm-reset-db"]')?.click();
+        await vi.waitFor(() =>
+            expect(document.querySelector('[role="status"]')?.textContent).toContain("Couldn't delete the database.")
+        );
+    });
+
+    it('has no reset button outside debug mode', async () => {
+        await mount();
+        useDebugStore(pinia).enabled = false;
+        press(tilde);
+        await nextTick();
+        expect(document.querySelector('[data-action="reset-db"]')).toBeNull();
     });
 });

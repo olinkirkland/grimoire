@@ -1,4 +1,5 @@
 import { WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/utils/test-storage';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useDesignerStore } from './designer-store';
@@ -29,7 +30,7 @@ const stored = (store: ReturnType<typeof useDesignerStore>) =>
 describe('designer block actions with frames', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
         setActivePinia(createPinia());
     });
 

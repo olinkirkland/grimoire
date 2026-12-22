@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
 import { WORLDS_KEY } from '@/utils/storage-util';
@@ -69,14 +70,14 @@ describe('TheDesignerPage: Data', () => {
     // The designer route is lazy-loaded, so the first mount pays for importing and transforming the whole page
     // (seconds under a loaded full run). Pay it once here, outside any test's own timeout.
     beforeAll(async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
         await mountAt('/designer/mine');
         unmount();
     }, 60_000);
 
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
     });
     afterEach(() => unmount());
 
