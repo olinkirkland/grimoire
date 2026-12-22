@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #149 -->
+<!-- Next available ID: #150 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -36,5 +36,6 @@ Design: `design/modular-worlds.md`.
 - [x] #144 **Data panel layout** (M): like Steps: Name and the id readout move into the right Properties drawer (as Step Properties); the rest (Text, Growth, Tags, etc.) becomes a form on the canvas in a centered column (~60rem max), and the canvas uses the drawer's surface color instead of a different background.
 - [ ] #145 **Tooltips** (M): new `ui/Tooltip` with the Popover look, opening on hover and keyboard focus after a short delay and closing on leave/blur (a `v-tooltip` directive or a wrapper). Replace every native `title=` outside `<img>` (aria-labels stay); a guard test fails on new non-image `title=`. Add the rule to AGENTS.md conventions.
 - [ ] #146 **Disabled states** (S): app-wide, never use `cursor: not-allowed`; disabled controls (Button, ListButton, cards, inputs, the world picker's broken worlds) get no hover state and the default cursor. Add the rule to AGENTS.md conventions.
+- [ ] #149 **List entry remove link** (S): in Input Text List entries (player view, also the Designer canvas), the trash button beside a removable entry is replaced by a small underlined "Remove" text link under the input, so the input keeps its full cell width in the 3-column grid. Suggestion buttons stay inside the input.
 - [x] #147 **Talent page note** (S): remove "Players who pick this talent get its page right after the talent step." from under the talent name in the canvas header; show it as a muted note in the drawer just above the Talent properties button.
 - [x] #148 **Per-entry suggestions on Input Text List** (M, after the #138 fixes): each entry gets its own Randomize + modal buttons; one frame (badge + prompt) stays above the list. A designer mode picks "Same for every entry" (current single suggestion) or "Different per entry" (one suggestion per fixed entry, edited as a list; each entry's prompt shows as its placeholder). If players can add entries (not fixed size), only "Same" is allowed: the form disables "Different" and the validator flags it. Format change, no migration.
