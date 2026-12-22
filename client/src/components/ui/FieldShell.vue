@@ -11,7 +11,10 @@
         </component>
         <slot></slot>
         <p v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</p>
-        <p v-if="hint" class="field__hint p-2">{{ hint }}</p>
+        <p v-if="hint" class="field__hint flex items-start gap-2 p-2">
+            <i class="field__hint-icon fas fa-info-circle" aria-hidden="true"></i>
+            <span>{{ hint }}</span>
+        </p>
     </div>
 </template>
 
@@ -60,8 +63,15 @@ const { t } = useI18n();
     font-size: 1rem;
     font-style: italic;
     line-height: 1.4;
-    color: var(--surface-dark);
+    color: var(--ink);
     background-color: rgba(0, 0, 0, 0.05);
     border-radius: var(--radius);
+}
+
+.field__hint-icon {
+    flex-shrink: 0;
+    // The icon's box is one line of the text tall, so it sits level with the first line.
+    line-height: 1.4;
+    font-style: normal;
 }
 </style>

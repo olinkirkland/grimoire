@@ -59,6 +59,10 @@ watch(
 
 <style scoped lang="scss">
 .tooltip {
+    white-space: pre-line;
+}
+
+.tooltip {
     z-index: 1000;
     max-width: min(32rem, calc(100vw - 1.6rem));
     background-color: var(--ink);

@@ -35,13 +35,10 @@ describe('lone rail buttons', () => {
         unmount();
     });
 
-    it('spans the rail for a lone labeled Delete, but not when it shares a row', () => {
+    it('spans the rail for a lone labeled Delete', () => {
         const props = { name: 'block', labeled: true, removeLabel: 'X', removeTitle: 'T', removeBody: 'B' };
-        const lone = mount(() => h(ItemActions, { ...props, movable: false }));
+        const lone = mount(() => h(ItemActions, props));
         expect(lone.root.querySelector('[data-action="remove-block"]')?.classList.contains('full-width')).toBe(true);
         lone.unmount();
-        const shared = mount(() => h(ItemActions, { ...props, movable: true }));
-        expect(shared.root.querySelector('[data-action="remove-block"]')?.classList.contains('full-width')).toBe(false);
-        shared.unmount();
     });
 });

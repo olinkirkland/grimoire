@@ -1,14 +1,17 @@
 <template>
-    <header class="designer-bar flex items-center gap-5 px-5 py-2.5" data-designer-bar>
-        <!-- Name and Properties take the space left over (the name shortens with an ellipsis); the mode toggle
-             and the actions keep their full width, so nothing overlaps from 1024px up. -->
-        <div class="flex items-center gap-3 grow min-w-0">
+    <header class="designer-bar px-5 py-2.5" data-designer-bar>
+        <!-- Three columns, `1fr auto 1fr`: the mode toggle sits in the middle of the whole header, whatever the sides hold. -->
+        <div class="designer-bar__side flex items-center gap-3 min-w-0">
+            <Button data-action="exit-designer" @click="emit('exit')">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>{{ t('Designer.exit') }}</span>
+            </Button>
             <strong class="designer-bar__name min-w-0" data-designer-name>{{ name }}</strong>
             <Button data-action="world-settings" @click="emit('settings')">
                 {{ t('Designer.Settings.title') }}
             </Button>
         </div>
-        <div class="shrink-0" role="group" :aria-label="t('Designer.mode')">
+        <div role="group" :aria-label="t('Designer.mode')">
             <ButtonBar>
                 <Button
                     v-for="item in modes"
@@ -23,11 +26,20 @@
                 </Button>
             </ButtonBar>
         </div>
-        <div class="flex items-center justify-end gap-3 shrink-0">
-            <Button data-action="show-problems" :disabled="!problems" @click="emit('problems')">
-                <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
-                <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
-            </Button>
+        <div class="designer-bar__side flex items-center justify-end gap-3 min-w-0">
+            <!-- The tooltip sits on the wrapper: a disabled button gets no pointer events (see the style). -->
+            <span class="designer-bar__problems" v-tooltip="problemsTooltip">
+                <Button
+                    :disabled="!problems"
+                    :aria-label="problemsTooltip"
+                    data-action="show-problems"
+                    @click="emit('problems')"
+                >
+                    <i v-if="problems" class="fas fa-exclamation-triangle"></i>
+                    <i v-else class="fas fa-check"></i>
+                    <span v-if="problems">{{ problems }}</span>
+                </Button>
+            </span>
             <Button
                 primary
                 :disabled="!designer.dirty"
@@ -37,10 +49,6 @@
                 @click="emit('save')"
             >
                 <span data-save-label>{{ designer.dirty ? `${t('Designer.save')}*` : t('Designer.save') }}</span>
-            </Button>
-            <Button data-action="exit-designer" @click="emit('exit')">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>{{ t('Designer.exit') }}</span>
             </Button>
         </div>
     </header>
@@ -54,8 +62,8 @@ import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: the world's name and Properties, the Edit/Test toggle, the problem count, Save
-// and Exit. Each button is the page's to carry out (they may need a dialog).
+// The designer's top bar: Exit, the world's name and Properties, the Edit/Test toggle (centered), the problem
+// count and Save. Each button is the page's to carry out (they may need a dialog).
 const emit = defineEmits<{ save: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -63,12 +71,36 @@ const modes: DesignerMode[] = ['edit', 'test'];
 
 const name = computed(() => designer.loaded?.world.name ?? '');
 const problems = computed(() => designer.loaded?.errors.length ?? 0);
+
+const SHOWN_PROBLEMS = 3;
+/** "No problems", or up to three problem messages (one per line) and "+N other problems". */
+const problemsTooltip = computed(() => {
+    const errors = designer.loaded?.errors ?? [];
+    if (!errors.length) return t('Designer.no-problems');
+    const lines = errors.slice(0, SHOWN_PROBLEMS).map((error) => error.message);
+    const more = errors.length - SHOWN_PROBLEMS;
+    if (more > 0) lines.push(t('Designer.more-problems', { count: more }, more));
+    return lines.join('\n');
+});
 </script>
 
 <style scoped lang="scss">
 .designer-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 2rem;
     background-color: var(--background);
     border-bottom: 1px solid var(--surface-border);
+}
+
+.designer-bar__problems {
+    display: inline-flex;
+
+    // A disabled button takes no pointer events, so the wrapper (which has the tooltip) sees the pointer.
+    :deep(button:disabled) {
+        pointer-events: none;
+    }
 }
 
 .designer-bar__name {

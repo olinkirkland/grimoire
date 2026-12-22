@@ -104,7 +104,7 @@ describe('TheDesignerPage', () => {
 
     it('opens a half-finished world, lists its problems and runs only its usable blocks in Test mode', async () => {
         await mountAt('/designer/half');
-        expect(find('[data-action="show-problems"]')?.textContent).toContain('1 problem');
+        expect(find('[data-action="show-problems"]')?.textContent?.trim()).toBe('1');
         await click('[data-action="show-problems"]');
         expect(findAll('[data-problem]')[0]?.textContent).toContain('steps[0].blocks[1]');
         await click('[data-problems] .modal__close');
@@ -119,6 +119,8 @@ describe('TheDesignerPage', () => {
         await mountAt('/designer/mine');
         const none = find('[data-action="show-problems"]') as HTMLButtonElement;
         expect(none.disabled).toBe(true);
+        expect(none.getAttribute('aria-label')).toBe('No problems');
+        expect(none.querySelector('.fa-check')).not.toBeNull();
         unmount();
         document.body.innerHTML = '';
 

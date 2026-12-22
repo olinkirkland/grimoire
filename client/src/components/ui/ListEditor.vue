@@ -1,33 +1,17 @@
 <template>
     <FieldShell :label="label" :optional="optional" :hint="hint">
-        <ol v-if="items.length" class="list-editor flex flex-col gap-2.5" :data-list="name">
-            <li v-for="(item, index) in items" :key="index" class="list-editor__row flex items-start gap-1.5 p-2">
+        <ol v-if="items.length" ref="rows" class="list-editor flex flex-col gap-2.5" :data-list="name">
+            <li
+                v-for="(item, index) in items"
+                :key="index"
+                class="list-editor__row drag-host flex items-start gap-1.5 p-2"
+                data-list-row
+            >
+                <DragHandle class="list-editor__handle px-2 py-2" :label="t('Designer.ListItem.drag')" />
                 <div class="grow flex flex-col gap-2 min-w-0">
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>
                 <div class="flex shrink-0">
-                    <Button
-                        icon
-                        type="button"
-                        :disabled="index === 0"
-                        v-tooltip="t('Designer.List.up')"
-                        :aria-label="t('Designer.List.up')"
-                        data-action="list-up"
-                        @click="move(index, -1)"
-                    >
-                        <i class="fas fa-arrow-up"></i>
-                    </Button>
-                    <Button
-                        icon
-                        type="button"
-                        :disabled="index === items.length - 1"
-                        v-tooltip="t('Designer.List.down')"
-                        :aria-label="t('Designer.List.down')"
-                        data-action="list-down"
-                        @click="move(index, 1)"
-                    >
-                        <i class="fas fa-arrow-down"></i>
-                    </Button>
                     <Button
                         icon
                         type="button"
@@ -42,7 +26,7 @@
             </li>
         </ol>
         <p v-else class="list-editor__empty">{{ t('Designer.List.empty') }}</p>
-        <div>
+        <div class="list-editor__add">
             <Button type="button" full-width data-action="list-add" @click="emit('update', [...items, create()])">
                 <i class="fas fa-plus"></i>
                 <span>{{ addLabel ?? t('Designer.List.add') }}</span>
@@ -55,10 +39,13 @@
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { useI18n } from 'vue-i18n';
+import { useSortableList } from '@/components/designer/use-sortable';
+import { ref } from 'vue';
+import DragHandle from './DragHandle.vue';
 import FieldShell from './FieldShell.vue';
 
 // A list field of a block form: one row per item (its inputs come from the slot, which gets the item, its index
-// and `set` to replace it), with move up, move down and remove, and an Add button that appends `create()`.
+// and `set` to replace it), with a grip to drag it to a new place, and remove, and an Add button that appends `create()`.
 // Every change emits the whole new list.
 const props = defineProps<{
     label: string;
@@ -79,14 +66,15 @@ function setItem(index: number, value: unknown) {
     );
 }
 
-function move(index: number, delta: number) {
+function move(from: number, to: number) {
     const items = [...props.items];
-    const target = index + delta;
-    if (target < 0 || target >= items.length) return;
-    const [item] = items.splice(index, 1);
-    items.splice(target, 0, item);
+    const [item] = items.splice(from, 1);
+    items.splice(to, 0, item);
     emit('update', items);
 }
+
+const rows = ref<HTMLElement | null>(null);
+useSortableList(rows, { rowAttribute: 'data-list-row', handle: '[data-drag-handle]', onReorder: move });
 
 function remove(index: number) {
     emit(
@@ -99,6 +87,15 @@ function remove(index: number) {
 <style scoped lang="scss">
 .list-editor {
     list-style: none;
+}
+
+.list-editor__add {
+    margin-top: 0.8rem;
+}
+
+.list-editor__handle {
+    color: var(--surface-dark);
+    touch-action: none;
 }
 
 .list-editor__row {
