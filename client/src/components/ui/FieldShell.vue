@@ -64,7 +64,7 @@ const { t } = useI18n();
     font-style: italic;
     line-height: 1.4;
     color: var(--ink);
-    background-color: rgba(0, 0, 0, 0.05);
+    background-color: var(--overlay);
     border-radius: var(--radius);
 
     // Text and icon sit at 80%; the panel's own tint stays as is.

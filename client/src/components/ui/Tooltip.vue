@@ -8,6 +8,7 @@
             class="tooltip fixed px-3 py-1.5"
             :class="[`tooltip--${side}`, { 'tooltip--multiline': multiline }]"
             :style="style"
+            :data-theme="theme"
             data-tooltip-panel
         >
             {{ text }}
@@ -18,9 +19,11 @@
 <script setup lang="ts">
 // A one-line hint in the Popover's Ink look (dark fill, notch toward the control). Presentational: `anchor` is the
 // control it points at and `text` what it says; the v-tooltip directive (directives/tooltip.ts) decides when.
-// It opens below the anchor, or above when there is no room, and stays inside the viewport.
+// It is teleported to the body, so it shows Grimwild Light unless the anchor's page has a theme that needs its own
+// tooltips (`tooltipTheme`). It opens below the anchor, or above when there is no room, and stays inside the viewport.
 import { ref, watch, nextTick, computed } from 'vue';
 import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/popover-placement';
+import { tooltipTheme } from '@/utils/theme';
 
 const props = defineProps<{ id: string; text: string; anchor: HTMLElement | null }>();
 
@@ -29,6 +32,7 @@ const side = ref<PopoverSide>('below');
 const position = ref({ left: 0, top: 0, notch: 0 });
 const placed = ref(false);
 const multiline = ref(false);
+const theme = computed(() => tooltipTheme(props.anchor));
 
 const style = computed(() => ({
     left: `${position.value.left}px`,

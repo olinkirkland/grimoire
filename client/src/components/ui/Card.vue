@@ -11,7 +11,8 @@
 </template>
 
 <script setup lang="ts">
-// A paper card: `background` fill on a `surface-border` edge. `shadow` lifts it off the page;
+// A paper card: `background` fill on a `card-edge` border (the `surface-border` color, or none in a theme
+// that uses `card-shadow` instead). `shadow` lifts it off the page;
 // `inset` is an area inside another card (pick lists, zebra rows) on the `overlay` tint.
 defineProps({
     inset: {
@@ -37,7 +38,8 @@ defineProps({
 .card {
     border-radius: var(--radius);
     background-color: var(--background);
-    border: 1px solid var(--surface-border);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--card-shadow);
 
     &.glass {
         background: unset;
@@ -51,6 +53,7 @@ defineProps({
     &--inset {
         padding: 1rem;
         background-color: var(--overlay);
+        box-shadow: none;
     }
 }
 

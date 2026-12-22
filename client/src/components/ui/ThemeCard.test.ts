@@ -44,10 +44,10 @@ describe('ThemeCard', () => {
     });
 
     it('emits its theme when clicked', async () => {
-        const card = mount({ theme: 'grimwild-dark', name: 'Grimwild Dark', selected: false });
+        const card = mount({ theme: 'haunted-city', name: 'Haunted City', selected: false });
         expect(card.classList.contains('theme-card--selected')).toBe(false);
         card.click();
         await nextTick();
-        expect(picked).toEqual(['grimwild-dark']);
+        expect(picked).toEqual(['haunted-city']);
     });
 });

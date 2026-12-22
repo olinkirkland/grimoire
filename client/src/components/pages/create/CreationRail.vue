@@ -69,8 +69,8 @@ watch(
 
 <style scoped lang="scss">
 .creation-rail {
-    background-color: var(--background);
-    box-shadow: var(--shadow-sm);
+    background-color: var(--bar-fill);
+    box-shadow: var(--bar-shadow);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
@@ -120,5 +120,50 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+// Haunted City: loose tabs instead of a ruled row, the current one an outlined pill instead of underlined
+[data-theme='haunted-city'] {
+    .creation-rail {
+        padding: 0.6rem 1rem;
+
+        > ol {
+            gap: 0.4rem;
+        }
+    }
+
+    .creation-rail__tab {
+        height: 3.4rem;
+        border: 1px solid transparent;
+        border-radius: 99px;
+
+        &::before {
+            content: none;
+        }
+
+        &:hover {
+            background-color: var(--background);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary-dark);
+            outline-offset: -3px;
+        }
+
+        &--current,
+        &--current:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+    }
+
+    .creation-rail__tab :deep(.talent-icon) {
+        color: inherit;
+    }
+
+    .creation-rail__missing {
+        color: var(--surface);
+        background-color: var(--surface-dark);
+    }
 }
 </style>

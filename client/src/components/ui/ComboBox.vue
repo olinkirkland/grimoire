@@ -220,7 +220,7 @@ useSortableList(chipList, {
     font-size: 1.4rem;
     white-space: nowrap;
     border-radius: 999px;
-    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    background-color: var(--chip-fill);
     cursor: grab;
 
     &:focus-visible {
@@ -235,7 +235,7 @@ useSortableList(chipList, {
         margin: 0;
         padding: 0.25rem 0.375rem 0.25rem 0.75rem;
         border: none;
-        background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+        background-color: var(--chip-fill);
 
         > * {
             visibility: visible;

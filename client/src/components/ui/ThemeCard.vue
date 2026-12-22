@@ -42,9 +42,14 @@ const DOTS = ['primary', 'primary-dark', 'secondary', 'secondary-dark', 'ink'];
     }
 }
 
+// Haunted City's own pale focus ring would vanish on the light panel the cards sit on
+.theme-card[data-theme='haunted-city']:focus-visible {
+    outline-color: #5c614b;
+}
+
 // The ring is Grimwild Light's olive in every theme, as in the design
-.theme-card--selected,
-.theme-card--selected:focus-visible {
+.theme-card.theme-card--selected,
+.theme-card.theme-card--selected:focus-visible {
     outline-color: #717854;
 }
 

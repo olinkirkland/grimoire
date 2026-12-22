@@ -191,11 +191,11 @@ onBeforeUnmount(() => {
     }
 
     :deep(section + section) {
-        border-top: 1px solid rgba(237, 234, 227, 0.15);
+        border-top: 1px solid var(--popover-rule);
     }
 
     :deep(section.facts) {
-        background: rgba(237, 234, 227, 0.06);
+        background: var(--popover-tint);
         border-radius: 0 0 var(--radius) var(--radius);
     }
 
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
 
     :deep(.muted),
     :deep(dt) {
-        color: var(--surface-dark);
+        color: var(--popover-muted);
     }
 }
 

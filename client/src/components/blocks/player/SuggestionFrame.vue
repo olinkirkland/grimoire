@@ -21,12 +21,13 @@ const { t } = useI18n();
 </script>
 
 <style scoped lang="scss">
-// The ReferenceCard's fill and border give way to a 10% tint behind the content, no border.
+// The ReferenceCard's fill, border and shadow give way to a 10% tint behind the content.
 .suggestion-frame {
     position: relative;
     padding: 1rem;
     border: none;
     background: none;
+    box-shadow: none;
 
     &::before {
         content: '';

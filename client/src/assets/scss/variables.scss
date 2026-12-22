@@ -54,10 +54,74 @@
     --shadow-md: rgba(0, 0, 0, 0.4) 0px 2px 12px;
     --shadow-lg: rgba(0, 0, 0, 0.4) 0px 10px 15px;
     --shadow-text: rgba(0, 0, 0, 0.4) 2px 2px 2px;
+    --shadow-logo: 2.5px 2.5px 0 rgba(101, 109, 81, 0.38); // Under the logo: olive
+    --shadow-title: 1.5px 1.5px 0 rgba(110, 88, 55, 0.22); // Under an h2: bronze
 }
 
 // Shape and space (see design/design-system/design-system.md)
 :root {
-    --radius: 5px; // Every corner
     --step-width: 96rem; // A step is a column of cards at most this wide
+}
+
+// Component tokens: the look every theme shares unless it sets its own (themes.scss, which comes later). They are
+// declared on every `data-theme` element, not only on :root, so each `var()` here reads that theme's own colors.
+:root,
+[data-theme] {
+    --radius: 5px; // Every corner
+    --muted-opacity: 0.5; // Muted text and placeholders
+    --page-glow: none; // A background layer on top of a world page's pattern
+
+    // Buttons (ui/Button.vue): a face lifted off a darker slab. The hover tokens repeat the resting look.
+    --button-radius: var(--radius);
+    --button-padding: 1.25rem;
+    --button-lift: -0.25rem;
+    --button-slab: block; // `none` for a flat button
+    --button-press-scale: none;
+    --button-fill: var(--background);
+    --button-edge: var(--surface-border);
+    --button-fill-hover: var(--button-fill);
+    --button-edge-hover: var(--button-edge);
+    --button-text-hover: var(--text);
+    --button-primary-fill: var(--primary);
+    --button-primary-edge: var(--primary-dark);
+    --button-primary-text: var(--background);
+    --button-primary-fill-hover: var(--button-primary-fill);
+    --button-primary-edge-hover: var(--button-primary-edge);
+    --button-danger-fill: var(--danger);
+    --button-danger-edge: var(--danger-dark);
+    --button-danger-text: var(--background);
+    --button-danger-fill-hover: var(--button-danger-fill);
+    --button-danger-edge-hover: var(--button-danger-edge);
+    --button-danger-text-hover: var(--button-danger-text);
+
+    // Cards and frames (ui/Card.vue), and the bars at the top and bottom of the creation page
+    --card-edge: var(--surface-border);
+    --card-shadow: none;
+    --bar-fill: var(--background);
+    --bar-edge: var(--surface-border);
+    --bar-shadow: var(--shadow-sm);
+
+    // Inputs and dropdown triggers
+    --input-fill: var(--background);
+    --input-edge: var(--surface-dark);
+    --input-edge-hover: var(--input-edge);
+    --input-font-style: normal;
+
+    // Things to pick: choice cards, chips, the rows of Pick and Reject, images
+    --option-fill: var(--background);
+    --option-fill-hover: var(--option-fill);
+    --option-edge: var(--surface-border);
+    --chip-fill: color-mix(in srgb, var(--primary) 12%, transparent);
+    --pick-fill-hover: var(--background);
+    --pick-plus: var(--text);
+    --pick-minus: var(--text);
+    --pick-minus-line: none;
+    --image-radius: var(--radius);
+    --image-ratio: 3 / 4;
+    --image-size: 6rem;
+
+    // Inside a popover, whose panel is `ink`
+    --popover-muted: var(--surface-dark);
+    --popover-rule: rgba(237, 234, 227, 0.15);
+    --popover-tint: rgba(237, 234, 227, 0.06);
 }

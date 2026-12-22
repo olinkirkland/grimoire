@@ -92,9 +92,13 @@ function onPressEnterKey() {
     border-radius: var(--radius);
     height: 3.2rem;
     min-height: 3.2rem;
-    background-color: var(--background);
-    border: 1px solid var(--surface-dark);
+    background-color: var(--input-fill);
+    border: 1px solid var(--input-edge);
     outline: none;
+
+    &:hover {
+        border-color: var(--input-edge-hover);
+    }
 
     &:focus-within {
         outline: 2px solid var(--primary-dark);
@@ -106,13 +110,16 @@ function onPressEnterKey() {
 
     > .prepend {
         background-color: var(--surface);
-        border-right: 1px solid var(--surface-dark);
+        border-right: 1px solid var(--input-edge);
         white-space: nowrap;
         border-top-left-radius: var(--radius);
         border-bottom-left-radius: var(--radius);
     }
 
+    // A button at the end takes the input's corners, whatever shape the theme gives buttons
     > .append {
+        --button-radius: var(--radius);
+
         :deep(.btn:first-of-type > .btn__content) {
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
@@ -128,12 +135,13 @@ function onPressEnterKey() {
     > input {
         background-color: transparent;
         color: var(--primary);
+        font-style: var(--input-font-style);
 
         &:focus {
             outline: none;
         }
         &::placeholder {
-            opacity: 0.5;
+            opacity: var(--muted-opacity);
             font-style: italic;
             color: var(--text);
         }

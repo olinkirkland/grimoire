@@ -175,7 +175,7 @@ function talentPathName(talentId: string): string {
 }
 
 .create__footer {
-    background-color: var(--background);
-    border-top: 1px solid var(--surface-border);
+    background-color: var(--bar-fill);
+    border-top: 1px solid var(--bar-edge);
 }
 </style>

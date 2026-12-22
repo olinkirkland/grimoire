@@ -208,7 +208,8 @@ useSortableList(innerList, {
 .canvas-block__frame--plain,
 .canvas-block__frame--glass {
     background-color: var(--background);
-    border: 1px solid var(--surface-border);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--card-shadow);
 }
 
 .canvas-block__frame--glass {
