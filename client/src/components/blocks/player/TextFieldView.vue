@@ -2,10 +2,11 @@
     <Card class="text-field">
         <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
             <span>{{ block.label }}</span>
+            <template v-if="block.suggestion?.enabled" #append>
+                <SuggestionButtons :suggestion="block.suggestion" @fill="onInput" />
+            </template>
         </InputGroup>
-        <SuggestionFrame v-if="block.suggestion?.enabled" :text="block.suggestion.text">
-            <SuggestionButtons :suggestion="block.suggestion" @fill="onInput" />
-        </SuggestionFrame>
+        <SuggestionFrame v-if="block.suggestion?.enabled" :text="block.suggestion.text" />
     </Card>
 </template>
 
