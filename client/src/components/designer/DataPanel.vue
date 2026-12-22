@@ -58,7 +58,9 @@
                             <i
                                 v-else
                                 :class="item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
-                                :title="t(`Designer.Data.kind.${item.kind}`)"
+                                role="img"
+                                :aria-label="t(`Designer.Data.kind.${item.kind}`)"
+                                v-tooltip="t(`Designer.Data.kind.${item.kind}`)"
                             ></i>
                         </template>
                         <template v-if="item.kind === 'talent' && item.page" #end>
@@ -78,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';

@@ -24,7 +24,7 @@
                         v-if="problemTarget(problem.path)"
                         icon
                         data-action="go-to-problem"
-                        :title="t('Designer.Problems.go-to')"
+                        v-tooltip="t('Designer.Problems.go-to')"
                         :aria-label="t('Designer.Problems.go-to')"
                         @click="goTo(problem.path)"
                     >
@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import type { ValidationError } from '@/schema';

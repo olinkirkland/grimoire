@@ -14,7 +14,7 @@
                 icon
                 type="button"
                 :pressed="expanded"
-                :title="t(expanded ? 'Designer.ListItem.collapse' : 'Designer.ListItem.expand')"
+                v-tooltip="t(expanded ? 'Designer.ListItem.collapse' : 'Designer.ListItem.expand')"
                 :aria-label="t(expanded ? 'Designer.ListItem.collapse' : 'Designer.ListItem.expand')"
                 :aria-expanded="expanded"
                 data-action="list-item-expand"
@@ -26,7 +26,7 @@
                 icon
                 type="button"
                 :disabled="!removable"
-                :title="t('Designer.List.remove')"
+                v-tooltip="t('Designer.List.remove')"
                 :aria-label="t('Designer.List.remove')"
                 data-action="list-item-remove"
                 @click="emit('remove')"
@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { useI18n } from 'vue-i18n';
 import Button from './Button.vue';

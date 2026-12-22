@@ -34,7 +34,7 @@
             <Button
                 primary
                 :disabled="!designer.dirty"
-                :title="designer.dirty ? t('Designer.save-unsaved') : undefined"
+                v-tooltip="designer.dirty ? t('Designer.save-unsaved') : undefined"
                 :aria-label="designer.dirty ? t('Designer.save-unsaved') : undefined"
                 data-action="save-world"
                 @click="emit('save')"
@@ -50,6 +50,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import { useDesignerStore, type DesignerMode } from '@/store/designer-store';

@@ -48,8 +48,10 @@ const props = defineProps({
         }
     }
 
+    // Can't be picked: no pointer cursor (#146)
     &.dimmed {
         opacity: 0.45;
+        cursor: default;
     }
 
     @media (prefers-reduced-motion: reduce) {

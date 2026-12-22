@@ -63,7 +63,8 @@ describe('TheHomePage', () => {
         expect(root.querySelectorAll('[data-action="open-settings"]')).toHaveLength(1);
         const settings = header?.querySelector('[data-action="open-settings"]');
         expect(settings?.getAttribute('aria-label')).toBe('Settings');
-        expect(settings?.getAttribute('title')).toBe('Settings');
+        expect(settings?.getAttribute('title')).toBeNull();
+        expect(settings?.getAttribute('data-tooltip')).toBe('Settings');
         expect(settings?.textContent?.trim()).toBe('');
         expect(header?.querySelector('[data-action="manage-worlds"] i')).toBeNull();
         expect(root.querySelector('[data-world-panel]')).toBeNull();

@@ -63,7 +63,7 @@ button {
 }
 
 button.pressed > .btn__content,
-button:active > .btn__content {
+button:not(:disabled):active > .btn__content {
     transition: unset;
     filter: brightness(0.95);
     top: 0;
@@ -139,10 +139,13 @@ button:active > .btn__content {
     }
 }
 
-// Disabled
+// Disabled: the default cursor and no hover or press (#146). It still takes the pointer, so a tooltip can open.
 .btn--disabled {
-    pointer-events: none;
     opacity: 0.4;
+
+    .btn__content {
+        cursor: default;
+    }
 
     .btn__shadow {
         background-color: transparent;

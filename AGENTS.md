@@ -24,10 +24,12 @@ Run from root or `client/`:
 - **Structure (`client/src/`):**
     - `components/ui/` — presentational only (props in, events out; no store/router access).
     - `components/steps/`, `modals/`, `tooltips/`, `pages/` — feature components composing `ui/`.
-    - `store/` (Pinia), `controllers/` (modal/tooltip orchestration), `utils/` (pure helpers), `types/types.ts`.
+    - `store/` (Pinia), `controllers/` (modal/tooltip orchestration), `directives/` (Vue directives, e.g. `v-tooltip`), `utils/` (pure helpers), `types/types.ts`.
     - Keep files under ~300 lines. Extract repeated visual patterns into `ui/`.
 - **Reuse UI Components:** Always use existing `client/src/components/ui/` components (or restore/port from git / `legacy/client/src/components/ui/`). Never hand-roll custom buttons, toggles, bars, or controls without user approval (workers ask Repo Hub -> Repo Hub asks user).
 - **No Autofill:** Every text input uses `ui/TextInput` or `v-bind="NO_AUTOFILL"` from `utils/no-autofill.ts`, so password managers and browsers don't autofill game content (enforced by `utils/no-autofill-scan.test.ts`).
+- **Tooltips:** Never use the native `title` attribute (except on `<img>`); give controls `v-tooltip="text"` (`directives/tooltip.ts`, drawn by `ui/Tooltip`) and keep an `aria-label` (enforced by `utils/native-title-scan.test.ts`).
+- **Disabled States:** Never use `cursor: not-allowed`. Disabled controls keep the default cursor and show no hover or active styles (enforced by `utils/not-allowed-scan.test.ts`).
 - **Data & Boundary Validation:** Components never call `localStorage` or `fetch` directly; route persistence through `store/` and `utils/storage-util.ts`. Validate all external inputs (shared URLs, imports, `localStorage`) at the boundary. Surface errors via `InfoModal`, not silent console logs.
 - **Game Data & i18n:** Game content lives in plain English inside World JSON files. `client/src/i18n/locales/en/translations.json` holds only app UI strings.
 - **Tailwind v4 (layout only):** Configured in `client/src/assets/tailwind.css` (`reset.scss` is the only reset).

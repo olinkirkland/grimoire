@@ -26,8 +26,13 @@ defineProps<{
     cursor: pointer;
     text-align: left;
 
-    &:hover {
+    &:hover:not(:disabled) {
         border-color: var(--primary);
+    }
+
+    // Disabled: the default cursor and no hover (#146)
+    &:disabled {
+        cursor: default;
     }
 
     &:focus-visible {
@@ -40,7 +45,7 @@ defineProps<{
         border-color: transparent;
         font-style: italic;
 
-        &:hover {
+        &:hover:not(:disabled) {
             background-color: var(--background);
             border-color: transparent;
         }
