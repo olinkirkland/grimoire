@@ -54,10 +54,43 @@ function frameShell(raw: unknown): string | null {
     return shell.success ? JSON.stringify(shell.data) : null;
 }
 
+/** Keys the lenient loader may trim from a block it keeps (see `lenient-trim.ts`): it is still the same block. */
+const TRIMMABLE = ['payloadTarget', 'suggestion', 'source'] as const;
+
+function withoutTrimmable(block: unknown): string {
+    const rest: Record<string, unknown> = { ...(block as Record<string, unknown>) };
+    for (const key of TRIMMABLE) delete rest[key];
+    return JSON.stringify(rest);
+}
+
+function sources(block: unknown): string[] {
+    const source = (block as { source?: unknown }).source;
+    return typeof source === 'string' ? [source] : Array.isArray(source) ? source.map(String) : [];
+}
+
+/**
+ * Whether `kept` is the lenient world's version of the stored block `parsed`: the same, or the same with a broken
+ * `payloadTarget` dropped, a broken suggestion dropped or cleared, or some of several sources dropped.
+ */
+function isKeptVersion(kept: Block, parsed: unknown): boolean {
+    if (JSON.stringify(kept) === JSON.stringify(parsed)) return true;
+    if (withoutTrimmable(kept) !== withoutTrimmable(parsed)) return false;
+    const own = parsed as Record<string, unknown>;
+    const trimmed = kept as Record<string, unknown>;
+    if ('payloadTarget' in trimmed && trimmed.payloadTarget !== own.payloadTarget) return false;
+    // A suggestion may come back whole, cleared or with some entries cleared; the rest of the block decides.
+    if ('suggestion' in trimmed && !('suggestion' in own)) return false;
+    const stored = sources(parsed);
+    const left = sources(kept);
+    return left.length === stored.length
+        ? JSON.stringify(trimmed.source) === JSON.stringify(own.source)
+        : left.length > 0 && left.every((ref) => stored.includes(ref));
+}
+
 /**
  * Pairs stored blocks with the blocks the lenient world kept, which come in their stored order: each stored block
- * that passes its check is matched, in order, against the next kept block with the same content (a frame by its
- * own fields, then its blocks the same way); one with no match was left out. `frame` is the frame's place when
+ * that passes its check is matched, in order, against the next kept block with the same content, give or take the
+ * parts the loader trims (a frame by its own fields, then its blocks the same way); one with no match was left out. `frame` is the frame's place when
  * the blocks are inside one.
  */
 function pairBlocks(raws: unknown[], kept: readonly Block[], schema: z.ZodType, frame?: number): CanvasBlock[] {
@@ -76,7 +109,7 @@ function pairBlocks(raws: unknown[], kept: readonly Block[], schema: z.ZodType, 
         }
         const parsed = schema.safeParse(raw);
         let block: Block | null = null;
-        if (parsed.success && next < kept.length && JSON.stringify(kept[next]) === JSON.stringify(parsed.data)) {
+        if (parsed.success && next < kept.length && isKeptVersion(kept[next], parsed.data)) {
             block = kept[next];
             next++;
         }
