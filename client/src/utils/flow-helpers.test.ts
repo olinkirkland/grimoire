@@ -23,7 +23,7 @@ if (!picker) throw new Error('The test world has no talent picker');
 
 describe('sourceOptions', () => {
     it('reads lists, paths and other binds', () => {
-        expect(sourceOptions('lists.traits', world, {})[0]).toEqual({ id: 'Brave', label: 'Brave' });
+        expect(sourceOptions('lists.story.traits', world, {})[0]).toEqual({ id: 'Brave', label: 'Brave' });
         expect(sourceOptions('paths', world, {}).map((option) => option.label)).toEqual(['Fighter', 'Wizard']);
         const theorems = sourceOptions('talents.spellcraft.theorems', world, {
             'talents.spellcraft.theorems': ['Slime Wall', '', 'Slime Wall', 'Spirit Gate']
@@ -41,10 +41,10 @@ describe('sourceOptions', () => {
     });
 
     it("carries a list item's description and payload (backgrounds give wises)", () => {
-        const [first] = sourceOptions('lists.backgrounds', world, {});
+        const [first] = sourceOptions('lists.story.backgrounds', world, {});
         expect(first?.description).toBeTruthy();
         expect(first?.payload).toHaveLength(3);
-        const schools = sourceOptions('lists.magic-schools', world, {});
+        const schools = sourceOptions('lists.magic.schools', world, {});
         expect(schools.length).toBeGreaterThan(0);
         expect(schools.every((option) => option.description)).toBe(true);
     });

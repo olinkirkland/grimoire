@@ -8,7 +8,6 @@
             :class="{ 'rail-item__select--handled': handle }"
             :aria-current="current ? ariaCurrent : undefined"
             :aria-label="ariaLabel"
-            :aria-expanded="ariaExpanded"
             :data-action="selectAction"
             @click="emit('select')"
         >
@@ -21,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-// One row of the designer's left panel, shared by steps, talent pages and data items: a single rounded shape
+// One row of the designer's left panel, shared by steps, talent pages and data items (`indent` adds dot leaders, for a row under another): a single rounded shape
 // (olive when current) with a full-bleed select button. With `handle` (steps) a grip, shown on hover, drags it to a
 // new place; the list does the dragging (`use-sortable`).
 import DragHandle from '@/components/ui/DragHandle.vue';
@@ -35,11 +34,9 @@ withDefaults(
         indent?: boolean;
         ariaCurrent?: 'step' | 'page' | 'true';
         ariaLabel?: string;
-        /** For a row that shows or hides the rows under it (a Data folder): whether they show. */
-        ariaExpanded?: boolean;
         selectAction: string;
     }>(),
-    { ariaCurrent: 'step', ariaLabel: undefined, ariaExpanded: undefined, handleLabel: undefined }
+    { ariaCurrent: 'step', ariaLabel: undefined, handleLabel: undefined }
 );
 const emit = defineEmits<{ select: [] }>();
 </script>

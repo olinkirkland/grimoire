@@ -10,9 +10,9 @@ function world(): World {
     return structuredClone(testWorld) as World;
 }
 
-const backgrounds = world().lists.backgrounds.items.filter((entry) => typeof entry !== 'string');
+const backgrounds = world().lists['story.backgrounds'].items.filter((entry) => typeof entry !== 'string');
 const path = world().paths[0];
-const traits = world().lists.traits.items.map((entry) => (typeof entry === 'string' ? entry : entry.id));
+const traits = world().lists['story.traits'].items.map((entry) => (typeof entry === 'string' ? entry : entry.id));
 
 describe('parseMarkup variables', () => {
     it('reads {{bind.path}} as a variable, with spaces inside the braces, next to bold and italic', () => {

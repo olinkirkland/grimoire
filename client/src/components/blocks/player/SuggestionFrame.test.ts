@@ -80,7 +80,7 @@ describe('SuggestionFrame', () => {
     it('hides the modal button with one list and no templates', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
-        block.suggestion = { type: 'list', lists: ['traits'] };
+        block.suggestion = { type: 'list', lists: ['story.traits'] };
         mount(TextFieldView, block, pinia);
         expect(root.querySelector('[data-action="randomize"]')).not.toBeNull();
         expect(root.querySelector('[data-action="suggestion-modal"]')).toBeNull();
@@ -136,7 +136,7 @@ describe('SuggestionFrame', () => {
     it('"Same for every entry" fills the clicked entry from the shared suggestion', async () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
-        block.suggestion = { enabled: true, lists: ['traits'] };
+        block.suggestion = { enabled: true, lists: ['story.traits'] };
         mount(TextListView, block, pinia);
         expect(root.querySelector('[data-suggestion]')).toBeNull();
         await click(root.querySelectorAll('li')[2].querySelector('[data-action="randomize"]'));
@@ -166,9 +166,9 @@ describe('SuggestionFrame', () => {
         expect(modal?.querySelector('[data-field="suggestion-template"]')).not.toBeNull();
         const rows = [...(modal?.querySelectorAll('[data-row]') ?? [])];
         expect(rows.map((row) => row.getAttribute('data-row'))).toEqual([
-            'heritage-folk',
-            'heritage-mood',
-            'heritage-land'
+            'heritage.folk',
+            'heritage.mood',
+            'heritage.land'
         ]);
 
         const word = () => rows[0].querySelector('[data-word]')?.textContent;

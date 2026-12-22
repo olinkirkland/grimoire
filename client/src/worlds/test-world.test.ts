@@ -12,24 +12,24 @@ describe('test world content', () => {
     it('carries the full legacy Grimwild lists', () => {
         const sizes = Object.fromEntries(Object.entries(parsed().lists).map(([id, list]) => [id, list.items.length]));
         expect(sizes).toEqual({
-            'heritage-folk': 36,
-            'heritage-land': 36,
-            'heritage-mood': 36,
-            backgrounds: 17,
-            traits: 12,
-            desires: 12,
-            'look-age': 36,
-            'look-body': 36,
-            'look-clothing': 36,
-            'look-eyes': 36,
-            'look-hair': 36,
-            'look-voice': 36,
-            'weapon-styles': 5,
-            'weapon-origins': 18,
-            'spell-style': 36,
-            'spell-essence': 36,
-            'spell-form': 36,
-            'magic-schools': 8,
+            'heritage.folk': 36,
+            'heritage.land': 36,
+            'heritage.mood': 36,
+            'story.backgrounds': 17,
+            'story.traits': 12,
+            'story.desires': 12,
+            'look.age': 36,
+            'look.body': 36,
+            'look.clothing': 36,
+            'look.eyes': 36,
+            'look.hair': 36,
+            'look.voice': 36,
+            'weapon.styles': 5,
+            'weapon.origins': 18,
+            'magic.spell.style': 36,
+            'magic.spell.essence': 36,
+            'magic.spell.form': 36,
+            'magic.schools': 8,
             'names.arabic': 49,
             'names.celtic': 49,
             'names.dwarven': 50,
@@ -47,7 +47,7 @@ describe('test world content', () => {
     });
 
     it('gives every background three wises', () => {
-        for (const entry of parsed().lists.backgrounds?.items ?? []) {
+        for (const entry of parsed().lists['story.backgrounds']?.items ?? []) {
             if (typeof entry === 'string') throw new Error(`Background "${entry}" has no wises`);
             expect(entry.payload, entry.id).toHaveLength(3);
         }

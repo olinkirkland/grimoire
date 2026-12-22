@@ -210,10 +210,11 @@ describe('TheDesignerPage: Data', () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="list"]');
-        await click('[data-data-item="list-backgrounds"] [data-action="select-data"]');
-        const count = testWorld.lists.backgrounds.items.length;
+        await click('[data-data-item="list-story.backgrounds"] [data-action="select-data"]');
+        const count = testWorld.lists['story.backgrounds'].items.length;
         const rows = () => findAll('[data-list-properties] [data-list-item]');
-        const stored = () => (useDesignerStore().draft?.lists as Record<string, { items: unknown[] }>).backgrounds;
+        const stored = () =>
+            (useDesignerStore().draft?.lists as Record<string, { items: unknown[] }>)['story.backgrounds'];
         expect(rows()).toHaveLength(count);
         expect(find('[data-list-item="0"] [data-drag-handle] .fa-grip-vertical')).not.toBeNull();
         expect(find('[data-list-item="0"] [data-cell="description"]')?.textContent).toContain('Wise in');
