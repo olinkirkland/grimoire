@@ -1,5 +1,10 @@
 <template>
     <Card class="plus-minus-view">
+        <p v-if="block.prompt || block.example" class="plus-minus-view__prompt">
+            <RichText v-if="block.prompt" tag="span" :text="block.prompt" />
+            <template v-if="block.prompt && block.example">&#32;</template>
+            <RichText v-if="block.example" tag="span" class="plus-minus-view__example" :text="block.example" />
+        </p>
         <PlusMinusList
             :items="items"
             :plus="value.plus"
@@ -15,10 +20,11 @@
 </template>
 
 <script setup lang="ts">
-// One card per question: its label and tallies over the options in an inset grid.
+// A "Pick and Reject" block: its prompt (the example after it in muted italics) over the options in an inset grid.
 import type { PlusMinusBlock } from '@/blocks/plus-minus';
 import Card from '@/components/ui/Card.vue';
 import PlusMinusList from '@/components/ui/PlusMinusList.vue';
+import RichText from '@/components/ui/RichText.vue';
 import { sourceOptions } from '@/utils/block-options';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -44,3 +50,10 @@ function onChange(next: { plus: string[]; minus: string[] }) {
     write(props.block.bind, next.plus.length || next.minus.length ? next : undefined);
 }
 </script>
+
+<style scoped lang="scss">
+.plus-minus-view__example {
+    font-style: italic;
+    opacity: 0.6;
+}
+</style>

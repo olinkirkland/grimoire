@@ -60,7 +60,7 @@ const { t } = useI18n();
 }
 
 .field__hint {
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-style: italic;
     line-height: 1.4;
     color: var(--ink);

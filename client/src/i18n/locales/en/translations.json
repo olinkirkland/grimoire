@@ -87,8 +87,8 @@
             "custom-placeholder": "Or write your own"
         },
         "PlusMinus": {
-            "plus": "You are",
-            "minus": "You aren't",
+            "plus": "Picked",
+            "minus": "Rejected",
             "none": "Not chosen"
         },
         "Stats": {
@@ -300,8 +300,8 @@
                 "description": "Pick one or more options from a list, the paths or earlier answers."
             },
             "plus-minus": {
-                "name": "Plus and Minus",
-                "description": "Checklist with additional 'negative' states. E.g., Pick two things you are and one thing you are not"
+                "name": "Pick and Reject",
+                "description": "Pick some options and reject others from one list. E.g., pick two things you are and reject one you are not."
             },
             "stats": {
                 "name": "Stats",
@@ -371,10 +371,14 @@
             "pick": "Picks",
             "pick-hint": "1 when empty.",
             "allow-custom": "The player can write their own answer",
-            "plus": "Plus picks",
-            "minus": "Minus picks",
-            "plus-label": "Plus label",
-            "minus-label": "Minus label",
+            "plus": "Picks",
+            "minus": "Rejects",
+            "plus-label": "Pick label",
+            "minus-label": "Reject label",
+            "pick-prompt": "Prompt",
+            "pick-prompt-hint": "Shown above the options. Use **bold** and _italic_.",
+            "pick-example": "Example",
+            "pick-example-hint": "Shown after the prompt in muted italics, e.g. \"e.g., Brave and rash, **not** quiet.\"",
             "lists": "Lists",
             "add-list": "Add list",
             "target": "Target",
