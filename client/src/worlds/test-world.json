@@ -5,9 +5,8 @@
     "version": "0.1.0",
     "description": "A thin slice of Grimwild: the Fighter and the Wizard, used to build and test the world-driven app.",
     "lists": {
-        "heritage-folk": {
+        "heritage.folk": {
             "label": "Folk",
-            "tags": ["names"],
             "items": [
                 {
                     "id": "vagrants",
@@ -155,7 +154,7 @@
                 }
             ]
         },
-        "heritage-land": {
+        "heritage.land": {
             "label": "Land",
             "items": [
                 "Peaks",
@@ -196,7 +195,7 @@
                 "Groves"
             ]
         },
-        "heritage-mood": {
+        "heritage.mood": {
             "label": "Mood",
             "items": [
                 "Twisted",
@@ -237,7 +236,7 @@
                 "Restless"
             ]
         },
-        "backgrounds": {
+        "story.backgrounds": {
             "label": "Backgrounds",
             "items": [
                 {
@@ -344,7 +343,7 @@
                 }
             ]
         },
-        "traits": {
+        "story.traits": {
             "label": "Traits",
             "items": [
                 "Brave",
@@ -361,7 +360,7 @@
                 "Stubborn"
             ]
         },
-        "desires": {
+        "story.desires": {
             "label": "Desires",
             "items": [
                 "Belonging",
@@ -378,7 +377,7 @@
                 "Wisdom"
             ]
         },
-        "look-age": {
+        "look.age": {
             "label": "Age",
             "items": [
                 "upstart youth",
@@ -419,7 +418,7 @@
                 "wrinkled"
             ]
         },
-        "look-body": {
+        "look.body": {
             "label": "Body",
             "items": [
                 "curvy",
@@ -460,7 +459,7 @@
                 "sharp"
             ]
         },
-        "look-clothing": {
+        "look.clothing": {
             "label": "Clothing",
             "items": [
                 "ill-fitting",
@@ -501,7 +500,7 @@
                 "secondhand"
             ]
         },
-        "look-eyes": {
+        "look.eyes": {
             "label": "Eyes",
             "items": [
                 "tormented",
@@ -542,9 +541,8 @@
                 "unreadable"
             ]
         },
-        "look-hair": {
+        "look.hair": {
             "label": "Hair Style",
-            "tags": ["look"],
             "items": [
                 "buzz cut",
                 "messy curls",
@@ -584,7 +582,7 @@
                 "mulleted back"
             ]
         },
-        "look-voice": {
+        "look.voice": {
             "label": "Voice",
             "items": [
                 "lilting",
@@ -625,7 +623,7 @@
                 "hoarse"
             ]
         },
-        "weapon-styles": {
+        "weapon.styles": {
             "label": "Fighting Style",
             "items": [
                 {
@@ -650,7 +648,7 @@
                 }
             ]
         },
-        "weapon-origins": {
+        "weapon.origins": {
             "label": "Weapon Origin",
             "items": [
                 "etched with words of loss",
@@ -673,7 +671,7 @@
                 "patched many times"
             ]
         },
-        "spell-style": {
+        "magic.spell.style": {
             "label": "Style",
             "items": [
                 "Binding",
@@ -714,7 +712,7 @@
                 "Whispering"
             ]
         },
-        "spell-essence": {
+        "magic.spell.essence": {
             "label": "Essence",
             "items": [
                 "Oil",
@@ -755,7 +753,7 @@
                 "Growth"
             ]
         },
-        "spell-form": {
+        "magic.spell.form": {
             "label": "Form",
             "items": [
                 "Beacon",
@@ -796,7 +794,7 @@
                 "Field"
             ]
         },
-        "magic-schools": {
+        "magic.schools": {
             "label": "Magic Schools",
             "items": [
                 {
@@ -843,7 +841,6 @@
         },
         "names.english": {
             "label": "English",
-            "tags": ["names"],
             "items": [
                 "Alistair Wentworth",
                 "Eleanor Pembroke",
@@ -898,7 +895,6 @@
         },
         "names.german": {
             "label": "German",
-            "tags": ["names"],
             "items": [
                 "Lena Vogt",
                 "Jonas Schneider",
@@ -954,7 +950,6 @@
         },
         "names.french": {
             "label": "French",
-            "tags": ["names"],
             "items": [
                 "Camille Dubois",
                 "Lucas Lefevre",
@@ -1010,7 +1005,6 @@
         },
         "names.spanish": {
             "label": "Spanish",
-            "tags": ["names"],
             "items": [
                 "Lucía García",
                 "Hugo Fernández",
@@ -1066,7 +1060,6 @@
         },
         "names.japanese": {
             "label": "Japanese",
-            "tags": ["names"],
             "items": [
                 "Takahashi Yamada",
                 "Tanaka Mori",
@@ -1121,7 +1114,6 @@
         },
         "names.arabic": {
             "label": "Arabic",
-            "tags": ["names"],
             "items": [
                 "Khalid ibn Saeed",
                 "Layla Al-Fulan",
@@ -1176,7 +1168,6 @@
         },
         "names.slavic": {
             "label": "Slavic",
-            "tags": ["names"],
             "items": [
                 "Mikhail Ivanov",
                 "Elena Petrovna",
@@ -1231,7 +1222,6 @@
         },
         "names.italian": {
             "label": "Italian",
-            "tags": ["names"],
             "items": [
                 "Giovanni Rossi",
                 "Maria Bianchi",
@@ -1286,7 +1276,6 @@
         },
         "names.celtic": {
             "label": "Celtic",
-            "tags": ["names"],
             "items": [
                 "Aislinn Ní Bhraonáin",
                 "Fergus MacLeod",
@@ -1341,7 +1330,6 @@
         },
         "names.fae": {
             "label": "Fae",
-            "tags": ["names"],
             "items": [
                 "Aerendil",
                 "Amariel",
@@ -1397,7 +1385,6 @@
         },
         "names.dwarven": {
             "label": "Dwarven",
-            "tags": ["names"],
             "items": [
                 "Balin",
                 "Dáin",
@@ -1453,7 +1440,6 @@
         },
         "names.orcish": {
             "label": "Orcish",
-            "tags": ["names"],
             "items": [
                 "Azog",
                 "Bolg",
@@ -1508,7 +1494,6 @@
         },
         "names.halfling": {
             "label": "Halfling",
-            "tags": ["names"],
             "items": [
                 "Alton Brightfoot",
                 "Beryndra Hilltopple",
@@ -1616,7 +1601,7 @@
             "blocks": [
                 {
                     "type": "choice",
-                    "source": "lists.weapon-styles",
+                    "source": "lists.weapon.styles",
                     "pick": 1,
                     "bind": "talents.weapon-mastery.style"
                 },
@@ -1694,7 +1679,7 @@
                     "suggestion": {
                         "enabled": true,
                         "text": "Roll a school for any entry.",
-                        "lists": ["magic-schools"]
+                        "lists": ["magic.schools"]
                     },
                     "bind": "talents.arcane-training.schools"
                 }
@@ -1958,7 +1943,7 @@
             "blocks": [
                 {
                     "type": "choice",
-                    "source": "lists.magic-schools",
+                    "source": "lists.magic.schools",
                     "pick": 1,
                     "bind": "talents.specialty-school.school"
                 }
@@ -1983,10 +1968,10 @@
                     "suggestion": {
                         "type": "list",
                         "text": "Stuck? Roll a folk and the land they hail from.",
-                        "lists": ["heritage-folk", "heritage-mood", "heritage-land"],
+                        "lists": ["heritage.folk", "heritage.mood", "heritage.land"],
                         "templates": [
-                            "{heritage-folk} of the {heritage-mood} {heritage-land}",
-                            "{heritage-folk} of the {heritage-land}"
+                            "{heritage.folk} of the {heritage.mood} {heritage.land}",
+                            "{heritage.folk} of the {heritage.land}"
                         ]
                     }
                 },
@@ -2018,7 +2003,7 @@
                 },
                 {
                     "type": "choice",
-                    "source": "lists.backgrounds",
+                    "source": "lists.story.backgrounds",
                     "pick": 1,
                     "allowCustom": true,
                     "bind": "background",
@@ -2073,6 +2058,11 @@
                     "bind": "identity.name"
                 },
                 {
+                    "type": "image-picker",
+                    "allowUrl": true,
+                    "bind": "identity.portrait"
+                },
+                {
                     "type": "frame",
                     "style": "none",
                     "layout": "horizontal",
@@ -2081,7 +2071,7 @@
                             "type": "plus-minus",
                             "prompt": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't.",
                             "example": "e.g., Brave and rash, **not** quiet.",
-                            "source": "lists.traits",
+                            "source": "lists.story.traits",
                             "plus": 2,
                             "minus": 1,
                             "plusLabel": "You are",
@@ -2092,7 +2082,7 @@
                             "type": "plus-minus",
                             "prompt": "Choose 2 **desires** that you strongly desire and 1 that you don't at all.",
                             "example": "e.g., Love and thrills, **not** wealth.",
-                            "source": "lists.desires",
+                            "source": "lists.story.desires",
                             "plus": 2,
                             "minus": 1,
                             "plusLabel": "You want",
@@ -2123,17 +2113,17 @@
                         "entries": [
                             {
                                 "text": "Age and build, e.g., sober and strapping",
-                                "lists": ["look-age", "look-body"],
-                                "templates": ["{look-age} and {look-body}"]
+                                "lists": ["look.age", "look.body"],
+                                "templates": ["{look.age} and {look.body}"]
                             },
                             {
                                 "text": "Eyes and hair, e.g., haunted eyes, messy curls",
-                                "lists": ["look-eyes", "look-hair"],
-                                "templates": ["{look-eyes} eyes, {look-hair}"]
+                                "lists": ["look.eyes", "look.hair"],
+                                "templates": ["{look.eyes} eyes, {look.hair}"]
                             },
                             {
                                 "text": "Voice or clothing, e.g., deep laugh",
-                                "lists": ["look-voice", "look-clothing"]
+                                "lists": ["look.voice", "look.clothing"]
                             }
                         ]
                     }

@@ -1,11 +1,14 @@
 import type { Character } from '@/schema/character';
 import type { World } from '@/schema/world';
+import { portraitSrc } from './portraits';
 
 /** What a Home character card shows about one saved character. */
 export interface CharacterSummary {
     id: string;
     path: string;
     name: string;
+    /** The image to show for the character (a built-in portrait or an https URL), or null for a placeholder. */
+    portrait: string | null;
     /** The name of the world the character was made in. */
     world: string;
     /** When the character was last changed (ISO time), if known. */
@@ -18,7 +21,8 @@ export interface CharacterSummary {
  */
 export const SUMMARY_BINDS = {
     name: 'identity.name',
-    path: 'path'
+    path: 'path',
+    portrait: 'identity.portrait'
 } as const;
 
 function strings(value: unknown): string[] {
@@ -43,6 +47,7 @@ export function characterSummary(character: Character, world: World, unnamed: st
         id: character.id,
         path: path ? path.name : '',
         name: strings(fields[SUMMARY_BINDS.name])[0] ?? unnamed,
+        portrait: portraitSrc(fields[SUMMARY_BINDS.portrait]),
         world: world.name,
         ...(character.editedAt ? { editedAt: character.editedAt } : {})
     };

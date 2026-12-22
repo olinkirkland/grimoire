@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { dataIdProblem } from './data-id';
-import { dataTreeRows, folderPaths } from './data-tree';
+import { dataTreeRows } from './data-tree';
 import type { DataItem } from './designer-data';
 
-const list = (id: string): DataItem => ({ kind: 'list', key: `list-${id}`, id, name: id.toUpperCase(), tags: [] });
+const list = (id: string): DataItem => ({ kind: 'list', key: `list-${id}`, id, name: id.toUpperCase() });
 const talent = (id: string, core = false): DataItem => ({
     kind: 'talent',
     key: `talent-${id}`,
@@ -15,12 +15,11 @@ const talent = (id: string, core = false): DataItem => ({
     tags: []
 });
 
-/** Each row as text: folders as `+path (count)` or `-path (count)` when closed, items by id, indented by depth. */
-function outline(items: DataItem[], closed: string[] = [], openAll = false): string[] {
-    return dataTreeRows(items, new Set(closed), openAll).map((row) => {
+/** Each row as text: headers as `#segment`, items by id, indented by depth. */
+function outline(items: DataItem[]): string[] {
+    return dataTreeRows(items).map((row) => {
         const pad = '  '.repeat(row.depth);
-        if (row.type === 'item') return `${pad}${row.item.id}`;
-        return `${pad}${row.open ? '+' : '-'}${row.segment} (${row.count})`;
+        return row.type === 'item' ? `${pad}${row.item.id}` : `${pad}#${row.segment}`;
     });
 }
 
@@ -29,11 +28,11 @@ describe('dataTreeRows', () => {
         expect(outline([list('b'), list('a')])).toEqual(['b', 'a']);
     });
 
-    it('nests dotted ids in folders, folders first, with item counts', () => {
+    it('puts dotted ids under category headers, categories first', () => {
         const items = [list('spells.fire.bolt'), list('alpha'), list('spells.ice'), list('spells.fire.wall')];
         expect(outline(items)).toEqual([
-            '+spells (3)',
-            '  +fire (2)',
+            '#spells',
+            '  #fire',
             '    spells.fire.bolt',
             '    spells.fire.wall',
             '  spells.ice',
@@ -41,38 +40,18 @@ describe('dataTreeRows', () => {
         ]);
     });
 
-    it('hides what a closed folder holds, unless every folder is open', () => {
-        const items = [list('spells.fire.bolt'), list('spells.ice')];
-        expect(outline(items, ['spells.fire'])).toEqual(['+spells (2)', '  -fire (1)', '  spells.ice']);
-        expect(outline(items, ['spells'])).toEqual(['-spells (2)']);
-        expect(outline(items, ['spells'], true)).toEqual([
-            '+spells (2)',
-            '  +fire (1)',
-            '    spells.fire.bolt',
-            '  spells.ice'
-        ]);
-    });
-
-    it('keeps the given order of items in each folder', () => {
+    it('keeps the given order of items in each category', () => {
         const items = [talent('x.core', true), talent('x.b'), talent('x.a')];
-        expect(outline(items)).toEqual(['+x (3)', '  x.core', '  x.b', '  x.a']);
+        expect(outline(items)).toEqual(['#x', '  x.core', '  x.b', '  x.a']);
     });
 
-    it('lists an item beside a folder of the same name', () => {
-        expect(outline([list('a'), list('a.b')])).toEqual(['+a (1)', '  a.b', 'a']);
+    it('lists an item beside a category of the same name', () => {
+        expect(outline([list('a'), list('a.b')])).toEqual(['#a', '  a.b', 'a']);
     });
 
-    it('keys folders by path', () => {
-        const rows = dataTreeRows([list('a.b.c')], new Set());
-        expect(rows.map((row) => row.key)).toEqual(['folder-a', 'folder-a.b', 'list-a.b.c']);
-    });
-});
-
-describe('folderPaths', () => {
-    it('lists the folders around an id, outermost first', () => {
-        expect(folderPaths('a.b.c')).toEqual(['a', 'a.b']);
-        expect(folderPaths('a')).toEqual([]);
-        expect(folderPaths('')).toEqual([]);
+    it('keys headers by path', () => {
+        const rows = dataTreeRows([list('a.b.c')]);
+        expect(rows.map((row) => row.key)).toEqual(['header-a', 'header-a.b', 'list-a.b.c']);
     });
 });
 

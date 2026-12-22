@@ -33,7 +33,7 @@ describe('loading a world leniently', () => {
         const find = (world: any) =>
             world.steps.flatMap((step: any) => step.blocks).find((block: any) => block.bind === 'heritage.name');
         const doc = broken((world) => {
-            delete world.lists['heritage-land'];
+            delete world.lists['heritage.land'];
         });
         expect(parseWorld(doc).ok).toBe(false);
         const world = loadWorldLeniently(doc, fallback);
@@ -47,20 +47,20 @@ describe('loading a world leniently', () => {
         const find = (world: any) =>
             world.steps.flatMap((step: any) => step.blocks).find((block: any) => block.bind === 'personality.features');
         const doc = broken((world) => {
-            delete world.lists['look-eyes'];
+            delete world.lists['look.eyes'];
         });
         expect(parseWorld(doc).ok).toBe(false);
         const world = loadWorldLeniently(doc, fallback);
         expect(parseWorld(world).ok).toBe(true);
         const entries = find(world).suggestion.entries;
         expect(entries[1]).toEqual({ text: find(testWorld).suggestion.entries[1].text, lists: [] });
-        expect(entries[0].lists).toEqual(['look-age', 'look-body']);
-        expect(entries[2].lists).toEqual(['look-voice', 'look-clothing']);
+        expect(entries[0].lists).toEqual(['look.age', 'look.body']);
+        expect(entries[2].lists).toEqual(['look.voice', 'look.clothing']);
     });
 
     it.each([
         ['a target that is not a bind', (world: any) => (world.steps[1].blocks[1].payloadTarget = 'nowhere')],
-        ['a payload the target cannot take', (world: any) => (world.lists.backgrounds.items[0].payload = 42)]
+        ['a payload the target cannot take', (world: any) => (world.lists['story.backgrounds'].items[0].payload = 42)]
     ])('drops only the payload write for %s, keeping the block and the payloads', (_, edit) => {
         const doc = broken(edit);
         expect(parseWorld(doc).ok).toBe(false);
@@ -69,7 +69,7 @@ describe('loading a world leniently', () => {
         const block = world.steps[1].blocks[1];
         expect(block).toMatchObject({ type: 'choice', bind: 'background' });
         expect(block).not.toHaveProperty('payloadTarget');
-        expect(world.lists.backgrounds.items).toHaveLength(testWorld.lists.backgrounds.items.length);
+        expect(world.lists['story.backgrounds'].items).toHaveLength(testWorld.lists['story.backgrounds'].items.length);
     });
 
     it('skips a block whose reference points at nothing, and what depended on it', () => {
@@ -93,7 +93,7 @@ describe('loading a world leniently', () => {
     });
 
     it('keeps the rest of the world when a removed list is still used', () => {
-        const doc = broken((world) => delete world.lists['magic-schools']);
+        const doc = broken((world) => delete world.lists['magic.schools']);
         expect(parseWorld(doc).ok).toBe(false);
         const world = loadWorldLeniently(doc, fallback);
         expect(parseWorld(world).ok).toBe(true);

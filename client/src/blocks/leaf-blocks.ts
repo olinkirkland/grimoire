@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { choiceBlock } from './choice';
+import { imagePickerBlock } from './image-picker';
 import { plusMinusBlock } from './plus-minus';
 import { statsBlock } from './stats';
 import { talentPickerBlock } from './talent-picker';
@@ -12,6 +13,7 @@ import { trackerBlock } from './tracker';
 export const leafBlockTypes = [
     textBlock,
     textFieldBlock,
+    imagePickerBlock,
     textListBlock,
     choiceBlock,
     plusMinusBlock,
@@ -31,6 +33,7 @@ const leafTypes = leafBlockTypes.map((blockType) => blockType.type);
 export const leafBlockConfigs = [
     textBlock.config,
     textFieldBlock.config,
+    imagePickerBlock.config,
     textListBlock.config,
     choiceBlock.config,
     plusMinusBlock.config,

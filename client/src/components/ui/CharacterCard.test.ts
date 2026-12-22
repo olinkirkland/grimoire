@@ -8,7 +8,8 @@ const wizard: CharacterSummary = {
     id: 'c1',
     path: 'Wizard',
     name: 'Vera Windflower',
-    world: 'Grimwild'
+    world: 'Grimwild',
+    portrait: null
 };
 
 async function mount(props: { summary: CharacterSummary; edited?: string; onOpen?: (id: string) => void }) {

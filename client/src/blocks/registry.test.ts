@@ -6,6 +6,7 @@ describe('block registry', () => {
         expect(blockTypes.map((blockType) => blockType.type)).toEqual([
             'text',
             'text-field',
+            'image-picker',
             'text-list',
             'choice',
             'plus-minus',

@@ -78,14 +78,16 @@ describe('ChoiceView', () => {
     });
 
     it('offers Backgrounds from their list with text, and a pick writes the payload wises', async () => {
-        mount((candidate) => candidate.source === 'lists.backgrounds');
+        mount((candidate) => candidate.source === 'lists.story.backgrounds');
         const cards = () => [...root.querySelectorAll<HTMLElement>('.toggle-card')];
-        expect(cards().length).toBe(useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists.backgrounds?.items.length);
+        expect(cards().length).toBe(
+            useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists['story.backgrounds']?.items.length
+        );
         cards()[0].click();
         await nextTick();
         const wises = () => useCharacterStore().character.fields['background.wises'];
         const payloadOf = (index: number) => {
-            const item = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists.backgrounds?.items[index];
+            const item = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists['story.backgrounds']?.items[index];
             return typeof item === 'string' ? undefined : item?.payload;
         };
         expect(wises()).toEqual(payloadOf(0));
@@ -96,8 +98,8 @@ describe('ChoiceView', () => {
     });
 
     it('offers Magic schools from their list with their description', () => {
-        mount((candidate) => candidate.source === 'lists.magic-schools');
-        const schools = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists['magic-schools']?.items ?? [];
+        mount((candidate) => candidate.source === 'lists.magic.schools');
+        const schools = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists['magic.schools']?.items ?? [];
         expect(root.querySelectorAll('.toggle-card').length).toBe(schools.length);
         const first = schools[0];
         if (typeof first === 'string' || !first?.description) throw new Error('fixture changed');

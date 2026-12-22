@@ -86,6 +86,13 @@
             "custom": "Your own",
             "custom-placeholder": "Or write your own"
         },
+        "ImagePicker": {
+            "portraits": "Portraits",
+            "url": "Or use an image URL",
+            "url-placeholder": "https://…",
+            "url-invalid": "Use a full https:// link to an image.",
+            "preview": "Your image"
+        },
         "PlusMinus": {
             "plus": "Picked",
             "minus": "Rejected",
@@ -298,6 +305,10 @@
                 "name": "Input Text",
                 "description": "One labeled input, such as a name."
             },
+            "image-picker": {
+                "name": "Image Picker",
+                "description": "A grid of portraits to pick one from, with an optional image URL."
+            },
             "text-list": {
                 "name": "Input Text List",
                 "description": "Several inputs, fixed or growable, such as features."
@@ -414,7 +425,10 @@
             "kind": "Type",
             "tracker-count": "Count",
             "growth": "Growth boxes",
-            "growth-hint": "Boxes unlocked by levelling up."
+            "growth-hint": "Boxes unlocked by levelling up.",
+            "portraits": "Portraits offered",
+            "portraits-hint": "All portraits are offered when none are ticked.",
+            "allow-url": "Allow a custom image URL"
         },
         "BadgeColor": {
             "primary": "Primary (green)",
@@ -506,8 +520,6 @@
             "name": "Name",
             "items": "Items",
             "add-item": "Add item",
-            "tags": "Tags",
-            "tags-hint": "Only help you find this list (e.g. names). They don't count for tag prerequisites.",
             "remove": "Remove list",
             "remove-title": "Remove this list?",
             "remove-body": "“{name}” will be removed from the draft. Nothing in the world uses it. | “{name}” will be removed from the draft. 1 place in the world still uses it; the Problems panel will list it. | “{name}” will be removed from the draft. {n} places in the world still use it; the Problems panel will list them."
@@ -577,9 +589,7 @@
                 "dots": "Dots can't start or end an id, or come two in a row.",
                 "hyphens": "Hyphens can't start or end a part of an id, or come two in a row.",
                 "taken": "Another item of this kind already has this id."
-            },
-            "folder-expand": "Show {name}",
-            "folder-collapse": "Hide {name}"
+            }
         },
         "New": {
             "name": "Name",
