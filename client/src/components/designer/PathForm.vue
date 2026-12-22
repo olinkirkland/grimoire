@@ -1,27 +1,6 @@
 <template>
     <div class="flex flex-col gap-5" data-path-form>
-        <div class="flex items-center justify-between gap-3">
-            <h3 class="path-form__title">{{ t('Designer.Path.title') }}</h3>
-            <div class="flex items-center gap-1.5">
-                <ItemActions
-                    name="path"
-                    :movable="false"
-                    :remove-label="t('Designer.Path.remove')"
-                    :remove-title="t('Designer.Path.remove-title')"
-                    :remove-body="removeBody"
-                    @remove="designer.removePath(index)"
-                />
-                <CloseButton @click="designer.clearSelection()" />
-            </div>
-        </div>
-        <p v-if="!exists" class="path-form__note" data-item-missing>{{ t('Designer.Path.missing') }}</p>
-        <form v-else class="flex flex-col gap-5" @submit.prevent>
-            <TextInput
-                :label="t('Designer.Path.name')"
-                name="name"
-                :value="fields.name"
-                @update="set('name', $event)"
-            />
+        <form v-if="exists" class="flex flex-col gap-5" @submit.prevent>
             <TextInput
                 :label="t('Designer.Path.tagline')"
                 name="tagline"
@@ -37,7 +16,6 @@
                 :value="fields.description"
                 @update="set('description', $event)"
             />
-            <p class="path-form__note" data-item-id>{{ t('Designer.Data.id', { id: fields.id }) }}</p>
             <RefInput
                 :label="t('Designer.Path.core-talent')"
                 name="coreTalent"
@@ -77,20 +55,18 @@
 import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
 import { allTags } from '@/utils/designer-data';
-import { itemRecord, rawItemName, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
+import { itemRecord, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
-import CloseButton from './DrawerCloseButton.vue';
-import ItemActions from './ItemActions.vue';
 import RefInput from '@/components/ui/RefInput.vue';
 import TagPicker from '@/components/ui/TagPicker.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
-// The drawer form of a path (by its place in the draft's `paths`): every field the path schema allows (its core
-// talent picked from the core talents, its other talents from the rest), its actions (move, remove after a
-// confirm) and its problems.
+// A path's form on the Data canvas (by its place in the draft's `paths`): every field the path schema allows but its
+// name and id (those are in the drawer, `DataProperties`), its core talent picked from the core talents, its other
+// talents from the rest, and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -105,26 +81,7 @@ const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).p
 const coreTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, true) : []));
 const otherTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, false) : []));
 
-const removeBody = computed(() =>
-    t('Designer.Path.remove-body', { name: rawItemName(raw.value) || t('Designer.Catalog.untitled-path') })
-);
-
 function set(field: string, value: unknown) {
     designer.setPathField(props.index, field, value);
 }
 </script>
-
-<style scoped lang="scss">
-.path-form__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.path-form__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-</style>

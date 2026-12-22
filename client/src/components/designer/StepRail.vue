@@ -33,13 +33,7 @@
                 <span>{{ t('Designer.Rail.add') }}</span>
             </Button>
         </div>
-        <NewItemModal
-            :open="showNew"
-            :title="t('Designer.New.step-title')"
-            :kinds="['path']"
-            @close="showNew = false"
-            @create="(_kind, name) => onCreate(name)"
-        />
+        <NewStepModal :open="showNew" @close="showNew = false" @create="onCreate" />
     </div>
 </template>
 
@@ -50,7 +44,7 @@ import { pickerStepIndex, talentPages } from '@/utils/catalog-groups';
 import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import NewItemModal from './NewItemModal.vue';
+import NewStepModal from './NewStepModal.vue';
 import StepRailItem from './StepRailItem.vue';
 import TalentPageRailItem from './TalentPageRailItem.vue';
 import { useSortableList } from './use-sortable';

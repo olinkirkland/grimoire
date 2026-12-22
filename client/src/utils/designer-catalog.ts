@@ -1,4 +1,4 @@
-import { newId } from './slug-id';
+import { v4 as uuid } from 'uuid';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -82,14 +82,14 @@ function withItems(document: WorldDocument, key: CatalogKey, items: unknown[]): 
 }
 
 /**
- * Adds a path named `name` at the end (its id: the name's slug and a random suffix), based on the draft's first core
+ * Adds a path named `name` at the end (its id: a uuid), based on the draft's first core
  * talent when it has one. Returns the new document and the path's index.
  */
 export function addPath(document: WorldDocument, name: string): { document: WorldDocument; index: number } {
     const paths = rawItems(document, 'paths');
     const core = talentIdsByCore(document, true)[0];
     const path = {
-        id: newId(name, itemIds(document, 'paths')),
+        id: uuid(),
         name: name.trim(),
         description: NEW_PATH_DESCRIPTION,
         ...(core ? { coreTalent: core } : {})
@@ -98,7 +98,7 @@ export function addPath(document: WorldDocument, name: string): { document: Worl
 }
 
 /**
- * Adds a talent named `name` at the end (its id: the name's slug and a random suffix): a core talent (which paths can
+ * Adds a talent named `name` at the end (its id: a uuid): a core talent (which paths can
  * then name as their `coreTalent`) or, with `core` false, a talent. Returns the new document and the talent's index.
  */
 export function addTalent(
@@ -108,7 +108,7 @@ export function addTalent(
 ): { document: WorldDocument; index: number } {
     const talents = rawItems(document, 'talents');
     const talent = {
-        id: newId(name, itemIds(document, 'talents')),
+        id: uuid(),
         name: name.trim(),
         core,
         text: NEW_TALENT_TEXT

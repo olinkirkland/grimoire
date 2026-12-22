@@ -45,11 +45,13 @@ describe('designer catalog helpers', () => {
         expect(talentIdsByCore(doc([], 'none'), true)).toEqual([]);
     });
 
-    it('adds a path named as typed, with a slug id, at the end, leaving the original alone', () => {
+    it('adds a path named as typed, with a uuid id, at the end, leaving the original alone', () => {
         const once = addPath(ORIGINAL, 'Rogue');
         expect(once.index).toBe(2);
         expect((once.document.paths as unknown[])[2]).toMatchObject({ name: 'Rogue', coreTalent: 'mastery' });
-        expect(ids(once.document, 'paths')[2]).toMatch(/^rogue-[a-z0-9]{4}$/);
+        expect(ids(once.document, 'paths')[2]).toMatch(
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+        );
         expect(ids(ORIGINAL, 'paths')).toEqual(['fighter', 'wizard']);
         const bare = addPath(doc('none', []), 'Rogue');
         expect(bare.index).toBe(0);
@@ -60,7 +62,9 @@ describe('designer catalog helpers', () => {
         const core = addTalent(ORIGINAL, true, 'Sneak');
         expect(core.index).toBe(4);
         expect(ids(core.document, 'talents').slice(0, 4)).toEqual(['mastery', 'spellcraft', 'bulwark', '?']);
-        expect(ids(core.document, 'talents')[4]).toMatch(/^sneak-[a-z0-9]{4}$/);
+        expect(ids(core.document, 'talents')[4]).toMatch(
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+        );
         const added = (core.document.talents as unknown[])[4];
         expect(added).toMatchObject({ name: 'Sneak', core: true });
         expect(added).not.toHaveProperty('path');

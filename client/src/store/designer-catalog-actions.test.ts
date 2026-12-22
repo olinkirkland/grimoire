@@ -111,12 +111,14 @@ describe('designer store: paths & talents', () => {
         store.open('catalog');
         store.addPath('Rogue');
         expect(ids(store.draft, 'paths').slice(0, 2)).toEqual(['fighter', 'wizard']);
-        expect(ids(store.draft, 'paths')[2]).toMatch(/^rogue-[a-z0-9]{4}$/);
+        expect(ids(store.draft, 'paths')[2]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
         expect(store.view).toBe('catalog');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
         store.selectTalentPage(2);
         store.addTalent(false, 'Dodge');
-        expect(ids(store.draft, 'talents')[3]).toMatch(/^dodge-[a-z0-9]{4}$/);
+        expect(ids(store.draft, 'talents')[3]).toMatch(
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+        );
         expect(store.selection).toEqual({ kind: 'talent', index: 3 });
         expect(store.dataFilter).toBe('talent');
         store.addTalent(true, 'Grit');
@@ -160,7 +162,7 @@ describe('designer store: paths & talents', () => {
         expect(store.dataFilter).toBe('list');
         const list = store.selection as { kind: string; id: string };
         expect(list.kind).toBe('list');
-        expect(list.id).toMatch(/^loot-[a-z0-9]{4}$/);
+        expect(list.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
         store.selectPath(1);
         store.addData('talent', 'Dodge');
         const talents = store.draft?.talents as { id: string; core: boolean; name: string }[];
@@ -169,6 +171,35 @@ describe('designer store: paths & talents', () => {
         store.addData('path', 'Rogue');
         expect(store.selection).toEqual({ kind: 'path', index: 2 });
         expect(store.dataFilter).toBe('path');
+    });
+
+    it('names new data "Untitled …" by default and keeps names unique within a kind, on add and on settle', () => {
+        const store = useDesignerStore();
+        store.open('catalog');
+        const pathNames = () => (store.draft?.paths as { name: string }[]).map((path) => path.name);
+        store.addData('path');
+        store.addData('path');
+        expect(pathNames().slice(2)).toEqual(['Untitled Path', 'Untitled Path (2)']);
+        store.addData('path', 'Fighter');
+        expect(pathNames()[4]).toBe('Fighter (2)');
+        store.addData('list');
+        const listId = (store.selection as { id: string }).id;
+        expect((store.draft?.lists as Record<string, { label: string }>)[listId].label).toBe('Untitled List');
+        store.addData('talent', 'Fighter');
+        expect((store.draft?.talents as { name: string }[])[3].name).toBe('Fighter');
+        // A rename is written as typed; settling it numbers a clash and leaves a free name alone.
+        store.setPathField(3, 'name', 'Untitled Path');
+        expect(pathNames()[3]).toBe('Untitled Path');
+        store.settleDataName('path', 3);
+        // Its own old name, "Untitled Path (2)", is free again.
+        expect(pathNames()[3]).toBe('Untitled Path (2)');
+        store.settleDataName('path', 0);
+        expect(pathNames()[0]).toBe('Fighter');
+        store.addData('list');
+        const second = (store.selection as { id: string }).id;
+        store.renameList(second, 'untitled list');
+        store.settleDataName('list', second);
+        expect((store.draft?.lists as Record<string, { label: string }>)[second].label).toBe('untitled list (2)');
     });
 
     it('always selects something in Data mode: on entering, on a category switch, after a delete', () => {

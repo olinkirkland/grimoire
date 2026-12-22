@@ -10,6 +10,7 @@
             :data-field="name"
             v-bind="NO_AUTOFILL"
             @input="onInput"
+            @blur="emit('blur')"
         ></textarea>
         <input
             v-else
@@ -20,6 +21,7 @@
             :data-field="name"
             v-bind="NO_AUTOFILL"
             @input="onInput"
+            @blur="emit('blur')"
         />
     </FieldShell>
 </template>
@@ -31,7 +33,7 @@ import { useId } from 'vue';
 import FieldShell from './FieldShell.vue';
 
 // A text field of a block form. An optional field emptied emits `undefined`, so its key is removed instead of
-// storing an empty string. A stored value of the wrong type shows as its JSON, ready to be typed over.
+// storing an empty string. Blur tells the parent typing is done. A stored value of the wrong type shows as its JSON, ready to be typed over.
 const props = defineProps<{
     label: string;
     value: unknown;
@@ -41,7 +43,7 @@ const props = defineProps<{
     hint?: string;
     placeholder?: string;
 }>();
-const emit = defineEmits<{ update: [value: string | undefined] }>();
+const emit = defineEmits<{ update: [value: string | undefined]; blur: [] }>();
 const id = useId();
 
 function onInput(event: Event) {

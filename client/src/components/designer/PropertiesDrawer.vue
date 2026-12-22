@@ -4,20 +4,17 @@
         :aria-label="t('Designer.Drawer.label')"
         data-properties-drawer
     >
-        <PathForm
-            v-if="designer.selection?.kind === 'path'"
-            :key="`path-${designer.selection.index}`"
-            :index="designer.selection.index"
+        <DataProperties
+            v-if="designer.selection?.kind === 'path' || designer.selection?.kind === 'talent'"
+            :key="`${designer.selection.kind}-${designer.selection.index}`"
+            :kind="designer.selection.kind"
+            :at="designer.selection.index"
         />
-        <TalentForm
-            v-else-if="designer.selection?.kind === 'talent'"
-            :key="`talent-${designer.selection.index}`"
-            :index="designer.selection.index"
-        />
-        <ListProperties
+        <DataProperties
             v-else-if="designer.selection?.kind === 'list'"
             :key="`list-${designer.selection.id}`"
-            :list-id="designer.selection.id"
+            kind="list"
+            :at="designer.selection.id"
         />
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
@@ -56,7 +53,8 @@
                 :key="`step-${designer.stepIndex}`"
                 :index="designer.stepIndex"
             />
-            <div v-else-if="designer.blockOwner?.kind === 'talent' && talentExists">
+            <div v-else-if="designer.blockOwner?.kind === 'talent' && talentExists" class="flex flex-col gap-2.5">
+                <p class="properties-drawer__note" data-talent-page-note>{{ t('Designer.Canvas.page-intro') }}</p>
                 <Button
                     full-width
                     data-action="talent-properties"
@@ -87,15 +85,14 @@ import BlockActions from './BlockActions.vue';
 import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
-import PathForm from './PathForm.vue';
+import DataProperties from './DataProperties.vue';
 import StepProperties from './StepProperties.vue';
-import ListProperties from './ListProperties.vue';
-import TalentForm from './TalentForm.vue';
 
-// The properties drawer: a path's or talent's form, or a list (read-only); or the selected block's designer form,
+// The properties drawer: the selected path's, talent's or list's Properties (name, id, remove; the rest of its form
+// is on the Data canvas); or the selected block's designer form,
 // headed by its type's name, with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
 // naming the frame with a button that selects it; or, with nothing selected, the step's
-// properties (for a step) or a button that opens the talent's properties in Data mode (for a talent page), then a
+// properties (for a step) or a note on when players see it and a button that opens the talent's properties in Data mode (for a talent page), then a
 // rule and the block palette for the step or talent page on the canvas.
 const { t } = useI18n();
 const designer = useDesignerStore();

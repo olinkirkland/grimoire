@@ -24,9 +24,9 @@
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
             <div v-if="!listed.length" class="flex flex-col gap-3 px-3" data-data-empty>
                 <p class="data-panel__empty">{{ t('Designer.Data.empty-cta') }}</p>
-                <Button primary full-width data-action="add-first" @click="showNew = true">
+                <Button primary full-width data-action="add-first" @click="create">
                     <i class="fas fa-plus-circle"></i>
-                    <span>{{ t('Designer.Data.new') }}</span>
+                    <span>{{ t(`Designer.Data.new.${designer.dataFilter}`) }}</span>
                 </Button>
             </div>
             <p v-else-if="!shown.length" class="data-panel__empty px-3" data-data-no-match>
@@ -69,19 +69,11 @@
             </ul>
         </div>
         <div class="data-panel__foot p-3">
-            <Button primary full-width data-action="new-data" @click="showNew = true">
+            <Button primary full-width data-action="new-data" :data-kind="designer.dataFilter" @click="create">
                 <i class="fas fa-plus-circle"></i>
-                <span>{{ t('Designer.Data.new') }}</span>
+                <span>{{ t(`Designer.Data.new.${designer.dataFilter}`) }}</span>
             </Button>
         </div>
-        <NewItemModal
-            :open="showNew"
-            :title="t('Designer.Data.new-title')"
-            :kinds="NEW_KINDS"
-            :initial-kind="initialKind"
-            @close="showNew = false"
-            @create="create"
-        />
     </div>
 </template>
 
@@ -99,29 +91,23 @@ import {
     isCoreItem,
     isSelectedData,
     sortedDataItems,
-    type DataItem,
-    type DataKind
+    type DataItem
 } from '@/utils/designer-data';
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import NewItemModal from './NewItemModal.vue';
 import RailListItem from './RailListItem.vue';
 
 // Data mode of the left panel: the category chips (paths, talents, lists; one at a time) and a
 // search box (by name or tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (talents: core first, a rule, then the rest; a talent with a page shows a Page badge). An empty
-// category shows an add button where the list would be. New Data (a dialog: pick path, talent or list, type a name)
-// is pinned at the bottom. Something in the list is always selected; its form fills the
-// wide properties panel.
+// category shows an add button where the list would be. New Path, New Talent or New List (following the category;
+// it adds an "Untitled …" item at once and selects it) is pinned at the bottom. Something in the list is always selected; its form fills the
+// canvas and its name and id the drawer.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const NEW_KINDS: DataKind[] = ['path', 'talent', 'list'];
-const showNew = ref(false);
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
 const shown = computed(() => filterDataItems(items.value, designer.dataFilter, designer.dataQuery));
-/** The dialog starts on the listed category. */
-const initialKind = computed((): DataKind => designer.dataFilter);
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
@@ -129,10 +115,10 @@ function select(item: DataItem) {
     else designer.selectTalent(item.index);
 }
 
-function create(kind: DataKind, name: string) {
-    showNew.value = false;
+/** Adds an "Untitled …" item of the listed category straight away and selects it. */
+function create() {
     designer.setDataQuery('');
-    designer.addData(kind, name);
+    designer.addData(designer.dataFilter);
 }
 </script>
 

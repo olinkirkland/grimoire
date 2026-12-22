@@ -1,16 +1,6 @@
 <template>
     <section class="flex flex-col gap-5" data-list-properties>
-        <div class="flex items-center justify-between gap-3">
-            <h3 class="list-properties__title">{{ t('Designer.ListData.title') }}</h3>
-            <CloseButton @click="designer.clearSelection()" />
-        </div>
         <form class="flex flex-col gap-3" @submit.prevent>
-            <TextInput
-                :label="t('Designer.ListData.name')"
-                name="name"
-                :value="label"
-                @update="designer.renameList(listId, $event ?? '')"
-            />
             <TagPicker
                 :label="t('Designer.ListData.tags')"
                 name="tags"
@@ -25,7 +15,6 @@
                 @select="designer.setDataQuery($event)"
             />
         </form>
-        <p class="list-properties__note">{{ t('Designer.ListData.id', { id: listId }) }}</p>
         <div class="flex flex-col gap-2.5">
             <h4 class="list-properties__title">{{ t('Designer.ListData.items') }}</h4>
             <ol ref="itemList" class="flex flex-col gap-2" data-list-items>
@@ -60,24 +49,20 @@
 import Button from '@/components/ui/Button.vue';
 import ListItemRow from '@/components/ui/ListItemRow.vue';
 import TagPicker from '@/components/ui/TagPicker.vue';
-import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { draftRefs } from '@/utils/block-fields';
-import { itemRecord } from '@/utils/designer-catalog';
 import { allTags, rawLists, rawTags } from '@/utils/designer-data';
 import { listItemFields, rawListItems } from '@/utils/list-items';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import CloseButton from './DrawerCloseButton.vue';
 import { useSortableList } from './use-sortable';
 
-// A list in the drawer: its name and id, then its items, one row each (label, drag grip, expand to text and
+// A list's form on the Data canvas (its name and id are in the drawer, `DataProperties`): its tags, then its items, one row each (label, drag grip, expand to text and
 // payload, remove) and Add item. Rows reorder by dragging their grip; an expanded row stays expanded as it moves.
 const props = defineProps<{ listId: string }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const label = computed(() => itemRecord(designer.draft ? rawLists(designer.draft)[props.listId] : undefined).label);
 const tags = computed(() => rawTags(designer.draft ? rawLists(designer.draft)[props.listId] : undefined));
 const suggestions = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const items = computed(() => (designer.draft ? rawListItems(designer.draft, props.listId).map(listItemFields) : []));
@@ -124,12 +109,6 @@ useSortableList(itemList, {
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.list-properties__note {
-    font-size: 1.4rem;
-    font-style: italic;
     color: var(--surface-dark);
 }
 </style>
