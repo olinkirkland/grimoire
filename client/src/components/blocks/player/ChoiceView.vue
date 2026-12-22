@@ -174,7 +174,7 @@ function onCustom(text: string) {
             border-radius: var(--radius);
             background-color: var(--option-fill);
 
-            &:hover:not(.dimmed) {
+            &:hover:not(.dimmed, .selected) {
                 background-color: var(--option-fill-hover);
             }
 
