@@ -2,7 +2,7 @@
     <main class="create world-page flex flex-col grow min-h-0" :data-theme="theme">
         <CreationRail class="shrink-0" :entries="entries" :current="currentIndex" :missing="missing" :labels="labels" />
         <section class="create__content grow overflow-y-auto overflow-x-hidden p-6 max-md:p-3">
-            <div class="create__column flex flex-col gap-4 mx-auto">
+            <div class="create__column flex flex-col gap-4 mx-auto w-full">
                 <Notice
                     v-if="characterStore.notice"
                     :message="t(`Notice.${characterStore.notice}`)"
