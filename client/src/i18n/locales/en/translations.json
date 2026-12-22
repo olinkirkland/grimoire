@@ -78,7 +78,8 @@
         },
         "TextList": {
             "add": "Add",
-            "remove": "Remove"
+            "remove": "Remove",
+            "remove-entry": "Remove entry {n}"
         },
         "Choice": {
             "no-options": "Nothing to choose from yet. Earlier answers fill this list.",
