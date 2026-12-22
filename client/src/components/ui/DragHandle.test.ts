@@ -1,17 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createApp, h } from 'vue';
+import i18n from '@/i18n/locale';
 import DragHandle from './DragHandle.vue';
 
 describe('DragHandle', () => {
-    it('renders the grip with the drag attribute and an accessible label', () => {
+    it('renders a focusable grip with the drag attribute and an accessible label', () => {
         const root = document.createElement('div');
-        const app = createApp({ render: () => h(DragHandle, { label: 'Drag to move' }) });
+        const app = createApp({ render: () => h(DragHandle, { item: 'Identity' }) });
+        app.use(i18n);
         app.mount(root);
         const handle = root.firstElementChild as HTMLElement;
         expect(handle.hasAttribute('data-drag-handle')).toBe(true);
         expect(handle.classList.contains('drag-handle')).toBe(true);
-        expect(handle.getAttribute('aria-label')).toBe('Drag to move');
+        expect(handle.getAttribute('aria-label')).toBe('Reorder Identity');
+        expect(handle.getAttribute('tabindex')).toBe('0');
+        expect(handle.getAttribute('role')).toBe('button');
         expect(handle.querySelector('i.fa-grip-vertical')).not.toBeNull();
         app.unmount();
     });
@@ -22,5 +26,6 @@ describe('DragHandle', () => {
         expect(scss).toContain('.drag-host:hover .drag-handle');
         expect(scss).toContain('.drag-host:focus-within .drag-handle');
         expect(scss).toContain('.sortable-fallback .drag-handle');
+        expect(scss).toMatch(/\.drag-handle:focus-visible\s*\{[^}]*outline:/);
     });
 });

@@ -7,7 +7,10 @@
                 class="list-editor__row drag-host flex items-start gap-1.5 p-2"
                 data-list-row
             >
-                <DragHandle class="list-editor__handle px-2 py-2" :label="t('Designer.ListItem.drag')" />
+                <DragHandle
+                    class="list-editor__handle px-2 py-2"
+                    :item="t('Designer.List.row', { list: label, n: index + 1 })"
+                />
                 <div class="grow flex flex-col gap-2 min-w-0">
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>
