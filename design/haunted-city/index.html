@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Haunted City: four variations</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+            }
+            body {
+                max-width: 60rem;
+                margin: 0 auto;
+                padding: 3rem 1.25rem;
+                background: #1b1b1b;
+                color: #ececec;
+                font:
+                    1rem/1.5 system-ui,
+                    sans-serif;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+            p {
+                max-width: 44rem;
+                margin-top: 0.5rem;
+                color: #c4c4c4;
+            }
+            ul {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+                gap: 1rem;
+                margin: 2rem 0;
+                padding: 0;
+                list-style: none;
+            }
+            a {
+                display: block;
+                height: 100%;
+                padding: 1.25rem;
+                color: inherit;
+                text-decoration: none;
+                background: #2a2a2a;
+                border: 1px solid #555;
+            }
+            a:hover {
+                border-color: #ff8a1f;
+            }
+            a:focus-visible {
+                outline: 2px solid #ffb163;
+                outline-offset: 3px;
+            }
+            h2 {
+                font-size: 1.25rem;
+                color: #ff9838;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Haunted City: four variations</h1>
+        <p>
+            One Grimoire creation page, four directions for the new dark theme. The content is identical, and choices,
+            chips, picks, steps and the select all respond. "Burn the papers" opens the confirm modal.
+        </p>
+        <ul>
+            <li>
+                <a href="1-gaslight.html"
+                    ><h2>1. Gaslight</h2>
+                    <p>
+                        Soft charcoal panels on dark damask, white pill buttons, and orange kept only for what you have
+                        chosen. The closest to Grimoire today.
+                    </p></a
+                >
+            </li>
+            <li>
+                <a href="2-foundry.html"
+                    ><h2>2. Foundry</h2>
+                    <p>
+                        Riveted steel plates, square corners, condensed capitals and a hazard stripe. The most orange:
+                        anything selected is a solid orange block.
+                    </p></a
+                >
+            </li>
+            <li>
+                <a href="3-ember-fog.html"
+                    ><h2>3. Ember Fog</h2>
+                    <p>
+                        Near-black with fog and glass panels. Orange is light rather than paint: thin outlines and glows
+                        around whatever is lit.
+                    </p></a
+                >
+            </li>
+            <li>
+                <a href="4-night-edition.html"
+                    ><h2>4. Night Edition</h2>
+                    <p>
+                        A newspaper printed white on black: big headlines, rules instead of boxes, halftone dots.
+                        Selections invert to white, and orange is a small spot color.
+                    </p></a
+                >
+            </li>
+        </ul>
+        <p>
+            Some fonts load from <code>client/node_modules</code>, so run <code>npm install</code> first to see the
+            intended type. Without it, those pages fall back to system fonts.
+        </p>
+    </body>
+</html>
