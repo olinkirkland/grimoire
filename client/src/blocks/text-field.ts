@@ -1,12 +1,14 @@
 import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { suggestionSchema } from './suggestion';
 
 /** One labeled input. */
 export const textFieldConfig = z.strictObject({
     type: z.literal('text-field'),
     label: gameTextSchema,
     placeholder: gameTextSchema.optional(),
+    suggestion: suggestionSchema.optional(),
     bind: bindPathSchema
 });
 

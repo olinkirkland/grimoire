@@ -1,6 +1,7 @@
 import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { suggestionSchema } from './suggestion';
 
 /** N inputs, fixed or growable up to `max`. */
 export const textListConfig = z
@@ -10,6 +11,7 @@ export const textListConfig = z
         growable: z.boolean().optional(),
         max: z.int().min(1).optional(),
         placeholders: z.array(gameTextSchema).optional(),
+        suggestion: suggestionSchema.optional(),
         bind: bindPathSchema
     })
     .refine((config) => config.max === undefined || config.max >= config.count, {
