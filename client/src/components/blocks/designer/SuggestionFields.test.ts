@@ -1,5 +1,6 @@
 import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
+import { chooseOption } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -65,10 +66,7 @@ const BLOCK = { type: 'text-field', label: 'Name', bind: 'name' };
 const LIST = { type: 'text-list', count: 2, bind: 'look' };
 
 async function choose(root: HTMLElement, selector: string, value: string) {
-    const select = root.querySelector(selector) as HTMLSelectElement;
-    select.value = value;
-    select.dispatchEvent(new Event('change'));
-    await nextTick();
+    await chooseOption(root.querySelector(selector), value);
 }
 
 describe('suggestion fields', () => {
@@ -145,7 +143,7 @@ describe('suggestion fields', () => {
 
     it('disables "Different per entry" while players can add entries', () => {
         const { root } = mountForm(TextListForm, { ...LIST, growable: true, suggestion: { enabled: true, lists: [] } });
-        const select = root.querySelector<HTMLSelectElement>('[data-field="suggestion-mode"]');
+        const select = root.querySelector<HTMLButtonElement>('[data-field="suggestion-mode"]');
         expect(select?.disabled).toBe(true);
         expect(root.textContent).toContain('Players can add entries');
     });

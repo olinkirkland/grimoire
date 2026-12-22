@@ -1,6 +1,7 @@
 import { blockTypes, type BlockTypeName } from '@/blocks/registry';
 import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
+import { chooseOption, selectValue, selectValues } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -62,6 +63,10 @@ async function choose(root: HTMLElement, selector: string, value: string) {
     await nextTick();
 }
 
+async function chooseSelect(root: HTMLElement, selector: string, value: string) {
+    await chooseOption(root.querySelector(selector), value);
+}
+
 describe('designer block forms', () => {
     beforeEach(() => {
         localStorage.clear();
@@ -100,23 +105,24 @@ describe('designer block forms', () => {
 
     it('enables the badge color only while the badge has text, and resets it when emptied', async () => {
         const { root, last } = mountForm('text', { type: 'text', body: 'Hi', badgeColor: 'primary' });
-        const select = () => root.querySelector<HTMLSelectElement>('[data-field="badgeColor"]');
-        const values = () => Array.from(select()?.options ?? []).map((option) => option.value);
+        const select = () => root.querySelector<HTMLButtonElement>('[data-field="badgeColor"]');
+        const values = () => selectValues(select());
         expect(select()?.disabled).toBe(true);
-        expect(select()?.value).toBe('');
+        expect(selectValue(select())).toBe('');
         await type(root, '[data-field="badge"]', '   ');
         expect(last()).not.toHaveProperty('badgeColor');
         expect(select()?.disabled).toBe(true);
         await type(root, '[data-field="badge"]', 'Read first');
         expect(select()?.disabled).toBe(false);
-        expect(values()).toEqual(['primary', 'secondary', 'surface']);
-        expect(select()?.value).toBe('surface');
-        await choose(root, '[data-field="badgeColor"]', 'primary');
+        expect(await values()).toEqual(['primary', 'secondary', 'surface']);
+        expect(selectValue(select())).toBe('surface');
+        await chooseSelect(root, '[data-field="badgeColor"]', 'primary');
         expect(last()).toMatchObject({ badge: 'Read first', badgeColor: 'primary' });
         await type(root, '[data-field="badge"]', '');
         expect(last()).toEqual({ type: 'text', body: 'Hi' });
         expect(select()?.disabled).toBe(true);
-        expect(values()).toEqual(['', 'primary', 'secondary', 'surface']);
+        expect(selectValue(select())).toBe('');
+        expect(select()?.textContent?.trim()).toBe('(none)');
     });
 
     it('writes whole numbers and removes an emptied number', async () => {

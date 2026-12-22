@@ -1,5 +1,6 @@
 import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
+import { chooseOption, selectValues } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -63,11 +64,9 @@ describe('FrameForm', () => {
 
     it('offers plain and glass and writes the chosen style', async () => {
         const { root, last } = mountForm(FRAME);
-        const select = root.querySelector('[data-field="style"]') as HTMLSelectElement;
-        expect(Array.from(select.options).map((option) => option.value)).toEqual(['plain', 'glass']);
-        select.value = 'glass';
-        select.dispatchEvent(new Event('change'));
-        await nextTick();
+        const select = root.querySelector('[data-field="style"]');
+        expect(await selectValues(select)).toEqual(['plain', 'glass']);
+        await chooseOption(select, 'glass');
         expect(last()).toEqual({ ...FRAME, style: 'glass' });
         expect(root.querySelector('[data-field="name"]')).toBeNull();
     });
