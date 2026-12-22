@@ -37,7 +37,7 @@
         <footer class="create__footer shrink-0 flex justify-center gap-1.5 p-4">
             <Button
                 data-action="home"
-                :title="t('Create.home')"
+                v-tooltip="t('Create.home')"
                 :aria-label="t('Create.home')"
                 @click="router.push({ name: PageName.HOME })"
             >
@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import { characterPathId, talentPath } from '@/utils/path-talents';
 import BlockList from '@/components/blocks/player/BlockList.vue';
 import TalentCard from '@/components/blocks/player/TalentCard.vue';

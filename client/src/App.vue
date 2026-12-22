@@ -7,11 +7,14 @@
             </Transition>
         </router-view>
         <JsonInspector />
+        <Tooltip :id="TOOLTIP_ID" :text="tooltipState.text" :anchor="tooltipState.anchor" />
     </div>
 </template>
 
 <script setup lang="ts">
 import JsonInspector from '@/components/JsonInspector.vue';
+import Tooltip from '@/components/ui/Tooltip.vue';
+import { TOOLTIP_ID, tooltipState } from '@/controllers/tooltip';
 import { applyTheme, DEFAULT_THEME } from '@/utils/theme';
 
 // The app shows Grimwild Light; a world's theme is set only on that world's own pages (utils/theme.ts).

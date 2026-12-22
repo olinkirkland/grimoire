@@ -23,6 +23,10 @@ function onChange(event: Event) {
     font-size: 1.4rem;
     cursor: pointer;
 
+    &:has(input:disabled) {
+        cursor: default;
+    }
+
     input {
         flex: none;
         appearance: none;
@@ -64,7 +68,7 @@ function onChange(event: Event) {
 
         &:disabled {
             opacity: 0.5;
-            cursor: not-allowed;
+            cursor: default;
         }
     }
 }

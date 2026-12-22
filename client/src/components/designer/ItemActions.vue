@@ -4,7 +4,7 @@
             v-if="movable"
             icon
             :disabled="first"
-            :title="upLabel"
+            v-tooltip="upLabel"
             :aria-label="upLabel"
             :data-action="`move-${name}-up`"
             @click="emit('move', -1)"
@@ -15,7 +15,7 @@
             v-if="movable"
             icon
             :disabled="last"
-            :title="downLabel"
+            v-tooltip="downLabel"
             :aria-label="downLabel"
             :data-action="`move-${name}-down`"
             @click="emit('move', 1)"
@@ -28,7 +28,7 @@
         <Button
             v-else
             icon
-            :title="removeLabel"
+            v-tooltip="removeLabel"
             :aria-label="removeLabel"
             :data-action="`remove-${name}`"
             @click="removing = true"
@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { ref } from 'vue';

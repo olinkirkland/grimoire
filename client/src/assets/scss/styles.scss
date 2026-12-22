@@ -263,6 +263,11 @@ a {
     }
 }
 
+// Disabled controls keep the default cursor (never a "no entry" one) and show no hover or active styles (#146).
+:disabled {
+    cursor: default;
+}
+
 label {
     font-size: 1.4rem;
     font-weight: normal;

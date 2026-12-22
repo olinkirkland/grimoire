@@ -65,7 +65,6 @@ const worldStore = useWorldStore();
 
 .pick-world__card--disabled {
     opacity: 0.6;
-    cursor: not-allowed;
 }
 
 .pick-world__reason {

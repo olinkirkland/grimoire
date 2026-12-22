@@ -3,7 +3,7 @@
         <Button
             :icon="compact"
             :disabled="!canRoll"
-            :title="compact ? randomizeLabel : undefined"
+            v-tooltip="compact ? randomizeLabel : undefined"
             :aria-label="compact ? randomizeLabel : undefined"
             data-action="randomize"
             @click="randomize"
@@ -15,7 +15,7 @@
             v-if="showModalButton"
             icon
             :disabled="!canRoll"
-            :title="moreLabel"
+            v-tooltip="moreLabel"
             :aria-label="moreLabel"
             data-action="suggestion-modal"
             @click="modalOpen = true"
@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { randomSuggestion, usableLists, type SuggestionLists, type SuggestionSource } from '@/utils/suggestion';
 import { computed, ref } from 'vue';

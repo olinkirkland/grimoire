@@ -15,7 +15,7 @@
                         v-for="item in missing[index] ?? []"
                         :key="item.kind"
                         class="creation-rail__missing"
-                        :title="t(`Create.Missing.${item.kind}`, { count: item.count }, item.count)"
+                        v-tooltip="t(`Create.Missing.${item.kind}`, { count: item.count }, item.count)"
                     >
                         {{ t(`Create.Missing.short-${item.kind}`, { count: item.count }) }}
                     </span>
@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import type { Missing } from '@/utils/missing-picks';
 import { onMounted, ref, watch } from 'vue';

@@ -1,7 +1,7 @@
 <template>
     <Button
         icon
-        :title="t('Designer.Drawer.close')"
+        v-tooltip="t('Designer.Drawer.close')"
         :aria-label="t('Designer.Drawer.close')"
         data-action="close-drawer"
     >
@@ -10,6 +10,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { useI18n } from 'vue-i18n';
 

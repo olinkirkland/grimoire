@@ -13,7 +13,7 @@
                     square
                     data-action="open-settings"
                     :aria-label="t('AppSettings.open')"
-                    :title="t('AppSettings.open')"
+                    v-tooltip="t('AppSettings.open')"
                     @click="emit('settings')"
                 >
                     <i class="fas fa-cog" aria-hidden="true"></i>
@@ -25,6 +25,7 @@
 
 <script setup lang="ts">
 // Home's top band: the logo and tagline on the left, the world library and app Settings on the right.
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { useI18n } from 'vue-i18n';
 

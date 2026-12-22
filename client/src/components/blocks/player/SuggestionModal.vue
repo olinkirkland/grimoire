@@ -18,7 +18,7 @@
                     <Button
                         icon
                         :disabled="locked.has(id)"
-                        :title="t('Create.Suggestion.reroll', { list: listLabel(id) })"
+                        v-tooltip="t('Create.Suggestion.reroll', { list: listLabel(id) })"
                         :aria-label="t('Create.Suggestion.reroll', { list: listLabel(id) })"
                         data-action="reroll"
                         @click="reroll(id)"
@@ -28,7 +28,7 @@
                     <Button
                         icon
                         :pressed="locked.has(id)"
-                        :title="lockLabel(id)"
+                        v-tooltip="lockLabel(id)"
                         :aria-label="lockLabel(id)"
                         :aria-pressed="locked.has(id)"
                         data-action="lock"
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';

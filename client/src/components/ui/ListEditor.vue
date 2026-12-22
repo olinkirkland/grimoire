@@ -10,7 +10,7 @@
                         icon
                         type="button"
                         :disabled="index === 0"
-                        :title="t('Designer.List.up')"
+                        v-tooltip="t('Designer.List.up')"
                         :aria-label="t('Designer.List.up')"
                         data-action="list-up"
                         @click="move(index, -1)"
@@ -21,7 +21,7 @@
                         icon
                         type="button"
                         :disabled="index === items.length - 1"
-                        :title="t('Designer.List.down')"
+                        v-tooltip="t('Designer.List.down')"
                         :aria-label="t('Designer.List.down')"
                         data-action="list-down"
                         @click="move(index, 1)"
@@ -31,7 +31,7 @@
                     <Button
                         icon
                         type="button"
-                        :title="t('Designer.List.remove')"
+                        v-tooltip="t('Designer.List.remove')"
                         :aria-label="t('Designer.List.remove')"
                         data-action="list-remove"
                         @click="remove(index)"
@@ -52,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { useI18n } from 'vue-i18n';
 import FieldShell from './FieldShell.vue';

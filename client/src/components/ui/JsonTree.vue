@@ -58,7 +58,7 @@
                     class="json-tree__copy ml-auto px-1"
                     type="button"
                     tabindex="-1"
-                    :title="t('Inspector.copy-path')"
+                    v-tooltip="t('Inspector.copy-path')"
                     :aria-label="t('Inspector.copy-path-of', { path: row.id })"
                     @click.stop="emit('copy-path', row.id)"
                 >
@@ -70,6 +70,7 @@
 </template>
 
 <script setup lang="ts">
+import { vTooltip } from '@/directives/tooltip';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { flattenTree, initialExpanded, searchTree, splitMatches, type TreeRow } from '@/utils/json-tree';
 import { computed, nextTick, ref, watch } from 'vue';

@@ -1,7 +1,7 @@
 <template>
     <Button
         data-action="settings"
-        :title="t('Settings.open')"
+        v-tooltip="t('Settings.open')"
         :aria-label="t('Settings.open')"
         aria-haspopup="dialog"
         @click="settingsOpen = true"
@@ -31,6 +31,7 @@
 
 <script setup lang="ts">
 // The editor's Settings: for now only deleting the character, which asks first because it can't be undone.
+import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
