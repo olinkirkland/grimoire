@@ -1,4 +1,4 @@
-## Batch 1
+## Batch 1 D&D (1)
 
 - [x] Tiefling Bard with dusky violet skin, curled obsidian horns, a velvet plum doublet, and a lute slung over one shoulder.
 - [x] Dragonborn Paladin with bronze-scaled skin, broad horns, sun-bleached tabard over plate armor, and a notched greatsword in a leather scabbard.
@@ -10,7 +10,7 @@
 - [x] Aasimar Warlock with golden-brown skin, faint starlight freckles, a tattered charcoal cloak, and a lantern burning with pale green flame.
 - [x] Firbolg Druid with soft rose-tinted skin, moss-dusted shoulders, woven bark bracers, and a gnarled oak staff.
 
-## Batch 2
+## Batch 2 D&D (2)
 
 - [x] Dwarf Cleric with weathered ruddy skin, a braided copper beard, dented chainmail beneath a heavy wool surcoat, and a warhammer hung from his belt.
 - [x] Tabaxi Ranger with spotted ochre fur, tufted ears, a worn leather jerkin, and a longbow braced across her chest.
@@ -20,3 +20,16 @@
 - [ ] Human Swashbuckler with sun-bronzed skin, a braided salt-and-pepper goatee, an unbuttoned linen shirt under a faded leather vest, and a basket-hilted rapier at his hip.
 - [ ] Wood Elf Beast Master with warm olive skin, leaf-tangled auburn hair, mottled green leather armor, and a curved hunting horn slung from a braided cord.
 - [ ] Kobold Alchemist with rust-red scales, oversized amber eyes, a oversized burlap coat lined with glass vials, and a smoking brass vial clutched in one claw.
+
+## Batch 3 D&D (3)
+
+- [x] **Tycherosi Whisper** with pale, ash-gray skin, solid black eyes, a tattered velvet frock coat lined with silver spirit charms, and a glowing ghost-key clutched in one clawed hand.
+- [x] **Skovlander Cutter** with a scarred, weathered face, cold blue eyes, a heavy oiled-leather greatcoat lined with hidden throwing knives, and a notched naval cutlass resting over one shoulder.
+- [ ] **Akorosi Lurk** with soot-smudged cheeks, sharp hazel eyes, a fitted charcoal-wool cloak lined with lockpicks and dark-glass lenses, and a coiled grappling hook held in one gloved hand.
+- [ ] **Iruvian Slide** with olive skin, kohl-rimmed dark eyes, a crimson silk waistcoat lined with forged credentials and powdered poisons, and a gold-topped cane balanced in one ringed hand.
+- [ ] **Severosi Hound** with wind-burned skin, intense gray eyes, a patched canvas duster lined with brass cartridges, and a long-barreled electroplasmic rifle cradled in both arms.
+- [ ] **Dagger Islander Leech** with sea-sprayed bronze skin, bright green eyes, a rubberized slicker lined with surgical tools and glowing leech jars, and a ticking brass grenade held in one stained hand.
+- [ ] **Akorosi Spider** with a manicured white beard, calculating brown eyes, a tailored pinstripe suit lined with coded ledgers, and a silver pocket watch dangling from one pale hand.
+- [ ] **Hull Whisper** with a riveted brass faceplate, glowing blue optical lenses, a frayed clerical cassock lined with copper grounding wires, and a crackling lightning hook gripped in one iron claw.
+- [ ] **Tycherosi Lurk** with faint iridescent scales along the neck, slit-pupil amber eyes, a shadowy hooded mantle lined with smoke bombs, and a pair of serrated climbing claws strapped to both wrists.
+- [ ] **Skovlander Leech** with soot-stained knuckles, sunken tired eyes, a heavy canvas apron lined with wrenches and spark-craft batteries, and a hissing rivet gun clutched in one grease-blackened hand.
