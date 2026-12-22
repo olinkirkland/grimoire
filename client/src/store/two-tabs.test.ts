@@ -250,17 +250,35 @@ describe('a tab that hears of changes', () => {
 
     it('can still read the characters of a world deleted in the other', async () => {
         const [one, two] = await openTwo();
+        // The copy stored with the character is older than the world.
+        await one.worlds.saveWorld('w1', { ...testWorld, name: 'Newer' });
+        await settle();
+        one.write.mockClear();
         one.characters.deleteWorld('w1');
         await settle();
+        // The copies its characters keep are stored in one go with the deletion.
+        expect(one.write).toHaveBeenCalledOnce();
+        expect(one.write.mock.calls[0][0].map((change) => change.key.split('/')[1])).toEqual(['a', 'w1']);
         const loaded = two.characters.characters.find((entry) => entry.id === 'a');
-        expect(loaded && two.characters.worldOf(loaded)?.name).toBe('w1');
+        expect(loaded && two.characters.worldOf(loaded)?.name).toBe('Newer');
         rename(two, 'b', 'Edited');
         await settle();
         const fresh = await openTab();
         expect(names(fresh)).toEqual(['a', 'Edited']);
         const kept = fresh.characters.characters[0];
-        expect(fresh.characters.worldOf(kept)?.name).toBe('w1');
+        expect(fresh.characters.worldOf(kept)?.name).toBe('Newer');
         expect(fresh.characters.notice).toBeNull();
+    });
+
+    it('can still read a character it made itself in that world', async () => {
+        const [one, two] = await openTwo();
+        two.characters.startNew('w1');
+        two.characters.setField('identity.name', 'Made here');
+        await settle();
+        one.characters.deleteWorld('w1');
+        await settle();
+        const made = two.characters.characters.find((entry) => entry.fields['identity.name'] === 'Made here');
+        expect(made && two.characters.worldOf(made)?.name).toBe('w1');
     });
 
     it('ignores a changed item it cannot read, and leaves it stored', async () => {
