@@ -1,11 +1,12 @@
 # Tasks
 
-<!-- Next available ID: #180 -->
+<!-- Next available ID: #181 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #180 **Properties button in the Designer header** (S): the Properties button moves from beside the system's name to the right side, first in the group (Properties, problems, Save). It becomes icon-only (`fa-tools`) with the tooltip and `aria-label` "System Properties", and the modal it opens is titled "System Properties" too.
 - [ ] #178 **Haunted City theme variations** (M): four design variations of a new dark theme in dark grays, whites and bright orange, inspired by Scoundry (screenshots in `references/graphics/scoundry/`). Each is a standalone HTML file in `design/haunted-city/` showing the same Grimoire UI (header, steps rail, framed blocks, inputs, chips, buttons, a modal), plus an index page linking the four. No app code changes. The user picks one.
 - [ ] #179 **Haunted City theme in the app** (S, after the user picks from #178): build the picked variation as the `haunted-city` theme and remove `grimwild-dark` (`themes.scss`, `utils/theme.ts`, translations, tests). Systems still set to `grimwild-dark` fall back to the default theme.
 - [ ] #177 **Frames collapse in the creation flow** (S): on a creation page where every block is in a frame, the frames show as tall, 42px-wide empty panels (Edit/Test in the Designer is fine). Cause: `.create__column` in `TheCreatePage.vue` has no full width, so inside the flex page section it shrinks to its content's width, and a frame (`.frame-container`, `container-type: inline-size`) has no width of its own. Give the column full width up to `--step-width`, and check every other place that shows `BlockList` or a frame for the same problem.
