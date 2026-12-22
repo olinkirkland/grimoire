@@ -113,12 +113,26 @@ export const useDesignerStore = defineStore('designer', () => {
         testFields.value = {};
     }
 
-    /** Stores the draft in the library. Returns false when the library refuses or storage fails. */
-    function save(): boolean {
+    /** Counts saves, so a slower, older one never marks the draft saved over a newer one. */
+    let saveCount = 0;
+    let appliedSave = 0;
+
+    /**
+     * Stores the draft in the library. Resolves false when the library refuses or the write fails. The draft counts as
+     * saved only once the write succeeds, and only as it was when Save was pressed: edits made meanwhile stay unsaved.
+     */
+    async function save(): Promise<boolean> {
         if (!draft.value || !worldId.value) return false;
-        if (!worldStore.saveWorld(worldId.value, draft.value)) return false;
-        savedText.value = documentText(draft.value);
-        return true;
+        const id = worldId.value;
+        const text = documentText(draft.value);
+        const count = ++saveCount;
+        // A copy, so later edits to the draft don't reach the library before they are saved.
+        const ok = await worldStore.saveWorld(id, JSON.parse(text) as Record<string, unknown>);
+        if (ok && worldId.value === id && count > appliedSave) {
+            appliedSave = count;
+            savedText.value = text;
+        }
+        return ok;
     }
 
     /** Switches mode. Leaving Test mode forgets its answers. */

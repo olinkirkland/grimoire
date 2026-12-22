@@ -22,13 +22,13 @@ describe('world library store', () => {
         setActivePinia(createPinia());
     });
 
-    it('always has the default world, valid and read-only, and never stores it', () => {
+    it('always has the default world, valid and read-only, and never stores it', async () => {
         const store = useWorldStore();
         expect(store.entries).toEqual([
             { id: DEFAULT_WORLD_ID, name: 'Grimwild', description: testWorld.description, readOnly: true, problems: 0 }
         ]);
         expect(store.errorsOf(DEFAULT_WORLD_ID)).toEqual([]);
-        expect(store.saveWorld(DEFAULT_WORLD_ID, { ...testWorld, name: 'Changed' })).toBe(false);
+        expect(await store.saveWorld(DEFAULT_WORLD_ID, { ...testWorld, name: 'Changed' })).toBe(false);
         expect(store.remove(DEFAULT_WORLD_ID)).toBe(false);
         expect(store.worldById(DEFAULT_WORLD_ID)?.name).toBe('Grimwild');
         expect(testStorage.getItem(WORLDS_KEY)).toBeNull();
@@ -78,13 +78,13 @@ describe('world library store', () => {
         expect(store.entries).toHaveLength(1);
     });
 
-    it('saves a player world but not an unknown one', () => {
+    it('saves a player world but not an unknown one', async () => {
         const store = useWorldStore();
         const id = store.create();
-        expect(store.saveWorld(id, { name: 'Renamed', id: 'ignored', steps: [] })).toBe(true);
+        expect(await store.saveWorld(id, { name: 'Renamed', id: 'ignored', steps: [] })).toBe(true);
         expect(store.worldById(id)?.name).toBe('Renamed');
         expect(stored()[0]).toMatchObject({ id, name: 'Renamed' });
-        expect(store.saveWorld('nope', {})).toBe(false);
+        expect(await store.saveWorld('nope', {})).toBe(false);
     });
 
     it('gives a copy of a player world document to edit, never the default one', () => {
@@ -152,9 +152,9 @@ describe('world library store', () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
         const store = useWorldStore();
         const id = store.create();
-        expect(store.saveWorld(id, { ...testWorld, id, name: 'Changed' })).toBe(true);
-        expect(store.notice).toBeNull();
         await flushStorage();
+        store.dismissNotice();
+        expect(await store.saveWorld(id, { ...testWorld, id, name: 'Changed' })).toBe(false);
         expect(store.notice).toBe('library-save-failed');
         vi.restoreAllMocks();
     });

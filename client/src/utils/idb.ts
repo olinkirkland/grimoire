@@ -62,13 +62,14 @@ export function idbBackend(): KeyValueBackend {
     async function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
         const db = await open();
         const tx = db.transaction(STORE, mode);
-        const result = request(work(tx.objectStore(STORE)));
-        // A write counts once its transaction commits, not just once its request succeeds.
-        await new Promise<void>((resolve, reject) => {
+        const done = new Promise<void>((resolve, reject) => {
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error ?? new Error('IndexedDB transaction failed'));
             tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
         });
+        // A write counts once its transaction commits, not just once its request succeeds. Both are awaited
+        // together, so a failed request never leaves the other promise rejected with no one listening.
+        const [result] = await Promise.all([request(work(tx.objectStore(STORE))), done]);
         return result;
     }
 

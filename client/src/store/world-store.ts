@@ -138,14 +138,15 @@ export const useWorldStore = defineStore('world', () => {
     }
 
     /**
-     * Replaces a world's document (for the World Designer). The document keeps the world's id. Refused for
-     * the default world and for an id the library doesn't have; returns false then. A failed write shows `notice`.
+     * Replaces a world's document (for the World Designer). The document keeps the world's id. Resolves false when
+     * refused (the default world, or an id the library doesn't have) or when the write fails (then `notice` says so).
      */
-    function saveWorld(id: string, document: Record<string, unknown>): boolean {
+    async function saveWorld(id: string, document: Record<string, unknown>): Promise<boolean> {
         if (id === DEFAULT_WORLD_ID || !userWorlds.value.some((candidate) => candidate.id === id)) return false;
         userWorlds.value = userWorlds.value.map((candidate) => (candidate.id === id ? { ...document, id } : candidate));
-        save();
-        return true;
+        const ok = await writeWorlds(userWorlds.value);
+        if (!ok) notice.value = 'library-save-failed';
+        return ok;
     }
 
     /** Deletes a player's world; the default world can't be. Its characters keep the copy of it they carry. */

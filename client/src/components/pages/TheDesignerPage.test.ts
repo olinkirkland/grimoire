@@ -3,7 +3,8 @@ import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
-import { WORLDS_KEY } from '@/utils/storage-util';
+import { memoryBackend } from '@/utils/idb';
+import { setStorageBackend, WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -338,6 +339,40 @@ describe('TheDesignerPage', () => {
         await click('[data-action="discard-leave"]');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'));
         expect(useWorldStore().worldById('half')?.steps).toHaveLength(1);
+    });
+
+    it('when saving fails, keeps the changes unsaved, says so, and does not leave', async () => {
+        const backend = memoryBackend();
+        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        setStorageBackend(backend, true);
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE, HALF]));
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        await mountAt('/designer/half');
+        await addStep('New step');
+        await click('[data-action="save-world"]');
+        await vi.waitFor(() => expect(find('[data-save-failed]')).not.toBeNull());
+        expect(find('[data-save-label]')?.textContent).toBe('Save*');
+        await click('[data-save-failed] .modal__close');
+        await vi.waitFor(() => expect(find('[data-save-failed]')).toBeNull());
+
+        await click('[data-action="exit-designer"]');
+        await vi.waitFor(() => expect(find('[data-leave]')).not.toBeNull());
+        await click('[data-action="save-leave"]');
+        await vi.waitFor(() => expect(find('[data-save-failed]')).not.toBeNull());
+        expect(find('[data-leave]')).toBeNull();
+        expect(router.currentRoute.value.path).toBe('/designer/half');
+        expect(useDesignerStore().dirty).toBe(true);
+        vi.restoreAllMocks();
+    });
+
+    it('Save in the leave prompt leaves once the save succeeded', async () => {
+        await mountAt('/designer/half');
+        await addStep('New step');
+        await click('[data-action="exit-designer"]');
+        await vi.waitFor(() => expect(find('[data-leave]')).not.toBeNull());
+        await click('[data-action="save-leave"]');
+        await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'));
+        expect(useWorldStore().worldById('half')?.steps).toHaveLength(2);
     });
 
     it('drops the panel of a block nested in a frame on the Edit canvas, keeping the block selectable', async () => {
