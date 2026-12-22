@@ -1,49 +1,41 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { memoryBackend, type KeyValueBackend } from './idb';
+import { memoryBackend } from './idb';
 import {
     CHARACTERS_KEY,
     CURRENT_CHARACTER_KEY,
-    HOME_SORT_KEY,
+    deleteItem,
     deleteStorage,
     flushStorage,
+    HOME_SORT_KEY,
     isStorageLoaded,
+    itemKey,
     loadStorage,
-    readCharacters,
     readCurrentCharacterId,
     readHomeSort,
-    readWorlds,
+    readItem,
+    readItems,
     setStorageBackend,
     storedBytes,
     WORLDS_KEY,
-    writeCharacters,
     writeCurrentCharacterId,
     writeHomeSort,
-    writeWorlds
+    writeItem
 } from './storage-util';
 
-/** A backend whose writes wait until `release()` is called, so a test can line writes up while one is in flight. */
+const A = itemKey(CHARACTERS_KEY, 'a');
+const stored = (order: number, value: unknown) => JSON.stringify({ order, value });
+
+/** An in-memory backend whose writes wait until `release()` is called. */
 function slowBackend() {
-    const inner = memoryBackend();
-    const writes: unknown[] = [];
+    const backend = memoryBackend();
     let release = () => {};
-    let gate = new Promise<void>((resolve) => (release = resolve));
-    const backend: KeyValueBackend = {
-        ...inner,
-        async set(key, value) {
-            await gate;
-            writes.push(value);
-            await inner.set(key, value);
-        }
-    };
-    return {
-        backend,
-        inner,
-        writes,
-        release: () => {
-            release();
-            gate = Promise.resolve();
-        }
-    };
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const write = backend.write;
+    const spy = vi.spyOn(backend, 'write').mockImplementation(async (changes) => {
+        await gate;
+        return write(changes);
+    });
+    return { backend, write: spy, release: () => release() };
 }
 
 describe('storage util', () => {
@@ -51,24 +43,31 @@ describe('storage util', () => {
 
     it('loads saved data from the database before anything reads it', async () => {
         const backend = memoryBackend();
-        backend.data.set(CHARACTERS_KEY, JSON.stringify([{ id: 'a' }]));
+        backend.data.set(itemKey(CHARACTERS_KEY, 'b'), stored(2, 'second'));
+        backend.data.set(A, stored(1, 'first'));
         backend.data.set(CURRENT_CHARACTER_KEY, 'a');
-        backend.data.set(WORLDS_KEY, '{not json');
         setStorageBackend(backend);
         expect(isStorageLoaded()).toBe(false);
         await loadStorage();
         expect(isStorageLoaded()).toBe(true);
-        expect(readCharacters()).toEqual({ status: 'ok', value: [{ id: 'a' }] });
+        expect(readItems(CHARACTERS_KEY)).toEqual([
+            { id: 'a', value: 'first' },
+            { id: 'b', value: 'second' }
+        ]);
         expect(readCurrentCharacterId()).toBe('a');
-        expect(readWorlds()).toEqual({ status: 'unreadable' });
+        expect(readItems(WORLDS_KEY)).toEqual([]);
     });
 
-    it('reads a value that is not text as unreadable', async () => {
+    it('reads an item that is not text, or not JSON, as one without a value', async () => {
         const backend = memoryBackend();
-        backend.data.set(CHARACTERS_KEY, { not: 'text' });
+        backend.data.set(A, { not: 'text' });
+        backend.data.set(itemKey(CHARACTERS_KEY, 'b'), '{not json');
         setStorageBackend(backend);
         await loadStorage();
-        expect(readCharacters()).toEqual({ status: 'unreadable' });
+        expect(readItems(CHARACTERS_KEY)).toEqual([
+            { id: 'a', value: undefined },
+            { id: 'b', value: undefined }
+        ]);
     });
 
     it('removes the old localStorage keys without copying them', async () => {
@@ -79,85 +78,107 @@ describe('storage util', () => {
         await loadStorage();
         expect(localStorage.getItem(CHARACTERS_KEY)).toBeNull();
         expect(localStorage.getItem(WORLDS_KEY)).toBeNull();
-        expect(readCharacters()).toEqual({ status: 'empty' });
+        expect(readItems(CHARACTERS_KEY)).toEqual([]);
         // UI prefs stay in localStorage.
         expect(readHomeSort()).toBe('name');
         expect(writeHomeSort('level')).toBe(true);
         expect(localStorage.getItem(HOME_SORT_KEY)).toBe('level');
     });
 
-    it('writes through to the database, and reads the new value at once', async () => {
+    it('writes only the item that changed, keeps its place, and reads the new value at once', async () => {
         const backend = memoryBackend();
+        const write = vi.spyOn(backend, 'write');
         setStorageBackend(backend, true);
-        const written = writeWorlds([{ id: 'w' }]);
-        expect(readWorlds()).toEqual({ status: 'ok', value: [{ id: 'w' }] });
+        await Promise.all([writeItem(CHARACTERS_KEY, 'a', 1), writeItem(CHARACTERS_KEY, 'b', 2)]);
+        // Saved together.
+        expect(write).toHaveBeenCalledOnce();
+        const written = writeItem(CHARACTERS_KEY, 'a', 3);
+        expect(readItem(CHARACTERS_KEY, 'a')).toEqual({ id: 'a', value: 3 });
         expect(await written).toBe(true);
-        expect(backend.data.get(WORLDS_KEY)).toBe('[{"id":"w"}]');
-        expect(storedBytes(WORLDS_KEY)).toBe('[{"id":"w"}]'.length * 2);
-        await writeCurrentCharacterId(null);
-        expect(backend.data.has(CURRENT_CHARACTER_KEY)).toBe(false);
+        expect(write.mock.calls[1][0].map((change) => change.key)).toEqual([A]);
+        expect(readItems(CHARACTERS_KEY)?.map(({ value }) => value)).toEqual([3, 2]);
+        const texts = [...backend.data.values()] as string[];
+        expect(storedBytes(CHARACTERS_KEY)).toBe(texts.join('').length * 2);
+        await Promise.all([deleteItem(CHARACTERS_KEY, 'a'), deleteItem(CHARACTERS_KEY, 'b')]);
+        expect(backend.data.size).toBe(0);
+        expect(storedBytes(CHARACTERS_KEY)).toBe(0);
     });
 
-    it('keeps writes in order, collapsing those made while one is in flight into the latest', async () => {
-        const slow = slowBackend();
-        setStorageBackend(slow.backend, true);
-        const results = [1, 2, 3, 4].map((n) => writeCharacters([n]));
-        slow.release();
-        expect(await Promise.all(results)).toEqual([true, true, true, true]);
-        // The first write took the latest value; the ones queued behind it had nothing left to write.
-        expect(slow.writes).toEqual(['[4]']);
-        expect(slow.inner.data.get(CHARACTERS_KEY)).toBe('[4]');
-
-        // A write made after the last one finished is written again.
-        await writeCharacters([5]);
-        expect(slow.inner.data.get(CHARACTERS_KEY)).toBe('[5]');
+    it('remembers the current character, and that there is none', async () => {
+        const backend = memoryBackend();
+        setStorageBackend(backend, true);
+        await writeCurrentCharacterId('a');
+        expect(backend.data.get(CURRENT_CHARACTER_KEY)).toBe('a');
+        await writeCurrentCharacterId(null);
+        expect(backend.data.has(CURRENT_CHARACTER_KEY)).toBe(false);
+        expect(readCurrentCharacterId()).toBeNull();
     });
 
     it('never lets an older value land after a newer one', async () => {
-        const slow = slowBackend();
-        setStorageBackend(slow.backend, true);
-        const first = writeCharacters(['old']);
+        const { backend, release } = slowBackend();
+        setStorageBackend(backend, true);
+        const first = writeItem(CHARACTERS_KEY, 'a', 'old');
         await Promise.resolve();
-        const second = writeCharacters(['new']);
-        slow.release();
-        await Promise.all([first, second]);
-        expect(slow.inner.data.get(CHARACTERS_KEY)).toBe('["new"]');
+        const second = writeItem(CHARACTERS_KEY, 'a', 'new');
+        release();
+        expect(await Promise.all([first, second])).toEqual([true, true]);
+        expect(backend.data.get(A)).toContain('"new"');
     });
 
-    it('reports a failed write, and a later write tries again', async () => {
+    it('has an edit on its way to the database before the page can close', async () => {
+        const { backend, write, release } = slowBackend();
+        backend.data.set(A, stored(1, 'old'));
+        setStorageBackend(backend);
+        await loadStorage();
+        void writeItem(CHARACTERS_KEY, 'a', 'last words');
+        // A microtask later, still in the same turn of the event loop as the edit.
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(write).toHaveBeenCalledOnce();
+        // Closing sends it again without the check that could keep it from finishing.
+        window.dispatchEvent(new Event('pagehide'));
+        expect(write).toHaveBeenCalledTimes(2);
+        expect(write.mock.calls[1][0]).toEqual([{ key: A, value: stored(1, 'last words') }]);
+        release();
+        await flushStorage();
+        window.dispatchEvent(new Event('pagehide'));
+        expect(write).toHaveBeenCalledTimes(2);
+    });
+
+    it('reports a failed write, and tries it again with the next one', async () => {
         const backend = memoryBackend();
-        const set = vi.spyOn(backend, 'set').mockRejectedValueOnce(new DOMException('full', 'QuotaExceededError'));
+        const write = vi.spyOn(backend, 'write').mockRejectedValueOnce(new DOMException('full', 'QuotaExceededError'));
         vi.spyOn(console, 'error').mockImplementation(() => {});
         setStorageBackend(backend, true);
-        expect(await writeCharacters([1])).toBe(false);
-        expect(await writeCharacters([1])).toBe(true);
-        expect(set).toHaveBeenCalledTimes(2);
-        expect(backend.data.get(CHARACTERS_KEY)).toBe('[1]');
+        expect(await writeItem(CHARACTERS_KEY, 'a', 1)).toBe(false);
+        expect(await writeItem(CHARACTERS_KEY, 'b', 2)).toBe(true);
+        expect(write).toHaveBeenCalledTimes(2);
+        expect(backend.data.size).toBe(2);
     });
 
-    it('when the database cannot be read, reads say unreadable and nothing is written over it', async () => {
+    it('when the database cannot be read, says so and writes nothing over it', async () => {
         const backend = memoryBackend();
-        backend.data.set(CHARACTERS_KEY, '[{"id":"kept"}]');
+        backend.data.set(A, 'kept');
         vi.spyOn(backend, 'entries').mockRejectedValue(new Error('broken'));
         vi.spyOn(console, 'error').mockImplementation(() => {});
         setStorageBackend(backend);
         await loadStorage();
         expect(isStorageLoaded()).toBe(true);
-        expect(readCharacters()).toEqual({ status: 'unreadable' });
-        expect(await writeCharacters([])).toBe(false);
-        expect(backend.data.get(CHARACTERS_KEY)).toBe('[{"id":"kept"}]');
+        expect(readItems(CHARACTERS_KEY)).toBeNull();
+        expect(await writeItem(CHARACTERS_KEY, 'a', 1)).toBe(false);
+        expect(await deleteItem(CHARACTERS_KEY, 'a')).toBe(false);
+        expect(backend.data.get(A)).toBe('kept');
     });
 
     it('deletes the whole database and writes nothing afterwards', async () => {
         const backend = memoryBackend();
         const destroy = vi.spyOn(backend, 'destroy');
         setStorageBackend(backend, true);
-        await writeCharacters([1]);
+        await writeItem(CHARACTERS_KEY, 'a', 1);
         await deleteStorage();
         expect(destroy).toHaveBeenCalledOnce();
-        expect(backend.data.size).toBe(0);
-        expect(readCharacters()).toEqual({ status: 'empty' });
-        expect(await writeCharacters([2])).toBe(false);
+        expect(readItems(CHARACTERS_KEY)).toEqual([]);
+        expect(await writeItem(CHARACTERS_KEY, 'a', 2)).toBe(false);
         await flushStorage();
         expect(backend.data.size).toBe(0);
     });

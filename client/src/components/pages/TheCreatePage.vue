@@ -130,12 +130,7 @@ const next = computed(() => entries.value[currentIndex.value + 1]);
 // The slide follows the move along the step row, whether made by a tab or the footer buttons.
 const direction = useStepDirection(() => currentIndex.value);
 
-const CREATE_PAGES: unknown[] = [
-    PageName.CREATE,
-    PageName.CREATE_STEP,
-    PageName.CREATE_TALENT,
-    PageName.CREATE_DONE
-];
+const CREATE_PAGES: unknown[] = [PageName.CREATE, PageName.CREATE_STEP, PageName.CREATE_TALENT, PageName.CREATE_DONE];
 /** Set once the character being edited is gone, so nothing below moves to a page of the blank one after it. */
 let gone = false;
 // Only another tab can take away the character in hand while this page is open (deleting it here goes Home first):

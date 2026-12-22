@@ -146,7 +146,9 @@ export const useCharacterStore = defineStore('character', () => {
         else {
             // The tab that deleted a world stored a copy of it with its characters (`keepWorld`). The world store,
             // made first, has let go of it by now, so read those characters again to get the copy.
-            const orphaned = characters.value.filter(({ worldId }) => ids.includes(worldId) && !worldStore.has(worldId));
+            const orphaned = characters.value.filter(
+                ({ worldId }) => ids.includes(worldId) && !worldStore.has(worldId)
+            );
             if (orphaned.length) adopt(orphaned.map((entry) => entry.id));
         }
     });
