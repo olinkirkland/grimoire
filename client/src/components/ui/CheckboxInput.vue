@@ -1,7 +1,13 @@
 <template>
     <div class="flex flex-col gap-1">
         <label class="checkbox-input flex items-center gap-3 py-1">
-            <input type="checkbox" :checked="value === true" :data-field="name" @change="onChange" />
+            <input
+                type="checkbox"
+                :checked="value === true"
+                :indeterminate="indeterminate === true"
+                :data-field="name"
+                @change="onChange"
+            />
             <span>{{ label }}</span>
         </label>
         <p v-if="hint" class="checkbox-input__hint">{{ hint }}</p>
@@ -9,8 +15,9 @@
 </template>
 
 <script setup lang="ts">
-// An optional yes/no setting of a block form. Unticked, it emits `undefined` and the key is removed.
-defineProps<{ label: string; value: unknown; name?: string; hint?: string }>();
+// An optional yes/no setting of a block form. Unticked, it emits `undefined` and the key is removed. `indeterminate`
+// shows a dash for a "some" state (a tri-state checkbox); clicking it then ticks.
+defineProps<{ label: string; value: unknown; name?: string; hint?: string; indeterminate?: boolean }>();
 const emit = defineEmits<{ update: [value: true | undefined] }>();
 
 function onChange(event: Event) {
@@ -39,7 +46,7 @@ function onChange(event: Event) {
         border-radius: var(--radius);
         cursor: pointer;
 
-        // The tick keeps its natural size (1rem box), centerd with about 0.5rem of space around it.
+        // The tick keeps its natural size (1rem box), centered with about 0.5rem of space around it.
         &::after {
             content: '';
             position: absolute;
@@ -57,6 +64,20 @@ function onChange(event: Event) {
             border-color: var(--primary);
 
             &::after {
+                opacity: 1;
+            }
+        }
+
+        // A dash for "some".
+        &:indeterminate {
+            border-color: var(--primary);
+
+            &::after {
+                top: 50%;
+                width: 1rem;
+                height: 0;
+                border-width: 0 0 0.2rem;
+                transform: translate(-50%, -50%);
                 opacity: 1;
             }
         }

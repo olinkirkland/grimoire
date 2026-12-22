@@ -97,11 +97,12 @@
             "custom-placeholder": "Or write your own"
         },
         "ImagePicker": {
-            "portraits": "Portraits",
             "url": "Or use an image URL",
             "url-placeholder": "https://…",
             "url-invalid": "Use a full https:// link to an image.",
-            "preview": "Your image"
+            "preview": "Your image",
+            "choose": "Choose portrait",
+            "anonymous": "Anonymous"
         },
         "PlusMinus": {
             "plus": "Picked",
@@ -440,7 +441,9 @@
             "tracker-count": "Count",
             "growth": "Growth boxes",
             "growth-hint": "Boxes unlocked by levelling up.",
-            "portraits": "Portraits offered",
+            "portraits": "Portraits",
+            "portraits-count": "{count} of {total} portraits offered",
+            "choose-portraits": "Choose portraits",
             "portraits-hint": "All portraits are offered when none are ticked.",
             "allow-url": "Allow a custom image URL"
         },
@@ -655,5 +658,19 @@
         "worlds": "No systems of your own | 1 system of your own | {count} systems of your own",
         "total": "Total",
         "close": "Done"
+    },
+    "Portraits": {
+        "Choose": {
+            "title": "Portraits offered",
+            "category": "{name} ({count} of {total})",
+            "done": "Done"
+        },
+        "Pick": {
+            "title": "Choose a portrait"
+        }
+    },
+    "Collapsible": {
+        "expand": "Show {name}",
+        "collapse": "Hide {name}"
     }
 }
