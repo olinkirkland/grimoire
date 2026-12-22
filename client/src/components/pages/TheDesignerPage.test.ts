@@ -226,16 +226,16 @@ describe('TheDesignerPage', () => {
         await mountAt('/designer/half');
         expect(find('[data-designer-canvas]')?.getAttribute('data-theme')).toBe('grimwild-light');
         await click('[data-designer-bar] [data-action="world-settings"]');
-        await vi.waitFor(() => expect(find('[data-settings-modal] [data-action="pick-theme"]')).not.toBeNull());
-        expect(find('[data-settings-modal] [data-action="pick-theme"]')?.textContent).toContain('Grimwild Light');
-        expect(find('[data-theme-picker]')).toBeNull();
-        await click('[data-settings-modal] [data-action="pick-theme"]');
-        await vi.waitFor(() => expect(find('[data-theme-picker]')).not.toBeNull());
-        await click('[data-theme-picker] [data-theme-card="woodland"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal] [data-theme-card="woodland"]')).not.toBeNull());
+        const card = (id: string) => find(`[data-settings-modal] [data-theme-card="${id}"]`);
+        expect(card('grimwild-light')?.getAttribute('aria-pressed')).toBe('true');
+        expect(card('woodland')?.getAttribute('aria-pressed')).toBe('false');
+        await click('[data-settings-modal] [data-theme-card="woodland"]');
         expect(useDesignerStore().draft?.theme).toBe('woodland');
-        await vi.waitFor(() => expect(find('[data-theme-picker]')).toBeNull());
         expect(find('[data-designer-canvas]')?.getAttribute('data-theme')).toBe('woodland');
-        expect(find('[data-settings-modal] [data-action="pick-theme"]')?.textContent).toContain('Woodland');
+        expect(card('woodland')?.getAttribute('aria-pressed')).toBe('true');
+        expect(find('[data-designer-bar] [data-action="export-world"]')).toBeNull();
+        expect(find('[data-settings-modal] [data-action="export-world"]')).not.toBeNull();
         expect(find('[data-designer-bar]')?.closest('[data-theme]')).toBeNull();
     });
 

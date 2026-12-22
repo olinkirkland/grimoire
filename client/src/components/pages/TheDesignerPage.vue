@@ -21,7 +21,6 @@
             <div class="designer__workspace grow flex-col overflow-hidden" data-designer-workspace>
                 <DesignerTopBar
                     @save="onSave"
-                    @export="onExport"
                     @exit="onExit"
                     @problems="showProblems = true"
                     @settings="showSettings = true"
@@ -43,7 +42,7 @@
             data-settings-modal
             @close="showSettings = false"
         >
-            <WorldSettingsForm />
+            <WorldSettingsForm @export="onExport" />
             <Button danger data-action="delete-world" @click="askDelete">
                 <i class="fas fa-trash-alt"></i>
                 <span>{{ t('Designer.Settings.delete') }}</span>
