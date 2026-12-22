@@ -19,7 +19,6 @@
         "continue": "Continue",
         "continue-named": "Continue {name}",
         "getting-started": "Getting Started",
-        "import-world": "Import World",
         "characters": "Your Characters ({count})",
         "sort-by": "Sort by",
         "sort-edited": "Last modified",
@@ -183,7 +182,6 @@
         "Pick": {
             "title": "Choose a World",
             "intro": "Pick the world to make this character in.",
-            "start": "Start",
             "invalid": "Can't be used yet: it has 1 problem. | Can't be used yet: it has {count} problems."
         },
         "Notice": {

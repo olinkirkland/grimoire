@@ -7,6 +7,7 @@
             <div class="character-grid__sort">
                 <SelectInput
                     :label="t('Home.sort-by')"
+                    hide-label
                     name="home-sort"
                     :value="sort"
                     :options="sortOptions"

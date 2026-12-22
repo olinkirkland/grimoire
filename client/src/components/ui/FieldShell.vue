@@ -1,7 +1,7 @@
 <template>
     <div class="field flex flex-col gap-1.5">
         <component :is="labelFor ? 'label' : 'span'" class="field__label flex items-center gap-2" :for="labelFor">
-            <small>{{ label }}</small>
+            <small :class="{ 'sr-only': hideLabel }">{{ label }}</small>
             <small v-if="optional" class="field__optional">{{ t('Designer.Field.optional') }}</small>
         </component>
         <slot></slot>
@@ -15,7 +15,7 @@ import { useI18n } from 'vue-i18n';
 // A labeled form field of the designer: a small uppercase label (with a muted "optional" when it may be left
 // empty), the input in the slot and, when one is given, a hint in a panel under it. `labelFor` ties
 // the label to the input's id.
-defineProps<{ label: string; labelFor?: string; optional?: boolean; hint?: string }>();
+defineProps<{ label: string; labelFor?: string; optional?: boolean; hint?: string; hideLabel?: boolean }>();
 const { t } = useI18n();
 </script>
 
