@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #142 -->
+<!-- Next available ID: #149 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -31,3 +31,10 @@ Design: `design/modular-worlds.md`.
 - [x] #139 **Nested blocks without their own panel in Edit mode** (S, after #135): on the Designer canvas, a block inside a Frame drops its own panel in Edit mode too, as in Test mode; selection outline, drag handle and hover still work.
 - [x] #140 **World picker as a list** (S): `PickWorldModal` shows worlds as a vertical, scrollable list of full-width cards (name + full description); clicking a card starts the character, no Start button. Broken worlds stay listed, faded with their reason and not clickable. Cancel/close stays.
 - [x] #141 **Home tidy** (S): drop the "Sort by" label (keep the dropdown, with an accessible label); drop Import World from the quick action panel (stays in Manage Worlds); no icon on the header's Manage Worlds button; Settings icon-only with tooltip and aria-label "Settings"; no play icon on the Continue button.
+- [ ] #142 **New Data per type** (M): the Data rail footer button follows the open tab ("New Path" / "New Talent" / "New List") and adds an item straight away (uuid id, name "Untitled Path"/"Untitled Talent"/"Untitled List"), selecting it; remove `NewItemModal`. Names are unique within a type: a clash appends " (2)" or increments an existing "(n)". The same applies on rename (applied on blur), e.g. a second "Countermagic" becomes "Countermagic (2)". Pure helper in `utils/` with tests.
+- [ ] #143 **ComboBox** (M): new `ui/ComboBox` replaces `ui/TagPicker` (remove it). Chips sit inside the field (slightly larger, fully rounded, × to remove, drag left/right to reorder), with a dropdown of matches while typing; Enter or a click adds. Tags (Talent, Path, List) accept custom text; the Suggestion Lists picker only offers existing Data lists. Find and convert any other chip-under-input pattern.
+- [ ] #144 **Data panel layout** (M): like Steps: Name and the id readout move into the right Properties drawer (as Step Properties); the rest (Text, Growth, Tags, etc.) becomes a form on the canvas in a centered column (~60rem max), and the canvas uses the drawer's surface color instead of a different background.
+- [ ] #145 **Tooltips** (M): new `ui/Tooltip` with the Popover look, opening on hover and keyboard focus after a short delay and closing on leave/blur (a `v-tooltip` directive or a wrapper). Replace every native `title=` outside `<img>` (aria-labels stay); a guard test fails on new non-image `title=`. Add the rule to AGENTS.md conventions.
+- [ ] #146 **Disabled states** (S): app-wide, never use `cursor: not-allowed`; disabled controls (Button, ListButton, cards, inputs, the world picker's broken worlds) get no hover state and the default cursor. Add the rule to AGENTS.md conventions.
+- [ ] #147 **Talent page note** (S): remove "Players who pick this talent get its page right after the talent step." from under the talent name in the canvas header; show it as a muted note in the drawer just above the Talent properties button.
+- [ ] #148 **Per-entry suggestions on Input Text List** (M, after the #138 fixes): each entry gets its own Randomize + modal buttons; one frame (badge + prompt) stays above the list. A designer mode picks "Same for every entry" (current single suggestion) or "Different per entry" (one suggestion per fixed entry, edited as a list; each entry's prompt shows as its placeholder). If players can add entries (not fixed size), only "Same" is allowed: the form disables "Different" and the validator flags it. Format change, no migration.
