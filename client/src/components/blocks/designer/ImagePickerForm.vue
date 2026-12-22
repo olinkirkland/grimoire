@@ -1,17 +1,17 @@
 <template>
     <div class="flex flex-col gap-5" data-designer-form="image-picker">
-        <FieldShell :label="t('Designer.Field.portraits')">
+        <FieldShell :label="t('Designer.Field.images')">
             <div class="flex items-center justify-between gap-3">
-                <span class="image-picker-form__count" data-portraits-count>
-                    {{ t('Designer.Field.portraits-count', { count: offered.length, total: PORTRAIT_IDS.length }) }}
+                <span class="image-picker-form__count" data-images-count>
+                    {{ t('Designer.Field.images-count', { count: offered.length, total: IMAGE_IDS.length }) }}
                 </span>
-                <Button data-action="choose-portraits" @click="choosing = true">
+                <Button data-action="choose-images" @click="choosing = true">
                     <i class="fas fa-images"></i>
-                    <span>{{ t('Designer.Field.choose-portraits') }}</span>
+                    <span>{{ t('Designer.Field.choose-images') }}</span>
                 </Button>
             </div>
         </FieldShell>
-        <ChoosePortraitsModal :open="choosing" :offered="offered" @update="setOffered" @close="choosing = false" />
+        <ChooseImagesModal :open="choosing" :offered="offered" @update="setOffered" @close="choosing = false" />
         <CheckboxInput
             :label="t('Designer.Field.allow-url')"
             name="allowUrl"
@@ -29,38 +29,38 @@
 </template>
 
 <script setup lang="ts">
-import ChoosePortraitsModal from '@/components/modals/ChoosePortraitsModal.vue';
+import ChooseImagesModal from '@/components/modals/ChooseImagesModal.vue';
 import Button from '@/components/ui/Button.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import TextInput from '@/components/ui/TextInput.vue';
-import { offeredPortraits } from '@/blocks/image-picker';
+import { offeredImages } from '@/blocks/image-picker';
 import { stringsValue } from '@/utils/block-fields';
-import { PORTRAIT_IDS } from '@/utils/portraits';
+import { IMAGE_IDS } from '@/utils/images';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
 
-// The designer form of an `image-picker` block: how many built-in portraits are offered (all when none are named),
+// The designer form of an `image-picker` block: how many built-in images are offered (all when none are named),
 // with a button opening the folder-tree chooser; whether a custom image URL is allowed; and the bind. Ticking every
-// portrait, or none, removes the `portraits` key. Ids that name no portrait are kept (the Problems panel flags them).
+// image, or none, removes the `images` key. Ids that name no image are kept (the Problems panel flags them).
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
 
-const named = computed(() => stringsValue(fields.value.portraits));
-const offered = computed(() => offeredPortraits({ portraits: named.value }));
+const named = computed(() => stringsValue(fields.value.images));
+const offered = computed(() => offeredImages({ images: named.value }));
 
 const choosing = ref(false);
 
-/** Offers the built-in portraits `ids` (in catalog order), keeping unknown ids. */
+/** Offers the built-in images `ids` (in catalog order), keeping unknown ids. */
 function setOffered(ids: readonly string[]) {
-    const unknown = named.value.filter((name) => !PORTRAIT_IDS.includes(name));
-    const known = PORTRAIT_IDS.filter((portrait) => ids.includes(portrait));
-    const allKnown = known.length === PORTRAIT_IDS.length || known.length === 0;
+    const unknown = named.value.filter((name) => !IMAGE_IDS.includes(name));
+    const known = IMAGE_IDS.filter((image) => ids.includes(image));
+    const allKnown = known.length === IMAGE_IDS.length || known.length === 0;
     const next = allKnown ? unknown : [...known, ...unknown];
-    set('portraits', next.length ? next : undefined);
+    set('images', next.length ? next : undefined);
 }
 </script>
 

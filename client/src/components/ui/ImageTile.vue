@@ -1,29 +1,28 @@
 <template>
     <button
         type="button"
-        class="portrait-tile p-1.5 flex flex-col items-center gap-1.5"
-        :class="{ 'portrait-tile--selected': selected }"
+        class="image-tile p-1.5"
+        :class="{ 'image-tile--selected': selected }"
         :aria-pressed="selected ? 'true' : 'false'"
         :aria-label="label"
     >
-        <span class="portrait-tile__image">
-            <PortraitImage :src="src" alt="" />
+        <span class="image-tile__image">
+            <ImageFrame :src="src" alt="" />
         </span>
-        <span class="portrait-tile__label">{{ label }}</span>
     </button>
 </template>
 
 <script setup lang="ts">
-import PortraitImage from './PortraitImage.vue';
+import ImageFrame from './ImageFrame.vue';
 
-// One portrait to pick: a fixed 6x8rem (3:4) thumbnail over its label. `selected` outlines it in the theme's primary
-// color. Attributes (data-*) and the click go to the button.
+// One image to pick: a fixed 6x8rem (3:4) thumbnail with no caption; `label` names it for screen readers only.
+// `selected` outlines it in the theme's primary color. Attributes (data-*) and the click go to the button.
 defineProps<{ src: string | null; label: string; selected?: boolean }>();
 </script>
 
 <style scoped lang="scss">
-.portrait-tile {
-    width: 7.2rem;
+.image-tile {
+    display: block;
     background-color: var(--background);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
@@ -49,19 +48,8 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
     }
 }
 
-.portrait-tile__image {
+.image-tile__image {
     display: block;
     width: 6rem;
-}
-
-// Words wrap whole; a single word too long for the tile is hyphenated rather than cut anywhere.
-.portrait-tile__label {
-    width: 100%;
-    font-size: 1.1rem;
-    line-height: 1.2;
-    text-align: center;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: auto;
 }
 </style>

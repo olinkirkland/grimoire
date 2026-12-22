@@ -26,7 +26,7 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
         case 'text-field':
             return { type, label: 'Name', bind: bind('name') };
         case 'image-picker':
-            return { type, allowUrl: true, bind: bind('portrait') };
+            return { type, allowUrl: true, bind: bind('image') };
         case 'text-list':
             return { type, count: 3, bind: bind('list') };
         case 'choice':

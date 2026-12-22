@@ -1,22 +1,22 @@
 <template>
     <Modal
         :open="open"
-        :title="t('Portraits.Choose.title')"
-        class="choose-portraits"
-        data-choose-portraits
+        :title="t('Images.Choose.title')"
+        class="choose-images"
+        data-choose-images
         @close="emit('close')"
     >
-        <p class="choose-portraits__hint">{{ t('Designer.Field.portraits-hint') }}</p>
-        <div class="choose-portraits__tree flex flex-col gap-3">
+        <p class="choose-images__hint">{{ t('Designer.Field.images-hint') }}</p>
+        <div class="choose-images__tree flex flex-col gap-3">
             <CollapsibleSection
                 v-for="group in groups"
                 :key="group.category.id"
                 :heading="group.category.label"
-                :data-portrait-category="group.category.id"
+                :data-image-category="group.category.id"
             >
                 <template #header>
                     <CheckboxInput
-                        :label="t('Portraits.Choose.category', { name: group.category.label, ...counts(group) })"
+                        :label="t('Images.Choose.category', { name: group.category.label, ...counts(group) })"
                         :name="`category-${group.category.id}`"
                         :value="state(group) === 'all'"
                         :indeterminate="state(group) === 'some'"
@@ -24,44 +24,38 @@
                         @update="setCategory(group, $event === true)"
                     />
                 </template>
-                <ul class="choose-portraits__tiles flex flex-wrap gap-2">
-                    <li v-for="portrait in group.portraits" :key="portrait.id">
-                        <PortraitCheckTile
-                            :src="portraitUrl(portrait)"
-                            :label="portrait.label"
-                            :name="`portrait-${portrait.id}`"
-                            :value="ticked.includes(portrait.id)"
-                            :data-portrait="portrait.id"
-                            @update="setPortrait(portrait.id, $event)"
+                <ul class="choose-images__tiles grid grid-cols-2 gap-2 max-md:grid-cols-1">
+                    <li v-for="image in group.images" :key="image.id" class="flex">
+                        <ImageCheckTile
+                            class="grow"
+                            :src="imageUrl(image)"
+                            :label="image.fileName"
+                            :name="`image-${image.id}`"
+                            :value="ticked.includes(image.id)"
+                            :data-image="image.id"
+                            @update="setImage(image.id, $event)"
                         />
                     </li>
                 </ul>
             </CollapsibleSection>
         </div>
         <template #actions>
-            <Button primary data-action="done" @click="emit('close')">{{ t('Portraits.Choose.done') }}</Button>
+            <Button primary data-action="done" @click="emit('close')">{{ t('Images.Choose.done') }}</Button>
         </template>
     </Modal>
 </template>
 
 <script setup lang="ts">
-// The Designer's portrait chooser, laid out like a folder tree: each category is a collapsible row with a tri-state
-// checkbox (all, none, some) that ticks or unticks the whole category, and inside it small tiles with their own
-// checkboxes. Every change is emitted at once (the ticked built-in ids, in catalog order); Done closes it.
+// The Designer's image chooser, laid out like a folder tree: each category is a collapsible row with a tri-state
+// checkbox (all, none, some) that ticks or unticks the whole category, and inside it a two-column list of wide tiles
+// (checkbox, thumbnail, file name). Every change is emitted at once (the ticked built-in ids, in catalog order); Done
+// closes it.
 import Button from '@/components/ui/Button.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import CollapsibleSection from '@/components/ui/CollapsibleSection.vue';
+import ImageCheckTile from '@/components/ui/ImageCheckTile.vue';
 import Modal from '@/components/ui/Modal.vue';
-import PortraitCheckTile from '@/components/ui/PortraitCheckTile.vue';
-import {
-    groupPortraits,
-    PORTRAIT_IDS,
-    portraitUrl,
-    setGroup,
-    triState,
-    type PortraitGroup,
-    type TriState
-} from '@/utils/portraits';
+import { groupImages, IMAGE_IDS, imageUrl, setGroup, triState, type ImageGroup, type TriState } from '@/utils/images';
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -84,44 +78,44 @@ function apply(ids: string[]) {
     emit('update', ids);
 }
 
-const groups = groupPortraits(PORTRAIT_IDS);
-const idsOf = (group: PortraitGroup) => group.portraits.map((portrait) => portrait.id);
+const groups = groupImages(IMAGE_IDS);
+const idsOf = (group: ImageGroup) => group.images.map((image) => image.id);
 
-function state(group: PortraitGroup): TriState {
+function state(group: ImageGroup): TriState {
     return triState(idsOf(group), ticked.value);
 }
 
-function counts(group: PortraitGroup) {
+function counts(group: ImageGroup) {
     const ids = idsOf(group);
     return { count: ids.filter((id) => ticked.value.includes(id)).length, total: ids.length };
 }
 
-function setCategory(group: PortraitGroup, on: boolean) {
+function setCategory(group: ImageGroup, on: boolean) {
     apply(setGroup(idsOf(group), ticked.value, on));
 }
 
-function setPortrait(id: string, on: boolean) {
+function setImage(id: string, on: boolean) {
     apply(setGroup([id], ticked.value, on));
 }
 </script>
 
 <style scoped lang="scss">
-:global(.modal.choose-portraits[role='dialog']) {
+:global(.modal.choose-images[role='dialog']) {
     max-width: 64rem;
 }
 
-.choose-portraits__hint {
+.choose-images__hint {
     font-size: 1.3rem;
     font-style: italic;
     color: var(--surface-dark);
 }
 
-.choose-portraits__tree {
+.choose-images__tree {
     max-height: 60vh;
     overflow-y: auto;
 }
 
-.choose-portraits__tiles {
+.choose-images__tiles {
     list-style: none;
 }
 </style>
