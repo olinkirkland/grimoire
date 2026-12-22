@@ -18,6 +18,7 @@
                 v-else
                 type="button"
                 class="collapsible-section__toggle flex items-center gap-3 px-1"
+                :class="{ 'collapsible-section__toggle--wide grow px-3': wide }"
                 :aria-expanded="open ? 'true' : 'false'"
                 :aria-controls="bodyId"
                 data-collapsible-toggle
@@ -41,8 +42,9 @@ import { useI18n } from 'vue-i18n';
 
 // A folder-like section: a chevron that shows or hides its body (indented). Without a `header` slot the chevron and
 // `heading` make one toggle button; with one, the chevron is its own button (named "Show/Hide <heading>") and the slot,
-// such as a checkbox, sits beside it. Starts open unless `collapsed`.
-const props = defineProps<{ heading: string; collapsed?: boolean }>();
+// such as a checkbox, sits beside it. Starts open unless `collapsed`. `wide` (without a header slot) makes the toggle a
+// full-width row.
+const props = defineProps<{ heading: string; collapsed?: boolean; wide?: boolean }>();
 const { t } = useI18n();
 const bodyId = useId();
 const open = ref(!props.collapsed);
@@ -78,6 +80,12 @@ const toggleLabel = computed(() =>
         outline: 2px solid var(--primary-dark);
         outline-offset: 2px;
     }
+}
+
+.collapsible-section__toggle--wide {
+    height: 3.6rem;
+    background: var(--overlay);
+    border: 1px solid var(--surface-border);
 }
 
 .collapsible-section__title {

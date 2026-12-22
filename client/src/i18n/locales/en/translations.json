@@ -101,7 +101,7 @@
             "url-placeholder": "https://…",
             "url-invalid": "Use a full https:// link to an image.",
             "preview": "Your image",
-            "choose": "Choose portrait",
+            "choose": "Choose image",
             "anonymous": "Anonymous"
         },
         "PlusMinus": {
@@ -321,7 +321,7 @@
             },
             "image-picker": {
                 "name": "Image Picker",
-                "description": "A grid of portraits to pick one from, with an optional image URL."
+                "description": "A grid of images to pick one from, with an optional image URL."
             },
             "text-list": {
                 "name": "Input Text List",
@@ -441,10 +441,10 @@
             "tracker-count": "Count",
             "growth": "Growth boxes",
             "growth-hint": "Boxes unlocked by levelling up.",
-            "portraits": "Portraits",
-            "portraits-count": "{count} of {total} portraits offered",
-            "choose-portraits": "Choose portraits",
-            "portraits-hint": "All portraits are offered when none are ticked.",
+            "images": "Images",
+            "images-count": "{count} of {total} images available",
+            "choose-images": "Choose images",
+            "images-hint": "All images are available when none are ticked.",
             "allow-url": "Allow a custom image URL"
         },
         "BadgeColor": {
@@ -659,14 +659,16 @@
         "total": "Total",
         "close": "Done"
     },
-    "Portraits": {
+    "Images": {
         "Choose": {
-            "title": "Portraits offered",
+            "title": "Available Images",
             "category": "{name} ({count} of {total})",
             "done": "Done"
         },
         "Pick": {
-            "title": "Choose a portrait"
+            "title": "Choose an image",
+            "cancel": "Cancel",
+            "use": "Use"
         }
     },
     "Collapsible": {

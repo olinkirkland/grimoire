@@ -50,7 +50,7 @@ export interface BlockType<C extends { type: string }> {
     value?(config: C, ctx: ValueContext): z.ZodType;
     /**
      * When a stored value fails `value`, remove just that answer on load or import instead of rejecting the
-     * character. For answers that can go stale outside the world, like a built-in portrait that was renamed.
+     * character. For answers that can go stale outside the world, like a built-in image that was renamed.
      */
     dropInvalid?: boolean;
 }
