@@ -8,7 +8,7 @@
             @click="emit('open', summary.id)"
         >
             <span class="character-card__portrait flex-none" data-card-portrait>
-                <PortraitImage :src="summary.portrait" alt="" />
+                <ImageFrame :src="summary.portrait" alt="" />
             </span>
             <span class="self-stretch min-w-0 grow pr-14 flex flex-col items-start gap-3">
                 <span class="character-card__name" data-card-name>{{ summary.name }}</span>
@@ -40,7 +40,7 @@ import type { CharacterSummary } from '@/utils/character-summary';
 import { useI18n } from 'vue-i18n';
 import Badge from './Badge.vue';
 import Button from './Button.vue';
-import PortraitImage from './PortraitImage.vue';
+import ImageFrame from './ImageFrame.vue';
 
 // One saved character on Home: its portrait (Anonymous when it has none), its name, path badge, world and when it was last edited (`edited`, already in
 // words; left out when unknown). The trash button asks to delete it (the page confirms).

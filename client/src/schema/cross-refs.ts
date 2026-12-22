@@ -1,4 +1,4 @@
-import { unknownPortraits } from '@/blocks/image-picker';
+import { unknownImages } from '@/blocks/image-picker';
 import { getBlockType } from '@/blocks/registry';
 import type { RefSite } from '@/blocks/block-type';
 import { suggestionListIssues } from '@/blocks/suggestion';
@@ -82,8 +82,8 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         if ('suggestion' in block) errors.push(...suggestionListIssues(block.suggestion, world.lists, path));
     for (const { block, path } of sites)
         if (block.type === 'image-picker')
-            for (const { index, id } of unknownPortraits(block.portraits))
-                fail([...path, 'portraits', index], `"${id}" is not a built-in portrait`);
+            for (const { index, id } of unknownImages(block.portraits))
+                fail([...path, 'portraits', index], `"${id}" is not a built-in image`);
 
     errors.push(...checkTextVariables(world));
     errors.push(...checkPathTalents(world));

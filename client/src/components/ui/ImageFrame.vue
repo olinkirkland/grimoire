@@ -1,22 +1,22 @@
 <template>
-    <span class="portrait-image" data-portrait-image>
+    <span class="image-frame" data-image-frame>
         <img
             v-if="shown"
             :src="shown"
             :alt="alt"
             loading="lazy"
-            :data-portrait-anonymous="shown === anonymous || undefined"
+            :data-image-anonymous="shown === anonymous || undefined"
             @error="onError"
         />
-        <i v-else class="portrait-image__placeholder fas fa-user" aria-hidden="true" data-portrait-placeholder></i>
+        <i v-else class="image-frame__placeholder fas fa-user" aria-hidden="true" data-image-placeholder></i>
     </span>
 </template>
 
 <script setup lang="ts">
-import { anonymousUrl } from '@/utils/portraits';
+import { anonymousUrl } from '@/utils/images';
 import { computed, ref, watch } from 'vue';
 
-// A 3:4 portrait that fills its box, cropped from the top: the image at `src`, or Anonymous when there is none or it
+// A 3:4 image that fills its box, cropped from the top: the image at `src`, or Anonymous when there is none or it
 // fails to load (and a neutral person icon if even Anonymous fails). Presentational only; the parent sets its width.
 const props = defineProps<{ src: string | null; alt: string }>();
 const anonymous = anonymousUrl();
@@ -39,7 +39,7 @@ function onError() {
 </script>
 
 <style scoped lang="scss">
-.portrait-image {
+.image-frame {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -57,7 +57,7 @@ function onError() {
     }
 }
 
-.portrait-image__placeholder {
+.image-frame__placeholder {
     font-size: 2.4rem;
     color: var(--surface-dark);
     opacity: 0.6;

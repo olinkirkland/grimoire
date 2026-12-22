@@ -1,6 +1,6 @@
-import { PORTRAIT_IDS } from '@/utils/portraits';
+import { IMAGE_IDS } from '@/utils/images';
 import { describe, expect, it } from 'vitest';
-import { imagePickerConfig, imagePickerValue, offeredPortraits, unknownPortraits } from './image-picker';
+import { imagePickerConfig, imagePickerValue, offeredImages, unknownImages } from './image-picker';
 import { blockSchema } from './registry';
 
 describe('image-picker block', () => {
@@ -27,28 +27,29 @@ describe('image-picker block', () => {
         );
     });
 
-    it('offers all portraits when none (or only unknown ones) are named', () => {
-        expect(offeredPortraits({})).toEqual(PORTRAIT_IDS);
-        expect(offeredPortraits({ portraits: [] })).toEqual(PORTRAIT_IDS);
-        expect(offeredPortraits({ portraits: ['nobody'] })).toEqual(PORTRAIT_IDS);
-        expect(offeredPortraits({ portraits: ['dwarf-cleric'] })).toEqual(PORTRAIT_IDS);
-        expect(
-            offeredPortraits({ portraits: ['woodland.badger-lord', 'high-fantasy.dwarf-cleric', 'nobody'] })
-        ).toEqual(['high-fantasy.dwarf-cleric', 'woodland.badger-lord']);
+    it('offers all images when none (or only unknown ones) are named', () => {
+        expect(offeredImages({})).toEqual(IMAGE_IDS);
+        expect(offeredImages({ portraits: [] })).toEqual(IMAGE_IDS);
+        expect(offeredImages({ portraits: ['nobody'] })).toEqual(IMAGE_IDS);
+        expect(offeredImages({ portraits: ['dwarf-cleric'] })).toEqual(IMAGE_IDS);
+        expect(offeredImages({ portraits: ['woodland.badger-lord', 'high-fantasy.dwarf-cleric', 'nobody'] })).toEqual([
+            'high-fantasy.dwarf-cleric',
+            'woodland.badger-lord'
+        ]);
     });
 
-    it('finds the named ids that are no built-in portrait', () => {
-        expect(unknownPortraits(['high-fantasy.dwarf-cleric', 'dwarf-cleric'])).toEqual([
+    it('finds the named ids that are no built-in image', () => {
+        expect(unknownImages(['high-fantasy.dwarf-cleric', 'dwarf-cleric'])).toEqual([
             { index: 1, id: 'dwarf-cleric' }
         ]);
-        expect(unknownPortraits(undefined)).toEqual([]);
+        expect(unknownImages(undefined)).toEqual([]);
     });
 
-    it('stores an offered portrait id, and an https URL only when allowed', () => {
-        const portraitsOnly = imagePickerValue({ portraits: ['high-fantasy.dwarf-cleric'] });
-        expect(portraitsOnly.safeParse('high-fantasy.dwarf-cleric').success).toBe(true);
-        expect(portraitsOnly.safeParse('high-fantasy.tiefling-bard').success).toBe(false);
-        expect(portraitsOnly.safeParse('https://example.com/a.png').success).toBe(false);
+    it('stores an offered image id, and an https URL only when allowed', () => {
+        const imagesOnly = imagePickerValue({ portraits: ['high-fantasy.dwarf-cleric'] });
+        expect(imagesOnly.safeParse('high-fantasy.dwarf-cleric').success).toBe(true);
+        expect(imagesOnly.safeParse('high-fantasy.tiefling-bard').success).toBe(false);
+        expect(imagesOnly.safeParse('https://example.com/a.png').success).toBe(false);
 
         const withUrl = imagePickerValue({ allowUrl: true });
         expect(withUrl.safeParse('high-fantasy.tiefling-bard').success).toBe(true);

@@ -112,7 +112,7 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
 function pruneBrokenRefs(world: World): World {
     let current = world;
     for (let pass = 0; pass < 100; pass++) {
-        // An Image Picker ignores portrait ids it doesn't know, so those never cost it its block.
+        // An Image Picker ignores image ids it doesn't know, so those never cost it its block.
         const found = crossRefIssues(current).filter(({ path }) => path.at(-2) !== 'portraits');
         if (!found.length) return current;
         // A suggestion that names a missing list loses only the suggestion, never its block; a block with several

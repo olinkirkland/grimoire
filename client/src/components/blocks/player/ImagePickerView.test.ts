@@ -21,6 +21,11 @@ function mount(block: ImagePickerBlock) {
 }
 
 const find = <T extends HTMLElement = HTMLElement>(selector: string) => document.body.querySelector<T>(selector);
+async function click(selector: string) {
+    find(selector)?.click();
+    await nextTick();
+}
+
 const BLOCK: ImagePickerBlock = {
     type: 'image-picker',
     portraits: ['high-fantasy.dwarf-cleric', 'woodland.badger-lord'],
@@ -34,39 +39,60 @@ describe('ImagePickerView', () => {
         root.remove();
     });
 
-    it('shows Anonymous until a portrait is picked, and no URL field unless allowed', () => {
+    it('shows Anonymous with no caption until an image is picked, and no URL field unless allowed', () => {
         mount(BLOCK);
         expect(root.querySelector('[data-image-current] img')?.getAttribute('src')).toMatch(/anonymous\.jpg$/);
-        expect(root.querySelector('[data-image-caption]')?.textContent).toBe('Anonymous');
+        expect(root.querySelector('[data-image-current] img')?.getAttribute('alt')).toBe('Anonymous');
+        expect(root.querySelector('figcaption, [data-image-caption]')).toBeNull();
         expect(root.querySelector('[data-image-url]')).toBeNull();
     });
 
-    it('picks a portrait through the modal, which lists only the offered ones by category, and closes', async () => {
+    it('lists only the offered images by collapsed category, with no captions', async () => {
         mount(BLOCK);
-        find('[data-action="choose-portrait"]')?.click();
-        await nextTick();
-        const categories = [...document.body.querySelectorAll('[data-pick-portrait] [data-portrait-category]')];
-        expect(categories.map((section) => section.getAttribute('data-portrait-category'))).toEqual([
+        await click('[data-action="choose-image"]');
+        const categories = [...document.body.querySelectorAll('[data-pick-image] [data-image-category]')];
+        expect(categories.map((section) => section.getAttribute('data-image-category'))).toEqual([
             'high-fantasy',
             'woodland'
         ]);
-        expect(categories[0].textContent).toContain('High Fantasy');
-        const tiles = [...document.body.querySelectorAll<HTMLButtonElement>('[data-pick-portrait] [data-portrait]')];
-        expect(tiles.map((tile) => tile.getAttribute('aria-label'))).toEqual(['Dwarf Cleric', 'Badger Lord']);
-        expect(tiles.every((tile) => tile.getAttribute('aria-pressed') === 'false')).toBe(true);
+        expect(categories.every((section) => section.getAttribute('data-collapsible') === 'closed')).toBe(true);
+        expect(categories[0].textContent?.trim()).toBe('High Fantasy');
+        const tiles = [...document.body.querySelectorAll<HTMLButtonElement>('[data-pick-image] [data-image]')];
+        expect(tiles.map((tile) => tile.getAttribute('aria-label'))).toEqual(['dwarf-cleric.jpg', 'badger-lord.jpg']);
+        expect(tiles.every((tile) => tile.textContent?.trim() === '')).toBe(true);
+    });
 
-        tiles[1].click();
-        await nextTick();
+    it('highlights on click, applies only on Use, and keeps the value on Cancel', async () => {
+        mount(BLOCK);
+        await click('[data-action="choose-image"]');
+        const use = () => find<HTMLButtonElement>('[data-pick-image] [data-action="use"]');
+        expect(use()?.disabled).toBe(true);
+
+        await click('[data-image="woodland.badger-lord"]');
+        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(useCharacterStore().character.fields['identity.portrait']).toBeUndefined();
+        expect(find('[data-pick-image]')).not.toBeNull();
+        expect(use()?.disabled).toBe(false);
+
+        await click('[data-pick-image] [data-action="use"]');
         expect(useCharacterStore().character.fields['identity.portrait']).toBe('woodland.badger-lord');
-        expect(find('[data-pick-portrait]')).toBeNull();
-        expect(root.querySelector('[data-image-caption]')?.textContent).toBe('Badger Lord');
+        expect(find('[data-pick-image]')).toBeNull();
         expect(root.querySelector('[data-image-current] img')?.getAttribute('src')).toMatch(
             /portraits\/woodland\/badger-lord\.jpg$/
         );
 
-        find('[data-action="choose-portrait"]')?.click();
-        await nextTick();
-        expect(find('[data-portrait="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
+        // It reopens with the current image highlighted; Cancel drops a new highlight.
+        await click('[data-action="choose-image"]');
+        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(use()?.disabled).toBe(false);
+        await click('[data-image="high-fantasy.dwarf-cleric"]');
+        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('false');
+        await click('[data-pick-image] [data-action="cancel"]');
+        expect(find('[data-pick-image]')).toBeNull();
+        expect(useCharacterStore().character.fields['identity.portrait']).toBe('woodland.badger-lord');
+
+        await click('[data-action="choose-image"]');
+        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
     });
 
     it('keeps the URL field on the step when allowed', async () => {
@@ -78,6 +104,6 @@ describe('ImagePickerView', () => {
         input.dispatchEvent(new Event('input'));
         await nextTick();
         expect(useCharacterStore().character.fields['identity.portrait']).toBe('https://example.com/me.png');
-        expect(root.querySelector('[data-image-caption]')?.textContent).toBe('Your image');
+        expect(root.querySelector('[data-image-current] img')?.getAttribute('alt')).toBe('Your image');
     });
 });
