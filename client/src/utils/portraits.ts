@@ -53,9 +53,14 @@ export function getPortrait(id: string): Portrait | undefined {
     return byId.get(id);
 }
 
+/** The path of a portrait file under the app's `base`, which may or may not end in a slash (`/grimoire` does not). */
+export function portraitPath(base: string, file: string): string {
+    return `${base.replace(/\/+$/, '')}/portraits/${file}`;
+}
+
 /** The URL a portrait file is served at. */
 export function portraitUrl(portrait: Portrait): string {
-    return `${import.meta.env.BASE_URL}portraits/${portrait.file}`;
+    return portraitPath(import.meta.env.BASE_URL, portrait.file);
 }
 
 /** The longest custom image URL kept. */
