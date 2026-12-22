@@ -1,11 +1,13 @@
 # Tasks
 
-<!-- Next available ID: #181 -->
+<!-- Next available ID: #183 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #181 **Deleting a system can lose its characters** (S): deleting from Manage Systems only calls `worldStore.remove`; the Designer calls `characterStore.keepWorld(id)` first. Without it, the next character save writes an empty world copy for that system's characters, and they are dropped as invalid on reload. Make one shared delete action that does both, use it in both places, and add a regression test (delete, edit another character, reload). See `codebase-report/codebase-review.md`, item 1.
+- [ ] #182 **Automatic checks on GitHub** (S): a GitHub Actions workflow runs the tests, build and Prettier check on every PR and on `main`, through a new `verify` script in `client/package.json`. No ESLint yet (a new dependency). See `codebase-report/codebase-review.md`, item 2.
 - [x] #180 **Properties button in the Designer header** (S): the Properties button moves from beside the system's name to the right side, first in the group (Properties, problems, Save). It becomes icon-only (`fa-tools`) with the tooltip and `aria-label` "System Properties", and the modal it opens is titled "System Properties" too.
 - [x] #178 **Haunted City theme variations** (M): four design variations of a new dark theme in dark grays, whites and bright orange, inspired by Scoundry (screenshots in `references/graphics/scoundry/`). Each is a standalone HTML file in `design/haunted-city/` showing the same Grimoire UI (header, steps rail, framed blocks, inputs, chips, buttons, a modal), plus an index page linking the four. No app code changes. The user picks one.
 - [ ] #179 **Haunted City theme in the app** (M, picked: Gaslight): build `design/haunted-city/1-gaslight.html` as the `haunted-city` theme and remove `grimwild-dark` (`themes.scss`, `utils/theme.ts`, translations, tests). Beyond tokens, only under this theme: flat pill buttons with a white primary, borderless frames, a pill for the current step, separate choice cards, round image tiles, lamp-glow background. For every theme: the hint panel's tint and the logo and `h2` shadows follow the theme. Systems still set to `grimwild-dark` fall back to the default theme.
