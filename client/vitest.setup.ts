@@ -28,8 +28,9 @@ vi.mock('vue', async (importOriginal) => {
 });
 
 // Saved data lives in IndexedDB, which jsdom lacks: every test starts with an empty, in-memory database, already
-// loaded, so stores read what a test seeds (utils/test-storage.ts) at once. localStorage (UI prefs) starts empty too.
+// loaded, so stores read what a test seeds (utils/test-storage.ts) at once. The browser's own storage starts empty too.
 beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
     setStorageBackend(memoryBackend(), true);
 });

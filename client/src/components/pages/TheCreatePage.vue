@@ -130,12 +130,33 @@ const next = computed(() => entries.value[currentIndex.value + 1]);
 // The slide follows the move along the step row, whether made by a tab or the footer buttons.
 const direction = useStepDirection(() => currentIndex.value);
 
+const CREATE_PAGES: unknown[] = [
+    PageName.CREATE,
+    PageName.CREATE_STEP,
+    PageName.CREATE_TALENT,
+    PageName.CREATE_DONE
+];
+/** Set once the character being edited is gone, so nothing below moves to a page of the blank one after it. */
+let gone = false;
+// Only another tab can take away the character in hand while this page is open (deleting it here goes Home first):
+// it, or its system, was deleted there. Say so on Home.
+watch(
+    () => characterStore.character.id,
+    () => {
+        if (gone || !CREATE_PAGES.includes(route.name)) return;
+        gone = true;
+        characterStore.notice = 'deleted-elsewhere';
+        void router.replace({ name: PageName.HOME });
+    },
+    { flush: 'sync' }
+);
+
 // `/create`, or a page that left the flow (a talent no longer chosen): resume the page the saved character was
 // last on if it still exists, else go to the first page.
 watch(
     currentIndex,
     (index) => {
-        if (index !== -1) return;
+        if (index !== -1 || gone) return;
         const remembered = characterStore.lastPage(characterStore.character.id);
         const target = entries.value.find((entry) => remembered?.kind === entry.kind && remembered.id === entry.id);
         const destination = target ?? entries.value[0];
@@ -145,10 +166,16 @@ watch(
 );
 
 // Remember the page, once the character is saved, for the next time it is opened.
+// Only a move here counts, not a change to the character: with it open in two tabs, each would answer the other's page.
 watch(
-    [current, () => characterStore.isListed(characterStore.character.id)],
-    ([page, listed]) => {
-        if (page && listed) characterStore.rememberPage(characterStore.character.id, { kind: page.kind, id: page.id });
+    [
+        () => current.value?.kind,
+        () => current.value?.id,
+        () => characterStore.character.id,
+        () => characterStore.isListed(characterStore.character.id)
+    ],
+    ([kind, id, characterId, listed]) => {
+        if (kind && id && listed) characterStore.rememberPage(characterId, { kind, id });
     },
     { immediate: true }
 );

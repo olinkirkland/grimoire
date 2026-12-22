@@ -1,7 +1,7 @@
 import { loadWorldLeniently, parseWorld, type ValidationError, type World } from '@/schema';
 import { idSchema } from '@/schema/primitives';
 import { v4 as uuid } from 'uuid';
-import type { StoredRead } from './storage-util';
+import type { StoredItem } from './storage-util';
 import { stripBookPages } from './strip-book-pages';
 
 /** A world document as the library keeps it: any JSON object with a usable id. The rest may be unfinished. */
@@ -30,23 +30,11 @@ function isDocument(value: unknown): value is WorldDocument {
 }
 
 /**
- * The stored library, checked: every entry must be an object with a usable id that isn't taken (by the
- * default world or an earlier entry). `dropped` is true when anything had to be thrown away.
+ * A stored world, checked: it must be an object with a usable id, the one it is stored under and not that of the
+ * default world. Null when it isn't.
  */
-export function parseStoredWorlds(
-    stored: StoredRead,
-    reservedId: string
-): { worlds: WorldDocument[]; dropped: boolean } {
-    if (stored.status === 'empty') return { worlds: [], dropped: false };
-    if (stored.status === 'unreadable' || !Array.isArray(stored.value)) return { worlds: [], dropped: true };
-    const worlds: WorldDocument[] = [];
-    let dropped = false;
-    for (const entry of stored.value as unknown[]) {
-        if (isDocument(entry) && entry.id !== reservedId && !worlds.some((kept) => kept.id === entry.id))
-            worlds.push(stripBookPages(entry));
-        else dropped = true;
-    }
-    return { worlds, dropped };
+export function parseStoredWorld({ id, value }: StoredItem, reservedId: string): WorldDocument | null {
+    return isDocument(value) && value.id === id && id !== reservedId ? stripBookPages(value) : null;
 }
 
 /** An id for a new world that `taken` doesn't have. */

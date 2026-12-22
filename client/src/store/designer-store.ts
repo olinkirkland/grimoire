@@ -20,6 +20,7 @@ import { computed, ref, shallowRef } from 'vue';
 import { blockActions } from './designer-block-actions';
 import { catalogActions } from './designer-catalog-actions';
 import { listItemActions } from './designer-list-actions';
+import { followLibrary } from './designer-sync';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
 /** Edit shows outlines and Edit badges; Test runs the draft like the player flow. */
@@ -240,6 +241,8 @@ export const useDesignerStore = defineStore('designer', () => {
     });
 
     const listItems = listItemActions({ draft, update, selection });
+
+    followLibrary({ worldId, draft, savedText, dirty, panel, view, stepIndex, talentIndex, selection, selectCatalog });
 
     function setSetting(key: WorldSettingKey, value: string) {
         if (draft.value) update(setWorldSetting(draft.value, key, value));

@@ -356,7 +356,7 @@ describe('TheDesignerPage', () => {
 
     it('when saving fails, keeps the changes unsaved, says so, and does not leave', async () => {
         const backend = memoryBackend();
-        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        backend.write = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
         setStorageBackend(backend, true);
         testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE, HALF]));
         vi.spyOn(console, 'error').mockImplementation(() => {});

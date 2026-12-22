@@ -1,11 +1,12 @@
 import type { ValidationError, World } from '@/schema';
-import { readWorlds, writeWorlds } from '@/utils/storage-util';
+import { mergeStored } from '@/utils/merge-stored';
+import { deleteItem, onStoredChange, readItems, WORLDS_KEY, writeItem } from '@/utils/storage-util';
 import {
     duplicateDocument,
     freshWorldId,
     loadDocument,
     newWorldDocument,
-    parseStoredWorlds,
+    parseStoredWorld,
     readWorldText,
     type LoadedWorld,
     type WorldDocument,
@@ -39,6 +40,9 @@ export type WorldImportResult =
  * The world library: the read-only default world and the worlds the player made or imported (kept in
  * IndexedDB). There is no active world: each character names its own. Every world is loaded leniently,
  * leaving out what can't be used, and its problems are kept for the inspector and the world picker.
+ *
+ * Each world is stored on its own, and those changed in another tab are taken over without saving. The same world
+ * saved in two tabs: the last save wins.
  */
 export const useWorldStore = defineStore('world', () => {
     const notice = ref<WorldNotice | null>(null);
@@ -96,23 +100,42 @@ export const useWorldStore = defineStore('world', () => {
     }
 
     function load() {
-        const { worlds, dropped } = parseStoredWorlds(readWorlds(), DEFAULT_WORLD_ID);
-        userWorlds.value = worlds;
-        if (dropped) {
-            notice.value = 'invalid-library';
-            save();
+        const items = readItems(WORLDS_KEY);
+        // The database can't be read, so nothing will be saved either.
+        if (!items) notice.value = 'library-save-failed';
+        const worlds: WorldDocument[] = [];
+        for (const item of items ?? []) {
+            const document = parseStoredWorld(item, DEFAULT_WORLD_ID);
+            if (document) worlds.push(document);
+            else {
+                notice.value = 'invalid-library';
+                erase(item.id);
+            }
         }
+        userWorlds.value = worlds;
     }
 
-    function save() {
-        void writeWorlds(userWorlds.value).then((ok) => {
+    onStoredChange((list, ids) => {
+        if (list !== WORLDS_KEY) return;
+        userWorlds.value = mergeStored(userWorlds.value, list, ids, (item) => parseStoredWorld(item, DEFAULT_WORLD_ID));
+    });
+
+    /** Stores one world. Resolves false when that failed, or when another tab deleted the world (it is gone then). */
+    async function store(document: WorldDocument): Promise<boolean> {
+        const ok = await writeItem(WORLDS_KEY, document.id, document);
+        if (!ok && has(document.id)) notice.value = 'library-save-failed';
+        return ok;
+    }
+
+    function erase(id: string) {
+        void deleteItem(WORLDS_KEY, id).then((ok) => {
             if (!ok) notice.value = 'library-save-failed';
         });
     }
 
     function add(document: WorldDocument): string {
         userWorlds.value = [...userWorlds.value, document];
-        save();
+        void store(document);
         return document.id;
     }
 
@@ -139,21 +162,21 @@ export const useWorldStore = defineStore('world', () => {
 
     /**
      * Replaces a world's document (for the World Designer). The document keeps the world's id. Resolves false when
-     * refused (the default world, or an id the library doesn't have) or when the write fails (then `notice` says so).
+     * refused (the default world, or an id the library doesn't have, such as a world deleted in another tab) or when
+     * the write fails (then `notice` says so).
      */
     async function saveWorld(id: string, document: Record<string, unknown>): Promise<boolean> {
         if (id === DEFAULT_WORLD_ID || !userWorlds.value.some((candidate) => candidate.id === id)) return false;
-        userWorlds.value = userWorlds.value.map((candidate) => (candidate.id === id ? { ...document, id } : candidate));
-        const ok = await writeWorlds(userWorlds.value);
-        if (!ok) notice.value = 'library-save-failed';
-        return ok;
+        const saved = { ...document, id };
+        userWorlds.value = userWorlds.value.map((candidate) => (candidate.id === id ? saved : candidate));
+        return store(saved);
     }
 
     /** Deletes a player's world; the default world can't be. Its characters keep the copy of it they carry. */
     function remove(id: string): boolean {
         if (id === DEFAULT_WORLD_ID || !userWorlds.value.some((candidate) => candidate.id === id)) return false;
         userWorlds.value = userWorlds.value.filter((candidate) => candidate.id !== id);
-        save();
+        erase(id);
         return true;
     }
 

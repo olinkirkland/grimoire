@@ -63,7 +63,7 @@ describe('designer store', () => {
 
     it('keeps the draft unsaved when the write fails', async () => {
         const backend = memoryBackend();
-        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        backend.write = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
         setStorageBackend(backend, true);
         testStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
         vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -80,10 +80,10 @@ describe('designer store', () => {
         const backend = memoryBackend();
         let release = () => {};
         const gate = new Promise<void>((resolve) => (release = resolve));
-        const set = backend.set;
-        backend.set = async (key, value) => {
+        const write = backend.write;
+        backend.write = async (changes) => {
             await gate;
-            await set(key, value);
+            return write(changes);
         };
         setStorageBackend(backend, true);
         testStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));

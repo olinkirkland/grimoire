@@ -72,6 +72,19 @@
         <Modal :open="saveFailed" :title="t('Designer.SaveFailed.title')" data-save-failed @close="saveFailed = false">
             <p>{{ t('Designer.SaveFailed.body') }}</p>
         </Modal>
+        <Modal
+            :open="deletedElsewhere"
+            :title="t('Designer.DeletedElsewhere.title')"
+            data-deleted-elsewhere
+            @close="deletedElsewhere = false"
+        >
+            <p>{{ t('Designer.DeletedElsewhere.body') }}</p>
+            <template #actions>
+                <Button primary data-action="export-deleted" @click="onExport">{{
+                    t('Designer.DeletedElsewhere.export')
+                }}</Button>
+            </template>
+        </Modal>
     </main>
 </template>
 
@@ -88,6 +101,7 @@ import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
 import { useDesignerStore, type DesignerOpenResult } from '@/store/designer-store';
 import { useCharacterStore } from '@/store/character-store';
+import { useWorldStore } from '@/store/world-store';
 import { dataItems, sortedDataItems } from '@/utils/designer-data';
 import { downloadJson } from '@/utils/file-util';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -109,6 +123,7 @@ const router = useRouter();
 const designer = useDesignerStore();
 
 const characterStore = useCharacterStore();
+const worldStore = useWorldStore();
 
 const status = ref<DesignerOpenResult>('missing');
 // Data mode: the list, the selected item's form on the canvas and its name and id in the drawer. With nothing in the
@@ -140,8 +155,25 @@ watch(
     { immediate: true }
 );
 
+// The world was deleted in another tab. The draft stays open, so it can still be exported.
+const deletedElsewhere = ref(false);
+const isGone = () => designer.worldId !== null && !worldStore.has(designer.worldId);
+watch(
+    isGone,
+    (gone) => {
+        deletedElsewhere.value = gone && !leaving;
+    },
+    // At once, while `leaving` still tells a world deleted here (`onDeleteWorld`) apart.
+    { flush: 'sync' }
+);
+
 async function onSave() {
-    if (!(await designer.save())) saveFailed.value = true;
+    if (!(await designer.save())) showSaveFailed();
+}
+
+function showSaveFailed() {
+    if (isGone()) deletedElsewhere.value = true;
+    else saveFailed.value = true;
 }
 
 function onExport() {
@@ -206,7 +238,7 @@ async function saveAndLeave() {
         if (await designer.save()) leave();
         else {
             pendingLeave.value = null;
-            saveFailed.value = true;
+            showSaveFailed();
         }
     } finally {
         savingToLeave = false;

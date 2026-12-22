@@ -1,6 +1,6 @@
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
-import { loadDocument, parseStoredWorlds, readWorldText } from './world-library';
+import { loadDocument, parseStoredWorld, readWorldText } from './world-library';
 
 /** The test world as an old document had it: with book pages. */
 function withPages() {
@@ -17,9 +17,8 @@ describe('old documents with book pages', () => {
     });
 
     it('are cleaned when read back from the stored library', () => {
-        const { worlds, dropped } = parseStoredWorlds({ status: 'ok', value: [withPages()] }, 'other');
-        expect(dropped).toBe(false);
-        expect('page' in (worlds[0].paths as object[])[0]).toBe(false);
+        const world = parseStoredWorld({ id: testWorld.id, value: withPages() }, 'other');
+        expect('page' in (world?.paths as object[])[0]).toBe(false);
     });
 
     it('can be imported', () => {

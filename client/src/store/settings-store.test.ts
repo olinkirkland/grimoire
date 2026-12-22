@@ -10,10 +10,14 @@ describe('settings store', () => {
 
     it('estimates what the characters and worlds take', () => {
         setActivePinia(createPinia());
-        const worlds = JSON.stringify([{ ...testWorld, id: 'mine' }]);
+        const worlds = ['mine', 'other'].map((id) => ({ ...testWorld, id }));
         testStorage.setItem(CHARACTERS_KEY, '[]');
-        testStorage.setItem(WORLDS_KEY, worlds);
-        expect(useSettingsStore().storageUsage()).toEqual({ characters: 4, worlds: worlds.length * 2 });
+        testStorage.setItem(WORLDS_KEY, JSON.stringify(worlds));
+        const { characters, worlds: size } = useSettingsStore().storageUsage();
+        expect(characters).toBe(0);
+        // Each item is stored on its own, with its place in the list.
+        const text = worlds.map((value, order) => JSON.stringify({ order, value })).join('');
+        expect(size).toBe(text.length * 2);
     });
 
     it('counts nothing stored as 0', () => {

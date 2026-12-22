@@ -21,7 +21,7 @@
 import JsonInspector from '@/components/JsonInspector.vue';
 import Tooltip from '@/components/ui/Tooltip.vue';
 import { TOOLTIP_ID, tooltipState } from '@/controllers/tooltip';
-import { isStorageLoaded, loadStorage } from '@/utils/storage-util';
+import { isStorageLoaded, loadStorage, onStorageDeleted } from '@/utils/storage-util';
 import { applyTheme, DEFAULT_THEME } from '@/utils/theme';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -30,6 +30,8 @@ const { t } = useI18n();
 
 // Stores read saved data from memory, so they are made only once it is loaded (pages and the inspector wait).
 const loaded = ref(isStorageLoaded());
+// Another tab deleted all saved data: start again empty, so nothing shown here is saved back.
+onStorageDeleted(() => location.reload());
 void loadStorage().then(() => (loaded.value = true));
 // Most loads take a few milliseconds: the text only appears if one takes long enough to notice.
 const slow = ref(false);
