@@ -163,12 +163,11 @@ describe('designer block forms', () => {
         await nextTick();
         await choose(root, '[data-list="source"] li:nth-child(2) select', 'lists.folk');
         expect(last()).toMatchObject({ source: ['paths', 'lists.folk'] });
-        (root.querySelector('[data-action="list-up"]:not([disabled])') as HTMLElement).click();
-        await nextTick();
-        expect(last()).toMatchObject({ source: ['lists.folk', 'paths'] });
+        expect(root.querySelector('[data-action="list-up"], [data-action="list-down"]')).toBeNull();
+        expect(root.querySelectorAll('[data-list="source"] [data-drag-handle]')).toHaveLength(2);
         (root.querySelector('[data-action="list-remove"]') as HTMLElement).click();
         await nextTick();
-        expect(last()).toMatchObject({ source: 'paths' });
+        expect(last()).toMatchObject({ source: 'lists.folk' });
         (root.querySelector('[data-action="list-remove"]') as HTMLElement).click();
         await nextTick();
         expect(last()).not.toHaveProperty('source');

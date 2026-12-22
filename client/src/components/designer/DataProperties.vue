@@ -27,7 +27,6 @@
             </form>
             <ItemActions
                 :name="kind"
-                :movable="false"
                 labeled
                 :remove-label="t(`${SECTIONS[kind]}.remove`)"
                 :remove-title="t(`${SECTIONS[kind]}.remove-title`)"

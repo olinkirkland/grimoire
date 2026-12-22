@@ -215,6 +215,8 @@
             "test": "Test"
         },
         "problems": "No problems | 1 problem | {count} problems",
+        "no-problems": "No problems",
+        "more-problems": "+{count} other problem | +{count} other problems",
         "save": "Save",
         "save-unsaved": "Save (unsaved changes)",
         "export": "Export JSON",
@@ -337,8 +339,6 @@
             "remove-body": "This {type} block will be removed from the draft."
         },
         "List": {
-            "up": "Move up",
-            "down": "Move down",
             "remove": "Remove",
             "add": "Add",
             "empty": "None yet."
@@ -426,7 +426,7 @@
             "core-talent": "Core talent",
             "talents": "Talents",
             "talents-hint": "Other talents tied to this path. A path-only talent picker offers only these.",
-            "add-talent": "Add talent",
+            "add-talent": "Add Talent",
             "tags": "Tags",
             "tags-hint": "What following this path gives (e.g. spellcaster). Tag prerequisites read them.",
             "add-tag": "Add tag",
