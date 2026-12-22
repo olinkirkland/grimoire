@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col gap-5" data-talent-form>
-        <form v-if="exists" class="flex flex-col gap-5" @submit.prevent>
+        <form v-if="exists" class="flex flex-col gap-8" @submit.prevent>
             <CheckboxInput
                 :label="t('Designer.Talent.core')"
                 name="core"

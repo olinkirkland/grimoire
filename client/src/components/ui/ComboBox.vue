@@ -60,6 +60,7 @@
                 :aria-label="label"
                 class="combo-box__listbox absolute z-50 overflow-auto py-1"
                 data-combo-options
+                data-floating-panel
             >
                 <!-- mousedown is stopped so the input keeps focus while an option is clicked -->
                 <li
@@ -205,6 +206,7 @@ function moveByKey(index: number, step: number) {
 
 useSortableList(chipList, {
     rowAttribute: 'data-chip-row',
+    inline: true,
     onReorder: (from, to) => update(combo.moveValue(values.value, from, to))
 });
 </script>
@@ -229,19 +231,19 @@ useSortableList(chipList, {
     background-color: color-mix(in srgb, var(--primary) 12%, transparent);
     cursor: grab;
 
-    // While dragged, the chip itself marks where it will land (the list's default drop line is for vertical rows).
+    // While dragged, the chip itself sits at the spot it will land in (the list's default drop line is for vertical rows).
     &.sortable-drop {
         height: auto;
         min-height: 0;
         margin: 0;
         padding: 0.25rem 0.375rem 0.25rem 0.75rem;
         border: none;
-        outline: 2px dashed var(--primary);
-        background-color: transparent;
+        background-color: color-mix(in srgb, var(--primary) 12%, transparent);
 
         > * {
-            visibility: hidden;
+            visibility: visible;
             height: auto;
+            overflow: visible;
         }
     }
 }
@@ -251,6 +253,9 @@ useSortableList(chipList, {
 }
 
 button.combo-box__chip-name {
+    background: none;
+    border: none;
+    padding: 0;
     cursor: pointer;
 }
 
@@ -261,9 +266,11 @@ button.combo-box__chip-name {
     color: var(--surface-dark);
     border-radius: 999px;
     cursor: pointer;
+    background: none;
 
-    &:hover {
-        background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+    &:hover,
+    &:focus-visible {
+        color: var(--primary-dark);
     }
 }
 

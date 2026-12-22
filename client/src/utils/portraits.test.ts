@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getPortrait, isHttpsUrl, PORTRAITS, portraitLabel, portraitSrc, portraitUrl } from './portraits';
+import { getPortrait, isHttpsUrl, PORTRAITS, portraitLabel, portraitPath, portraitSrc, portraitUrl } from './portraits';
 
 describe('portraits', () => {
     it('labels a portrait from its id, keeping "Half-" joined', () => {
@@ -21,6 +21,17 @@ describe('portraits', () => {
     it('serves portraits from the portraits folder', () => {
         const portrait = getPortrait('gnome-wizard');
         expect(portrait && portraitUrl(portrait)).toMatch(/portraits\/gnome-wizard\.jpg$/);
+    });
+
+    it('joins the portraits folder to a base with or without a trailing slash', () => {
+        expect(portraitPath('/grimoire', 'dwarf-cleric.jpg')).toBe('/grimoire/portraits/dwarf-cleric.jpg');
+        expect(portraitPath('/grimoire/', 'dwarf-cleric.jpg')).toBe('/grimoire/portraits/dwarf-cleric.jpg');
+        expect(portraitPath('/', 'dwarf-cleric.jpg')).toBe('/portraits/dwarf-cleric.jpg');
+    });
+
+    it('never runs the base into the folder name', () => {
+        expect(portraitSrc('dwarf-cleric')).toMatch(/(^|[^/])\/portraits\/dwarf-cleric\.jpg$/);
+        expect(portraitSrc('dwarf-cleric')).not.toMatch(/[a-z]portraits/);
     });
 
     it('accepts only absolute https URLs', () => {

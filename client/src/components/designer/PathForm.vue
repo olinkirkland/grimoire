@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col gap-5" data-path-form>
-        <form v-if="exists" class="flex flex-col gap-5" @submit.prevent>
+        <form v-if="exists" class="flex flex-col gap-8" @submit.prevent>
             <TextInput
                 :label="t('Designer.Path.tagline')"
                 name="tagline"
