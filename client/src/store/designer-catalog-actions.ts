@@ -24,7 +24,6 @@ import {
 import { dataIds, renameDataId as renameDraftId } from '@/utils/data-refs';
 import { dataIdProblem } from '@/utils/data-id';
 import { uniqueName } from '@/utils/unique-name';
-import { addListItem as addDraftListItem, moveListItem, removeListItem, setListItemField } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
 import { ref, type Ref, type ShallowRef } from 'vue';
 import type { DesignerSelection, DesignerView } from './designer-store';
@@ -41,9 +40,6 @@ export interface CatalogContext {
     selectCatalog: () => void;
     selectTalentPage: (index: number) => void;
 }
-
-/** A label or text (a string), a payload (any JSON value), or `undefined` to remove text or payload. */
-type ListItemValue = unknown;
 
 const kindOf = (key: CatalogKey) => (key === 'paths' ? 'path' : 'talent');
 
@@ -203,28 +199,20 @@ export function catalogActions(context: CatalogContext) {
 
     /**
      * Gives a path or talent (by place) or a list (by id) a new id and updates every reference to the old one. A
-     * selected list stays selected under its new id. Returns false, changing nothing, when the id can't be used.
+     * selected list (and its selected item) stays selected under its new id. Returns false, changing nothing, when
+     * the id can't be used.
      */
     function renameDataId(kind: DataKind, at: number | string, to: string): boolean {
         if (!draft.value || dataIdProblem(to, dataIds(draft.value, kind, at))) return false;
         update(renameDraftId(draft.value, kind, at, to));
-        if (kind === 'list' && selection.value?.kind === 'list' && selection.value.id === at) selectList(to);
+        const current = selection.value;
+        if (kind === 'list' && current?.kind === 'list' && current.id === at) selection.value = { ...current, id: to };
         return true;
     }
 
     /** Sets a list's tags (an empty list removes them). */
     function setListTagList(id: string, tags: string[]) {
         if (draft.value) update(setListTags(draft.value, id, tags));
-    }
-
-    /** Appends a new item to list `id`. */
-    function addListItem(id: string) {
-        if (draft.value) update(addDraftListItem(draft.value, id));
-    }
-
-    /** Sets an item's label, text or payload (`undefined` removes text or payload). */
-    function setListItem(id: string, index: number, field: 'label' | 'text' | 'payload', value: ListItemValue) {
-        if (draft.value) update(setListItemField(draft.value, id, index, field, value));
     }
 
     /** Sets one field of a path or talent (`undefined` removes it). */
@@ -265,14 +253,6 @@ export function catalogActions(context: CatalogContext) {
             dataQuery.value = query;
         },
         setListTags: setListTagList,
-        addListItem,
-        setListItem,
-        moveListItem: (id: string, from: number, to: number) => {
-            if (draft.value) update(moveListItem(draft.value, id, from, to));
-        },
-        removeListItem: (id: string, index: number) => {
-            if (draft.value) update(removeListItem(draft.value, id, index));
-        },
         addPath,
         addList,
         addData,

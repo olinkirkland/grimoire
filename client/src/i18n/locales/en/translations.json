@@ -501,11 +501,26 @@
             "chip-action": "Search the Data list for this tag"
         },
         "ListItem": {
-            "label": "Item {n}",
+            "title": "List item",
+            "missing": "This item is no longer in the list.",
             "drag": "Drag to reorder",
-            "expand": "Show text and payload",
-            "collapse": "Hide text and payload",
-            "text": "Text",
+            "column": {
+                "id": "Id",
+                "name": "Name",
+                "description": "Description",
+                "payload": "Payload"
+            },
+            "id-hint": "Lowercase letters, digits and hyphens, unique in this list.",
+            "id-problem": {
+                "empty": "An id can't be empty.",
+                "characters": "Use only lowercase letters, digits and hyphens.",
+                "dot": "A list item's id can't have dots.",
+                "hyphens": "Hyphens can't start or end an id, or come two in a row.",
+                "dots": "A list item's id can't have dots.",
+                "taken": "Another item of this list already has this id."
+            },
+            "remove": "Remove item",
+            "last": "A list needs at least one item.",
             "payload": "Payload",
             "payload-hint": "Any JSON value, e.g. a background’s wises: [\"Wise 1\", \"Wise 2\"]. A Choice block that offers this item writes it to its “Payload goes to” field. Leave empty for no payload.",
             "payload-invalid": "This isn’t valid JSON yet, so it isn’t saved."

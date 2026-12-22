@@ -11,7 +11,7 @@
                     v-if="option.path"
                     :name="option.label"
                     :tagline="option.subtitle"
-                    :description="option.text"
+                    :description="option.description"
                     :core-talent="option.path.coreTalent"
                     :selected="selected.includes(option.id)"
                     class="choice__option h-full w-full"
@@ -31,7 +31,7 @@
                 >
                     <strong class="choice__name">{{ option.label }}</strong>
                     <em v-if="option.subtitle">{{ option.subtitle }}</em>
-                    <RichText v-if="option.text" :text="option.text" class="choice__text mt-2" />
+                    <RichText v-if="option.description" :text="option.description" class="choice__text mt-2" />
                 </ToggleCard>
             </li>
         </ul>
@@ -64,7 +64,7 @@ const { fields, world, write } = useCharacterFields();
 const selected = useStringListField(() => props.block.bind);
 
 const options = computed(() => (world.value ? sourceOptions(props.block.source, world.value, fields.value) : []));
-const hasText = computed(() => options.value.some((option) => option.text));
+const hasText = computed(() => options.value.some((option) => option.description));
 const atLimit = computed(() => selected.value.length >= props.block.pick);
 const hasPaths = computed(() => options.value.some((option) => option.path));
 

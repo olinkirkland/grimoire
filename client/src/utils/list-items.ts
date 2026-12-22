@@ -1,20 +1,25 @@
+import { dataIdProblem, type DataIdProblem } from './data-id';
 import { rawLists } from './designer-data';
 import { slugify } from './slug-id';
 import type { WorldDocument } from './world-library';
 
 /**
  * Pure helpers for editing a list's items in the World Designer. An item is stored as a plain word (its own id and
- * label) or as an object `{ id, label, text?, payload? }`; a word turns into an object when it gets text or a
- * payload. Each change returns a new document and leaves the one it was given alone.
+ * label) or as an object `{ id, label, description?, payload? }`; a word turns into an object when it gets a
+ * description, a payload or an id of its own. Each change returns a new document and leaves the one it was given alone.
  */
 
 /** The label a new item starts with. World content, not app text. */
 export const NEW_ITEM_LABEL = 'new item';
 
+/** The fields of an item the editor sets one at a time (its id has its own rules: `setListItemId`). */
+export type ListItemField = 'label' | 'description' | 'payload';
+
 /** What the editor shows of one item. */
 export interface ListItemFields {
+    id: string;
     label: string;
-    text?: string;
+    description?: string;
     /** Any JSON value. */
     payload?: unknown;
 }
@@ -40,12 +45,13 @@ export function rawListItemId(item: unknown): string {
 
 /** A stored item as the editor shows it; anything that isn't a word or an object shows as an empty label. */
 export function listItemFields(item: unknown): ListItemFields {
-    if (typeof item === 'string') return { label: item };
+    if (typeof item === 'string') return { id: item, label: item };
     const object = record(item);
-    if (!object) return { label: '' };
+    if (!object) return { id: '', label: '' };
     return {
+        id: rawListItemId(item),
         label: typeof object.label === 'string' ? object.label : '',
-        text: typeof object.text === 'string' ? object.text : undefined,
+        description: typeof object.description === 'string' ? object.description : undefined,
         payload: object.payload
     };
 }
@@ -105,15 +111,15 @@ function objectId(label: string, others: Set<string>): string {
 }
 
 /**
- * Sets one field of the item at `index`: its `label`, `text` or `payload` (`undefined` removes text or payload).
- * A word stays a word while it only has a label (its id follows the label); it turns into an object with a slug id
- * when it gets text or a payload. An object keeps its id.
+ * Sets one field of the item at `index`: its `label`, `description` or `payload` (`undefined` removes a description
+ * or payload). A word stays a word while it only has a label (its id follows the label); it turns into an object
+ * with a slug id when it gets a description or a payload. An object keeps its id.
  */
 export function setListItemField(
     document: WorldDocument,
     id: string,
     index: number,
-    field: 'label' | 'text' | 'payload',
+    field: ListItemField,
     value: unknown
 ): WorldDocument {
     const items = rawListItems(document, id);
@@ -139,4 +145,63 @@ export function setListItemField(
         id,
         items.map((other, i) => (i === index ? next : other))
     );
+}
+
+/** What is wrong with an id typed for a list item: an id's usual problems, or a dot (item ids don't nest). */
+export type ListItemIdProblem = DataIdProblem | 'dot';
+
+/** The first problem `id` has as the id of the item at `index` of list `listId`, or null when it can be used. */
+export function listItemIdProblem(
+    document: WorldDocument,
+    listId: string,
+    index: number,
+    id: string
+): ListItemIdProblem | null {
+    const others = rawListItems(document, listId)
+        .filter((_item, i) => i !== index)
+        .map(rawListItemId);
+    const problem = dataIdProblem(id, others);
+    if (problem === 'characters' || problem === 'taken' || problem === 'empty') return problem;
+    return id.includes('.') ? 'dot' : problem;
+}
+
+/**
+ * Gives the item at `index` the id `to` when it can be used (`listItemIdProblem`); otherwise the document is left
+ * alone. A word turns into an object that keeps the word as its label.
+ */
+export function setListItemId(document: WorldDocument, listId: string, index: number, to: string): WorldDocument {
+    const items = rawListItems(document, listId);
+    if (index < 0 || index >= items.length || listItemIdProblem(document, listId, index, to)) return document;
+    const item = items[index];
+    if (rawListItemId(item) === to) return document;
+    const next = typeof item === 'string' ? { id: to, label: item } : { ...(record(item) ?? {}), id: to };
+    return setListItems(
+        document,
+        listId,
+        items.map((other, i) => (i === index ? next : other))
+    );
+}
+
+/** Where a selected item (by place) is after the item at `from` moves to `to`. */
+export function itemPlaceAfterMove(selected: number, from: number, to: number): number {
+    if (selected === from) return to;
+    if (from < selected && selected <= to) return selected - 1;
+    if (to <= selected && selected < from) return selected + 1;
+    return selected;
+}
+
+/** Where a selected item (by place) is after the item at `removed` goes: undefined when it was that item. */
+export function itemPlaceAfterRemove(selected: number, removed: number): number | undefined {
+    if (selected === removed) return undefined;
+    return selected > removed ? selected - 1 : selected;
+}
+
+/** A stored payload as one line of JSON for the table: '' when there is none. */
+export function payloadPreview(payload: unknown): string {
+    if (payload === undefined) return '';
+    try {
+        return JSON.stringify(payload) ?? '';
+    } catch {
+        return '';
+    }
 }

@@ -1,0 +1,136 @@
+<template>
+    <div class="list-table" role="table" :aria-label="t('Designer.ListData.items')" data-list-table>
+        <div class="list-table__row list-table__head" role="row">
+            <span v-for="column in COLUMNS" :key="column" class="list-table__cell px-2.5 py-2" role="columnheader">
+                {{ t(`Designer.ListItem.column.${column}`) }}
+            </span>
+        </div>
+        <div ref="body" class="flex flex-col" role="rowgroup" data-list-items>
+            <div
+                v-for="(item, index) in items"
+                :key="index"
+                class="list-table__row list-table__item drag-host relative"
+                :class="{ 'list-table__item--selected': index === selected }"
+                role="row"
+                tabindex="0"
+                :aria-selected="index === selected"
+                :data-list-item="index"
+                @click="emit('select', index)"
+                @keydown.enter.self.prevent="emit('select', index)"
+                @keydown.space.self.prevent="emit('select', index)"
+            >
+                <!-- Over the row's left edge, in the gutter, as on canvas blocks; the only place a row is grabbed. -->
+                <DragHandle class="list-table__handle" :label="t('Designer.ListItem.drag')" />
+                <span class="list-table__cell list-table__id px-2.5 py-2" role="cell" data-cell="id">
+                    <span class="list-table__clamp">{{ item.id }}</span>
+                </span>
+                <span class="list-table__cell px-2.5 py-2" role="cell" data-cell="name">
+                    <span class="list-table__clamp">{{ item.label }}</span>
+                </span>
+                <span class="list-table__cell px-2.5 py-2" role="cell" data-cell="description">
+                    <span class="list-table__clamp">{{ item.description }}</span>
+                </span>
+                <span class="list-table__cell list-table__payload px-2.5 py-2" role="cell" data-cell="payload">
+                    <span class="list-table__clamp">{{ payloadPreview(item.payload) }}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup lang="ts">
+import DragHandle from '@/components/ui/DragHandle.vue';
+import { payloadPreview, type ListItemFields } from '@/utils/list-items';
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useSortableList } from './use-sortable';
+
+// A list's items on the Data canvas as a table: id, name, description and payload (one line of JSON), each cell cut
+// to two lines. Clicking a row (or Enter on it) selects it, and its fields open in the drawer. Rows reorder by the
+// grip floating over their left edge.
+defineProps<{ items: ListItemFields[]; selected?: number }>();
+const emit = defineEmits<{ select: [index: number]; reorder: [from: number, to: number] }>();
+const { t } = useI18n();
+
+const COLUMNS = ['id', 'name', 'description', 'payload'] as const;
+
+const body = ref<HTMLElement | null>(null);
+useSortableList(body, {
+    rowAttribute: 'data-list-item',
+    handle: '[data-drag-handle]',
+    onReorder: (from, to) => emit('reorder', from, to),
+    dropSpot: true
+});
+</script>
+
+<style scoped lang="scss">
+.list-table {
+    font-size: 1.4rem;
+}
+
+.list-table__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.4fr);
+}
+
+.list-table__head {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--surface-dark);
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.list-table__item {
+    border: 1px solid transparent;
+    border-bottom-color: var(--surface-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: 2px;
+    }
+}
+
+.list-table__item--selected,
+.list-table__item--selected:hover {
+    background-color: var(--overlay);
+    border-color: var(--primary-dark);
+}
+
+.list-table__handle {
+    position: absolute;
+    top: 50%;
+    left: -2.4rem;
+    width: 2rem;
+    transform: translateY(-50%);
+    padding: 0.8rem 0;
+    color: var(--surface-dark);
+    touch-action: none;
+}
+
+.list-table__cell {
+    min-width: 0;
+}
+
+.list-table__clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.list-table__id,
+.list-table__payload {
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 1.2rem;
+}
+</style>

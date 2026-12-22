@@ -243,103 +243,103 @@
                 {
                     "id": "charlatan",
                     "label": "Charlatan, Spy, or Swindler",
-                    "text": "Wise in _social graces_, _spotting marks_, and _timely misdirects_.",
+                    "description": "Wise in _social graces_, _spotting marks_, and _timely misdirects_.",
                     "payload": ["social graces", "spotting marks", "timely misdirects"]
                 },
                 {
                     "id": "clergy",
                     "label": "Clergy, Cultist, or Priest",
-                    "text": "Wise in _allegories_, _signs of sin_, and _faiths of the world_.",
+                    "description": "Wise in _allegories_, _signs of sin_, and _faiths of the world_.",
                     "payload": ["allegories", "signs of sin", "faiths of the world"]
                 },
                 {
                     "id": "commoner",
                     "label": "Commoner, Farmer, or Villager",
-                    "text": "Wise in _local customs_, _practical wisdom_, and _superstitions_.",
+                    "description": "Wise in _local customs_, _practical wisdom_, and _superstitions_.",
                     "payload": ["local customs", "practical wisdom", "superstitions"]
                 },
                 {
                     "id": "crafter",
                     "label": "Crafter, Artisan, or Smith",
-                    "text": "Wise in _crafting quality_, _trade contacts_, and _wear and tear_.",
+                    "description": "Wise in _crafting quality_, _trade contacts_, and _wear and tear_.",
                     "payload": ["crafting quality", "trade contacts", "wear and tear"]
                 },
                 {
                     "id": "drifter",
                     "label": "Drifter, Explorer, or Vagabond",
-                    "text": "Wise in _chance meetings_, _faraway tales_, and _lay of the land_.",
+                    "description": "Wise in _chance meetings_, _faraway tales_, and _lay of the land_.",
                     "payload": ["chance meetings", "faraway tales", "lay of the land"]
                 },
                 {
                     "id": "entertainer",
                     "label": "Entertainer, Storyteller, or Minstrel",
-                    "text": "Wise in _legends and tales_, _crowd behaviors_, and _stage presence_.",
+                    "description": "Wise in _legends and tales_, _crowd behaviors_, and _stage presence_.",
                     "payload": ["legends and tales", "crowd behaviors", "stage presence"]
                 },
                 {
                     "id": "eccentric",
                     "label": "Eccentric, Hermit, or Recluse",
-                    "text": "Wise in _hard truths_, _random facts_, and _strange snacks_.",
+                    "description": "Wise in _hard truths_, _random facts_, and _strange snacks_.",
                     "payload": ["hard truths", "random facts", "strange snacks"]
                 },
                 {
                     "id": "healer",
                     "label": "Healer, Chirurgeon, or Herbalist",
-                    "text": "Wise in _comfort foods_, _signs of ailment_, and _herbal properties_.",
+                    "description": "Wise in _comfort foods_, _signs of ailment_, and _herbal properties_.",
                     "payload": ["comfort foods", "signs of ailment", "herbal properties"]
                 },
                 {
                     "id": "hunter",
                     "label": "Hunter, Pathfinder, or Trapper",
-                    "text": "Wise in _survival_, _tracks_, and _wildlife behavior_.",
+                    "description": "Wise in _survival_, _tracks_, and _wildlife behavior_.",
                     "payload": ["survival", "tracks", "wildlife behavior"]
                 },
                 {
                     "id": "mariner",
                     "label": "Mariner, Pirate, or Sailor",
-                    "text": "Wise in _nautical lore_, _seafaring_, and _weather patterns_.",
+                    "description": "Wise in _nautical lore_, _seafaring_, and _weather patterns_.",
                     "payload": ["nautical lore", "seafaring", "weather patterns"]
                 },
                 {
                     "id": "mystic",
                     "label": "Mystic, Occultist, or Seer",
-                    "text": "Wise in _ancient prophecies_, _leylines_, and _symbology_.",
+                    "description": "Wise in _ancient prophecies_, _leylines_, and _symbology_.",
                     "payload": ["ancient prophecies", "leylines", "symbology"]
                 },
                 {
                     "id": "noble",
                     "label": "Noble, Aristocrat, or Diplomat",
-                    "text": "Wise in _diplomacy_, _influential contacts_, and _luxuries_.",
+                    "description": "Wise in _diplomacy_, _influential contacts_, and _luxuries_.",
                     "payload": ["diplomacy", "influential contacts", "luxuries"]
                 },
                 {
                     "id": "ragamuffin",
                     "label": "Ragamuffin, Cutpurse, or Urchin",
-                    "text": "Wise in _hidden paths_, _rumors_, and _street smarts_.",
+                    "description": "Wise in _hidden paths_, _rumors_, and _street smarts_.",
                     "payload": ["hidden paths", "rumors", "street smarts"]
                 },
                 {
                     "id": "sage",
                     "label": "Sage, Lorekeeper, or Scholar",
-                    "text": "Wise in _ancient histories_, _peoples of the world_, and _philosophy_.",
+                    "description": "Wise in _ancient histories_, _peoples of the world_, and _philosophy_.",
                     "payload": ["ancient histories", "peoples of the world", "philosophy"]
                 },
                 {
                     "id": "scoundrel",
                     "label": "Scoundrel, Brigand, or Thief",
-                    "text": "Wise in _escape routes_, _signs of weakness_, and _shady connections_.",
+                    "description": "Wise in _escape routes_, _signs of weakness_, and _shady connections_.",
                     "payload": ["escape routes", "signs of weakness", "shady connections"]
                 },
                 {
                     "id": "trader",
                     "label": "Trader, Merchant, or Peddler",
-                    "text": "Wise in _cultural tastes_, _people's desires_, and _rare goods_.",
+                    "description": "Wise in _cultural tastes_, _people's desires_, and _rare goods_.",
                     "payload": ["cultural tastes", "people's desires", "rare goods"]
                 },
                 {
                     "id": "warrior",
                     "label": "Warrior, Sellsword, or Soldier",
-                    "text": "Wise in _battle plans_, _military contacts_, and _war stories_.",
+                    "description": "Wise in _battle plans_, _military contacts_, and _war stories_.",
                     "payload": ["battle plans", "military contacts", "war stories"]
                 }
             ]
@@ -802,42 +802,42 @@
                 {
                     "id": "abjuration",
                     "label": "Abjuration",
-                    "text": "Protects, blocks, dispels, or banishes."
+                    "description": "Protects, blocks, dispels, or banishes."
                 },
                 {
                     "id": "conjuration",
                     "label": "Conjuration",
-                    "text": "Summons creatures, objects, and teleports."
+                    "description": "Summons creatures, objects, and teleports."
                 },
                 {
                     "id": "divination",
                     "label": "Divination",
-                    "text": "Reveals information, predicts the future, and reads minds."
+                    "description": "Reveals information, predicts the future, and reads minds."
                 },
                 {
                     "id": "enchantment",
                     "label": "Enchantment",
-                    "text": "Charms, influences, and curses sentient creatures."
+                    "description": "Charms, influences, and curses sentient creatures."
                 },
                 {
                     "id": "evocation",
                     "label": "Evocation",
-                    "text": "Creates and controls elemental and magical forces."
+                    "description": "Creates and controls elemental and magical forces."
                 },
                 {
                     "id": "illusion",
                     "label": "Illusion",
-                    "text": "Generates false images and sensory deceptions."
+                    "description": "Generates false images and sensory deceptions."
                 },
                 {
                     "id": "necromancy",
                     "label": "Necromancy",
-                    "text": "Manipulates life, death, and the undead."
+                    "description": "Manipulates life, death, and the undead."
                 },
                 {
                     "id": "transmutation",
                     "label": "Transmutation",
-                    "text": "Transforms matter and alters physical properties."
+                    "description": "Transforms matter and alters physical properties."
                 }
             ]
         }

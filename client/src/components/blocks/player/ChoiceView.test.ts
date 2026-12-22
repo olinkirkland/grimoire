@@ -95,12 +95,12 @@ describe('ChoiceView', () => {
         expect(wises()).toEqual(payloadOf(1));
     });
 
-    it('offers Magic schools from their list with their text', () => {
+    it('offers Magic schools from their list with their description', () => {
         mount((candidate) => candidate.source === 'lists.magic-schools');
         const schools = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists['magic-schools']?.items ?? [];
         expect(root.querySelectorAll('.toggle-card').length).toBe(schools.length);
         const first = schools[0];
-        if (typeof first === 'string' || !first?.text) throw new Error('fixture changed');
+        if (typeof first === 'string' || !first?.description) throw new Error('fixture changed');
         expect(root.textContent).toContain(first.label);
     });
 });
