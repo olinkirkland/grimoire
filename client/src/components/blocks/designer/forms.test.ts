@@ -178,6 +178,19 @@ describe('designer block forms', () => {
         expect(root.querySelector<HTMLInputElement>('[data-list="source"] input')?.value).toBe('lists.gone');
     });
 
+    it('picks where payloads go from the draft binds, and removes it when set back to none', async () => {
+        const { root, last } = mountForm('choice', { type: 'choice', source: 'lists.folk', bind: 'pick' });
+        const select = () => root.querySelector<HTMLSelectElement>('select[data-field="payloadTarget"]');
+        const options = Array.from(select()?.options ?? []).map((option) => option.value);
+        expect(options).toEqual(expect.arrayContaining(['', 'name']));
+        expect(options).not.toContain('pick');
+        expect(root.textContent).toContain('Payload goes to');
+        await choose(root, 'select[data-field="payloadTarget"]', 'name');
+        expect(last()).toMatchObject({ payloadTarget: 'name' });
+        await choose(root, 'select[data-field="payloadTarget"]', '');
+        expect(last()).not.toHaveProperty('payloadTarget');
+    });
+
     it('edits the stats list', async () => {
         const { root, last } = mountForm('stats', {
             type: 'stats',

@@ -4,6 +4,7 @@ import { suggestionListIssues } from '@/blocks/suggestion';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
 import { markupVariables } from '@/utils/markup';
 import { variableProblem } from '@/utils/text-variables';
+import { checkPayloadTargets } from './payload-refs';
 import { PATHS_SOURCE, LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
 import { indexBinds, walkBlocks } from './world-index';
@@ -82,7 +83,7 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
     errors.push(...checkTextVariables(world));
     errors.push(...checkPathTalents(world));
     errors.push(...checkPrerequisites(world));
-    errors.push(...checkPayloads(world));
+    errors.push(...checkPayloadTargets(world));
     return errors;
 }
 
@@ -154,34 +155,4 @@ function checkPrerequisites(world: World): CrossRefIssue[] {
         });
     });
     return errors;
-}
-
-/** Option payloads must write to existing binds, with values those blocks accept. */
-function checkPayloads(world: World): CrossRefIssue[] {
-    const errors: CrossRefIssue[] = [];
-    const binds = indexBinds(world);
-    for (const [listId, list] of Object.entries(world.lists)) {
-        list.items.forEach((entry, e) => {
-            if (typeof entry === 'string' || !entry.payload) return;
-            for (const [bind, value] of Object.entries(entry.payload)) {
-                const path = ['lists', listId, 'items', e, 'payload', bind];
-                const site = binds.get(bind);
-                if (!site) {
-                    errors.push({ path, message: `"${bind}" is not an existing bind` });
-                    continue;
-                }
-                const schema = getBlockType(site.block.type)?.value?.(site.block, { world, fields: {} });
-                const result = schema?.safeParse(value);
-                if (result && !result.success)
-                    for (const issue of result.error.issues)
-                        errors.push({ path: [...path, ...issue.path.map(segment)], message: issue.message });
-            }
-        });
-    }
-    return errors;
-}
-
-/** A zod path segment as a JSON path segment (symbols, which worlds never have, become strings). */
-function segment(key: PropertyKey): JsonPathSegment {
-    return typeof key === 'number' ? key : String(key);
 }

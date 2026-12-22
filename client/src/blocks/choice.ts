@@ -4,7 +4,7 @@ import type { BlockType, RefSite } from './block-type';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 
 /**
- * Pick `pick` options from `source`. Options may carry a payload that fills other fields.
+ * Pick `pick` options from `source`. A picked list item's payload is written to `payloadTarget`, when set.
  * The value is one option id when `pick` is 1, otherwise an array of ids.
  */
 export const choiceConfig = z.strictObject({
@@ -14,7 +14,9 @@ export const choiceConfig = z.strictObject({
     pick: z.int().min(1).default(1),
     /** Let the player write their own answer instead. */
     allowCustom: z.boolean().optional(),
-    bind: bindPathSchema
+    bind: bindPathSchema,
+    /** Where a picked item's payload goes (e.g. a background's wises); without it, payloads are ignored. */
+    payloadTarget: bindPathSchema.optional()
 });
 
 export type ChoiceBlock = z.infer<typeof choiceConfig>;

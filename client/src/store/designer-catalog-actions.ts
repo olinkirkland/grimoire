@@ -42,7 +42,8 @@ export interface CatalogContext {
     selectTalentPage: (index: number) => void;
 }
 
-type ListItemValue = string | Record<string, unknown> | undefined;
+/** A label or text (a string), a payload (any JSON value), or `undefined` to remove text or payload. */
+type ListItemValue = unknown;
 
 const kindOf = (key: CatalogKey) => (key === 'paths' ? 'path' : 'talent');
 

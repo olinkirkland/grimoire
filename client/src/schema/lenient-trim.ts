@@ -78,3 +78,19 @@ export function withoutBrokenSources(world: World, issues: CrossRefIssue[]): { w
         rest: issues.filter((issue) => !handled.has(issue))
     };
 }
+
+/**
+ * The world without the `payloadTarget` of each block an issue points at (`…payloadTarget`): a missing target or a
+ * payload it can't take costs only the payload write, never the block. `rest` holds every other issue.
+ */
+export function withoutPayloadTargets(world: World, issues: CrossRefIssue[]): { world: World; rest: CrossRefIssue[] } {
+    const own = (issue: CrossRefIssue) => issue.path[issue.path.length - 1] === 'payloadTarget';
+    const sites = issues.filter(own);
+    if (!sites.length) return { world, rest: issues };
+    const copy = structuredClone(world) as unknown as Record<string, unknown>;
+    for (const { path } of sites) {
+        const block = nodeAt(copy, path.slice(0, -1));
+        if (block) delete block.payloadTarget;
+    }
+    return { world: copy as unknown as World, rest: issues.filter((issue) => !own(issue)) };
+}

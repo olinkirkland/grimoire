@@ -43,7 +43,7 @@ describe('sourceOptions', () => {
     it("carries a list item's text and payload (backgrounds give wises)", () => {
         const [first] = sourceOptions('lists.backgrounds', world, {});
         expect(first?.text).toBeTruthy();
-        expect(first?.payload?.['background.wises']).toHaveLength(3);
+        expect(first?.payload).toHaveLength(3);
         const schools = sourceOptions('lists.magic-schools', world, {});
         expect(schools.length).toBeGreaterThan(0);
         expect(schools.every((option) => option.text)).toBe(true);

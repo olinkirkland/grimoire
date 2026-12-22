@@ -10,7 +10,7 @@ import type { WorldDocument } from './world-library';
  * What refers to what:
  * - a path: talent prerequisites of kind `path`;
  * - a talent: paths' `coreTalent` and `talents`, prerequisites of kind `talent`, and binds keyed by it
- *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `{{…}}` text variables and list payload keys);
+ *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget` and `{{…}}` text variables);
  * - a list: option sources (`lists.<id>`), suggestion lists and the `{<id>}` braces of their templates.
  */
 
@@ -124,6 +124,7 @@ function renameTalentRefs(document: Node, from: string, to: string, talentIds: r
     eachBlock(document, (block) => {
         if (typeof block.bind === 'string') block.bind = bind(block.bind);
         if (typeof block.pathFrom === 'string') block.pathFrom = bind(block.pathFrom);
+        if (typeof block.payloadTarget === 'string') block.payloadTarget = bind(block.payloadTarget);
         if (Array.isArray(block.source)) block.source = block.source.map(ref);
         else if (typeof block.source === 'string') block.source = ref(block.source);
         if (block.type === 'text' && typeof block.body === 'string')
@@ -131,11 +132,6 @@ function renameTalentRefs(document: Node, from: string, to: string, talentIds: r
                 return `{{${before}${bind(path)}${after}}}`;
             });
     });
-    for (const list of Object.values(record(document.lists) ?? {}))
-        for (const item of records(record(list)?.items)) {
-            const payload = record(item.payload);
-            if (payload) item.payload = Object.fromEntries(Object.entries(payload).map(([key, v]) => [bind(key), v]));
-        }
 }
 
 function renamePrerequisites(document: Node, kind: 'path' | 'talent', from: string, to: string) {

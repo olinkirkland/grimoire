@@ -28,7 +28,6 @@
                     :payload="item.payload"
                     :expanded="expanded.has(index)"
                     :removable="items.length > 1"
-                    :bind-options="binds"
                     @label="designer.setListItem(listId, index, 'label', $event)"
                     @text="designer.setListItem(listId, index, 'text', $event)"
                     @payload="designer.setListItem(listId, index, 'payload', $event)"
@@ -51,7 +50,6 @@ import Button from '@/components/ui/Button.vue';
 import ListItemRow from '@/components/ui/ListItemRow.vue';
 import ComboBox from '@/components/ui/ComboBox.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { draftRefs } from '@/utils/block-fields';
 import { allTags, rawLists, rawTags } from '@/utils/designer-data';
 import { listItemFields, rawListItems } from '@/utils/list-items';
 import { computed, ref } from 'vue';
@@ -67,7 +65,6 @@ const designer = useDesignerStore();
 const tags = computed(() => rawTags(designer.draft ? rawLists(designer.draft)[props.listId] : undefined));
 const suggestions = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const items = computed(() => (designer.draft ? rawListItems(designer.draft, props.listId).map(listItemFields) : []));
-const binds = computed(() => draftRefs(designer.draft).binds);
 
 /** The places of the expanded rows. */
 const expanded = ref(new Set<number>());

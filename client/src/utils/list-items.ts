@@ -15,7 +15,8 @@ export const NEW_ITEM_LABEL = 'new item';
 export interface ListItemFields {
     label: string;
     text?: string;
-    payload?: Record<string, unknown>;
+    /** Any JSON value. */
+    payload?: unknown;
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -45,7 +46,7 @@ export function listItemFields(item: unknown): ListItemFields {
     return {
         label: typeof object.label === 'string' ? object.label : '',
         text: typeof object.text === 'string' ? object.text : undefined,
-        payload: record(object.payload) ?? undefined
+        payload: object.payload
     };
 }
 
@@ -113,7 +114,7 @@ export function setListItemField(
     id: string,
     index: number,
     field: 'label' | 'text' | 'payload',
-    value: string | Record<string, unknown> | undefined
+    value: unknown
 ): WorldDocument {
     const items = rawListItems(document, id);
     if (index < 0 || index >= items.length) return document;

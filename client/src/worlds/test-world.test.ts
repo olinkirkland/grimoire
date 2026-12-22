@@ -36,7 +36,7 @@ describe('test world content', () => {
     it('gives every background three wises', () => {
         for (const entry of parsed().lists.backgrounds?.items ?? []) {
             if (typeof entry === 'string') throw new Error(`Background "${entry}" has no wises`);
-            expect(entry.payload?.['background.wises'], entry.id).toHaveLength(3);
+            expect(entry.payload, entry.id).toHaveLength(3);
         }
     });
 

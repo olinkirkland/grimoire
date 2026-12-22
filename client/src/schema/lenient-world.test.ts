@@ -58,6 +58,20 @@ describe('loading a world leniently', () => {
         expect(entries[2].lists).toEqual(['look-voice', 'look-clothing']);
     });
 
+    it.each([
+        ['a target that is not a bind', (world: any) => (world.steps[1].blocks[1].payloadTarget = 'nowhere')],
+        ['a payload the target cannot take', (world: any) => (world.lists.backgrounds.items[0].payload = 42)]
+    ])('drops only the payload write for %s, keeping the block and the payloads', (_, edit) => {
+        const doc = broken(edit);
+        expect(parseWorld(doc).ok).toBe(false);
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        const block = world.steps[1].blocks[1];
+        expect(block).toMatchObject({ type: 'choice', bind: 'background' });
+        expect(block).not.toHaveProperty('payloadTarget');
+        expect(world.lists.backgrounds.items).toHaveLength(testWorld.lists.backgrounds.items.length);
+    });
+
     it('skips a block whose reference points at nothing, and what depended on it', () => {
         const doc = broken((world) => (world.steps[3].blocks[1].source = 'lists.missing'));
         const world = loadWorldLeniently(doc, fallback);

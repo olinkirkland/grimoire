@@ -1,55 +1,68 @@
 <template>
-    <ListEditor
+    <TextInput
+        class="payload-editor"
         :label="t('Designer.ListItem.payload')"
         :hint="t('Designer.ListItem.payload-hint')"
-        :items="rows"
-        :create="newRow"
-        :add-label="t('Designer.ListItem.add-payload')"
+        :value="text"
+        :error="invalid ? t('Designer.ListItem.payload-invalid') : undefined"
         name="payload"
+        multiline
         optional
-        @update="emitRows($event as Row[])"
-    >
-        <template #default="{ item, index, set }">
-            <RefSelect
-                :value="(item as Row)[0]"
-                :options="bindOptions"
-                :aria-label="t('Designer.ListItem.payload-bind', { n: index + 1 })"
-                @update="set([$event ?? '', (item as Row)[1]])"
-            />
-            <StringListInput
-                :label="t('Designer.ListItem.payload-values')"
-                :value="(item as Row)[1]"
-                :add-label="t('Designer.ListItem.add-value')"
-                @update="set([(item as Row)[0], $event])"
-            />
-        </template>
-    </ListEditor>
+        @update="onInput"
+    />
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import ListEditor from './ListEditor.vue';
-import RefSelect from './RefSelect.vue';
-import StringListInput from './StringListInput.vue';
+import TextInput from './TextInput.vue';
 
-// A list item's payload: what picking the item writes into other fields, one row per bind with its values (e.g.
-// a background's three wises). Emits the whole payload, or `undefined` once the last row is removed.
-type Row = [bind: string, value: unknown];
-
-const props = defineProps<{ value?: Record<string, unknown>; bindOptions: readonly string[] }>();
-const emit = defineEmits<{ update: [payload: Record<string, unknown> | undefined] }>();
+// A list item's payload as JSON: any value (e.g. a background's wises, `["…", "…"]`), which a Choice block writes
+// to its "Payload goes to" field. Parses as it is typed: valid JSON is emitted, empty emits `undefined` (no
+// payload), and anything else shows an error and is not saved until it parses.
+const props = defineProps<{ value?: unknown }>();
+const emit = defineEmits<{ update: [payload: unknown] }>();
 const { t } = useI18n();
 
-const rows = computed<Row[]>(() => Object.entries(props.value ?? {}));
-
-/** A new row writes into the first bind no row uses yet (or nowhere, until one is chosen). */
-function newRow(): Row {
-    const used = new Set(rows.value.map(([bind]) => bind));
-    return [props.bindOptions.find((bind) => !used.has(bind)) ?? '', []];
+function format(value: unknown): string {
+    return value === undefined ? '' : JSON.stringify(value);
 }
 
-function emitRows(next: Row[]) {
-    emit('update', next.length ? Object.fromEntries(next) : undefined);
+/** What is typed: `undefined` when empty, the parsed value when it is JSON, else `invalid`. */
+function parse(source: string): { value?: unknown; invalid?: true } {
+    if (!source.trim()) return {};
+    try {
+        return { value: JSON.parse(source) as unknown };
+    } catch {
+        return { invalid: true };
+    }
+}
+
+const text = ref(format(props.value));
+const invalid = ref(false);
+
+// A change from elsewhere (undo, another item in this row) replaces the text, unless it is what is typed already.
+watch(
+    () => props.value,
+    (value) => {
+        const typed = parse(text.value);
+        if (typed.invalid || JSON.stringify(typed.value) !== JSON.stringify(value)) {
+            text.value = format(value);
+            invalid.value = false;
+        }
+    }
+);
+
+function onInput(source: string | undefined) {
+    text.value = source ?? '';
+    const typed = parse(text.value);
+    invalid.value = typed.invalid === true;
+    if (!typed.invalid) emit('update', typed.value);
 }
 </script>
+
+<style scoped lang="scss">
+.payload-editor :deep(textarea) {
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+</style>
