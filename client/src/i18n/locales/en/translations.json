@@ -182,6 +182,7 @@
     "Notice": {
         "invalid-save": "A saved character couldn't be read, so it was removed.",
         "save-failed": "Your character couldn't be saved in this browser.",
+        "deleted-elsewhere": "The character you had open, or its system, was deleted in another tab.",
         "dismiss": "Dismiss"
     },
     "SheetPage": {
@@ -312,6 +313,11 @@
             "title": "Save your changes?",
             "body": "This system has unsaved changes.",
             "discard": "Exit without saving"
+        },
+        "DeletedElsewhere": {
+            "title": "System deleted",
+            "body": "This system was deleted in another tab, so it can't be saved. Export it as JSON to keep it.",
+            "export": "Export JSON"
         },
         "SaveFailed": {
             "title": "Couldn't save",

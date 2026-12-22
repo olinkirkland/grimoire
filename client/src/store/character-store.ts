@@ -3,44 +3,37 @@ import { zodErrors } from '@/schema/result';
 import { withSnapshot } from '@/utils/character-io';
 import { snapshotWorld } from '@/utils/world-snapshot';
 import { validFields } from '@/utils/character-fields';
+import { mergeStored } from '@/utils/merge-stored';
 import {
-    clearDraftCharacter,
-    readCharacters,
+    CHARACTERS_KEY,
+    deleteItem,
+    onStoredChange,
     readCurrentCharacterId,
-    readDraftCharacter,
-    readLastPages,
-    writeCharacters,
+    readItem,
+    readItems,
+    WORLDS_KEY,
     writeCurrentCharacterId,
-    writeLastPages,
-    type StoredRead
+    writeItem,
+    type StoredItem
 } from '@/utils/storage-util';
 import { defineStore } from 'pinia';
 import { v4 as uuid } from 'uuid';
 import { computed, ref, watch } from 'vue';
+import { useLastPages } from './last-pages';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
-/** Something about saving the player should hear about. */
-export type CharacterNotice = 'invalid-save' | 'save-failed';
+export type { LastPage } from './last-pages';
 
-/** A creation page a character was last on. `done` has no id of its own. */
-export type LastPage = { kind: 'step' | 'talent' | 'done'; id: string };
-
-function parseLastPages(stored: StoredRead): Record<string, LastPage> {
-    const pages: Record<string, LastPage> = {};
-    if (stored.status !== 'ok' || typeof stored.value !== 'object' || stored.value === null) return pages;
-    for (const [characterId, page] of Object.entries(stored.value)) {
-        if (typeof page !== 'object' || page === null) continue;
-        const { kind, id } = page as Record<string, unknown>;
-        if ((kind === 'step' || kind === 'talent' || kind === 'done') && typeof id === 'string')
-            pages[characterId] = { kind, id };
-    }
-    return pages;
-}
+/** Something about saving the player should hear about. `deleted-elsewhere`: the character in hand, or its world. */
+export type CharacterNotice = 'invalid-save' | 'save-failed' | 'deleted-elsewhere';
 
 /**
  * The saved characters, kept in IndexedDB (read at startup: utils/storage-util.ts), and the one being made or
  * edited. A new character joins the list with its first answer, so an untouched one never leaves an empty card behind.
  * Each character names its own world; the creation flow runs the world of the character in hand.
+ *
+ * Only the characters changed here are written, each on its own, and those changed in another tab are taken over
+ * without saving, so tabs keep each other's work. The same character changed in two tabs: the last change wins.
  */
 export const useCharacterStore = defineStore('character', () => {
     const worldStore = useWorldStore();
@@ -79,101 +72,111 @@ export const useCharacterStore = defineStore('character', () => {
      * Checks a stored character against its own world. One that no longer fits its library world (the world
      * changed) is kept as long as it fits the copy it carries; editing it later drops the answers that don't fit.
      */
-    function parseStored(entry: unknown) {
-        const shape = characterSchema.safeParse(entry);
-        if (!shape.success) return { ok: false as const, errors: zodErrors(shape.error) };
-        const world = worldStore.worldById(shape.data.worldId);
-        const result = world ? parseCharacter(entry, world) : null;
-        if (result?.ok) return result;
-        const copy = snapshotWorld(shape.data);
-        return copy ? parseCharacter(entry, copy) : (result ?? { ok: false as const, errors: [] });
-    }
-
-    /** Valid entries of a stored list; `dropped` is true when anything had to be thrown away. */
-    function parseList(stored: StoredRead): { list: Character[]; dropped: boolean } {
-        if (stored.status === 'empty') return { list: [], dropped: false };
-        if (stored.status === 'unreadable' || !Array.isArray(stored.value)) return { list: [], dropped: true };
-        const list: Character[] = [];
-        let dropped = false;
-        for (const entry of stored.value as unknown[]) {
-            const result = parseStored(entry);
-            if (result.ok && !list.some((kept) => kept.id === result.value.id)) list.push(result.value);
-            else {
-                if (!result.ok) console.warn('Dropped an invalid saved character', result.errors);
-                dropped = true;
+    function parseStored(item: StoredItem): Character | null {
+        const shape = characterSchema.safeParse(item.value);
+        let errors: unknown = ['stored under another id'];
+        if (!shape.success) errors = zodErrors(shape.error);
+        else if (shape.data.id === item.id) {
+            const copy = snapshotWorld(shape.data);
+            for (const world of [worldStore.worldById(shape.data.worldId), copy]) {
+                const result = world ? parseCharacter(item.value, world) : null;
+                if (result?.ok) return result.value;
+                errors = result?.errors ?? errors;
             }
         }
-        return { list, dropped };
-    }
-
-    /** The one-off move of the old single draft into the list. */
-    function migrateDraft(): { list: Character[]; dropped: boolean } {
-        const stored = readDraftCharacter();
-        if (stored.status === 'empty') return { list: [], dropped: false };
-        const result = stored.status === 'ok' ? parseStored(stored.value) : null;
-        if (result?.ok) return { list: Object.keys(result.value.fields).length ? [result.value] : [], dropped: false };
-        if (result) console.warn('Dropped an invalid saved character', result.errors);
-        return { list: [], dropped: true };
+        console.warn('An invalid saved character was left out', errors);
+        return null;
     }
 
     function load() {
-        const stored = readCharacters();
-        const { list, dropped } = stored.status === 'empty' ? migrateDraft() : parseList(stored);
-        void clearDraftCharacter();
-        characters.value = list;
-        // A migrated draft was being edited, so it gets a fresh snapshot like any edited character.
-        if (stored.status === 'empty') list.forEach((entry) => edited.add(entry.id));
-        const savedId = readCurrentCharacterId();
-        const resumed = list.find((entry) => entry.id === savedId);
-        currentId.value = resumed && worldStore.has(resumed.worldId) ? resumed.id : null;
-        const pages = parseLastPages(readLastPages());
-        for (const id of Object.keys(pages)) if (!list.some((entry) => entry.id === id)) delete pages[id];
-        lastPages.value = pages;
-        if (dropped) notice.value = 'invalid-save';
-        if (dropped || stored.status === 'empty') save();
+        const items = readItems(CHARACTERS_KEY);
+        // The database can't be read, so nothing will be saved either.
+        if (!items) notice.value = 'save-failed';
+        for (const item of items ?? []) {
+            const entry = parseStored(item);
+            if (entry) characters.value.push(entry);
+            else {
+                notice.value = 'invalid-save';
+                erase(item.id);
+            }
+        }
+        const saved = characters.value.find((entry) => entry.id === readCurrentCharacterId());
+        currentId.value = saved && worldStore.has(saved.worldId) ? saved.id : null;
+        lastPages.load();
     }
 
-    /** The page each saved character was last on. Not part of the saved character. */
-    const lastPages = ref<Record<string, LastPage>>({});
+    /** Characters changed here and not written yet. */
+    const unsaved = new Set<string>();
 
-    function saveLastPages() {
-        void writeLastPages(lastPages.value);
-    }
-
-    /** Characters changed since the app opened. Only they get a fresh snapshot; the rest are saved as they were read. */
-    const edited = new Set<string>();
-
+    /** Writes the characters changed here. The others are left as they are stored. */
     function save() {
-        // An edited character gets a fresh snapshot of its library world, so an exported or shared copy can be
-        // read without that world. The others are left alone: rebuilding them against a world that changed
-        // (or one being built) would drop their answers.
-        const list = characters.value.map((entry) => {
-            const world = edited.has(entry.id) ? worldStore.worldById(entry.worldId) : null;
-            return world ? withSnapshot(entry, world) : entry;
-        });
-        void writeCharacters(list).then((ok) => {
+        for (const id of unsaved) {
+            const entry = characters.value.find((candidate) => candidate.id === id);
+            if (!entry) continue;
+            // It gets a fresh snapshot of its library world, so an exported or shared copy can be read without it.
+            const world = worldStore.worldById(entry.worldId);
+            void writeItem(CHARACTERS_KEY, id, world ? withSnapshot(entry, world) : entry).then((ok) => {
+                // One deleted in another tab isn't stored either, but then it has left the list.
+                if (!ok && isListed(id)) notice.value = 'save-failed';
+            });
+        }
+        unsaved.clear();
+    }
+
+    function erase(id: string) {
+        unsaved.delete(id);
+        void deleteItem(CHARACTERS_KEY, id).then((ok) => {
             if (!ok) notice.value = 'save-failed';
         });
     }
 
     /**
-     * Gives every character of a world the copy of it they carry, before the world is deleted. Saving only writes a
-     * fresh copy for characters changed this session, and keeps it out of the list in memory, so without this the
-     * characters of a deleted world could lose the only record of it: they stay, read from the copy, but can't be edited.
+     * Takes over characters changed or deleted in another tab, without saving. One changed here a moment ago is
+     * kept, since its write is on the way; a deleted one goes all the same.
+     */
+    function adopt(ids: string[]) {
+        const changed = ids.filter((id) => !unsaved.has(id) || !readItem(CHARACTERS_KEY, id));
+        characters.value = mergeStored(characters.value, CHARACTERS_KEY, changed, parseStored);
+        if (currentId.value !== null && !isListed(currentId.value)) startNew(DEFAULT_WORLD_ID);
+    }
+
+    onStoredChange((list, ids) => {
+        if (list === CHARACTERS_KEY) adopt(ids);
+        else if (list !== WORLDS_KEY) lastPages.adopt(ids);
+        else {
+            // The tab that deleted a world stored a copy of it with its characters (`keepWorld`). The world store,
+            // made first, has let go of it by now, so read those characters again to get the copy.
+            const orphaned = characters.value.filter(
+                ({ worldId }) => ids.includes(worldId) && !worldStore.has(worldId)
+            );
+            if (orphaned.length) adopt(orphaned.map((entry) => entry.id));
+        }
+    });
+
+    /**
+     * Gives every character of a world the copy of it they carry, before the world is deleted. The copy is otherwise
+     * only written for characters changed here, and kept out of the list in memory, so without this the characters
+     * of a deleted world could lose the only record of it: they stay, read from the copy, but can't be edited.
      */
     function keepWorld(worldId: string) {
         const world = worldStore.worldById(worldId);
         if (!world) return;
-        characters.value = characters.value.map((entry) =>
-            entry.worldId === worldId ? withSnapshot(entry, world) : entry
-        );
+        characters.value = characters.value.map((entry) => {
+            if (entry.worldId !== worldId) return entry;
+            unsaved.add(entry.id);
+            return withSnapshot(entry, world);
+        });
     }
 
     /** Deletes a world from the library, keeping its characters readable first. Returns whether it was removed. */
     function deleteWorld(worldId: string): boolean {
         keepWorld(worldId);
+        // Saved now, so the copies are stored in one go with the deletion: both or neither.
+        save();
         return worldStore.remove(worldId);
     }
+
+    const lastPages = useLastPages(isListed);
 
     load();
     watch(characters, save, { deep: true });
@@ -207,9 +210,9 @@ export const useCharacterStore = defineStore('character', () => {
         dropStaleTalentAnswers();
     }
 
-    /** Marks a character as changed now: it gets a fresh snapshot when saved, and its `editedAt` moves. */
+    /** Marks a character as changed now: it is saved, and its `editedAt` moves. */
     function touch(entry: Character) {
-        edited.add(entry.id);
+        unsaved.add(entry.id);
         entry.editedAt = new Date().toISOString();
     }
 
@@ -239,26 +242,10 @@ export const useCharacterStore = defineStore('character', () => {
         return true;
     }
 
-    /** Remembers the page a saved character is on, so reopening it resumes there. Unsaved characters are skipped. */
-    function rememberPage(id: string, page: LastPage) {
-        if (!isListed(id)) return;
-        const known = lastPages.value[id];
-        if (known?.kind === page.kind && known.id === page.id) return;
-        lastPages.value = { ...lastPages.value, [id]: page };
-        saveLastPages();
-    }
-
-    /** The page a saved character was last on, if any. */
-    function lastPage(id: string): LastPage | null {
-        return lastPages.value[id] ?? null;
-    }
-
     function remove(id: string) {
-        if (id in lastPages.value) {
-            const { [id]: _gone, ...rest } = lastPages.value;
-            lastPages.value = rest;
-            saveLastPages();
-        }
+        if (!isListed(id)) return;
+        lastPages.forget(id);
+        erase(id);
         characters.value = characters.value.filter((entry) => entry.id !== id);
         if (currentId.value === id) startNew(DEFAULT_WORLD_ID);
     }
@@ -287,8 +274,8 @@ export const useCharacterStore = defineStore('character', () => {
         clearField,
         startNew,
         select,
-        rememberPage,
-        lastPage,
+        rememberPage: lastPages.rememberPage,
+        lastPage: lastPages.lastPage,
         remove,
         add,
         isListed,

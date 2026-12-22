@@ -7,7 +7,6 @@ import {
     setStorageBackend,
     CHARACTERS_KEY,
     CURRENT_CHARACTER_KEY,
-    DRAFT_CHARACTER_KEY,
     LAST_PAGES_KEY,
     WORLDS_KEY
 } from '@/utils/storage-util';
@@ -132,31 +131,7 @@ describe('character store', () => {
         setActivePinia(createPinia());
         testStorage.setItem(CHARACTERS_KEY, '{}');
         expect(useCharacterStore().notice).toBe('invalid-save');
-        expect(savedList()).toEqual([]);
-    });
-
-    it('moves the old single draft into the list once', () => {
-        testStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify(sampleCharacter()));
-        const store = useCharacterStore();
-        expect(store.characters.map((entry) => entry.id)).toEqual(['sample-ilsa']);
-        expect(testStorage.getItem(DRAFT_CHARACTER_KEY)).toBeNull();
-        expect(savedList().map((entry) => entry.id)).toEqual(['sample-ilsa']);
-    });
-
-    it('ignores a leftover draft once a list exists', () => {
-        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sample('a', 'Ilsa')]));
-        testStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify(sampleCharacter()));
-        const store = useCharacterStore();
-        expect(store.characters.map((entry) => entry.id)).toEqual(['a']);
-        expect(testStorage.getItem(DRAFT_CHARACTER_KEY)).toBeNull();
-    });
-
-    it('drops an invalid old draft and says so', () => {
-        testStorage.setItem(DRAFT_CHARACTER_KEY, JSON.stringify({ ...sampleCharacter(), fields: { path: 'bard' } }));
-        const store = useCharacterStore();
-        expect(store.characters).toEqual([]);
-        expect(store.notice).toBe('invalid-save');
-        expect(testStorage.getItem(DRAFT_CHARACTER_KEY)).toBeNull();
+        expect(savedList()).toBeNull();
     });
 
     it('saves only answers that are still valid', async () => {
@@ -356,7 +331,7 @@ describe('character store', () => {
 
     it('tells the player when a character could not be saved', async () => {
         const backend = memoryBackend();
-        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        backend.write = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
         setStorageBackend(backend, true);
         vi.spyOn(console, 'error').mockImplementation(() => {});
         const store = useCharacterStore();

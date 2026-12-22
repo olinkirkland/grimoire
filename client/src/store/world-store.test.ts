@@ -147,7 +147,7 @@ describe('world library store', () => {
 
     it('tells the player when the library could not be saved', async () => {
         const backend = memoryBackend();
-        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        backend.write = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
         setStorageBackend(backend, true);
         vi.spyOn(console, 'error').mockImplementation(() => {});
         const store = useWorldStore();
