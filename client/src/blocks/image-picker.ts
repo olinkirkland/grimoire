@@ -43,5 +43,7 @@ export const imagePickerBlock = {
     type: 'image-picker',
     config: imagePickerConfig,
     refs: (config) => ({ bind: config.bind }),
-    value: (config) => imagePickerValue(config)
+    value: (config) => imagePickerValue(config),
+    // A portrait id from an older catalog, or a URL the block no longer allows, costs the character only its portrait.
+    dropInvalid: true
 } satisfies BlockType<ImagePickerBlock>;

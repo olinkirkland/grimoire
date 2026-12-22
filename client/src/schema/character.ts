@@ -23,7 +23,10 @@ export const characterSchema = z.strictObject({
 
 export type Character = Omit<z.infer<typeof characterSchema>, 'fields'> & { fields: Record<string, FieldValue> };
 
-/** Parses a character and checks each field against the block that binds it in `world`. */
+/**
+ * Parses a character and checks each field against the block that binds it in `world`. An invalid answer of a block
+ * type marked `dropInvalid` (an Image Picker) is left out instead of failing the character.
+ */
 export function parseCharacter(input: unknown, world: World): ParseResult<Character> {
     const shape = characterSchema.safeParse(input);
     if (!shape.success) return { ok: false, errors: zodErrors(shape.error) };
@@ -37,13 +40,15 @@ export function parseCharacter(input: unknown, world: World): ParseResult<Charac
     const fields: Record<string, FieldValue> = {};
     for (const [bind, value] of Object.entries(character.fields)) {
         const site = binds.get(bind);
-        const schema = site && getBlockType(site.block.type)?.value?.(site.block, { world, fields: character.fields });
+        const blockType = site && getBlockType(site.block.type);
+        const schema = site && blockType?.value?.(site.block, { world, fields: character.fields });
         if (!schema) {
             errors.push({ path: formatJsonPath(['fields', bind]), message: `No block in this world binds "${bind}"` });
             continue;
         }
         const result = schema.safeParse(value);
         if (result.success) fields[bind] = result.data as FieldValue;
+        else if (blockType?.dropInvalid) continue;
         else errors.push(...zodErrors(result.error, ['fields', bind]));
     }
 
