@@ -62,6 +62,7 @@ async function newData(kind: 'path' | 'talent' | 'list', name: string) {
 }
 
 const talentIndex = (id: string) => testWorld.talents.findIndex((talent) => talent.id === id);
+const rawId = (item: unknown) => (typeof item === 'string' ? item : (item as { id: string }).id);
 const dataNames = () => findAll('[data-data-item] .rail-item__label').map((label) => label.textContent);
 
 describe('TheDesignerPage: Data', () => {
@@ -205,29 +206,56 @@ describe('TheDesignerPage: Data', () => {
         expect(find(`[data-data-item="talent-${index}"] .fa-file-alt`)).toBeNull();
     });
 
-    it('edits a picked list in the properties panel: labels, expanded text and payload, add and remove', async () => {
+    it('shows a picked list as a table and edits the selected row in the drawer', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="list"]');
         await click('[data-data-item="list-backgrounds"] [data-action="select-data"]');
+        const count = testWorld.lists.backgrounds.items.length;
         const rows = () => findAll('[data-list-properties] [data-list-item]');
-        expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length);
-        expect(find('[data-list-properties] [data-drag-handle] .fa-grip-vertical')).not.toBeNull();
-        expect(find('[data-list-properties] pre')).toBeNull();
-        await type('[data-list-item]:first-child [data-list-item-label]', 'Ash Walker');
         const stored = () => (useDesignerStore().draft?.lists as Record<string, { items: unknown[] }>).backgrounds;
-        expect(stored().items[0]).toMatchObject({ label: 'Ash Walker' });
-        expect(find('[data-list-item-details]')).toBeNull();
-        await click('[data-list-item]:first-child [data-action="list-item-expand"]');
-        expect(find('[data-list-item]:first-child [data-list-item-details] [data-field="text"]')).not.toBeNull();
-        const payload = find('[data-list-item]:first-child textarea[data-field="payload"]') as HTMLTextAreaElement;
-        expect(JSON.parse(payload.value)).toHaveLength(3);
-        await type('[data-list-item]:first-child textarea[data-field="payload"]', '["a", "b", "c"]');
-        expect(stored().items[0]).toMatchObject({ payload: ['a', 'b', 'c'] });
+        expect(rows()).toHaveLength(count);
+        expect(find('[data-list-item="0"] [data-drag-handle] .fa-grip-vertical')).not.toBeNull();
+        expect(find('[data-list-item="0"] [data-cell="description"]')?.textContent).toContain('Wise in');
+        expect(find('[data-list-item="0"] [data-cell="payload"]')?.textContent?.trim()).toBe(
+            JSON.stringify((stored().items[0] as { payload: unknown }).payload)
+        );
+        // With no row selected, the drawer shows the list's own Properties.
+        expect(find('[data-data-properties][data-kind="list"]')).not.toBeNull();
+
+        await click('[data-list-item="1"]');
+        expect(find('[data-list-item="1"]')?.getAttribute('aria-selected')).toBe('true');
+        expect(find('[data-data-properties]')).toBeNull();
+        const drawer = '[data-list-item-properties]';
+        expect((find(`${drawer} [data-field="id"]`) as HTMLInputElement).value).toBe(rawId(stored().items[1]));
+        await type(`${drawer} [data-field="name"]`, 'Ash Walker');
+        await type(`${drawer} [data-field="description"]`, 'Walks on ash.');
+        await type(`${drawer} textarea[data-field="payload"]`, '["a", "b", "c"]');
+        expect(stored().items[1]).toMatchObject({
+            label: 'Ash Walker',
+            description: 'Walks on ash.',
+            payload: ['a', 'b', 'c']
+        });
+        expect(find('[data-list-item="1"] [data-cell="name"]')?.textContent?.trim()).toBe('Ash Walker');
+
+        await type(`${drawer} [data-field="id"]`, 'Bad Id');
+        expect(find(`${drawer} [data-field="id"]`)?.getAttribute('aria-invalid')).toBe('true');
+        find(`${drawer} [data-field="id"]`)?.dispatchEvent(new Event('blur'));
+        await nextTick();
+        expect((find(`${drawer} [data-field="id"]`) as HTMLInputElement).value).toBe(rawId(stored().items[1]));
+        await type(`${drawer} [data-field="id"]`, 'ash-walker');
+        find(`${drawer} [data-field="id"]`)?.dispatchEvent(new Event('blur'));
+        await nextTick();
+        expect(rawId(stored().items[1])).toBe('ash-walker');
+
+        await click(`${drawer} [data-action="remove-list-item"]`);
+        expect(rows()).toHaveLength(count - 1);
+        expect(find(drawer)).toBeNull();
+
         await click('[data-list-properties] [data-action="list-item-add"]');
-        expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length + 1);
-        await click('[data-list-item]:last-child [data-action="list-item-remove"]');
-        expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length);
+        expect(rows()).toHaveLength(count);
+        expect(find(`[data-list-item="${count - 1}"]`)?.getAttribute('aria-selected')).toBe('true');
+        expect(find(drawer)).not.toBeNull();
     });
 
     it('adds a path with a core talent and talents, and removes it after a confirm', async () => {

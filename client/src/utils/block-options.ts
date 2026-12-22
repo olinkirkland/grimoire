@@ -11,7 +11,7 @@ export interface BlockOption {
     label: string;
     /** A second line: other names for a path ("Blademaster, Warrior…"). */
     subtitle?: string;
-    text?: string;
+    description?: string;
     /** Set on a path option: its core talent's name, for the path card. */
     path?: { coreTalent?: string };
     /** A list item's payload, which a Choice block writes to its `payloadTarget`. */
@@ -20,7 +20,7 @@ export interface BlockOption {
 
 function fromItem(entry: ListItem): BlockOption {
     if (typeof entry === 'string') return { id: entry, label: entry };
-    return { id: entry.id, label: entry.label, text: entry.text, payload: entry.payload };
+    return { id: entry.id, label: entry.label, description: entry.description, payload: entry.payload };
 }
 
 /**
@@ -46,7 +46,7 @@ export function sourceOptions(
             id: path.id,
             label: path.name,
             subtitle: path.tagline,
-            text: path.description,
+            description: path.description,
             path: { coreTalent: coreTalent(world, path.id)?.name }
         }));
     }

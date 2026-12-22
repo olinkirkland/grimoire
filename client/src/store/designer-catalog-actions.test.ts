@@ -244,44 +244,4 @@ describe('designer store: paths & talents', () => {
         store.setPathField(0, 'tagline', undefined);
         expect('tagline' in (store.draft?.paths as object[])[0]).toBe(false);
     });
-
-    it('edits, expands, reorders and removes list items', () => {
-        const store = useDesignerStore();
-        store.open('catalog');
-        store.addData('list', 'Origins');
-        const id = (store.selection as { id: string }).id;
-        const items = () => (store.draft?.lists as Record<string, { items: unknown[] }>)[id].items;
-        expect(items()).toEqual(['new item']);
-        store.addListItem(id);
-        store.addListItem(id);
-        expect(items()).toEqual(['new item', 'new item 2', 'new item 3']);
-
-        // A word stays a word while it only has a label.
-        store.setListItem(id, 0, 'label', 'Forged');
-        expect(items()[0]).toBe('Forged');
-
-        // Text or a payload turns it into an object with a slug id; the id then stays when the label changes.
-        store.setListItem(id, 0, 'text', 'Hammered out of a star.');
-        store.setListItem(id, 0, 'payload', ['star']);
-        store.setListItem(id, 0, 'label', 'Star-forged');
-        expect(items()[0]).toEqual({
-            id: 'forged',
-            label: 'Star-forged',
-            text: 'Hammered out of a star.',
-            payload: ['star']
-        });
-        store.setListItem(id, 0, 'payload', undefined);
-        expect(items()[0]).toEqual({ id: 'forged', label: 'Star-forged', text: 'Hammered out of a star.' });
-
-        store.moveListItem(id, 0, 2);
-        expect(items().map((item) => (typeof item === 'string' ? item : (item as { id: string }).id))).toEqual([
-            'new item 2',
-            'new item 3',
-            'forged'
-        ]);
-        store.moveListItem(id, 2, 0);
-        store.removeListItem(id, 1);
-        expect(items()).toHaveLength(2);
-        expect(items()[1]).toBe('new item 3');
-    });
 });

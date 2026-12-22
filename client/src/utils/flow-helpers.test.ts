@@ -40,13 +40,13 @@ describe('sourceOptions', () => {
         expect(options.map((option) => option.id)).toEqual(['Slime Wall', 'Thorn Aura']);
     });
 
-    it("carries a list item's text and payload (backgrounds give wises)", () => {
+    it("carries a list item's description and payload (backgrounds give wises)", () => {
         const [first] = sourceOptions('lists.backgrounds', world, {});
-        expect(first?.text).toBeTruthy();
+        expect(first?.description).toBeTruthy();
         expect(first?.payload).toHaveLength(3);
         const schools = sourceOptions('lists.magic-schools', world, {});
         expect(schools.length).toBeGreaterThan(0);
-        expect(schools.every((option) => option.text)).toBe(true);
+        expect(schools.every((option) => option.description)).toBe(true);
     });
 });
 

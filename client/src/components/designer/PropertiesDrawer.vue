@@ -10,6 +10,12 @@
             :kind="designer.selection.kind"
             :at="designer.selection.index"
         />
+        <ListItemProperties
+            v-else-if="designer.selection?.kind === 'list' && designer.selection.item !== undefined"
+            :key="`list-${designer.selection.id}-item`"
+            :list-id="designer.selection.id"
+            :index="designer.selection.item"
+        />
         <DataProperties
             v-else-if="designer.selection?.kind === 'list'"
             :key="`list-${designer.selection.id}`"
@@ -86,10 +92,11 @@ import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import DataProperties from './DataProperties.vue';
+import ListItemProperties from './ListItemProperties.vue';
 import StepProperties from './StepProperties.vue';
 
 // The properties drawer: the selected path's, talent's or list's Properties (name, id, remove; the rest of its form
-// is on the Data canvas); or the selected block's designer form,
+// is on the Data canvas), or the selected list item's (`ListItemProperties`); or the selected block's designer form,
 // headed by its type's name, with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
 // naming the frame with a button that selects it; or, with nothing selected, the step's
 // properties (for a step) or a note on when players see it and a button that opens the talent's properties in Data mode (for a talent page), then a

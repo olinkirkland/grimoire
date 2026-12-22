@@ -19,6 +19,7 @@ import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
 import { blockActions } from './designer-block-actions';
 import { catalogActions } from './designer-catalog-actions';
+import { listItemActions } from './designer-list-actions';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
 /** Edit shows outlines and Edit badges; Test runs the draft like the player flow. */
@@ -33,14 +34,14 @@ export type DesignerView = 'step' | 'catalog' | 'talent';
 /**
  * What the properties drawer shows: one block of the step or talent page on the canvas (with `inner`, the block at
  * `inner` inside the frame at `index`), a path or a talent (by its
- * place in the draft's `paths` or `talents`), a list (by its id), or nothing (the step's properties). World
+ * place in the draft's `paths` or `talents`), a list (by its id; with `item`, the item at that place in it), or nothing (the step's properties). World
  * Settings open in a dialog from the top bar.
  */
 export type DesignerSelection =
     | { kind: 'block'; index: number; inner?: number }
     | { kind: 'path'; index: number }
     | { kind: 'talent'; index: number }
-    | { kind: 'list'; id: string }
+    | { kind: 'list'; id: string; item?: number }
     | null;
 
 /** Why a world can't be opened in the designer. */
@@ -224,6 +225,8 @@ export const useDesignerStore = defineStore('designer', () => {
         selectTalentPage
     });
 
+    const listItems = listItemActions({ draft, update, selection });
+
     function setSetting(key: WorldSettingKey, value: string) {
         if (draft.value) update(setWorldSetting(draft.value, key, value));
     }
@@ -274,6 +277,7 @@ export const useDesignerStore = defineStore('designer', () => {
         setTheme,
         writeTestField,
         ...blocks,
-        ...catalog
+        ...catalog,
+        ...listItems
     };
 });

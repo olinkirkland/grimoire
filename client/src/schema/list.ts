@@ -4,7 +4,7 @@ import { gameTextSchema, idSchema, payloadValueSchema } from './primitives';
 const itemObjectSchema = z.strictObject({
     id: idSchema,
     label: gameTextSchema,
-    text: gameTextSchema.optional(),
+    description: gameTextSchema.optional(),
     /** Any JSON value; a block that offers this item may write it to its `payloadTarget` (e.g. a background's wises). */
     payload: payloadValueSchema.optional()
 });
