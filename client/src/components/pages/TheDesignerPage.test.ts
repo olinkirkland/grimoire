@@ -207,6 +207,31 @@ describe('TheDesignerPage', () => {
         expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
     });
 
+    it('moves a step and a block with Alt+arrows on their grips, keeping focus and the block selection', async () => {
+        await mountAt('/designer/half');
+        await addStep('New step');
+        const alt = (target: Element | null, key: string) =>
+            target?.dispatchEvent(new KeyboardEvent('keydown', { key, altKey: true, bubbles: true, cancelable: true }));
+        alt(find('[data-rail-step="2"] [data-drag-handle]'), 'ArrowUp');
+        await nextTick();
+        expect(railLabels()).toEqual(['New step', 'One']);
+        expect(document.activeElement).toBe(find('[data-rail-step="1"] [data-drag-handle]'));
+        await click('[data-rail-step="2"] [data-action="select-step"]');
+        await click('[data-canvas-block="0"]');
+        expect(useDesignerStore().selection).toEqual({ kind: 'block', path: [0] });
+        const grip = find('[data-canvas-block="0"] [data-drag-handle]');
+        expect(grip?.getAttribute('tabindex')).toBe('0');
+        expect(grip?.getAttribute('aria-label')).toMatch(/^Reorder /);
+        alt(grip, 'ArrowDown');
+        await nextTick();
+        expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
+        expect(document.activeElement).toBe(find('[data-canvas-block="1"] [data-drag-handle]'));
+        expect(useDesignerStore().selection).toEqual({ kind: 'block', path: [1] });
+        alt(find('[data-canvas-block="1"] [data-drag-handle]'), 'ArrowDown');
+        await nextTick();
+        expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
+    });
+
     it('edits the world name in the Properties dialog from the top bar', async () => {
         await mountAt('/designer/half');
         expect(find('[data-step-rail] [data-action="world-settings"]')).toBeNull();

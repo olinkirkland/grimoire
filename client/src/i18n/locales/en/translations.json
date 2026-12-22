@@ -3,6 +3,12 @@
         "name": "Grimoire",
         "tagline": "A Character Keeper for Grimwild"
     },
+    "Sortable": {
+        "reorder": "Reorder {item}",
+        "hint-vertical": "Drag, or press Alt+↑/↓, to reorder",
+        "hint-horizontal": "Drag, or press Alt+←/→, to reorder",
+        "moved": "Moved to position {position} of {total}"
+    },
     "Modal": {
         "close": "Close"
     },
@@ -248,8 +254,7 @@
             "remove": "Remove step",
             "remove-title": "Remove this step?",
             "remove-body": "“{step}” and all its blocks will be removed from the draft.",
-            "talent-page": "Page of {talent}",
-            "drag": "Drag to move"
+            "talent-page": "Page of {talent}"
         },
         "Canvas": {
             "no-step": "This world has no steps. Add one in the rail.",
@@ -365,7 +370,8 @@
         "List": {
             "remove": "Remove",
             "add": "Add",
-            "empty": "None yet."
+            "empty": "None yet.",
+            "row": "{list}, item {n}"
         },
         "Field": {
             "optional": "optional",
@@ -532,7 +538,6 @@
         "ListItem": {
             "title": "List item",
             "missing": "This item is no longer in the list.",
-            "drag": "Drag to reorder",
             "column": {
                 "id": "Id",
                 "name": "Name",

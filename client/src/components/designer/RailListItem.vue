@@ -15,7 +15,7 @@
             <span class="rail-item__label grow">{{ label }}</span>
             <slot name="end"></slot>
         </button>
-        <DragHandle v-if="handle" class="rail-item__handle px-5" :label="handleLabel ?? ''" />
+        <DragHandle v-if="handle" class="rail-item__handle px-5" :item="label" />
     </li>
 </template>
 
@@ -30,13 +30,12 @@ withDefaults(
         label: string;
         current: boolean;
         handle?: boolean;
-        handleLabel?: string;
         indent?: boolean;
         ariaCurrent?: 'step' | 'page' | 'true';
         ariaLabel?: string;
         selectAction: string;
     }>(),
-    { ariaCurrent: 'step', ariaLabel: undefined, handleLabel: undefined }
+    { ariaCurrent: 'step', ariaLabel: undefined }
 );
 const emit = defineEmits<{ select: [] }>();
 </script>

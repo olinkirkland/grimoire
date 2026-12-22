@@ -106,6 +106,19 @@ describe('Tooltip', () => {
         expect(panel()).toBeNull();
     });
 
+    it('left-aligns multi-line text and keeps single lines centered', async () => {
+        mount();
+        anchor().dispatchEvent(new Event('pointerenter'));
+        await wait(TOOLTIP_DELAY);
+        expect(panel()?.classList.contains('tooltip--multiline')).toBe(false);
+        text.value = 'First problem\nSecond problem';
+        await wait(0);
+        expect(panel()?.classList.contains('tooltip--multiline')).toBe(true);
+        text.value = 'Settings';
+        await wait(0);
+        expect(panel()?.classList.contains('tooltip--multiline')).toBe(false);
+    });
+
     it('closes when its control is removed', async () => {
         mount();
         anchor().dispatchEvent(new Event('pointerenter'));
