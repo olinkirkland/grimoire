@@ -73,13 +73,15 @@ export function buildSnapshot(character: Pick<Character, 'fields'>, world: World
     };
 
     const filled = (block: Block) => 'bind' in block && block.bind !== undefined && block.bind in fields;
-    for (const step of world.steps) {
-        // A frame is kept with only its filled blocks, and left out when none is.
-        const blocks = step.blocks.flatMap((block): Block[] => {
+    // A frame is kept with only its filled blocks (frames in frames the same way), and left out when none is.
+    const filledBlocks = (list: readonly Block[]): Block[] =>
+        list.flatMap((block): Block[] => {
             if (!isFrame(block)) return filled(block) ? [block] : [];
-            const inner = block.blocks.filter(filled);
+            const inner = filledBlocks(block.blocks);
             return inner.length ? [{ ...block, blocks: inner }] : [];
         });
+    for (const step of world.steps) {
+        const blocks = filledBlocks(step.blocks);
         if (blocks.length) snapshot.steps.push({ ...step, blocks });
     }
 

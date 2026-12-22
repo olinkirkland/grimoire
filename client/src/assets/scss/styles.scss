@@ -336,3 +336,16 @@ section {
         transition: none;
     }
 }
+
+// A frame's horizontal layout (`utils/frame-layout.ts`): its blocks side by side in equal columns, stacked one under
+// another under the `max-md` breakpoint (768px).
+.frame-layout--horizontal {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: start;
+
+    @media (width < 48rem) {
+        grid-auto-flow: row;
+    }
+}

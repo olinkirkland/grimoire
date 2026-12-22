@@ -36,24 +36,24 @@ describe('designer block actions with frames', () => {
     it('drags a selected block into a frame and back out, the selection following it', () => {
         const store = useDesignerStore();
         store.open('mine');
-        store.selectBlock(0);
-        store.transferBlock({ frame: null, index: 0 }, { frame: 1, index: 1 });
+        store.selectBlock([0]);
+        store.transferBlock({ list: [], index: 0 }, { list: [1], index: 1 });
         expect(stored(store)).toEqual([['X', 'A']]);
-        expect(store.selection).toMatchObject({ kind: 'block', index: 0, inner: 1 });
-        store.transferBlock({ frame: 0, index: 1 }, { frame: null, index: 0 });
+        expect(store.selection).toMatchObject({ kind: 'block', path: [0, 1] });
+        store.transferBlock({ list: [0], index: 1 }, { list: [], index: 0 });
         expect(stored(store)).toEqual(['A', ['X']]);
-        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [0] });
     });
 
     it('adds, edits and removes blocks inside the frame of the selected block', () => {
         const store = useDesignerStore();
         store.open('mine');
-        store.selectBlock(1, 0);
-        store.updateBlock(1, { type: 'text', body: 'Y' }, 0);
+        store.selectBlock([1, 0]);
+        store.updateBlock([1, 0], { type: 'text', body: 'Y' });
         store.addBlock('text');
         expect(stored(store)[1]).toHaveLength(2);
-        expect(store.selection).toMatchObject({ index: 1, inner: 1 });
-        store.removeBlock(1, 1);
+        expect(store.selection).toMatchObject({ path: [1, 1] });
+        store.removeBlock([1, 1]);
         expect(stored(store)).toEqual(['A', ['Y']]);
         expect(store.selection?.kind).not.toBe('block');
     });
@@ -61,33 +61,48 @@ describe('designer block actions with frames', () => {
     it('adds a dropped palette block at its spot in the step and selects it', () => {
         const store = useDesignerStore();
         store.open('mine');
-        store.dropBlock('text', { frame: null, index: 1 });
+        store.dropBlock('text', { list: [], index: 1 });
         expect(stored(store)).toEqual(['A', expect.any(String), ['X']]);
-        expect(store.selection).toEqual({ kind: 'block', index: 1 });
-        store.dropBlock('text', { frame: null, index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1] });
+        store.dropBlock('text', { list: [], index: 0 });
         expect(stored(store)).toHaveLength(4);
-        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [0] });
     });
 
     it('adds a dropped palette block inside a frame and selects it', () => {
         const store = useDesignerStore();
         store.open('mine');
-        store.dropBlock('text', { frame: 1, index: 0 });
+        store.dropBlock('text', { list: [1], index: 0 });
         const frame = stored(store)[1] as string[];
         expect(frame).toHaveLength(2);
         expect(frame[1]).toBe('X');
-        expect(store.selection).toEqual({ kind: 'block', index: 1, inner: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1, 0] });
     });
 
-    it('refuses a frame dropped inside a frame, and a spot out of range', () => {
+    it('nests dropped frames no deeper than the limit, and refuses a spot out of range', () => {
         const store = useDesignerStore();
         store.open('mine');
+        store.dropBlock('frame', { list: [1], index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1, 0] });
+        store.dropBlock('frame', { list: [1, 0], index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1, 0, 0] });
         const before = store.draft;
-        store.dropBlock('frame', { frame: 1, index: 0 });
-        store.dropBlock('text', { frame: null, index: 9 });
+        store.dropBlock('frame', { list: [1, 0, 0], index: 0 });
+        store.dropBlock('text', { list: [], index: 9 });
         expect(store.draft).toBe(before);
+        store.dropBlock('text', { list: [1, 0, 0], index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1, 0, 0, 0] });
+    });
+
+    it('drags a frame with its blocks into another frame, the selection inside it following', () => {
+        const store = useDesignerStore();
+        store.open('mine');
+        store.dropBlock('frame', { list: [], index: 0 });
+        store.selectBlock([2, 0]);
+        store.transferBlock({ list: [], index: 2 }, { list: [0], index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [0, 0, 0] });
+        store.removeBlock([0]);
         expect(store.selection).toBeNull();
-        store.dropBlock('frame', { frame: null, index: 2 });
-        expect(stored(store)).toHaveLength(3);
+        expect(stored(store)).toEqual(['A']);
     });
 });

@@ -28,12 +28,12 @@
                 <CloseButton @click="designer.clearSelection()" />
             </div>
             <div
-                v-if="selectedBlock.inner !== undefined"
+                v-if="selectedBlock.path.length > 1"
                 class="properties-drawer__frame flex items-center justify-between gap-3 p-2.5"
                 data-inside-frame
             >
-                <span>{{ t('Designer.Frame.inside', { n: frameNumber(blocks, selectedBlock.index) }) }}</span>
-                <Button data-action="select-frame" @click="designer.selectBlock(selectedBlock.index)">
+                <span>{{ t('Designer.Frame.inside', { n: frameNumber(blocks, parentPath) }) }}</span>
+                <Button data-action="select-frame" @click="designer.selectBlock(parentPath)">
                     <i class="fas fa-border-all"></i>
                     <span>{{ t('Designer.Frame.select') }}</span>
                 </Button>
@@ -41,7 +41,7 @@
             <component
                 :is="form"
                 v-if="form"
-                :key="`${ownerKey}-${selectedBlock.index}-${selectedBlock.inner ?? ''}`"
+                :key="`${ownerKey}-${selectedBlock.path.join('.')}`"
                 :block="selectedBlock.raw"
                 @update="onUpdate"
             />
@@ -51,7 +51,7 @@
                 <summary class="properties-drawer__summary">{{ t('Designer.Drawer.json') }}</summary>
                 <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
             </details>
-            <BlockActions :index="selectedBlock.index" :inner="selectedBlock.inner" :type-label="typeLabel" />
+            <BlockActions :path="selectedBlock.path" :type-label="typeLabel" />
         </template>
         <template v-else>
             <StepProperties
@@ -125,14 +125,15 @@ const talentExists = computed(() => {
 });
 const selectedBlock = computed(() => {
     const selection = designer.selection;
-    return selection?.kind === 'block' ? canvasBlockAt(blocks.value, selection.index, selection.inner) : null;
+    return selection?.kind === 'block' ? canvasBlockAt(blocks.value, selection.path) : null;
 });
+/** The place of the frame the selected block is inside. */
+const parentPath = computed(() => selectedBlock.value?.path.slice(0, -1) ?? []);
 const form = computed(() => designerFormFor(selectedBlock.value?.type ?? null));
 const typeLabel = computed(() => {
     const block = selectedBlock.value;
     const type = block?.type;
-    if (block && type === 'frame' && block.inner === undefined)
-        return t('Designer.Frame.name', { n: frameNumber(blocks.value, block.index) });
+    if (block && type === 'frame') return t('Designer.Frame.name', { n: frameNumber(blocks.value, block.path) });
     return type && form.value ? t(`Designer.Blocks.${type}.name`) : (type ?? t('Designer.unknown-type'));
 });
 const json = computed(() => JSON.stringify(selectedBlock.value?.raw, null, 4));
@@ -140,7 +141,7 @@ const json = computed(() => JSON.stringify(selectedBlock.value?.raw, null, 4));
 /** A form's new block replaces the stored one in the draft. */
 function onUpdate(block: unknown) {
     const selection = designer.selection;
-    if (selection?.kind === 'block') designer.updateBlock(selection.index, block, selection.inner);
+    if (selection?.kind === 'block') designer.updateBlock(selection.path, block);
 }
 </script>
 

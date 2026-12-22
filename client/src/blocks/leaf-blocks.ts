@@ -8,7 +8,7 @@ import { textFieldBlock } from './text-field';
 import { textListBlock } from './text-list';
 import { trackerBlock } from './tracker';
 
-/** Every block type a frame can hold: all of them but `frame` itself (frames are one level deep). */
+/** Every block type that holds no other blocks: all of them but `frame`. */
 export const leafBlockTypes = [
     textBlock,
     textFieldBlock,
@@ -27,27 +27,33 @@ export function inputType(input: unknown): unknown {
 
 const leafTypes = leafBlockTypes.map((blockType) => blockType.type);
 
-/** A block inside a frame: any block but another frame. */
-export const leafBlockSchema = z.discriminatedUnion(
-    'type',
-    [
-        textBlock.config,
-        textFieldBlock.config,
-        textListBlock.config,
-        choiceBlock.config,
-        plusMinusBlock.config,
-        statsBlock.config,
-        talentPickerBlock.config,
-        trackerBlock.config
-    ],
-    {
-        error: (issue) => {
-            if (issue.code !== 'invalid_union') return undefined;
-            const type = inputType(issue.input);
-            if (type === 'frame') return "A frame can't hold another frame";
-            return `Unknown block type ${JSON.stringify(type)}; expected one of: ${leafTypes.join(', ')}`;
-        }
-    }
-);
+/** The config schemas of the leaf block types, for the unions that hold them. */
+export const leafBlockConfigs = [
+    textBlock.config,
+    textFieldBlock.config,
+    textListBlock.config,
+    choiceBlock.config,
+    plusMinusBlock.config,
+    statsBlock.config,
+    talentPickerBlock.config,
+    trackerBlock.config
+] as const;
+
+/**
+ * The error of a union of blocks inside a frame: an unknown type names the known ones; with `frameError`, a frame
+ * (where frames may not go any deeper) gets that message instead.
+ */
+export function leafUnionError(frameError?: string) {
+    return (issue: { code?: string; input?: unknown }) => {
+        if (issue.code !== 'invalid_union') return undefined;
+        const type = inputType(issue.input);
+        if (type === 'frame' && frameError) return frameError;
+        const known = frameError ? leafTypes : [...leafTypes, 'frame'];
+        return `Unknown block type ${JSON.stringify(type)}; expected one of: ${known.join(', ')}`;
+    };
+}
+
+/** A block that holds no other blocks: any block but a frame. */
+export const leafBlockSchema = z.discriminatedUnion('type', leafBlockConfigs, { error: leafUnionError() });
 
 export type LeafBlock = z.infer<typeof leafBlockSchema>;

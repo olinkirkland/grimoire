@@ -62,26 +62,35 @@ describe('FrameForm', () => {
     });
     afterEach(() => unmount());
 
-    it('offers plain and glass and writes the chosen style', async () => {
+    it('offers none, plain and glass and writes the chosen style', async () => {
         const { root, last } = mountForm(FRAME);
         const select = root.querySelector('[data-field="style"]');
-        expect(await selectValues(select)).toEqual(['plain', 'glass']);
+        expect(await selectValues(select)).toEqual(['none', 'plain', 'glass']);
         await chooseOption(select, 'glass');
         expect(last()).toEqual({ ...FRAME, style: 'glass' });
         expect(root.querySelector('[data-field="name"]')).toBeNull();
     });
 
+    it('chooses the layout with a Vertical/Horizontal button bar, vertical when none is stored', () => {
+        const { root, last } = mountForm(FRAME);
+        const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-frame-layout] [data-layout]')];
+        expect(buttons.map((button) => button.getAttribute('data-layout'))).toEqual(['vertical', 'horizontal']);
+        expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
+        buttons[1].click();
+        expect(last()).toEqual({ ...FRAME, layout: 'horizontal' });
+    });
+
     it('lists the blocks inside and selects one on click', async () => {
         const { root, designer } = mountForm(FRAME);
         designer.selectStep(0);
-        designer.selectBlock(0);
+        designer.selectBlock([0]);
         const buttons = root.querySelectorAll<HTMLElement>('[data-frame-block]');
         expect(buttons).toHaveLength(2);
         expect(buttons[0].textContent).toContain('Name');
         expect(buttons[1].textContent).toContain('Say hello.');
         buttons[1].click();
         await nextTick();
-        expect(designer.selection).toMatchObject({ kind: 'block', index: 0, inner: 1 });
+        expect(designer.selection).toMatchObject({ kind: 'block', path: [0, 1] });
     });
 
     it('says when the frame is empty', () => {

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { SortableEvent } from 'sortablejs';
 import { describe, expect, it, vi } from 'vitest';
+import { rowFits } from '@/utils/canvas-transfer';
 import {
     clearDropSpot,
     DROP_SPOT_ATTRIBUTE,
@@ -133,9 +134,19 @@ describe('palette drop', () => {
         expect(rowsBefore(parent.querySelector('#item') as HTMLElement, '[data-row]')).toBe(2);
     });
 
-    it('keeps the palette frame tile out of frames', () => {
-        const source = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
-        expect(source).toContain("row.getAttribute('data-add-block') !== 'frame'");
+    it('lets frames into frames only while they would not nest too deep', () => {
+        const row = (attributes: Record<string, string>) => {
+            const element = document.createElement('div');
+            for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+            return element;
+        };
+        const tile = row({ 'data-add-block': 'frame' });
+        const block = row({ 'data-canvas-block': '0' });
+        const tall = row({ 'data-canvas-block': '1', 'data-frame-height': '2' });
+        expect([[0], [0, 1], [0, 1, 2]].map((list) => rowFits(tile, list))).toEqual([true, true, false]);
+        expect(rowFits(block, [0, 1, 2])).toBe(true);
+        expect([[0], [0, 1]].map((list) => rowFits(tall, list))).toEqual([true, false]);
+        expect(rowFits(row({ 'data-add-block': 'text' }), [0, 1, 2])).toBe(true);
     });
 });
 

@@ -19,15 +19,13 @@
                     <div v-if="designer.mode === 'edit'" ref="blockList" class="flex flex-col gap-6" data-block-list>
                         <CanvasBlockFrame
                             v-for="item in items"
-                            :key="item.index"
+                            :key="item.path[0]"
                             :item="item"
                             :selected="
-                                designer.selection?.kind === 'block' &&
-                                designer.selection.index === item.index &&
-                                designer.selection.inner === undefined
+                                designer.selection?.kind === 'block' && samePlace(designer.selection.path, item.path)
                             "
-                            :frame-number="frameNumber(items, item.index)"
-                            @select="designer.selectBlock(item.index)"
+                            :page-blocks="items"
+                            @select="designer.selectBlock(item.path)"
                         />
                         <p v-if="!items.length" class="designer-canvas__empty" data-canvas-empty>
                             {{ emptyText }}
@@ -54,7 +52,7 @@ import { provideFieldContext } from '@/components/blocks/player/use-field';
 import { useDesignerStore } from '@/store/designer-store';
 import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import { CANVAS_GROUP, canvasTransfer } from '@/utils/canvas-transfer';
-import { canvasBlocks, frameNumber } from '@/utils/designer-canvas';
+import { canvasBlocks, samePlace } from '@/utils/designer-canvas';
 import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
 import { railPosition } from '@/utils/designer-rail';
 import { useStepDirection } from '@/utils/step-direction';

@@ -1,3 +1,4 @@
+import { flatBlocks } from '@/blocks/registry';
 import { parseCharacter } from '@/schema/character';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { parseWorld } from '@/schema/parse-world';
@@ -47,7 +48,9 @@ describe('world snapshot', () => {
     });
 
     it('keeps only step blocks the character fills', () => {
-        const binds = snapshot.steps.flatMap((step) => step.blocks).map((block) => ('bind' in block ? block.bind : ''));
+        const binds = snapshot.steps
+            .flatMap((step) => flatBlocks(step.blocks))
+            .map((block) => ('bind' in block ? block.bind : ''));
         for (const bind of Object.keys(character.fields)) {
             const inTalent = snapshot.talents.some((talent) =>
                 talent.blocks?.some((block) => 'bind' in block && block.bind === bind)

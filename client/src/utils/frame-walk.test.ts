@@ -76,18 +76,17 @@ describe('blocks inside frames', () => {
     });
 
     it('are problem targets', () => {
-        expect(problemTarget('steps[1].blocks[2].blocks[0].bind')).toEqual({
-            kind: 'step',
-            index: 1,
-            block: 2,
-            inner: 0
-        });
+        expect(problemTarget('steps[1].blocks[2].blocks[0].bind')).toEqual({ kind: 'step', index: 1, block: [2, 0] });
         expect(problemTarget('talents[0].blocks[1].blocks[3]')).toEqual({
             kind: 'talent-page',
             index: 0,
-            block: 1,
-            inner: 3
+            block: [1, 3]
         });
-        expect(problemTarget('steps[1].blocks[2].style')).toEqual({ kind: 'step', index: 1, block: 2 });
+        expect(problemTarget('steps[0].blocks[1].blocks[0].blocks[2].label')).toEqual({
+            kind: 'step',
+            index: 0,
+            block: [1, 0, 2]
+        });
+        expect(problemTarget('steps[1].blocks[2].style')).toEqual({ kind: 'step', index: 1, block: [2] });
     });
 });

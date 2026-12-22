@@ -1,17 +1,14 @@
-import { frameConfig } from '@/blocks/frame';
+import { frameConfig, MAX_FRAME_DEPTH } from '@/blocks/frame';
 import { leafBlockSchema } from '@/blocks/leaf-blocks';
 import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { Step, Talent, World } from '@/schema';
-import type { z } from 'zod';
 import { ownerBlocks, rawStepBlocks, rawStepId, rawSteps, type BlockOwner } from './designer-draft';
 import type { WorldDocument } from './world-library';
 
 /** One block of a draft step as the designer canvas shows it in Edit mode. */
 export interface CanvasBlock {
-    /** Its place in the step's stored `blocks`, which the properties drawer edits; for a block inside a frame, the frame's. */
-    index: number;
-    /** For a block inside a frame: its place in the frame's stored `blocks`. */
-    inner?: number;
+    /** Its place (see `BlockPlace`): its index in the step's stored `blocks`, then in each frame down to it. */
+    path: number[];
     /** The block as stored. */
     raw: unknown;
     /** Its type when it names one as a string, else null. */
@@ -90,30 +87,30 @@ function isKeptVersion(kept: Block, parsed: unknown): boolean {
 /**
  * Pairs stored blocks with the blocks the lenient world kept, which come in their stored order: each stored block
  * that passes its check is matched, in order, against the next kept block with the same content, give or take the
- * parts the loader trims (a frame by its own fields, then its blocks the same way); one with no match was left out. `frame` is the frame's place when
- * the blocks are inside one.
+ * parts the loader trims (a frame by its own fields, then its blocks the same way, frames in frames too); one with no
+ * match was left out. `list` is the place of the list (`[]` for the owner's own blocks).
  */
-function pairBlocks(raws: unknown[], kept: readonly Block[], schema: z.ZodType, frame?: number): CanvasBlock[] {
+function pairBlocks(raws: unknown[], kept: readonly Block[], list: number[] = []): CanvasBlock[] {
     let next = 0;
     return raws.map((raw, i) => {
         const type = blockType(raw);
-        const place = frame === undefined ? { index: i } : { index: frame, inner: i };
-        if (type === 'frame' && frame === undefined) {
+        const path = [...list, i];
+        if (type === 'frame') {
             const candidate = kept[next];
-            const shell = frameShell(raw);
+            const shell = path.length <= MAX_FRAME_DEPTH ? frameShell(raw) : null;
             const match =
                 shell !== null && candidate && isFrame(candidate) && frameShell(candidate) === shell ? candidate : null;
             if (match) next++;
-            const children = pairBlocks(rawStepBlocks(raw), match?.blocks ?? [], leafBlockSchema, i);
-            return { ...place, raw, type, block: match, children };
+            const children = pairBlocks(rawStepBlocks(raw), match?.blocks ?? [], path);
+            return { path, raw, type, block: match, children };
         }
-        const parsed = schema.safeParse(raw);
+        const parsed = (list.length ? leafBlockSchema : blockSchema).safeParse(raw);
         let block: Block | null = null;
         if (parsed.success && next < kept.length && isKeptVersion(kept[next], parsed.data)) {
             block = kept[next];
             next++;
         }
-        return { ...place, raw, type, block };
+        return { path, raw, type, block };
     });
 }
 
@@ -126,17 +123,38 @@ export function canvasBlocks(document: WorldDocument, world: World, owner: Block
         (owner.kind === 'step'
             ? loadedStep(document, world, owner.index)?.blocks
             : loadedTalent(document, world, owner.index)?.blocks) ?? [];
-    return pairBlocks(ownerBlocks(document, owner), kept, blockSchema);
+    return pairBlocks(ownerBlocks(document, owner), kept);
 }
 
-/** The canvas block at a place: a block of the owner, or (with `inner`) a block inside the frame at `index`. */
-export function canvasBlockAt(blocks: readonly CanvasBlock[], index: number, inner?: number): CanvasBlock | null {
-    const block = blocks[index] ?? null;
-    if (inner === undefined) return block;
-    return block?.children?.[inner] ?? null;
+/** The canvas block at a place (see `BlockPlace`), or null when there is none. */
+export function canvasBlockAt(blocks: readonly CanvasBlock[], path: readonly number[]): CanvasBlock | null {
+    let list: readonly CanvasBlock[] | undefined = blocks;
+    let block: CanvasBlock | null = null;
+    for (const index of path) {
+        block = list?.[index] ?? null;
+        if (!block) return null;
+        list = block.children;
+    }
+    return block;
 }
 
-/** A frame's number on its page ("Frame 2"): how many frames come up to and including the block at `index`. */
-export function frameNumber(blocks: readonly CanvasBlock[], index: number): number {
-    return blocks.slice(0, index + 1).filter((block) => block.type === 'frame').length;
+/** Every canvas block in page order: each frame, then the blocks inside it. */
+export function allCanvasBlocks(blocks: readonly CanvasBlock[]): CanvasBlock[] {
+    return blocks.flatMap((block) => [block, ...allCanvasBlocks(block.children ?? [])]);
+}
+
+/** A frame's number on its page ("Frame 2"): how many frames come, in page order, up to and including the one at `path`. */
+export function frameNumber(blocks: readonly CanvasBlock[], path: readonly number[]): number {
+    const key = path.join('.');
+    let count = 0;
+    for (const block of allCanvasBlocks(blocks)) {
+        if (block.type === 'frame') count++;
+        if (block.path.join('.') === key) return count;
+    }
+    return count;
+}
+
+/** Whether two block places are the same. */
+export function samePlace(a: readonly number[], b: readonly number[]): boolean {
+    return a.length === b.length && a.every((value, i) => b[i] === value);
 }

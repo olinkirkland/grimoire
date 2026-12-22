@@ -100,12 +100,40 @@ describe('designer canvas blocks', () => {
         ]);
         const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
         expect(items[0].block).toMatchObject({ type: 'frame', blocks: [{ body: 'In' }] });
-        expect(items[0].children?.map((child) => [child.index, child.inner, child.block !== null])).toEqual([
-            [0, 0, true],
-            [0, 1, false]
+        expect(items[0].children?.map((child) => [child.path, child.block !== null])).toEqual([
+            [[0, 0], true],
+            [[0, 1], false]
         ]);
-        expect(canvasBlockAt(items, 0, 0)?.block).toMatchObject({ body: 'In' });
-        expect(canvasBlockAt(items, 1, 0)).toBeNull();
-        expect([0, 2].map((index) => frameNumber(items, index))).toEqual([1, 2]);
+        expect(canvasBlockAt(items, [0, 0])?.block).toMatchObject({ body: 'In' });
+        expect(canvasBlockAt(items, [1, 0])).toBeNull();
+        expect([[0], [2]].map((path) => frameNumber(items, path))).toEqual([1, 2]);
+    });
+
+    it('pairs frames inside frames and numbers them in page order', () => {
+        const { document, loaded } = world([
+            {
+                id: 'one',
+                label: 'One',
+                blocks: [
+                    {
+                        type: 'frame',
+                        style: 'none',
+                        layout: 'horizontal',
+                        blocks: [
+                            { type: 'frame', blocks: [{ type: 'text', body: 'Deep' }, { type: 'nope' }] },
+                            { type: 'text', body: 'Side' }
+                        ]
+                    },
+                    { type: 'frame', blocks: [{ type: 'frame', blocks: [{ type: 'frame', blocks: [] }] }] }
+                ]
+            }
+        ]);
+        const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
+        expect(canvasBlockAt(items, [0, 0, 0])?.block).toMatchObject({ body: 'Deep' });
+        expect(canvasBlockAt(items, [0, 0, 1])?.block).toBeNull();
+        expect(canvasBlockAt(items, [0, 1])?.block).toMatchObject({ body: 'Side' });
+        expect(canvasBlockAt(items, [1, 0, 0])?.block).toMatchObject({ type: 'frame', blocks: [] });
+        expect(frameNumber(items, [0, 0])).toBe(2);
+        expect(frameNumber(items, [1, 0, 0])).toBe(5);
     });
 });

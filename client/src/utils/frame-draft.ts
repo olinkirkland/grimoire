@@ -1,21 +1,19 @@
+import { MAX_FRAME_DEPTH, rawFrameHeight } from '@/blocks/frame';
 import { withOwnerBlocks, type BlockOwner } from './designer-draft';
 import type { WorldDocument } from './world-library';
 
 /**
- * Pure helpers for blocks inside frames on the designer's draft. A block is found by its `BlockPlace`: its place
- * in the owner's stored `blocks`, and, for a block inside a frame, its place in that frame's `blocks` too. Like
+ * Pure helpers for blocks inside frames (and frames inside frames) on the designer's draft. A block is found by its
+ * `BlockPlace`: its place in the owner's stored `blocks`, then its place in that frame's `blocks`, and so on. Like
  * `designer-draft`, every helper returns a new document and leaves the one it was given alone.
  */
 
-/** Where a stored block is: `index` in the owner's blocks; with `inner`, the block at `inner` inside that frame. */
-export interface BlockPlace {
-    index: number;
-    inner?: number;
-}
+/** Where a stored block is: its index in the owner's blocks, then in each frame down to it (`[2, 0]`: frame 2's first). */
+export type BlockPlace = number[];
 
-/** A place in one list of blocks: the owner's own (`frame: null`) or the frame at `frame`. */
+/** A place in one list of blocks: the list (the owner's own `[]`, or the frame at that place) and an index in it. */
 export interface ListSpot {
-    frame: number | null;
+    list: BlockPlace;
     index: number;
 }
 
@@ -30,32 +28,51 @@ export function isRawFrame(block: unknown): boolean {
     return record(block)?.type === 'frame';
 }
 
-/** A copy of the blocks inside the stored frame at `index`, or null when that block isn't a frame. */
-function frameList(blocks: unknown[], index: number): unknown[] | null {
-    const frame = record(blocks[index]);
+/** Whether `prefix` is the start of `path` (or all of it). */
+export function startsWith(path: readonly number[], prefix: readonly number[]): boolean {
+    return prefix.length <= path.length && prefix.every((value, i) => path[i] === value);
+}
+
+/** Whether a stored block fits in the list at `list`: a frame may not nest past `MAX_FRAME_DEPTH`. */
+export function fitsIn(block: unknown, list: readonly number[]): boolean {
+    return list.length + rawFrameHeight(block) <= MAX_FRAME_DEPTH;
+}
+
+/**
+ * `blocks` with `change` applied to the list at `list` (the blocks themselves for `[]`, else the frame's down that
+ * path); null when the path doesn't lead to a frame or `change` returns null.
+ */
+function changeList(
+    blocks: readonly unknown[],
+    list: readonly number[],
+    change: (items: unknown[]) => unknown[] | null
+): unknown[] | null {
+    if (!list.length) return change([...blocks]);
+    const [head, ...rest] = list;
+    const frame = record(blocks[head]);
     if (frame?.type !== 'frame') return null;
-    return Array.isArray(frame.blocks) ? [...(frame.blocks as unknown[])] : [];
+    const inner = changeList(Array.isArray(frame.blocks) ? (frame.blocks as unknown[]) : [], rest, change);
+    return inner && blocks.map((item, i) => (i === head ? { ...frame, blocks: inner } : item));
 }
 
-function setFrameList(blocks: unknown[], index: number, inner: unknown[]) {
-    blocks[index] = { ...record(blocks[index]), blocks: inner };
+/** The stored list at `list`, or null when the path doesn't lead to a frame. */
+function listAt(blocks: readonly unknown[], list: readonly number[]): unknown[] | null {
+    let items: unknown = blocks;
+    for (const index of list) {
+        const frame = record((items as unknown[])[index]);
+        if (frame?.type !== 'frame') return null;
+        items = Array.isArray(frame.blocks) ? frame.blocks : [];
+    }
+    return items as unknown[];
 }
 
-/** Applies `change` to the list a block is in (the owner's, or its frame's); null leaves the document alone. */
 function withList(
     document: WorldDocument,
     owner: BlockOwner,
-    frame: number | null,
-    change: (list: unknown[]) => unknown[] | null
+    list: readonly number[],
+    change: (items: unknown[]) => unknown[] | null
 ): WorldDocument {
-    return withOwnerBlocks(document, owner, (blocks) => {
-        if (frame === null) return change(blocks);
-        const inner = frameList(blocks, frame);
-        const next = inner && change(inner);
-        if (!next) return null;
-        setFrameList(blocks, frame, next);
-        return blocks;
-    });
+    return withOwnerBlocks(document, owner, (blocks) => changeList(blocks, list, change));
 }
 
 /** Replaces the stored block at `place` (what a designer form emitted). */
@@ -65,45 +82,69 @@ export function replaceBlockAt(
     place: BlockPlace,
     block: unknown
 ): WorldDocument {
-    const frame = place.inner === undefined ? null : place.index;
-    const at = place.inner ?? place.index;
-    return withList(document, owner, frame, (list) =>
+    const at = place[place.length - 1];
+    if (at === undefined) return document;
+    return withList(document, owner, place.slice(0, -1), (list) =>
         at < 0 || at >= list.length ? null : list.map((item, i) => (i === at ? block : item))
     );
 }
 
 /** Removes the stored block at `place`. */
 export function removeBlockAt(document: WorldDocument, owner: BlockOwner, place: BlockPlace): WorldDocument {
-    const frame = place.inner === undefined ? null : place.index;
-    const at = place.inner ?? place.index;
-    return withList(document, owner, frame, (list) =>
+    const at = place[place.length - 1];
+    if (at === undefined) return document;
+    return withList(document, owner, place.slice(0, -1), (list) =>
         at < 0 || at >= list.length ? null : list.filter((_item, i) => i !== at)
     );
 }
 
-/** Inserts `block` into the frame at `frame`: after its block at `after`, or at the end. Null when it can't. */
-export function insertInFrame(
+/**
+ * Inserts `block` into the list at `list` (the owner's own `[]`, or a frame's): after its block at `after`, or at the
+ * end. Null when it can't (no frame there, or a frame that would nest too deep).
+ */
+export function insertInList(
     document: WorldDocument,
     owner: BlockOwner,
-    frame: number,
+    list: BlockPlace,
     block: unknown,
     after: number | null
 ): { document: WorldDocument; place: BlockPlace } | null {
-    if (isRawFrame(block)) return null;
+    if (!fitsIn(block, list)) return null;
     let inner = -1;
-    const next = withList(document, owner, frame, (list) => {
-        inner = after !== null && after >= 0 && after < list.length ? after + 1 : list.length;
-        list.splice(inner, 0, block);
-        return list;
+    const next = withList(document, owner, list, (items) => {
+        inner = after !== null && after >= 0 && after < items.length ? after + 1 : items.length;
+        items.splice(inner, 0, block);
+        return items;
     });
-    return next === document ? null : { document: next, place: { index: frame, inner } };
+    return next === document ? null : { document: next, place: [...list, inner] };
+}
+
+/** Where a block at `place` is once the block at `removed` is gone, or null when it went with it (it or inside it). */
+export function placeAfterRemove(place: BlockPlace, removed: BlockPlace): BlockPlace | null {
+    if (startsWith(place, removed)) return null;
+    const k = removed.length - 1;
+    if (k < 0 || !startsWith(place, removed.slice(0, k)) || place[k] < removed[k]) return [...place];
+    return place.map((value, i) => (i === k ? value - 1 : value));
+}
+
+/** Where a block at `place` is once a block went in at `inserted`. */
+function placeAfterInsert(place: BlockPlace, inserted: BlockPlace): BlockPlace {
+    const k = inserted.length - 1;
+    if (k < 0 || place.length <= k || !startsWith(place, inserted.slice(0, k)) || place[k] < inserted[k])
+        return [...place];
+    return place.map((value, i) => (i === k ? value + 1 : value));
+}
+
+/** The target list of a move once the moved block is out of its own: its place may shift up by one. */
+function targetList(from: ListSpot, to: ListSpot): BlockPlace | null {
+    return placeAfterRemove(to.list, [...from.list, from.index]);
 }
 
 /**
  * Moves a block from one spot to another: within a list (a reorder), into a frame, or out of one. `to.index` is
- * its place in the target list once it has been taken out of its own. A frame never goes inside a frame, and a
- * target that isn't a frame or is out of range leaves the document alone. Returns the new document and where the
- * block ended up, or null when it can't move.
+ * its place in the target list once it has been taken out of its own. A frame never goes inside itself or nests
+ * deeper than `MAX_FRAME_DEPTH`, and a target that isn't a frame or is out of range leaves the document alone.
+ * Returns the new document and where the block ended up, or null when it can't move.
  */
 export function transferBlock(
     document: WorldDocument,
@@ -111,57 +152,36 @@ export function transferBlock(
     from: ListSpot,
     to: ListSpot
 ): { document: WorldDocument; place: BlockPlace } | null {
+    const list = targetList(from, to);
+    if (!list) return null;
     let place: BlockPlace | null = null;
     const next = withOwnerBlocks(document, owner, (blocks) => {
-        const source = from.frame === null ? blocks : frameList(blocks, from.frame);
+        const source = listAt(blocks, from.list);
         if (!source || from.index < 0 || from.index >= source.length) return null;
-        const [block] = source.splice(from.index, 1);
-        if (from.frame !== null) setFrameList(blocks, from.frame, source);
-        const frame = to.frame !== null && from.frame === null && from.index < to.frame ? to.frame - 1 : to.frame;
-        if (frame !== null && isRawFrame(block)) return null;
-        const target = frame === null ? blocks : frameList(blocks, frame);
+        const block = source[from.index];
+        if (!fitsIn(block, list)) return null;
+        const taken = changeList(blocks, from.list, (items) => items.filter((_item, i) => i !== from.index));
+        const target = taken && listAt(taken, list);
         if (!target || to.index < 0 || to.index > target.length) return null;
-        target.splice(to.index, 0, block);
-        if (frame !== null) setFrameList(blocks, frame, target);
-        place = frame === null ? { index: to.index } : { index: frame, inner: to.index };
-        return blocks;
+        place = [...list, to.index];
+        return changeList(taken, list, (items) => {
+            items.splice(to.index, 0, block);
+            return items;
+        });
     });
     return place && next !== document ? { document: next, place } : null;
 }
 
-/** Where a block at `place` is once the block at `from` moved to `to` (see `transferBlock`); the moved block follows. */
+/**
+ * Where a block at `place` is once the block at `from` moved to `to` (see `transferBlock`); the moved block follows,
+ * and so does a block inside a moved frame.
+ */
 export function placeAfterTransfer(place: BlockPlace, from: ListSpot, to: ListSpot): BlockPlace {
-    let { index, inner } = place;
-    let moved = false;
-    if (from.frame === null) {
-        if (index === from.index) moved = true;
-        else if (index > from.index) index--;
-    } else if (index === from.frame && inner !== undefined) {
-        if (inner === from.index) moved = true;
-        else if (inner > from.index) inner--;
-    }
-    const frame = to.frame !== null && from.frame === null && from.index < to.frame ? to.frame - 1 : to.frame;
-    if (moved) {
-        if (frame !== null) return { index: frame, inner: to.index };
-        // A moved frame keeps the block selected inside it.
-        return from.frame === null && inner !== undefined ? { index: to.index, inner } : { index: to.index };
-    }
-    if (frame === null) return index >= to.index ? withInner(index + 1, inner) : withInner(index, inner);
-    if (index === frame && inner !== undefined && inner >= to.index) inner++;
-    return withInner(index, inner);
-}
-
-/** Where a block at `place` is once the block at `removed` is gone, or null when it went with it. */
-export function placeAfterRemove(place: BlockPlace, removed: BlockPlace): BlockPlace | null {
-    if (removed.inner === undefined) {
-        if (place.index === removed.index) return null;
-        return withInner(place.index > removed.index ? place.index - 1 : place.index, place.inner);
-    }
-    if (place.index !== removed.index || place.inner === undefined) return place;
-    if (place.inner === removed.inner) return null;
-    return withInner(place.index, place.inner > removed.inner ? place.inner - 1 : place.inner);
-}
-
-function withInner(index: number, inner: number | undefined): BlockPlace {
-    return inner === undefined ? { index } : { index, inner };
+    const moved = [...from.list, from.index];
+    const list = targetList(from, to);
+    if (!list) return [...place];
+    const landed = [...list, to.index];
+    if (startsWith(place, moved)) return [...landed, ...place.slice(moved.length)];
+    const rest = placeAfterRemove(place, moved) ?? place;
+    return placeAfterInsert(rest, landed);
 }

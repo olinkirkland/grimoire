@@ -326,8 +326,14 @@
             "select": "Select frame",
             "style": "Style",
             "styles": {
+                "none": "None",
                 "plain": "Plain card",
                 "glass": "Glass"
+            },
+            "layout": "Layout",
+            "layouts": {
+                "vertical": "Vertical",
+                "horizontal": "Horizontal"
             },
             "blocks": "Blocks",
             "no-blocks": "No blocks yet.",
