@@ -261,6 +261,16 @@ describe('TheDesignerPage', () => {
         expect(selected()).not.toBeNull();
         expect(find('[data-designer-form="text"]')).not.toBeNull();
 
+        // A press in a popup teleported out of the drawer (a dropdown's options) keeps it too.
+        const popup = document.createElement('ul');
+        popup.setAttribute('data-floating-panel', '');
+        const option = document.createElement('li');
+        popup.appendChild(option);
+        document.body.appendChild(popup);
+        await press(option);
+        expect(selected()).not.toBeNull();
+        popup.remove();
+
         // A press on the empty canvas or the page lets it go.
         await press(find('[data-designer-canvas]') as HTMLElement);
         expect(selected()).toBeNull();
