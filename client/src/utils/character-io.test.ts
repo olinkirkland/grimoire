@@ -44,6 +44,17 @@ describe('reading a character from outside', () => {
         expect(readCharacter(bad, library)).toEqual({ ok: false, error: 'invalid' });
     });
 
+    it('drops only an unknown portrait, keeping the rest of the character', () => {
+        const character = exported();
+        const old = { ...character, fields: { ...character.fields, 'identity.portrait': 'dwarf-cleric' } };
+        const read = readCharacter(old, library);
+        expect(read.ok).toBe(true);
+        if (!read.ok) return;
+        expect(read.character.fields).not.toHaveProperty('identity.portrait');
+        expect(read.character.fields['identity.name']).toBe('Ilsa');
+        expect(read.character.fields).toEqual(character.fields);
+    });
+
     it('reads a character whose world is not in the library through its snapshot', () => {
         const character = exported();
         const foreign = {

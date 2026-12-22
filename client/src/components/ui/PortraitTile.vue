@@ -54,10 +54,14 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
     width: 6rem;
 }
 
+// Words wrap whole; a single word too long for the tile is hyphenated rather than cut anywhere.
 .portrait-tile__label {
+    width: 100%;
     font-size: 1.1rem;
     line-height: 1.2;
     text-align: center;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
 }
 </style>
