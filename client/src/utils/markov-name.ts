@@ -5,6 +5,8 @@ import type { Random, SuggestionLists } from './suggestion';
 const MAX_ATTEMPTS = 200;
 /** Safety cap on a single generated name. */
 const MAX_NAME_LENGTH = 40;
+/** Most words in a generated name (first and last). */
+const MAX_WORDS = 2;
 const START = '^';
 const END = '$';
 
@@ -29,7 +31,7 @@ function buildModel(names: readonly string[], order: number): Map<string, string
 
 /**
  * A new name built by a character-level Markov chain over `names` (order 3 when the average name is longer than six
- * characters, else 2): at least three characters, not one of `names` (case ignored), each word capitalized. Null when
+ * characters, else 2): at least three characters, at most two words, not one of `names` (case ignored), each word capitalized. Null when
  * `names` is empty or no such name turns up within the attempt cap (e.g. the chain can only repeat its inputs).
  */
 export function generateMarkovName(names: readonly string[], random: Random = Math.random): string | null {
@@ -51,7 +53,8 @@ export function generateMarkovName(names: readonly string[], random: Random = Ma
             prefix = prefix.slice(1) + next;
         }
         const trimmed = name.trim().replace(/\s+/g, ' ');
-        if (trimmed.length >= 3 && !known.has(trimmed)) return trimmed.split(' ').map(capitalize).join(' ');
+        if (trimmed.length < 3 || known.has(trimmed) || trimmed.split(' ').length > MAX_WORDS) continue;
+        return trimmed.split(' ').map(capitalize).join(' ');
     }
     return null;
 }

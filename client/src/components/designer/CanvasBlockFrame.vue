@@ -13,7 +13,7 @@
              of or within it, laid out as the frame says. -->
         <div
             v-if="item.children"
-            class="canvas-block__frame flex flex-col gap-3 p-3"
+            class="canvas-block__frame frame-container flex flex-col gap-3 p-3"
             :class="`canvas-block__frame--${panel ? frameStyle : 'none'}`"
             :data-layout="layout"
         >

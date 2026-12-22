@@ -19,10 +19,10 @@ describe('frame layout', () => {
         expect(childrenBare('none', true)).toBe(true);
     });
 
-    it('styles horizontal frames as equal columns that stack under the max-md breakpoint', () => {
+    it('styles horizontal frames as equal columns that stack when the frame itself is narrow', () => {
         const scss = readFileSync('src/assets/scss/styles.scss', 'utf8');
         expect(scss).toMatch(
-            /\.frame-layout--horizontal \{[\s\S]*?grid-auto-columns: minmax\(0, 1fr\);[\s\S]*?@media \(width < 48rem\) \{\s*grid-auto-flow: row;/
+            /\.frame-layout--horizontal \{[\s\S]*?grid-auto-columns: minmax\(0, 1fr\);[\s\S]*?@container \(width < 40rem\) \{\s*grid-auto-flow: row;/
         );
     });
 });

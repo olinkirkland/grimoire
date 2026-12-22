@@ -32,6 +32,18 @@ describe('generateMarkovName', () => {
         }
     });
 
+    it('never generates more than two words', () => {
+        const table = ['Ann Bo Cy Di', 'Al Be Cu Do', 'Ed Fi Go Hu', 'Ira Jo Ka Le', 'Mo Ni Ox Pe'];
+        for (let i = 0; i < 50; i++) {
+            const name = generateMarkovName(table);
+            if (name !== null) expect(name.split(' ').length).toBeLessThanOrEqual(2);
+        }
+    });
+
+    it('returns null when every chain is longer than two words', () => {
+        expect(generateMarkovName(['aa bb cc dd'], () => 0)).toBeNull();
+    });
+
     it('follows the random source it is given', () => {
         const table = ['aldric', 'baldric', 'cedric', 'eldric', 'garrick'];
         expect(generateMarkovName(table, () => 0.3)).toBe(generateMarkovName(table, () => 0.3));
