@@ -1,10 +1,11 @@
 /**
  * The app's themes (colors and fonts live in assets/scss/variables.scss and themes.scss) and which one is shown.
  * A theme is a `data-theme` attribute: it themes the element that carries it and everything inside it.
- * <html> always carries Grimwild Light, so Home, the app chrome and every modal (modals are teleported to <body>)
- * show it. A world's theme shows only on that world's own pages: the creation page and the character sheet set
- * `data-theme` on their root from the world of the character in hand. Popovers stay inside the page, so they
- * show the page's theme.
+ * <html> always carries Grimwild Light, so Home and the app chrome show it. A world's theme shows only on that
+ * world's own pages: the creation page and the character sheet set `data-theme` on their root from the world of the
+ * character in hand. Popovers stay inside the page, so they show the page's theme. Modals are teleported to <body>,
+ * so each one copies the theme around its own place in the page (`themeAround`): a dialog in a themed page shows
+ * that theme, one on Home or in the Designer's own chrome shows Grimwild Light.
  */
 
 export const THEME_IDS = ['grimwild-light', 'haunted-city', 'high-fantasy', 'woodland'] as const;

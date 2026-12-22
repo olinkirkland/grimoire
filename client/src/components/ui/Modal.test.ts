@@ -173,3 +173,63 @@ describe('Modal', () => {
         await modal.unmount();
     });
 });
+
+describe('Modal theme', () => {
+    async function mountIn(theme: string | undefined) {
+        const root = document.createElement('div');
+        if (theme) root.dataset.theme = theme;
+        document.body.appendChild(root);
+        const open = ref(false);
+        const pageTheme = ref(theme);
+        const app = createApp({
+            render: () => {
+                if (pageTheme.value) root.dataset.theme = pageTheme.value;
+                return h(Modal, { open: open.value, title: 'T', onClose: () => (open.value = false) });
+            }
+        });
+        app.use(i18n);
+        app.mount(root);
+        const show = async () => {
+            open.value = true;
+            await nextTick();
+            await nextTick();
+        };
+        const themeNow = () => document.querySelector('[data-modal-backdrop]')?.getAttribute('data-theme') ?? null;
+        const close = async () => {
+            open.value = false;
+            await nextTick();
+            await afterLeave();
+        };
+        const unmount = async () => {
+            app.unmount();
+            root.remove();
+            await afterLeave();
+        };
+        return { show, themeNow, close, unmount, pageTheme };
+    }
+
+    it('shows the theme of the place it sits in', async () => {
+        const modal = await mountIn('haunted-city');
+        await modal.show();
+        expect(modal.themeNow()).toBe('haunted-city');
+        await modal.unmount();
+    });
+
+    it('adds no other theme outside a themed element', async () => {
+        const modal = await mountIn(undefined);
+        await modal.show();
+        expect(modal.themeNow()).toBeNull();
+        await modal.unmount();
+    });
+
+    it('uses the page theme as it is on the next opening', async () => {
+        const modal = await mountIn('haunted-city');
+        await modal.show();
+        await modal.close();
+        modal.pageTheme.value = 'woodland';
+        await nextTick();
+        await modal.show();
+        expect(modal.themeNow()).toBe('woodland');
+        await modal.unmount();
+    });
+});

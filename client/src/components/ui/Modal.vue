@@ -1,10 +1,12 @@
 <template>
+    <span ref="anchor" hidden aria-hidden="true"></span>
     <Teleport to="body">
         <Transition name="modal-transition">
             <div
                 v-if="open"
                 class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-6 max-md:p-3"
                 data-modal-backdrop
+                :data-theme="theme"
                 @click.self="emit('close')"
             >
                 <div
@@ -44,10 +46,12 @@
 
 <script setup lang="ts">
 // A small dialog: a header (title, with the X close button at the far right), a body and a tray of actions. The parent owns `open`; Escape, a click on the backdrop
-// and the parent's own buttons ask it to close. Focus moves in when it opens and goes back when it closes.
+// and the parent's own buttons ask it to close. It is teleported to <body> but shows the theme of the place its <Modal> sits in
+// (read from a hidden marker left there each time it opens), so a Haunted City page gets a Haunted City dialog. Focus moves in when it opens and goes back when it closes.
 // Escape and Tab also work when focus was lost (the focused button was removed): focus is put back in the dialog.
-import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { themeAround } from '@/utils/theme';
 
 /** Open dialogs, the last one on top: only it answers keys that reach the document. */
 const openStack: symbol[] = [];
@@ -61,6 +65,13 @@ const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
 const titleId = useId();
 const dialog = ref<HTMLElement | null>(null);
+const anchor = ref<HTMLElement | null>(null);
+/** The theme around the marker, read just before the dialog renders. Nothing around it: the app's own (Grimwild Light). */
+const theme = ref<string | undefined>();
+
+function readTheme() {
+    theme.value = themeAround(anchor.value);
+}
 let returnFocus: HTMLElement | null = null;
 
 const FOCUSABLE =
@@ -145,6 +156,18 @@ function restoreFocus() {
     returnFocus = null;
 }
 
+// Before the dialog renders (watchers run ahead of the render), so it never shows a frame in the wrong theme.
+watch(
+    () => props.open,
+    (open) => {
+        if (open) readTheme();
+    },
+    { flush: 'pre' }
+);
+onMounted(() => {
+    if (props.open) readTheme(); // opened from the start: the marker only exists now
+});
+
 watch(
     () => props.open,
     async (open) => {
@@ -208,7 +231,7 @@ onBeforeUnmount(() => {
 }
 
 .modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: var(--backdrop, rgba(0, 0, 0, 0.4));
 }
 
 .modal {
