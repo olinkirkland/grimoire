@@ -31,6 +31,11 @@ export interface SortableListOptions {
      * tiles, which are only dropped elsewhere).
      */
     dropSpot?: boolean | 'away';
+    /**
+     * Moves the row itself in the list (chips): no translucent copy is left behind and the copy that follows the
+     * pointer is invisible, so only the row slides to where it will land, the others making room.
+     */
+    inline?: boolean;
 }
 
 /** A row moved from one list to another: the lists, and its place among the rows that move in each. */
@@ -244,6 +249,10 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     look = readTileLook(event.item);
                 },
                 onStart(event) {
+                    if (options.inline) {
+                        Sortable.ghost?.style.setProperty('opacity', '0');
+                        return;
+                    }
                     if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
                     origin = originCopy(event.item, options.rowAttribute);
                     event.item.after(origin);

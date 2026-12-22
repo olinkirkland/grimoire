@@ -66,6 +66,11 @@ const { t } = useI18n();
     color: var(--ink);
     background-color: rgba(0, 0, 0, 0.05);
     border-radius: var(--radius);
+
+    // Text and icon sit at 80%; the panel's own tint stays as is.
+    > * {
+        opacity: 0.8;
+    }
 }
 
 .field__hint-icon {

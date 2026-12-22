@@ -216,7 +216,7 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
 // A selected block is let go by a press anywhere outside it (the canvas, the rail, the top bar) or by Escape.
 // Presses in the properties drawer (which edits it) and in dialogs keep it; while a dialog is open, Escape
 // closes the dialog instead.
-const KEEPS_SELECTION = '[data-canvas-block], [data-properties-drawer], [data-modal-backdrop]';
+const KEEPS_SELECTION = '[data-canvas-block], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel]';
 
 function onPointerDown(event: Event) {
     if (designer.selection?.kind !== 'block') return;
