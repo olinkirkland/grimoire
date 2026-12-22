@@ -1,6 +1,6 @@
 import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
-import { chooseOption } from '@/utils/select-input-test-helper';
+import { chooseOption, selectValue } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -69,6 +69,14 @@ async function choose(root: HTMLElement, selector: string, value: string) {
     await chooseOption(root.querySelector(selector), value);
 }
 
+async function addList(root: HTMLElement, id: string) {
+    await type(root, '[data-field="suggestion-lists"]', id);
+    root.querySelector('[data-field="suggestion-lists"]')?.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter' })
+    );
+    await nextTick();
+}
+
 describe('suggestion fields', () => {
     beforeEach(() => {
         localStorage.clear();
@@ -76,36 +84,76 @@ describe('suggestion fields', () => {
     });
     afterEach(() => unmount());
 
-    it('shows only the toggle until the suggestion is turned on', async () => {
+    it('offers a suggestion type on an Input Text, (None) by default', async () => {
         const { root, last } = mountForm(TextFieldForm, BLOCK);
-        expect(root.querySelector('[data-field="suggestion-enabled"]')).not.toBeNull();
+        const select = root.querySelector('[data-field="suggestion-type"]');
+        expect(selectValue(select)).toBe('none');
+        expect(root.querySelector('[data-field="suggestion-enabled"]')).toBeNull();
         expect(root.querySelector('[data-field="suggestion-text"]')).toBeNull();
-        await tick(root, '[data-field="suggestion-enabled"]', true);
-        expect(last()).toEqual({ ...BLOCK, suggestion: { enabled: true, lists: [] } });
+        await choose(root, '[data-field="suggestion-type"]', 'list');
+        expect(last()).toEqual({ ...BLOCK, suggestion: { type: 'list', lists: [] } });
         expect(root.querySelector('[data-field="suggestion-text"]')).not.toBeNull();
+        await choose(root, '[data-field="suggestion-type"]', 'none');
+        expect(last()).toEqual(BLOCK);
     });
 
-    it('writes the prompt, the lists and the templates', async () => {
-        const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion: { enabled: true, lists: [] } });
+    it('writes the prompt, the lists and the templates of a List Suggestion', async () => {
+        const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion: { type: 'list', lists: [] } });
         await type(root, '[data-field="suggestion-text"]', 'Roll one');
-        await type(root, '[data-field="suggestion-lists"]', 'folk');
-        root.querySelector('[data-field="suggestion-lists"]')?.dispatchEvent(
-            new KeyboardEvent('keydown', { key: 'Enter' })
-        );
-        await nextTick();
+        await addList(root, 'folk');
         (root.querySelector('[data-action="list-add"]') as HTMLElement).click();
         await nextTick();
         await type(root, '[data-field="suggestion-template-0"]', '{folk}!');
         expect(last()).toEqual({
             ...BLOCK,
-            suggestion: { enabled: true, lists: ['folk'], text: 'Roll one', templates: ['{folk}!'] }
+            suggestion: { type: 'list', lists: ['folk'], text: 'Roll one', templates: ['{folk}!'] }
         });
     });
 
-    it('removes an empty suggestion when turned off, and keeps a filled one disabled', async () => {
-        const empty = mountForm(TextFieldForm, { ...BLOCK, suggestion: { enabled: true, lists: [] } });
+    it('starts a Markov Suggestion with the default badge and instructions', async () => {
+        const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion: { type: 'list', lists: ['folk'] } });
+        await choose(root, '[data-field="suggestion-type"]', 'markov');
+        expect(last()).toEqual({
+            ...BLOCK,
+            suggestion: {
+                type: 'markov',
+                badge: 'Name Generator',
+                text: expect.stringContaining('_This does not use generative AI._'),
+                lists: []
+            }
+        });
+        expect(root.querySelector('[data-field="suggestion-template-0"]')).toBeNull();
+        expect(root.querySelector('[data-markov-fields]')).not.toBeNull();
+    });
+
+    it("edits a Markov Suggestion's badge, lists and ticked lists", async () => {
+        const suggestion = { type: 'markov', lists: [] };
+        const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion });
+        await type(root, '[data-field="suggestion-badge"]', 'Names');
+        await addList(root, 'folk');
+        await addList(root, 'land');
+        await tick(root, '[data-field="suggestion-ticked-land"]', true);
+        expect(last()).toEqual({
+            ...BLOCK,
+            suggestion: { type: 'markov', badge: 'Names', lists: ['folk', 'land'], ticked: ['land'] }
+        });
+        await tick(root, '[data-field="suggestion-ticked-land"]', false);
+        expect(last()).toEqual({ ...BLOCK, suggestion: { type: 'markov', badge: 'Names', lists: ['folk', 'land'] } });
+    });
+
+    it('drops a removed list from the ticked lists', async () => {
+        const suggestion = { type: 'markov', lists: ['folk', 'land'], ticked: ['folk', 'land'] };
+        const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion });
+        root.querySelector<HTMLElement>('[aria-label="Remove list Folk"]')?.click();
+        await nextTick();
+        expect(last()).toEqual({ ...BLOCK, suggestion: { type: 'markov', lists: ['land'], ticked: ['land'] } });
+    });
+
+    it('keeps an Input Text List on the on/off toggle and removes an empty suggestion when turned off', async () => {
+        const empty = mountForm(TextListForm, { ...LIST, suggestion: { enabled: true, lists: [] } });
+        expect(empty.root.querySelector('[data-field="suggestion-type"]')).toBeNull();
         await tick(empty.root, '[data-field="suggestion-enabled"]', false);
-        expect(empty.last()).toEqual(BLOCK);
+        expect(empty.last()).toEqual(LIST);
         unmount();
 
         const filled = mountForm(TextListForm, {
@@ -119,7 +167,7 @@ describe('suggestion fields', () => {
     });
 
     it('offers the entry mode on an Input Text List only', () => {
-        const field = mountForm(TextFieldForm, { ...BLOCK, suggestion: { enabled: true, lists: [] } });
+        const field = mountForm(TextFieldForm, { ...BLOCK, suggestion: { type: 'list', lists: [] } });
         expect(field.root.querySelector('[data-field="suggestion-mode"]')).toBeNull();
         unmount();
         const list = mountForm(TextListForm, { ...LIST, suggestion: { enabled: true, lists: [] } });

@@ -36,17 +36,51 @@ function requireLists(source: SourceFields, ctx: z.RefinementCtx) {
 }
 
 /**
- * A suggestion under a text input (Input Text, Input Text List): words drawn from World Data lists, optionally
- * shaped by templates such as `"{weapon-styles} of {weapon-origins}"`, whose braces name assigned lists.
+ * An Input Text's List Suggestion: words drawn from World Data lists, optionally shaped by templates such as
+ * `"{weapon-styles} of {weapon-origins}"`, whose braces name assigned lists.
  */
-export const suggestionSchema = z
-    .strictObject({ enabled: z.boolean(), ...sourceShape })
+export const listSuggestionSchema = z
+    .strictObject({ type: z.literal('list'), ...sourceShape })
     .superRefine((suggestion, ctx) => {
-        if (suggestion.enabled) requireLists(suggestion, ctx);
+        requireLists(suggestion, ctx);
         checkTemplates(suggestion, ctx);
     });
 
+export type ListSuggestion = z.infer<typeof listSuggestionSchema>;
+
+/**
+ * An Input Text's Markov Suggestion (a name generator): players tick some of `lists` (the designer's `ticked` start
+ * ticked), then Generate a new name from a Markov chain over the ticked lists' item names, or Roll one of them.
+ * `badge` is the ribbon and `text` the instructions (markup); either falls back to the app's default when unset.
+ */
+export const markovSuggestionSchema = z
+    .strictObject({
+        type: z.literal('markov'),
+        badge: gameTextSchema.optional(),
+        text: gameTextSchema.optional(),
+        lists: z.array(dataIdSchema),
+        ticked: z.array(dataIdSchema).optional()
+    })
+    .superRefine((suggestion, ctx) => {
+        requireLists(suggestion, ctx);
+        suggestion.ticked?.forEach((id, index) => {
+            if (!suggestion.lists.includes(id))
+                ctx.addIssue({
+                    code: 'custom',
+                    path: ['ticked', index],
+                    message: `Ticked list "${id}" is not one of the suggestion's lists`
+                });
+        });
+    });
+
+export type MarkovSuggestion = z.infer<typeof markovSuggestionSchema>;
+
+/** An Input Text's suggestion: one type at a time (no suggestion is no `suggestion` key). */
+export const suggestionSchema = z.discriminatedUnion('type', [listSuggestionSchema, markovSuggestionSchema]);
+
 export type Suggestion = z.infer<typeof suggestionSchema>;
+export const SUGGESTION_TYPES = ['list', 'markov'] as const;
+export type SuggestionType = (typeof SUGGESTION_TYPES)[number];
 
 /** One entry's own suggestion in a "Different per entry" list: its prompt (the placeholder), lists and templates. */
 export const suggestionEntrySchema = z

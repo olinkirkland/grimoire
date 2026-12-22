@@ -77,8 +77,23 @@ describe('parseWorld', () => {
         const b = w.steps[s].blocks.findIndex((block) => block.type === 'text-field');
         const block = w.steps[s].blocks[b];
         if (block.type !== 'text-field') throw new Error('fixture changed');
-        block.suggestion = { enabled: true, lists: ['heritage-folk', 'nope'] };
+        block.suggestion = { type: 'list', lists: ['heritage-folk', 'nope'] };
         expectError(w, `steps[${s}].blocks[${b}].suggestion.lists[1]`, /Suggestion list "nope" is not in World Data/);
+    });
+
+    it("rejects a Markov suggestion's list missing from World Data", () => {
+        const w = world();
+        const s = stepIndex(w, 'personality');
+        const b = w.steps[s].blocks.findIndex((block) => 'bind' in block && block.bind === 'identity.name');
+        const block = w.steps[s].blocks[b];
+        if (block.type !== 'text-field' || block.suggestion?.type !== 'markov') throw new Error('fixture changed');
+        block.suggestion.lists = ['names.fae', 'names.nope'];
+        block.suggestion.ticked = ['names.fae'];
+        expectError(
+            w,
+            `steps[${s}].blocks[${b}].suggestion.lists[1]`,
+            /Suggestion list "names.nope" is not in World Data/
+        );
     });
 
     it("rejects a per-entry suggestion's list missing from World Data, at that entry", () => {

@@ -140,7 +140,14 @@
             "preview": "Result",
             "words": "Words in {list}",
             "use": "Use",
-            "cancel": "Cancel"
+            "cancel": "Cancel",
+            "markov": {
+                "badge": "Name Generator",
+                "text": "Generate a name from name tables using markov chains or roll for a random name from the selected tables. _This does not use generative AI._",
+                "lists": "Name tables",
+                "generate": "Generate",
+                "roll": "Roll"
+            }
         }
     },
     "Notice": {
@@ -596,7 +603,17 @@
             "mode-growable": "Players can add entries to this list, so every entry shares one suggestion.",
             "entry": "Entry #{n}",
             "entry-text": "Prompt",
-            "entry-text-hint": "Shown as this entry's placeholder."
+            "entry-text-hint": "Shown as this entry's placeholder.",
+            "type": "Suggestion type",
+            "type-none": "(None)",
+            "type-list": "List Suggestion",
+            "type-markov": "Markov Suggestion",
+            "badge": "Badge",
+            "instructions": "Instructions",
+            "instructions-hint": "Shown above the name tables. **Bold** and _italic_ work.",
+            "markov-lists": "Name lists",
+            "markov-lists-hint": "Players generate names from these lists' item names.",
+            "ticked": "Ticked by default"
         }
     },
     "Themes": {

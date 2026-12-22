@@ -63,10 +63,10 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionSourceFields from './SuggestionSourceFields.vue';
 
-// The `suggestion` of a text block's form: on or off, the players' prompt, the lists and templates. An Input Text
-// List passes `entries` (its count, and whether players can add entries) to offer the mode: "Same for every entry"
-// or, on a fixed-size list only, "Different per entry" with one prompt, lists and templates per entry. Emits the
-// whole suggestion, or undefined once it is turned off with nothing else set.
+// The `suggestion` of an Input Text List's form (an Input Text has TextSuggestionFields): on or off, the players'
+// prompt, the lists and templates. It offers the mode: "Same for every entry" or, on a fixed-size list only,
+// "Different per entry" with one prompt, lists and templates per entry. Emits the whole suggestion, or undefined
+// once it is turned off with nothing else set.
 const props = defineProps<{ value: unknown; entries?: { count: number; fixed: boolean } }>();
 const emit = defineEmits<{ update: [suggestion: unknown] }>();
 const { t } = useI18n();

@@ -1,16 +1,22 @@
 <template>
-    <ReferenceCard :label="t('Create.Suggestion.badge')" class="suggestion-frame w-full" data-suggestion>
-        <p v-if="text" class="suggestion-frame__text" data-suggestion-text>{{ text }}</p>
+    <ReferenceCard :label="badge || t('Create.Suggestion.badge')" class="suggestion-frame w-full" data-suggestion>
+        <template v-if="text">
+            <RichText v-if="markup" :text="text" class="suggestion-frame__markup" data-suggestion-text />
+            <p v-else class="suggestion-frame__text" data-suggestion-text>{{ text }}</p>
+        </template>
+        <slot></slot>
     </ReferenceCard>
 </template>
 
 <script setup lang="ts">
 import ReferenceCard from '@/components/ui/ReferenceCard.vue';
+import RichText from '@/components/ui/RichText.vue';
 import { useI18n } from 'vue-i18n';
 
-// The suggestion frame: a gray ribbon (the Text blocks' badge), and the designer's prompt. The buttons live
-// inside the input (InputGroup's append slot), not here.
-defineProps<{ text?: string }>();
+// The suggestion frame: a gray ribbon (the Text blocks' badge; `badge` replaces its "Suggestion"), and the designer's
+// prompt (italic plain text, or world markup with `markup`). A List Suggestion's buttons live inside the input
+// (InputGroup's append slot); a Markov Suggestion puts its controls in the default slot, under the text.
+defineProps<{ text?: string; badge?: string; markup?: boolean }>();
 const { t } = useI18n();
 </script>
 
@@ -31,6 +37,10 @@ const { t } = useI18n();
         opacity: 0.1;
         pointer-events: none;
     }
+}
+
+.suggestion-frame__markup {
+    font-size: 1.4rem;
 }
 
 .suggestion-frame__text {

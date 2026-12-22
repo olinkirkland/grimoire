@@ -70,7 +70,8 @@ useSortableList(body, {
 
 .list-table__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.4fr);
+    // The id column never drops below a readable width; names get more room than the one-line payload preview.
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.6fr) minmax(0, 2fr) minmax(0, 1fr);
 }
 
 .list-table__head {
@@ -126,6 +127,13 @@ useSortableList(body, {
     line-clamp: 2;
     overflow: hidden;
     overflow-wrap: anywhere;
+}
+
+// Ids wrap only where they already break (after hyphens), never mid-word; a longer one is cut by the clamp.
+.list-table__id .list-table__clamp {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
 }
 
 .list-table__id,

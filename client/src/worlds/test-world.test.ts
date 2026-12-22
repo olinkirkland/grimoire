@@ -29,7 +29,20 @@ describe('test world content', () => {
             'spell-style': 36,
             'spell-essence': 36,
             'spell-form': 36,
-            'magic-schools': 8
+            'magic-schools': 8,
+            'names.arabic': 49,
+            'names.celtic': 49,
+            'names.dwarven': 50,
+            'names.english': 49,
+            'names.fae': 50,
+            'names.french': 50,
+            'names.german': 50,
+            'names.halfling': 50,
+            'names.italian': 49,
+            'names.japanese': 49,
+            'names.orcish': 49,
+            'names.slavic': 49,
+            'names.spanish': 50
         });
     });
 

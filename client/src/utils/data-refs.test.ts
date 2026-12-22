@@ -64,6 +64,14 @@ describe('renameDataId', () => {
         expect(countListReferences(after, 'magic.schools')).toBe(2);
     });
 
+    it("renames a list in a Markov Suggestion's lists and ticked lists", () => {
+        const after = renameDataId(world(), 'list', 'names.fae', 'names.faerie');
+        expect(parseWorld(after).ok).toBe(true);
+        expect(text(after)).not.toContain('"names.fae"');
+        expect(countListReferences(after, 'names.faerie')).toBe(1);
+        expect(text(after)).toMatch(/"ticked":\[[^\]]*"names\.faerie"/);
+    });
+
     it('renames a talent in paths, binds and bind sources', () => {
         const after = renameDataId(world(), 'talent', talentIndex('spellcraft'), 'magic.spellcraft');
         const result = parseWorld(after);
