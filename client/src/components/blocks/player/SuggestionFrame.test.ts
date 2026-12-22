@@ -163,7 +163,7 @@ describe('SuggestionFrame', () => {
         await click(root.querySelector('[data-action="suggestion-modal"]'));
         await nextTick();
         const modal = document.body.querySelector('[data-suggestion-modal]');
-        expect(modal?.querySelector('select')).not.toBeNull();
+        expect(modal?.querySelector('[data-field="suggestion-template"]')).not.toBeNull();
         const rows = [...(modal?.querySelectorAll('[data-row]') ?? [])];
         expect(rows.map((row) => row.getAttribute('data-row'))).toEqual([
             'heritage-folk',

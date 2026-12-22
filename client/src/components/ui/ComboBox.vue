@@ -281,19 +281,10 @@ button.combo-box__chip-name {
     top: calc(100% + 0.4rem);
     left: 0;
     right: 0;
-    max-height: 24rem;
-    background-color: var(--background);
-    border: 1px solid var(--surface-dark);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    @include designer-listbox;
 }
 
 .combo-box__option {
-    font-size: 1.4rem;
-    cursor: pointer;
-
-    &--active {
-        background-color: color-mix(in srgb, var(--primary) 12%, transparent);
-    }
+    @include designer-option;
 }
 </style>

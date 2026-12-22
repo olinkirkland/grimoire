@@ -258,8 +258,7 @@
             "description": "Description",
             "id": "World id: {id}",
             "delete": "Delete world",
-            "theme": "Theme",
-            "pick-theme": "Choose a theme"
+            "theme": "Theme"
         },
         "Problems": {
             "title": "Problems in this world",

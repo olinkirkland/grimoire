@@ -22,10 +22,10 @@ describe('ThemeCard', () => {
         root.remove();
     });
 
-    it('shows the specimen, the name and five color circles in its own theme', () => {
+    it('shows the name and five color circles in its own theme', () => {
         const card = mount({ theme: 'woodland', name: 'Woodland', selected: false });
         expect(card.getAttribute('data-theme')).toBe('woodland');
-        expect(card.querySelectorAll('.theme-card__specimen > span')).toHaveLength(3);
+        expect(card.querySelector('.theme-card__specimen')).toBeNull();
         expect(card.querySelector('.theme-card__name')?.textContent).toBe('Woodland');
         const dots = Array.from(card.querySelectorAll<HTMLElement>('.theme-card__dots i'));
         expect(dots.map((dot) => dot.style.backgroundColor)).toEqual([

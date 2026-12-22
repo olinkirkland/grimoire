@@ -34,3 +34,21 @@
     background-repeat: no-repeat;
     cursor: pointer;
 }
+
+// The dropdown list of a combobox or a select (ui/ComboBox, ui/SelectInput) and its options.
+@mixin designer-listbox {
+    max-height: 24rem;
+    background-color: var(--background);
+    border: 1px solid var(--surface-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+@mixin designer-option {
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    &--active {
+        background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+}
