@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #150 -->
+<!-- Next available ID: #154 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -39,3 +39,7 @@ Design: `design/modular-worlds.md`.
 - [x] #149 **List entry remove link** (S): in Input Text List entries (player view, also the Designer canvas), the trash button beside a removable entry is replaced by a small underlined "Remove" text link under the input, so the input keeps its full cell width in the 3-column grid. Suggestion buttons stay inside the input.
 - [x] #147 **Talent page note** (S): remove "Players who pick this talent get its page right after the talent step." from under the talent name in the canvas header; show it as a muted note in the drawer just above the Talent properties button.
 - [x] #148 **Per-entry suggestions on Input Text List** (M, after the #138 fixes): each entry gets its own Randomize + modal buttons; one frame (badge + prompt) stays above the list. A designer mode picks "Same for every entry" (current single suggestion) or "Different per entry" (one suggestion per fixed entry, edited as a list; each entry's prompt shows as its placeholder). If players can add entries (not fixed size), only "Same" is allowed: the form disables "Different" and the validator flags it. Format change, no migration.
+- [ ] #150 **Properties modal: Export + inline themes** (S): move "Export JSON" from the Designer top bar into the Properties modal (full-width button below the settings). Remove the Theme button and `ThemePickerModal`; show themes inline in the Properties modal as a 2-column grid of tiles with the theme name and color swatches (no font sample); a click picks one.
+- [ ] #151 **Remove list** (S): Lists get a Remove action in the Data drawer, like talents and paths (store action + confirm modal). The confirm text says how many places still use the list; afterwards the Problems panel flags remaining references and players lose only the broken suggestion/choice source.
+- [ ] #152 **Editable ids with dot nesting** (M): the id field is back on paths, talents and lists, editable. Ids are unique and use a-z, 0-9, '-' and '.'. On blur, every reference in the world updates (path talents, prerequisites, choice sources, suggestion lists, etc.); saved characters aren't migrated. The Data rail shows dotted ids as a collapsible tree (folder rows per segment with item counts, items show their name); search matches across all.
+- [ ] #153 **Custom SelectInput** (M): rebuild `ui/SelectInput` as a custom listbox (keyboard + ARIA, styled like the ComboBox dropdown) with a chevron that points up when open and down when closed. Same props and events, so callers don't change.
