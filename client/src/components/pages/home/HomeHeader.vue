@@ -7,12 +7,16 @@
             </div>
             <div class="flex flex-wrap justify-end gap-3">
                 <Button data-action="manage-worlds" @click="emit('manage-worlds')">
-                    <i class="fas fa-globe"></i>
                     <span>{{ t('Home.manage-worlds') }}</span>
                 </Button>
-                <Button data-action="open-settings" @click="emit('settings')">
-                    <i class="fas fa-cog"></i>
-                    <span>{{ t('AppSettings.open') }}</span>
+                <Button
+                    square
+                    data-action="open-settings"
+                    :aria-label="t('AppSettings.open')"
+                    :title="t('AppSettings.open')"
+                    @click="emit('settings')"
+                >
+                    <i class="fas fa-cog" aria-hidden="true"></i>
                 </Button>
             </div>
         </div>
