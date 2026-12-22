@@ -234,6 +234,19 @@ describe('TheDesignerPage', () => {
         expect(find('[data-canvas-block="1"]')?.textContent).toContain('Hello there');
     });
 
+    it('puts an icon-only Properties button first on the right of the top bar', async () => {
+        await mountAt('/designer/half');
+        const button = find('[data-designer-bar] [data-action="world-settings"]') as HTMLElement;
+        expect(button.getAttribute('aria-label')).toBe('System Properties');
+        expect(button.textContent?.trim()).toBe('');
+        expect(button.querySelector('i.fa-tools')).not.toBeNull();
+        const sides = document.querySelectorAll('[data-designer-bar] .designer-bar__side');
+        expect(sides[0].contains(button)).toBe(false);
+        expect(sides[1].querySelector('button')).toBe(button);
+        await click('[data-designer-bar] [data-action="world-settings"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal]')).not.toBeNull());
+    });
+
     it('edits the world name in the Properties dialog from the top bar', async () => {
         await mountAt('/designer/half');
         expect(find('[data-step-rail] [data-action="world-settings"]')).toBeNull();

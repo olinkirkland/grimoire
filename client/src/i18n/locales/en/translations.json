@@ -294,7 +294,7 @@
             "problems": "No problems | 1 problem | {count} problems"
         },
         "Settings": {
-            "title": "Properties",
+            "title": "System Properties",
             "name": "Name",
             "description": "Description",
             "id": "System id: {id}",

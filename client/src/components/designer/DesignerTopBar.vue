@@ -7,9 +7,6 @@
                 <span>{{ t('Designer.exit') }}</span>
             </Button>
             <strong class="designer-bar__name min-w-0" data-designer-name>{{ name }}</strong>
-            <Button data-action="world-settings" @click="emit('settings')">
-                {{ t('Designer.Settings.title') }}
-            </Button>
         </div>
         <div role="group" :aria-label="t('Designer.mode')">
             <ButtonBar>
@@ -27,6 +24,14 @@
             </ButtonBar>
         </div>
         <div class="designer-bar__side flex items-center justify-end gap-3 min-w-0">
+            <Button
+                v-tooltip="t('Designer.Settings.title')"
+                :aria-label="t('Designer.Settings.title')"
+                data-action="world-settings"
+                @click="emit('settings')"
+            >
+                <i class="fas fa-tools" aria-hidden="true"></i>
+            </Button>
             <!-- The tooltip sits on the wrapper: a disabled button gets no pointer events (see the style). -->
             <span class="designer-bar__problems" v-tooltip="problemsTooltip">
                 <Button
@@ -62,8 +67,8 @@ import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: Exit, the world's name and Properties, the Edit/Test toggle (centered), the problem
-// count and Save. Each button is the page's to carry out (they may need a dialog).
+// The designer's top bar: Exit and the world's name, the Edit/Test toggle (centered), then Properties (icon-only),
+// the problem count and Save. Each button is the page's to carry out (they may need a dialog).
 const emit = defineEmits<{ save: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
