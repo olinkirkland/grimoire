@@ -14,12 +14,15 @@ import {
     dataItems,
     dataNames,
     isSelectedData,
+    removeList as removeDraftList,
     setListLabel,
     setListTags,
     sortedDataItems,
     UNTITLED_DATA,
     type DataKind
 } from '@/utils/designer-data';
+import { dataIds, renameDataId as renameDraftId } from '@/utils/data-refs';
+import { dataIdProblem } from '@/utils/data-id';
 import { uniqueName } from '@/utils/unique-name';
 import { addListItem as addDraftListItem, moveListItem, removeListItem, setListItemField } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
@@ -186,6 +189,28 @@ export function catalogActions(context: CatalogContext) {
         if (draft.value) update(setListLabel(draft.value, id, label));
     }
 
+    /** Removes list `id`; when it was selected, the Data view selects the first item left (or nothing). */
+    function removeList(id: string) {
+        if (!draft.value) return;
+        const next = removeDraftList(draft.value, id);
+        if (next === draft.value) return;
+        update(next);
+        if (selection.value?.kind !== 'list' || selection.value.id !== id) return;
+        selection.value = null;
+        if (view.value === 'catalog') ensureDataSelection();
+    }
+
+    /**
+     * Gives a path or talent (by place) or a list (by id) a new id and updates every reference to the old one. A
+     * selected list stays selected under its new id. Returns false, changing nothing, when the id can't be used.
+     */
+    function renameDataId(kind: DataKind, at: number | string, to: string): boolean {
+        if (!draft.value || dataIdProblem(to, dataIds(draft.value, kind, at))) return false;
+        update(renameDraftId(draft.value, kind, at, to));
+        if (kind === 'list' && selection.value?.kind === 'list' && selection.value.id === at) selectList(to);
+        return true;
+    }
+
     /** Sets a list's tags (an empty list removes them). */
     function setListTagList(id: string, tags: string[]) {
         if (draft.value) update(setListTags(draft.value, id, tags));
@@ -232,6 +257,8 @@ export function catalogActions(context: CatalogContext) {
         ensureDataSelection,
         setDataFilter,
         renameList,
+        removeList,
+        renameDataId,
         dataQuery,
         setDataQuery: (query: string) => {
             dataQuery.value = query;

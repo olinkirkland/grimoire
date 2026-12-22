@@ -8,6 +8,7 @@
             :class="{ 'rail-item__select--handled': handle }"
             :aria-current="current ? ariaCurrent : undefined"
             :aria-label="ariaLabel"
+            :aria-expanded="ariaExpanded"
             :data-action="selectAction"
             @click="emit('select')"
         >
@@ -34,9 +35,11 @@ withDefaults(
         indent?: boolean;
         ariaCurrent?: 'step' | 'page' | 'true';
         ariaLabel?: string;
+        /** For a row that shows or hides the rows under it (a Data folder): whether they show. */
+        ariaExpanded?: boolean;
         selectAction: string;
     }>(),
-    { ariaCurrent: 'step', ariaLabel: undefined, handleLabel: undefined }
+    { ariaCurrent: 'step', ariaLabel: undefined, ariaExpanded: undefined, handleLabel: undefined }
 );
 const emit = defineEmits<{ select: [] }>();
 </script>

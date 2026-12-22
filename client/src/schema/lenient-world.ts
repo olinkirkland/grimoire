@@ -4,7 +4,8 @@ import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
 import { isThemeId } from '@/utils/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
-import { gameTextSchema, idSchema } from './primitives';
+import { withoutBrokenSources, withoutSuggestions } from './lenient-trim';
+import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import type { List, ListItem } from './list';
 import { listSchema } from './list';
 import { pathSchema, talentSchema, trackerSchema, type Path, type Step, type Talent, type Tracker } from './world';
@@ -88,7 +89,7 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
     const lists: Record<string, List> = {};
     for (const [key, value] of Object.entries(record(doc.lists) ?? {})) {
         const list = listSchema.safeParse(value);
-        if (idSchema.safeParse(key).success && list.success) lists[key] = list.data;
+        if (dataIdSchema.safeParse(key).success && list.success) lists[key] = list.data;
     }
     const world: World = {
         schemaVersion: 1,
@@ -111,44 +112,19 @@ function pruneBrokenRefs(world: World): World {
     for (let pass = 0; pass < 100; pass++) {
         const found = crossRefIssues(current);
         if (!found.length) return current;
-        // A suggestion that names a missing list loses only the suggestion, never its block.
-        const issues = found.filter(({ path }) => !path.includes('suggestion'));
-        const bare = withoutSuggestions(current, found);
+        // A suggestion that names a missing list loses only the suggestion, never its block; a block with several
+        // sources loses only the missing ones.
+        const trimmed = withoutBrokenSources(
+            current,
+            found.filter(({ path }) => !path.includes('suggestion'))
+        );
+        const bare = withoutSuggestions(trimmed.world, found);
+        const issues = trimmed.rest;
         const next = issues.length ? without(bare, issues) : bare;
         if (next === current) return current;
         current = next;
     }
     return current;
-}
-
-/**
- * The world without the suggestions issues point into: an issue inside one entry of a "Different per entry"
- * suggestion clears only that entry's lists and templates (keeping its prompt); any other clears the block's
- * whole `suggestion`. Itself when no issue points into a suggestion.
- */
-function withoutSuggestions(world: World, issues: CrossRefIssue[]): World {
-    const sites = issues.map(({ path }) => ({ at: path.indexOf('suggestion'), path })).filter(({ at }) => at >= 0);
-    if (!sites.length) return world;
-    const copy = structuredClone(world) as unknown as Record<string, unknown>;
-    for (const { at, path } of sites) {
-        let node: unknown = copy;
-        for (const segment of path.slice(0, at))
-            node = (node as Record<string | number, unknown> | undefined)?.[segment];
-        const block = record(node);
-        if (!block) continue;
-        const entries = record(block.suggestion)?.entries;
-        const index = path[at + 2];
-        if (
-            path[at + 1] === 'entries' &&
-            Array.isArray(entries) &&
-            typeof index === 'number' &&
-            record(entries[index])
-        ) {
-            const { text } = entries[index] as { text?: string };
-            entries[index] = { ...(text !== undefined ? { text } : {}), lists: [] };
-        } else delete block.suggestion;
-    }
-    return copy as unknown as World;
 }
 
 type IndexSets = Map<number, Set<number>>;

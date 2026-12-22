@@ -2,7 +2,7 @@ import { blockSchema } from '@/blocks/registry';
 import { trackerConfig } from '@/blocks/tracker';
 import { THEME_IDS } from '@/utils/theme';
 import { z } from 'zod';
-import { gameTextSchema, idSchema } from './primitives';
+import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import { listSchema } from './list';
 
 export const stepSchema = z.strictObject({
@@ -12,15 +12,15 @@ export const stepSchema = z.strictObject({
 });
 
 export const pathSchema = z.strictObject({
-    id: idSchema,
+    id: dataIdSchema,
     name: gameTextSchema,
     /** Other names for the path, e.g. "Blademaster, Warrior, Sergeant". */
     tagline: gameTextSchema.optional(),
     description: gameTextSchema,
     /** The core talent the path is based on: a talent with `core: true`. Several paths may share one. */
-    coreTalent: idSchema,
+    coreTalent: dataIdSchema,
     /** Non-core talents tied to the path: `path-only` pickers offer only these. */
-    talents: z.array(idSchema).optional(),
+    talents: z.array(dataIdSchema).optional(),
     /** What following this path gives, e.g. `spellcaster`; `tag` prerequisites read it. */
     tags: z.array(idSchema).optional()
 });
@@ -36,13 +36,13 @@ const ruleFields = {
 
 /** One talent prerequisite: a path the character follows, a talent they hold, or a tag they have. */
 export const prerequisiteSchema = z.discriminatedUnion('kind', [
-    z.strictObject({ kind: z.literal('path'), path: idSchema, ...ruleFields }),
-    z.strictObject({ kind: z.literal('talent'), talent: idSchema, ...ruleFields }),
+    z.strictObject({ kind: z.literal('path'), path: dataIdSchema, ...ruleFields }),
+    z.strictObject({ kind: z.literal('talent'), talent: dataIdSchema, ...ruleFields }),
     z.strictObject({ kind: z.literal('tag'), tag: idSchema, ...ruleFields })
 ]);
 
 export const talentSchema = z.strictObject({
-    id: idSchema,
+    id: dataIdSchema,
     name: gameTextSchema,
     /** A core talent is given by the paths that name it in `coreTalent`, never picked. */
     core: z.boolean(),
@@ -65,7 +65,7 @@ export const worldSchema = z.strictObject({
     description: gameTextSchema.optional(),
     /** The theme this world's own pages (creation, sheet) show. None means Grimwild Light. */
     theme: z.enum(THEME_IDS).optional(),
-    lists: z.record(idSchema, listSchema),
+    lists: z.record(dataIdSchema, listSchema),
     paths: z.array(pathSchema),
     talents: z.array(talentSchema),
     steps: z.array(stepSchema)

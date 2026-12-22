@@ -1,4 +1,4 @@
-import { gameTextSchema, idSchema } from '@/schema/primitives';
+import { dataIdSchema, gameTextSchema } from '@/schema/primitives';
 import type { JsonPathSegment } from '@/utils/json-path';
 import { templateListIds } from '@/utils/suggestion';
 import { z } from 'zod';
@@ -7,7 +7,7 @@ const sourceShape = {
     /** The prompt shown to players: above the buttons, or (per entry) as that entry's placeholder. */
     text: gameTextSchema.optional(),
     /** World Data list ids the words come from. */
-    lists: z.array(idSchema),
+    lists: z.array(dataIdSchema),
     templates: z.array(z.string().min(1)).optional()
 };
 

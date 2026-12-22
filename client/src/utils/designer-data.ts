@@ -1,4 +1,4 @@
-import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
+import { hasTalentPage, rawItemId, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
 import { v4 as uuid } from 'uuid';
 import type { WorldDocument } from './world-library';
 
@@ -14,10 +14,22 @@ export const NEW_LIST_ITEM = 'new item';
 export const DATA_KINDS = ['path', 'talent', 'list'] as const;
 export type DataKind = (typeof DATA_KINDS)[number];
 
-/** One item of the Data list. Paths and talents carry their place in the draft; lists are keyed by id. */
+/**
+ * One item of the Data list, with its id ('' for a path or talent without one). Paths and talents carry their
+ * place in the draft; lists are keyed by id.
+ */
 export type DataItem =
-    | { kind: 'path'; key: string; index: number; name: string; tags: string[] }
-    | { kind: 'talent'; key: string; index: number; name: string; core: boolean; page: boolean; tags: string[] }
+    | { kind: 'path'; key: string; index: number; id: string; name: string; tags: string[] }
+    | {
+          kind: 'talent';
+          key: string;
+          index: number;
+          id: string;
+          name: string;
+          core: boolean;
+          page: boolean;
+          tags: string[];
+      }
     | { kind: 'list'; key: string; id: string; name: string; tags: string[] };
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -59,6 +71,7 @@ export function dataItems(document: WorldDocument): DataItem[] {
         kind: 'path',
         key: `path-${index}`,
         index,
+        id: rawItemId(raw),
         name: rawItemName(raw),
         tags: rawTags(raw)
     }));
@@ -66,6 +79,7 @@ export function dataItems(document: WorldDocument): DataItem[] {
         kind: 'talent',
         key: `talent-${index}`,
         index,
+        id: rawItemId(raw),
         name: rawItemName(raw),
         core: rawTalentCore(raw),
         page: hasTalentPage(raw),
@@ -94,11 +108,13 @@ export function sortedDataItems(items: readonly DataItem[], filter: DataKind): D
     return [...kept.filter(isCoreItem).sort(byName), ...kept.filter((item) => !isCoreItem(item)).sort(byName)];
 }
 
-/** The items of one kind whose name or a tag holds `query` (any case, spaces around it ignored), in list order. */
+/** The items of one kind whose name, id or a tag holds `query` (any case, spaces around it ignored), in list order. */
 export function filterDataItems(items: readonly DataItem[], filter: DataKind, query: string): DataItem[] {
     const needle = query.trim().toLowerCase();
     const has = (text: string) => text.toLowerCase().includes(needle);
-    return sortedDataItems(items, filter).filter((item) => !needle || has(item.name) || item.tags.some(has));
+    return sortedDataItems(items, filter).filter(
+        (item) => !needle || has(item.name) || has(item.id) || item.tags.some(has)
+    );
 }
 
 /** Adds a list labeled `name` (its id: a uuid) with one item. Returns the new document and the list's id. */
@@ -149,4 +165,12 @@ export function isSelectedData(
     if (item.kind === 'list') return selection.kind === 'list' && selection.id === item.id;
     if (item.kind === 'path') return selection.kind === 'path' && selection.index === item.index;
     return selection.kind === 'talent' && selection.index === item.index;
+}
+
+/** The draft without list `id`. References to it stay; the Problems panel flags them. */
+export function removeList(document: WorldDocument, id: string): WorldDocument {
+    const lists = rawLists(document);
+    if (!(id in lists)) return document;
+    const { [id]: _gone, ...rest } = lists;
+    return { ...document, lists: rest };
 }

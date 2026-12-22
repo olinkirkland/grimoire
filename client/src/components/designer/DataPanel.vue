@@ -33,37 +33,69 @@
                 {{ t('Designer.Data.no-match') }}
             </p>
             <ul class="flex flex-col gap-1.5">
-                <template v-for="(item, at) in shown" :key="item.key">
+                <template v-for="(row, at) in rows" :key="row.key">
                     <li
-                        v-if="at > 0 && isCoreItem(shown[at - 1]) && !isCoreItem(item)"
+                        v-if="ruleBefore(at)"
                         class="data-panel__rule"
+                        :style="{ '--depth': row.depth }"
                         role="separator"
                         data-core-rule
                     ></li>
                     <RailListItem
-                        :label="item.name || t(`Designer.Data.untitled.${item.kind}`)"
-                        :current="isSelectedData(item, designer.selection)"
+                        v-if="row.type === 'folder'"
+                        class="data-panel__row"
+                        :style="{ '--depth': row.depth }"
+                        :label="row.segment"
+                        :current="false"
+                        :aria-expanded="row.open"
+                        :aria-label="
+                            t(row.open ? 'Designer.Data.folder-collapse' : 'Designer.Data.folder-expand', {
+                                name: row.path
+                            })
+                        "
+                        select-action="toggle-folder"
+                        :data-data-folder="row.path"
+                        @select="toggle(row.path)"
+                    >
+                        <template #icon>
+                            <i
+                                class="data-panel__chevron fas fa-chevron-right"
+                                :class="{ 'data-panel__chevron--open': row.open }"
+                                aria-hidden="true"
+                            ></i>
+                            <i :class="row.open ? 'fas fa-folder-open' : 'fas fa-folder'" aria-hidden="true"></i>
+                        </template>
+                        <template #end>
+                            <Badge data-folder-count>{{ row.count }}</Badge>
+                        </template>
+                    </RailListItem>
+                    <RailListItem
+                        v-else
+                        class="data-panel__row"
+                        :style="{ '--depth': row.depth }"
+                        :label="row.item.name || t(`Designer.Data.untitled.${row.item.kind}`)"
+                        :current="isSelectedData(row.item, designer.selection)"
                         aria-current="true"
                         select-action="select-data"
-                        :data-data-item="item.key"
-                        :data-kind="item.kind"
-                        @select="select(item)"
+                        :data-data-item="row.item.key"
+                        :data-kind="row.item.kind"
+                        @select="select(row.item)"
                     >
                         <template #icon>
                             <TalentIcon
-                                v-if="item.kind === 'talent'"
-                                :core="item.core"
-                                :label="t(item.core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
+                                v-if="row.item.kind === 'talent'"
+                                :core="row.item.core"
+                                :label="t(row.item.core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
                             />
                             <i
                                 v-else
-                                :class="item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
+                                :class="row.item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
                                 role="img"
-                                :aria-label="t(`Designer.Data.kind.${item.kind}`)"
-                                v-tooltip="t(`Designer.Data.kind.${item.kind}`)"
+                                :aria-label="t(`Designer.Data.kind.${row.item.kind}`)"
+                                v-tooltip="t(`Designer.Data.kind.${row.item.kind}`)"
                             ></i>
                         </template>
-                        <template v-if="item.kind === 'talent' && item.page" #end>
+                        <template v-if="row.item.kind === 'talent' && row.item.page" #end>
                             <Badge data-talent-page-badge>{{ t('Designer.Data.page-badge') }}</Badge>
                         </template>
                     </RailListItem>
@@ -96,13 +128,17 @@ import {
     sortedDataItems,
     type DataItem
 } from '@/utils/designer-data';
-import { computed } from 'vue';
+import { dataTreeRows, folderPaths } from '@/utils/data-tree';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import RailListItem from './RailListItem.vue';
 
 // Data mode of the left panel: the category chips (paths, talents, lists; one at a time) and a
 // search box (by name or tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (talents: core first, a rule, then the rest; a talent with a page shows a Page badge). An empty
-// category shows an add button where the list would be. New Path, New Talent or New List (following the category;
+// category shows an add button where the list would be. Dots in ids nest items in folders (`spells.fire.bolt` in
+// `spells`, then `fire`), drawn as a tree: a folder row (its segment and how many items it holds) shows or hides
+// what is in it, and opens by itself when the selected item is inside. A search lists what matches with every
+// folder open. New Path, New Talent or New List (following the category;
 // it adds an "Untitled …" item at once and selects it) is pinned at the bottom. Something in the list is always selected; its form fills the
 // canvas and its name and id the drawer.
 const { t } = useI18n();
@@ -111,6 +147,36 @@ const designer = useDesignerStore();
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
 const shown = computed(() => filterDataItems(items.value, designer.dataFilter, designer.dataQuery));
+
+/** The folders the designer closed, by dotted path; every other folder is open. */
+const closed = ref(new Set<string>());
+const rows = computed(() => dataTreeRows(shown.value, closed.value, !!designer.dataQuery.trim()));
+
+function toggle(path: string) {
+    const next = new Set(closed.value);
+    if (!next.delete(path)) next.add(path);
+    closed.value = next;
+}
+
+/** The selected item's id, so the folders around it can open. */
+const selectedId = computed(() => items.value.find((item) => isSelectedData(item, designer.selection))?.id ?? '');
+watch(selectedId, (id) => {
+    const around = folderPaths(id).filter((path) => closed.value.has(path));
+    if (around.length) closed.value = new Set([...closed.value].filter((path) => !around.includes(path)));
+});
+
+/** Whether the rule between core talents and the rest goes above the row at `at`. */
+function ruleBefore(at: number): boolean {
+    const row = rows.value[at];
+    const before = rows.value[at - 1];
+    return (
+        row.type === 'item' &&
+        before?.type === 'item' &&
+        before.depth === row.depth &&
+        isCoreItem(before.item) &&
+        !isCoreItem(row.item)
+    );
+}
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
@@ -130,9 +196,25 @@ function create() {
     border-top: 1px solid var(--surface-border);
 }
 
+.data-panel__row,
+.data-panel__rule {
+    margin-left: calc(var(--depth, 0) * 1.6rem);
+}
+
 .data-panel__rule {
     border-top: 1px solid var(--surface-border);
-    margin: 0.4rem 0;
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+.data-panel__chevron {
+    width: 1rem;
+    font-size: 1rem;
+    transition: transform 0.15s;
+}
+
+.data-panel__chevron--open {
+    transform: rotate(90deg);
 }
 
 .data-panel__empty {
