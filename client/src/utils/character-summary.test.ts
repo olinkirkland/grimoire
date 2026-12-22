@@ -54,7 +54,7 @@ describe('characterSummary', () => {
         const portrait = (value: unknown) =>
             characterSummary({ ...character({}), fields: { 'identity.portrait': value as string } }, world(), 'x')
                 .portrait;
-        expect(portrait('dwarf-cleric')).toMatch(/portraits\/dwarf-cleric\.jpg$/);
+        expect(portrait('high-fantasy.dwarf-cleric')).toMatch(/portraits\/high-fantasy\/dwarf-cleric\.jpg$/);
         expect(portrait('https://example.com/me.png')).toBe('https://example.com/me.png');
         expect(portrait('http://example.com/me.png')).toBeNull();
         expect(portrait('javascript:alert(1)')).toBeNull();

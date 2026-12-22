@@ -1,16 +1,16 @@
-import { bindPathSchema, idSchema } from '@/schema/primitives';
+import { bindPathSchema, dataIdSchema } from '@/schema/primitives';
 import { PORTRAIT_IDS, isHttpsUrl } from '@/utils/portraits';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 
 /**
  * A grid of built-in portraits to pick one from, and with `allowUrl` a field for an image URL of the player's own.
- * `portraits` names the portraits offered (empty or missing: all of them). The value is a portrait id or an
+ * `portraits` names the portraits offered by their dotted ids (`high-fantasy.tiefling-bard`) (empty or missing: all of them). The value is a portrait id or an
  * `https://` URL.
  */
 export const imagePickerConfig = z.strictObject({
     type: z.literal('image-picker'),
-    portraits: z.array(idSchema).optional(),
+    portraits: z.array(dataIdSchema).optional(),
     allowUrl: z.boolean().optional(),
     bind: bindPathSchema
 });

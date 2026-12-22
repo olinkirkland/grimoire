@@ -42,7 +42,7 @@ import Badge from './Badge.vue';
 import Button from './Button.vue';
 import PortraitImage from './PortraitImage.vue';
 
-// One saved character on Home: its portrait (a placeholder icon when it has none), its name, path badge, world and when it was last edited (`edited`, already in
+// One saved character on Home: its portrait (Anonymous when it has none), its name, path badge, world and when it was last edited (`edited`, already in
 // words; left out when unknown). The trash button asks to delete it (the page confirms).
 defineProps<{ summary: CharacterSummary; edited?: string | null }>();
 const emit = defineEmits<{ open: [id: string]; delete: [id: string] }>();
@@ -85,7 +85,7 @@ const { t } = useI18n();
 }
 
 .character-card__portrait {
-    width: 8rem;
+    width: 6rem;
 }
 
 .character-card__name {
