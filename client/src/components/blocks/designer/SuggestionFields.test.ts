@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
 import { chooseOption, selectValue } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
@@ -80,7 +81,7 @@ async function addList(root: HTMLElement, id: string) {
 describe('suggestion fields', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
     afterEach(() => unmount());
 

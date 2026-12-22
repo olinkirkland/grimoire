@@ -142,8 +142,8 @@ watch(
     { immediate: true }
 );
 
-function onSave() {
-    if (!designer.save()) saveFailed.value = true;
+async function onSave() {
+    if (!(await designer.save())) saveFailed.value = true;
 }
 
 function onExport() {
@@ -198,11 +198,21 @@ function leave() {
     });
 }
 
-function saveAndLeave() {
-    if (designer.save()) leave();
-    else {
-        pendingLeave.value = null;
-        saveFailed.value = true;
+/** Set while Save in the leave prompt is writing, so a second click doesn't start another save and leave. */
+let savingToLeave = false;
+
+/** Leaves only once the save succeeded; on failure it stays, with the draft unsaved, and says so. */
+async function saveAndLeave() {
+    if (savingToLeave) return;
+    savingToLeave = true;
+    try {
+        if (await designer.save()) leave();
+        else {
+            pendingLeave.value = null;
+            saveFailed.value = true;
+        }
+    } finally {
+        savingToLeave = false;
     }
 }
 

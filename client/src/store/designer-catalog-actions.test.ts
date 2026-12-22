@@ -1,4 +1,5 @@
 import { WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/utils/test-storage';
 import type { WorldDocument } from '@/utils/world-library';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -38,7 +39,7 @@ const pageBodies = (store: ReturnType<typeof useDesignerStore>, index: number) =
 describe('designer store: paths & talents', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([CATALOG]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([CATALOG]));
         setActivePinia(createPinia());
     });
 

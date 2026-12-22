@@ -1,4 +1,5 @@
 import { WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/utils/test-storage';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useDesignerStore } from './designer-store';
@@ -18,7 +19,7 @@ const idOf = (item: unknown) => (typeof item === 'string' ? item : (item as { id
 describe('designer store: list items', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
         setActivePinia(createPinia());
     });
 

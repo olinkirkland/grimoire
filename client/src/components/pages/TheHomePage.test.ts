@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
@@ -94,7 +95,7 @@ describe('TheHomePage', () => {
     }, 15000);
 
     it('with characters offers to continue the last edited one, then a rule, then the start buttons', async () => {
-        localStorage.setItem(
+        testStorage.setItem(
             CHARACTERS_KEY,
             JSON.stringify([
                 character('old', 'Bram', ago(5)),
@@ -118,7 +119,7 @@ describe('TheHomePage', () => {
     ])(
         'continues the character at the page it was last on from %s',
         async (_, selector) => {
-            localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+            testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
             const { root, store, unmount } = await mountHome();
             store.rememberPage('sample-ilsa', { kind: 'step', id: 'personality' });
             const push = vi.spyOn(router, 'push');
@@ -135,7 +136,7 @@ describe('TheHomePage', () => {
     );
 
     it('shows each character as one card button with its world and when it was last edited', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([character('a', 'Ilsa', ago(2)), character('b', 'Vera')]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([character('a', 'Ilsa', ago(2)), character('b', 'Vera')]));
         const { root, unmount } = await mountHome();
         expect(root.querySelector('[data-characters-heading]')?.textContent?.trim()).toBe('Your Characters (2)');
         const cards = root.querySelectorAll<HTMLButtonElement>('button.character-card');
@@ -150,7 +151,7 @@ describe('TheHomePage', () => {
     });
 
     it('opens a character in the editor at the page it was last on from its card', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, store, unmount } = await mountHome();
         store.rememberPage('sample-ilsa', { kind: 'step', id: 'personality' });
         root.querySelector<HTMLButtonElement>('button.character-card')?.click();
@@ -162,7 +163,7 @@ describe('TheHomePage', () => {
     }, 15000);
 
     it('sorts by last modified by default, switches to A–Z, and remembers the choice', async () => {
-        localStorage.setItem(
+        testStorage.setItem(
             CHARACTERS_KEY,
             JSON.stringify([character('a', 'Bram'), character('b', 'Vera', ago(1)), character('c', 'Aldo', ago(3))])
         );
@@ -183,7 +184,7 @@ describe('TheHomePage', () => {
     });
 
     it('starts a fresh character from the New Character button', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, store, unmount } = await mountHome();
         store.select('sample-ilsa');
         root.querySelector<HTMLButtonElement>('[data-action="new-character"]')?.click();
@@ -197,7 +198,7 @@ describe('TheHomePage', () => {
     }, 15000);
 
     it('loads a character file, giving a duplicate a new id, and opens its sheet', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, store, unmount } = await mountHome();
         await importFile(root, JSON.stringify(sampleCharacter()));
         await vi.waitFor(() => expect(store.characters).toHaveLength(2));
@@ -246,7 +247,7 @@ describe('TheHomePage', () => {
 
     describe('deleting a character', () => {
         const seed = () =>
-            localStorage.setItem(
+            testStorage.setItem(
                 CHARACTERS_KEY,
                 JSON.stringify([character('c1', 'Older', ago(5)), character('c2', 'Newest', ago(1))])
             );

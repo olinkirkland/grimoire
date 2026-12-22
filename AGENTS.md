@@ -2,7 +2,7 @@
 
 # Project Overview
 
-Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (`localStorage` persistence, printable sheets, full-state share links). On `main`, it is being rebuilt so a World JSON document defines the character-creation flow and content (schemas in `client/src/schema/` and `client/src/blocks/`); the character sheet is set aside for later.
+Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (IndexedDB persistence, `localStorage` for small UI prefs, printable sheets, full-state share links). On `main`, it is being rebuilt so a World JSON document defines the character-creation flow and content (schemas in `client/src/schema/` and `client/src/blocks/`); the character sheet is set aside for later.
 
 - **Active App (`client/`):** Vue 3 (`<script setup>` + TS), Vite, Pinia, vue-router, vue-i18n, SCSS (`sass-embedded`), Tailwind v4 (layout only), Vitest. No backend or deploy scripts.
 - **Legacy (`legacy/`):** Frozen `legacy/client/` (deployed via `gh-pages`) and `legacy/server/` (Express + Postgres URL shortener). Do not touch unless asked; if touched, read `legacy/AGENTS.md` first.
@@ -30,7 +30,7 @@ Run from root or `client/`:
 - **No Autofill:** Every text input uses `ui/TextInput` or `v-bind="NO_AUTOFILL"` from `utils/no-autofill.ts`, so password managers and browsers don't autofill game content (enforced by `utils/no-autofill-scan.test.ts`).
 - **Tooltips:** Never use the native `title` attribute (except on `<img>`); give controls `v-tooltip="text"` (`directives/tooltip.ts`, drawn by `ui/Tooltip`) and keep an `aria-label` (enforced by `utils/native-title-scan.test.ts`).
 - **Disabled States:** Never use `cursor: not-allowed`. Disabled controls keep the default cursor and show no hover or active styles (enforced by `utils/not-allowed-scan.test.ts`).
-- **Data & Boundary Validation:** Components never call `localStorage` or `fetch` directly; route persistence through `store/` and `utils/storage-util.ts`. Validate all external inputs (shared URLs, imports, `localStorage`) at the boundary. Surface errors via `InfoModal`, not silent console logs.
+- **Data & Boundary Validation:** Components never call `localStorage`, IndexedDB or `fetch` directly; route persistence through `store/` and `utils/storage-util.ts` (which loads saved data before the app shows pages). Validate all external inputs (shared URLs, imports, `localStorage`) at the boundary. Surface errors via `InfoModal`, not silent console logs.
 - **Game Data & i18n:** Game content lives in plain English inside World JSON files. `client/src/i18n/locales/en/translations.json` holds only app UI strings.
 - **Tailwind v4 (layout only):** Configured in `client/src/assets/tailwind.css` (`reset.scss` is the only reset).
     - _Allowed:_ padding, margin, gap, flex, simple grids (`grid`, `grid-cols-N`), sizing, position/inset/z-index, overflow, and `max-md:` (`768px`) breakpoints.

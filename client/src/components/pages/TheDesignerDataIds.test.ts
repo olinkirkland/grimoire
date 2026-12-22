@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
 import { WORLDS_KEY } from '@/utils/storage-util';
@@ -61,14 +62,14 @@ const dataNames = () => findAll('[data-data-item] .rail-item__label').map((label
 describe('TheDesignerPage: Data ids', () => {
     // The designer route is lazy-loaded; pay for the first import once, outside any test's own timeout.
     beforeAll(async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
         await mountAt('/designer/mine');
         unmount();
     }, 60_000);
 
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
     });
     afterEach(() => unmount());
 

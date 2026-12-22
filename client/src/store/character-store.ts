@@ -38,8 +38,8 @@ function parseLastPages(stored: StoredRead): Record<string, LastPage> {
 }
 
 /**
- * The saved characters, kept in localStorage, and the one being made or edited. A new character
- * joins the list with its first answer, so an untouched one never leaves an empty card behind.
+ * The saved characters, kept in IndexedDB (read at startup: utils/storage-util.ts), and the one being made or
+ * edited. A new character joins the list with its first answer, so an untouched one never leaves an empty card behind.
  * Each character names its own world; the creation flow runs the world of the character in hand.
  */
 export const useCharacterStore = defineStore('character', () => {
@@ -119,7 +119,7 @@ export const useCharacterStore = defineStore('character', () => {
     function load() {
         const stored = readCharacters();
         const { list, dropped } = stored.status === 'empty' ? migrateDraft() : parseList(stored);
-        clearDraftCharacter();
+        void clearDraftCharacter();
         characters.value = list;
         // A migrated draft was being edited, so it gets a fresh snapshot like any edited character.
         if (stored.status === 'empty') list.forEach((entry) => edited.add(entry.id));
@@ -137,7 +137,7 @@ export const useCharacterStore = defineStore('character', () => {
     const lastPages = ref<Record<string, LastPage>>({});
 
     function saveLastPages() {
-        writeLastPages(lastPages.value);
+        void writeLastPages(lastPages.value);
     }
 
     /** Characters changed since the app opened. Only they get a fresh snapshot; the rest are saved as they were read. */
@@ -151,7 +151,9 @@ export const useCharacterStore = defineStore('character', () => {
             const world = edited.has(entry.id) ? worldStore.worldById(entry.worldId) : null;
             return world ? withSnapshot(entry, world) : entry;
         });
-        if (!writeCharacters(list)) notice.value = 'save-failed';
+        void writeCharacters(list).then((ok) => {
+            if (!ok) notice.value = 'save-failed';
+        });
     }
 
     /**
@@ -169,7 +171,7 @@ export const useCharacterStore = defineStore('character', () => {
 
     load();
     watch(characters, save, { deep: true });
-    watch(currentId, (id) => writeCurrentCharacterId(id));
+    watch(currentId, (id) => void writeCurrentCharacterId(id));
 
     // The creation flow only edits characters of library worlds: if the world in hand is deleted, start over.
     watch(

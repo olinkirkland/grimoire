@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
@@ -44,7 +45,7 @@ describe('SettingsModal', () => {
 
     it('lists the saved characters and worlds with their sizes', async () => {
         const worlds = JSON.stringify([{ ...testWorld, id: 'mine' }]);
-        localStorage.setItem(WORLDS_KEY, worlds);
+        testStorage.setItem(WORLDS_KEY, worlds);
         mount();
         await nextTick();
         expect(find('[data-usage="characters"]')?.textContent).toContain('No characters');
