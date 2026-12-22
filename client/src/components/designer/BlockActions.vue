@@ -1,7 +1,6 @@
 <template>
     <ItemActions
         name="block"
-        :movable="false"
         labeled
         :remove-label="t('Designer.Block.remove')"
         :remove-title="t('Designer.Block.remove-title')"

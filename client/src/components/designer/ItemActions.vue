@@ -1,28 +1,6 @@
 <template>
     <div class="flex items-center">
-        <Button
-            v-if="movable"
-            icon
-            :disabled="first"
-            v-tooltip="upLabel"
-            :aria-label="upLabel"
-            :data-action="`move-${name}-up`"
-            @click="emit('move', -1)"
-        >
-            <i class="fas fa-arrow-up"></i>
-        </Button>
-        <Button
-            v-if="movable"
-            icon
-            :disabled="last"
-            v-tooltip="downLabel"
-            :aria-label="downLabel"
-            :data-action="`move-${name}-down`"
-            @click="emit('move', 1)"
-        >
-            <i class="fas fa-arrow-down"></i>
-        </Button>
-        <Button v-if="labeled" danger :full-width="!movable" :data-action="`remove-${name}`" @click="removing = true">
+        <Button v-if="labeled" danger full-width :data-action="`remove-${name}`" @click="removing = true">
             {{ removeLabel }}
         </Button>
         <Button
@@ -54,25 +32,20 @@ import Modal from '@/components/ui/Modal.vue';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// Move up, move down and remove (after a confirm) for the item in the drawer header: a block, a path or a talent.
-// `name` names the item in the buttons' data attributes (`move-block-up`, `confirm-remove-path`…). With
-// `movable` false (blocks, which move by dragging) only remove shows; `labeled` makes that a red text button.
+// Remove (after a confirm) for the item in the drawer header: a block, a path or a talent.
+// `name` names the item in the buttons' data attributes (`confirm-remove-path`…). With
+// `labeled` makes the button a red text button.
 withDefaults(
     defineProps<{
         name: string;
-        movable?: boolean;
         labeled?: boolean;
-        first?: boolean;
-        last?: boolean;
-        upLabel?: string;
-        downLabel?: string;
         removeLabel: string;
         removeTitle: string;
         removeBody: string;
     }>(),
-    { movable: true, labeled: false, first: false, last: false, upLabel: '', downLabel: '' }
+    { labeled: false }
 );
-const emit = defineEmits<{ move: [delta: number]; remove: [] }>();
+const emit = defineEmits<{ remove: [] }>();
 const { t } = useI18n();
 const removing = ref(false);
 
