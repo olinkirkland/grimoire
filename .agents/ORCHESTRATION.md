@@ -25,7 +25,7 @@ Read only files needed for planning and review. Never write implementation code 
     - **Scope:** Exact `#ID` tasks and strictly allowed files (plus new non-overlapping files under `components/ui/` or `utils/` when extracting shared patterns).
     - **Forbidden:** Unassigned existing files, `TASKS.md`, `IDEAS.md`, or merging branches.
     - **Hygiene:** Read only relevant docs/in-scope files; verify via CLI rather than UI previews.
-    - **Done:** Run full verification (`npm test && npm run build && npx prettier --check src`), commit with LF endings, leave worktree clean, push the branch (`git push -u origin feat/<id>-<slug>`), and open a PR into `main` (`gh pr create --base main`, body ending with the Claude Code attribution line). Opening it from the worker session binds the PR to that session for auto-archive on merge. Report the PR link, branch name, and a 2-line change summary. Push any review fixes to the same branch.
+    - **Done:** Run full verification (`cd client && npm run verify`), commit with LF endings, leave worktree clean, push the branch (`git push -u origin feat/<id>-<slug>`), and open a PR into `main` (`gh pr create --base main`, body ending with the Claude Code attribution line). Opening it from the worker session binds the PR to that session for auto-archive on merge. Report the PR link, branch name, and a 2-line change summary. Push any review fixes to the same branch.
 
 ## 3. Review & Merge
 
