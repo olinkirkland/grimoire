@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { bindPathSchema, gameTextSchema, idSchema, payloadValueSchema } from './primitives';
+import { gameTextSchema, idSchema, payloadValueSchema } from './primitives';
 
 const itemObjectSchema = z.strictObject({
     id: idSchema,
     label: gameTextSchema,
     text: gameTextSchema.optional(),
-    /** Picking this item writes these values to other binds (e.g. a background's wises). */
-    payload: z.record(bindPathSchema, payloadValueSchema).optional()
+    /** Any JSON value; a block that offers this item may write it to its `payloadTarget` (e.g. a background's wises). */
+    payload: payloadValueSchema.optional()
 });
 
 /** A list item: a plain word (its own id and label) or an object with an id. */

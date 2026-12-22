@@ -30,6 +30,47 @@ describe('designer canvas blocks', () => {
         expect(items[1].raw).toEqual({ type: 'text' });
     });
 
+    it('keeps a block whose payload target or payloads are bad, and every block after it', () => {
+        const blocks = [
+            { type: 'choice', source: 'lists.backgrounds', bind: 'background', payloadTarget: 'background.wises' },
+            { type: 'text', body: 'Wises' },
+            { type: 'text-list', count: 3, bind: 'background.wises' }
+        ];
+        // Old-style object payloads don't fit a text list, so only the Choice's payload write is dropped.
+        const lists = {
+            backgrounds: {
+                items: [{ id: 'farmer', label: 'Farmer', payload: { 'background.wises': ['a', 'b', 'c'] } }]
+            }
+        };
+        for (const target of ['background.wises', 'nowhere']) {
+            blocks[0].payloadTarget = target;
+            const document = { ...newWorldDocument('w'), lists, steps: [{ id: 'one', label: 'One', blocks }] };
+            const loaded = loadDocument(document, 'w');
+            expect(loaded.errors.map((error) => error.path)).toContain('steps[0].blocks[0].payloadTarget');
+            const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
+            expect(items.map((item) => item.block !== null)).toEqual([true, true, true]);
+            expect(items[0].block).not.toHaveProperty('payloadTarget');
+        }
+    });
+
+    it('keeps a block that loses a broken suggestion or one of several sources', () => {
+        const { document, loaded } = world([
+            {
+                id: 'one',
+                label: 'One',
+                blocks: [
+                    { type: 'choice', source: ['paths', 'lists.gone'], bind: 'pick' },
+                    { type: 'text-field', label: 'Name', bind: 'name', suggestion: { enabled: true, lists: ['gone'] } },
+                    { type: 'text', body: 'Last' }
+                ]
+            }
+        ]);
+        expect(loaded.errors.length).toBeGreaterThan(0);
+        const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
+        expect(items.map((item) => item.block !== null)).toEqual([true, true, true]);
+        expect(items[0].block).toMatchObject({ source: ['paths'] });
+    });
+
     it('finds no loaded step for a step the lenient world drops or a later step with a taken id', () => {
         const { document, loaded } = world([
             { id: 'a', label: 'A', blocks: [] },

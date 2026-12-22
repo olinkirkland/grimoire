@@ -4,9 +4,9 @@ import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
 import { isThemeId } from '@/utils/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
-import { withoutBrokenSources, withoutSuggestions } from './lenient-trim';
+import { withoutBrokenSources, withoutPayloadTargets, withoutSuggestions } from './lenient-trim';
 import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
-import type { List, ListItem } from './list';
+import type { List } from './list';
 import { listSchema } from './list';
 import { pathSchema, talentSchema, trackerSchema, type Path, type Step, type Talent, type Tracker } from './world';
 import type { World } from './world';
@@ -113,12 +113,13 @@ function pruneBrokenRefs(world: World): World {
         const found = crossRefIssues(current);
         if (!found.length) return current;
         // A suggestion that names a missing list loses only the suggestion, never its block; a block with several
-        // sources loses only the missing ones.
+        // sources loses only the missing ones; a broken payload target loses only the payload write.
+        const targets = withoutPayloadTargets(current, found);
         const trimmed = withoutBrokenSources(
-            current,
-            found.filter(({ path }) => !path.includes('suggestion'))
+            targets.world,
+            targets.rest.filter(({ path }) => !path.includes('suggestion'))
         );
-        const bare = withoutSuggestions(trimmed.world, found);
+        const bare = withoutSuggestions(trimmed.world, targets.rest);
         const issues = trimmed.rest;
         const next = issues.length ? without(bare, issues) : bare;
         if (next === current) return current;
@@ -164,8 +165,8 @@ function keepBlocks(blocks: readonly Block[], gone: Set<number> | undefined, inn
 }
 
 /**
- * The world without what each issue points at: a block or tracker when the issue is inside one, a
- * list item's payload value, one entry of a path's `talents`, else the whole step, talent, path or list.
+ * The world without what each issue points at: a block or tracker when the issue is inside one, one entry
+ * of a path's `talents`, else the whole step, talent, path or list.
  */
 function without(world: World, issues: CrossRefIssue[]): World {
     const steps = new Set<number>();
@@ -178,10 +179,9 @@ function without(world: World, issues: CrossRefIssue[]): World {
     const talentInner: InnerSets = new Map();
     const talentTrackers: IndexSets = new Map();
     const pathTalents: IndexSets = new Map();
-    const payloads: { list: string; entry: number; bind: string }[] = [];
 
     for (const { path } of issues) {
-        const [root, at, key, index, inner, bind] = path;
+        const [root, at, key, index] = path;
         const inside = key === 'blocks' ? innerSite(path) : null;
         if (root === 'steps' && typeof at === 'number') {
             if (inside) markInner(stepInner, at, inside.frame, inside.index);
@@ -195,11 +195,7 @@ function without(world: World, issues: CrossRefIssue[]): World {
         } else if (root === 'paths' && typeof at === 'number') {
             if (key === 'talents' && typeof index === 'number') mark(pathTalents, at, index);
             else paths.add(at);
-        } else if (root === 'lists' && typeof at === 'string') {
-            if (key === 'items' && typeof index === 'number' && inner === 'payload' && typeof bind === 'string')
-                payloads.push({ list: at, entry: index, bind });
-            else lists.add(at);
-        }
+        } else if (root === 'lists' && typeof at === 'string') lists.add(at);
     }
     const found =
         steps.size +
@@ -212,20 +208,11 @@ function without(world: World, issues: CrossRefIssue[]): World {
         talentInner.size +
         talentTrackers.size +
         pathTalents.size;
-    if (!found && !payloads.length) return world;
+    if (!found) return world;
 
-    const listMap: Record<string, List> = {};
-    for (const [id, list] of Object.entries(world.lists)) {
-        if (lists.has(id)) continue;
-        const entries = list.items.map((entry, e): ListItem => {
-            const drop = payloads.filter((item) => item.list === id && item.entry === e).map((item) => item.bind);
-            if (!drop.length || typeof entry === 'string' || !entry.payload) return entry;
-            const payload = Object.fromEntries(Object.entries(entry.payload).filter(([key]) => !drop.includes(key)));
-            const { payload: _old, ...rest } = entry;
-            return Object.keys(payload).length ? { ...rest, payload } : rest;
-        });
-        listMap[id] = { ...list, items: entries };
-    }
+    const listMap: Record<string, List> = Object.fromEntries(
+        Object.entries(world.lists).filter(([id]) => !lists.has(id))
+    );
 
     return {
         ...world,

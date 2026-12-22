@@ -83,24 +83,24 @@ function toggle(option: BlockOption) {
     if (props.block.pick === 1) {
         const previous = optionById(current[0]);
         const next = current[0] === option.id ? undefined : option;
-        applyPayload(fields.value, write, previous?.payload, next?.payload);
+        applyPayload(fields.value, write, props.block.payloadTarget, previous?.payload, next?.payload);
         write(props.block.bind, next?.id);
         return;
     }
     if (current.includes(option.id)) {
-        applyPayload(fields.value, write, option.payload, undefined);
+        applyPayload(fields.value, write, props.block.payloadTarget, option.payload, undefined);
         write(
             props.block.bind,
             current.filter((id) => id !== option.id)
         );
     } else if (current.length < props.block.pick) {
-        applyPayload(fields.value, write, undefined, option.payload);
+        applyPayload(fields.value, write, props.block.payloadTarget, undefined, option.payload);
         write(props.block.bind, [...current, option.id]);
     }
 }
 
 function onCustom(text: string) {
-    applyPayload(fields.value, write, optionById(selected.value[0])?.payload, undefined);
+    applyPayload(fields.value, write, props.block.payloadTarget, optionById(selected.value[0])?.payload, undefined);
     write(props.block.bind, text);
 }
 </script>

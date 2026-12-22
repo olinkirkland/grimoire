@@ -244,137 +244,103 @@
                     "id": "charlatan",
                     "label": "Charlatan, Spy, or Swindler",
                     "text": "Wise in _social graces_, _spotting marks_, and _timely misdirects_.",
-                    "payload": {
-                        "background.wises": ["social graces", "spotting marks", "timely misdirects"]
-                    }
+                    "payload": ["social graces", "spotting marks", "timely misdirects"]
                 },
                 {
                     "id": "clergy",
                     "label": "Clergy, Cultist, or Priest",
                     "text": "Wise in _allegories_, _signs of sin_, and _faiths of the world_.",
-                    "payload": {
-                        "background.wises": ["allegories", "signs of sin", "faiths of the world"]
-                    }
+                    "payload": ["allegories", "signs of sin", "faiths of the world"]
                 },
                 {
                     "id": "commoner",
                     "label": "Commoner, Farmer, or Villager",
                     "text": "Wise in _local customs_, _practical wisdom_, and _superstitions_.",
-                    "payload": {
-                        "background.wises": ["local customs", "practical wisdom", "superstitions"]
-                    }
+                    "payload": ["local customs", "practical wisdom", "superstitions"]
                 },
                 {
                     "id": "crafter",
                     "label": "Crafter, Artisan, or Smith",
                     "text": "Wise in _crafting quality_, _trade contacts_, and _wear and tear_.",
-                    "payload": {
-                        "background.wises": ["crafting quality", "trade contacts", "wear and tear"]
-                    }
+                    "payload": ["crafting quality", "trade contacts", "wear and tear"]
                 },
                 {
                     "id": "drifter",
                     "label": "Drifter, Explorer, or Vagabond",
                     "text": "Wise in _chance meetings_, _faraway tales_, and _lay of the land_.",
-                    "payload": {
-                        "background.wises": ["chance meetings", "faraway tales", "lay of the land"]
-                    }
+                    "payload": ["chance meetings", "faraway tales", "lay of the land"]
                 },
                 {
                     "id": "entertainer",
                     "label": "Entertainer, Storyteller, or Minstrel",
                     "text": "Wise in _legends and tales_, _crowd behaviors_, and _stage presence_.",
-                    "payload": {
-                        "background.wises": ["legends and tales", "crowd behaviors", "stage presence"]
-                    }
+                    "payload": ["legends and tales", "crowd behaviors", "stage presence"]
                 },
                 {
                     "id": "eccentric",
                     "label": "Eccentric, Hermit, or Recluse",
                     "text": "Wise in _hard truths_, _random facts_, and _strange snacks_.",
-                    "payload": {
-                        "background.wises": ["hard truths", "random facts", "strange snacks"]
-                    }
+                    "payload": ["hard truths", "random facts", "strange snacks"]
                 },
                 {
                     "id": "healer",
                     "label": "Healer, Chirurgeon, or Herbalist",
                     "text": "Wise in _comfort foods_, _signs of ailment_, and _herbal properties_.",
-                    "payload": {
-                        "background.wises": ["comfort foods", "signs of ailment", "herbal properties"]
-                    }
+                    "payload": ["comfort foods", "signs of ailment", "herbal properties"]
                 },
                 {
                     "id": "hunter",
                     "label": "Hunter, Pathfinder, or Trapper",
                     "text": "Wise in _survival_, _tracks_, and _wildlife behavior_.",
-                    "payload": {
-                        "background.wises": ["survival", "tracks", "wildlife behavior"]
-                    }
+                    "payload": ["survival", "tracks", "wildlife behavior"]
                 },
                 {
                     "id": "mariner",
                     "label": "Mariner, Pirate, or Sailor",
                     "text": "Wise in _nautical lore_, _seafaring_, and _weather patterns_.",
-                    "payload": {
-                        "background.wises": ["nautical lore", "seafaring", "weather patterns"]
-                    }
+                    "payload": ["nautical lore", "seafaring", "weather patterns"]
                 },
                 {
                     "id": "mystic",
                     "label": "Mystic, Occultist, or Seer",
                     "text": "Wise in _ancient prophecies_, _leylines_, and _symbology_.",
-                    "payload": {
-                        "background.wises": ["ancient prophecies", "leylines", "symbology"]
-                    }
+                    "payload": ["ancient prophecies", "leylines", "symbology"]
                 },
                 {
                     "id": "noble",
                     "label": "Noble, Aristocrat, or Diplomat",
                     "text": "Wise in _diplomacy_, _influential contacts_, and _luxuries_.",
-                    "payload": {
-                        "background.wises": ["diplomacy", "influential contacts", "luxuries"]
-                    }
+                    "payload": ["diplomacy", "influential contacts", "luxuries"]
                 },
                 {
                     "id": "ragamuffin",
                     "label": "Ragamuffin, Cutpurse, or Urchin",
                     "text": "Wise in _hidden paths_, _rumors_, and _street smarts_.",
-                    "payload": {
-                        "background.wises": ["hidden paths", "rumors", "street smarts"]
-                    }
+                    "payload": ["hidden paths", "rumors", "street smarts"]
                 },
                 {
                     "id": "sage",
                     "label": "Sage, Lorekeeper, or Scholar",
                     "text": "Wise in _ancient histories_, _peoples of the world_, and _philosophy_.",
-                    "payload": {
-                        "background.wises": ["ancient histories", "peoples of the world", "philosophy"]
-                    }
+                    "payload": ["ancient histories", "peoples of the world", "philosophy"]
                 },
                 {
                     "id": "scoundrel",
                     "label": "Scoundrel, Brigand, or Thief",
                     "text": "Wise in _escape routes_, _signs of weakness_, and _shady connections_.",
-                    "payload": {
-                        "background.wises": ["escape routes", "signs of weakness", "shady connections"]
-                    }
+                    "payload": ["escape routes", "signs of weakness", "shady connections"]
                 },
                 {
                     "id": "trader",
                     "label": "Trader, Merchant, or Peddler",
                     "text": "Wise in _cultural tastes_, _people's desires_, and _rare goods_.",
-                    "payload": {
-                        "background.wises": ["cultural tastes", "people's desires", "rare goods"]
-                    }
+                    "payload": ["cultural tastes", "people's desires", "rare goods"]
                 },
                 {
                     "id": "warrior",
                     "label": "Warrior, Sellsword, or Soldier",
                     "text": "Wise in _battle plans_, _military contacts_, and _war stories_.",
-                    "payload": {
-                        "background.wises": ["battle plans", "military contacts", "war stories"]
-                    }
+                    "payload": ["battle plans", "military contacts", "war stories"]
                 }
             ]
         },
@@ -1334,7 +1300,8 @@
                     "source": "lists.backgrounds",
                     "pick": 1,
                     "allowCustom": true,
-                    "bind": "background"
+                    "bind": "background",
+                    "payloadTarget": "background.wises"
                 },
                 {
                     "type": "text",

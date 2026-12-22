@@ -30,23 +30,34 @@
             :value="fields.bind"
             @update="set('bind', $event)"
         />
+        <RefInput
+            :label="t('Designer.Field.payload-target')"
+            name="payloadTarget"
+            optional
+            :options="binds"
+            :hint="t('Designer.Field.payload-target-hint')"
+            :value="fields.payloadTarget"
+            @update="set('payloadTarget', $event)"
+        />
     </div>
 </template>
 
 <script setup lang="ts">
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
+import RefInput from '@/components/ui/RefInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
-// The designer form of a `choice` block: pick `pick` options from one source or several offered together.
+// The designer form of a `choice` block: pick `pick` options from one source or several offered together. A picked
+// list item's payload goes to `payloadTarget`, another block's bind.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
-const { sources } = useDraftRefs(props);
+const { binds, sources } = useDraftRefs(props);
 
 /** One source is stored as a string, several as a list; none removes the key (which then shows as a problem). */
 function onSources(list: string[]) {

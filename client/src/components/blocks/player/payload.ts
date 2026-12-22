@@ -8,17 +8,18 @@ function same(a: unknown, b: unknown): boolean {
 }
 
 /**
- * Swaps one option's payload for another's: fields the old payload filled (and the player hasn't
- * changed since) are cleared, then the new payload is written.
+ * Swaps one option's payload for another's at `target`: a value the old payload filled (and the player hasn't
+ * changed since) is cleared, then the new payload is written. Without a target, payloads are ignored.
  */
 export function applyPayload(
     fields: Readonly<Record<string, unknown>>,
     write: Write,
-    previous: Record<string, PayloadValue> | undefined,
-    next: Record<string, PayloadValue> | undefined
+    target: string | undefined,
+    previous: PayloadValue | undefined,
+    next: PayloadValue | undefined
 ) {
-    for (const [bind, value] of Object.entries(previous ?? {})) {
-        if (same(fields[bind], value)) write(bind, undefined);
-    }
-    for (const [bind, value] of Object.entries(next ?? {})) write(bind, Array.isArray(value) ? [...value] : value);
+    if (!target) return;
+    if (previous !== undefined && same(fields[target], previous)) write(target, undefined);
+    // The world check makes sure every payload fits the target block, and the lenient loader drops a target that doesn't.
+    if (next !== undefined) write(target, structuredClone(next) as FieldValue);
 }

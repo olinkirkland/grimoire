@@ -83,8 +83,16 @@ describe('ChoiceView', () => {
         expect(cards().length).toBe(useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists.backgrounds?.items.length);
         cards()[0].click();
         await nextTick();
-        const wises = useCharacterStore().character.fields['background.wises'];
-        expect(Array.isArray(wises) && wises.length).toBe(3);
+        const wises = () => useCharacterStore().character.fields['background.wises'];
+        const payloadOf = (index: number) => {
+            const item = useWorldStore().worldById(DEFAULT_WORLD_ID)?.lists.backgrounds?.items[index];
+            return typeof item === 'string' ? undefined : item?.payload;
+        };
+        expect(wises()).toEqual(payloadOf(0));
+        // Another background replaces the wises the first one filled in.
+        cards()[1].click();
+        await nextTick();
+        expect(wises()).toEqual(payloadOf(1));
     });
 
     it('offers Magic schools from their list with their text', () => {

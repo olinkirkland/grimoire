@@ -262,13 +262,13 @@ describe('designer store: paths & talents', () => {
 
         // Text or a payload turns it into an object with a slug id; the id then stays when the label changes.
         store.setListItem(id, 0, 'text', 'Hammered out of a star.');
-        store.setListItem(id, 0, 'payload', { 'weapon.origin': ['star'] });
+        store.setListItem(id, 0, 'payload', ['star']);
         store.setListItem(id, 0, 'label', 'Star-forged');
         expect(items()[0]).toEqual({
             id: 'forged',
             label: 'Star-forged',
             text: 'Hammered out of a star.',
-            payload: { 'weapon.origin': ['star'] }
+            payload: ['star']
         });
         store.setListItem(id, 0, 'payload', undefined);
         expect(items()[0]).toEqual({ id: 'forged', label: 'Star-forged', text: 'Hammered out of a star.' });

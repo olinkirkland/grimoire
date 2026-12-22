@@ -36,8 +36,8 @@ export const listRefSchema = z
     .string()
     .regex(/^lists\.[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$/, { error: 'Use "lists.<id>"' });
 
-/** Values a list option may write into other fields when picked. */
-export const payloadValueSchema = z.union([z.string(), z.array(z.string()), z.number(), z.boolean()]);
+/** A list item's payload: any JSON value. The block that uses the list decides which field it goes into. */
+export const payloadValueSchema = z.json();
 
 /** Game text. Plain English; `**bold**` and `_italic_` are the only markup and are never rendered as HTML. */
 export const gameTextSchema = z.string().min(1);
