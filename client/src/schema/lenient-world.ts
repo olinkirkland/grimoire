@@ -121,17 +121,32 @@ function pruneBrokenRefs(world: World): World {
     return current;
 }
 
-/** The world with `suggestion` removed from each block an issue points into one of; itself when none do. */
+/**
+ * The world without the suggestions issues point into: an issue inside one entry of a "Different per entry"
+ * suggestion clears only that entry's lists and templates (keeping its prompt); any other clears the block's
+ * whole `suggestion`. Itself when no issue points into a suggestion.
+ */
 function withoutSuggestions(world: World, issues: CrossRefIssue[]): World {
-    const sites = issues.map(({ path }) => path.indexOf('suggestion')).map((at, i) => ({ at, path: issues[i].path }));
-    if (!sites.some(({ at }) => at >= 0)) return world;
+    const sites = issues.map(({ path }) => ({ at: path.indexOf('suggestion'), path })).filter(({ at }) => at >= 0);
+    if (!sites.length) return world;
     const copy = structuredClone(world) as unknown as Record<string, unknown>;
     for (const { at, path } of sites) {
-        if (at < 0) continue;
         let node: unknown = copy;
         for (const segment of path.slice(0, at))
             node = (node as Record<string | number, unknown> | undefined)?.[segment];
-        if (record(node)) delete (node as Record<string, unknown>).suggestion;
+        const block = record(node);
+        if (!block) continue;
+        const entries = record(block.suggestion)?.entries;
+        const index = path[at + 2];
+        if (
+            path[at + 1] === 'entries' &&
+            Array.isArray(entries) &&
+            typeof index === 'number' &&
+            record(entries[index])
+        ) {
+            const { text } = entries[index] as { text?: string };
+            entries[index] = { ...(text !== undefined ? { text } : {}), lists: [] };
+        } else delete block.suggestion;
     }
     return copy as unknown as World;
 }

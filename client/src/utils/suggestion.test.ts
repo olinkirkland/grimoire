@@ -2,7 +2,6 @@ import { suggestionSchema } from '@/blocks/suggestion';
 import { describe, expect, it } from 'vitest';
 import {
     composeSuggestion,
-    fillSlots,
     fillTemplate,
     randomSuggestion,
     rollWords,
@@ -73,20 +72,6 @@ describe('rolling', () => {
         const source = { lists: ['empty', 'style', 'origin'] };
         expect(randomSuggestion(source, LISTS, sequence(0.9, 0))).toBe('etched with loss');
         expect(randomSuggestion({ lists: ['empty'] }, LISTS)).toBe('');
-    });
-});
-
-describe('fillSlots', () => {
-    it('fills the first empty entry', () => {
-        expect(fillSlots(['a', '', ''], 3, 'x')).toEqual(['a', 'x', '']);
-    });
-
-    it('adds an entry when all are filled and there is room', () => {
-        expect(fillSlots(['a', 'b'], 3, 'x')).toEqual(['a', 'b', 'x']);
-    });
-
-    it('replaces the last entry when full', () => {
-        expect(fillSlots(['a', 'b'], 2, 'x')).toEqual(['a', 'x']);
     });
 });
 

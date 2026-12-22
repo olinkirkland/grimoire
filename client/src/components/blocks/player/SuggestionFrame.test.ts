@@ -92,23 +92,67 @@ describe('SuggestionFrame', () => {
         expect(root.querySelector('[data-suggestion]')).toBeNull();
     });
 
-    it('randomize fills the first empty entry of an Input Text List, else the last one when full', async () => {
+    it('puts the frame above an Input Text List, with buttons beside each entry instead', () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
         mount(TextListView, block, pinia);
-        useCharacterStore().setField('personality.features', ['Warm smile']);
-        await nextTick();
-        await click(root.querySelector('[data-action="randomize"]'));
-        const filled = field('personality.features') as string[];
-        expect(filled).toHaveLength(2);
-        expect(filled[0]).toBe('Warm smile');
+        const frame = root.querySelector('[data-suggestion]');
+        expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
+        expect(frame?.querySelector('button')).toBeNull();
+        expect(frame?.compareDocumentPosition(root.querySelector('ul') as Node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        const entries = [...root.querySelectorAll('li')];
+        expect(entries).toHaveLength(3);
+        for (const [index, entry] of entries.entries()) {
+            const randomize = entry.querySelector('[data-action="randomize"]');
+            expect(randomize?.getAttribute('aria-label')).toBe(`Randomize entry #${index + 1}`);
+            expect(entry.querySelector('[data-action="suggestion-modal"]')?.getAttribute('aria-label')).toBe(
+                `More options for entry #${index + 1}`
+            );
+        }
+    });
+
+    it('shows each entry prompt as its placeholder in "Different per entry" mode', () => {
+        const pinia = setup();
+        const block = worldBlock<TextListBlock>('personality.features');
+        mount(TextListView, block, pinia);
+        const placeholders = [...root.querySelectorAll('li input')].map((input) => input.getAttribute('placeholder'));
+        expect(placeholders).toEqual(block.suggestion?.entries?.map((entry) => entry.text));
+    });
+
+    it("an entry's Randomize fills that entry from its own suggestion", async () => {
+        const pinia = setup();
+        mount(TextListView, worldBlock<TextListBlock>('personality.features'), pinia);
         useCharacterStore().setField('personality.features', ['a', 'b', 'c']);
         await nextTick();
-        await click(root.querySelector('[data-action="randomize"]'));
-        const full = field('personality.features') as string[];
-        expect(full.slice(0, 2)).toEqual(['a', 'b']);
-        expect(full).toHaveLength(3);
-        expect(full[2]).not.toBe('c');
+        await click(root.querySelectorAll('li')[1].querySelector('[data-action="randomize"]'));
+        const filled = field('personality.features') as string[];
+        expect(filled[0]).toBe('a');
+        expect(filled[2]).toBe('c');
+        expect(filled[1]).toMatch(/ eyes, /);
+    });
+
+    it('"Same for every entry" fills the clicked entry from the shared suggestion', async () => {
+        const pinia = setup();
+        const block = worldBlock<TextListBlock>('personality.features');
+        block.suggestion = { enabled: true, lists: ['traits'] };
+        mount(TextListView, block, pinia);
+        expect(root.querySelector('[data-suggestion]')).toBeNull();
+        await click(root.querySelectorAll('li')[2].querySelector('[data-action="randomize"]'));
+        const filled = field('personality.features') as string[];
+        expect(filled.slice(0, 2)).toEqual(['', '']);
+        expect(filled[2]).toBeTruthy();
+    });
+
+    it("the modal's Use fills the entry it was opened from", async () => {
+        const pinia = setup();
+        mount(TextListView, worldBlock<TextListBlock>('personality.features'), pinia);
+        await click(root.querySelectorAll('li')[0].querySelector('[data-action="suggestion-modal"]'));
+        await nextTick();
+        const modal = document.body.querySelector('[data-suggestion-modal]');
+        const preview = modal?.querySelector('[data-preview]')?.textContent ?? '';
+        expect(preview).toMatch(/ and /);
+        await click(modal?.querySelector('[data-action="use-suggestion"]'));
+        expect(field('personality.features')).toEqual([preview]);
     });
 
     it('the modal rolls one row per template list, locks rows and uses the preview', async () => {
