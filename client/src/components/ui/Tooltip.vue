@@ -6,7 +6,7 @@
             ref="panel"
             role="tooltip"
             class="tooltip fixed px-3 py-1.5"
-            :class="`tooltip--${side}`"
+            :class="[`tooltip--${side}`, { 'tooltip--multiline': multiline }]"
             :style="style"
             data-tooltip-panel
         >
@@ -28,6 +28,7 @@ const panel = ref<HTMLElement | null>(null);
 const side = ref<PopoverSide>('below');
 const position = ref({ left: 0, top: 0, notch: 0 });
 const placed = ref(false);
+const multiline = ref(false);
 
 const style = computed(() => ({
     left: `${position.value.left}px`,
@@ -38,8 +39,18 @@ const style = computed(() => ({
 
 async function place() {
     placed.value = false;
+    multiline.value = props.text.includes('\n');
     await nextTick();
     if (!props.anchor || !panel.value) return;
+    if (!multiline.value) {
+        // A long single line that wraps reads better left-aligned too
+        const css = getComputedStyle(panel.value);
+        const oneLine = parseFloat(css.lineHeight) + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom);
+        if (panel.value.getBoundingClientRect().height > oneLine * 1.5) {
+            multiline.value = true;
+            await nextTick();
+        }
+    }
     const anchor = props.anchor.getBoundingClientRect();
     const box = panel.value.getBoundingClientRect();
     side.value = choosePlacement(anchor, box.height, window.innerHeight);
@@ -60,9 +71,6 @@ watch(
 <style scoped lang="scss">
 .tooltip {
     white-space: pre-line;
-}
-
-.tooltip {
     z-index: 1000;
     max-width: min(32rem, calc(100vw - 1.6rem));
     background-color: var(--ink);
@@ -74,6 +82,10 @@ watch(
     line-height: 1.4;
     text-align: center;
     pointer-events: none;
+
+    &--multiline {
+        text-align: left;
+    }
 
     // The notch: a rotated square sharing the fill and border, as on the Popover.
     &::before {
