@@ -3,7 +3,7 @@ import { CHARACTERS_KEY, readHomeSort, storedBytes, WORLDS_KEY, writeHomeSort } 
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
-/** About how much each kind of saved data takes in localStorage, in bytes. */
+/** About how much each kind of saved data takes in storage, in bytes (estimated from its JSON text). */
 export interface StorageUsage {
     characters: number;
     worlds: number;

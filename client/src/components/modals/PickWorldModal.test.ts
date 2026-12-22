@@ -1,4 +1,5 @@
 import App from '@/App.vue';
+import { testStorage } from '@/utils/test-storage';
 import i18n from '@/i18n/locale';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
@@ -61,7 +62,7 @@ describe('the world picker', () => {
     }, 15000);
 
     it('shows every library world as a card; one with problems is disabled with the reason', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS, BROKEN]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS, BROKEN]));
         const { root, unmount } = await mountApp();
         await newCharacter(root);
         expect(find('[data-pick-world]')).not.toBeNull();
@@ -84,7 +85,7 @@ describe('the world picker', () => {
     });
 
     it('starts the character in the world picked', async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
         const { root, characters, unmount } = await mountApp();
         await newCharacter(root);
         find('[data-pick-row="woods"]')?.click();
@@ -104,7 +105,7 @@ describe('world themes', () => {
     });
 
     it("keeps Home in Grimwild Light and shows the character's world theme on the creation page", async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
         const { root, characters, unmount } = await mountApp();
         expect(document.documentElement.dataset.theme).toBe('grimwild-light');
         expect(root.querySelector('[data-theme]')).toBeNull();
@@ -122,8 +123,8 @@ describe('world themes', () => {
     }, 15000);
 
     it("shows the character's world theme on its sheet", async () => {
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'woods' }]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'woods' }]));
         const { root, unmount } = await mountApp('/sheet/sample-ilsa');
         await vi.waitFor(
             () => expect(root.querySelector('main.sheet-page')?.getAttribute('data-theme')).toBe('woodland'),

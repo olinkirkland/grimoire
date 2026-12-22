@@ -1,4 +1,5 @@
 import { blockTypes, type BlockTypeName } from '@/blocks/registry';
+import { testStorage } from '@/utils/test-storage';
 import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
 import { chooseOption, selectValue, selectValues } from '@/utils/select-input-test-helper';
@@ -70,7 +71,7 @@ async function chooseSelect(root: HTMLElement, selector: string, value: string) 
 describe('designer block forms', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
     afterEach(() => unmount());
 

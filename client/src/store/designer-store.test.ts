@@ -1,6 +1,8 @@
-import { WORLDS_KEY } from '@/utils/storage-util';
+import { memoryBackend } from '@/utils/idb';
+import { setStorageBackend, WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/utils/test-storage';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useDesignerStore } from './designer-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 
@@ -24,7 +26,7 @@ const labels = (store: ReturnType<typeof useDesignerStore>) =>
 describe('designer store', () => {
     beforeEach(() => {
         localStorage.clear();
-        localStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
         setActivePinia(createPinia());
     });
 
@@ -40,7 +42,7 @@ describe('designer store', () => {
         expect(store.loaded?.world.steps.map((step) => step.id)).toEqual(['a', 'b', 'c']);
     });
 
-    it('tracks unsaved changes against the last save, and stores only on Save', () => {
+    it('tracks unsaved changes against the last save, and stores only on Save', async () => {
         const store = useDesignerStore();
         const worlds = useWorldStore();
         store.open('broken');
@@ -50,24 +52,64 @@ describe('designer store', () => {
         store.setSetting('name', 'Broken');
         expect(store.dirty).toBe(false);
         store.setSetting('name', 'Renamed');
-        expect(store.save()).toBe(true);
+        expect(await store.save()).toBe(true);
         expect(store.dirty).toBe(false);
         expect(worlds.worldById('broken')?.name).toBe('Renamed');
         // A half-finished world saves as it is, problems and all.
-        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0]).toMatchObject({ paths: 'none' });
+        expect(JSON.parse(testStorage.getItem(WORLDS_KEY) ?? '[]')[0]).toMatchObject({ paths: 'none' });
         expect(store.open('broken')).toBe('ok');
         expect(store.loaded?.world.name).toBe('Renamed');
     });
 
-    it("sets the world's Default Theme in the draft, saved with the world", () => {
+    it('keeps the draft unsaved when the write fails', async () => {
+        const backend = memoryBackend();
+        backend.set = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+        setStorageBackend(backend, true);
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        const store = useDesignerStore();
+        store.open('broken');
+        store.setSetting('name', 'Renamed');
+        expect(await store.save()).toBe(false);
+        expect(store.dirty).toBe(true);
+        expect(useWorldStore().notice).toBe('library-save-failed');
+        vi.restoreAllMocks();
+    });
+
+    it('marks saved only what Save stored: an edit made while the write is pending stays unsaved', async () => {
+        const backend = memoryBackend();
+        let release = () => {};
+        const gate = new Promise<void>((resolve) => (release = resolve));
+        const set = backend.set;
+        backend.set = async (key, value) => {
+            await gate;
+            await set(key, value);
+        };
+        setStorageBackend(backend, true);
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([BROKEN]));
+        const store = useDesignerStore();
+        store.open('broken');
+        store.setSetting('name', 'Renamed');
+        const saving = store.save();
+        expect(store.dirty).toBe(true);
+        store.setSetting('name', 'Renamed again');
+        release();
+        expect(await saving).toBe(true);
+        expect(store.dirty).toBe(true);
+        expect(useWorldStore().worldById('broken')?.name).toBe('Renamed');
+        expect(await store.save()).toBe(true);
+        expect(store.dirty).toBe(false);
+    });
+
+    it("sets the world's Default Theme in the draft, saved with the world", async () => {
         const store = useDesignerStore();
         const worlds = useWorldStore();
         store.open('broken');
         store.setTheme('woodland');
         expect(store.draft?.theme).toBe('woodland');
         expect(store.dirty).toBe(true);
-        expect(store.save()).toBe(true);
-        expect(JSON.parse(localStorage.getItem(WORLDS_KEY) ?? '[]')[0].theme).toBe('woodland');
+        expect(await store.save()).toBe(true);
+        expect(JSON.parse(testStorage.getItem(WORLDS_KEY) ?? '[]')[0].theme).toBe('woodland');
         expect(worlds.worldById('broken')?.theme).toBe('woodland');
     });
 

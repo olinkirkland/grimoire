@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
@@ -9,7 +10,7 @@ import { createApp, h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
 
 async function mountEditor() {
-    localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+    testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
     const root = document.createElement('div');
     document.body.appendChild(root);
     const pinia = createPinia();

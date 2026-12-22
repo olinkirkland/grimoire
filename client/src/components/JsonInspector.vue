@@ -26,6 +26,9 @@
                 </ButtonBar>
             </div>
             <span class="json-inspector__hint grow max-md:hidden">{{ t('Inspector.hint') }}</span>
+            <Button v-if="debugStore.enabled" type="button" danger data-action="reset-db" @click="resetOpen = true">
+                {{ t('Inspector.Reset.button') }}
+            </Button>
             <Button type="button" @click="open = false">{{ t('Inspector.close') }}</Button>
         </header>
 
@@ -39,6 +42,19 @@
         </section>
 
         <p v-if="status" class="json-inspector__status" role="status">{{ status }}</p>
+
+        <Modal :open="resetOpen" :title="t('Inspector.Reset.title')" data-modal="reset-db" @close="resetOpen = false">
+            <p>{{ t('Inspector.Reset.confirm') }}</p>
+            <template #actions>
+                <Button data-action="cancel-reset-db" @click="resetOpen = false">
+                    <span>{{ t('Inspector.Reset.cancel') }}</span>
+                </Button>
+                <Button danger data-action="confirm-reset-db" @click="onReset">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>{{ t('Inspector.Reset.reset') }}</span>
+                </Button>
+            </template>
+        </Modal>
 
         <JsonTree
             :key="activeTab"
@@ -54,7 +70,9 @@
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import JsonTree from '@/components/ui/JsonTree.vue';
+import Modal from '@/components/ui/Modal.vue';
 import { useCharacterStore } from '@/store/character-store';
+import { useDebugStore } from '@/store/debug-store';
 import { useWorldStore } from '@/store/world-store';
 import { inspectorKeyAction } from '@/utils/inspector-keys';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -67,8 +85,11 @@ const { t } = useI18n();
 const route = useRoute();
 const worldStore = useWorldStore();
 const characterStore = useCharacterStore();
+const debugStore = useDebugStore();
 
 const open = ref(false);
+/** The Reset IndexedDB confirm (debug mode only). */
+const resetOpen = ref(false);
 const activeTab = ref<TabId>('world');
 const status = ref('');
 const dialogEl = ref<HTMLElement>();
@@ -125,7 +146,20 @@ async function copyPath(path: string) {
     }
 }
 
+/** Deletes the database and reloads the page; the page reloading is the success state. */
+async function onReset() {
+    resetOpen.value = false;
+    try {
+        await debugStore.resetDatabase();
+    } catch (error) {
+        console.error('Could not delete the database', error);
+        status.value = t('Inspector.Reset.failed');
+    }
+}
+
 function onKeydown(event: KeyboardEvent) {
+    // The confirm handles its own keys (Esc closes it, not the inspector).
+    if (resetOpen.value) return;
     const action = inspectorKeyAction(event, open.value);
     if (!action) return;
     event.preventDefault();

@@ -1,4 +1,5 @@
 import i18n from '@/i18n/locale';
+import { testStorage } from '@/utils/test-storage';
 import { PageName, router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
@@ -41,7 +42,7 @@ describe('TheSheetPage', () => {
     });
 
     it("shows a saved character's name, the sheet-later message, and Edit, Export and Share", async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, unmount } = await mountAt('/sheet/sample-ilsa');
         await vi.waitFor(() => expect(root.querySelector('[data-tbd]')).not.toBeNull(), { timeout: 5000 });
         expect(root.querySelector('[data-tbd] h1')?.textContent).toBe('Ilsa');
@@ -53,7 +54,7 @@ describe('TheSheetPage', () => {
     });
 
     it('Edit selects the character and opens the creation flow', async () => {
-        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root, store, unmount } = await mountAt('/sheet/sample-ilsa');
         await vi.waitFor(() => expect(button(root, 'edit')).not.toBeNull(), { timeout: 5000 });
         button(root, 'edit')?.click();
