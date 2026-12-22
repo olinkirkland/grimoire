@@ -8,7 +8,7 @@
         @click.stop="emit('select')"
     >
         <!-- Outside the block, in the left gutter, centered; the only place a block is grabbed. -->
-        <DragHandle class="canvas-block__handle" :label="t('Designer.Rail.drag')" />
+        <DragHandle class="canvas-block__handle" :item="handleItem" />
         <!-- A frame: its panel (or none), holding its own blocks (frames too), each selectable and dragged into, out
              of or within it, laid out as the frame says. -->
         <div
@@ -88,6 +88,12 @@ const typeLabel = computed(() => {
     if (!type) return t('Designer.unknown-type');
     return getBlockType(type) ? t(`Designer.Blocks.${type}.name`) : type;
 });
+// What the grip calls the block ("Reorder Frame 2", "Reorder Choice").
+const handleItem = computed(() =>
+    props.item.children
+        ? t('Designer.Frame.name', { n: frameNumber(props.pageBlocks, props.item.path) })
+        : typeLabel.value
+);
 const frameStyle = computed(() => blockRecord(props.item.raw).style);
 const layout = computed(() => (blockRecord(props.item.raw).layout === 'horizontal' ? 'horizontal' : 'vertical'));
 const panel = computed(() => framePanel(frameStyle.value, props.bare));

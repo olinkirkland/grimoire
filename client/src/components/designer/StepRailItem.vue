@@ -3,7 +3,6 @@
         :label="label || t('Designer.Rail.untitled')"
         :current="current"
         handle
-        :handle-label="t('Designer.Rail.drag')"
         select-action="select-step"
         @select="emit('select')"
     />

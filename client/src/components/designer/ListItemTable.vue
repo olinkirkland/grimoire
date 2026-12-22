@@ -20,7 +20,7 @@
                 @keydown.space.self.prevent="emit('select', index)"
             >
                 <!-- Over the row's left edge, in the gutter, as on canvas blocks; the only place a row is grabbed. -->
-                <DragHandle class="list-table__handle" :label="t('Designer.ListItem.drag')" />
+                <DragHandle class="list-table__handle" :item="item.label || item.id" />
                 <span class="list-table__cell list-table__id px-2.5 py-2" role="cell" data-cell="id">
                     <span class="list-table__clamp">{{ item.id }}</span>
                 </span>

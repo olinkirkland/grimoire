@@ -143,6 +143,13 @@ describe('ComboBox', () => {
 
     it('reorders chips with Alt and the arrow keys', async () => {
         const { value } = await mount(['a', 'b', 'c'], []);
+        const chip = root.querySelector('[data-chip="a"]');
+        expect(chip?.getAttribute('tabindex')).toBe('0');
+        expect(chip?.getAttribute('aria-label')).toBe('Reorder a');
+        await key('ArrowRight', { altKey: true }, chip as Element);
+        expect(value.value).toEqual(['b', 'a', 'c']);
+        await key('ArrowLeft', { altKey: true }, root.querySelector('[data-chip="a"]') as Element);
+        expect(value.value).toEqual(['a', 'b', 'c']);
         await key('ArrowRight', { altKey: true }, root.querySelector('[data-chip="a"] [data-chip-name]') as Element);
         expect(value.value).toEqual(['b', 'a', 'c']);
         await key('ArrowLeft', { altKey: true }, root.querySelector('[data-chip="b"] [data-chip-name]') as Element);

@@ -9,8 +9,9 @@
                         class="combo-box__chip inline-flex items-center gap-1 py-1 pl-3 pr-1.5"
                         data-chip-row
                         :data-chip="chip.value"
-                        @keydown.alt.left.prevent="moveByKey(index, -1)"
-                        @keydown.alt.right.prevent="moveByKey(index, 1)"
+                        tabindex="0"
+                        :aria-label="t('Sortable.reorder', { item: chip.label })"
+                        v-tooltip="t('Sortable.hint-horizontal')"
                     >
                         <button
                             v-if="chipAction"
@@ -85,10 +86,12 @@
 
 <script setup lang="ts">
 import { useSortableList } from '@/components/designer/use-sortable';
+import { vTooltip } from '@/directives/tooltip';
 import { stringsValue } from '@/utils/block-fields';
 import * as combo from '@/utils/combo-box';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { computed, nextTick, ref, useId } from 'vue';
+import { useI18n } from 'vue-i18n';
 import FieldShell from './FieldShell.vue';
 
 // A multi-value combobox: the chosen values are chips inside the field before the text cursor (× removes one,
@@ -108,6 +111,7 @@ const props = defineProps<{
     removeLabel: string;
     chipAction?: string;
 }>();
+const { t } = useI18n();
 const emit = defineEmits<{ update: [values: string[]]; select: [value: string] }>();
 
 const inputId = useId();
@@ -192,18 +196,6 @@ function onKeydown(event: KeyboardEvent) {
     }
 }
 
-/** Moves the chip at `index` one place left or right, keeping focus on the same control of that chip. */
-function moveByKey(index: number, step: number) {
-    const to = index + step;
-    if (to < 0 || to >= values.value.length) return;
-    const focused = document.activeElement?.hasAttribute('data-remove') ? '[data-remove]' : '[data-chip-name]';
-    const value = values.value[index];
-    update(combo.moveValue(values.value, index, to));
-    void nextTick(() =>
-        chipList.value?.querySelector<HTMLElement>(`[data-chip="${CSS.escape(value)}"] ${focused}`)?.focus()
-    );
-}
-
 useSortableList(chipList, {
     rowAttribute: 'data-chip-row',
     inline: true,
@@ -230,6 +222,11 @@ useSortableList(chipList, {
     border-radius: 999px;
     background-color: color-mix(in srgb, var(--primary) 12%, transparent);
     cursor: grab;
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: 2px;
+    }
 
     // While dragged, the chip itself sits at the spot it will land in (the list's default drop line is for vertical rows).
     &.sortable-drop {
