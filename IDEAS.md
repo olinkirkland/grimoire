@@ -5,3 +5,4 @@
 - I can't delete lists, but I can delete talents and paths. Why?
 - Designer > Data: On all types, add the Id field back in again, and let the user edit it.
     - Ids now serve an additional purpose: Delimiting ids with dots ('.') visually nests them. This feature is inspired by Redis key visualization.
+- Drop-down component: I want the down arrow icon to be a chevron, and it should rotate up/down depending on the state of the drawer (expanded/collapsed)
