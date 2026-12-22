@@ -1004,6 +1004,11 @@
                     "growable": true,
                     "max": 7,
                     "placeholders": ["e.g., Abjuration, Conjuration"],
+                    "suggestion": {
+                        "enabled": true,
+                        "text": "Roll a school for any entry.",
+                        "lists": ["magic-schools"]
+                    },
                     "bind": "talents.arcane-training.schools"
                 }
             ]
@@ -1402,8 +1407,25 @@
                     "bind": "personality.features",
                     "suggestion": {
                         "enabled": true,
-                        "text": "Roll a look from age, body, clothing, eyes, hair or voice.",
-                        "lists": ["look-age", "look-body", "look-clothing", "look-eyes", "look-hair", "look-voice"]
+                        "mode": "per-entry",
+                        "text": "Roll each feature, or write your own.",
+                        "lists": [],
+                        "entries": [
+                            {
+                                "text": "Age and build, e.g., sober and strapping",
+                                "lists": ["look-age", "look-body"],
+                                "templates": ["{look-age} and {look-body}"]
+                            },
+                            {
+                                "text": "Eyes and hair, e.g., haunted eyes, messy curls",
+                                "lists": ["look-eyes", "look-hair"],
+                                "templates": ["{look-eyes} eyes, {look-hair}"]
+                            },
+                            {
+                                "text": "Voice or clothing, e.g., deep laugh",
+                                "lists": ["look-voice", "look-clothing"]
+                            }
+                        ]
                     }
                 }
             ]

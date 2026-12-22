@@ -62,6 +62,14 @@ async function tick(root: HTMLElement, selector: string, checked: boolean) {
 }
 
 const BLOCK = { type: 'text-field', label: 'Name', bind: 'name' };
+const LIST = { type: 'text-list', count: 2, bind: 'look' };
+
+async function choose(root: HTMLElement, selector: string, value: string) {
+    const select = root.querySelector(selector) as HTMLSelectElement;
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+    await nextTick();
+}
 
 describe('suggestion fields', () => {
     beforeEach(() => {
@@ -110,5 +118,51 @@ describe('suggestion fields', () => {
         });
         await tick(filled.root, '[data-field="suggestion-enabled"]', false);
         expect(filled.last()).toMatchObject({ suggestion: { enabled: false, lists: ['folk'] } });
+    });
+
+    it('offers the entry mode on an Input Text List only', () => {
+        const field = mountForm(TextFieldForm, { ...BLOCK, suggestion: { enabled: true, lists: [] } });
+        expect(field.root.querySelector('[data-field="suggestion-mode"]')).toBeNull();
+        unmount();
+        const list = mountForm(TextListForm, { ...LIST, suggestion: { enabled: true, lists: [] } });
+        expect(list.root.querySelector('[data-field="suggestion-mode"]')).not.toBeNull();
+    });
+
+    it('switches a fixed list to one suggestion per entry and edits each entry', async () => {
+        const { root, last } = mountForm(TextListForm, { ...LIST, suggestion: { enabled: true, lists: ['folk'] } });
+        await choose(root, '[data-field="suggestion-mode"]', 'per-entry');
+        expect(last()).toMatchObject({
+            suggestion: { enabled: true, mode: 'per-entry', lists: ['folk'], entries: [{ lists: [] }, { lists: [] }] }
+        });
+        expect(root.querySelector('[data-field="suggestion-lists"]')).toBeNull();
+        await type(root, '[data-field="suggestion-entry-1-text"]', 'Your hair');
+        expect(last()).toMatchObject({ suggestion: { entries: [{ lists: [] }, { lists: [], text: 'Your hair' }] } });
+        await choose(root, '[data-field="suggestion-mode"]', 'same');
+        const back = last() as { suggestion: Record<string, unknown> };
+        expect('mode' in back.suggestion).toBe(false);
+        expect(back.suggestion.entries).toHaveLength(2);
+    });
+
+    it('disables "Different per entry" while players can add entries', () => {
+        const { root } = mountForm(TextListForm, { ...LIST, growable: true, suggestion: { enabled: true, lists: [] } });
+        const select = root.querySelector<HTMLSelectElement>('[data-field="suggestion-mode"]');
+        expect(select?.disabled).toBe(true);
+        expect(root.textContent).toContain('Players can add entries');
+    });
+
+    it('keeps one per-entry suggestion per entry when the count changes', async () => {
+        const suggestion = {
+            enabled: true,
+            mode: 'per-entry',
+            lists: [],
+            entries: [{ lists: ['folk'] }, { lists: [] }]
+        };
+        const { root, last } = mountForm(TextListForm, { ...LIST, suggestion });
+        await type(root, '[data-field="count"]', '3');
+        expect(last()).toMatchObject({
+            count: 3,
+            suggestion: { entries: [{ lists: ['folk'] }, { lists: [] }, { lists: [] }] }
+        });
+        expect(root.querySelector('[data-field="suggestion-entry-2-lists"]')).not.toBeNull();
     });
 });

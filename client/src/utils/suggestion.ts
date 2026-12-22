@@ -94,16 +94,3 @@ export function randomSuggestion(
     const id = pick(usableLists(source, lists), random);
     return id === undefined ? '' : (randomWord(id, lists, random) ?? '');
 }
-
-/**
- * The entries of a text list after a suggestion fills it: the first empty slot takes it, else it is added as a new
- * entry while there is room (`limit`), else it replaces the last entry.
- */
-export function fillSlots(slots: readonly string[], limit: number, text: string): string[] {
-    const list = [...slots];
-    const empty = list.findIndex((entry) => entry.trim() === '');
-    if (empty !== -1) list[empty] = text;
-    else if (list.length < limit) list.push(text);
-    else if (list.length) list[list.length - 1] = text;
-    return list;
-}

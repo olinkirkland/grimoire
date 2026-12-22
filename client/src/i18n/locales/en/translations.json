@@ -128,7 +128,9 @@
         "Suggestion": {
             "badge": "Suggestion",
             "randomize": "Randomize",
+            "randomize-entry": "Randomize entry #{n}",
             "more": "More options",
+            "more-entry": "More options for entry #{n}",
             "title": "Suggestion",
             "template": "Template",
             "reroll": "Re-roll {list}",
@@ -547,7 +549,14 @@
             "templates": "Templates",
             "templates-hint": "List ids in braces: “{'{'}heritage-folk{'}'} of the {'{'}heritage-land{'}'}”. Without templates, one word from a random list.",
             "template": "Template {n}",
-            "add-template": "Add template"
+            "add-template": "Add template",
+            "mode": "Entries",
+            "mode-same": "Same for every entry",
+            "mode-per-entry": "Different per entry",
+            "mode-growable": "Players can add entries to this list, so every entry shares one suggestion.",
+            "entry": "Entry #{n}",
+            "entry-text": "Prompt",
+            "entry-text-hint": "Shown as this entry's placeholder."
         }
     },
     "Themes": {

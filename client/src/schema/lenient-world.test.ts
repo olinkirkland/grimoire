@@ -43,6 +43,21 @@ describe('loading a world leniently', () => {
         expect('suggestion' in block).toBe(false);
     });
 
+    it("clears only one entry's suggestion when it names a missing list", () => {
+        const find = (world: any) =>
+            world.steps.flatMap((step: any) => step.blocks).find((block: any) => block.bind === 'personality.features');
+        const doc = broken((world) => {
+            delete world.lists['look-eyes'];
+        });
+        expect(parseWorld(doc).ok).toBe(false);
+        const world = loadWorldLeniently(doc, fallback);
+        expect(parseWorld(world).ok).toBe(true);
+        const entries = find(world).suggestion.entries;
+        expect(entries[1]).toEqual({ text: find(testWorld).suggestion.entries[1].text, lists: [] });
+        expect(entries[0].lists).toEqual(['look-age', 'look-body']);
+        expect(entries[2].lists).toEqual(['look-voice', 'look-clothing']);
+    });
+
     it('skips a block whose reference points at nothing, and what depended on it', () => {
         const doc = broken((world) => (world.steps[3].blocks[1].source = 'lists.missing'));
         const world = loadWorldLeniently(doc, fallback);

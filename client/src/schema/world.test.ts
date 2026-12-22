@@ -81,6 +81,20 @@ describe('parseWorld', () => {
         expectError(w, `steps[${s}].blocks[${b}].suggestion.lists[1]`, /Suggestion list "nope" is not in World Data/);
     });
 
+    it("rejects a per-entry suggestion's list missing from World Data, at that entry", () => {
+        const w = world();
+        const s = stepIndex(w, 'personality');
+        const b = w.steps[s].blocks.findIndex((block) => block.type === 'text-list');
+        const block = w.steps[s].blocks[b];
+        if (block.type !== 'text-list' || !block.suggestion?.entries) throw new Error('fixture changed');
+        block.suggestion.entries[2].lists = ['look-voice', 'nope'];
+        expectError(
+            w,
+            `steps[${s}].blocks[${b}].suggestion.entries[2].lists[1]`,
+            /Suggestion list "nope" is not in World Data/
+        );
+    });
+
     it('rejects a source that is neither a list nor a bind', () => {
         const w = world();
         const t = talentIndex(w, 'mastered-theorem');

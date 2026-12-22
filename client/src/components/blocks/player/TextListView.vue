@@ -1,14 +1,22 @@
 <template>
     <Card class="text-list">
+        <SuggestionFrame v-if="block.suggestion?.enabled && block.suggestion.text" :text="block.suggestion.text" />
         <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
             <li v-for="(item, index) in slots" :key="index" class="flex gap-2">
                 <InputGroup
                     :model-value="item"
-                    :placeholder="block.placeholders?.[index]"
+                    :placeholder="entryPlaceholder(block, index)"
                     @update:model-value="(text: string) => onInput(index, text)"
                 >
                     <span>#{{ index + 1 }}</span>
                 </InputGroup>
+                <SuggestionButtons
+                    v-if="suggestions[index]"
+                    compact
+                    :entry="index + 1"
+                    :suggestion="suggestions[index]"
+                    @fill="(text: string) => onInput(index, text)"
+                />
                 <Button
                     v-if="index >= block.count"
                     square
@@ -26,22 +34,23 @@
                 <span>{{ t('Create.TextList.add') }}</span>
             </Button>
         </div>
-        <SuggestionFrame v-if="block.suggestion?.enabled" :suggestion="block.suggestion" @fill="onSuggestion" />
     </Card>
 </template>
 
 <script setup lang="ts">
-import { textListLimit, type TextListBlock } from '@/blocks/text-list';
+import { entryPlaceholder, entrySuggestion, textListLimit, type TextListBlock } from '@/blocks/text-list';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
-import { fillSlots } from '@/utils/suggestion';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import SuggestionButtons from './SuggestionButtons.vue';
 import SuggestionFrame from './SuggestionFrame.vue';
 import { useCharacterFields, useStringListField } from './use-field';
 
-// One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile.
+// One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile. With a
+// suggestion, its frame (ribbon + prompt) sits above the list and each entry has its own Randomize and dialog
+// buttons, which fill that entry: from the shared suggestion, or from the entry's own ("Different per entry").
 const props = defineProps<{ block: TextListBlock }>();
 const { t } = useI18n();
 const { write } = useCharacterFields();
@@ -53,6 +62,13 @@ const extra = ref(0);
 const limit = computed(() => textListLimit(props.block));
 const slotCount = computed(() => Math.min(limit.value, Math.max(props.block.count, values.value.length + extra.value)));
 const slots = computed(() => Array.from({ length: slotCount.value }, (_, index) => values.value[index] ?? ''));
+/** Each slot's suggestion, when it has lists to draw from. */
+const suggestions = computed(() =>
+    slots.value.map((_, index) => {
+        const source = entrySuggestion(props.block, index);
+        return source?.lists.length ? source : undefined;
+    })
+);
 const canGrow = computed(() => Boolean(props.block.growable) && slotCount.value < limit.value);
 
 /** Stores the slots without trailing empty ones and keeps `visible` slots on screen. */
@@ -67,12 +83,6 @@ function onInput(index: number, text: string) {
     const list = [...slots.value];
     list[index] = text;
     store(list, slotCount.value);
-}
-
-/** A suggestion fills the first empty slot, else a new one (or the last one once the list is full). */
-function onSuggestion(text: string) {
-    const list = fillSlots(slots.value, limit.value, text);
-    store(list, list.length);
 }
 
 function onAdd() {

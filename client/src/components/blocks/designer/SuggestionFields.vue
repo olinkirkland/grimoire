@@ -8,76 +8,106 @@
                 @update="setEnabled($event === true)"
             />
             <template v-if="suggestion.enabled === true">
-                <TextInput
-                    :label="t('Designer.Suggestion.text')"
-                    name="suggestion-text"
-                    optional
-                    :value="suggestion.text"
-                    @update="set('text', $event)"
+                <SelectInput
+                    v-if="entries"
+                    :label="t('Designer.Suggestion.mode')"
+                    name="suggestion-mode"
+                    :value="mode"
+                    :options="modeOptions"
+                    :disabled="!entries.fixed && mode === 'same'"
+                    :hint="entries.fixed ? undefined : t('Designer.Suggestion.mode-growable')"
+                    @update="setMode($event)"
                 />
-                <TagPicker
-                    :label="t('Designer.Suggestion.lists')"
-                    name="suggestion-lists"
-                    :value="suggestion.lists"
-                    :suggestions="listIds"
-                    :placeholder="t('Designer.Suggestion.lists-placeholder')"
-                    :remove-label="t('Designer.Suggestion.remove-list')"
-                    @update="set('lists', $event)"
+                <SuggestionSourceFields
+                    v-if="mode === 'same'"
+                    name="suggestion"
+                    :text-label="t('Designer.Suggestion.text')"
+                    :value="suggestion"
+                    @update="emitSuggestion($event)"
                 />
-                <ListEditor
-                    :label="t('Designer.Suggestion.templates')"
-                    name="suggestion-templates"
-                    optional
-                    :hint="t('Designer.Suggestion.templates-hint')"
-                    :add-label="t('Designer.Suggestion.add-template')"
-                    :items="templates"
-                    :create="() => ''"
-                    @update="set('templates', $event.length ? $event : undefined)"
-                >
-                    <template #default="{ item, index, set: setTemplate }">
-                        <TextInput
-                            :label="t('Designer.Suggestion.template', { n: index + 1 })"
-                            :name="`suggestion-template-${index}`"
-                            :value="item"
-                            @update="setTemplate($event ?? '')"
+                <template v-else-if="entries">
+                    <TextInput
+                        :label="t('Designer.Suggestion.text')"
+                        name="suggestion-text"
+                        optional
+                        :value="suggestion.text"
+                        @update="emitSuggestion(setField(suggestion, 'text', $event))"
+                    />
+                    <FieldShell
+                        v-for="index in entries.count"
+                        :key="index"
+                        :label="t('Designer.Suggestion.entry', { n: index })"
+                    >
+                        <SuggestionSourceFields
+                            :name="`suggestion-entry-${index - 1}`"
+                            :text-label="t('Designer.Suggestion.entry-text')"
+                            :text-hint="t('Designer.Suggestion.entry-text-hint')"
+                            :value="entryList[index - 1]"
+                            @update="setEntry(index - 1, $event)"
                         />
-                    </template>
-                </ListEditor>
+                    </FieldShell>
+                </template>
             </template>
         </div>
     </FieldShell>
 </template>
 
 <script setup lang="ts">
+import type { SuggestionMode } from '@/blocks/suggestion';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
-import ListEditor from '@/components/ui/ListEditor.vue';
-import TagPicker from '@/components/ui/TagPicker.vue';
+import SelectInput from '@/components/ui/SelectInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
-import { useDesignerStore } from '@/store/designer-store';
-import { blockRecord, draftRefs, setField, stringsValue } from '@/utils/block-fields';
+import { blockRecord, listValue, setField, stringsValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import SuggestionSourceFields from './SuggestionSourceFields.vue';
 
-// The `suggestion` of a text block's form: on or off, the players' prompt, the World Data lists the words come
-// from and optional templates (`{list-id}` slots). Emits the whole suggestion, or undefined once it is turned off
-// with nothing else set.
-const props = defineProps<{ value: unknown }>();
+// The `suggestion` of a text block's form: on or off, the players' prompt, the lists and templates. An Input Text
+// List passes `entries` (its count, and whether players can add entries) to offer the mode: "Same for every entry"
+// or, on a fixed-size list only, "Different per entry" with one prompt, lists and templates per entry. Emits the
+// whole suggestion, or undefined once it is turned off with nothing else set.
+const props = defineProps<{ value: unknown; entries?: { count: number; fixed: boolean } }>();
 const emit = defineEmits<{ update: [suggestion: unknown] }>();
 const { t } = useI18n();
-const designer = useDesignerStore();
 
 const suggestion = computed(() => blockRecord(props.value));
-const templates = computed(() => stringsValue(suggestion.value.templates));
-const listIds = computed(() => draftRefs(designer.draft).lists);
+const mode = computed((): SuggestionMode => (suggestion.value.mode === 'per-entry' ? 'per-entry' : 'same'));
+const modeOptions = computed(() => [
+    { value: 'same', label: t('Designer.Suggestion.mode-same') },
+    { value: 'per-entry', label: t('Designer.Suggestion.mode-per-entry') }
+]);
+const entryList = computed(() => listValue(suggestion.value.entries));
 
-function set(key: string, value: unknown) {
-    emit('update', setField({ enabled: true, lists: [], ...suggestion.value }, key, value));
+function emitSuggestion(next: Record<string, unknown>) {
+    emit('update', { enabled: true, lists: [], ...next });
+}
+
+/** "same" is the default, so it is stored as no `mode`. Per entry pads `entries` to one per entry. */
+function setMode(value: string | undefined) {
+    if (value !== 'per-entry') return emitSuggestion(setField(suggestion.value, 'mode', undefined));
+    emitSuggestion({ ...suggestion.value, mode: 'per-entry', entries: padded(entryList.value) });
+}
+
+/** `entries` with exactly one per entry: missing ones are added empty, extra ones dropped. */
+function padded(list: readonly unknown[]): unknown[] {
+    const count = props.entries?.count ?? list.length;
+    return Array.from({ length: count }, (_, index) => list[index] ?? { lists: [] });
+}
+
+function setEntry(index: number, entry: Record<string, unknown>) {
+    const list = padded(entryList.value);
+    list[index] = entry;
+    emitSuggestion({ ...suggestion.value, entries: list });
 }
 
 function setEnabled(enabled: boolean) {
     const current = suggestion.value;
-    const empty = !stringsValue(current.lists).length && !current.text && !templates.value.length;
+    const empty =
+        !stringsValue(current.lists).length &&
+        !current.text &&
+        !stringsValue(current.templates).length &&
+        current.entries === undefined;
     if (!enabled && empty) emit('update', undefined);
     else emit('update', { ...current, enabled, lists: stringsValue(current.lists) });
 }

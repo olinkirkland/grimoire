@@ -57,7 +57,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Suggestion } from '@/blocks/suggestion';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
@@ -68,6 +67,7 @@ import {
     rollWords,
     rowLists,
     type SuggestionLists,
+    type SuggestionSource,
     type SuggestionWords
 } from '@/utils/suggestion';
 import { computed, ref, watch } from 'vue';
@@ -78,7 +78,7 @@ import { useI18n } from 'vue-i18n';
 // list's words.
 const props = defineProps<{
     open: boolean;
-    suggestion: Suggestion;
+    suggestion: SuggestionSource;
     lists: SuggestionLists;
     listLabels: Readonly<Record<string, string>>;
 }>();
