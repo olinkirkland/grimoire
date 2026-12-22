@@ -2058,6 +2058,11 @@
                     "bind": "identity.name"
                 },
                 {
+                    "type": "image-picker",
+                    "allowUrl": true,
+                    "bind": "identity.portrait"
+                },
+                {
                     "type": "frame",
                     "style": "none",
                     "layout": "horizontal",

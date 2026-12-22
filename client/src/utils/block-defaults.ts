@@ -25,6 +25,8 @@ export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
             return { type, badge: 'Guide', body: 'Tell the player what to do here.' };
         case 'text-field':
             return { type, label: 'Name', bind: bind('name') };
+        case 'image-picker':
+            return { type, allowUrl: true, bind: bind('portrait') };
         case 'text-list':
             return { type, count: 3, bind: bind('list') };
         case 'choice':

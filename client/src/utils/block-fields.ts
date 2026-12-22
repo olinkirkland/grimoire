@@ -1,3 +1,4 @@
+import { unknownPortraits } from '@/blocks/image-picker';
 import { blockSchema, getBlockType } from '@/blocks/registry';
 import { formatJsonPath } from './json-path';
 
@@ -54,7 +55,14 @@ export function blockIssues(block: unknown): BlockIssue[] {
     const type = blockRecord(block).type;
     const schema = (typeof type === 'string' && getBlockType(type)?.config) || blockSchema;
     const result = schema.safeParse(block);
-    if (result.success) return [];
+    if (result.success) {
+        if (result.data.type !== 'image-picker') return [];
+        // Built-in portraits aren't part of the world, so an unknown one is the block's own problem.
+        return unknownPortraits(result.data.portraits).map(({ index, id }) => ({
+            path: formatJsonPath(['portraits', index]),
+            message: `"${id}" is not a built-in portrait`
+        }));
+    }
     return result.error.issues.map((issue) => ({ path: formatJsonPath(issue.path), message: issue.message }));
 }
 

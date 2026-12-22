@@ -2,6 +2,7 @@ import type { BlockTypeName } from '@/blocks/registry';
 import type { Component } from 'vue';
 import ChoiceForm from './ChoiceForm.vue';
 import FrameForm from './FrameForm.vue';
+import ImagePickerForm from './ImagePickerForm.vue';
 import PlusMinusForm from './PlusMinusForm.vue';
 import StatsForm from './StatsForm.vue';
 import TalentPickerForm from './TalentPickerForm.vue';
@@ -24,6 +25,7 @@ export interface DesignerFormProps {
 export const designerForms: Record<BlockTypeName, Component> = {
     text: TextForm,
     'text-field': TextFieldForm,
+    'image-picker': ImagePickerForm,
     'text-list': TextListForm,
     choice: ChoiceForm,
     'plus-minus': PlusMinusForm,
