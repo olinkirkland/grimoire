@@ -2,7 +2,7 @@
 
 # Project Overview
 
-Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (`localStorage` persistence, printable sheets, full-state share links). On `main`, it is being rebuilt so a World JSON document defines the character-creation flow and content (`design/modular-worlds.md`); the character sheet is set aside for later.
+Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (`localStorage` persistence, printable sheets, full-state share links). On `main`, it is being rebuilt so a World JSON document defines the character-creation flow and content (schemas in `client/src/schema/` and `client/src/blocks/`); the character sheet is set aside for later.
 
 - **Active App (`client/`):** Vue 3 (`<script setup>` + TS), Vite, Pinia, vue-router, vue-i18n, SCSS (`sass-embedded`), Tailwind v4 (layout only), Vitest. No backend or deploy scripts.
 - **Legacy (`legacy/`):** Frozen `legacy/client/` (deployed via `gh-pages`) and `legacy/server/` (Express + Postgres URL shortener). Do not touch unless asked; if touched, read `legacy/AGENTS.md` first.
@@ -29,7 +29,7 @@ Run from root or `client/`:
 - **Reuse UI Components:** Always use existing `client/src/components/ui/` components (or restore/port from git / `legacy/client/src/components/ui/`). Never hand-roll custom buttons, toggles, bars, or controls without user approval (workers ask Repo Hub -> Repo Hub asks user).
 - **No Autofill:** Every text input uses `ui/TextInput` or `v-bind="NO_AUTOFILL"` from `utils/no-autofill.ts`, so password managers and browsers don't autofill game content (enforced by `utils/no-autofill-scan.test.ts`).
 - **Data & Boundary Validation:** Components never call `localStorage` or `fetch` directly; route persistence through `store/` and `utils/storage-util.ts`. Validate all external inputs (shared URLs, imports, `localStorage`) at the boundary. Surface errors via `InfoModal`, not silent console logs.
-- **Game Data & i18n:** Read `design/modular-worlds.md` before modifying World JSON schemas or step flows. Game content lives in plain English inside World JSON files. `client/src/i18n/locales/en/translations.json` holds only app UI strings.
+- **Game Data & i18n:** Game content lives in plain English inside World JSON files. `client/src/i18n/locales/en/translations.json` holds only app UI strings.
 - **Tailwind v4 (layout only):** Configured in `client/src/assets/tailwind.css` (`reset.scss` is the only reset).
     - _Allowed:_ padding, margin, gap, flex, simple grids (`grid`, `grid-cols-N`), sizing, position/inset/z-index, overflow, and `max-md:` (`768px`) breakpoints.
     - _Forbidden:_ `font-*`, `text-*`, `leading-*`, `tracking-*`, `bg-*`, shadows, arbitrary `[...]` values, or custom grid templates (keep these in SCSS).
