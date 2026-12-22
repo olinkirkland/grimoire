@@ -36,15 +36,58 @@
                     <span v-if="meta(entry)" class="manage-worlds__meta">{{ meta(entry) }}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                    <Button data-action="duplicate-world" @click="worldStore.duplicate(entry.id)">
-                        {{ t('Worlds.Manage.duplicate') }}
+                    <Button
+                        square
+                        data-action="duplicate-world"
+                        :aria-label="t('Worlds.Manage.duplicate')"
+                        v-tooltip="t('Worlds.Manage.duplicate-tip')"
+                        @click="worldStore.duplicate(entry.id)"
+                    >
+                        <i class="fas fa-copy" aria-hidden="true"></i>
                     </Button>
-                    <Button v-if="!entry.readOnly" data-action="edit-world" @click="onEdit(entry.id)">{{
-                        t('Worlds.Manage.edit')
-                    }}</Button>
+                    <Button
+                        v-if="!entry.readOnly"
+                        square
+                        data-action="edit-world"
+                        :aria-label="t('Worlds.Manage.edit')"
+                        v-tooltip="t('Worlds.Manage.edit-tip')"
+                        @click="onEdit(entry.id)"
+                    >
+                        <i class="fas fa-pen" aria-hidden="true"></i>
+                    </Button>
+                    <Button
+                        v-if="!entry.readOnly"
+                        square
+                        danger
+                        data-action="delete-world"
+                        :aria-label="t('Worlds.Manage.delete')"
+                        v-tooltip="t('Worlds.Manage.delete-tip')"
+                        @click="pendingDelete = entry"
+                    >
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                    </Button>
                 </div>
             </li>
         </ul>
+    </Modal>
+    <Modal
+        :open="pendingDelete !== null"
+        :title="t('Worlds.Delete.title')"
+        data-delete-world
+        @close="pendingDelete = null"
+    >
+        <p>{{ t('Worlds.Delete.body', { world: pendingDelete?.name ?? '' }) }}</p>
+        <p v-if="pendingCount" data-delete-world-characters>
+            {{ t('Worlds.Delete.characters', { count: pendingCount }, pendingCount) }}
+        </p>
+        <template #actions>
+            <Button data-action="cancel-delete-world" @click="pendingDelete = null">{{
+                t('Worlds.Delete.cancel')
+            }}</Button>
+            <Button danger data-action="confirm-delete-world" @click="onDelete">{{
+                t('Worlds.Delete.confirm')
+            }}</Button>
+        </template>
     </Modal>
     <input
         ref="fileInput"
@@ -57,15 +100,17 @@
 </template>
 
 <script setup lang="ts">
-// The world library: every world and what can be done with each (a world is deleted in its designer). There is no
+// The world library: every world and what can be done with each (a world can be duplicated, edited or deleted here). There is no
 // current world: a character's world is picked when it is started.
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
+import { vTooltip } from '@/directives/tooltip';
 import { useImportWorld } from '@/controllers/import-world';
 import { PageName } from '@/router';
+import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore, type LibraryEntry } from '@/store/world-store';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
@@ -75,6 +120,18 @@ const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
 const router = useRouter();
 const worldStore = useWorldStore();
+const characterStore = useCharacterStore();
+
+const pendingDelete = ref<LibraryEntry | null>(null);
+/** How many saved characters were made in the world being deleted. */
+const pendingCount = computed(
+    () => characterStore.characters.filter((character) => character.worldId === pendingDelete.value?.id).length
+);
+
+function onDelete() {
+    if (pendingDelete.value) worldStore.remove(pendingDelete.value.id);
+    pendingDelete.value = null;
+}
 
 const fileInput = ref<HTMLInputElement | null>(null);
 const { error: importError, onInputChange: onImportFile, dismiss: dismissImportError } = useImportWorld();

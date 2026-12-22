@@ -20,6 +20,7 @@
                 :sort="settingsStore.homeSort"
                 :now="now"
                 @open="opener.open"
+                @delete="askDelete"
                 @sort="settingsStore.setHomeSort"
             />
         </div>
@@ -34,6 +35,23 @@
             data-import-input
             @change="onImportCharacter"
         />
+        <Modal
+            :open="pendingDelete !== null"
+            :title="t('HomeDeck.confirm-title')"
+            data-modal="delete-character"
+            @close="pendingDelete = null"
+        >
+            <p>{{ t('HomeDeck.confirm', { name: pendingDelete?.name ?? '' }) }}</p>
+            <template #actions>
+                <Button data-action="cancel-delete" @click="pendingDelete = null">
+                    <span>{{ t('Settings.cancel') }}</span>
+                </Button>
+                <Button danger data-action="confirm-delete" @click="onDelete">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>{{ t('Settings.confirm-delete') }}</span>
+                </Button>
+            </template>
+        </Modal>
         <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
         <ManageWorldsModal :open="manageOpen" @close="manageOpen = false" />
         <PickWorldModal :open="starter.picking.value" @close="starter.cancel" @pick="starter.pick" />
@@ -46,6 +64,8 @@
 import ManageWorldsModal from '@/components/modals/ManageWorldsModal.vue';
 import PickWorldModal from '@/components/modals/PickWorldModal.vue';
 import SettingsModal from '@/components/modals/SettingsModal.vue';
+import Button from '@/components/ui/Button.vue';
+import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { useStartCharacter } from '@/controllers/start-character';
@@ -55,7 +75,7 @@ import { useSettingsStore } from '@/store/settings-store';
 import { useWorldStore } from '@/store/world-store';
 import { readCharacterText } from '@/utils/character-io';
 import { sortCharacters } from '@/utils/character-sort';
-import { characterSummary } from '@/utils/character-summary';
+import { characterSummary, type CharacterSummary } from '@/utils/character-summary';
 import { readFileText } from '@/utils/file-util';
 import { relativeTime } from '@/utils/relative-time';
 import { computed, ref } from 'vue';
@@ -92,6 +112,17 @@ const lastEdited = computed(() => {
     const time = relativeTime(last.value?.editedAt, now, locale.value);
     return time ? t('Home.last-edited', { time }) : null;
 });
+
+const pendingDelete = ref<CharacterSummary | null>(null);
+
+function askDelete(id: string) {
+    pendingDelete.value = summaries.value.find((summary) => summary.id === id) ?? null;
+}
+
+function onDelete() {
+    if (pendingDelete.value) characterStore.remove(pendingDelete.value.id);
+    pendingDelete.value = null;
+}
 
 const characterInput = ref<HTMLInputElement | null>(null);
 const importError = ref<string | null>(null);

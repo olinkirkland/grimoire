@@ -49,7 +49,7 @@ describe('SettingsModal', () => {
         await nextTick();
         expect(find('[data-usage="characters"]')?.textContent).toContain('No characters');
         const row = find('[data-usage="worlds"]')?.textContent ?? '';
-        expect(row).toContain('1 world of your own');
+        expect(row).toContain('1 system of your own');
         expect(row).toContain('KB');
         expect(find('[data-usage="total"]')?.textContent).toContain('Total');
     });

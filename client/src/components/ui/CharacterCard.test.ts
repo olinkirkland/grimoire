@@ -12,7 +12,12 @@ const wizard: CharacterSummary = {
     portrait: null
 };
 
-async function mount(props: { summary: CharacterSummary; edited?: string; onOpen?: (id: string) => void }) {
+async function mount(props: {
+    summary: CharacterSummary;
+    edited?: string;
+    onOpen?: (id: string) => void;
+    onDelete?: (id: string) => void;
+}) {
     const root = document.createElement('div');
     const app = createApp({ render: () => h(CharacterCard, props) });
     app.use(i18n);
@@ -22,17 +27,15 @@ async function mount(props: { summary: CharacterSummary; edited?: string; onOpen
 }
 
 describe('CharacterCard', () => {
-    it('is one button showing the name, path badge, world and last edit', async () => {
+    it('is one open button showing the name, path badge, world and last edit', async () => {
         const opened: string[] = [];
         const { root, app } = await mount({
             summary: wizard,
             edited: 'Last edited 2 days ago',
             onOpen: (id: string) => opened.push(id)
         });
-        const buttons = root.querySelectorAll<HTMLButtonElement>('button');
-        // No delete or edit buttons: deleting is in the editor's Settings
-        expect(buttons).toHaveLength(1);
-        const card = buttons[0];
+        const card = root.querySelector<HTMLButtonElement>('button.character-card');
+        if (!card) throw new Error('no card');
         expect(card.classList.contains('character-card')).toBe(true);
         expect(card.getAttribute('aria-label')).toBe('Open Vera Windflower');
         expect(card.querySelector('[data-card-name]')?.textContent).toBe('Vera Windflower');
@@ -43,6 +46,22 @@ describe('CharacterCard', () => {
         expect(card.querySelector('[data-card-name] ~ [data-card-path]')).not.toBeNull();
         card.click();
         expect(opened).toEqual(['c1']);
+        app.unmount();
+    });
+
+    it('has a delete button that asks to delete without opening the card', async () => {
+        const opened: string[] = [];
+        const deleted: string[] = [];
+        const { root, app } = await mount({
+            summary: wizard,
+            onOpen: (id: string) => opened.push(id),
+            onDelete: (id: string) => deleted.push(id)
+        });
+        const button = root.querySelector<HTMLButtonElement>('[data-action="delete-character"]');
+        expect(button?.getAttribute('aria-label')).toBe('Delete Vera Windflower');
+        button?.click();
+        expect(deleted).toEqual(['c1']);
+        expect(opened).toEqual([]);
         app.unmount();
     });
 
