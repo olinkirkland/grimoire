@@ -28,9 +28,6 @@
                 <i :class="problems ? 'fas fa-exclamation-triangle' : 'fas fa-check-circle'"></i>
                 <span>{{ t('Designer.problems', { count: problems }, problems) }}</span>
             </Button>
-            <Button data-action="export-world" @click="emit('export')">
-                {{ t('Designer.export') }}
-            </Button>
             <Button
                 primary
                 :disabled="!designer.dirty"
@@ -57,9 +54,9 @@ import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: the world's name and Properties, the Edit/Test toggle, the problem count, Export, Save
+// The designer's top bar: the world's name and Properties, the Edit/Test toggle, the problem count, Save
 // and Exit. Each button is the page's to carry out (they may need a dialog).
-const emit = defineEmits<{ save: []; export: []; exit: []; problems: []; settings: [] }>();
+const emit = defineEmits<{ save: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 const modes: DesignerMode[] = ['edit', 'test'];

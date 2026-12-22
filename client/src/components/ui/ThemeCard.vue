@@ -1,18 +1,13 @@
 <template>
     <button
         type="button"
-        class="theme-card flex flex-col gap-4 p-6"
+        class="theme-card flex flex-col gap-3 p-4"
         :class="{ 'theme-card--selected': selected }"
         :data-theme="theme"
         :data-theme-card="theme"
         :aria-pressed="selected"
         @click="emit('select', theme)"
     >
-        <span class="theme-card__specimen flex items-baseline gap-3" aria-hidden="true">
-            <span class="theme-card__logo">Aa</span>
-            <span class="theme-card__title">Aa</span>
-            <span class="theme-card__body">Aa</span>
-        </span>
         <span class="theme-card__name">{{ name }}</span>
         <span class="theme-card__dots flex" aria-hidden="true">
             <i v-for="token in DOTS" :key="token" :style="{ backgroundColor: `var(--${token})` }"></i>
@@ -21,8 +16,7 @@
 </template>
 
 <script setup lang="ts">
-// A theme as a specimen (design/variations/themes.html, card 1): its logo, title and body fonts on its own
-// background, its name, then its colors as overlapping circles. The card carries `data-theme`, so every token
+// A theme as a tile: its name, then its colors as overlapping circles, on its own background. The card carries `data-theme`, so every token
 // inside it is the theme's own. The selected card has an olive ring.
 import type { ThemeId } from '@/utils/theme';
 
@@ -34,7 +28,7 @@ const DOTS = ['primary', 'primary-dark', 'secondary', 'secondary-dark', 'ink'];
 
 <style scoped lang="scss">
 .theme-card {
-    width: 20rem;
+    min-width: 0;
     text-align: left;
     cursor: pointer;
     background-color: var(--background);
@@ -52,27 +46,6 @@ const DOTS = ['primary', 'primary-dark', 'secondary', 'secondary-dark', 'ink'];
 .theme-card--selected,
 .theme-card--selected:focus-visible {
     outline-color: #717854;
-}
-
-.theme-card__specimen > span {
-    color: var(--ink);
-}
-
-.theme-card__logo {
-    font-family: var(--logo);
-    font-size: 3.6rem;
-    line-height: 1;
-}
-
-.theme-card__title {
-    font-family: var(--title);
-    font-weight: 700;
-    font-size: 2.6rem;
-}
-
-.theme-card__body {
-    font-family: var(--body);
-    font-size: 2rem;
 }
 
 .theme-card__name {
