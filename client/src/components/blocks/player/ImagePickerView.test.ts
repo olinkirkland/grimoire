@@ -28,7 +28,7 @@ async function click(selector: string) {
 
 const BLOCK: ImagePickerBlock = {
     type: 'image-picker',
-    portraits: ['high-fantasy.dwarf-cleric', 'woodland.badger-lord'],
+    images: ['high-fantasy.dwarf-cleric', 'woodland.badger-lord'],
     bind: 'identity.portrait'
 };
 

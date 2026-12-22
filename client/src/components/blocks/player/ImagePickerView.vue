@@ -38,8 +38,8 @@ import { useI18n } from 'vue-i18n';
 import { useCharacterFields, useStringField } from './use-field';
 
 // An image picker: the current image (Anonymous when there is none), uncaptioned, and a button opening the chooser,
-// where Use applies the highlighted image. With `allowUrl`, a field for an https:// image URL stays
-// on the step; only a valid URL is written.
+// where Use applies the highlighted image. With `allowUrl`, a field for an https:// image URL stays on the step; only
+// a valid URL is written.
 const props = defineProps<{ block: ImagePickerBlock }>();
 const { t } = useI18n();
 const { write } = useCharacterFields();

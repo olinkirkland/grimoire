@@ -113,7 +113,7 @@ function pruneBrokenRefs(world: World): World {
     let current = world;
     for (let pass = 0; pass < 100; pass++) {
         // An Image Picker ignores image ids it doesn't know, so those never cost it its block.
-        const found = crossRefIssues(current).filter(({ path }) => path.at(-2) !== 'portraits');
+        const found = crossRefIssues(current).filter(({ path }) => path.at(-2) !== 'images');
         if (!found.length) return current;
         // A suggestion that names a missing list loses only the suggestion, never its block; a block with several
         // sources loses only the missing ones; a broken payload target loses only the payload write.

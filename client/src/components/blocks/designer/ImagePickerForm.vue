@@ -43,14 +43,14 @@ import { useBlockForm } from './use-block-form';
 
 // The designer form of an `image-picker` block: how many built-in images are offered (all when none are named),
 // with a button opening the folder-tree chooser; whether a custom image URL is allowed; and the bind. Ticking every
-// image, or none, removes the `portraits` key. Ids that name no image are kept (the Problems panel flags them).
+// image, or none, removes the `images` key. Ids that name no image are kept (the Problems panel flags them).
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
 
-const named = computed(() => stringsValue(fields.value.portraits));
-const offered = computed(() => offeredImages({ portraits: named.value }));
+const named = computed(() => stringsValue(fields.value.images));
+const offered = computed(() => offeredImages({ images: named.value }));
 
 const choosing = ref(false);
 
@@ -60,7 +60,7 @@ function setOffered(ids: readonly string[]) {
     const known = IMAGE_IDS.filter((image) => ids.includes(image));
     const allKnown = known.length === IMAGE_IDS.length || known.length === 0;
     const next = allKnown ? unknown : [...known, ...unknown];
-    set('portraits', next.length ? next : undefined);
+    set('images', next.length ? next : undefined);
 }
 </script>
 

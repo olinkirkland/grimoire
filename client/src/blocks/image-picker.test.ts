@@ -8,7 +8,7 @@ describe('image-picker block', () => {
         expect(blockSchema.safeParse({ type: 'image-picker', bind: 'identity.portrait' }).success).toBe(true);
         const full = {
             type: 'image-picker',
-            portraits: ['high-fantasy.dwarf-cleric'],
+            images: ['high-fantasy.dwarf-cleric'],
             allowUrl: true,
             bind: 'identity.portrait'
         };
@@ -19,20 +19,18 @@ describe('image-picker block', () => {
         expect(imagePickerConfig.safeParse({ type: 'image-picker' }).success).toBe(false);
         expect(imagePickerConfig.safeParse({ type: 'image-picker', bind: 'a', extra: 1 }).success).toBe(false);
         expect(imagePickerConfig.safeParse({ type: 'image-picker', bind: 'a', allowUrl: 'yes' }).success).toBe(false);
-        expect(imagePickerConfig.safeParse({ type: 'image-picker', bind: 'a', portraits: ['Not Id'] }).success).toBe(
+        expect(imagePickerConfig.safeParse({ type: 'image-picker', bind: 'a', images: ['Not Id'] }).success).toBe(
             false
         );
-        expect(imagePickerConfig.safeParse({ type: 'image-picker', bind: 'a', portraits: ['a..b'] }).success).toBe(
-            false
-        );
+        expect(imagePickerConfig.safeParse({ type: 'image-picker', bind: 'a', images: ['a..b'] }).success).toBe(false);
     });
 
     it('offers all images when none (or only unknown ones) are named', () => {
         expect(offeredImages({})).toEqual(IMAGE_IDS);
-        expect(offeredImages({ portraits: [] })).toEqual(IMAGE_IDS);
-        expect(offeredImages({ portraits: ['nobody'] })).toEqual(IMAGE_IDS);
-        expect(offeredImages({ portraits: ['dwarf-cleric'] })).toEqual(IMAGE_IDS);
-        expect(offeredImages({ portraits: ['woodland.badger-lord', 'high-fantasy.dwarf-cleric', 'nobody'] })).toEqual([
+        expect(offeredImages({ images: [] })).toEqual(IMAGE_IDS);
+        expect(offeredImages({ images: ['nobody'] })).toEqual(IMAGE_IDS);
+        expect(offeredImages({ images: ['dwarf-cleric'] })).toEqual(IMAGE_IDS);
+        expect(offeredImages({ images: ['woodland.badger-lord', 'high-fantasy.dwarf-cleric', 'nobody'] })).toEqual([
             'high-fantasy.dwarf-cleric',
             'woodland.badger-lord'
         ]);
@@ -46,7 +44,7 @@ describe('image-picker block', () => {
     });
 
     it('stores an offered image id, and an https URL only when allowed', () => {
-        const imagesOnly = imagePickerValue({ portraits: ['high-fantasy.dwarf-cleric'] });
+        const imagesOnly = imagePickerValue({ images: ['high-fantasy.dwarf-cleric'] });
         expect(imagesOnly.safeParse('high-fantasy.dwarf-cleric').success).toBe(true);
         expect(imagesOnly.safeParse('high-fantasy.tiefling-bard').success).toBe(false);
         expect(imagesOnly.safeParse('https://example.com/a.png').success).toBe(false);

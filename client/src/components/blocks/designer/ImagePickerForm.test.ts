@@ -44,8 +44,8 @@ describe('ImagePickerForm', () => {
     });
 
     it('counts the available images and opens the chooser', async () => {
-        const portraits = ['woodland.badger-lord', 'doskvol.skovlander-cutter', 'doskvol.tycherosi-whisper'];
-        mount({ type: 'image-picker', portraits, bind: 'p' });
+        const images = ['woodland.badger-lord', 'doskvol.skovlander-cutter', 'doskvol.tycherosi-whisper'];
+        mount({ type: 'image-picker', images, bind: 'p' });
         expect(root.querySelector('[data-images-count]')?.textContent?.trim()).toBe(
             `3 of ${IMAGE_IDS.length} images available`
         );
@@ -70,7 +70,7 @@ describe('ImagePickerForm', () => {
 
         category('high-fantasy')?.click();
         await nextTick();
-        expect((block.value as { portraits: string[] }).portraits).toEqual([
+        expect((block.value as { images: string[] }).images).toEqual([
             'doskvol.tycherosi-whisper',
             'doskvol.skovlander-cutter',
             'woodland.badger-lord',
@@ -80,7 +80,7 @@ describe('ImagePickerForm', () => {
         find<HTMLInputElement>('[data-image="woodland.badger-lord"] input')?.click();
         await nextTick();
         expect(state('woodland')).toBe('some');
-        expect((block.value as { portraits: string[] }).portraits).not.toContain('woodland.badger-lord');
+        expect((block.value as { images: string[] }).images).not.toContain('woodland.badger-lord');
 
         category('woodland')?.click();
         await nextTick();
@@ -91,7 +91,7 @@ describe('ImagePickerForm', () => {
         await nextTick();
         category('doskvol')?.click();
         await nextTick();
-        expect((block.value as { portraits?: string[] }).portraits).toBeUndefined();
+        expect((block.value as { images?: string[] }).images).toBeUndefined();
         expect(state('doskvol')).toBe('none');
 
         await click('[data-choose-images] [data-action="done"]');
@@ -123,12 +123,12 @@ describe('ImagePickerForm', () => {
         tile?.querySelector<HTMLElement>('[data-image-frame]')?.click();
         await nextTick();
         expect(tile?.querySelector('input')?.checked).toBe(false);
-        expect((block.value as { portraits: string[] }).portraits).not.toContain('woodland.badger-lord');
+        expect((block.value as { images: string[] }).images).not.toContain('woodland.badger-lord');
 
         tile?.click();
         await nextTick();
         expect(tile?.querySelector('input')?.checked).toBe(true);
-        expect((block.value as { portraits?: string[] }).portraits).toBeUndefined();
+        expect((block.value as { images?: string[] }).images).toBeUndefined();
 
         // The checkbox itself toggles once, not twice.
         tile?.querySelector('input')?.click();

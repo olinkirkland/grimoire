@@ -82,8 +82,8 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         if ('suggestion' in block) errors.push(...suggestionListIssues(block.suggestion, world.lists, path));
     for (const { block, path } of sites)
         if (block.type === 'image-picker')
-            for (const { index, id } of unknownImages(block.portraits))
-                fail([...path, 'portraits', index], `"${id}" is not a built-in image`);
+            for (const { index, id } of unknownImages(block.images))
+                fail([...path, 'images', index], `"${id}" is not a built-in image`);
 
     errors.push(...checkTextVariables(world));
     errors.push(...checkPathTalents(world));
