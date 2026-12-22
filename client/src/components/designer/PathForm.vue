@@ -33,15 +33,16 @@
                 :value="fields.talents"
                 @update="set('talents', $event.length ? $event : undefined)"
             />
-            <TagPicker
+            <ComboBox
                 :label="t('Designer.Path.tags')"
                 name="tags"
                 optional
-                :suggestions="tags"
+                :options="tags"
+                allow-custom
                 :hint="t('Designer.Path.tags-hint')"
                 :placeholder="t('Designer.Tags.placeholder')"
                 :remove-label="t('Designer.Tags.remove')"
-                :chip-title="t('Designer.Tags.chip-title')"
+                :chip-action="t('Designer.Tags.chip-action')"
                 :value="fields.tags"
                 @update="set('tags', $event.length ? $event : undefined)"
                 @select="designer.setDataQuery($event)"
@@ -60,7 +61,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
 import RefInput from '@/components/ui/RefInput.vue';
-import TagPicker from '@/components/ui/TagPicker.vue';
+import ComboBox from '@/components/ui/ComboBox.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 

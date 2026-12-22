@@ -24,15 +24,16 @@
                 :value="fields.growth ?? undefined"
                 @update="set('growth', $event)"
             />
-            <TagPicker
+            <ComboBox
                 :label="t('Designer.Talent.tags')"
                 name="tags"
                 optional
-                :suggestions="tags"
+                :options="tags"
+                allow-custom
                 :hint="t('Designer.Talent.tags-hint')"
                 :placeholder="t('Designer.Tags.placeholder')"
                 :remove-label="t('Designer.Tags.remove')"
-                :chip-title="t('Designer.Tags.chip-title')"
+                :chip-action="t('Designer.Tags.chip-action')"
                 :value="fields.tags"
                 @update="set('tags', $event.length ? $event : undefined)"
                 @select="designer.setDataQuery($event)"
@@ -57,7 +58,7 @@ import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
-import TagPicker from '@/components/ui/TagPicker.vue';
+import ComboBox from '@/components/ui/ComboBox.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
 // A talent's form on the Data canvas (by its place in the draft's `talents`): every field the talent schema allows but

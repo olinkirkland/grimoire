@@ -8,11 +8,11 @@
             :value="source.text"
             @update="set('text', $event)"
         />
-        <TagPicker
+        <ComboBox
             :label="t('Designer.Suggestion.lists')"
             :name="`${name}-lists`"
             :value="source.lists"
-            :suggestions="listIds"
+            :options="listOptions"
             :placeholder="t('Designer.Suggestion.lists-placeholder')"
             :remove-label="t('Designer.Suggestion.remove-list')"
             @update="set('lists', $event)"
@@ -41,10 +41,11 @@
 
 <script setup lang="ts">
 import ListEditor from '@/components/ui/ListEditor.vue';
-import TagPicker from '@/components/ui/TagPicker.vue';
+import ComboBox from '@/components/ui/ComboBox.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { blockRecord, draftRefs, setField, stringsValue } from '@/utils/block-fields';
+import { blockRecord, setField, stringsValue } from '@/utils/block-fields';
+import { rawListName, rawLists } from '@/utils/designer-data';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -58,7 +59,12 @@ const designer = useDesignerStore();
 
 const source = computed(() => blockRecord(props.value));
 const templates = computed(() => stringsValue(source.value.templates));
-const listIds = computed(() => draftRefs(designer.draft).lists);
+/** The draft's Data lists, shown by name and stored by id. */
+const listOptions = computed(() =>
+    designer.draft
+        ? Object.entries(rawLists(designer.draft)).map(([id, list]) => ({ value: id, label: rawListName(id, list) }))
+        : []
+);
 
 function set(key: string, value: unknown) {
     emit('update', setField({ lists: [], ...source.value }, key, value));
