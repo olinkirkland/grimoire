@@ -80,7 +80,7 @@ describe('TheDesignerPage: Data ids', () => {
         const designer = useDesignerStore();
         expect(designer.loaded?.errors).toEqual([]);
         await click('[data-data-properties] [data-action="remove-list"]');
-        expect(find('[data-remove-list]')?.textContent).toContain('2 places in the world still use it');
+        expect(find('[data-remove-list]')?.textContent).toContain('2 places in the system still use it');
         await click('[data-action="confirm-remove-list"]');
         expect(Object.keys(designer.draft?.lists as object)).not.toContain('magic.schools');
         expect(find('[data-data-item="list-magic.schools"]')).toBeNull();
@@ -96,7 +96,7 @@ describe('TheDesignerPage: Data ids', () => {
         await click('[data-filter="list"]');
         await click('[data-action="new-data"]');
         await click('[data-data-properties] [data-action="remove-list"]');
-        expect(find('[data-remove-list]')?.textContent).toContain('Nothing in the world uses it');
+        expect(find('[data-remove-list]')?.textContent).toContain('Nothing in the system uses it');
     });
 
     it('edits an id: errors while typing, reverts a bad one, renames every reference on blur', async () => {

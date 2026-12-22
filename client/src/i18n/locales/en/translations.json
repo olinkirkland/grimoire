@@ -17,10 +17,14 @@
         "open-named": "Open {name}",
         "unnamed": "Unnamed",
         "new": "New Character",
-        "load": "Import Character"
+        "load": "Import Character",
+        "delete": "Delete character",
+        "delete-named": "Delete {name}",
+        "confirm-title": "Delete character",
+        "confirm": "Delete {name}? This can't be undone."
     },
     "Home": {
-        "manage-worlds": "Manage Worlds",
+        "manage-worlds": "Manage Systems",
         "continue-heading": "Continue Last Session",
         "continue": "Continue",
         "continue-named": "Continue {name}",
@@ -30,14 +34,14 @@
         "sort-edited": "Last modified",
         "sort-name": "A–Z",
         "last-edited": "Last edited {time}",
-        "footer": "Grimoire keeps your characters and worlds in this browser."
+        "footer": "Grimoire keeps your characters and systems in this browser."
     },
     "Inspector": {
         "title": "JSON inspector",
         "hint": "~ toggles · Esc closes · arrows move · Enter expands · C copies a path",
         "close": "Close",
         "Tabs": {
-            "world": "World",
+            "world": "System",
             "character": "Character",
             "step": "Step: {step}"
         },
@@ -49,8 +53,8 @@
         "copy-path-of": "Copy path {path}",
         "copied": "Copied {path}",
         "copy-failed": "Couldn't copy {path} to the clipboard",
-        "world-errors": "This world has 1 error | This world has {count} errors",
-        "no-world": "No world is loaded."
+        "world-errors": "This system has 1 error | This system has {count} errors",
+        "no-world": "No system is loaded."
     },
     "Settings": {
         "open": "Settings",
@@ -138,7 +142,7 @@
                 "breaks": "Can't be taken with {name}"
             }
         },
-        "world-problems": "This world has 1 problem, so part of it is left out. Open the inspector (~) for details. | This world has {count} problems, so parts of it are left out. Open the inspector (~) for details.",
+        "world-problems": "This system has 1 problem, so part of it is left out. Open the inspector (~) for details. | This system has {count} problems, so parts of it are left out. Open the inspector (~) for details.",
         "Suggestion": {
             "badge": "Suggestion",
             "randomize": "Randomize",
@@ -177,53 +181,57 @@
         "copy-failed": "Couldn't copy the link. You can copy it from here:",
         "save": "Save to my characters",
         "shared": "A shared character, read-only.",
-        "other-world": "This character was made in a world that isn't in your library ({world}). It can be viewed but not saved here.",
+        "other-world": "This character was made in a system that isn't in your library ({world}). It can be viewed but not saved here.",
         "loading": "Opening the character…",
         "not-found": "There's no saved character here. It may have been deleted.",
         "back-home": "Back to your characters",
-        "no-world": "The world couldn't be loaded, so the character can't be shown.",
+        "no-world": "The system couldn't be loaded, so the character can't be shown.",
         "coming-later": "The character sheet is coming later."
     },
     "CharacterIO": {
         "bad-json": "That file isn't a character: it isn't valid JSON.",
         "bad-shape": "That isn't a Grimoire character.",
-        "no-world": "That character comes from a world that isn't loaded, and it carries no usable copy of it.",
-        "invalid": "That character doesn't match its world: some answers aren't valid.",
+        "no-world": "That character comes from a system that isn't loaded, and it carries no usable copy of it.",
+        "invalid": "That character doesn't match its system: some answers aren't valid.",
         "unreadable": "The file couldn't be read.",
         "bad-link": "This share link is broken or incomplete.",
-        "other-world-import": "That character was made in a world that isn't in your library ({world}), so it can't be saved here."
+        "other-world-import": "That character was made in a system that isn't in your library ({world}), so it can't be saved here."
     },
     "Worlds": {
         "Manage": {
-            "title": "Manage Worlds",
-            "intro": "A world defines the steps and content for making a character. Each character is made in the world you pick when you start it. Duplicate a world to build on it, or edit your own.",
-            "new": "New world",
+            "title": "Manage Systems",
+            "intro": "A system defines the steps and content for making a character. Each character is made in the system you pick when you start it. Duplicate a system to build on it, or edit your own.",
+            "new": "New system",
             "import": "Import",
             "read-only": "Read-only",
             "problems": "No problems | 1 problem | {count} problems",
             "duplicate": "Duplicate",
-            "edit": "Edit"
+            "edit": "Edit",
+            "delete": "Delete",
+            "duplicate-tip": "Create a copy of this System",
+            "edit-tip": "Edit in the System Designer",
+            "delete-tip": "Delete this System"
         },
         "Delete": {
-            "title": "Delete world",
+            "title": "Delete system",
             "body": "Delete {world} for good? This can't be undone.",
-            "characters": "1 character was made in this world; it stays but can't be edited. | {count} characters were made in this world; they stay but can't be edited.",
+            "characters": "1 character was made in this system; it stays but can't be edited. | {count} characters were made in this system; they stay but can't be edited.",
             "cancel": "Cancel",
             "confirm": "Delete"
         },
         "Import": {
-            "bad-json": "That file isn't a world: it isn't valid JSON.",
+            "bad-json": "That file isn't a system: it isn't valid JSON.",
             "unreadable": "The file couldn't be read.",
-            "invalid": "That world isn't valid, so it wasn't imported. {first} | That world has {count} problems, so it wasn't imported. The first: {first}"
+            "invalid": "That system isn't valid, so it wasn't imported. {first} | That system has {count} problems, so it wasn't imported. The first: {first}"
         },
         "Pick": {
-            "title": "Choose a World",
-            "intro": "Pick the world to make this character in.",
+            "title": "Choose a System",
+            "intro": "Pick the system to make this character in.",
             "invalid": "Can't be used yet: it has 1 problem. | Can't be used yet: it has {count} problems."
         },
         "Notice": {
-            "invalid-library": "A saved world couldn't be read, so it was removed.",
-            "library-save-failed": "Your worlds couldn't be saved in this browser."
+            "invalid-library": "A saved system couldn't be read, so it was removed.",
+            "library-save-failed": "Your systems couldn't be saved in this browser."
         }
     },
     "Designer": {
@@ -244,8 +252,8 @@
         "cancel": "Cancel",
         "unknown-type": "unknown block",
         "Blocked": {
-            "missing": "There is no world by that name in your library.",
-            "read-only": "The default world is read-only. Duplicate it to edit a copy."
+            "missing": "There is no system by that name in your library.",
+            "read-only": "The default system is read-only. Duplicate it to edit a copy."
         },
         "Rail": {
             "no-steps": "No steps yet.",
@@ -257,14 +265,14 @@
             "talent-page": "Page of {talent}"
         },
         "Canvas": {
-            "no-step": "This world has no steps. Add one in the rail.",
+            "no-step": "This system has no steps. Add one in the rail.",
             "no-blocks": "This step has no blocks yet. Drag one here from the block palette.",
             "broken": "This {type} block has problems, so players won't see it.",
             "left-out": "One block has problems and is left out. | {count} blocks have problems and are left out.",
             "no-page-blocks": "This talent page has no blocks yet. Drag one here from the block palette.",
             "page-intro": "Players who pick this talent get its page right after the talent step.",
             "talent-properties": "Talent properties",
-            "talent-missing": "This talent is no longer in the world."
+            "talent-missing": "This talent is no longer in the system."
         },
         "Drawer": {
             "label": "Properties",
@@ -277,25 +285,25 @@
             "title": "Properties",
             "name": "Name",
             "description": "Description",
-            "id": "World id: {id}",
-            "delete": "Delete world",
+            "id": "System id: {id}",
+            "delete": "Delete system",
             "theme": "Theme"
         },
         "Problems": {
-            "title": "Problems in this world",
-            "none": "This world has no problems.",
-            "intro": "The world still opens and saves; players won't see the parts with problems.",
-            "root": "(the world)",
+            "title": "Problems in this system",
+            "none": "This system has no problems.",
+            "intro": "The system still opens and saves; players won't see the parts with problems.",
+            "root": "(the system)",
             "go-to": "Go to this problem"
         },
         "Leave": {
             "title": "Save your changes?",
-            "body": "This world has unsaved changes.",
+            "body": "This system has unsaved changes.",
             "discard": "Exit without saving"
         },
         "SaveFailed": {
             "title": "Couldn't save",
-            "body": "The world couldn't be saved in this browser. Export it as JSON to keep your changes."
+            "body": "The system couldn't be saved in this browser. Export it as JSON to keep your changes."
         },
         "Palette": {
             "title": "Add a block",
@@ -458,7 +466,7 @@
         },
         "Path": {
             "title": "Path",
-            "missing": "This path is no longer in the world.",
+            "missing": "This path is no longer in the system.",
             "name": "Name",
             "tagline": "Tagline",
             "description": "Description",
@@ -475,7 +483,7 @@
         },
         "Talent": {
             "title": "Talent",
-            "missing": "This talent is no longer in the world.",
+            "missing": "This talent is no longer in the system.",
             "name": "Name",
             "core": "Core talent",
             "core-hint": "Paths name a core talent as the talent they are based on; players are given it, never pick it.",
@@ -512,7 +520,7 @@
             "no-message": "Pick a target to see the message players get."
         },
         "Panel": {
-            "label": "World contents",
+            "label": "System contents",
             "steps": "Steps",
             "data": "Data"
         },
@@ -522,13 +530,13 @@
         },
         "ListData": {
             "title": "List",
-            "missing": "This list is no longer in the world.",
+            "missing": "This list is no longer in the system.",
             "name": "Name",
             "items": "Items",
             "add-item": "Add item",
             "remove": "Remove list",
             "remove-title": "Remove this list?",
-            "remove-body": "“{name}” will be removed from the draft. Nothing in the world uses it. | “{name}” will be removed from the draft. 1 place in the world still uses it; the Problems panel will list it. | “{name}” will be removed from the draft. {n} places in the world still use it; the Problems panel will list them."
+            "remove-body": "“{name}” will be removed from the draft. Nothing in the system uses it. | “{name}” will be removed from the draft. 1 place in the system still uses it; the Problems panel will list it. | “{name}” will be removed from the draft. {n} places in the system still use it; the Problems panel will list them."
         },
         "Tags": {
             "placeholder": "Add a tag, then press Enter",
@@ -577,6 +585,7 @@
             },
             "search": "Search",
             "search-placeholder": "Name, id or tag",
+            "search-placeholder-list": "Name or id",
             "empty": "No items of this kind yet.",
             "no-match": "Nothing matches.",
             "new": {
@@ -587,7 +596,7 @@
             "empty-cta": "Nothing here yet. Add the first one.",
             "page-badge": "Page",
             "id-label": "Id",
-            "id-hint": "Lowercase letters, digits, hyphens and dots. Dots group items into folders (e.g. spells.fire). Changing it updates every reference in the world.",
+            "id-hint": "Lowercase letters, digits, hyphens and dots. Dots group items into folders (e.g. spells.fire). Changing it updates every reference in the system.",
             "id-problem": {
                 "empty": "An id can't be empty.",
                 "characters": "Use only lowercase letters, digits, hyphens and dots.",
@@ -619,7 +628,7 @@
             "entry": "Entry #{n}",
             "entry-text": "Prompt",
             "entry-text-hint": "Shown as this entry's placeholder.",
-            "type": "Suggestion type",
+            "type": "Type",
             "type-none": "(None)",
             "type-list": "List Suggestion",
             "type-markov": "Markov Suggestion",
@@ -643,7 +652,7 @@
         "data": "Saved data",
         "data-intro": "Kept in this browser only. Sizes are estimates.",
         "characters": "No characters | 1 character | {count} characters",
-        "worlds": "No worlds of your own | 1 world of your own | {count} worlds of your own",
+        "worlds": "No systems of your own | 1 system of your own | {count} systems of your own",
         "total": "Total",
         "close": "Done"
     }

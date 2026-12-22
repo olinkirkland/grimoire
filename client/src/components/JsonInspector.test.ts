@@ -36,7 +36,7 @@ describe('JsonInspector', () => {
         await nextTick();
         expect(dialog()).not.toBeNull();
         const tabs = [...document.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent?.trim());
-        expect(tabs).toEqual(['World', 'Character']);
+        expect(tabs).toEqual(['System', 'Character']);
         expect(document.querySelector('[role="alert"]')).toBeNull();
 
         press({ key: 'Escape' });

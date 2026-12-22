@@ -66,13 +66,13 @@ describe('Manage worlds', () => {
     it('shows the way into the world library in the Home header, with no current world', async () => {
         const { root, unmount } = await mountHome();
         expect(root.querySelector('[data-home-header] [data-action="manage-worlds"]')?.textContent).toContain(
-            'Manage Worlds'
+            'Manage Systems'
         );
         expect(root.querySelector('[data-world-name]')).toBeNull();
         unmount();
     });
 
-    it('lists the worlds with no current marker; the default has no Edit, the others do; none has Delete', async () => {
+    it('lists the worlds with no current marker; the default has no Edit or Delete, the others do', async () => {
         localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { unmount } = await mountHome();
         await openManage();
@@ -85,9 +85,9 @@ describe('Manage worlds', () => {
         expect(defaultRow?.querySelector('[data-action="delete-world"]')).toBeNull();
         const otherRow = find('[data-world-row="other-world"]');
         expect(otherRow?.querySelector('[data-action="edit-world"]')).not.toBeNull();
-        expect(otherRow?.querySelector('[data-action="delete-world"]')).toBeNull();
+        expect(otherRow?.querySelector('[data-action="delete-world"]')).not.toBeNull();
         expect(find('[data-manage-worlds] [data-action="close-worlds"]')).toBeNull();
-        expect(find('[data-manage-worlds]')?.textContent).toContain('A world defines');
+        expect(find('[data-manage-worlds]')?.textContent).toContain('A system defines');
         unmount();
     });
 
@@ -131,6 +131,45 @@ describe('Manage worlds', () => {
         expect(router.currentRoute.value.path).toBe('/designer/other-world');
         expect(root.querySelector('[data-designer-name]')?.textContent).toBe('Other World');
         expect(find('[data-manage-worlds]')).toBeNull();
+        unmount();
+    });
+});
+
+describe('Deleting a world', () => {
+    beforeEach(() => {
+        localStorage.clear();
+        document.body.innerHTML = '';
+    });
+
+    const confirmModal = () => find('[data-delete-world]');
+
+    it('confirms, then removes the world; cancel keeps it', async () => {
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        const { worlds, unmount } = await mountHome();
+        await openManage();
+        await click('[data-world-row="other-world"] [data-action="delete-world"]');
+        expect(confirmModal()?.textContent).toContain('Delete Other World for good?');
+        expect(find('[data-delete-world-characters]')).toBeNull();
+        await click('[data-action="cancel-delete-world"]');
+        expect(rowNames()).toEqual(['Grimwild', 'Other World']);
+        await click('[data-world-row="other-world"] [data-action="delete-world"]');
+        await click('[data-action="confirm-delete-world"]');
+        expect(rowNames()).toEqual(['Grimwild']);
+        expect(worlds.entries).toHaveLength(1);
+        unmount();
+    });
+
+    it('says how many characters use the world, and keeps them', async () => {
+        localStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        const mine = (id: string) => ({ ...sampleCharacter(), id, worldId: 'other-world' });
+        localStorage.setItem(CHARACTERS_KEY, JSON.stringify([mine('a'), mine('b')]));
+        const { characters, unmount } = await mountHome();
+        await openManage();
+        await click('[data-world-row="other-world"] [data-action="delete-world"]');
+        expect(find('[data-delete-world-characters]')?.textContent).toContain('2 characters were made in this system');
+        await click('[data-action="confirm-delete-world"]');
+        expect(rowNames()).toEqual(['Grimwild']);
+        expect(characters.characters).toHaveLength(2);
         unmount();
     });
 });
