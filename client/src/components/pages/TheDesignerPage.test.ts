@@ -131,7 +131,7 @@ describe('TheDesignerPage', () => {
         expect(goTo?.getAttribute('aria-label')).toBe('Go to this problem');
         goTo?.click();
         await nextTick();
-        expect(useDesignerStore().selection).toEqual({ kind: 'block', index: 1 });
+        expect(useDesignerStore().selection).toEqual({ kind: 'block', path: [1] });
         expect(useDesignerStore().stepIndex).toBe(0);
         await vi.waitFor(() => expect(find('[data-problems]')).toBeNull());
     });
@@ -306,8 +306,9 @@ describe('TheDesignerPage', () => {
 
     it('drops the panel of a block nested in a frame on the Edit canvas, keeping the block selectable', async () => {
         await mountAt('/designer/half');
-        useDesignerStore().dropBlock('frame', { frame: null, index: 2 });
-        useDesignerStore().dropBlock('text', { frame: 2, index: 0 });
+        useDesignerStore().dropBlock('frame', { list: [], index: 2 });
+        useDesignerStore().updateBlock([2], { type: 'frame', style: 'plain', layout: 'vertical', blocks: [] });
+        useDesignerStore().dropBlock('text', { list: [2], index: 0 });
         await nextTick();
         const nested = find('[data-canvas-frame="2"] [data-canvas-block="2.0"]');
         expect(nested).not.toBeNull();
@@ -320,6 +321,13 @@ describe('TheDesignerPage', () => {
         expect(find('[data-canvas-block="0"] [data-canvas-view]')?.classList.contains('canvas-block__view--bare')).toBe(
             false
         );
+        // So does a block inside a frame with style "none", which draws no panel of its own.
+        const frame = useDesignerStore().steps[0] as { blocks: unknown[] };
+        useDesignerStore().updateBlock([2], { ...(frame.blocks[2] as object), style: 'none' });
+        await nextTick();
+        const kept = find('[data-canvas-block="2.0"] [data-canvas-view]');
+        expect(kept?.classList.contains('canvas-block__view--bare')).toBe(false);
+        expect(find('[data-canvas-frame="2"] .canvas-block__frame--none')).not.toBeNull();
     });
 
     it('adds a block from the palette, edits it live and clears an optional field', async () => {
@@ -330,7 +338,7 @@ describe('TheDesignerPage', () => {
             expect(palette).toContain(name);
         }
         // Dragging is SortableJS's; the palette's drop hands the tile to dropBlock.
-        useDesignerStore().dropBlock('text', { frame: null, index: 2 });
+        useDesignerStore().dropBlock('text', { list: [], index: 2 });
         await nextTick();
         expect(findAll('[data-canvas-block]')).toHaveLength(3);
         expect(find('[data-designer-form="text"]')).not.toBeNull();

@@ -9,7 +9,7 @@ import TextListView from './TextListView.vue';
 import TextView from './TextView.vue';
 import TrackerView from './TrackerView.vue';
 
-/** The player view of every block type a frame can hold (all but `frame`), apart so `FrameView` can use it. */
+/** The player view of every block type that holds no other blocks (all but `frame`), apart so `FrameView` can use it. */
 export const leafViews: Record<LeafBlock['type'], Component> = {
     text: TextView,
     'text-field': TextFieldView,

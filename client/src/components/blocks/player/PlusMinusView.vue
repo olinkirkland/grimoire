@@ -2,7 +2,7 @@
     <Card class="plus-minus-view">
         <p v-if="block.prompt || block.example" class="plus-minus-view__prompt">
             <RichText v-if="block.prompt" tag="span" :text="block.prompt" />
-            <template v-if="block.prompt && block.example">&#32;</template>
+            <template v-if="block.prompt && block.example">{{ ' ' }}</template>
             <RichText v-if="block.example" tag="span" class="plus-minus-view__example" :text="block.example" />
         </p>
         <PlusMinusList

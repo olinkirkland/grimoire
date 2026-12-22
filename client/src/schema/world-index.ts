@@ -7,12 +7,11 @@ export interface BlockSite {
     path: JsonPathSegment[];
 }
 
-/** The blocks of one list and, right after each frame, the blocks inside it. */
+/** The blocks of one list and, right after each frame, the blocks inside it (frames in frames too). */
 function* walkList(blocks: readonly Block[], path: JsonPathSegment[]): Generator<BlockSite> {
     for (const [b, block] of blocks.entries()) {
         yield { block, path: [...path, b] };
-        if (isFrame(block))
-            for (const [i, inner] of block.blocks.entries()) yield { block: inner, path: [...path, b, 'blocks', i] };
+        if (isFrame(block)) yield* walkList(block.blocks, [...path, b, 'blocks']);
     }
 }
 

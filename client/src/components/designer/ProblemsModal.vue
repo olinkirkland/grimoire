@@ -59,10 +59,10 @@ function goTo(path: string) {
     emit('close');
     if (target.kind === 'step') {
         designer.selectStep(target.index);
-        if (target.block !== null) designer.selectBlock(target.block, target.inner);
+        if (target.block !== null) designer.selectBlock(target.block);
     } else if (target.kind === 'talent-page') {
         designer.selectTalentPage(target.index);
-        designer.selectBlock(target.block, target.inner);
+        designer.selectBlock(target.block);
     } else {
         designer.selectCatalog();
         if (target.kind === 'path') designer.selectPath(target.index);

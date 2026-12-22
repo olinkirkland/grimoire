@@ -1,4 +1,5 @@
 import type { PlusMinusBlock } from '@/blocks/plus-minus';
+import { flatBlocks } from '@/blocks/registry';
 import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
@@ -17,7 +18,7 @@ function mount(edit: (block: PlusMinusBlock) => PlusMinusBlock = (block) => bloc
     setActivePinia(pinia);
     const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
     const found = (world?.steps ?? [])
-        .flatMap((step) => step.blocks ?? [])
+        .flatMap((step) => flatBlocks(step.blocks ?? []))
         .find((candidate): candidate is PlusMinusBlock => candidate.type === 'plus-minus');
     if (!found) throw new Error('fixture changed');
     const block = edit(found);
@@ -49,6 +50,7 @@ describe('PlusMinusView (Pick and Reject)', () => {
         expect(prompt?.textContent).toContain('Choose 2');
         expect(prompt?.querySelector('strong')?.textContent).toBe('traits');
         expect(prompt?.querySelector('.plus-minus-view__example')?.textContent).toContain('e.g., Brave and rash');
+        expect(prompt?.textContent).toMatch(/doesn't\. e\.g\., Brave/);
     });
 
     it('leaves the prompt out when the block has none', () => {

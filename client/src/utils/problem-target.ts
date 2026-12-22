@@ -1,38 +1,32 @@
 /**
- * What a world problem is about, found from its path: a step (and maybe one block, and maybe one block inside that
- * frame), a talent page's block, a path, a talent or a list.
+ * What a world problem is about, found from its path: a step (and maybe one block, by its place: its index in the
+ * step's blocks, then in each frame down to it), a talent page's block, a path, a talent or a list.
  */
 export type ProblemTarget =
-    | { kind: 'step'; index: number; block: number | null; inner?: number }
-    | { kind: 'talent-page'; index: number; block: number; inner?: number }
+    | { kind: 'step'; index: number; block: number[] | null }
+    | { kind: 'talent-page'; index: number; block: number[] }
     | { kind: 'path'; index: number }
     | { kind: 'talent'; index: number }
     | { kind: 'list'; id: string };
 
-/** `{ inner }` when a frame's block was matched, else nothing. */
-function innerOf(match: string | undefined): { inner?: number } {
-    return match === undefined ? {} : { inner: Number(match) };
+/** The block place a path goes on to after its owner (`.blocks[1].blocks[0]…`), or null when it names no block. */
+function blockPlace(rest: string): number[] | null {
+    const place: number[] = [];
+    const pattern = /^\.blocks\[(\d+)\]/;
+    for (let match = pattern.exec(rest); match; match = pattern.exec(rest)) {
+        place.push(Number(match[1]));
+        rest = rest.slice(match[0].length);
+    }
+    return place.length ? place : null;
 }
 
 /** Reads a path such as `steps[2].blocks[1].bind` or `lists.heritage-folk.items[0]`; null when it points at nothing selectable. */
 export function problemTarget(path: string): ProblemTarget | null {
-    const step = /^steps\[(\d+)\](?:\.blocks\[(\d+)\](?:\.blocks\[(\d+)\])?)?/.exec(path);
-    if (step)
-        return {
-            kind: 'step',
-            index: Number(step[1]),
-            block: step[2] === undefined ? null : Number(step[2]),
-            ...innerOf(step[3])
-        };
-    const talentBlock = /^talents\[(\d+)\]\.blocks\[(\d+)\](?:\.blocks\[(\d+)\])?/.exec(path);
-    if (talentBlock)
-        return {
-            kind: 'talent-page',
-            index: Number(talentBlock[1]),
-            block: Number(talentBlock[2]),
-            ...innerOf(talentBlock[3])
-        };
+    const step = /^steps\[(\d+)\]/.exec(path);
+    if (step) return { kind: 'step', index: Number(step[1]), block: blockPlace(path.slice(step[0].length)) };
     const talent = /^talents\[(\d+)\]/.exec(path);
+    const talentBlock = talent && blockPlace(path.slice(talent[0].length));
+    if (talent && talentBlock) return { kind: 'talent-page', index: Number(talent[1]), block: talentBlock };
     if (talent) return { kind: 'talent', index: Number(talent[1]) };
     const worldPath = /^paths\[(\d+)\]/.exec(path);
     if (worldPath) return { kind: 'path', index: Number(worldPath[1]) };

@@ -115,12 +115,12 @@ describe('designer store', () => {
     it('selects blocks within the shown step and replaces one', () => {
         const store = useDesignerStore();
         store.open('broken');
-        store.selectBlock(1);
-        store.updateBlock(1, { type: 'text', body: 'Fixed' });
+        store.selectBlock([1]);
+        store.updateBlock([1], { type: 'text', body: 'Fixed' });
         expect((store.steps[0] as { blocks: unknown[] }).blocks[1]).toEqual({ type: 'text', body: 'Fixed' });
         store.selectStep(1);
         expect(store.selection).toBeNull();
-        store.selectBlock(0);
+        store.selectBlock([0]);
         store.selectStep(2);
         expect(store.selection).toBeNull();
     });
@@ -130,7 +130,7 @@ describe('designer store', () => {
         store.open('broken');
         expect(store.panel).toBe('steps');
         store.selectStep(1);
-        store.selectBlock(0);
+        store.selectBlock([0]);
         store.setPanel('data');
         expect(store.panel).toBe('data');
         expect(store.view).toBe('catalog');
@@ -166,11 +166,11 @@ describe('designer store', () => {
         const blocks = () => (store.steps[0] as { blocks: { type: string }[] }).blocks.map((block) => block.type);
         store.addBlock('tracker');
         expect(blocks()).toEqual(['text', 'text', 'tracker']);
-        expect(store.selection).toEqual({ kind: 'block', index: 2 });
-        store.selectBlock(0);
+        expect(store.selection).toEqual({ kind: 'block', path: [2] });
+        store.selectBlock([0]);
         store.addBlock('text-field');
         expect(blocks()).toEqual(['text', 'text-field', 'text', 'tracker']);
-        expect(store.selection).toEqual({ kind: 'block', index: 1 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1] });
         expect(store.dirty).toBe(true);
     });
 
@@ -179,16 +179,16 @@ describe('designer store', () => {
         store.open('broken');
         const bodies = () =>
             (store.steps[0] as { blocks: { body?: string }[] }).blocks.map((block) => block.body ?? '-');
-        store.selectBlock(0);
+        store.selectBlock([0]);
         store.moveBlock(0, 1);
         expect(bodies()).toEqual(['-', 'Hello']);
-        expect(store.selection).toEqual({ kind: 'block', index: 1 });
+        expect(store.selection).toEqual({ kind: 'block', path: [1] });
         store.moveBlock(1, 1);
         expect(bodies()).toEqual(['-', 'Hello']);
-        store.removeBlock(0);
+        store.removeBlock([0]);
         expect(bodies()).toEqual(['Hello']);
-        expect(store.selection).toEqual({ kind: 'block', index: 0 });
-        store.removeBlock(0);
+        expect(store.selection).toEqual({ kind: 'block', path: [0] });
+        store.removeBlock([0]);
         expect(bodies()).toEqual([]);
         expect(store.selection).toBeNull();
     });
@@ -201,10 +201,10 @@ describe('designer store', () => {
         expect(types()).toEqual(['text', 'text', 'tracker']);
         store.reorderBlock(2, 0);
         expect(types()).toEqual(['tracker', 'text', 'text']);
-        expect(store.selection).toEqual({ kind: 'block', index: 0 });
-        store.selectBlock(1);
+        expect(store.selection).toEqual({ kind: 'block', path: [0] });
+        store.selectBlock([1]);
         store.reorderBlock(0, 2);
         expect(types()).toEqual(['text', 'text', 'tracker']);
-        expect(store.selection).toEqual({ kind: 'block', index: 0 });
+        expect(store.selection).toEqual({ kind: 'block', path: [0] });
     });
 });

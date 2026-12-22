@@ -1,5 +1,5 @@
-import { frameConfig } from '@/blocks/frame';
-import { leafBlockSchema, type LeafBlock } from '@/blocks/leaf-blocks';
+import { frameConfig, MAX_FRAME_DEPTH } from '@/blocks/frame';
+import { leafBlockSchema } from '@/blocks/leaf-blocks';
 import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
 import { isThemeId } from '@/utils/theme';
@@ -43,14 +43,16 @@ function uniqueById<T extends { id: string }>(items: T[]): T[] {
 
 /**
  * The blocks of `value` that pass their check. A frame is checked without its blocks, then each of those on its
- * own, so one broken block inside a frame doesn't cost the whole frame.
+ * own (frames in frames the same way), so one broken block inside a frame doesn't cost the whole frame. A frame
+ * nested deeper than `MAX_FRAME_DEPTH` is left out. `depth` is how many frames hold the list.
  */
-function readBlocks(value: unknown): Block[] {
+function readBlocks(value: unknown, depth = 0): Block[] {
     return list(value).flatMap((input): Block[] => {
         const item = record(input);
-        if (item?.type !== 'frame') return valid<Block>([input], blockSchema);
+        if (item?.type !== 'frame') return valid<Block>([input], depth ? leafBlockSchema : blockSchema);
+        if (depth >= MAX_FRAME_DEPTH) return [];
         const shell = frameConfig.safeParse({ ...item, blocks: [] });
-        return shell.success ? [{ ...shell.data, blocks: valid<LeafBlock>(item.blocks, leafBlockSchema) }] : [];
+        return shell.success ? [{ ...shell.data, blocks: readBlocks(item.blocks, depth + 1) }] : [];
     });
 }
 
@@ -140,27 +142,32 @@ function keep<T>(items: readonly T[], gone: Set<number> | undefined): T[] {
     return gone ? items.filter((_item, index) => !gone.has(index)) : [...items];
 }
 
-/** Blocks inside frames to leave out: by owner index, then by frame index, the inner indexes. */
-type InnerSets = Map<number, IndexSets>;
+/** Blocks to leave out, by owner index: each block's place as its indexes joined by dots (`2`, `2.0`, `2.0.1`). */
+type BlockSets = Map<number, Set<string>>;
 
-function markInner(map: InnerSets, at: number, frame: number, index: number) {
-    const frames = map.get(at) ?? new Map<number, Set<number>>();
-    mark(frames, frame, index);
-    map.set(at, frames);
+function markBlock(map: BlockSets, at: number, place: number[]) {
+    const set = map.get(at) ?? new Set<string>();
+    set.add(place.join('.'));
+    map.set(at, set);
 }
 
-/** An issue's path inside a frame (`…blocks[b].blocks[i]…`): the frame's and the inner block's index. */
-function innerSite(path: readonly unknown[]): { frame: number; index: number } | null {
-    const [, , , frame, key, index] = path;
-    return typeof frame === 'number' && key === 'blocks' && typeof index === 'number' ? { frame, index } : null;
+/**
+ * The place of the block an issue is inside, from its path past the owner (`blocks[b].blocks[i]…`): the indexes of
+ * the deepest block it reaches, or null when it isn't inside a block.
+ */
+function blockPlace(rest: readonly unknown[]): number[] | null {
+    const place: number[] = [];
+    for (let i = 0; rest[i] === 'blocks' && typeof rest[i + 1] === 'number'; i += 2) place.push(rest[i + 1] as number);
+    return place.length ? place : null;
 }
 
-/** An owner's blocks without the ones `gone` names and, inside frames, the ones `inner` names. */
-function keepBlocks(blocks: readonly Block[], gone: Set<number> | undefined, inner: IndexSets | undefined): Block[] {
+/** An owner's blocks without the ones `gone` names, inside frames too. `prefix` is the place of the list. */
+function keepBlocks(blocks: readonly Block[], gone: Set<string> | undefined, prefix = ''): Block[] {
+    if (!gone) return [...blocks];
     return blocks.flatMap((block, b) => {
-        if (gone?.has(b)) return [];
-        const drop = inner?.get(b);
-        return [drop && isFrame(block) ? { ...block, blocks: keep(block.blocks, drop) } : block];
+        const place = prefix + String(b);
+        if (gone.has(place)) return [];
+        return [isFrame(block) ? { ...block, blocks: keepBlocks(block.blocks, gone, `${place}.`) } : block];
     });
 }
 
@@ -173,23 +180,19 @@ function without(world: World, issues: CrossRefIssue[]): World {
     const talents = new Set<number>();
     const paths = new Set<number>();
     const lists = new Set<string>();
-    const stepBlocks: IndexSets = new Map();
-    const talentBlocks: IndexSets = new Map();
-    const stepInner: InnerSets = new Map();
-    const talentInner: InnerSets = new Map();
+    const stepBlocks: BlockSets = new Map();
+    const talentBlocks: BlockSets = new Map();
     const talentTrackers: IndexSets = new Map();
     const pathTalents: IndexSets = new Map();
 
     for (const { path } of issues) {
         const [root, at, key, index] = path;
-        const inside = key === 'blocks' ? innerSite(path) : null;
+        const place = blockPlace(path.slice(2));
         if (root === 'steps' && typeof at === 'number') {
-            if (inside) markInner(stepInner, at, inside.frame, inside.index);
-            else if (key === 'blocks' && typeof index === 'number') mark(stepBlocks, at, index);
+            if (place) markBlock(stepBlocks, at, place);
             else steps.add(at);
         } else if (root === 'talents' && typeof at === 'number') {
-            if (inside) markInner(talentInner, at, inside.frame, inside.index);
-            else if (key === 'blocks' && typeof index === 'number') mark(talentBlocks, at, index);
+            if (place) markBlock(talentBlocks, at, place);
             else if (key === 'trackers' && typeof index === 'number') mark(talentTrackers, at, index);
             else talents.add(at);
         } else if (root === 'paths' && typeof at === 'number') {
@@ -204,8 +207,6 @@ function without(world: World, issues: CrossRefIssue[]): World {
         lists.size +
         stepBlocks.size +
         talentBlocks.size +
-        stepInner.size +
-        talentInner.size +
         talentTrackers.size +
         pathTalents.size;
     if (!found) return world;
@@ -224,12 +225,12 @@ function without(world: World, issues: CrossRefIssue[]): World {
         }),
         talents: world.talents.flatMap((talent, t) => {
             if (talents.has(t)) return [];
-            const blocks = talent.blocks && keepBlocks(talent.blocks, talentBlocks.get(t), talentInner.get(t));
+            const blocks = talent.blocks && keepBlocks(talent.blocks, talentBlocks.get(t));
             const trackers = talent.trackers && keep(talent.trackers, talentTrackers.get(t));
             return [{ ...talent, ...(blocks ? { blocks } : {}), ...(trackers ? { trackers } : {}) }];
         }),
         steps: world.steps.flatMap((step, s) =>
-            steps.has(s) ? [] : [{ ...step, blocks: keepBlocks(step.blocks, stepBlocks.get(s), stepInner.get(s)) }]
+            steps.has(s) ? [] : [{ ...step, blocks: keepBlocks(step.blocks, stepBlocks.get(s)) }]
         )
     };
 }

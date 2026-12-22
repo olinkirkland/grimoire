@@ -3,12 +3,12 @@ import { problemTarget } from './problem-target';
 
 describe('problemTarget', () => {
     it('finds steps and their blocks', () => {
-        expect(problemTarget('steps[2].blocks[1].bind')).toEqual({ kind: 'step', index: 2, block: 1 });
+        expect(problemTarget('steps[2].blocks[1].bind')).toEqual({ kind: 'step', index: 2, block: [1] });
         expect(problemTarget('steps[0].id')).toEqual({ kind: 'step', index: 0, block: null });
     });
     it('finds talents, talent page blocks, paths and lists', () => {
         expect(problemTarget('talents[3].prerequisites[0].x')).toEqual({ kind: 'talent', index: 3 });
-        expect(problemTarget('talents[3].blocks[2]')).toEqual({ kind: 'talent-page', index: 3, block: 2 });
+        expect(problemTarget('talents[3].blocks[2]')).toEqual({ kind: 'talent-page', index: 3, block: [2] });
         expect(problemTarget('paths[1].id')).toEqual({ kind: 'path', index: 1 });
         expect(problemTarget('paths[0].coreTalent')).toEqual({ kind: 'path', index: 0 });
         expect(problemTarget('paths[0].talents[2]')).toEqual({ kind: 'path', index: 0 });

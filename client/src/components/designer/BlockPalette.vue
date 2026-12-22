@@ -42,7 +42,7 @@ useSortableList(tileList, {
     onReorder: () => {},
     onTransfer: (_fromList, from, toList, to) => {
         const type = types[from];
-        if (type) designer.dropBlock(type, { frame: listFrame(toList), index: to });
+        if (type) designer.dropBlock(type, { list: listFrame(toList), index: to });
     }
 });
 </script>

@@ -32,13 +32,13 @@ export type DesignerPanel = 'steps' | 'data';
 export type DesignerView = 'step' | 'catalog' | 'talent';
 
 /**
- * What the properties drawer shows: one block of the step or talent page on the canvas (with `inner`, the block at
- * `inner` inside the frame at `index`), a path or a talent (by its
+ * What the properties drawer shows: one block of the step or talent page on the canvas (by its `path`: its index in
+ * the page's blocks, then in each frame down to it), a path or a talent (by its
  * place in the draft's `paths` or `talents`), a list (by its id; with `item`, the item at that place in it), or nothing (the step's properties). World
  * Settings open in a dialog from the top bar.
  */
 export type DesignerSelection =
-    | { kind: 'block'; index: number; inner?: number }
+    | { kind: 'block'; path: number[] }
     | { kind: 'path'; index: number }
     | { kind: 'talent'; index: number }
     | { kind: 'list'; id: string; item?: number }

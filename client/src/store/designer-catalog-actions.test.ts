@@ -47,7 +47,7 @@ describe('designer store: paths & talents', () => {
         store.open('catalog');
         expect(store.view).toBe('step');
         expect(store.blockOwner).toEqual({ kind: 'step', index: 0 });
-        store.selectBlock(0);
+        store.selectBlock([0]);
         store.selectCatalog();
         expect(store.view).toBe('catalog');
         expect(store.blockOwner).toBeNull();
@@ -84,11 +84,11 @@ describe('designer store: paths & talents', () => {
         store.open('catalog');
         store.selectTalentPage(2);
         store.addBlock('text');
-        expect(store.selection).toEqual({ kind: 'block', index: 1 });
-        store.updateBlock(1, { type: 'text', body: 'B' });
+        expect(store.selection).toEqual({ kind: 'block', path: [1] });
+        store.updateBlock([1], { type: 'text', body: 'B' });
         store.moveBlock(1, -1);
         expect(pageBodies(store, 2)).toEqual(['B', 'A']);
-        store.removeBlock(1);
+        store.removeBlock([1]);
         expect(pageBodies(store, 2)).toEqual(['B']);
         // The step is untouched.
         expect((store.steps[0] as { blocks: unknown[] }).blocks).toHaveLength(1);

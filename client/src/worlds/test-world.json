@@ -1331,26 +1331,33 @@
                     "bind": "identity.name"
                 },
                 {
-                    "type": "plus-minus",
-                    "prompt": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't.",
-                    "example": "e.g., Brave and rash, **not** quiet.",
-                    "source": "lists.traits",
-                    "plus": 2,
-                    "minus": 1,
-                    "plusLabel": "You are",
-                    "minusLabel": "You're really not",
-                    "bind": "personality.traits"
-                },
-                {
-                    "type": "plus-minus",
-                    "prompt": "Choose 2 **desires** that you strongly desire and 1 that you don't at all.",
-                    "example": "e.g., Love and thrills, **not** wealth.",
-                    "source": "lists.desires",
-                    "plus": 2,
-                    "minus": 1,
-                    "plusLabel": "You want",
-                    "minusLabel": "You really don't",
-                    "bind": "personality.desires"
+                    "type": "frame",
+                    "style": "none",
+                    "layout": "horizontal",
+                    "blocks": [
+                        {
+                            "type": "plus-minus",
+                            "prompt": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't.",
+                            "example": "e.g., Brave and rash, **not** quiet.",
+                            "source": "lists.traits",
+                            "plus": 2,
+                            "minus": 1,
+                            "plusLabel": "You are",
+                            "minusLabel": "You're really not",
+                            "bind": "personality.traits"
+                        },
+                        {
+                            "type": "plus-minus",
+                            "prompt": "Choose 2 **desires** that you strongly desire and 1 that you don't at all.",
+                            "example": "e.g., Love and thrills, **not** wealth.",
+                            "source": "lists.desires",
+                            "plus": 2,
+                            "minus": 1,
+                            "plusLabel": "You want",
+                            "minusLabel": "You really don't",
+                            "bind": "personality.desires"
+                        }
+                    ]
                 },
                 {
                     "type": "text",
