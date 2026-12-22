@@ -8,6 +8,7 @@
             :value="textValue(value)"
             :placeholder="placeholder"
             :data-field="name"
+            :aria-invalid="error ? 'true' : undefined"
             v-bind="NO_AUTOFILL"
             @input="onInput"
             @blur="emit('blur')"

@@ -220,7 +220,10 @@ describe('TheDesignerPage: Data', () => {
         expect(find('[data-list-item-details]')).toBeNull();
         await click('[data-list-item]:first-child [data-action="list-item-expand"]');
         expect(find('[data-list-item]:first-child [data-list-item-details] [data-field="text"]')).not.toBeNull();
-        expect(find('[data-list-item]:first-child [data-list="payload"]')).not.toBeNull();
+        const payload = find('[data-list-item]:first-child textarea[data-field="payload"]') as HTMLTextAreaElement;
+        expect(JSON.parse(payload.value)).toHaveLength(3);
+        await type('[data-list-item]:first-child textarea[data-field="payload"]', '["a", "b", "c"]');
+        expect(stored().items[0]).toMatchObject({ payload: ['a', 'b', 'c'] });
         await click('[data-list-properties] [data-action="list-item-add"]');
         expect(rows()).toHaveLength(testWorld.lists.backgrounds.items.length + 1);
         await click('[data-list-item]:last-child [data-action="list-item-remove"]');

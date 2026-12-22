@@ -389,6 +389,8 @@
             "stat-max": "Max per stat",
             "path-from": "Path from",
             "path-from-hint": "The bind that holds the chosen path.",
+            "payload-target": "Payload goes to",
+            "payload-target-hint": "The bind a picked item’s payload is written to, e.g. background.wises. Leave empty to ignore payloads.",
             "mode": "Mode",
             "picks": "Picks",
             "picks-hint": "Talents picked besides the core talent.",
@@ -505,11 +507,8 @@
             "collapse": "Hide text and payload",
             "text": "Text",
             "payload": "Payload",
-            "payload-hint": "Picking this item writes these values into other fields, e.g. a background’s wises.",
-            "payload-bind": "Payload field {n}",
-            "payload-values": "Values",
-            "add-payload": "Add field",
-            "add-value": "Add value"
+            "payload-hint": "Any JSON value, e.g. a background’s wises: [\"Wise 1\", \"Wise 2\"]. A Choice block that offers this item writes it to its “Payload goes to” field. Leave empty for no payload.",
+            "payload-invalid": "This isn’t valid JSON yet, so it isn’t saved."
         },
         "Data": {
             "filter": {

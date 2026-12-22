@@ -43,7 +43,7 @@
                 optional
                 @update="emit('text', $event)"
             />
-            <PayloadEditor :value="payload" :bind-options="bindOptions" @update="emit('payload', $event)" />
+            <PayloadEditor :value="payload" @update="emit('payload', $event)" />
         </div>
     </li>
 </template>
@@ -63,15 +63,14 @@ defineProps<{
     index: number;
     label: string;
     text?: string;
-    payload?: Record<string, unknown>;
+    payload?: unknown;
     expanded: boolean;
     removable: boolean;
-    bindOptions: readonly string[];
 }>();
 const emit = defineEmits<{
     label: [value: string];
     text: [value: string | undefined];
-    payload: [value: Record<string, unknown> | undefined];
+    payload: [value: unknown];
     toggle: [];
     remove: [];
 }>();

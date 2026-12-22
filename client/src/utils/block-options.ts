@@ -14,7 +14,8 @@ export interface BlockOption {
     text?: string;
     /** Set on a path option: its core talent's name, for the path card. */
     path?: { coreTalent?: string };
-    payload?: Record<string, PayloadValue>;
+    /** A list item's payload, which a Choice block writes to its `payloadTarget`. */
+    payload?: PayloadValue;
 }
 
 function fromItem(entry: ListItem): BlockOption {

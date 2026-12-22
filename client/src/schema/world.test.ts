@@ -184,13 +184,39 @@ describe('parseWorld', () => {
         expect(parseWorld(shared).ok).toBe(true);
     });
 
-    it('rejects payloads that write to unknown binds or with wrong values', () => {
+    it('takes any JSON value as a list item payload', () => {
+        for (const payload of ['x', 3, true, null, ['a'], { a: [1, { b: 'c' }] }]) {
+            const w = world();
+            w.lists.extra = { items: [{ id: 'one', label: 'One', payload }] };
+            expect(errorsOf(parseWorld(w))).toEqual([]);
+        }
+    });
+
+    it("flags a payload target that isn't a bind, or the block's own bind", () => {
+        const w = world() as unknown as { steps: { blocks: Record<string, unknown>[] }[] };
+        w.steps[1].blocks[1].payloadTarget = 'background.knacks';
+        expectError(w, 'steps[1].blocks[1].payloadTarget', /not an existing bind/);
+        w.steps[1].blocks[1].payloadTarget = 'background';
+        expectError(w, 'steps[1].blocks[1].payloadTarget', /own bind/);
+    });
+
+    it("flags a payload on the source list that the target block can't take", () => {
         const w = world();
         const entry = w.lists.backgrounds.items[0];
         if (typeof entry === 'string') throw new Error('fixture changed');
-        entry.payload = { 'background.knacks': ['x'], 'background.wises': ['a', 'b', 'c', 'd'] };
-        expectError(w, 'lists.backgrounds.items[0].payload["background.knacks"]', /not an existing bind/);
-        expectError(w, 'lists.backgrounds.items[0].payload["background.wises"]');
+        entry.payload = ['a', 'b', 'c', 'd'];
+        expectError(w, 'steps[1].blocks[1].payloadTarget', /"charlatan" in list "backgrounds"/);
+        entry.payload = { 'background.wises': ['a', 'b', 'c'] };
+        expectError(w, 'steps[1].blocks[1].payloadTarget', /doesn't fit "background.wises"/);
+    });
+
+    it('ignores payloads when the block has no target', () => {
+        const w = world() as unknown as { steps: { blocks: Record<string, unknown>[] }[]; lists: World['lists'] };
+        delete w.steps[1].blocks[1].payloadTarget;
+        const entry = w.lists.backgrounds.items[0];
+        if (typeof entry === 'string') throw new Error('fixture changed');
+        entry.payload = 42;
+        expect(errorsOf(parseWorld(w))).toEqual([]);
     });
 
     it('reports shape errors with JSON paths', () => {

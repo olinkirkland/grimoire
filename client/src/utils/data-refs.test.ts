@@ -96,9 +96,9 @@ describe('renameDataId', () => {
         expect(bulwark.prerequisites).toEqual([{ kind: 'path', path: 'martial.fighter' }]);
     });
 
-    it('renames talent prerequisites, text variables and payload keys', () => {
+    it('renames talent prerequisites, text variables and payload targets, leaving payloads alone', () => {
         const document = {
-            lists: { l: { items: [{ id: 'x', label: 'X', payload: { 'talents.a.pick': 'y', other: 'z' } }] } },
+            lists: { l: { items: [{ id: 'x', label: 'X', payload: { 'talents.a.pick': 'y' } }] } },
             talents: [
                 { id: 'a', blocks: [{ type: 'text', body: 'You picked {{ talents.a.pick }} and {{talents.ab.x}}' }] },
                 {
@@ -109,11 +109,18 @@ describe('renameDataId', () => {
                     ]
                 }
             ],
-            steps: [{ blocks: [{ type: 'talent-picker', pathFrom: 'talents.a', bind: 'talents.a.pick' }] }]
+            steps: [
+                {
+                    blocks: [
+                        { type: 'talent-picker', pathFrom: 'talents.a', bind: 'talents.a.pick' },
+                        { type: 'choice', source: 'lists.l', bind: 'c', payloadTarget: 'talents.a.pick' }
+                    ]
+                }
+            ]
         } as unknown as WorldDocument;
         const after = renameDataId(document, 'talent', 0, 'z');
         expect(after).toEqual({
-            lists: { l: { items: [{ id: 'x', label: 'X', payload: { 'talents.z.pick': 'y', other: 'z' } }] } },
+            lists: { l: { items: [{ id: 'x', label: 'X', payload: { 'talents.a.pick': 'y' } }] } },
             talents: [
                 { id: 'z', blocks: [{ type: 'text', body: 'You picked {{ talents.z.pick }} and {{talents.ab.x}}' }] },
                 {
@@ -124,7 +131,14 @@ describe('renameDataId', () => {
                     ]
                 }
             ],
-            steps: [{ blocks: [{ type: 'talent-picker', pathFrom: 'talents.z', bind: 'talents.z.pick' }] }]
+            steps: [
+                {
+                    blocks: [
+                        { type: 'talent-picker', pathFrom: 'talents.z', bind: 'talents.z.pick' },
+                        { type: 'choice', source: 'lists.l', bind: 'c', payloadTarget: 'talents.z.pick' }
+                    ]
+                }
+            ]
         });
     });
 
