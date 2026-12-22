@@ -10,7 +10,7 @@
             <span class="character-card__portrait flex-none" data-card-portrait>
                 <PortraitImage :src="summary.portrait" alt="" />
             </span>
-            <span class="self-stretch min-w-0 grow pr-10 flex flex-col items-start gap-3">
+            <span class="self-stretch min-w-0 grow pr-14 flex flex-col items-start gap-3">
                 <span class="character-card__name" data-card-name>{{ summary.name }}</span>
                 <Badge v-if="summary.path" class="character-card__path" data-card-path>{{ summary.path }}</Badge>
                 <span class="character-card__world" data-card-world>{{ summary.world }}</span>
@@ -23,7 +23,7 @@
         <Button
             square
             danger
-            class="character-card__delete absolute top-3 right-3"
+            class="character-card__delete"
             data-action="delete-character"
             :aria-label="t('HomeDeck.delete-named', { name: summary.name })"
             v-tooltip="t('HomeDeck.delete')"
@@ -75,6 +75,13 @@ const { t } = useI18n();
         outline: 2px solid var(--primary-dark);
         outline-offset: 2px;
     }
+}
+
+// Over the card's top-right corner. `.btn` sets position: relative, so this needs more specificity than it.
+.character-card-wrap > .character-card__delete {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
 }
 
 .character-card__portrait {
