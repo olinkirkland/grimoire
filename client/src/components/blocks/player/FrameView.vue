@@ -2,7 +2,7 @@
     <component
         :is="panel ? Card : 'div'"
         v-bind="panel ? { glass: block.style === 'glass' } : {}"
-        class="frame-view w-full"
+        class="frame-view frame-container w-full"
         :class="[`frame-view--${block.style}`, { 'frame-view--panel': panel }]"
         :data-frame="block.style"
         :data-layout="block.layout"

@@ -1,8 +1,8 @@
 <template>
     <div class="pick-reject flex flex-col gap-3 w-full">
         <Card inset>
-            <ul class="pick-reject__items grid grid-cols-3 max-md:grid-cols-2 gap-x-2 w-full">
-                <li v-for="item in items" :key="item.id" class="overflow-hidden">
+            <ul class="pick-reject__items grid gap-x-2 w-full">
+                <li v-for="item in items" :key="item.id" class="min-w-0">
                     <button
                         type="button"
                         class="pick-reject__item flex items-center gap-3 w-full py-1 px-2"
@@ -11,7 +11,7 @@
                         @click="cycle(item.id)"
                     >
                         <i class="pick-reject__mark" :class="iconOf(item.id)" aria-hidden="true"></i>
-                        <span class="pick-reject__label overflow-hidden">{{ item.label }}</span>
+                        <span class="pick-reject__label min-w-0">{{ item.label }}</span>
                     </button>
                 </li>
             </ul>
@@ -81,6 +81,12 @@ function cycle(id: string) {
 </script>
 
 <style scoped lang="scss">
+// The columns follow the list's own width, not the viewport: as many as fit (three in a full-width view), each at least
+// 11rem wide. Long labels wrap instead of being cut off.
+.pick-reject__items {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+
 .pick-reject__item {
     background: none;
     border: none;
@@ -107,8 +113,7 @@ function cycle(id: string) {
 }
 
 .pick-reject__label {
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .pick-reject__tally {

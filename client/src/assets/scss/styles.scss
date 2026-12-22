@@ -338,14 +338,19 @@ section {
 }
 
 // A frame's horizontal layout (`utils/frame-layout.ts`): its blocks side by side in equal columns, stacked one under
-// another under the `max-md` breakpoint (768px).
+// another when the frame itself is narrower than 40rem (a container query on `.frame-container`, the frame's own box,
+// so a narrow designer canvas stacks them too).
+.frame-container {
+    container-type: inline-size;
+}
+
 .frame-layout--horizontal {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     align-items: start;
 
-    @media (width < 48rem) {
+    @container (width < 40rem) {
         grid-auto-flow: row;
     }
 }
