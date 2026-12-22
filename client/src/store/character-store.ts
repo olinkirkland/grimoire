@@ -169,6 +169,12 @@ export const useCharacterStore = defineStore('character', () => {
         );
     }
 
+    /** Deletes a world from the library, keeping its characters readable first. Returns whether it was removed. */
+    function deleteWorld(worldId: string): boolean {
+        keepWorld(worldId);
+        return worldStore.remove(worldId);
+    }
+
     load();
     watch(characters, save, { deep: true });
     watch(currentId, (id) => void writeCurrentCharacterId(id));
@@ -288,6 +294,7 @@ export const useCharacterStore = defineStore('character', () => {
         isListed,
         worldOf,
         keepWorld,
+        deleteWorld,
         dismissNotice
     };
 });

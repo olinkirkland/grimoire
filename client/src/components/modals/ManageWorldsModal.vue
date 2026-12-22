@@ -129,7 +129,7 @@ const pendingCount = computed(
 );
 
 function onDelete() {
-    if (pendingDelete.value) worldStore.remove(pendingDelete.value.id);
+    if (pendingDelete.value) characterStore.deleteWorld(pendingDelete.value.id);
     pendingDelete.value = null;
 }
 

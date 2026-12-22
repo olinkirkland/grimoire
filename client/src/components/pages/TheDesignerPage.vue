@@ -88,7 +88,6 @@ import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
 import { useDesignerStore, type DesignerOpenResult } from '@/store/designer-store';
 import { useCharacterStore } from '@/store/character-store';
-import { useWorldStore } from '@/store/world-store';
 import { dataItems, sortedDataItems } from '@/utils/designer-data';
 import { downloadJson } from '@/utils/file-util';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -109,7 +108,6 @@ const route = useRoute();
 const router = useRouter();
 const designer = useDesignerStore();
 
-const worldStore = useWorldStore();
 const characterStore = useCharacterStore();
 
 const status = ref<DesignerOpenResult>('missing');
@@ -164,8 +162,7 @@ function onDeleteWorld() {
     if (!id) return;
     leaving = true;
     // Its characters stay, read from the copy of the world they carry.
-    characterStore.keepWorld(id);
-    worldStore.remove(id);
+    characterStore.deleteWorld(id);
     void router.push({ name: PageName.HOME }).finally(() => {
         leaving = false;
     });
