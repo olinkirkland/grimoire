@@ -173,6 +173,27 @@ describe('Deleting a world', () => {
         expect(characters.characters).toHaveLength(2);
         unmount();
     });
+
+    it('keeps the characters readable after a reload, even when another character is saved after the delete', async () => {
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
+        const mine = { ...sampleCharacter(), id: 'a', worldId: 'other-world', worldSnapshot: {} };
+        const theirs = { ...sampleCharacter(), id: 'b' };
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([mine, theirs]));
+        const { characters, unmount } = await mountHome();
+        await openManage();
+        await click('[data-world-row="other-world"] [data-action="delete-world"]');
+        await click('[data-action="confirm-delete-world"]');
+        characters.select('b');
+        characters.setField('identity.name', 'Edited');
+        await nextTick();
+        unmount();
+
+        setActivePinia(createPinia());
+        const reloaded = useCharacterStore();
+        expect(reloaded.notice).toBeNull();
+        expect(reloaded.characters).toHaveLength(2);
+        expect(reloaded.worldOf(reloaded.characters.find((entry) => entry.id === 'a')!)?.name).toBe('Other World');
+    });
 });
 
 describe('opening a character', () => {

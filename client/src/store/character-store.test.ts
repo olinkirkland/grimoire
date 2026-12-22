@@ -212,6 +212,26 @@ describe('character store', () => {
         expect(reloaded.worldOf(reloaded.characters[0])?.name).toBe('Mine');
     });
 
+    it('keeps a character of a deleted world through a reload, even after another character is edited', async () => {
+        const mine = { ...testWorld, id: 'mine', name: 'Mine' };
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([mine]));
+        const old = { ...sample('a', 'Ilsa'), worldId: 'mine', worldSnapshot: {} };
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([old, sample('b', 'Bram')]));
+        const store = useCharacterStore();
+        expect(store.characters).toHaveLength(2);
+
+        expect(store.deleteWorld('mine')).toBe(true);
+        store.select('b');
+        store.setField('identity.name', 'Bramble');
+        await nextTick();
+
+        setActivePinia(createPinia());
+        const reloaded = useCharacterStore();
+        expect(reloaded.notice).toBeNull();
+        expect(reloaded.characters).toHaveLength(2);
+        expect(reloaded.worldOf(reloaded.characters.find((entry) => entry.id === 'a')!)?.name).toBe('Mine');
+    });
+
     it('fills the world snapshot when it saves', async () => {
         const store = useCharacterStore();
         store.setField('path', 'wizard');
