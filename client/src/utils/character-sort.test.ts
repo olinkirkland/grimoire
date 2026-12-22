@@ -7,6 +7,7 @@ const summary = (id: string, name: string, editedAt?: string): CharacterSummary 
     name,
     path: '',
     world: 'Grimwild',
+    portrait: null,
     ...(editedAt ? { editedAt } : {})
 });
 

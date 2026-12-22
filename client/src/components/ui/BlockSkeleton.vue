@@ -10,6 +10,12 @@
             <span class="sk sk-bar sk-w-4"></span>
             <span class="sk sk-box sk-h-4 sk-w-10"></span>
         </template>
+        <template v-else-if="type === 'image-picker'">
+            <div class="sk-row">
+                <span v-for="tile in 4" :key="tile" class="sk sk-box sk-square sk-grow"></span>
+            </div>
+            <span class="sk sk-box sk-h-3 sk-w-10"></span>
+        </template>
         <template v-else-if="type === 'text-list'">
             <span class="sk sk-box sk-h-3 sk-w-10"></span>
             <span class="sk sk-box sk-h-3 sk-w-10"></span>
