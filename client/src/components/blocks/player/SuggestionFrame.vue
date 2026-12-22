@@ -1,12 +1,6 @@
 <template>
     <ReferenceCard :label="t('Create.Suggestion.badge')" class="suggestion-frame w-full" data-suggestion>
-        <div class="flex items-center gap-4 max-md:flex-wrap">
-            <p v-if="text" class="suggestion-frame__text grow min-w-0" data-suggestion-text>
-                {{ text }}
-            </p>
-            <div v-else class="grow"></div>
-            <slot></slot>
-        </div>
+        <p v-if="text" class="suggestion-frame__text" data-suggestion-text>{{ text }}</p>
     </ReferenceCard>
 </template>
 
@@ -14,8 +8,8 @@
 import ReferenceCard from '@/components/ui/ReferenceCard.vue';
 import { useI18n } from 'vue-i18n';
 
-// The suggestion frame: a gray ribbon (the Text blocks' badge), the designer's prompt and, in the slot, the
-// buttons (Input Text puts its SuggestionButtons here; an Input Text List puts them beside each entry instead).
+// The suggestion frame: a gray ribbon (the Text blocks' badge), and the designer's prompt. The buttons live
+// inside the input (InputGroup's append slot), not here.
 defineProps<{ text?: string }>();
 const { t } = useI18n();
 </script>

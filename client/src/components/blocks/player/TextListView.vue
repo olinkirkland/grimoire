@@ -9,14 +9,15 @@
                     @update:model-value="(text: string) => onInput(index, text)"
                 >
                     <span>#{{ index + 1 }}</span>
+                    <template v-if="suggestions[index]" #append>
+                        <SuggestionButtons
+                            compact
+                            :entry="index + 1"
+                            :suggestion="suggestions[index]"
+                            @fill="(text: string) => onInput(index, text)"
+                        />
+                    </template>
                 </InputGroup>
-                <SuggestionButtons
-                    v-if="suggestions[index]"
-                    compact
-                    :entry="index + 1"
-                    :suggestion="suggestions[index]"
-                    @fill="(text: string) => onInput(index, text)"
-                />
                 <Button
                     v-if="index >= block.count"
                     square
@@ -50,7 +51,7 @@ import { useCharacterFields, useStringListField } from './use-field';
 
 // One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile. With a
 // suggestion, its frame (ribbon + prompt) sits above the list and each entry has its own Randomize and dialog
-// buttons, which fill that entry: from the shared suggestion, or from the entry's own ("Different per entry").
+// buttons inside its input (InputGroup's append slot), which fill that entry: from the shared suggestion, or from the entry's own ("Different per entry").
 const props = defineProps<{ block: TextListBlock }>();
 const { t } = useI18n();
 const { write } = useCharacterFields();
