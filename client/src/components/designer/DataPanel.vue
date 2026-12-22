@@ -16,7 +16,11 @@
             <TextInput
                 :label="t('Designer.Data.search')"
                 name="data-search"
-                :placeholder="t('Designer.Data.search-placeholder')"
+                :placeholder="
+                    designer.dataFilter === 'list'
+                        ? t('Designer.Data.search-placeholder-list')
+                        : t('Designer.Data.search-placeholder')
+                "
                 :value="designer.dataQuery"
                 @update="designer.setDataQuery($event ?? '')"
             />

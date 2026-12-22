@@ -54,7 +54,7 @@ describe('TheHomePage', () => {
         document.body.innerHTML = '';
     });
 
-    it('has the logo, tagline, Manage Worlds and Settings in the header, and no world panel', async () => {
+    it('has the logo, tagline, Manage Systems and Settings in the header, and no world panel', async () => {
         const { root, unmount } = await mountHome();
         const header = root.querySelector('[data-home-header]');
         expect(header?.querySelector('h1')?.textContent).toBe('Grimoire');
@@ -214,7 +214,7 @@ describe('TheHomePage', () => {
         [
             'invalid answers',
             JSON.stringify({ ...sampleCharacter(), fields: { path: 'bard' } }),
-            "doesn't match its world"
+            "doesn't match its system"
         ]
     ])('rejects an import with %s and says why', async (_, text, message) => {
         const { root, store, unmount } = await mountHome();
@@ -242,5 +242,53 @@ describe('TheHomePage', () => {
         await nextTick();
         await vi.waitFor(() => expect(document.body.querySelector('[data-app-settings]')).toBeNull());
         unmount();
+    });
+
+    describe('deleting a character', () => {
+        const seed = () =>
+            localStorage.setItem(
+                CHARACTERS_KEY,
+                JSON.stringify([character('c1', 'Older', ago(5)), character('c2', 'Newest', ago(1))])
+            );
+        const modal = () => document.body.querySelector<HTMLElement>('[data-modal="delete-character"]');
+        const press = async (selector: string) => {
+            document.body.querySelector<HTMLElement>(selector)?.click();
+            await nextTick();
+        };
+        const askDelete = async (root: HTMLElement, name: string) => {
+            const card = Array.from(root.querySelectorAll('li')).find((li) => li.textContent?.includes(name));
+            card?.querySelector<HTMLElement>('[data-action="delete-character"]')?.click();
+            await nextTick();
+        };
+
+        it('asks first, then removes the character on confirm; Continue moves to the next most recent', async () => {
+            seed();
+            const { root, store, unmount } = await mountHome();
+            expect(root.querySelector('[data-continue-name]')?.textContent).toContain('Newest');
+            await askDelete(root, 'Newest');
+            expect(router.currentRoute.value.path).toBe('/');
+            expect(modal()?.textContent).toContain("Delete Newest? This can't be undone.");
+            expect(store.characters).toHaveLength(2);
+            await press('[data-modal="delete-character"] [data-action="confirm-delete"]');
+            expect(store.characters.map((entry) => entry.id)).toEqual(['c1']);
+            expect(cardNames(root)).toEqual(['Older']);
+            expect(root.querySelector('[data-continue-name]')?.textContent).toContain('Older');
+            await askDelete(root, 'Older');
+            await press('[data-modal="delete-character"] [data-action="confirm-delete"]');
+            expect(store.characters).toHaveLength(0);
+            expect(root.querySelector('[data-continue-row]')).toBeNull();
+            unmount();
+        });
+
+        it('keeps the character on cancel', async () => {
+            seed();
+            const { root, store, unmount } = await mountHome();
+            await askDelete(root, 'Older');
+            expect(modal()).not.toBeNull();
+            await press('[data-modal="delete-character"] [data-action="cancel-delete"]');
+            expect(store.characters).toHaveLength(2);
+            expect(cardNames(root)).toHaveLength(2);
+            unmount();
+        });
     });
 });

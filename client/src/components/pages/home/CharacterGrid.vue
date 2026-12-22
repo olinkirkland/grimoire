@@ -17,7 +17,12 @@
         </div>
         <ul class="grid grid-cols-3 gap-6 max-md:grid-cols-1">
             <li v-for="summary in summaries" :key="summary.id">
-                <CharacterCard :summary="summary" :edited="editedLabel(summary)" @open="emit('open', $event)" />
+                <CharacterCard
+                    :summary="summary"
+                    :edited="editedLabel(summary)"
+                    @open="emit('open', $event)"
+                    @delete="emit('delete', $event)"
+                />
             </li>
         </ul>
     </section>
@@ -34,7 +39,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{ summaries: CharacterSummary[]; sort: CharacterSort; now: Date }>();
-const emit = defineEmits<{ open: [id: string]; sort: [sort: CharacterSort] }>();
+const emit = defineEmits<{ open: [id: string]; delete: [id: string]; sort: [sort: CharacterSort] }>();
 const { t, locale } = useI18n();
 
 const sortOptions = computed(() => [
