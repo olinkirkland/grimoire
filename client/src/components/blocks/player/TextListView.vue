@@ -2,7 +2,7 @@
     <Card class="text-list">
         <SuggestionFrame v-if="block.suggestion?.enabled && block.suggestion.text" :text="block.suggestion.text" />
         <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
-            <li v-for="(item, index) in slots" :key="index" class="flex gap-2">
+            <li v-for="(item, index) in slots" :key="index" class="flex flex-col gap-1">
                 <InputGroup
                     :model-value="item"
                     :placeholder="entryPlaceholder(block, index)"
@@ -18,15 +18,15 @@
                         />
                     </template>
                 </InputGroup>
-                <Button
+                <TextLink
                     v-if="index >= block.count"
-                    square
-                    :title="t('Create.TextList.remove')"
-                    :aria-label="t('Create.TextList.remove')"
+                    class="self-start"
+                    data-action="remove-entry"
+                    :aria-label="t('Create.TextList.remove-entry', { n: index + 1 })"
                     @click="onRemove(index)"
                 >
-                    <i class="fas fa-trash"></i>
-                </Button>
+                    {{ t('Create.TextList.remove') }}
+                </TextLink>
             </li>
         </ul>
         <div v-if="canGrow">
@@ -43,6 +43,7 @@ import { entryPlaceholder, entrySuggestion, textListLimit, type TextListBlock } 
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
+import TextLink from '@/components/ui/TextLink.vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionButtons from './SuggestionButtons.vue';
