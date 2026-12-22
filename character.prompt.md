@@ -7,4 +7,6 @@
 
 ## Prompt Template
 
-Create a single loose, impressionistic, heavily abstracted watercolor portrait of a **Wood Elf Ranger with olive skin, pointed ears, a forest-green hood, and a wooden bow strapped across her back** in this exact style. The face should remain soft and semi-obscured by blurry washes of light and shadow, with subtle, realistic eyes suggested through delicate, out-of-focus dabs of pigment rather than sharp outlines or cartoony details, fading organically into unpainted white paper with loose paint splatters and wet-on-wet color blooms.
+Create a single loose, impressionistic, heavily abstracted watercolor portrait of a (description follows) in this exact style. The face should remain soft and semi-obscured by blurry washes of light and shadow, with subtle, realistic eyes suggested through delicate, out-of-focus dabs of pigment rather than sharp outlines or cartoony details, fading organically into unpainted white paper with loose paint splatters and wet-on-wet color blooms.
+
+Description:
