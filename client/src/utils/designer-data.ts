@@ -30,7 +30,7 @@ export type DataItem =
           page: boolean;
           tags: string[];
       }
-    | { kind: 'list'; key: string; id: string; name: string; tags: string[] };
+    | { kind: 'list'; key: string; id: string; name: string };
 
 function record(value: unknown): Record<string, unknown> | null {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -55,13 +55,9 @@ export function rawTags(item: unknown): string[] {
     return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string' && !!tag) : [];
 }
 
-/** Every tag used in the draft by paths, talents and lists, each once, sorted. For suggestions only. */
+/** Every tag used in the draft by paths and talents, each once, sorted. For suggestions only. */
 export function allTags(document: WorldDocument): string[] {
-    const stored = [
-        ...rawItems(document, 'paths'),
-        ...rawItems(document, 'talents'),
-        ...Object.values(rawLists(document))
-    ];
+    const stored = [...rawItems(document, 'paths'), ...rawItems(document, 'talents')];
     return [...new Set(stored.flatMap(rawTags))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 }
 
@@ -89,8 +85,7 @@ export function dataItems(document: WorldDocument): DataItem[] {
         kind: 'list',
         key: `list-${id}`,
         id,
-        name: rawListName(id, raw),
-        tags: rawTags(raw)
+        name: rawListName(id, raw)
     }));
     return [...paths, ...talents, ...lists];
 }
@@ -108,12 +103,12 @@ export function sortedDataItems(items: readonly DataItem[], filter: DataKind): D
     return [...kept.filter(isCoreItem).sort(byName), ...kept.filter((item) => !isCoreItem(item)).sort(byName)];
 }
 
-/** The items of one kind whose name, id or a tag holds `query` (any case, spaces around it ignored), in list order. */
+/** The items of one kind whose name, id or (paths and talents) a tag holds `query` (any case, spaces around it ignored), in list order. */
 export function filterDataItems(items: readonly DataItem[], filter: DataKind, query: string): DataItem[] {
     const needle = query.trim().toLowerCase();
     const has = (text: string) => text.toLowerCase().includes(needle);
     return sortedDataItems(items, filter).filter(
-        (item) => !needle || has(item.name) || has(item.id) || item.tags.some(has)
+        (item) => !needle || has(item.name) || has(item.id) || (item.kind !== 'list' && item.tags.some(has))
     );
 }
 
@@ -131,15 +126,6 @@ export function setListLabel(document: WorldDocument, id: string, label: string)
     const list = record(lists[id]);
     if (!list) return document;
     return { ...document, lists: { ...lists, [id]: { ...list, label } } };
-}
-
-/** Sets a list's tags (an empty list removes the key). A list that isn't an object is left alone. */
-export function setListTags(document: WorldDocument, id: string, tags: string[]): WorldDocument {
-    const lists = rawLists(document);
-    const list = record(lists[id]);
-    if (!list) return document;
-    const { tags: _old, ...rest } = list;
-    return { ...document, lists: { ...lists, [id]: tags.length ? { ...rest, tags } : rest } };
 }
 
 /** Stored names new Data gets, before `uniqueName` numbers them. Plain English: they go into the World JSON. */

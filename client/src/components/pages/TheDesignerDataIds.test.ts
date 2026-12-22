@@ -76,17 +76,17 @@ describe('TheDesignerPage: Data ids', () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="list"]');
-        await click('[data-data-item="list-magic-schools"] [data-action="select-data"]');
+        await click('[data-data-item="list-magic.schools"] [data-action="select-data"]');
         const designer = useDesignerStore();
         expect(designer.loaded?.errors).toEqual([]);
         await click('[data-data-properties] [data-action="remove-list"]');
         expect(find('[data-remove-list]')?.textContent).toContain('2 places in the world still use it');
         await click('[data-action="confirm-remove-list"]');
-        expect(Object.keys(designer.draft?.lists as object)).not.toContain('magic-schools');
-        expect(find('[data-data-item="list-magic-schools"]')).toBeNull();
+        expect(Object.keys(designer.draft?.lists as object)).not.toContain('magic.schools');
+        expect(find('[data-data-item="list-magic.schools"]')).toBeNull();
         // Another list is selected; nothing points at the removed one.
         expect(designer.selection?.kind).toBe('list');
-        expect(designer.selection?.kind === 'list' && designer.selection.id).not.toBe('magic-schools');
+        expect(designer.selection?.kind === 'list' && designer.selection.id).not.toBe('magic.schools');
         expect(designer.loaded?.errors.length).toBe(2);
     });
 
@@ -122,9 +122,8 @@ describe('TheDesignerPage: Data ids', () => {
         expect(wizard?.coreTalent).toBe('magic.spellcraft');
         expect(designer.loaded?.errors).toEqual([]);
         expect(idField().value).toBe('magic.spellcraft');
-        // The talent now sits in a "magic" folder, still selected.
-        const folder = find('[data-data-folder="magic"]');
-        expect(folder?.querySelector('[data-folder-count]')?.textContent).toBe('1');
+        // The talent now sits under a "magic" header, still selected.
+        expect(find('[data-data-header="magic"]')?.textContent?.trim()).toBe('magic');
         expect(find('[data-data-item][aria-current], [data-data-item] [aria-current]')).not.toBeNull();
     });
 
@@ -132,7 +131,7 @@ describe('TheDesignerPage: Data ids', () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="list"]');
-        await click('[data-data-item="list-traits"] [data-action="select-data"]');
+        await click('[data-data-item="list-story.traits"] [data-action="select-data"]');
         await retype('personality.traits');
         const designer = useDesignerStore();
         expect(designer.selection).toEqual({ kind: 'list', id: 'personality.traits' });
@@ -140,29 +139,23 @@ describe('TheDesignerPage: Data ids', () => {
         expect(find('[data-data-properties] [data-item-missing]')).toBeNull();
     });
 
-    it('shows dotted ids as folders that open and close, and opens them for a search', async () => {
+    it('shows dotted ids under static category headers, kept for a search', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await click('[data-filter="list"]');
-        for (const id of ['look-age', 'look-body']) {
-            await click(`[data-data-item="list-${id}"] [data-action="select-data"]`);
-            await retype(id.replace('look-', 'look.'));
-        }
-        const folder = () => find('[data-data-folder="look"]');
-        expect(folder()?.querySelector('[data-folder-count]')?.textContent).toBe('2');
-        expect(folder()?.querySelector('button')?.getAttribute('aria-expanded')).toBe('true');
+        const header = (path: string) => find(`[data-data-header="${path}"]`);
+        expect(header('look')?.textContent?.trim()).toBe('look');
+        expect(header('magic.spell')?.textContent?.trim()).toBe('spell');
+        // Headers are labels: nothing to click.
+        expect(header('look')?.querySelector('button')).toBeNull();
         expect(find('[data-data-item="list-look.age"]')).not.toBeNull();
-        await click('[data-data-folder="look"] [data-action="toggle-folder"]');
-        expect(folder()?.querySelector('button')?.getAttribute('aria-expanded')).toBe('false');
-        expect(find('[data-data-item="list-look.age"]')).toBeNull();
-        // The selected list was inside, so selecting another one there opens nothing until a search.
-        await click('[data-data-item="list-traits"] [data-action="select-data"]');
         await type('[data-field="data-search"]', 'look.a');
+        expect(header('look')).not.toBeNull();
+        expect(header('names')).toBeNull();
         expect(find('[data-data-item="list-look.age"]')).not.toBeNull();
         expect(find('[data-data-item="list-look.body"]')).toBeNull();
-        expect(folder()?.querySelector('[data-folder-count]')?.textContent).toBe('1');
         await type('[data-field="data-search"]', '');
-        expect(find('[data-data-item="list-look.age"]')).toBeNull();
+        expect(header('names')).not.toBeNull();
         expect(dataNames().length).toBeGreaterThan(0);
     });
 });

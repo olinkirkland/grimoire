@@ -506,8 +506,6 @@
             "name": "Name",
             "items": "Items",
             "add-item": "Add item",
-            "tags": "Tags",
-            "tags-hint": "Only help you find this list (e.g. names). They don't count for tag prerequisites.",
             "remove": "Remove list",
             "remove-title": "Remove this list?",
             "remove-body": "“{name}” will be removed from the draft. Nothing in the world uses it. | “{name}” will be removed from the draft. 1 place in the world still uses it; the Problems panel will list it. | “{name}” will be removed from the draft. {n} places in the world still use it; the Problems panel will list them."
@@ -577,9 +575,7 @@
                 "dots": "Dots can't start or end an id, or come two in a row.",
                 "hyphens": "Hyphens can't start or end a part of an id, or come two in a row.",
                 "taken": "Another item of this kind already has this id."
-            },
-            "folder-expand": "Show {name}",
-            "folder-collapse": "Hide {name}"
+            }
         },
         "New": {
             "name": "Name",

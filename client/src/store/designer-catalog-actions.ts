@@ -16,7 +16,6 @@ import {
     isSelectedData,
     removeList as removeDraftList,
     setListLabel,
-    setListTags,
     sortedDataItems,
     UNTITLED_DATA,
     type DataKind
@@ -210,11 +209,6 @@ export function catalogActions(context: CatalogContext) {
         return true;
     }
 
-    /** Sets a list's tags (an empty list removes them). */
-    function setListTagList(id: string, tags: string[]) {
-        if (draft.value) update(setListTags(draft.value, id, tags));
-    }
-
     /** Sets one field of a path or talent (`undefined` removes it). */
     function setField(key: CatalogKey, index: number, field: string, value: unknown) {
         if (!draft.value) return;
@@ -252,7 +246,6 @@ export function catalogActions(context: CatalogContext) {
         setDataQuery: (query: string) => {
             dataQuery.value = query;
         },
-        setListTags: setListTagList,
         addPath,
         addList,
         addData,

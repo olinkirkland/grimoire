@@ -77,7 +77,7 @@ describe('parseWorld', () => {
         const b = w.steps[s].blocks.findIndex((block) => block.type === 'text-field');
         const block = w.steps[s].blocks[b];
         if (block.type !== 'text-field') throw new Error('fixture changed');
-        block.suggestion = { type: 'list', lists: ['heritage-folk', 'nope'] };
+        block.suggestion = { type: 'list', lists: ['heritage.folk', 'nope'] };
         expectError(w, `steps[${s}].blocks[${b}].suggestion.lists[1]`, /Suggestion list "nope" is not in World Data/);
     });
 
@@ -102,7 +102,7 @@ describe('parseWorld', () => {
         const b = w.steps[s].blocks.findIndex((block) => block.type === 'text-list');
         const block = w.steps[s].blocks[b];
         if (block.type !== 'text-list' || !block.suggestion?.entries) throw new Error('fixture changed');
-        block.suggestion.entries[2].lists = ['look-voice', 'nope'];
+        block.suggestion.entries[2].lists = ['look.voice', 'nope'];
         expectError(
             w,
             `steps[${s}].blocks[${b}].suggestion.entries[2].lists[1]`,
@@ -139,17 +139,10 @@ describe('parseWorld', () => {
         expectError(w, 'lists.extra.items');
     });
 
-    it('accepts list tags, which never satisfy a tag prerequisite', () => {
+    it('rejects list tags (lists have none)', () => {
         const w = world();
-        w.lists.backgrounds.tags = ['names'];
-        expect(errorsOf(parseWorld(w))).toEqual([]);
-        w.lists.backgrounds.tags = [''];
-        expectError(w, 'lists.backgrounds.tags[0]');
-        const only = world();
-        only.lists.backgrounds.tags = ['only-on-a-list'];
-        const t = talentIndex(only, 'weapon-mastery');
-        only.talents[t].prerequisites = [{ kind: 'tag', tag: 'only-on-a-list' }];
-        expectError(only, `talents[${t}].prerequisites[0].tag`, /No path or talent gives/);
+        (w.lists['story.backgrounds'] as Record<string, unknown>).tags = ['names'];
+        expectError(w, 'lists["story.backgrounds"]', /tags/);
     });
 
     it('rejects a choice filterBy and per-item tags (both removed)', () => {
@@ -159,10 +152,10 @@ describe('parseWorld', () => {
         expectError(w, `steps[${b}].blocks[1]`, /filterBy/);
 
         const tagged = world();
-        const item = tagged.lists.backgrounds.items[0];
+        const item = tagged.lists['story.backgrounds'].items[0];
         if (typeof item === 'string') throw new Error('fixture changed');
         (item as Record<string, unknown>).tags = ['elves'];
-        expectError(tagged, 'lists.backgrounds.items[0]', /tags/);
+        expectError(tagged, 'lists["story.backgrounds"].items[0]', /tags/);
     });
 
     it('rejects a talent that names a path: paths name their talents', () => {
@@ -217,10 +210,10 @@ describe('parseWorld', () => {
 
     it("flags a payload on the source list that the target block can't take", () => {
         const w = world();
-        const entry = w.lists.backgrounds.items[0];
+        const entry = w.lists['story.backgrounds'].items[0];
         if (typeof entry === 'string') throw new Error('fixture changed');
         entry.payload = ['a', 'b', 'c', 'd'];
-        expectError(w, 'steps[1].blocks[1].payloadTarget', /"charlatan" in list "backgrounds"/);
+        expectError(w, 'steps[1].blocks[1].payloadTarget', /"charlatan" in list "story.backgrounds"/);
         entry.payload = { 'background.wises': ['a', 'b', 'c'] };
         expectError(w, 'steps[1].blocks[1].payloadTarget', /doesn't fit "background.wises"/);
     });
@@ -228,7 +221,7 @@ describe('parseWorld', () => {
     it('ignores payloads when the block has no target', () => {
         const w = world() as unknown as { steps: { blocks: Record<string, unknown>[] }[]; lists: World['lists'] };
         delete w.steps[1].blocks[1].payloadTarget;
-        const entry = w.lists.backgrounds.items[0];
+        const entry = w.lists['story.backgrounds'].items[0];
         if (typeof entry === 'string') throw new Error('fixture changed');
         entry.payload = 42;
         expect(errorsOf(parseWorld(w))).toEqual([]);

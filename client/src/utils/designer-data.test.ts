@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addList, allTags, dataItems, filterDataItems, rawListName, setListLabel, setListTags } from './designer-data';
+import { addList, allTags, dataItems, filterDataItems, rawListName, setListLabel } from './designer-data';
 import type { WorldDocument } from './world-library';
 
 const DOCUMENT: WorldDocument = {
@@ -54,7 +54,7 @@ describe('designer data', () => {
         expect(names('path', 'nothing')).toEqual([]);
     });
 
-    it('searches names and tags (any case), and collects every tag in the world', () => {
+    it('searches names and path and talent tags (any case), and collects every tag in the world', () => {
         const tagged: WorldDocument = {
             ...DOCUMENT,
             lists: {
@@ -67,23 +67,12 @@ describe('designer data', () => {
         const items = dataItems(tagged);
         const names = (filter: Parameters<typeof filterDataItems>[1], query: string) =>
             filterDataItems(items, filter, query).map((item) => item.name);
-        expect(names('list', 'flav')).toEqual(['Names']);
+        // A stray tag on a stored list is neither searched nor suggested.
+        expect(names('list', 'flav')).toEqual([]);
         expect(names('path', 'MARTIAL')).toEqual(['Fighter']);
         expect(names('talent', 'martial')).toEqual(['Bulwark']);
         expect(names('list', 'martial')).toEqual([]);
-        expect(allTags(tagged)).toEqual(['Flavor', 'flavor-ish', 'martial']);
-    });
-
-    it('sets and clears a list’s tags', () => {
-        const set = setListTags(DOCUMENT, 'styles', ['x']);
-        expect((set.lists as Record<string, unknown>).styles).toEqual({
-            label: 'Styles',
-            items: ['bold'],
-            tags: ['x']
-        });
-        const cleared = setListTags(set, 'styles', []);
-        expect((cleared.lists as Record<string, unknown>).styles).toEqual({ label: 'Styles', items: ['bold'] });
-        expect(setListTags(DOCUMENT, 'nope', ['x'])).toBe(DOCUMENT);
+        expect(allTags(tagged)).toEqual(['flavor-ish', 'martial']);
     });
 
     it('adds a list named as typed, with a uuid id, leaving the document it was given alone', () => {

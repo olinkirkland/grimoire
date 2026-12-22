@@ -41,38 +41,19 @@
                         role="separator"
                         data-core-rule
                     ></li>
-                    <RailListItem
-                        v-if="row.type === 'folder'"
-                        class="data-panel__row"
+                    <li
+                        v-if="row.type === 'header'"
+                        class="data-panel__header px-3"
                         :style="{ '--depth': row.depth }"
-                        :label="row.segment"
-                        :current="false"
-                        :aria-expanded="row.open"
-                        :aria-label="
-                            t(row.open ? 'Designer.Data.folder-collapse' : 'Designer.Data.folder-expand', {
-                                name: row.path
-                            })
-                        "
-                        select-action="toggle-folder"
-                        :data-data-folder="row.path"
-                        @select="toggle(row.path)"
+                        :data-data-header="row.path"
                     >
-                        <template #icon>
-                            <i
-                                class="data-panel__chevron fas fa-chevron-right"
-                                :class="{ 'data-panel__chevron--open': row.open }"
-                                aria-hidden="true"
-                            ></i>
-                            <i :class="row.open ? 'fas fa-folder-open' : 'fas fa-folder'" aria-hidden="true"></i>
-                        </template>
-                        <template #end>
-                            <Badge data-folder-count>{{ row.count }}</Badge>
-                        </template>
-                    </RailListItem>
+                        {{ row.segment }}
+                    </li>
                     <RailListItem
                         v-else
                         class="data-panel__row"
                         :style="{ '--depth': row.depth }"
+                        :indent="row.depth > 0"
                         :label="row.item.name || t(`Designer.Data.untitled.${row.item.kind}`)"
                         :current="isSelectedData(row.item, designer.selection)"
                         aria-current="true"
@@ -128,17 +109,16 @@ import {
     sortedDataItems,
     type DataItem
 } from '@/utils/designer-data';
-import { dataTreeRows, folderPaths } from '@/utils/data-tree';
-import { computed, ref, watch } from 'vue';
+import { dataTreeRows } from '@/utils/data-tree';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import RailListItem from './RailListItem.vue';
 
 // Data mode of the left panel: the category chips (paths, talents, lists; one at a time) and a
-// search box (by name or tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (talents: core first, a rule, then the rest; a talent with a page shows a Page badge). An empty
-// category shows an add button where the list would be. Dots in ids nest items in folders (`spells.fire.bolt` in
-// `spells`, then `fire`), drawn as a tree: a folder row (its segment and how many items it holds) shows or hides
-// what is in it, and opens by itself when the selected item is inside. A search lists what matches with every
-// folder open. New Path, New Talent or New List (following the category;
+// search box (by name, id or a path's or talent's tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (talents: core first, a rule, then the rest; a talent with a page shows a Page badge). An empty
+// category shows an add button where the list would be. Dots in ids group items under small muted category headers
+// (`spells.fire.bolt` under `spells`, then `fire`), the items indented with dot leaders like talent pages under a
+// step; headers are labels, not buttons. A search lists what matches under their headers. New Path, New Talent or New List (following the category;
 // it adds an "Untitled …" item at once and selects it) is pinned at the bottom. Something in the list is always selected; its form fills the
 // canvas and its name and id the drawer.
 const { t } = useI18n();
@@ -148,22 +128,7 @@ const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
 const shown = computed(() => filterDataItems(items.value, designer.dataFilter, designer.dataQuery));
 
-/** The folders the designer closed, by dotted path; every other folder is open. */
-const closed = ref(new Set<string>());
-const rows = computed(() => dataTreeRows(shown.value, closed.value, !!designer.dataQuery.trim()));
-
-function toggle(path: string) {
-    const next = new Set(closed.value);
-    if (!next.delete(path)) next.add(path);
-    closed.value = next;
-}
-
-/** The selected item's id, so the folders around it can open. */
-const selectedId = computed(() => items.value.find((item) => isSelectedData(item, designer.selection))?.id ?? '');
-watch(selectedId, (id) => {
-    const around = folderPaths(id).filter((path) => closed.value.has(path));
-    if (around.length) closed.value = new Set([...closed.value].filter((path) => !around.includes(path)));
-});
+const rows = computed(() => dataTreeRows(shown.value));
 
 /** Whether the rule between core talents and the rest goes above the row at `at`. */
 function ruleBefore(at: number): boolean {
@@ -196,7 +161,6 @@ function create() {
     border-top: 1px solid var(--surface-border);
 }
 
-.data-panel__row,
 .data-panel__rule {
     margin-left: calc(var(--depth, 0) * 1.6rem);
 }
@@ -207,14 +171,19 @@ function create() {
     margin-bottom: 0.4rem;
 }
 
-.data-panel__chevron {
-    width: 1rem;
-    font-size: 1rem;
-    transition: transform 0.15s;
+.data-panel__row {
+    margin-left: calc(max(var(--depth, 0) - 1, 0) * 1.6rem);
 }
 
-.data-panel__chevron--open {
-    transform: rotate(90deg);
+.data-panel__header {
+    margin-left: calc(var(--depth, 0) * 1.6rem);
+    padding-top: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--surface-dark);
+    opacity: 70%;
 }
 
 .data-panel__empty {

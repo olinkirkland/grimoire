@@ -12,10 +12,10 @@ const pathIndex = (id: string) => testWorld.paths.findIndex((path) => path.id ==
 
 describe('countListReferences', () => {
     it('counts option sources and suggestions naming a list', () => {
-        expect(countListReferences(world(), 'weapon-styles')).toBe(1);
+        expect(countListReferences(world(), 'weapon.styles')).toBe(1);
         // One source and one suggestion.
-        expect(countListReferences(world(), 'magic-schools')).toBe(2);
-        expect(countListReferences(world(), 'heritage-folk')).toBe(1);
+        expect(countListReferences(world(), 'magic.schools')).toBe(2);
+        expect(countListReferences(world(), 'heritage.folk')).toBe(1);
         expect(countListReferences(world(), 'nope')).toBe(0);
     });
 
@@ -46,22 +46,22 @@ describe('countListReferences', () => {
 describe('renameDataId', () => {
     it('renames a list everywhere and keeps the world valid', () => {
         const before = world();
-        const after = renameDataId(before, 'list', 'heritage-folk', 'heritage.folk');
+        const after = renameDataId(before, 'list', 'heritage.folk', 'heritage.kin');
         expect(parseWorld(after).ok).toBe(true);
-        expect(text(after)).not.toContain('heritage-folk');
-        expect(Object.keys(after.lists as object)).toContain('heritage.folk');
+        expect(text(after)).not.toContain('heritage.folk');
+        expect(Object.keys(after.lists as object)).toContain('heritage.kin');
         // The list keeps its place among the lists.
-        expect(Object.keys(after.lists as object).indexOf('heritage.folk')).toBe(0);
-        expect(text(after)).toContain('{heritage.folk} of the {heritage-mood} {heritage-land}');
+        expect(Object.keys(after.lists as object).indexOf('heritage.kin')).toBe(0);
+        expect(text(after)).toContain('{heritage.kin} of the {heritage.mood} {heritage.land}');
         expect(text(before)).toEqual(text(world()));
     });
 
     it('renames a list used as an option source', () => {
-        const after = renameDataId(world(), 'list', 'magic-schools', 'magic.schools');
+        const after = renameDataId(world(), 'list', 'magic.schools', 'magic.colleges');
         expect(parseWorld(after).ok).toBe(true);
-        expect(text(after)).toContain('"lists.magic.schools"');
-        expect(text(after)).not.toContain('magic-schools');
-        expect(countListReferences(after, 'magic.schools')).toBe(2);
+        expect(text(after)).toContain('"lists.magic.colleges"');
+        expect(text(after)).not.toContain('magic.schools');
+        expect(countListReferences(after, 'magic.colleges')).toBe(2);
     });
 
     it("renames a list in a Markov Suggestion's lists and ticked lists", () => {
@@ -170,7 +170,7 @@ describe('renameDataId', () => {
 
     it('gives back the same document when nothing changes', () => {
         const document = world();
-        expect(renameDataId(document, 'list', 'heritage-folk', 'heritage-folk')).toBe(document);
+        expect(renameDataId(document, 'list', 'heritage.folk', 'heritage.folk')).toBe(document);
         expect(renameDataId(document, 'list', 'missing', 'x')).toBe(document);
         expect(renameDataId(document, 'talent', 999, 'x')).toBe(document);
         expect(renameDataId(document, 'path', 0, testWorld.paths[0].id)).toBe(document);
@@ -186,7 +186,7 @@ describe('dataIds', () => {
     it('lists the ids of one kind, leaving one item out', () => {
         expect(dataIds(world(), 'path')).toEqual(['fighter', 'wizard']);
         expect(dataIds(world(), 'path', 0)).toEqual(['wizard']);
-        expect(dataIds(world(), 'list', 'traits')).not.toContain('traits');
+        expect(dataIds(world(), 'list', 'story.traits')).not.toContain('story.traits');
         expect(dataIds({ talents: ['broken', { id: 'a' }] } as unknown as WorldDocument, 'talent', 0)).toEqual(['a']);
     });
 });

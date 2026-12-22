@@ -37,7 +37,7 @@ function requireLists(source: SourceFields, ctx: z.RefinementCtx) {
 
 /**
  * An Input Text's List Suggestion: words drawn from World Data lists, optionally shaped by templates such as
- * `"{weapon-styles} of {weapon-origins}"`, whose braces name assigned lists.
+ * `"{weapon.styles} of {weapon.origins}"`, whose braces name assigned lists.
  */
 export const listSuggestionSchema = z
     .strictObject({ type: z.literal('list'), ...sourceShape })
