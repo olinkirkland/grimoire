@@ -1,3 +1,5 @@
+> **Temporary rules:** check [`.agents/TEMPORARY-RULES.md`](.agents/TEMPORARY-RULES.md) first. Active, unexpired rules there override this file.
+
 # Project Overview
 
 Grimoire is a client-first Vue 3 SPA character keeper for the Grimwild TTRPG (`localStorage` persistence, printable sheets, full-state share links). On `main`, it is being rebuilt so a World JSON document defines the character-creation flow and content (`design/modular-worlds.md`); the character sheet is set aside for later.
