@@ -130,21 +130,16 @@ describe('ComboBox', () => {
         expect(chips()).toEqual(['b']);
     });
 
-    it('reorders chips with Alt and the arrow keys', async () => {
+    it('does not reorder chips with Alt and the arrow keys', async () => {
         const { value } = await mount(['a', 'b', 'c'], []);
         const chip = root.querySelector('[data-chip="a"]');
         expect(chip?.getAttribute('tabindex')).toBe('0');
-        expect(chip?.getAttribute('aria-label')).toBe('Reorder a');
+        expect(chip?.getAttribute('aria-label')).toBe('a');
         await key('ArrowRight', { altKey: true }, chip as Element);
-        expect(value.value).toEqual(['b', 'a', 'c']);
-        await key('ArrowLeft', { altKey: true }, root.querySelector('[data-chip="a"]') as Element);
-        expect(value.value).toEqual(['a', 'b', 'c']);
+        await key('ArrowLeft', { altKey: true }, root.querySelector('[data-chip="b"]') as Element);
         await key('ArrowRight', { altKey: true }, root.querySelector('[data-chip="a"] [data-chip-name]') as Element);
-        expect(value.value).toEqual(['b', 'a', 'c']);
-        await key('ArrowLeft', { altKey: true }, root.querySelector('[data-chip="b"] [data-chip-name]') as Element);
-        expect(value.value).toEqual(['b', 'a', 'c']);
         await key('ArrowLeft', { altKey: true }, root.querySelector('[data-chip="c"] [data-remove]') as Element);
-        expect(value.value).toEqual(['b', 'c', 'a']);
+        expect(value.value).toEqual(['a', 'b', 'c']);
     });
 
     it('emits select when a chip’s name is clicked', async () => {

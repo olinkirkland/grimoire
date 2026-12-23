@@ -17,7 +17,8 @@
     cursor: grab;
 }
 
-// The grip (`ui/DragHandle.vue`) shows while its row is hovered or focused, and always during a drag. Touch has no hover.
+// The grip (`ui/DragHandle.vue`) shows while its row is hovered or has focus inside, and always during a drag.
+// Touch has no hover.
 .drag-handle {
     opacity: 0;
     transition: opacity 0.12s;
@@ -37,12 +38,4 @@
 .sortable-fallback .drag-handle,
 .sortable-drop .drag-handle {
     opacity: 1;
-}
-
-// A grip reached by Tab (Alt+arrow keys move its row) shows with a focus ring.
-.drag-handle:focus-visible {
-    opacity: 1;
-    outline: 2px solid var(--primary-dark);
-    outline-offset: 2px;
-    border-radius: 0.25rem;
 }

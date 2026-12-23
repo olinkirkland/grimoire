@@ -1,6 +1,7 @@
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
+import testWorld from '@/worlds/test-world.json';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import TalentPickerView from './TalentPickerView.vue';
@@ -39,6 +40,30 @@ function lockButton(talent: HTMLElement | undefined): HTMLButtonElement | null |
 
 describe('TalentPickerView', () => {
     beforeEach(() => localStorage.clear());
+
+    it('shows a path without a core talent with no core line, and its picks still work', async () => {
+        const pinia = freshPinia();
+        const document = structuredClone(testWorld) as unknown as { id: string; paths: Record<string, unknown>[] };
+        document.id = 'no-core';
+        delete document.paths[0].coreTalent;
+        const imported = useWorldStore().importText(JSON.stringify(document));
+        if (!imported.ok) throw new Error('fixture changed');
+        const store = useCharacterStore();
+        store.character.worldId = imported.id;
+        store.setField('path', 'fighter');
+        const block = useWorldStore()
+            .worldById(DEFAULT_WORLD_ID)
+            ?.steps.flatMap((step) => step.blocks)
+            .find((candidate) => candidate.type === 'talent-picker');
+        if (!block) throw new Error('fixture changed');
+        ({ root } = mountComponent(() => h(TalentPickerView, { block: block as TalentPickerBlock }), {
+            pinia
+        }));
+        await nextTick();
+        expect(root.querySelector('.talent-picker__chosen .talent-card')).toBeNull();
+        expect(root.textContent).not.toContain('Weapon Mastery ');
+        expect(addButton(card('Bulwark'))?.disabled).toBe(false);
+    });
 
     it('shows a Wizard Arcane Training dimmed, with a lock that explains why', async () => {
         mount({ path: 'wizard', 'talents.chosen': ['spellcraft'] });

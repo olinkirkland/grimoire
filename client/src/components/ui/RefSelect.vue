@@ -2,13 +2,18 @@
     <div class="ref-select flex flex-col gap-1.5">
         <select
             :id="id"
+            ref="select"
             class="ref-select__select px-2 py-2"
             :value="typing ? OTHER : current"
             :aria-label="ariaLabel"
+            :disabled="disabled"
             :data-field="name"
             @change="onSelect"
         >
-            <option v-if="optional || (current === '' && !typing)" value="">{{ t('Designer.Field.none') }}</option>
+            <option v-if="placeholder && current === '' && !typing" value="" disabled>{{ placeholder }}</option>
+            <option v-if="!noNone && !placeholder && (optional || (current === '' && !typing))" value="">
+                {{ t('Designer.Field.none') }}
+            </option>
             <option v-for="option in options" :key="option" :value="option">{{ option }}</option>
             <option :value="OTHER">{{ t('Designer.Field.other') }}</option>
         </select>
@@ -17,6 +22,7 @@
             class="ref-select__input px-2.5 py-2"
             :value="current"
             :aria-label="t('Designer.Field.other-value')"
+            :disabled="disabled"
             :placeholder="t('Designer.Field.other-placeholder')"
             :data-field-other="name"
             v-bind="NO_AUTOFILL"
@@ -41,6 +47,12 @@ const props = defineProps<{
     name?: string;
     optional?: boolean;
     ariaLabel?: string;
+    /** Greys the select out (and its free-text input). */
+    disabled?: boolean;
+    /** Leaves out the "(none)" entry: a value is picked, or the field is left off elsewhere. */
+    noNone?: boolean;
+    /** Shown as a disabled, empty entry while nothing is picked (instead of "(none)"). */
+    placeholder?: string;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined] }>();
 const { t } = useI18n();
@@ -55,6 +67,27 @@ const typing = ref(current.value !== '' && !offered(current.value));
 watch(current, (value) => {
     if (value !== '' && !offered(value)) typing.value = true;
 });
+
+// The browser leaves nothing selected when the value had no option; Vue won't set an unchanged value again once the
+// option exists, so set it after the options change.
+const select = ref<HTMLSelectElement | null>(null);
+watch(
+    [
+        current,
+        () => props.placeholder,
+        () => props.options,
+        typing,
+        () => props.noNone,
+        () => props.optional,
+        () => props.disabled
+    ],
+    () => {
+        const element = select.value;
+        const wanted = typing.value ? OTHER : current.value;
+        if (element && (element.selectedIndex < 0 || element.value !== wanted)) element.value = wanted;
+    },
+    { flush: 'post' }
+);
 
 function emitValue(value: string) {
     emit('update', props.optional && !value ? undefined : value);

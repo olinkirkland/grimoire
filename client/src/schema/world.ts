@@ -18,8 +18,8 @@ export const pathSchema = z.strictObject({
     /** Other names for the path, e.g. "Blademaster, Warrior, Sergeant". */
     tagline: gameTextSchema.optional(),
     description: gameTextSchema,
-    /** The core talent the path is based on: a talent with `core: true`. Several paths may share one. */
-    coreTalent: dataIdSchema,
+    /** The core talent the path is based on: a talent with `core: true`. Several paths may share one. Optional. */
+    coreTalent: dataIdSchema.optional(),
     /** Non-core talents tied to the path: `path-only` pickers offer only these. */
     talents: z.array(dataIdSchema).optional(),
     /** What following this path gives, e.g. `spellcaster`; `tag` prerequisites read it. */

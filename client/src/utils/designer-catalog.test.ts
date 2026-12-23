@@ -48,7 +48,8 @@ describe('designer catalog helpers', () => {
     it('adds a path named as typed, with a uuid id, at the end, leaving the original alone', () => {
         const once = addPath(ORIGINAL, 'Rogue');
         expect(once.index).toBe(2);
-        expect((once.document.paths as unknown[])[2]).toMatchObject({ name: 'Rogue', coreTalent: 'mastery' });
+        expect((once.document.paths as unknown[])[2]).toMatchObject({ name: 'Rogue' });
+        expect((once.document.paths as object[])[2]).not.toHaveProperty('coreTalent');
         expect(ids(once.document, 'paths')[2]).toMatch(
             /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         );
