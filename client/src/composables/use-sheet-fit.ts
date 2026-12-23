@@ -38,12 +38,39 @@ export function useSheetFit(options: {
         return body.clientHeight - parseFloat(style.paddingTop || '0') - parseFloat(style.paddingBottom || '0');
     }
 
+    /** Positions in CSS px from the top of the content, whatever scale the preview is shown at. */
+    function geometry(content: HTMLElement) {
+        const box = content.getBoundingClientRect();
+        const ratio = box.height / (content.offsetHeight || 1) || 1;
+        return { toLocal: (y: number) => (y - box.top) / ratio };
+    }
+
+    /** Tops of items and paragraphs: where a cut is cleanest. */
     function breaks(content: HTMLElement): number[] {
-        const ratio = content.getBoundingClientRect().height / (content.offsetHeight || 1) || 1;
-        const top = content.getBoundingClientRect().top;
-        return [...content.querySelectorAll<HTMLElement>('[data-sheet-item]')].map(
-            (item) => (item.getBoundingClientRect().top - top) / ratio
+        const { toLocal } = geometry(content);
+        return [...content.querySelectorAll<HTMLElement>('[data-sheet-item], p, li, h1, h2, h3, h4, blockquote')].map(
+            (item) => toLocal(item.getBoundingClientRect().top)
         );
+    }
+
+    /** Every line of text and every other drawn thing (bubbles, boxes) as a stretch that a cut must not cross. */
+    function blocks(content: HTMLElement): Slice[] {
+        const { toLocal } = geometry(content);
+        const list: Slice[] = [];
+        const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent?.trim()) continue;
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects())
+                list.push({ start: toLocal(rect.top), end: toLocal(rect.bottom) });
+        }
+        for (const element of content.querySelectorAll<HTMLElement>('*')) {
+            if (element.childElementCount) continue;
+            const rect = element.getBoundingClientRect();
+            if (rect.height > 0) list.push({ start: toLocal(rect.top), end: toLocal(rect.bottom) });
+        }
+        return list;
     }
 
     async function measure() {
@@ -73,7 +100,8 @@ export function useSheetFit(options: {
             content.value.offsetHeight,
             breaks(content.value),
             [room, continuationCapacity(options.pageHeight(), chrome)],
-            lineHeight
+            lineHeight,
+            blocks(content.value)
         );
         finish({ pt: smallest, slices });
     }

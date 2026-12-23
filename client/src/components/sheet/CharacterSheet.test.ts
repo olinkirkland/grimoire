@@ -169,6 +169,18 @@ describe('CharacterSheet', () => {
         expect(text).not.toMatch(/:\S/);
     });
 
+    it('puts fixed-size content straight in the box body, so it can fill it', () => {
+        for (const content of [
+            { kind: 'write-in', lines: 3 },
+            { kind: 'marks', rows: [{ count: 2 }] }
+        ] satisfies SheetContent[]) {
+            const body = show(content);
+            expect(body.querySelector('[data-sheet-fit]')).toBeNull();
+            expect(body.parentElement?.querySelector(':scope > [data-sheet-body] > *')).not.toBeNull();
+        }
+        expect(show({ kind: 'talents' }, ilsa).querySelector('[data-sheet-fit]')).not.toBeNull();
+    });
+
     it('talents: a pool and a counter are spaces to write in, with their start below', () => {
         const world = worldWith(boxOf({ kind: 'talents' }));
         const talent = world.talents.find(({ id }) => id === 'spellcraft');

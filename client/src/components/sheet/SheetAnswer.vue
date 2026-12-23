@@ -15,7 +15,8 @@ const text = computed(() => answerText(props.context, props.content.bind));
 
 <style scoped lang="scss">
 .sheet-answer {
-    font-size: 11pt;
+    // 11pt at the sheet's 8pt, and smaller when the box shrinks its text
+    font-size: 1.375em;
     line-height: 1.3;
 }
 

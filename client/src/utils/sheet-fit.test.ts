@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { continuationCapacity, fits, fitSizes, flows, SHEET_BASE_PT, SHEET_MIN_PT, splitSlices } from './sheet-fit';
+import {
+    continuationCapacity,
+    mergeBlocks,
+    fits,
+    fitSizes,
+    flows,
+    SHEET_BASE_PT,
+    SHEET_MIN_PT,
+    splitSlices
+} from './sheet-fit';
 
 describe('sheet fit', () => {
     it('steps the text from its size down to the minimum, ending exactly on it', () => {
@@ -11,6 +20,7 @@ describe('sheet fit', () => {
 
     it('only lets text-like content shrink and split', () => {
         expect(flows('talents')).toBe(true);
+        expect(flows('stats')).toBe(false);
         expect(flows('image')).toBe(false);
         expect(flows('write-in')).toBe(false);
         expect(flows('marks')).toBe(false);
@@ -57,5 +67,62 @@ describe('sheet fit', () => {
 
     it('works out the room on an extra page from the box chrome', () => {
         expect(continuationCapacity(1000, 40)).toBe(860);
+    });
+
+    it('merges lines that overlap, as in columns side by side', () => {
+        expect(
+            mergeBlocks([
+                { start: 0, end: 10 },
+                { start: 5, end: 15 },
+                { start: 20, end: 30 }
+            ])
+        ).toEqual([
+            { start: 0, end: 15 },
+            { start: 20, end: 30 }
+        ]);
+    });
+
+    it('cuts text at a gap between lines, not at a multiple of the line height', () => {
+        // paragraphs of lines 12 tall, with 8 between paragraphs: lines at 0-12, 12-24 | 32-44, 44-56 | 64-76
+        const blocks = [0, 12, 32, 44, 64].map((start) => ({ start, end: start + 12 }));
+        const slices = splitSlices(76, [], [50], 12, blocks);
+        expect(slices).toEqual([
+            { start: 0, end: 44 },
+            { start: 44, end: 76 }
+        ]);
+    });
+
+    it('prefers a paragraph boundary to a gap between lines', () => {
+        const blocks = [0, 12, 32, 44, 64].map((start) => ({ start, end: start + 12 }));
+        expect(splitSlices(76, [32, 64], [50], 12, blocks)[0]).toEqual({ start: 0, end: 32 });
+    });
+
+    it('never takes a break that crosses a line', () => {
+        const blocks = [
+            { start: 0, end: 30 },
+            { start: 40, end: 70 }
+        ];
+        // 20 is an "item" top, but a line runs through it
+        expect(splitSlices(70, [20], [45], 10, blocks)[0].end).toBe(40);
+    });
+
+    it('cuts one oversized item at the real gaps between its uneven lines', () => {
+        const blocks = [
+            { start: 0, end: 10 },
+            { start: 10, end: 30 },
+            { start: 31, end: 41 },
+            { start: 41, end: 61 }
+        ];
+        const slices = splitSlices(61, [], [45], 10, blocks);
+        expect(slices.map((s) => s.end)).toEqual([41, 61]);
+    });
+
+    it('cuts between lines of two columns only where both have a gap', () => {
+        const left = [0, 20, 40].map((start) => ({ start, end: start + 18 }));
+        const right = [0, 10, 30].map((start) => ({ start, end: start + 18 }));
+        // right's lines cover 0-28 and 30-48; left's 0-18, 20-38, 40-58: the only gaps are at 20 (not: right runs
+        // through 10-28) and 30 (left runs through 20-38), so the cut falls at 40 with its gap above it.
+        const slices = splitSlices(58, [], [45], 10, [...left, ...right]);
+        expect(slices[0].end).toBe(40);
     });
 });

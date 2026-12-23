@@ -15,13 +15,17 @@
             data-sheet-body
         >
             <div
+                v-if="flows(box.content.kind)"
                 class="overflow-hidden"
                 :style="shownSlice ? { height: `${shownSlice.end - shownSlice.start}px` } : {}"
+                data-sheet-fit
             >
                 <div ref="content" :style="shownSlice ? { marginTop: `${-shownSlice.start}px` } : {}">
                     <component :is="views[box.content.kind]" :content="box.content" :context="context" />
                 </div>
             </div>
+            <!-- Fixed-size content fills the body itself (its lines and images are as tall as the body) -->
+            <component :is="views[box.content.kind]" v-else :content="box.content" :context="context" />
         </div>
     </section>
 </template>
@@ -30,7 +34,7 @@
 import RichText from '@/components/ui/RichText.vue';
 import { useSheetFit, type BoxFit } from '@/composables/use-sheet-fit';
 import type { SheetBox, SheetContentKind } from '@/schema/sheet';
-import type { Slice } from '@/utils/sheet-fit';
+import { flows, type Slice } from '@/utils/sheet-fit';
 import { computed, ref, type Component } from 'vue';
 import { answerText, type SheetContext } from './sheet-context';
 import SheetAnswer from './SheetAnswer.vue';

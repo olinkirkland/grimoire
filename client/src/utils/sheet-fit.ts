@@ -11,8 +11,8 @@ export const CONTINUATION_MARGIN = 0.05;
 /** Heights this close (CSS px) count as equal, so rounding never triggers a split. */
 const TOLERANCE = 0.75;
 
-/** The kinds whose size depends on their text. The others (images, write-in lines, marks) are fixed in size. */
-const FLOWING: ReadonlySet<SheetContentKind> = new Set(['text', 'answer', 'choices', 'stats', 'talents']);
+/** The kinds whose size depends on their text. The others (images, write-in lines, marks, stat boxes) are fixed in size. */
+const FLOWING: ReadonlySet<SheetContentKind> = new Set(['text', 'answer', 'choices', 'talents']);
 
 export function flows(kind: SheetContentKind): boolean {
     return FLOWING.has(kind);
@@ -36,16 +36,37 @@ export function fits(contentHeight: number, capacity: number): boolean {
     return contentHeight <= capacity + TOLERANCE;
 }
 
+/** Merges overlapping stretches (the lines of side-by-side columns, say) into the stretches nothing may be cut through. */
+export function mergeBlocks(stretches: Slice[]): Slice[] {
+    const merged: Slice[] = [];
+    for (const stretch of [...stretches].filter((s) => s.end > s.start).sort((a, b) => a.start - b.start)) {
+        const last = merged.at(-1);
+        if (last && stretch.start < last.end - 0.01) last.end = Math.max(last.end, stretch.end);
+        else merged.push({ ...stretch });
+    }
+    return merged;
+}
+
 /**
  * Cuts content `total` px tall into slices that each fit their page. `capacities[i]` is the room on page `i` (the
- * last one repeats). `breaks` are the tops of items (talents, choices, paragraphs): a slice ends at the latest one
- * that fits, so no item is split. An item taller than a page is cut in whole lines (`lineHeight`). Slices follow each
+ * last one repeats). `blocks` are the measured line boxes and other fixed things (merged), which no cut may cross.
+ * A slice ends at the latest of: an item or paragraph boundary (`breaks`), else the top of a block (a gap between
+ * lines), else, only if one block is taller than the page, a whole number of lines (`lineHeight`). Slices follow each
  * other exactly, so nothing is lost or repeated, and each is at least one line, so this always ends.
  */
-export function splitSlices(total: number, breaks: number[], capacities: number[], lineHeight: number): Slice[] {
+export function splitSlices(
+    total: number,
+    breaks: number[],
+    capacities: number[],
+    lineHeight: number,
+    blocks: Slice[] = []
+): Slice[] {
     const slices: Slice[] = [];
     const line = Math.max(1, lineHeight);
-    const candidates = [...new Set(breaks)].filter((value) => value > 0 && value < total).sort((a, b) => a - b);
+    const merged = mergeBlocks(blocks);
+    const crosses = (y: number) => merged.some((block) => block.start + 0.01 < y && y < block.end - 0.01);
+    const items = [...new Set(breaks)].filter((value) => value > 0 && value < total && !crosses(value));
+    const gaps = merged.map((block) => block.start).filter((value) => value > 0 && value < total);
     let start = 0;
     while (total - start > TOLERANCE) {
         const room = Math.max(line, capacities[Math.min(slices.length, capacities.length - 1)] ?? line);
@@ -53,13 +74,10 @@ export function splitSlices(total: number, breaks: number[], capacities: number[
             slices.push({ start, end: total });
             break;
         }
-        let end = start;
-        for (const value of candidates) {
-            if (value <= start) continue;
-            if (value - start > room + TOLERANCE) break;
-            end = value;
-        }
-        // No item boundary within reach: one item is taller than the page, so cut it between lines.
+        const reach = (list: number[]) =>
+            list.filter((value) => value > start && value - start <= room + TOLERANCE).sort((a, b) => b - a)[0];
+        let end = reach(items) ?? reach(gaps) ?? start;
+        // Nothing to cut between within reach: one line or item is taller than the page, so cut by whole lines.
         if (end <= start) end = Math.min(total, start + Math.max(1, Math.floor((room + TOLERANCE) / line)) * line);
         slices.push({ start, end });
         start = end;
