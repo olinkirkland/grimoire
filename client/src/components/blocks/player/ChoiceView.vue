@@ -30,8 +30,10 @@
                     @keydown.space.prevent="toggle(option)"
                 >
                     <strong class="choice__name">{{ option.label }}</strong>
-                    <em v-if="option.subtitle">{{ option.subtitle }}</em>
-                    <RichText v-if="option.description" :text="option.description" class="choice__text mt-2" />
+                    <small v-if="option.subtitle"
+                        ><em>{{ option.subtitle }}</em></small
+                    >
+                    <RichText v-if="option.description" :text="option.description" class="secondary mt-2" />
                 </ToggleCard>
             </li>
         </ul>
@@ -181,11 +183,6 @@ function onCustom(text: string) {
             &.selected {
                 border-color: var(--primary);
                 background-color: var(--primary-light);
-
-                // The note's usual 70% is too faint on this fill
-                :deep(em) {
-                    opacity: 1;
-                }
             }
 
             &:focus-visible {
@@ -194,9 +191,5 @@ function onCustom(text: string) {
             }
         }
     }
-}
-
-.choice__text {
-    font-size: 1.4rem;
 }
 </style>

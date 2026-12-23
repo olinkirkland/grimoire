@@ -1,5 +1,5 @@
 <template>
-    <p v-if="missing" class="block-missing" role="status">
+    <p v-if="missing" class="block-missing secondary" role="status">
         <i class="fas fa-exclamation-circle"></i>
         {{ t(`Create.Missing.${missing.kind}`, { count: missing.count }, missing.count) }}
     </p>
@@ -22,7 +22,6 @@ const missing = computed(() => (world.value ? missingFor(props.block, fields.val
 
 <style scoped lang="scss">
 .block-missing {
-    font-size: 1.3rem;
     color: var(--color-gold);
 
     i {

@@ -1,8 +1,8 @@
 <template>
     <ReferenceCard :label="badge || t('Create.Suggestion.badge')" class="suggestion-frame w-full" data-suggestion>
         <template v-if="text">
-            <RichText v-if="markup" :text="text" class="suggestion-frame__markup" data-suggestion-text />
-            <p v-else class="suggestion-frame__text" data-suggestion-text>{{ text }}</p>
+            <RichText v-if="markup" :text="text" class="secondary" data-suggestion-text />
+            <p v-else class="secondary suggestion-frame__text" data-suggestion-text>{{ text }}</p>
         </template>
         <slot></slot>
     </ReferenceCard>
@@ -41,12 +41,7 @@ const { t } = useI18n();
     }
 }
 
-.suggestion-frame__markup {
-    font-size: 1.4rem;
-}
-
 .suggestion-frame__text {
-    font-size: 1.4rem;
     font-style: italic;
 }
 </style>

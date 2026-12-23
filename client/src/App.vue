@@ -10,7 +10,7 @@
             </router-view>
             <JsonInspector />
         </template>
-        <p v-else class="app-loading grow flex items-center justify-center" role="status">
+        <p v-else class="app-loading muted grow flex items-center justify-center" role="status">
             <span v-if="slow">{{ t('App.loading') }}</span>
         </p>
         <Tooltip :id="TOOLTIP_ID" :text="tooltipState.text" :anchor="tooltipState.anchor" />
@@ -61,7 +61,6 @@ applyTheme(DEFAULT_THEME);
 .app-loading {
     color: var(--text);
     font-family: var(--body);
-    opacity: 0.7;
 }
 
 // The worn-paper floral pattern behind every page

@@ -34,7 +34,11 @@
                     <p v-else-if="!items.length" class="designer-canvas__empty" data-canvas-empty>{{ emptyText }}</p>
                     <template v-else>
                         <BlockList v-if="testBlocks.length" :blocks="testBlocks" />
-                        <p v-if="testBlocks.length < items.length" class="designer-canvas__left-out" data-left-out>
+                        <p
+                            v-if="testBlocks.length < items.length"
+                            class="designer-canvas__left-out secondary"
+                            data-left-out
+                        >
                             <i class="fas fa-exclamation-triangle"></i>
                             {{ t('Designer.Canvas.left-out', items.length - testBlocks.length) }}
                         </p>
@@ -136,7 +140,6 @@ watch(
 }
 
 .designer-canvas__left-out {
-    font-size: 1.4rem;
     color: var(--color-gold);
 
     i {

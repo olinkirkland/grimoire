@@ -21,7 +21,7 @@
                     @keydown.tab="trapTab"
                 >
                     <header class="modal__header flex items-center justify-between gap-3 p-5">
-                        <h3 :id="titleId" class="modal__title">{{ title }}</h3>
+                        <h3 :id="titleId" class="modal__title title">{{ title }}</h3>
                         <button
                             type="button"
                             class="modal__close flex items-center justify-center shrink-0"
@@ -253,7 +253,6 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    font-size: 1.6rem;
     text-transform: none; // sentence case, not the global uppercase h3
     letter-spacing: normal;
     color: var(--ink);

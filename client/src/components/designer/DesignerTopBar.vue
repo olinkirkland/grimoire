@@ -133,7 +133,6 @@ const problemsTooltip = computed(() => {
 }
 
 .designer-bar__name {
-    font-size: 1.6rem;
     color: var(--ink);
     white-space: nowrap;
     text-overflow: ellipsis;

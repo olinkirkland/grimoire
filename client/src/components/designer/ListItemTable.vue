@@ -1,6 +1,10 @@
 <template>
-    <div class="list-table" role="table" :aria-label="t('Designer.ListData.items')" data-list-table>
-        <div class="list-table__row list-table__head" role="row" :style="{ gridTemplateColumns: template }">
+    <div class="list-table secondary" role="table" :aria-label="t('Designer.ListData.items')" data-list-table>
+        <div
+            class="list-table__row list-table__head small-heading"
+            role="row"
+            :style="{ gridTemplateColumns: template }"
+        >
             <span v-for="column in columns" :key="column" class="list-table__cell px-2.5 py-2" role="columnheader">
                 {{ t(`Designer.ListItem.column.${column}`) }}
             </span>
@@ -23,7 +27,7 @@
                 <!-- Over the row's left edge, in the gutter, as on canvas blocks; the only place a row is grabbed. -->
                 <DragHandle class="list-table__handle" />
                 <span class="list-table__cell list-table__id px-2.5 py-4" role="cell" data-cell="id">
-                    <span class="list-table__clamp">{{ item.id }}</span>
+                    <small class="list-table__clamp">{{ item.id }}</small>
                 </span>
                 <span class="list-table__cell px-2.5 py-4" role="cell" data-cell="name">
                     <span class="list-table__clamp">{{ item.label }}</span>
@@ -37,7 +41,7 @@
                     role="cell"
                     data-cell="payload"
                 >
-                    <span class="list-table__clamp">{{ payloadPreview(item.payload) }}</span>
+                    <small class="list-table__clamp">{{ payloadPreview(item.payload) }}</small>
                 </span>
             </div>
         </div>
@@ -80,10 +84,6 @@ useSortableList(body, {
 </script>
 
 <style scoped lang="scss">
-.list-table {
-    font-size: 1.4rem;
-}
-
 .list-table__row {
     display: grid;
 }
@@ -96,10 +96,6 @@ useSortableList(body, {
 }
 
 .list-table__head {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     border-bottom: 1px solid var(--surface-border);
 }
 
@@ -169,6 +165,5 @@ useSortableList(body, {
 .list-table__id,
 .list-table__payload {
     font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    font-size: 1.2rem;
 }
 </style>

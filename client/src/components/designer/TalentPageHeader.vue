@@ -4,7 +4,7 @@
             <TalentIcon :core="core" :label="t(core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')" />
             <span>{{ name || t('Designer.Catalog.untitled-talent') }}</span>
         </h2>
-        <p v-if="!exists" class="talent-page__note" data-talent-missing>{{ t('Designer.Canvas.talent-missing') }}</p>
+        <EmptyMessage v-if="!exists" data-talent-missing>{{ t('Designer.Canvas.talent-missing') }}</EmptyMessage>
         <div v-else-if="!page" class="flex flex-wrap gap-3">
             <Button primary data-action="add-page" @click="designer.startTalentPage(index)">
                 <i class="fas fa-plus"></i>
@@ -15,6 +15,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { useDesignerStore } from '@/store/designer-store';
@@ -39,11 +40,5 @@ const page = computed(() => hasTalentPage(raw.value));
 <style scoped lang="scss">
 .talent-page {
     max-width: 96rem;
-}
-
-.talent-page__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
 }
 </style>

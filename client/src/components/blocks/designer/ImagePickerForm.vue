@@ -2,7 +2,7 @@
     <div class="flex flex-col gap-8" data-designer-form="image-picker">
         <FieldShell :label="t('Designer.Field.images')">
             <div class="flex items-center justify-between gap-3">
-                <span class="image-picker-form__count" data-images-count>
+                <span class="secondary" data-images-count>
                     {{ t('Designer.Field.images-count', { count: offered.length, total: IMAGE_IDS.length }) }}
                 </span>
                 <Button data-action="choose-images" @click="choosing = true">
@@ -63,9 +63,3 @@ function setOffered(ids: readonly string[]) {
     set('images', next.length ? next : undefined);
 }
 </script>
-
-<style scoped lang="scss">
-.image-picker-form__count {
-    font-size: 1.4rem;
-}
-</style>

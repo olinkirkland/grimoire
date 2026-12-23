@@ -8,7 +8,9 @@
         data-sheet-canvas
     >
         <div v-if="page" class="sheet-canvas__bar flex items-center justify-between gap-3 px-6 py-3" data-sheet-toolbar>
-            <span class="sheet-canvas__title">{{ t('Designer.Sheet.page', { n: designer.pageIndex + 1 }) }}</span>
+            <span class="sheet-canvas__title secondary">{{
+                t('Designer.Sheet.page', { n: designer.pageIndex + 1 })
+            }}</span>
             <ButtonBar data-sheet-zoom-bar>
                 <Button
                     v-for="option in ZOOMS"
@@ -227,7 +229,6 @@ function boxLabel(drawn: number): string {
 }
 
 .sheet-canvas__title {
-    font-size: 1.4rem;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;

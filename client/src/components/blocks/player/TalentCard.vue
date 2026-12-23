@@ -14,7 +14,7 @@
             >
                 <i class="fas fa-info-circle"></i>
             </Button>
-            <h3 class="talent-card__title flex items-center gap-2 grow min-w-0">
+            <h3 class="talent-card__title flex items-center gap-2 grow min-w-0" :class="{ disabled: unavailable }">
                 <TalentIcon
                     :core="talent.core"
                     :label="t(talent.core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
@@ -23,12 +23,12 @@
             </h3>
             <slot name="action"></slot>
         </header>
-        <span class="talent-card__source">
+        <span class="talent-card__source secondary" :class="{ disabled: unavailable }">
             {{ pathName }}<template v-if="talent.core"> · {{ t('Create.Talents.core-line') }}</template>
         </span>
         <div v-if="open" class="talent-card__details flex flex-col gap-2 mt-2">
             <RichText :text="talent.text" />
-            <p v-if="talent.growth" class="talent-card__growth">
+            <p v-if="talent.growth" class="secondary">
                 <strong>{{ t('Create.Talents.growth') }}</strong> <RichText :text="talent.growth" tag="span" />
             </p>
         </div>
@@ -94,7 +94,6 @@ const open = ref(false);
 
     i {
         color: inherit;
-        font-size: 1.6rem;
     }
 
     &:focus-visible {
@@ -105,17 +104,6 @@ const open = ref(false);
 
 .talent-card__source {
     font-style: italic;
-    font-size: 1.4rem;
     color: var(--surface-dark);
-}
-
-.talent-card--unavailable .talent-card__title,
-.talent-card--unavailable .talent-card__source {
-    opacity: 0.4;
-}
-
-.talent-card__growth,
-.talent-card__growth * {
-    font-size: 1.3rem;
 }
 </style>

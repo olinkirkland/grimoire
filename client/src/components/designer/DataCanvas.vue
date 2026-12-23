@@ -3,7 +3,9 @@
         <div class="data-canvas__column flex flex-col gap-6 mx-auto w-full">
             <div v-if="heading" class="flex flex-col gap-1">
                 <h2 data-data-heading>{{ heading }}</h2>
-                <p v-if="trail" class="data-canvas__id" data-data-id>{{ trail }}</p>
+                <p v-if="trail" class="data-canvas__id" data-data-id>
+                    <small>{{ trail }}</small>
+                </p>
             </div>
             <PathForm v-if="selection?.kind === 'path'" :key="`path-${selection.index}`" :index="selection.index" />
             <TalentForm
@@ -52,7 +54,6 @@ const heading = computed(() => {
 }
 
 .data-canvas__id {
-    font-size: 1.2rem;
     color: var(--surface-dark);
 }
 

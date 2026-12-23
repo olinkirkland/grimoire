@@ -6,7 +6,7 @@
         data-choose-images
         @close="emit('close')"
     >
-        <p class="choose-images__hint">{{ t('Designer.Field.images-hint') }}</p>
+        <p class="choose-images__hint secondary">{{ t('Designer.Field.images-hint') }}</p>
         <div class="choose-images__tree flex flex-col gap-3">
             <CollapsibleSection
                 v-for="group in groups"
@@ -105,7 +105,6 @@ function setImage(id: string, on: boolean) {
 }
 
 .choose-images__hint {
-    font-size: 1.3rem;
     font-style: italic;
     color: var(--surface-dark);
 }

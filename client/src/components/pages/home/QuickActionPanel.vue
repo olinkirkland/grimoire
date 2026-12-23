@@ -1,7 +1,7 @@
 <template>
     <Card shadow class="quick-actions" data-quick-actions>
         <template v-if="last">
-            <h3 class="quick-actions__heading">{{ t('Home.continue-heading') }}</h3>
+            <h3 class="quick-actions__heading secondary">{{ t('Home.continue-heading') }}</h3>
             <!-- The whole row continues; the Continue button inside it is the keyboard way in, and its click
                  bubbles to the row, so it fires once. -->
             <div
@@ -10,8 +10,8 @@
                 @click="emit('continue', last.id)"
             >
                 <div class="flex flex-col gap-1 min-w-0">
-                    <span class="quick-actions__name" data-continue-name>{{ title }}</span>
-                    <span class="quick-actions__meta" data-continue-meta>{{ meta }}</span>
+                    <span class="h2 quick-actions__name" data-continue-name>{{ title }}</span>
+                    <span class="quick-actions__meta secondary" data-continue-meta>{{ meta }}</span>
                 </div>
                 <Button primary data-action="continue" :aria-label="t('Home.continue-named', { name: last.name })">
                     <span>{{ t('Home.continue') }}</span>
@@ -54,7 +54,6 @@ const meta = computed(() => [props.last?.world, props.edited].filter(Boolean).jo
 
 <style scoped lang="scss">
 .quick-actions__heading {
-    font-size: 1.4rem;
     letter-spacing: 0.1rem;
 }
 
@@ -67,15 +66,10 @@ const meta = computed(() => [props.last?.world, props.edited].filter(Boolean).jo
 }
 
 .quick-actions__name {
-    font-family: var(--title);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--secondary-dark);
     overflow-wrap: anywhere;
 }
 
 .quick-actions__meta {
-    font-size: 1.4rem;
     color: var(--surface-dark);
 }
 

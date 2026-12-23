@@ -17,7 +17,7 @@
                         class="creation-rail__missing"
                         v-tooltip="t(`Create.Missing.${item.kind}`, { count: item.count }, item.count)"
                     >
-                        {{ t(`Create.Missing.short-${item.kind}`, { count: item.count }) }}
+                        <small>{{ t(`Create.Missing.short-${item.kind}`, { count: item.count }) }}</small>
                     </span>
                 </router-link>
             </li>
@@ -111,7 +111,6 @@ watch(
 }
 
 .creation-rail__missing {
-    font-size: 1rem;
     color: var(--background);
     background-color: var(--primary);
     border-radius: 99px;

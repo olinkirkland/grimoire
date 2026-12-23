@@ -1,6 +1,6 @@
 <template>
     <section class="flex flex-col gap-8" data-step-properties>
-        <h3 class="step-properties__title">{{ t('Designer.Step.title') }}</h3>
+        <h3 class="small-heading">{{ t('Designer.Step.title') }}</h3>
         <form class="flex flex-col gap-8" @submit.prevent>
             <TextInput :label="t('Designer.Step.name')" name="step-label" :value="label" @update="rename" />
         </form>
@@ -54,12 +54,3 @@ function confirmRemove() {
     designer.removeStep(props.index);
 }
 </script>
-
-<style scoped lang="scss">
-.step-properties__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-</style>

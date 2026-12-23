@@ -204,7 +204,6 @@ function remove(id: string) {
 <style scoped lang="scss">
 .talent-picker__heading {
     text-align: left;
-    opacity: 0.7;
 }
 
 .talent-picker__chosen-list {

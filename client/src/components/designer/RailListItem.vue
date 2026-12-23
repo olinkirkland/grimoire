@@ -57,7 +57,7 @@ const emit = defineEmits<{ select: [] }>();
     margin-right: -3px;
     line-height: 1;
     flex-shrink: 0;
-    opacity: 50%;
+    color: color-mix(in srgb, currentColor 50%, transparent); // half as strong as the text
 }
 
 .rail-item--current {

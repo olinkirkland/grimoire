@@ -2,7 +2,7 @@
     <div class="flex flex-col grow min-h-0" data-sheet-panel>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
             <div v-if="!pages.length" class="flex flex-col gap-3 px-3" data-sheet-empty>
-                <p class="sheet-panel__note">{{ t('Designer.Sheet.empty') }}</p>
+                <EmptyMessage>{{ t('Designer.Sheet.empty') }}</EmptyMessage>
                 <Button primary full-width data-action="add-first-page" @click="designer.addSheetPage()">
                     <i class="fas fa-plus-circle"></i>
                     <span>{{ t('Designer.Sheet.add') }}</span>
@@ -21,17 +21,17 @@
                     @select="designer.selectSheetPage(index)"
                 >
                     <template #end>
-                        <span class="sheet-panel__orientation" data-page-orientation>{{
+                        <small class="muted" data-page-orientation>{{
                             t(`Designer.Sheet.${rawOrientation(page)}`)
-                        }}</span>
+                        }}</small>
                     </template>
                 </RailListItem>
             </ol>
             <template v-if="shown && designer.mode === 'edit'">
-                <h3 class="sheet-panel__heading px-3 pt-5 pb-2">{{ t('Designer.Sheet.boxes') }}</h3>
-                <p v-if="!boxes.length" class="sheet-panel__note px-3" data-no-boxes>
+                <h3 class="small-heading px-3 pt-5 pb-2">{{ t('Designer.Sheet.boxes') }}</h3>
+                <EmptyMessage v-if="!boxes.length" class="px-3" data-no-boxes>
                     {{ t('Designer.Sheet.no-boxes') }}
-                </p>
+                </EmptyMessage>
                 <ol class="flex flex-col gap-1.5" data-sheet-box-list>
                     <RailListItem
                         v-for="entry in boxes"
@@ -66,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import { useSortableList } from '@/composables/use-sortable';
 import { vTooltip } from '@/directives/tooltip';
@@ -113,24 +114,6 @@ useSortableList(list, {
 <style scoped lang="scss">
 .sheet-panel__foot {
     border-top: 1px solid var(--surface-border);
-}
-
-.sheet-panel__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-
-.sheet-panel__heading {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.sheet-panel__orientation {
-    font-size: 1.2rem;
-    opacity: 75%;
 }
 
 .sheet-panel__warn {

@@ -1,20 +1,20 @@
 <template>
     <section :aria-label="t('Designer.Sheet.palette-title')" data-sheet-palette>
-        <h3 class="sheet-palette__title mb-3">{{ t('Designer.Sheet.palette-title') }}</h3>
+        <h3 class="small-heading mb-3">{{ t('Designer.Sheet.palette-title') }}</h3>
         <ul class="flex flex-col gap-2">
             <li v-for="kind in SHEET_KINDS" :key="kind">
                 <ListButton
                     v-tooltip="reason(kind)"
                     :aria-label="label(kind)"
                     :aria-disabled="reason(kind) ? 'true' : undefined"
-                    :class="{ 'sheet-palette__tile--off': reason(kind) }"
+                    :class="{ disabled: reason(kind) }"
                     :data-add-box="kind"
                     @click="add(kind)"
                 >
                     <i class="sheet-palette__icon fas" :class="ICONS[kind]" aria-hidden="true"></i>
                     <span class="flex flex-col gap-1">
                         <strong>{{ t(`Designer.Sheet.Kinds.${kind}`) }}</strong>
-                        <span class="sheet-palette__description">{{ t(`Designer.Sheet.tiles.${kind}`) }}</span>
+                        <small class="sheet-palette__description">{{ t(`Designer.Sheet.tiles.${kind}`) }}</small>
                     </span>
                 </ListButton>
             </li>
@@ -66,13 +66,6 @@ function add(kind: SheetContentKind) {
 </script>
 
 <style scoped lang="scss">
-.sheet-palette__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .sheet-palette__icon {
     width: 2.4rem;
     text-align: center;
@@ -80,11 +73,6 @@ function add(kind: SheetContentKind) {
 }
 
 .sheet-palette__description {
-    font-size: 1.2rem;
     color: var(--surface-dark);
-}
-
-.sheet-palette__tile--off {
-    opacity: 0.6;
 }
 </style>

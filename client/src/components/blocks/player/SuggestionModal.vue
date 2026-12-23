@@ -12,8 +12,8 @@
             <li v-for="id in rows" :key="id" class="suggestion-modal__row p-3" :data-row="id">
                 <div class="flex items-center gap-3">
                     <div class="flex flex-col grow min-w-0">
-                        <small class="suggestion-modal__list">{{ listLabel(id) }}</small>
-                        <span class="suggestion-modal__word" data-word>{{ words[id] ?? '—' }}</span>
+                        <small class="small-heading">{{ listLabel(id) }}</small>
+                        <span data-word>{{ words[id] ?? '—' }}</span>
                     </div>
                     <Button
                         icon
@@ -39,7 +39,7 @@
                 </div>
             </li>
         </ul>
-        <p class="suggestion-modal__preview" data-preview>{{ preview }}</p>
+        <p class="size-h2 suggestion-modal__preview" data-preview>{{ preview }}</p>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">
@@ -142,20 +142,7 @@ function lockLabel(id: string): string {
     border-radius: var(--radius);
 }
 
-.suggestion-modal__list {
-    font-size: 1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.suggestion-modal__word {
-    font-size: 1.6rem;
-}
-
 .suggestion-modal__preview {
-    font-size: 1.8rem;
     font-style: italic;
     text-align: center;
     color: var(--primary-dark);

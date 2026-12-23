@@ -192,7 +192,6 @@ useEventListener(media, 'change', onMedia);
 
     :deep(.title) {
         font-weight: bold;
-        font-size: 1.6rem;
     }
 
     :deep(h1),

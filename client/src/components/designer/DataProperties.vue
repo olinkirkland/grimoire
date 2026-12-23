@@ -1,10 +1,10 @@
 <template>
     <section class="flex flex-col gap-8" data-data-properties :data-kind="kind">
         <div class="flex items-center justify-between gap-3">
-            <h3 class="data-properties__title">{{ t(`${SECTIONS[kind]}.title`) }}</h3>
+            <h3 class="small-heading">{{ t(`${SECTIONS[kind]}.title`) }}</h3>
             <CloseButton @click="designer.clearSelection()" />
         </div>
-        <p v-if="!exists" class="data-properties__note" data-item-missing>{{ t(`${SECTIONS[kind]}.missing`) }}</p>
+        <EmptyMessage v-if="!exists" data-item-missing>{{ t(`${SECTIONS[kind]}.missing`) }}</EmptyMessage>
         <template v-else>
             <form class="flex flex-col gap-8" @submit.prevent>
                 <TextInput
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
@@ -115,18 +116,3 @@ function remove() {
     else designer.removeList(String(props.at));
 }
 </script>
-
-<style scoped lang="scss">
-.data-properties__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.data-properties__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-</style>
