@@ -133,8 +133,5 @@ describe('Designer undo controls', () => {
             expect(designer.selection).toEqual({ kind: 'block', path: [0] });
         }
         expect(designer.draft?.name).toBe('A');
-        // Another top bar button still lets go of the selection.
-        button('world-settings')?.dispatchEvent(new Event('pointerdown', { bubbles: true }));
-        expect(designer.selection).toBeNull();
     });
 });

@@ -41,8 +41,8 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useListNames } from './use-list-names';
 
-// Several of the draft's lists, stored by id: chips with the lists' names and their ids in a tooltip (× removes, dragging reorders) and a button
-// that opens the list picker. An id the draft doesn't have shows as missing and can be removed.
+// Several of the draft's lists, stored by id: chips with the lists' names, their ids in a tooltip (× removes, dragging
+// reorders), and a button that opens the list picker. An id the draft doesn't have shows as missing and can be removed.
 const props = defineProps<{ label: string; name: string; value: unknown; hint?: string }>();
 const emit = defineEmits<{ update: [ids: string[]] }>();
 const { t } = useI18n();

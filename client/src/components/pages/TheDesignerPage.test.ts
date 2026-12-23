@@ -314,13 +314,14 @@ describe('TheDesignerPage', () => {
             '[data-canvas-block="0"]',
             '[data-properties-drawer] [data-field="body"]',
             '[data-designer-canvas]',
-            '[data-designer-bar]',
-            'body'
+            '[data-designer-bar]'
         ]) {
             await press(find(place) as HTMLElement);
             await click(place);
             expect(selected(), place).not.toBeNull();
         }
+        await press(document.body);
+        expect(selected()).not.toBeNull();
         expect(find('[data-designer-form="text"]')).not.toBeNull();
 
         // Another block takes over; the drawer's X lets go.
