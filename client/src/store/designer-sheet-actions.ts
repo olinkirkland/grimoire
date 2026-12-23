@@ -1,8 +1,10 @@
 import { indexAfterReorder } from '@/utils/catalog-groups';
 import { addSheetPage, moveSheetPage, rawSheetPages, removeSheetPage, setSheetOrientation } from '@/utils/sheet-draft';
 import type { SheetOrientation } from '@/schema/sheet';
+import type { World } from '@/schema/world';
 import type { WorldDocument } from '@/utils/world-library';
 import type { Ref, ShallowRef } from 'vue';
+import { sheetBoxActions } from './designer-sheet-box-actions';
 import type { DesignerMode, DesignerPanel, DesignerSelection, DesignerView } from './designer-types';
 
 /** What the sheet actions need from the designer store. */
@@ -14,11 +16,13 @@ export interface SheetContext {
     view: Ref<DesignerView>;
     pageIndex: Ref<number>;
     selection: Ref<DesignerSelection>;
+    /** The draft read leniently, for the answers a new box can be bound to. */
+    world: () => World | null;
 }
 
 /**
  * The designer store's actions on the printed sheet: show, add, reorder and remove its pages, set a page's
- * orientation, select a box. Every change to the draft goes through `update`, so each is one undo step.
+ * orientation, select a box; the boxes' own actions are in `designer-sheet-box-actions`. Every change to the draft goes through `update`, so each is one undo step.
  */
 export function sheetActions(context: SheetContext) {
     const { draft, update, mode, panel, view, pageIndex, selection } = context;
@@ -93,6 +97,7 @@ export function sheetActions(context: SheetContext) {
         addSheetPage: addPage,
         removeSheetPage: removePage,
         reorderSheetPage: movePage,
-        setSheetOrientation: setOrientation
+        setSheetOrientation: setOrientation,
+        ...sheetBoxActions(context)
     };
 }

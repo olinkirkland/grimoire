@@ -26,12 +26,14 @@ defineProps<{
     cursor: pointer;
     text-align: left;
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
         border-color: var(--primary);
     }
 
-    // Disabled: the default cursor and no hover (#146)
-    &:disabled {
+    // Disabled: the default cursor and no hover (#146). `aria-disabled` keeps the button focusable, so a tooltip can
+    // tell keyboard users why.
+    &:disabled,
+    &[aria-disabled='true'] {
         cursor: default;
     }
 
