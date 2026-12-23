@@ -9,6 +9,7 @@
                 :data-field="name"
                 @change="onChange"
             />
+            <slot name="icon"></slot>
             <span>{{ label }}</span>
         </label>
         <small v-if="hint" class="checkbox-input__hint">{{ hint }}</small>
@@ -17,7 +18,8 @@
 
 <script setup lang="ts">
 // An optional yes/no setting of a block form. Unticked, it emits `undefined` and the key is removed. `indeterminate`
-// shows a dash for a "some" state (a tri-state checkbox); clicking it then ticks.
+// shows a dash for a "some" state (a tri-state checkbox); clicking it then ticks. The `icon` slot sits
+// before the label.
 defineProps<{ label: string; value: unknown; name?: string; hint?: string; indeterminate?: boolean }>();
 const emit = defineEmits<{ update: [value: true | undefined] }>();
 

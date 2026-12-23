@@ -16,14 +16,11 @@
             :value="source.text"
             @update="set('text', $event)"
         />
-        <ComboBox
+        <ListsField
             :label="t('Designer.Suggestion.markov-lists')"
             name="suggestion-lists"
             :hint="t('Designer.Suggestion.markov-lists-hint')"
             :value="lists"
-            :options="listOptions"
-            :placeholder="t('Designer.Suggestion.lists-placeholder')"
-            :remove-label="t('Designer.Suggestion.remove-list')"
             @update="setLists($event)"
         />
         <FieldShell v-if="lists.length" :label="t('Designer.Suggestion.ticked')">
@@ -31,7 +28,7 @@
                 <CheckboxInput
                     v-for="id in lists"
                     :key="id"
-                    :label="labelOf(id)"
+                    :label="nameOf(id)"
                     :name="`suggestion-ticked-${id}`"
                     :value="ticked.includes(id)"
                     @update="setTicked(id, $event === true)"
@@ -43,35 +40,25 @@
 
 <script setup lang="ts">
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
-import ComboBox from '@/components/ui/ComboBox.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import TextInput from '@/components/ui/TextInput.vue';
-import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, setField, stringsValue } from '@/utils/block-fields';
-import { rawListName, rawLists } from '@/utils/designer-data';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ListsField from './ListsField.vue';
+import { useListNames } from './use-list-names';
 
-// A Markov Suggestion's fields: its badge, instructions (markup), the Data lists names come from (a ComboBox) and
+// A Markov Suggestion's fields: its badge, instructions (markup), the Data lists names come from (a ListsField) and
 // which of those start ticked for players. Emits the whole record with one field changed (unknown keys kept);
 // `ticked` only ever names chosen lists and is left out when empty.
 const props = defineProps<{ value: unknown }>();
 const emit = defineEmits<{ update: [source: Record<string, unknown>] }>();
 const { t } = useI18n();
-const designer = useDesignerStore();
+const { nameOf } = useListNames();
 
 const source = computed(() => blockRecord(props.value));
 const lists = computed(() => stringsValue(source.value.lists));
 const ticked = computed(() => stringsValue(source.value.ticked));
-const listOptions = computed(() =>
-    designer.draft
-        ? Object.entries(rawLists(designer.draft)).map(([id, list]) => ({ value: id, label: rawListName(id, list) }))
-        : []
-);
-
-function labelOf(id: string): string {
-    return listOptions.value.find((option) => option.value === id)?.label ?? id;
-}
 
 function set(key: string, value: unknown) {
     emit('update', setField({ ...source.value, lists: lists.value }, key, value));

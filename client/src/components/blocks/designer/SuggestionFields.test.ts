@@ -58,11 +58,13 @@ async function choose(root: HTMLElement, selector: string, value: string) {
     await chooseOption(root.querySelector(selector), value);
 }
 
+/** Ticks a list in the picker dialog (teleported to the body) and confirms. */
 async function addList(root: HTMLElement, id: string) {
-    await type(root, '[data-field="suggestion-lists"]', id);
-    root.querySelector('[data-field="suggestion-lists"]')?.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'Enter' })
-    );
+    root.querySelector<HTMLElement>('[data-field="suggestion-lists"]')?.click();
+    await nextTick();
+    document.querySelector<HTMLElement>(`[data-field="tick-list-${id}"]`)?.click();
+    await nextTick();
+    document.querySelector<HTMLElement>('[data-pick-lists] [data-action="done"]')?.click();
     await nextTick();
 }
 
@@ -148,6 +150,18 @@ describe('suggestion fields', () => {
         root.querySelector<HTMLElement>('[aria-label="Remove list Folk"]')?.click();
         await nextTick();
         expect(last()).toEqual({ ...BLOCK, suggestion: { type: 'markov', lists: ['land'], ticked: ['land'] } });
+    });
+
+    it('shows a list the draft lacks as missing, keeps it when picking and lets it be removed', async () => {
+        const suggestion = { type: 'list', lists: ['gone', 'land'] };
+        const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion });
+        expect(root.querySelector('[data-chip="gone"] [data-chip-name]')?.textContent?.trim()).toBe('gone (missing)');
+        await addList(root, 'folk');
+        expect(last()).toMatchObject({ suggestion: { lists: ['gone', 'land', 'folk'] } });
+        root.querySelector<HTMLElement>('[data-remove="gone"]')?.click();
+        await nextTick();
+        expect(last()).toMatchObject({ suggestion: { lists: ['land', 'folk'] } });
+        expect(document.activeElement).toBe(root.querySelector('[data-field="suggestion-lists"]'));
     });
 
     it('keeps an Input Text List on the on/off toggle and removes an empty suggestion when turned off', async () => {
