@@ -31,10 +31,6 @@
                 </Button>
             </ButtonBar>
         </div>
-        <template v-if="designer.mode === 'edit'">
-            <hr class="sheet-properties__rule" data-drawer-rule />
-            <SheetBoxPalette />
-        </template>
         <Button danger data-action="remove-page" @click="confirming = true">
             <i class="fas fa-trash-alt"></i>
             <span>{{ t('Designer.Sheet.remove') }}</span>
@@ -52,6 +48,10 @@
             @cancel="confirming = false"
             @confirm="onRemove"
         />
+        <template v-if="designer.mode === 'edit'">
+            <hr class="sheet-properties__rule" data-drawer-rule />
+            <SheetBoxPalette />
+        </template>
     </template>
     <p v-else class="sheet-properties__note" data-sheet-no-page>{{ t('Designer.Sheet.no-page-properties') }}</p>
 </template>

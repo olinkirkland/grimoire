@@ -573,8 +573,6 @@
                 "talents": "Talents",
                 "image": "Image"
             },
-            "kind": "Kind",
-            "on-page": "On",
             "page-properties": "Page {n}",
             "orientation": "Orientation",
             "remove": "Remove page",
@@ -600,7 +598,7 @@
             },
             "Box": {
                 "title": "Title",
-                "title-hint": "Optional. Use double curly braces around an answer to show it, like a Text box does.",
+                "title-hint": "Use double curly braces around an answer to show it, like a Text box does.",
                 "style": "Frame",
                 "fill": "Gray fill",
                 "left": "Left",
@@ -616,35 +614,31 @@
                 },
                 "body": "Text",
                 "bind": "Answer",
-                "bind-none": "Choose an answer",
                 "lines": "Lines",
                 "columns": "Columns",
                 "rows": "Rows",
-                "row": "Row {n}",
                 "label": "Label",
                 "shape": "Shape",
                 "count": "Count",
                 "add-row": "Add row",
-                "remove-row": "Remove row",
-                "move-up": "Move row up",
-                "move-down": "Move row down",
                 "shapes": {
                     "box": "Boxes",
                     "circle": "Circles"
                 },
                 "source": "Image from",
-                "from-bind": "Character's answer",
+                "from-bind": "An answer",
                 "fixed": "Fixed image",
                 "fixed-image": "Image id or https:// URL",
                 "choose": "Choose image",
-                "no-fields": "This box has no settings of its own.",
-                "missing": "{value} (not found)"
+                "no-fields": "This box has no settings of its own."
             },
             "Actions": {
                 "duplicate": "Duplicate",
                 "remove": "Remove",
                 "forward": "Bring forward",
-                "back": "Send back"
+                "back": "Send back",
+                "forward-short": "Forward",
+                "back-short": "Back"
             }
         },
         "Step": {

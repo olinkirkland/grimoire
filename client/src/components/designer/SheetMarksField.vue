@@ -8,7 +8,7 @@
         name="rows"
         @update="emit('update', $event)"
     >
-        <template #default="{ item, index, set }">
+        <template #default="{ item, set }">
             <TextInput
                 :label="t('Designer.Sheet.Box.label')"
                 name="row-label"
@@ -25,7 +25,7 @@
                 @update="set(setField(item, 'shape', $event))"
             />
             <NumberInput
-                :label="`${t('Designer.Sheet.Box.count')} (${index + 1})`"
+                :label="t('Designer.Sheet.Box.count')"
                 name="row-count"
                 :min="1"
                 :max="50"

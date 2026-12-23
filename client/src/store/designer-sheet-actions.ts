@@ -22,7 +22,8 @@ export interface SheetContext {
 
 /**
  * The designer store's actions on the printed sheet: show, add, reorder and remove its pages, set a page's
- * orientation, select a box; the boxes' own actions are in `designer-sheet-box-actions`. Every change to the draft goes through `update`, so each is one undo step.
+ * orientation, select a box; the boxes' own actions are in `designer-sheet-box-actions`. Every change to the draft
+ * goes through `update`, so each is one undo step.
  */
 export function sheetActions(context: SheetContext) {
     const { draft, update, mode, panel, view, pageIndex, selection } = context;
