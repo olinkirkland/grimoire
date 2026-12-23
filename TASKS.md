@@ -1,11 +1,14 @@
 # Tasks
 
-<!-- Next available ID: #193 -->
+<!-- Next available ID: #196 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #193 **Flag missing lists named like built-ins** (S): a suggestion naming a list that doesn't exist passes validation when its id is a built-in object name such as `constructor`. Use `Object.hasOwn` instead of `in` in `blocks/suggestion.ts` (`suggestionListIssues`), `schema/cross-refs.ts` (`listExists`) and `utils/designer-data.ts` (`removeList`), with tests.
+- [ ] #194 **Modal removed while opening leaves the stack** (S): from reading only, reproduce it in a test first. In `ui/Modal.vue`, a modal unmounted before its opening `nextTick` resolves still calls `attach()`, so it stays in the open-dialog stack and the dialog beneath may ignore Escape.
+- [ ] #195 **Templates hint shows a dotted list id** (S): the Input Text form's Templates hint shows `{heritage-folk}` and `{heritage-land}`; the default system's ids are `heritage.folk` and `heritage.land`.
 - [x] #191 **Shared popup and listbox behavior** (M): `composables/` gets `useEventListener`, `useDismiss` and `useListbox`, and `SelectInput`, `ComboBox`, `Popover` and `Modal` use them instead of their own copies. The above/below placement rule lives in one place. No behavior change. See `codebase-report/codebase-review.md`, item 6.
 - [x] #192 **Shared test mounting and lenient-trim tests** (S): one `mountComponent` test helper (Pinia, i18n, cleanup) replaces the copied `mount()` functions, and `schema/lenient-trim.ts` gets its own tests. See `codebase-report/codebase-review.md`, item 10.
 - [x] #188 **Number repeated system copies** (S): duplicating a system whose copy already exists gives "Grimwild (copy 2)", then "(copy 3)", instead of a second "Grimwild (copy)". Duplicating a copy counts up too, rather than adding another "(copy)".
