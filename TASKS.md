@@ -1,11 +1,12 @@
 # Tasks
 
-<!-- Next available ID: #240 -->
+<!-- Next available ID: #241 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #240 **Folders for `utils/`, smaller Designer page** (M): `client/src/utils/` is split into `character/`, `designer/`, `sheet/`, `storage/`, `ui/` and `world/`, with the generic helpers left at the top; test helpers and the convention scans move to `client/src/test/`. `TheDesignerPage.vue` hands its dialogs and leave guard to their own files. Nothing changes for players or designers.
 - [x] #238 **List Suggestion without its panel** (S): an Input Text and an Input Text List no longer show the badge-and-prompt panel for a List Suggestion; only Randomize and, when there is something to build, the dialog button remain, both inside the input. The designer's prompt moves to the top of the Suggestion dialog (with one list and no templates there is no dialog, so it doesn't show; the Prompt field's hint says so). The Name Generator keeps its panel.
 - [x] #239 **Suggestion dialog redesign** (M, after #238): in order, the prompt, the lists as boxes side by side (one fixed width, wrapping when there are many), the template dropdown (with 2+ templates), and the result with a dice button beside it ("Roll All", skips locked words). Each box: the word in the theme's primary color (green in Grimwild Light), italic and not bold, cut with "..." when too long; a line; then a small lock button and the list's name, muted and in `<small>`. The word is the reroll button: it darkens on hover, with the tooltip "Click to Reroll". A locked word can't be rerolled.
 
