@@ -13,15 +13,8 @@ import TrackerForm from './TrackerForm.vue';
 
 /**
  * The designer form of every block type: the properties-drawer form that edits the block's config in the
- * World Designer.
- *
- * A form gets the stored block as its `block` prop (it may be unfinished, so it is `unknown`) and emits
- * `update` with the whole new block, which the designer writes into the draft.
+ * World Designer. Every form takes `DesignerFormProps` (`form-props.ts`).
  */
-export interface DesignerFormProps {
-    block: unknown;
-}
-
 export const designerForms: Record<BlockTypeName, Component> = {
     text: TextForm,
     'text-field': TextFieldForm,

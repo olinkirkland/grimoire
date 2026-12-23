@@ -1,5 +1,5 @@
 import { flatBlocks } from '@/blocks/registry';
-import { PageName } from '@/router';
+import { PageName } from '@/router/page-name';
 import { PATHS_SOURCE } from '@/schema/primitives';
 import type { World } from '@/schema/world';
 import type { CreationPage } from '@/utils/creation-pages';

@@ -2,7 +2,7 @@ import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, draftRefs, setField } from '@/utils/block-fields';
 import { computed } from 'vue';
-import type { DesignerFormProps } from './index';
+import type { DesignerFormProps } from './form-props';
 
 /**
  * What every block form needs: the stored block as an object (`{}` when it isn't one) and `set`, which emits the

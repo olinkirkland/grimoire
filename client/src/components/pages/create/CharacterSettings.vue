@@ -36,7 +36,7 @@ import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
-import { PageName } from '@/router';
+import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
 import { characterSummary } from '@/utils/character-summary';
 import { computed, ref } from 'vue';

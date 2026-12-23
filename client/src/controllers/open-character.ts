@@ -1,4 +1,4 @@
-import { PageName } from '@/router';
+import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
 import { useRouter } from 'vue-router';
 

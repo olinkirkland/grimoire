@@ -61,7 +61,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CanvasBlockFrame from './CanvasBlockFrame.vue';
 import TalentPageHeader from './TalentPageHeader.vue';
-import { useSortableList } from './use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 
 // The live canvas (Steps mode; Data mode has none): the selected draft step or talent page rendered with the real
 // player blocks (a talent with no page shows only its header, with Add a page). The player views below read

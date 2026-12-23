@@ -2,7 +2,7 @@ import i18n from '@/i18n/locale';
 import { announce } from '@/utils/announcer';
 import { focusSlot, reorderStep, reorderTarget, restoreFocus } from '@/utils/keyboard-reorder';
 import { nextTick } from 'vue';
-import type { SortableListOptions } from './use-sortable';
+import type { SortableListOptions } from './sortable-options';
 
 // The keyboard side of `use-sortable`: Alt+arrow keys on a row's grip move it one place in its list.
 

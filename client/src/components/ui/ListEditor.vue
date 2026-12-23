@@ -42,7 +42,7 @@
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { useI18n } from 'vue-i18n';
-import { useSortableList } from '@/components/designer/use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 import { moveItem, removeAt } from '@/utils/array';
 import { ref } from 'vue';
 import DragHandle from './DragHandle.vue';

@@ -25,7 +25,7 @@ import { dataIdProblem } from '@/utils/data-id';
 import { uniqueName } from '@/utils/unique-name';
 import type { WorldDocument } from '@/utils/world-library';
 import { ref, type Ref, type ShallowRef } from 'vue';
-import type { DesignerSelection, DesignerView } from './designer-store';
+import type { DesignerSelection, DesignerView } from './designer-types';
 
 /** What the Paths & Talents actions need from the designer store. */
 export interface CatalogContext {

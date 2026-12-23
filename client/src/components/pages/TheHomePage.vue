@@ -64,7 +64,7 @@ import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { useStartCharacter } from '@/controllers/start-character';
-import { PageName } from '@/router';
+import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
 import { useSettingsStore } from '@/store/settings-store';
 import { useWorldStore } from '@/store/world-store';

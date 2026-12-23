@@ -13,7 +13,7 @@ import {
 } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
 import type { Ref, ShallowRef } from 'vue';
-import type { DesignerSelection } from './designer-store';
+import type { DesignerSelection } from './designer-types';
 
 /** What the list item actions need from the designer store. */
 export interface ListItemContext {

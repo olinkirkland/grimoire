@@ -85,7 +85,7 @@
 </template>
 
 <script setup lang="ts">
-import { useSortableList } from '@/components/designer/use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 import { vTooltip } from '@/directives/tooltip';
 import { removeAt } from '@/utils/array';
 import { stringsValue } from '@/utils/block-fields';

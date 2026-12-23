@@ -14,7 +14,7 @@ import {
 } from '@/utils/frame-draft';
 import type { WorldDocument } from '@/utils/world-library';
 import type { ComputedRef, Ref, ShallowRef } from 'vue';
-import type { DesignerSelection } from './designer-store';
+import type { DesignerSelection } from './designer-types';
 
 /** What the block actions need from the designer store. */
 export interface BlockContext {

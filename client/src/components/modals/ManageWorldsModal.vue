@@ -105,7 +105,7 @@ import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { vTooltip } from '@/directives/tooltip';
 import { useImportWorld } from '@/controllers/import-world';
-import { PageName } from '@/router';
+import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore, type LibraryEntry } from '@/store/world-store';
 import { computed, ref } from 'vue';

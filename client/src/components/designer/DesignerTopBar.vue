@@ -63,7 +63,8 @@
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
-import { useDesignerStore, type DesignerMode } from '@/store/designer-store';
+import { useDesignerStore } from '@/store/designer-store';
+import type { DesignerMode } from '@/store/designer-types';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 

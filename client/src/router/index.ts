@@ -1,20 +1,10 @@
 import TheHomePage from '@/components/pages/TheHomePage.vue';
 import { createRouter, createWebHistory } from 'vue-router';
-
-export const PageName = {
-    HOME: 'home-page',
-    CREATE: 'create-page',
-    CREATE_STEP: 'create-step-page',
-    CREATE_TALENT: 'create-talent-page',
-    CREATE_DONE: 'create-done-page',
-    SHEET: 'sheet-page',
-    SHARED_SHEET: 'shared-sheet-page',
-    DESIGNER: 'designer-page'
-};
+import { PageName } from './page-name';
 
 export const BASE_URL = '/grimoire/';
 
-// Loaded on demand: the creation page imports `PageName` from here.
+// Loaded on demand, so Home doesn't wait for them.
 const TheCreatePage = () => import('@/components/pages/TheCreatePage.vue');
 const TheSheetPage = () => import('@/components/pages/TheSheetPage.vue');
 const TheDesignerPage = () => import('@/components/pages/TheDesignerPage.vue');

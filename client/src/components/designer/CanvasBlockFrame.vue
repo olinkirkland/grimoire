@@ -67,7 +67,7 @@ import { frameNumber, samePlace, type CanvasBlock } from '@/utils/designer-canva
 import { childrenBare, frameLayoutClasses, framePanel } from '@/utils/frame-layout';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useSortableList } from './use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 
 // One block on the Edit mode canvas: a dashed outline around its player view. A block the draft world leaves out
 // (it has problems) shows a note in its place, so it can still be selected. A frame shows its panel ("Frame N",
