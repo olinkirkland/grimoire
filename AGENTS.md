@@ -14,12 +14,13 @@ Run from root or `client/`:
 
 - **Install / Dev:** `npm install` (root installs all packages) | `npm run dev` (starts `client/` at `http://localhost:5173/grimoire/`)
 - **Test:** `cd client && npm test` (single file: `npx vitest run <path>`)
-- **Verify (required before completion):** `cd client && npm run verify` (runs tests, build and Prettier; GitHub runs it on every PR)
+- **Verify (required before completion):** `cd client && npm run verify` (runs tests, build, ESLint and Prettier; GitHub runs it on every PR) | lint only: `npm run lint`
 
 # Conventions & Hygiene
 
 - **TypeScript:** Strict mode. No `any` without a justifying comment; no `!` non-null assertions on external input.
 - **Spelling:** Always use American English spelling (color, gray, center, labeled, catalog), in UI strings, code, comments and docs.
+- **Linting:** ESLint (`client/eslint.config.js`) catches mistakes, not style. Fix what it reports; an `eslint-disable` comment needs a reason after `--`.
 - **Formatting:** Prettier via root `.prettierrc` (4 spaces, single quotes, semicolons, no trailing commas, 120 cols). LF (`\n`) line endings only; never commit `.DS_Store`.
 - **Structure (`client/src/`):**
     - `components/ui/` — presentational only (props in, events out; no store/router access).

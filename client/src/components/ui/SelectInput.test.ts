@@ -160,7 +160,7 @@ describe('SelectInput', () => {
 
     it('closes with Escape without picking, and stops Escape from reaching a modal', async () => {
         const { emitted } = await mount('apple');
-        let reached = false;
+        let reached: boolean;
         root.addEventListener('keydown', () => (reached = true));
         await key('Enter');
         await key('ArrowDown');

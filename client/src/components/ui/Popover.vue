@@ -113,7 +113,7 @@ function onMedia(event: { matches: boolean }) {
 }
 
 watch(isOpen, (open) => {
-    if (open) place();
+    if (open) void place();
 });
 
 onMounted(() => {

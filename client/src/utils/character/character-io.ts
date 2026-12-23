@@ -58,6 +58,7 @@ export function withSnapshot(character: Character, world: World): Character {
 
 /** `<name>.grimoire.json`, with the name made safe for a file system. */
 export function exportFileName(name: unknown): string {
+    // eslint-disable-next-line no-control-regex -- file names can't hold control characters
     const base = typeof name === 'string' ? name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').trim() : '';
     return `${base || 'character'}.grimoire.json`;
 }

@@ -88,7 +88,7 @@ describe('Modal', () => {
 
     it('has a Close button at the far right of a bordered header, with the title inside it, that asks to close', async () => {
         const modal = await mountModal();
-        modal.openIt();
+        await modal.openIt();
         await nextTick();
         const close = document.querySelector<HTMLButtonElement>('.modal__close');
         expect(close?.getAttribute('aria-label')).toBe('Close');
@@ -96,7 +96,7 @@ describe('Modal', () => {
         expect(header?.querySelector('h3')?.textContent).toBe('Settings');
         close?.click();
         expect(modal.closes.count).toBe(1);
-        modal.unmount();
+        await modal.unmount();
     });
 
     it('asks to close on Escape', async () => {
