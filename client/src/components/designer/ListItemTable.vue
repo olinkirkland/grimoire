@@ -75,8 +75,7 @@ const body = ref<HTMLElement | null>(null);
 useSortableList(body, {
     rowAttribute: 'data-list-item',
     handle: '[data-drag-handle]',
-    onReorder: (from, to) => emit('reorder', from, to),
-    dropSpot: true
+    onReorder: (from, to) => emit('reorder', from, to)
 });
 </script>
 

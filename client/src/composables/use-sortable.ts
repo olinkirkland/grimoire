@@ -11,9 +11,6 @@ export const SORTABLE_CLASSES = {
     fallbackClass: 'sortable-fallback'
 } as const;
 
-/** The class of the translucent copy left where the dragged row was. */
-export const ORIGIN_CLASS = 'sortable-origin';
-
 export function prefersReducedMotion(): boolean {
     return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -50,76 +47,34 @@ export function rowsBefore(item: HTMLElement, selector: string): number {
     return count;
 }
 
-/** The attribute on a row while it is drawn as the drop spot; its children are hidden and it pulses by it. */
-export const DROP_SPOT_ATTRIBUTE = 'data-drop-spot';
-
-/** The drop spot's look, set inline with `!important` so no outline of the row (scoped, hovered, selected) shows. */
-const DROP_SPOT_STYLE: Record<string, string> = {
-    height: '2rem',
-    'min-height': '2rem',
-    padding: '0',
-    'border-top-style': 'none',
-    'border-right-style': 'none',
-    'border-bottom-style': 'none',
-    'border-left-style': 'none',
-    'border-radius': '0.25rem',
-    outline: 'none',
-    'background-image': 'none',
-    'background-color': 'var(--primary)',
-    'box-shadow': 'none'
-};
-
 /**
- * Draws a dragged row as the drop spot: a solid tile in the theme color, as wide as the list, with no border
- * (a canvas block's own dashed outline, at no height, showed as two dashed lines on top of each other).
+ * Keeps a row dragged out of `home` drawn right: hidden while it is still in `home` (its stand-in tile shows there),
+ * its translucent self once it is in another list.
  */
-export function markDropSpot(item: HTMLElement) {
-    item.setAttribute(DROP_SPOT_ATTRIBUTE, '');
-    for (const [property, value] of Object.entries(DROP_SPOT_STYLE))
-        item.style.setProperty(property, value, 'important');
-}
-
-/** Gives a row its own look back after a drag. */
-export function clearDropSpot(item: HTMLElement) {
-    item.removeAttribute(DROP_SPOT_ATTRIBUTE);
-    for (const property of Object.keys(DROP_SPOT_STYLE)) item.style.removeProperty(property);
+export function syncAway(item: HTMLElement, home: HTMLElement) {
+    if (item.parentElement === home) item.style.setProperty('display', 'none', 'important');
+    else item.style.removeProperty('display');
 }
 
 /**
- * Keeps a row dragged out of `home` drawn right: hidden while it is still in `home` (its translucent copy stands in
- * for it there), the drop spot once it is in another list.
+ * Follows a row dragged out of `home` (see `syncAway`) until the returned stop is called. SortableJS sends no event
+ * when a row goes back to a list it can't reorder, so the list's children are watched instead.
  */
-export function syncAwaySpot(item: HTMLElement, home: HTMLElement) {
-    if (item.parentElement === home) {
-        clearDropSpot(item);
-        item.style.setProperty('display', 'none', 'important');
-    } else {
-        item.style.removeProperty('display');
-        markDropSpot(item);
-    }
-}
-
-/**
- * Follows a row dragged out of `home` (see `syncAwaySpot`) until the returned stop is called. SortableJS sends no
- * event when a row goes back to a list it can't reorder, so the list's children are watched instead.
- */
-export function followAwaySpot(item: HTMLElement, home: HTMLElement): () => void {
-    syncAwaySpot(item, home);
-    const observer = new MutationObserver(() => syncAwaySpot(item, home));
+export function followAway(item: HTMLElement, home: HTMLElement): () => void {
+    syncAway(item, home);
+    const observer = new MutationObserver(() => syncAway(item, home));
     observer.observe(home, { childList: true });
     return () => {
         observer.disconnect();
         item.style.removeProperty('display');
-        clearDropSpot(item);
     };
 }
 
-/** A copy of a row to leave where it was while it is dragged: translucent, inert, not a row that moves. */
-export function originCopy(item: HTMLElement, rowAttribute: string): HTMLElement {
+/** A copy of a row to keep where it was while it is dragged away: inert and not a row that moves, with its normal look. */
+export function standInTile(item: HTMLElement, rowAttribute: string): HTMLElement {
     const copy = item.cloneNode(true) as HTMLElement;
     copy.removeAttribute(rowAttribute);
     copy.classList.remove(...Object.values(SORTABLE_CLASSES));
-    copy.classList.add(ORIGIN_CLASS);
     copy.setAttribute('aria-hidden', 'true');
     copy.inert = true;
     return copy;
@@ -172,13 +127,13 @@ function sortableGroup(group: NonNullable<SortableListOptions['group']>): Sortab
 }
 
 /**
- * Lets the rows of `list` be reordered by dragging (SortableJS): a translucent copy stays where the row was, a
- * drop spot shows where it will land, and the other rows slide aside (no slide for reduced motion). Alt+arrow
- * keys on a row's grip move it too (see `handleReorderKey`).
+ * Lets the rows of `list` be reordered by dragging (SortableJS): the row itself shows translucent where it will
+ * land, the rows it left close up and the others slide aside (no slide for reduced motion). Alt+arrow keys on a
+ * row's grip move it too (see `handleReorderKey`).
  */
 export function useSortableList(list: Ref<HTMLElement | null>, options: SortableListOptions) {
     let sortable: Sortable | null = null;
-    let origin: HTMLElement | null = null;
+    let standIn: HTMLElement | null = null;
     let look: TileLook | null = null;
     let stopFollowing: (() => void) | null = null;
     let keyTarget: HTMLElement | null = null;
@@ -191,8 +146,8 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
     function destroy() {
         keyTarget?.removeEventListener('keydown', onKeydown);
         keyTarget = null;
-        origin?.remove();
-        origin = null;
+        standIn?.remove();
+        standIn = null;
         stopFollowing?.();
         stopFollowing = null;
         sortable?.destroy();
@@ -227,17 +182,16 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                         return;
                     }
                     if (look && Sortable.ghost) matchGhostLook(Sortable.ghost, look);
-                    origin = originCopy(event.item, options.rowAttribute);
-                    event.item.after(origin);
-                    if (options.dropSpot === 'away') stopFollowing = followAwaySpot(event.item, event.from);
-                    else if (options.dropSpot) markDropSpot(event.item);
+                    if (!options.standIn) return;
+                    standIn = standInTile(event.item, options.rowAttribute);
+                    event.item.after(standIn);
+                    stopFollowing = followAway(event.item, event.from);
                 },
                 onEnd(event) {
-                    origin?.remove();
-                    origin = null;
+                    standIn?.remove();
+                    standIn = null;
                     stopFollowing?.();
                     stopFollowing = null;
-                    if (options.dropSpot) clearDropSpot(event.item);
                     finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
                 }
             });

@@ -51,7 +51,7 @@ describe('BlockPalette', () => {
         expect(source).not.toContain('@click');
         expect(source).not.toContain('overlay');
         expect(source).toMatch(/\.block-palette__tile \{\s*cursor: grab;/);
-        // The drop spot shows only once a tile is over the canvas, never in the palette.
-        expect(source).toContain("dropSpot: 'away'");
+        // The palette keeps its tile; the dragged one shows only once it is over the canvas.
+        expect(source).toContain('standIn: true');
     });
 });

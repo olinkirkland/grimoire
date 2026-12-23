@@ -38,7 +38,7 @@ useSortableList(tileList, {
     group: { name: CANVAS_GROUP, accepts: () => false },
     sort: false,
     targetRow: '[data-canvas-block]',
-    dropSpot: 'away',
+    standIn: true,
     onReorder: () => {},
     onTransfer: (_fromList, from, toList, to) => {
         const type = types[from];

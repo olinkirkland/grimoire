@@ -23,11 +23,10 @@ export interface SortableListOptions {
      */
     targetRow?: string;
     /**
-     * Draws the dragged row as the drop spot, whatever its own outline (see `markDropSpot`). With `'away'`, only
-     * while it is in another list: in its own it is hidden, so the list shows just its translucent copy (palette
-     * tiles, which are only dropped elsewhere).
+     * Keeps a normal-looking tile in the list where the dragged row was, and hides the row itself while it is still
+     * in this list (palette tiles, which are only dropped elsewhere: the palette never loses or doubles a tile).
      */
-    dropSpot?: boolean | 'away';
+    standIn?: boolean;
     /**
      * Moves the row itself in the list (chips): no translucent copy is left behind and the copy that follows the
      * pointer is invisible, so only the row slides to where it will land, the others making room.
