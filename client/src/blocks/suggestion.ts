@@ -121,7 +121,7 @@ export function suggestionListIssues(
     const missing = (ids: readonly string[], at: JsonPathSegment[]) =>
         ids
             .map((id, index) => ({ id, index }))
-            .filter(({ id }) => !(id in lists))
+            .filter(({ id }) => !Object.prototype.hasOwnProperty.call(lists, id))
             .map(({ id, index }) => ({
                 path: [...at, 'lists', index],
                 message: `Suggestion list "${id}" is not in World Data`

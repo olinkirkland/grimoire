@@ -59,7 +59,8 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         binds.add(refs.bind);
     }
 
-    const listExists = (ref: string) => ref.startsWith(LIST_PREFIX) && ref.slice(LIST_PREFIX.length) in world.lists;
+    const listExists = (ref: string) =>
+        ref.startsWith(LIST_PREFIX) && Object.prototype.hasOwnProperty.call(world.lists, ref.slice(LIST_PREFIX.length));
     const check = (
         path: JsonPathSegment[],
         list: RefSite[] | undefined,

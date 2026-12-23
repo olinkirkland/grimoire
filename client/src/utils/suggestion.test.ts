@@ -32,6 +32,11 @@ describe('templates', () => {
     it('fills braces with words and keeps unknown ones', () => {
         expect(fillTemplate('{style} of {origin}', { style: 'Fencing', origin: 'stolen' })).toBe('Fencing of stolen');
         expect(fillTemplate('{style} {missing}', { style: 'Fencing' })).toBe('Fencing {missing}');
+        // Dotted ids, as the default system's lists have.
+        expect(templateListIds('{heritage.folk} of the {heritage.land}')).toEqual(['heritage.folk', 'heritage.land']);
+        expect(
+            fillTemplate('{heritage.folk} of the {heritage.land}', { 'heritage.folk': 'Elf', 'heritage.land': 'Marsh' })
+        ).toBe('Elf of the Marsh');
     });
 
     it('shows rows for the template’s assigned lists, or every list without one', () => {
