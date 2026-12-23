@@ -1,12 +1,13 @@
 # Art Style Summary
 
-- **Form & Abstraction:** Loose, expressive, impressionistic watercolor painting with heavy abstraction. Build the silhouette and clothing from broad, fluid washes, spontaneous paint splatters, wet-on-wet blooms, and bleeding edges that dissolve into large areas of unpainted white negative space.
-- **Facial Features:** Minimal, painterly, and semi-obscured in soft shadow and unpainted white highlights. Suggest the nose bridge, brow ridge, lips, and jawline through vague, blurry color temperature shifts and soft washes. Keep the eyes subtle, realistic, and softly rendered—emerging organically from shadow with blurred edges and small, delicate dabs of pigment rather than sharp linework, crisp anatomy, eyelashes, or a cartoony style.
-- **Medium & Color:** Purely lineless traditional watercolor on textured cold-press white paper. Use organic color bleeds, drips, and unexpected accents (such as cool blues, violets, or warm ochres) within the shadows. Strictly no black ink outlines, pen work, or tight digital rendering.
-- **Gear Rules:** Keep gear and weapons heavily abstracted into simple, suggestive brushstrokes, and only show weapons if they are holstered or strapped across the character's back.
+- **Form & Geometry:** Stylized, faceted low-poly 3D character art inspired by Synty Studios assets. Use clean, chunky geometric planes, crisp polygonal silhouettes, and simplified, blocky proportions with flat-shaded facets.
+- **Framing & Scale:** Frame the character as a portrait from the chest up. Maintain consistent relative scale within the frame—smaller characters (such as children, halflings, or petite builds) should appear proportionally smaller and lower in the frame rather than zoomed in to fill the canvas.
+- **Facial Features:** Minimalist, stylized low-poly face with simplified geometric planes for the nose, brow, and jaw. Keep features clean and subtle without realistic skin pores, complex anatomy, or sharp cartoon outlines.
+- **Surface & Texture:** Apply a subtle hand-painted watercolor texture across the flat polygonal surfaces. Incorporate soft tonal gradients, delicate pigment washes, and gentle cold-press paper grain over the 3D geometry while preserving crisp polygon edges. Strictly no black ink outlines, heavy splatters, or messy color bleeds outside the model.
+- **Background & Gear Rules:** Isolate the character cleanly on a solid transparent background (alpha channel). Keep gear and outfits simplified into chunky low-poly shapes, showing weapons only if holstered or strapped across the back.
 
 ## Prompt Template
 
-Create a single loose, impressionistic, heavily abstracted watercolor portrait of a (description follows) in this exact style. The face should remain soft and semi-obscured by blurry washes of light and shadow, with subtle, realistic eyes suggested through delicate, out-of-focus dabs of pigment rather than sharp outlines or cartoony details, fading organically into unpainted white paper with loose paint splatters and wet-on-wet color blooms.
+Create a single Synty-style low-poly 3D character portrait from the chest up of a (description follows) isolated on a pure transparent background. Maintain consistent world scale so smaller characters appear proportionally smaller in the frame rather than zoomed in. The character features clean, chunky polygonal geometry and faceted proportions, textured with a subtle hand-painted watercolor wash and light paper grain across the flat surfaces. Keep the face minimalist and stylized using simple geometric planes without harsh outlines, and ensure any weapons are holstered or strapped to the back.
 
 Description:
