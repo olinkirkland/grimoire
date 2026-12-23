@@ -1,5 +1,14 @@
 <template>
-    <FieldShell :label="label" :label-id="labelId" :optional="optional" :hint="hint" :hide-label="hideLabel">
+    <FieldShell
+        :label="label"
+        :label-id="labelId"
+        :optional="optional"
+        :optional-id="optionalId"
+        :hint="hint"
+        :hide-label="hideLabel"
+        inline
+        @label-click="trigger?.focus()"
+    >
         <button
             :id="id"
             ref="trigger"
@@ -12,6 +21,7 @@
             :aria-controls="listboxId"
             :aria-activedescendant="activeId"
             :aria-labelledby="`${labelId} ${valueId}`"
+            :aria-describedby="optional ? optionalId : undefined"
             :disabled="disabled"
             :data-field="name"
             :data-value="current"
@@ -99,6 +109,7 @@ const emit = defineEmits<{ update: [value: string | undefined] }>();
 const { t } = useI18n();
 const id = useId();
 const labelId = `${id}-label`;
+const optionalId = `${id}-optional`;
 const valueId = `${id}-value`;
 const listboxId = `${id}-listbox`;
 
@@ -204,7 +215,9 @@ function onKeydown(event: KeyboardEvent) {
 async function place() {
     await nextTick();
     if (!trigger.value || !listbox.value) return;
-    position.value = listboxUtil.placeListbox(trigger.value.getBoundingClientRect(), listbox.value.offsetHeight, {
+    // Aligned with the whole field, label segment included.
+    const field = trigger.value.closest('[data-field-box]') ?? trigger.value;
+    position.value = listboxUtil.placeListbox(field.getBoundingClientRect(), listbox.value.offsetHeight, {
         width: window.innerWidth,
         height: window.innerHeight
     });

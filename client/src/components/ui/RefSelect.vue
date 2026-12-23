@@ -6,6 +6,7 @@
             class="ref-select__select px-2 py-2"
             :value="typing ? OTHER : current"
             :aria-label="ariaLabel"
+            :aria-describedby="describedBy"
             :disabled="disabled"
             :data-field="name"
             @change="onSelect"
@@ -17,17 +18,19 @@
             <option v-for="option in options" :key="option" :value="option">{{ option }}</option>
             <option :value="OTHER">{{ t('Designer.Field.other') }}</option>
         </select>
-        <input
-            v-if="typing"
-            class="ref-select__input px-2.5 py-2"
-            :value="current"
-            :aria-label="t('Designer.Field.other-value')"
-            :disabled="disabled"
-            :placeholder="t('Designer.Field.other-placeholder')"
-            :data-field-other="name"
-            v-bind="NO_AUTOFILL"
-            @input="onType"
-        />
+        <Teleport :to="otherTo ?? 'body'" :disabled="!otherTo" defer>
+            <input
+                v-if="typing"
+                class="ref-select__input px-2.5 py-2"
+                :value="current"
+                :aria-label="t('Designer.Field.other-value')"
+                :disabled="disabled"
+                :placeholder="t('Designer.Field.other-placeholder')"
+                :data-field-other="name"
+                v-bind="NO_AUTOFILL"
+                @input="onType"
+            />
+        </Teleport>
     </div>
 </template>
 
@@ -47,6 +50,10 @@ const props = defineProps<{
     name?: string;
     optional?: boolean;
     ariaLabel?: string;
+    /** Id of the element that describes the select (the field's "optional"). */
+    describedBy?: string;
+    /** A CSS selector of the element the "Other…" input is drawn into, so it can sit outside a field's frame. */
+    otherTo?: string;
     /** Greys the select out (and its free-text input). */
     disabled?: boolean;
     /** Leaves out the "(none)" entry: a value is picked, or the field is left off elsewhere. */

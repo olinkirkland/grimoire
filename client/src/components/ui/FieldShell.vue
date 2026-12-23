@@ -1,17 +1,35 @@
 <template>
     <div class="field flex flex-col gap-1.5">
-        <component
-            :is="labelFor ? 'label' : 'span'"
-            :id="labelId"
-            class="field__label flex items-center gap-2"
-            :class="{ 'sr-only': hideLabel }"
-            :for="labelFor"
-        >
-            <small>{{ label }}</small>
-            <small v-if="optional" class="field__optional">{{ t('Designer.Field.optional') }}</small>
-        </component>
-        <slot></slot>
+        <div v-if="boxed" class="field__box flex items-stretch" data-field-box>
+            <component
+                :is="labelFor ? 'label' : 'span'"
+                :id="labelId"
+                v-tooltip="label"
+                class="field__tag flex items-center px-3"
+                :for="labelFor"
+                @click="emit('label-click')"
+            >
+                <small>{{ label }}</small>
+            </component>
+            <div class="field__control grow min-w-0">
+                <slot></slot>
+            </div>
+        </div>
+        <template v-else>
+            <component
+                :is="labelFor ? 'label' : 'span'"
+                :id="labelId"
+                class="field__label"
+                :class="{ 'sr-only': hideLabel }"
+                :for="labelFor"
+            >
+                {{ label }}
+            </component>
+            <slot></slot>
+        </template>
+        <slot name="below"></slot>
         <p v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</p>
+        <small v-if="optional" :id="optionalId" class="field__optional">{{ t('Designer.Field.optional') }}</small>
         <p v-if="hint" class="field__hint flex items-start gap-2 p-3">
             <i class="field__hint-icon fas fa-info-circle" aria-hidden="true"></i>
             <span>{{ hint }}</span>
@@ -20,13 +38,17 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { vTooltip } from '@/directives/tooltip';
 
-// A labeled form field of the designer: a small uppercase label (with a muted "optional" when it may be left
-// empty), the input in the slot, an error under it while one is given and, when one is given, a hint in a panel.
-// `labelFor` ties the label to the input's id; `labelId` gives the label an id, for a control named by
-// `aria-labelledby`.
-defineProps<{
+// A labeled form field of the designer. With `inline` (one-line inputs) the label sits in a tinted segment at the
+// left inside the field, like InputGroup, and the border and focus ring belong to the whole field; otherwise the
+// label is plain text above. Under the input: an error, a small "optional" (give it an `optionalId` and point the
+// control's `aria-describedby` at it) and a hint panel. `labelFor` ties the label to the input's id; `labelId`
+// gives the label an id, for a control named by `aria-labelledby`. `hideLabel` shows no label, only for assistive
+// tech. The `below` slot is a row under the field, before the error.
+const props = defineProps<{
     label: string;
     labelFor?: string;
     labelId?: string;
@@ -34,24 +56,62 @@ defineProps<{
     hint?: string;
     error?: string;
     hideLabel?: boolean;
+    inline?: boolean;
+    optionalId?: string;
 }>();
+const emit = defineEmits<{ 'label-click': [] }>();
+const boxed = computed(() => props.inline && !props.hideLabel);
 const { t } = useI18n();
 </script>
 
 <style scoped lang="scss">
 .field__label {
-    font-size: 1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     color: var(--surface-dark);
 }
 
+// The inline field: one border, hover and focus ring around the tag and the control.
+.field__box {
+    background-color: var(--input-fill);
+    border: 1px solid var(--input-edge);
+    border-radius: var(--radius);
+
+    &:hover {
+        border-color: var(--input-edge-hover);
+    }
+
+    &:focus-within {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: 2px;
+    }
+}
+
+.field__tag {
+    max-width: 50%;
+    min-width: 0;
+    flex-shrink: 0;
+    cursor: text;
+    color: var(--ink);
+    background-color: var(--surface);
+    border-right: 1px solid var(--input-edge);
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+
+    small {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+// The control inside loses its own frame (important: the inputs' own hover and focus rules are as specific).
+.field__control :deep(:is(input, select, button)) {
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+}
+
 .field__optional {
-    font-weight: normal;
-    font-style: italic;
-    text-transform: none;
-    letter-spacing: 0;
     opacity: 0.6;
 }
 
