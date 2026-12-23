@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="text-list">
+    <div class="flex flex-col gap-8" data-designer-form="text-list">
         <NumberInput
             :label="t('Designer.Field.count')"
             name="count"

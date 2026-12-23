@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-8">
         <TextInput
             :label="textLabel"
             :name="`${name}-text`"
@@ -31,6 +31,7 @@
                 <TextInput
                     :label="t('Designer.Suggestion.template', { n: index + 1 })"
                     :name="`${name}-template-${index}`"
+                    hide-label
                     :value="item"
                     @update="setTemplate($event ?? '')"
                 />

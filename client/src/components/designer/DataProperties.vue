@@ -1,12 +1,12 @@
 <template>
-    <section class="flex flex-col gap-5" data-data-properties :data-kind="kind">
+    <section class="flex flex-col gap-8" data-data-properties :data-kind="kind">
         <div class="flex items-center justify-between gap-3">
             <h3 class="data-properties__title">{{ t(`${SECTIONS[kind]}.title`) }}</h3>
             <CloseButton @click="designer.clearSelection()" />
         </div>
         <p v-if="!exists" class="data-properties__note" data-item-missing>{{ t(`${SECTIONS[kind]}.missing`) }}</p>
         <template v-else>
-            <form class="flex flex-col gap-5" @submit.prevent>
+            <form class="flex flex-col gap-8" @submit.prevent>
                 <TextInput
                     :label="t(`${SECTIONS[kind]}.name`)"
                     name="name"

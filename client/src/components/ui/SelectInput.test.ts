@@ -79,7 +79,7 @@ describe('SelectInput', () => {
         const labelId = trigger().getAttribute('aria-labelledby')?.split(' ')[0] ?? '';
         const label = document.getElementById(labelId);
         expect(label?.textContent).toContain('Fruit');
-        expect(label?.querySelector('.sr-only')).not.toBeNull();
+        expect(label?.classList.contains('sr-only')).toBe(true);
     });
 
     it('picks with a click, closes and keeps focus on the button', async () => {

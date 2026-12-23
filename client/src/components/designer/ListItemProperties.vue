@@ -1,12 +1,12 @@
 <template>
-    <section class="flex flex-col gap-5" data-list-item-properties>
+    <section class="flex flex-col gap-8" data-list-item-properties>
         <div class="flex items-center justify-between gap-3">
             <h3 class="list-item-properties__title">{{ t('Designer.ListItem.title') }}</h3>
             <CloseButton @click="designer.selectListItem(listId)" />
         </div>
         <p v-if="!fields" class="list-item-properties__note" data-item-missing>{{ t('Designer.ListItem.missing') }}</p>
         <template v-else>
-            <form class="flex flex-col gap-5" @submit.prevent>
+            <form class="flex flex-col gap-8" @submit.prevent>
                 <TextInput
                     :label="t('Designer.Data.id-label')"
                     name="id"

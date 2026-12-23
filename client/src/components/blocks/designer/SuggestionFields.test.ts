@@ -85,6 +85,17 @@ describe('suggestion fields', () => {
         expect(last()).toEqual(BLOCK);
     });
 
+    it('shows a template as a bare box that keeps "Template 1" as its accessible name', async () => {
+        const { root } = mountForm(TextFieldForm, {
+            ...BLOCK,
+            suggestion: { type: 'list', lists: [], templates: ['x'] }
+        });
+        const input = root.querySelector('[data-field="suggestion-template-0"]') as HTMLInputElement;
+        const label = root.querySelector(`label[for="${input.id}"]`);
+        expect(label?.textContent?.trim()).toBe('Template 1');
+        expect(label?.classList.contains('sr-only')).toBe(true);
+    });
+
     it('writes the prompt, the lists and the templates of a List Suggestion', async () => {
         const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion: { type: 'list', lists: [] } });
         await type(root, '[data-field="suggestion-text"]', 'Roll one');

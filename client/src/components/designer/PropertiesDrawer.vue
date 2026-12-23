@@ -1,6 +1,6 @@
 <template>
     <aside
-        class="properties-drawer flex flex-col gap-5 p-5 overflow-y-auto"
+        class="properties-drawer flex flex-col gap-8 p-5 overflow-y-auto"
         :aria-label="t('Designer.Drawer.label')"
         data-properties-drawer
     >

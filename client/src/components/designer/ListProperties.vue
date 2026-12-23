@@ -1,5 +1,5 @@
 <template>
-    <section class="flex flex-col gap-5" data-list-properties>
+    <section class="flex flex-col gap-8" data-list-properties>
         <div class="flex flex-col gap-2.5">
             <h4 class="list-properties__title">{{ t('Designer.ListData.items') }}</h4>
             <ListItemTable

@@ -42,17 +42,26 @@ async function click(element: Element | null | undefined) {
 describe('SuggestionFrame', () => {
     beforeEach(() => localStorage.clear());
 
-    it('shows the badge and prompt in the frame, and both buttons inside the input', () => {
+    it('shows the badge, the prompt and both buttons inside the frame, not in the input', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
         const frame = root.querySelector('[data-suggestion]');
         expect(frame?.textContent).toContain('Suggestion');
         expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
-        expect(frame?.querySelector('button')).toBeNull();
-        const group = root.querySelector('.input-group .append');
-        expect(group?.querySelector('[data-action="randomize"]')).not.toBeNull();
-        expect(group?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
+        expect(frame?.querySelector('[data-action="randomize"]')).not.toBeNull();
+        expect(frame?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
+        expect(root.querySelector('.input-group .append')?.querySelector('button')).toBeNull();
+    });
+
+    it('still shows the buttons in the frame when the suggestion has no prompt text', () => {
+        const pinia = setup();
+        const block = worldBlock<TextFieldBlock>('heritage.name');
+        block.suggestion = { type: 'list', lists: ['story.traits'] };
+        mount(TextFieldView, block, pinia);
+        const frame = root.querySelector('[data-suggestion]');
+        expect(frame?.querySelector('[data-suggestion-text]')).toBeNull();
+        expect(frame?.querySelector('[data-action="randomize"]')).not.toBeNull();
     });
 
     it('randomize replaces an Input Text value with a filled template', async () => {
@@ -154,6 +163,9 @@ describe('SuggestionFrame', () => {
         await nextTick();
         const modal = document.body.querySelector('[data-suggestion-modal]');
         expect(modal?.querySelector('[data-field="suggestion-template"]')).not.toBeNull();
+        expect(modal?.querySelector('details')).toBeNull();
+        expect(modal?.textContent).not.toContain('Words in');
+        expect(modal?.textContent).not.toContain('Result');
         const rows = [...(modal?.querySelectorAll('[data-row]') ?? [])];
         expect(rows.map((row) => row.getAttribute('data-row'))).toEqual([
             'heritage.folk',

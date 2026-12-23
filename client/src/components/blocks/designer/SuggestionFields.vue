@@ -1,6 +1,6 @@
 <template>
     <FieldShell :label="t('Designer.Suggestion.title')">
-        <div class="suggestion-fields flex flex-col gap-5" data-suggestion-fields>
+        <div class="suggestion-fields flex flex-col gap-8" data-suggestion-fields>
             <CheckboxInput
                 :label="t('Designer.Suggestion.enabled')"
                 name="suggestion-enabled"

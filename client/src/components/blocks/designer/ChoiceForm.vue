@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="choice">
+    <div class="flex flex-col gap-8" data-designer-form="choice">
         <StringListInput
             :label="t('Designer.Field.sources')"
             name="source"

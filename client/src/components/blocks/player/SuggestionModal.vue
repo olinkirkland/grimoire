@@ -9,7 +9,7 @@
             @update="onTemplate($event)"
         />
         <ul class="suggestion-modal__rows flex flex-col gap-2">
-            <li v-for="id in rows" :key="id" class="suggestion-modal__row flex flex-col gap-2 p-3" :data-row="id">
+            <li v-for="id in rows" :key="id" class="suggestion-modal__row p-3" :data-row="id">
                 <div class="flex items-center gap-3">
                     <div class="flex flex-col grow min-w-0">
                         <small class="suggestion-modal__list">{{ listLabel(id) }}</small>
@@ -37,16 +37,9 @@
                         <i class="fas" :class="locked.has(id) ? 'fa-lock' : 'fa-lock-open'"></i>
                     </Button>
                 </div>
-                <details class="suggestion-modal__words">
-                    <summary>{{ t('Create.Suggestion.words', { list: listLabel(id) }) }}</summary>
-                    <p class="pt-2">{{ itemsOf(id).join(', ') }}</p>
-                </details>
             </li>
         </ul>
-        <div class="suggestion-modal__preview flex flex-col gap-1 p-3">
-            <small>{{ t('Create.Suggestion.preview') }}</small>
-            <strong data-preview>{{ preview }}</strong>
-        </div>
+        <p class="suggestion-modal__preview" data-preview>{{ preview }}</p>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">
@@ -61,7 +54,6 @@ import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
-import { itemLabel } from '@/schema/list';
 import {
     composeSuggestion,
     randomWord,
@@ -75,8 +67,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // Building a suggestion by hand: a template (with 2+), one row per list it uses with that list's current word,
-// re-roll and lock, the result as it stands and "Use", which hands it to the field. Each row can show the
-// list's words.
+// re-roll and lock, the result as it stands and "Use", which hands it to the field.
 const props = defineProps<{
     open: boolean;
     suggestion: SuggestionSource;
@@ -139,10 +130,6 @@ function lockLabel(id: string): string {
     const key = locked.value.has(id) ? 'Create.Suggestion.unlock' : 'Create.Suggestion.lock';
     return t(key, { list: listLabel(id) });
 }
-
-function itemsOf(id: string): string[] {
-    return (props.lists[id]?.items ?? []).map(itemLabel);
-}
 </script>
 
 <style scoped lang="scss">
@@ -150,14 +137,12 @@ function itemsOf(id: string): string[] {
     list-style: none;
 }
 
-.suggestion-modal__row,
-.suggestion-modal__preview {
+.suggestion-modal__row {
     background-color: var(--overlay);
     border-radius: var(--radius);
 }
 
-.suggestion-modal__list,
-.suggestion-modal__preview small {
+.suggestion-modal__list {
     font-size: 1rem;
     font-weight: bold;
     text-transform: uppercase;
@@ -169,17 +154,10 @@ function itemsOf(id: string): string[] {
     font-size: 1.6rem;
 }
 
-.suggestion-modal__words {
-    font-size: 1.2rem;
-    color: var(--surface-dark);
-
-    summary {
-        cursor: pointer;
-    }
-}
-
-.suggestion-modal__preview strong {
+.suggestion-modal__preview {
     font-size: 1.8rem;
-    color: var(--ink);
+    font-style: italic;
+    text-align: center;
+    color: var(--primary-dark);
 }
 </style>

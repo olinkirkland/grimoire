@@ -1,7 +1,7 @@
 <template>
-    <section class="flex flex-col gap-5" data-step-properties>
+    <section class="flex flex-col gap-8" data-step-properties>
         <h3 class="step-properties__title">{{ t('Designer.Step.title') }}</h3>
-        <form class="flex flex-col gap-5" @submit.prevent>
+        <form class="flex flex-col gap-8" @submit.prevent>
             <TextInput :label="t('Designer.Step.name')" name="step-label" :value="label" @update="rename" />
         </form>
         <div>
