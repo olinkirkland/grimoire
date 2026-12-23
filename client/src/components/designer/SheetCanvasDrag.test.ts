@@ -100,6 +100,51 @@ describe('dragging and resizing boxes on the sheet canvas', () => {
         expect(designer.selection).toEqual({ kind: 'box', page: 0, box: 2 });
     });
 
+    it('drags a selected box that another box covers, and keeps it selected', async () => {
+        await open();
+        const designer = useDesignerStore();
+        designer.setSheetBoxRect(0, 0, { x: 100, y: 100, w: 40, h: 40 }); // A now lies under C
+        designer.selectShownBox(0);
+        await nextTick();
+        const write = vi.spyOn(designer, 'setSheetBoxRect');
+        const surface = find('.sheet-canvas__page') as HTMLElement;
+        pointer(drawn(1), 'pointerdown', 600, 600); // C is on top there
+        pointer(surface, 'pointermove', 600 + 10 * CELL, 600);
+        pointer(surface, 'pointerup', 600 + 10 * CELL, 600);
+        drawn(1).click();
+        await nextTick();
+        expect(write).toHaveBeenCalledTimes(1);
+        expect(write).toHaveBeenCalledWith(0, 0, { x: 110, y: 100, w: 40, h: 40 });
+        expect(designer.selection).toEqual({ kind: 'box', page: 0, box: 0 });
+    });
+
+    it('selects the box on top for an unmoved press on a covered selected box', async () => {
+        await open();
+        const designer = useDesignerStore();
+        designer.setSheetBoxRect(0, 0, { x: 100, y: 100, w: 40, h: 40 });
+        designer.selectShownBox(0);
+        await nextTick();
+        const write = vi.spyOn(designer, 'setSheetBoxRect');
+        const surface = find('.sheet-canvas__page') as HTMLElement;
+        pointer(drawn(1), 'pointerdown', 600, 600);
+        pointer(surface, 'pointerup', 600, 600);
+        drawn(1).click();
+        await nextTick();
+        expect(write).not.toHaveBeenCalled();
+        expect(designer.selection).toEqual({ kind: 'box', page: 0, box: 2 });
+    });
+
+    it('focuses the selected box after a handle resize', async () => {
+        await open();
+        await selectC();
+        const surface = find('.sheet-canvas__page') as HTMLElement;
+        pointer(find('[data-sheet-handle="se"]') as HTMLElement, 'pointerdown', 700, 700);
+        pointer(surface, 'pointermove', 750, 750);
+        pointer(surface, 'pointerup', 750, 750);
+        await nextTick();
+        expect(document.activeElement).toBe(drawn(1));
+    });
+
     it('treats a press that barely moves as a click and writes nothing', async () => {
         await open();
         await selectC();

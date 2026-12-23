@@ -15,6 +15,8 @@ export interface SheetBoxDragOptions {
     enabled: () => boolean;
     /** Writes the final rectangle. Called once per drag, and once per key press that changes the box. */
     commit: (rect: Cells) => void;
+    /** Puts focus back on the selected box, so the arrow keys go on from there after a drag. */
+    focusBox?: () => void;
     /** A drag ends without a write when any of these change. */
     watched: () => unknown[];
 }
@@ -72,6 +74,7 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         drag.x = event.clientX;
         drag.y = event.clientY;
         if (!drag.moved && Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < DRAG_THRESHOLD) return;
+        if (!drag.moved) options.surface.value?.setPointerCapture?.(drag.pointerId);
         drag.moved = true;
         update();
     }
@@ -80,17 +83,19 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         if (!drag || event.pointerId !== drag.pointerId) return;
         const done = live.value;
         const start = drag.start;
+        const { moved, handle } = drag;
         // The click that ends a real drag is not a click on the page.
-        if (drag.moved) {
+        if (moved) {
             swallow = true;
             setTimeout(() => (swallow = false), 0);
         }
-        stop();
+        const refocus = moved || handle !== 'move';
+        stop(refocus);
         if (done && !sameCells(done, start)) options.commit(done);
     }
 
     function onCancel(event: PointerEvent) {
-        if (drag && event.pointerId === drag.pointerId) stop();
+        if (drag && event.pointerId === drag.pointerId) stop(drag.moved || drag.handle !== 'move');
     }
 
     // In the capture phase on the window, so the Designer's own Escape (which clears the selection) never hears it.
@@ -98,23 +103,23 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         if (event.key !== 'Escape') return;
         event.preventDefault();
         event.stopImmediatePropagation();
-        stop();
+        stop(true);
     }
 
     const onScroll = () => update();
 
-    function stop() {
+    function stop(refocus = false) {
         const surface = options.surface.value;
-        if (drag && surface) {
-            surface.removeEventListener('pointermove', onMove);
-            surface.removeEventListener('pointerup', onUp);
-            surface.removeEventListener('pointercancel', onCancel);
-            if (surface.hasPointerCapture?.(drag.pointerId)) surface.releasePointerCapture(drag.pointerId);
-        }
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        if (drag && surface?.hasPointerCapture?.(drag.pointerId)) surface.releasePointerCapture(drag.pointerId);
         window.removeEventListener('keydown', onEscape, true);
         window.removeEventListener('scroll', onScroll, true);
+        const had = drag !== null;
         drag = null;
         live.value = null;
+        if (had && refocus) options.focusBox?.();
     }
 
     /** Starts a drag from a press on the box (`move`) or on one of its handles. */
@@ -137,10 +142,11 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
             y: event.clientY,
             moved: false
         };
-        surface.setPointerCapture?.(event.pointerId);
-        surface.addEventListener('pointermove', onMove);
-        surface.addEventListener('pointerup', onUp);
-        surface.addEventListener('pointercancel', onCancel);
+        // On the window, so a fast move out of the box is heard. The surface captures the pointer only once the press
+        // is a drag: capture would send the click of a plain press to the surface instead of the box pressed.
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onCancel);
         window.addEventListener('keydown', onEscape, true);
         window.addEventListener('scroll', onScroll, true);
     }
@@ -157,8 +163,8 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         if (!sameCells(next, from)) options.commit(next);
     }
 
-    watch(options.watched, stop);
-    onBeforeUnmount(stop);
+    watch(options.watched, () => stop());
+    onBeforeUnmount(() => stop());
 
     /** True for the click that follows a drag, so it can be ignored. */
     const consumeClick = () => swallow;

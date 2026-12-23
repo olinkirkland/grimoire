@@ -142,6 +142,7 @@ const drag = useSheetBoxDrag({
     surface,
     rect: () => (editing.value ? selectedCells.value : null),
     enabled: () => editing.value,
+    focusBox: focusSelected,
     commit: (rect) => {
         const raw = selected.value === null ? undefined : page.value?.indexes[selected.value];
         if (raw !== undefined) designer.setSheetBoxRect(designer.pageIndex, raw, rect);
@@ -166,7 +167,21 @@ function onPress(event: PointerEvent) {
     if (!editing.value || !(event.target instanceof Element)) return;
     const handle = event.target.closest<HTMLElement>('[data-sheet-handle]')?.dataset.sheetHandle;
     if (handle) drag.start(event, handle as DragHandle);
-    else if (event.target.closest('[data-sheet-box-selected]')) drag.start(event, 'move');
+    else if (overSelected(event)) drag.start(event, 'move');
+}
+
+/** Whether a press is inside the picked box's rectangle on screen, whatever box is drawn on top there. */
+function overSelected(event: PointerEvent): boolean {
+    const cells = selectedCells.value;
+    const page = surface.value?.getBoundingClientRect();
+    if (!cells || !page?.width || !page.height) return false;
+    const x = ((event.clientX - page.left) / page.width) * SHEET_GRID;
+    const y = ((event.clientY - page.top) / page.height) * SHEET_GRID;
+    return x >= cells.x && x <= cells.x + cells.w && y >= cells.y && y <= cells.y + cells.h;
+}
+
+function focusSelected() {
+    surface.value?.querySelector<HTMLElement>('[data-sheet-box-selected]')?.focus({ preventScroll: true });
 }
 
 /** Arrow keys count only on the picked box itself (a text field inside the page keeps them). */
