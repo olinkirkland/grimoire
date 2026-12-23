@@ -113,6 +113,25 @@ describe('designer store', () => {
         expect(worlds.worldById('broken')?.theme).toBe('woodland');
     });
 
+    it('numbers the names of new and renamed steps, and the name of the world, when they are in use', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.addStep('a');
+        store.addStep('A');
+        expect(labels(store)).toEqual(['A', 'B', 'C', 'a (2)', 'A (3)']);
+        store.renameStep(1, 'A');
+        store.settleStepName(1);
+        store.settleStepName(2);
+        expect(labels(store)).toEqual(['A', 'A (4)', 'C', 'a (2)', 'A (3)']);
+        store.setSetting('name', 'Grimwild');
+        store.settleWorldName();
+        expect(store.draft?.name).toBe('Grimwild (2)');
+        // The name it has in the library is its own to keep.
+        store.setSetting('name', 'Broken');
+        store.settleWorldName();
+        expect(store.draft?.name).toBe('Broken');
+    });
+
     it('adds, renames, reorders and removes steps, keeping the shown step in view', () => {
         const store = useDesignerStore();
         store.open('broken');

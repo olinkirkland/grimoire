@@ -194,8 +194,9 @@ describe('designer store: paths & talents', () => {
         store.settleDataName('path', 3);
         // Its own old name, "Untitled Path (2)", is free again.
         expect(pathNames()[3]).toBe('Untitled Path (2)');
+        store.setPathField(0, 'name', 'Ranger');
         store.settleDataName('path', 0);
-        expect(pathNames()[0]).toBe('Fighter');
+        expect(pathNames()[0]).toBe('Ranger');
         store.addData('list');
         const second = (store.selection as { id: string }).id;
         store.renameList(second, 'untitled list');
