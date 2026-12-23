@@ -115,7 +115,7 @@ describe('the Designer sheet tab', () => {
         expect(useDesignerStore().selection).toEqual({ kind: 'box', page: 0, box: 1 });
         expect(find('[data-sheet-box-selected]')).toBe(boxes[0]);
         expect(find('[data-sheet-box-name]')?.textContent).toBe('Notes');
-        expect(find('[data-sheet-box-kind]')?.textContent).toBe('Write-in');
+        expect(find('[data-sheet-kind-form="write-in"]')).not.toBeNull();
         expect(find('[data-sheet-box-row="2"] button')?.getAttribute('aria-current')).toBe('true');
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         await nextTick();

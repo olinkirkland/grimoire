@@ -573,14 +573,73 @@
                 "talents": "Talents",
                 "image": "Image"
             },
-            "kind": "Kind",
-            "on-page": "On",
             "page-properties": "Page {n}",
             "orientation": "Orientation",
             "remove": "Remove page",
             "remove-title": "Remove this page?",
             "remove-body": "Page {n} and all its boxes will be removed from the draft.",
-            "no-page-properties": "Add a page to start the sheet."
+            "no-page-properties": "Add a page to start the sheet.",
+            "palette-title": "Add a box",
+            "add-tile": "Add a {name} box to this page",
+            "needs": {
+                "answer": "Add a question to a step first. An answer box shows one question's answer.",
+                "choices": "Add a Choice or Pick and Reject question to a step first. A choices box lists that question's options.",
+                "stats": "Add a Stats question to a step first. A stats box shows its ratings."
+            },
+            "tiles": {
+                "text": "Words, with answers filled in",
+                "answer": "One answer from the character",
+                "write-in": "Ruled lines to write on by hand",
+                "choices": "The options of a question, picked ones marked",
+                "stats": "The ratings of a Stats question",
+                "marks": "Rows of boxes or circles to tick",
+                "talents": "The talents the character picked",
+                "image": "The character's image or a fixed one"
+            },
+            "Box": {
+                "title": "Title",
+                "title-hint": "Use double curly braces around an answer to show it, like a Text box does.",
+                "style": "Frame",
+                "fill": "Gray fill",
+                "left": "Left",
+                "top": "Top",
+                "width": "Width",
+                "height": "Height",
+                "position": "Position and size",
+                "position-hint": "In grid cells, from 0 to {max}. The box is kept on the page.",
+                "styles": {
+                    "bar": "Bar",
+                    "outlined": "Outlined",
+                    "plain": "Plain"
+                },
+                "body": "Text",
+                "bind": "Answer",
+                "lines": "Lines",
+                "columns": "Columns",
+                "rows": "Rows",
+                "label": "Label",
+                "shape": "Shape",
+                "count": "Count",
+                "add-row": "Add row",
+                "shapes": {
+                    "box": "Boxes",
+                    "circle": "Circles"
+                },
+                "source": "Image from",
+                "from-bind": "An answer",
+                "fixed": "Fixed image",
+                "fixed-image": "Image id or https:// URL",
+                "choose": "Choose image",
+                "no-fields": "This box has no settings of its own."
+            },
+            "Actions": {
+                "duplicate": "Duplicate",
+                "remove": "Remove",
+                "forward": "Bring forward",
+                "back": "Send back",
+                "forward-short": "Forward",
+                "back-short": "Back"
+            }
         },
         "Step": {
             "title": "Step properties",
