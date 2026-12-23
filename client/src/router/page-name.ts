@@ -7,5 +7,6 @@ export const PageName = {
     CREATE_DONE: 'create-done-page',
     SHEET: 'sheet-page',
     SHARED_SHEET: 'shared-sheet-page',
+    BLANK_SHEET: 'blank-sheet-page',
     DESIGNER: 'designer-page'
 };

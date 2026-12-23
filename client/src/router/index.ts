@@ -21,6 +21,8 @@ export const router = createRouter({
         { path: '/create/done', component: TheCreatePage, name: PageName.CREATE_DONE },
         // A saved character's sheet, and a shared one carried in the hash: `/sheet/shared#<payload>`.
         { path: '/sheet/shared', component: TheSheetPage, name: PageName.SHARED_SHEET },
+        // A system's sheet without a character, to print blank.
+        { path: '/sheet/blank/:worldId', component: TheSheetPage, name: PageName.BLANK_SHEET },
         { path: '/sheet/:characterId', component: TheSheetPage, name: PageName.SHEET },
         // The World Designer for one library world; opened from Manage worlds.
         { path: '/designer/:worldId', component: TheDesignerPage, name: PageName.DESIGNER }

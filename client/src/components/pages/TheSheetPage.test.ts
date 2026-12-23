@@ -39,7 +39,8 @@ describe('TheSheetPage', () => {
         expect(root.querySelector('[data-sheet-box="answer"]')?.textContent).toContain('Ilsa');
         expect(root.querySelector('[data-no-sheet]')).toBeNull();
         for (const action of ['home', 'edit', 'export', 'share']) expect(button(root, action)).not.toBeNull();
-        expect(button(root, 'print')).toBeNull();
+        expect(button(root, 'print')).not.toBeNull();
+        expect(root.querySelector('[data-sheet-paper="letter"]')).not.toBeNull();
         expect(button(root, 'save')).toBeNull();
     });
 
@@ -72,6 +73,37 @@ describe('TheSheetPage', () => {
         button(root, 'edit')?.click();
         expect(store.character.id).toBe('sample-ilsa');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toMatch(/^\/create/), { timeout: 5000 });
+    });
+
+    it('prints through the browser, on the chosen paper', async () => {
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
+        const { root } = await mountAt('/sheet/sample-ilsa');
+        await vi.waitFor(() => expect(button(root, 'print')).not.toBeNull(), { timeout: 5000 });
+        const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+        button(root, 'print')?.click();
+        expect(print).toHaveBeenCalledOnce();
+        print.mockRestore();
+        expect(document.head.querySelector('style[data-sheet-print-pages]')?.textContent).toContain(
+            'sheet-a4-landscape'
+        );
+    });
+
+    it("shows a system's blank sheet, which can be printed but not shared", async () => {
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...testWorld, id: 'with-sheet' }]));
+        const { root } = await mountAt('/sheet/blank/with-sheet');
+        await vi.waitFor(() => expect(root.querySelector('[data-sheet-page]')).not.toBeNull(), { timeout: 5000 });
+        expect(button(root, 'print')).not.toBeNull();
+        for (const action of ['edit', 'save', 'export', 'share']) expect(button(root, action)).toBeNull();
+    });
+
+    it('says so for a blank sheet of an unknown system, and of one without a sheet', async () => {
+        const { root } = await mountAt('/sheet/blank/nowhere');
+        await vi.waitFor(() => expect(root.querySelector('[data-missing]')).not.toBeNull(), { timeout: 5000 });
+        const { sheet: _sheet, ...world } = testWorld;
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...world, id: 'plain' }]));
+        const next = await mountAt('/sheet/blank/plain');
+        await vi.waitFor(() => expect(next.root.querySelector('[data-no-sheet]')).not.toBeNull(), { timeout: 5000 });
+        expect(button(next.root, 'print')).toBeNull();
     });
 
     it('says so for an unknown id and links home', async () => {

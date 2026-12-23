@@ -1,14 +1,12 @@
 <template>
     <ul class="flex flex-col gap-2">
-        <li v-for="talent in talents" :key="talent.id" class="flex gap-3" :data-talent="talent.id">
+        <li v-for="talent in talents" :key="talent.id" class="flex gap-3" :data-talent="talent.id" data-sheet-item>
             <p class="grow min-w-0">
-                <strong class="sheet-talents__name">{{ talent.name }}:</strong>&#32;
-                <RichText :text="talent.text" tag="span" />
-                <template v-if="talent.growth">
-                    &#32;<strong>{{ t('Create.Talents.growth') }}</strong
-                    >&#32;
-                    <RichText :text="talent.growth" tag="span" />
-                </template>
+                <strong class="sheet-talents__name">{{ talent.name }}:</strong>{{ SPACE
+                }}<RichText :text="talent.text" tag="span" /><template v-if="talent.growth"
+                    >{{ SPACE }}<strong>{{ t('Create.Talents.growth') }}</strong
+                    >{{ SPACE }}<RichText :text="talent.growth" tag="span"
+                /></template>
             </p>
             <div v-if="talent.trackers?.length" class="sheet-talents__trackers shrink-0 flex flex-col gap-1">
                 <SheetTracker v-for="(tracker, index) in talent.trackers" :key="index" :tracker="tracker" />
@@ -28,6 +26,8 @@ import SheetTracker from './SheetTracker.vue';
 // The talents the character holds (core talents first), each with its text and its trackers, empty. Nothing without
 // a character.
 const props = defineProps<{ content: SheetContentOf<'talents'>; context: SheetContext }>();
+// Written as text nodes with no template whitespace around them: Vue drops or merges the whitespace between elements.
+const SPACE = ' ';
 const { t } = useI18n();
 const talents = computed(() => sheetTalents(props.context));
 </script>

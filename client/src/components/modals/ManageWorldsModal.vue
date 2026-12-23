@@ -37,6 +37,16 @@
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                     <Button
+                        v-if="hasSheet(entry.id)"
+                        square
+                        data-action="blank-sheet"
+                        :aria-label="t('Worlds.Manage.blank-sheet')"
+                        v-tooltip="t('Worlds.Manage.blank-sheet-tip')"
+                        @click="onBlankSheet(entry.id)"
+                    >
+                        <i class="fas fa-file-alt" aria-hidden="true"></i>
+                    </Button>
+                    <Button
                         square
                         data-action="duplicate-world"
                         :aria-label="t('Worlds.Manage.duplicate')"
@@ -144,6 +154,15 @@ function meta(entry: LibraryEntry): string {
 
 function onCreate() {
     worldStore.create();
+}
+
+function hasSheet(id: string): boolean {
+    return Boolean(worldStore.worldById(id)?.sheet);
+}
+
+function onBlankSheet(id: string) {
+    emit('close');
+    void router.push({ name: PageName.BLANK_SHEET, params: { worldId: id } });
 }
 
 function onEdit(id: string) {

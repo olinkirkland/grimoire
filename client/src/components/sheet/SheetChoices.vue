@@ -5,6 +5,7 @@
             :key="choice.id"
             class="relative flex items-center gap-1 min-w-0"
             :data-choice="choice.state"
+            data-sheet-item
         >
             <Bubble :state="BUBBLES[choice.state]" :size="12" color="#000000" />
             <span>{{ choice.label }}</span>

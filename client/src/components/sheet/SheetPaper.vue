@@ -1,7 +1,14 @@
 <template>
     <div
         class="sheet-paper shrink-0 overflow-hidden"
-        :style="{ width: `${size.width * scale}in`, height: `${size.height * scale}in` }"
+        :style="{
+            width: `${size.width * scale}in`,
+            height: `${size.height * scale}in`,
+            '--sheet-w': `${size.width}in`,
+            '--sheet-h': `${size.height}in`
+        }"
+        :data-sheet-paper="paper"
+        :data-sheet-orientation="page.orientation"
     >
         <article
             class="sheet-paper__page relative overflow-hidden"
@@ -12,22 +19,43 @@
             }"
             :data-sheet-page="page.orientation"
         >
-            <SheetBox v-for="(box, index) in page.boxes" :key="index" :box="box" :context="context" />
+            <SheetBox
+                v-for="(box, index) in page.boxes"
+                :key="index"
+                :box="box"
+                :context="context"
+                :page-height="size.height * PX_PER_INCH"
+                :fixed="continuation"
+                @fit="emit('fit', index, $event)"
+            />
         </article>
     </div>
 </template>
 
 <script setup lang="ts">
 import type { SheetPage } from '@/schema/sheet';
-import { fitScale, pageSize } from '@/utils/sheet-paper';
+import type { BoxFit } from '@/composables/use-sheet-fit';
+import type { Slice } from '@/utils/sheet-fit';
+import { DEFAULT_PAPER, fitScale, pageSize, PAPERS, PX_PER_INCH, type PaperId } from '@/utils/sheet-paper';
 import { computed } from 'vue';
 import type { SheetContext } from './sheet-context';
 import SheetBox from './SheetBox.vue';
 
 // One page of paper at true size, or shrunk as a whole (so nothing in it moves) to fit `available` CSS px.
-const props = defineProps<{ page: SheetPage; context: SheetContext; available?: number | null }>();
+// An extra page (`continuation`) holds one box, showing only its part of the content.
+const props = withDefaults(
+    defineProps<{
+        page: SheetPage;
+        context: SheetContext;
+        available?: number | null;
+        paper?: PaperId;
+        continuation?: { pt: number | null; slice: Slice };
+    }>(),
+    { available: null, paper: DEFAULT_PAPER, continuation: undefined }
+);
+const emit = defineEmits<{ fit: [box: number, fit: BoxFit] }>();
 
-const size = computed(() => pageSize(props.page.orientation));
+const size = computed(() => pageSize(props.page.orientation, PAPERS[props.paper]));
 const scale = computed(() => fitScale(size.value.width, props.available ?? null));
 </script>
 
@@ -36,6 +64,25 @@ const scale = computed(() => fitScale(size.value.width, props.available ?? null)
 // them back for everything inside it. The views' own scoped classes still win.
 .sheet-paper {
     box-shadow: var(--shadow-md);
+}
+
+// On paper: each page is exactly one physical page (named by `printPageCss`, margin 0), at true size, without the
+// preview's shadow. One pixel shorter, so rounding never pushes a blank page after it.
+@media print {
+    .sheet-paper {
+        width: var(--sheet-w) !important;
+        height: calc(var(--sheet-h) - 1px) !important;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .sheet-paper + .sheet-paper {
+        break-before: page;
+    }
+
+    .sheet-paper__page {
+        transform: none !important;
+    }
 }
 
 .sheet-paper__page {
