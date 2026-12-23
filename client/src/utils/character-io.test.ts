@@ -46,7 +46,7 @@ describe('reading a character from outside', () => {
 
     it('drops only an unknown portrait, keeping the rest of the character', () => {
         const character = exported();
-        const old = { ...character, fields: { ...character.fields, 'identity.portrait': 'dwarf-cleric' } };
+        const old = { ...character, fields: { ...character.fields, 'identity.portrait': 'woodland.badger-lord' } };
         const read = readCharacter(old, library);
         expect(read.ok).toBe(true);
         if (!read.ok) return;

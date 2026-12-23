@@ -30,10 +30,9 @@ describe('image-picker block', () => {
         expect(offeredImages({ images: [] })).toEqual(IMAGE_IDS);
         expect(offeredImages({ images: ['nobody'] })).toEqual(IMAGE_IDS);
         expect(offeredImages({ images: ['dwarf-cleric'] })).toEqual(IMAGE_IDS);
-        expect(offeredImages({ images: ['woodland.badger-lord', 'high-fantasy.dwarf-cleric', 'nobody'] })).toEqual([
-            'high-fantasy.dwarf-cleric',
-            'woodland.badger-lord'
-        ]);
+        expect(
+            offeredImages({ images: ['high-fantasy.tabaxi-ranger', 'high-fantasy.dwarf-cleric', 'nobody'] })
+        ).toEqual(['high-fantasy.dwarf-cleric', 'high-fantasy.tabaxi-ranger']);
     });
 
     it('finds the named ids that are no built-in image', () => {
