@@ -1,12 +1,11 @@
 /**
- * Free names and ids: `nextFreeName` numbers an exact one (`name-2`), and `uniqueName` keeps names unique within one
- * kind of Data (paths, talents, lists). For `uniqueName`, a name that clashes with one in `taken`
- * (any case, spaces around it ignored) gets " (2)" appended, or, when it already ends in "(n)", that number counts
- * up until the name is free: a second "Countermagic" becomes "Countermagic (2)", a second "Countermagic (2)" becomes
- * "Countermagic (3)". `copyName` names a copy, comparing names the same way.
+ * Free names and ids: `nextFreeName` numbers an exact one (`name-2`), `uniqueName` keeps the names of systems, steps,
+ * paths, talents and lists unique, and `copyName` names a copy. The last two compare names in any case, ignoring the
+ * spaces around them.
  */
 
-const NUMBERED = /^(.*?)\s*\((\d+)\)$/;
+/** A name ending in a number in brackets. Longer numbers are part of the name: they are too large to count from. */
+const NUMBERED = /^(.*?)\s*\((\d{1,9})\)$/;
 
 /** The "(copy)" or "(copy 2)" endings of a name, however many it has. */
 const COPY_ENDINGS = /(?:\s*\(copy(?: \d+)?\))+$/i;
@@ -30,18 +29,24 @@ export function nextFreeName(base: string, taken: Iterable<string>, separator: s
     );
 }
 
-/** `name` (trimmed), or the first numbered form of it that no name in `taken` uses. */
+/** A name's base and number: "Foo (3)" is `foo` and 3, "Foo" is `foo` and null. */
+function splitName(name: string): { base: string; number: number | null } {
+    const numbered = NUMBERED.exec(name.trim());
+    return numbered ? { base: numbered[1], number: Number(numbered[2]) } : { base: name.trim(), number: null };
+}
+
+/**
+ * `name` (trimmed) when no name in `taken` has the same base; otherwise numbered one past the highest in use: "Foo"
+ * becomes "Foo (2)" beside "Foo", and "Foo (4)" beside "Foo (3)", even when plain "Foo" is free. A name that already
+ * has a number keeps it when that exact name is free.
+ */
 export function uniqueName(name: string, taken: Iterable<string>): string {
-    const trimmed = name.trim();
-    const used = new Set([...taken].map(key));
-    if (!used.has(key(trimmed))) return trimmed;
-    const numbered = NUMBERED.exec(trimmed);
-    const base = numbered ? numbered[1] : trimmed;
-    return firstNumbered(
-        (n) => `${base} (${n})`.trim(),
-        (candidate) => used.has(key(candidate)),
-        numbered ? Number(numbered[2]) + 1 : 2
-    );
+    const { base, number } = splitName(name);
+    const used = [...taken].map(splitName).filter((other) => key(other.base) === key(base));
+    const free = number === null ? !used.length : !used.some((other) => other.number === number);
+    if (free) return name.trim();
+    const highest = Math.max(...used.map((other) => other.number ?? 1));
+    return `${base} (${highest + 1})`.trim();
 }
 
 /**

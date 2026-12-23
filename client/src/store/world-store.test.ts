@@ -80,6 +80,24 @@ describe('world library store', () => {
         expect(store.entries).toHaveLength(3);
     });
 
+    it('numbers the name of a new or imported world when it is in use', () => {
+        const store = useWorldStore();
+        store.create();
+        store.create();
+        store.importText(JSON.stringify(testWorld));
+        store.importText(JSON.stringify({ ...testWorld, id: 'other', name: 'Other (3)' }));
+        store.importText(JSON.stringify({ ...testWorld, id: 'other-2', name: 'Other' }));
+        expect(store.worldNames()).toEqual([
+            'Grimwild',
+            'Untitled World',
+            'Untitled World (2)',
+            'Grimwild (2)',
+            'Other (3)',
+            'Other (4)'
+        ]);
+        expect(store.worldNames(DEFAULT_WORLD_ID)).not.toContain('Grimwild');
+    });
+
     it('refuses an invalid world file and says why', () => {
         const store = useWorldStore();
         expect(store.importText('{ nope')).toEqual({ ok: false, error: 'bad-json', errors: [] });

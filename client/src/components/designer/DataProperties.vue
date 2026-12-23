@@ -12,7 +12,7 @@
                     name="name"
                     :value="name"
                     @update="rename($event ?? '')"
-                    @blur="designer.settleDataName(kind, at)"
+                    @blur="settled.done"
                 />
                 <TextInput
                     :label="t('Designer.Data.id-label')"
@@ -40,8 +40,10 @@
 <script setup lang="ts">
 import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { useSettledName } from '@/composables/use-settled-name';
 import { useDesignerStore } from '@/store/designer-store';
 import { itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
+import { textValue } from '@/utils/block-fields';
 import { dataIdProblem } from '@/utils/data-id';
 import { countListReferences, dataIds } from '@/utils/data-refs';
 import { rawListName, rawLists, type DataKind } from '@/utils/designer-data';
@@ -52,7 +54,7 @@ import CloseButton from './DrawerCloseButton.vue';
 import ItemActions from './ItemActions.vue';
 
 // The drawer's Properties for the selected Data item, laid out like Step Properties: its kind, its name (written
-// as it is typed; made unique within its kind on blur, so a second "Countermagic" becomes "Countermagic (2)"), its
+// as it is typed; when changed, made unique within its kind on blur, so a second "Countermagic" becomes "Countermagic (2)"), its
 // id (checked as it is typed; on blur a valid new id is given to the item and to every reference in the world, any
 // other text goes back to the old id), and Remove (after a confirm; a list's says how many places still use it).
 // The rest of its form is on the canvas (`DataCanvas`).
@@ -104,7 +106,13 @@ function commitId() {
         idText.value = id.value;
 }
 
+const settled = useSettledName(
+    () => textValue(name.value),
+    () => designer.settleDataName(props.kind, props.at)
+);
+
 function rename(value: string) {
+    settled.typing();
     if (props.kind === 'list') designer.renameList(String(props.at), value);
     else if (props.kind === 'path') designer.setPathField(Number(props.at), 'name', value);
     else designer.setTalentField(Number(props.at), 'name', value);
