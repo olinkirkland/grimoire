@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #226 -->
+<!-- Next available ID: #227 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -14,12 +14,13 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 - [ ] #223 **Style cleanup: text in the rest of the app** (M, after #222): the same for `components/designer/`, `blocks/`, `pages/`, `modals/`, `App.vue` and `JsonInspector.vue`, until the scan test's list of files not cleaned yet is empty.
 - [ ] #224 **Style cleanup: spacing** (S, after #223): padding, margin and gap in component CSS become Tailwind classes, rounded to the scale; the scan test covers them too. Notes: about 50 places. What can't move (values worked out in script, calculated ones) goes to the user as a list to approve.
 - [ ] #225 **Style cleanup: shared boxes and states** (M, after #224): one definition each for the focus ring, the hover look and the bordered panel, replacing the copies in components (28 outlines, 67 borders, 77 rounded corners).
+- [ ] #226 **One rule for unique names** (M): `uniqueName` in `utils/unique-name.ts` counts past the highest number in use: `foo` stays `foo` beside `bar`, becomes `foo (2)` beside `foo`, and `foo (4)` beside `foo (3)`, even when plain `foo` is free. Used in seven places (approved 2026-12-23): new and renamed paths, talents and lists (already there), new systems, renamed systems, imported systems, new steps and renamed steps. Notes: a rename is only numbered when the name was changed, so leaving the field of "Fighter" beside "Fighter (2)" does nothing. Left alone: "(copy 2)" on duplicated systems, "new item 2" in lists, ids ("name-2") and character names.
 - [x] #221 **Inline labels in the Designer** (M): one-line fields (text, number, dropdown) in the right rail, the Data tab's forms and the system Properties dialog show their label in a tinted segment at the left inside the field, as Input Text does for players, instead of bold capitals above. Multi-line text, chips and lists keep a label above, in plain text instead of bold capitals. "optional" is written small underneath the field. Notes: `ui/FieldShell.vue`, `TextInput`, `NumberInput`, `SelectInput`, `RefInput`, `RefSelect`, matching the look of `ui/InputGroup.vue`; long labels must not squeeze the value out in the right rail; hidden labels stay for screen readers.
 
 ## Notes for the next session
 
 - **Sheet decisions (final):** paper is the sheet and play happens in pencil; the app only previews and prints it. Free grid; long content shrinks, then continues on an extra page; only owned talents print; Letter and A4, half-size booklets later.
 - **Style exceptions (approved 2026-12-23):** only these may set their own text size or opacity in a component: the printed sheet (`components/sheet/`), animations and overlays (fades, the background pattern), icon and picture sizes in `components/ui/`, and large display numbers (stat values). Any other exception needs the user's approval. Moving all styles into `components/ui/` was offered and not chosen.
-- **Suggested next:** not approved yet: #222 to #225 (one at a time), then #219 and #220, #209, and #200.
+- **Suggested next:** #222 is with a worker. Not approved yet: #223 to #225 (one at a time), then #226, #219 and #220, #209, and #200.
 - **Known limit, left as is:** a shared character doesn't carry its system's sheet, so someone without that system sees a message instead. Fixing it changes the saved-character format, which needs user approval.
 - **Not tasks yet:** `codebase-report/codebase-review.md` item 9 (group `utils/` into folders, split `TheDesignerPage.vue`), ESLint (a new dependency, needs approval), and its remaining small cleanups. `future-plans-report/future-plans.md` predates the paper sheet decision, so its sheet parts are out of date.
