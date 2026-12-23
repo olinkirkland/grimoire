@@ -406,7 +406,6 @@
             "empty": "None yet."
         },
         "Field": {
-            "optional": "optional",
             "none": "(none)",
             "unknown-value": "{value} (not an option)",
             "other": "Other…",

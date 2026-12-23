@@ -4,7 +4,6 @@
         :items="items"
         :create="() => ''"
         :name="name"
-        :optional="optional"
         :hint="hint"
         :add-label="addLabel"
         @update="emit('update', $event.map(textValue))"
@@ -43,7 +42,6 @@ const props = defineProps<{
     value: unknown;
     options?: readonly string[];
     name?: string;
-    optional?: boolean;
     hint?: string;
     addLabel?: string;
 }>();

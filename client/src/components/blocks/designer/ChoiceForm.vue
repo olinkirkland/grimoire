@@ -11,7 +11,6 @@
         <NumberInput
             :label="t('Designer.Field.pick')"
             name="pick"
-            optional
             :min="1"
             :hint="t('Designer.Field.pick-hint')"
             :value="fields.pick"

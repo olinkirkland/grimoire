@@ -2,7 +2,6 @@
     <ListEditor
         :label="t('Designer.Effect.title')"
         name="effects"
-        optional
         :hint="stats.length || lists.length ? t('Designer.Effect.hint') : t('Designer.Effect.no-targets')"
         :add-label="t('Designer.Effect.add')"
         :items="effects"

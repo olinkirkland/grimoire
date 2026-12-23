@@ -6,7 +6,6 @@
             class="ref-select__select px-2 py-2"
             :value="typing ? OTHER : current"
             :aria-label="ariaLabel"
-            :aria-describedby="describedBy"
             :disabled="disabled"
             :data-field="name"
             @change="onSelect"
@@ -50,8 +49,6 @@ const props = defineProps<{
     name?: string;
     optional?: boolean;
     ariaLabel?: string;
-    /** Id of the element that describes the select (the field's "optional"). */
-    describedBy?: string;
     /** A CSS selector of the element the "Other…" input is drawn into, so it can sit outside a field's frame. */
     otherTo?: string;
     /** Greys the select out (and its free-text input). */

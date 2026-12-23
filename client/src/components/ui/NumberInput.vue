@@ -1,13 +1,5 @@
 <template>
-    <FieldShell
-        class="number-field"
-        :label="label"
-        :label-for="id"
-        :optional="optional"
-        :optional-id="optionalId"
-        :hint="hint"
-        inline
-    >
+    <FieldShell class="number-field" :label="label" :label-for="id" :hint="hint" inline>
         <input
             :id="id"
             class="number-input w-full px-2.5 py-2"
@@ -17,7 +9,6 @@
             :max="max"
             :value="numberValue(value) ?? ''"
             :data-field="name"
-            :aria-describedby="optional ? optionalId : undefined"
             v-bind="NO_AUTOFILL"
             @input="onInput"
             @change="onChange"
@@ -41,13 +32,11 @@ const props = defineProps<{
     name?: string;
     min?: number;
     max?: number;
-    optional?: boolean;
     hint?: string;
     commit?: boolean;
 }>();
 const emit = defineEmits<{ update: [value: number | undefined] }>();
 const id = useId();
-const optionalId = `${id}-optional`;
 
 function emitText(text: string) {
     const number = Number(text);

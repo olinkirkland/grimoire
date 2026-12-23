@@ -2,7 +2,6 @@
     <ListEditor
         :label="t('Designer.Prerequisite.title')"
         name="prerequisites"
-        optional
         :hint="t('Designer.Prerequisite.hint')"
         :add-label="t('Designer.Prerequisite.add')"
         :items="rules"

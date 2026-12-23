@@ -16,7 +16,6 @@
         <NumberInput
             :label="t('Designer.Field.max')"
             name="max"
-            optional
             :min="1"
             :hint="t('Designer.Field.max-hint')"
             :value="fields.max"
@@ -25,7 +24,6 @@
         <StringListInput
             :label="t('Designer.Field.placeholders')"
             name="placeholders"
-            optional
             :value="fields.placeholders"
             @update="set('placeholders', $event.length ? $event : undefined)"
         />

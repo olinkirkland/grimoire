@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :label="label" :optional="optional" :hint="hint">
+    <FieldShell :label="label" :hint="hint">
         <!-- The left padding is the gutter the rows' grips hang in, so nothing pokes out of the list (and clips, or
              scrolls the form sideways). -->
         <ol
@@ -66,7 +66,6 @@ const props = defineProps<{
     create: () => unknown;
     name?: string;
     addLabel?: string;
-    optional?: boolean;
     hint?: string;
     /** How many rows stay: Remove is disabled at this many. */
     min?: number;
