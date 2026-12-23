@@ -264,7 +264,7 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
 // Escape. Presses in the properties drawer (which edits it), in dialogs, on Undo and Redo and on the sheet's Fit /
 // 100% toggle keep it; while a dialog is open, Escape closes the dialog instead.
 const KEEPS_SELECTION =
-    '[data-canvas-block], [data-sheet-box], [data-sheet-toolbar], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel], [data-history-controls]';
+    '[data-canvas-block], [data-sheet-box], [data-sheet-handle], [data-sheet-toolbar], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel], [data-history-controls]';
 
 /** Whether a block or a sheet box is selected. */
 const holdsBox = () => designer.selection?.kind === 'block' || designer.selection?.kind === 'box';

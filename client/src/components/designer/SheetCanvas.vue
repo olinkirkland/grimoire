@@ -26,15 +26,29 @@
             <p v-if="!page || !context" class="sheet-canvas__empty" data-sheet-none>
                 {{ t('Designer.Sheet.none-shown') }}
             </p>
-            <div v-else class="m-auto">
+            <div
+                v-else
+                ref="surface"
+                class="sheet-canvas__page relative m-auto"
+                :class="{ 'sheet-canvas__page--editing': editing, 'sheet-canvas__page--dragging': !!drag.live.value }"
+                @pointerdown="onPress"
+                @keydown="onKey"
+                @click.capture="onClickCapture"
+            >
                 <SheetPaper
-                    :page="page.page"
+                    :page="shownPage ?? page.page"
                     :context="context"
                     :available="zoom === 'fit' ? available : null"
                     :selectable="designer.mode === 'edit'"
                     :selected="selected"
                     :box-label="boxLabel"
                     @select="onSelect"
+                />
+                <SheetBoxHandles
+                    v-if="editing && handlesRect"
+                    :rect="handlesRect"
+                    :width="surfaceSize.width.value"
+                    :height="surfaceSize.height.value"
                 />
             </div>
         </div>
@@ -46,7 +60,12 @@ import { sheetContext } from '@/components/sheet/sheet-context';
 import SheetPaper from '@/components/sheet/SheetPaper.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
+import SheetBoxHandles from '@/components/designer/SheetBoxHandles.vue';
 import { useElementSize } from '@/composables/use-element-size';
+import { useSheetBoxDrag } from '@/composables/use-sheet-box-drag';
+import { SHEET_GRID, toCells, type SheetBox } from '@/schema/sheet';
+import type { DragHandle } from '@/utils/sheet-box-drag';
+import type { Cells } from '@/utils/sheet-box-edit';
 import { useDesignerStore } from '@/store/designer-store';
 import { boxName } from '@/utils/sheet-box-name';
 import { drawnPage, sheetBoxEntries } from '@/utils/sheet-draft';
@@ -102,6 +121,63 @@ const selected = computed(() => {
     return at === -1 ? null : at;
 });
 
+const surface = ref<HTMLElement | null>(null);
+const surfaceSize = useElementSize(surface);
+const editing = computed(() => designer.mode === 'edit');
+
+const cellsOf = (box: SheetBox): Cells => ({
+    x: toCells(box.x),
+    y: toCells(box.y),
+    w: toCells(box.w),
+    h: toCells(box.h)
+});
+/** The picked box's rectangle as stored. */
+const selectedCells = computed(() => {
+    const box = selected.value === null ? undefined : page.value?.page.boxes[selected.value];
+    return box ? cellsOf(box) : null;
+});
+
+// Dragging and resizing: the box is shown at the dragged rectangle, and the draft is written once, on release.
+const drag = useSheetBoxDrag({
+    surface,
+    rect: () => (editing.value ? selectedCells.value : null),
+    enabled: () => editing.value,
+    commit: (rect) => {
+        const raw = selected.value === null ? undefined : page.value?.indexes[selected.value];
+        if (raw !== undefined) designer.setSheetBoxRect(designer.pageIndex, raw, rect);
+    },
+    watched: () => [designer.draft, designer.pageIndex, designer.mode, designer.selection]
+});
+const handlesRect = computed(() => drag.live.value ?? selectedCells.value);
+
+/** The page with the dragged box where it is dragged to. */
+const shownPage = computed(() => {
+    const current = page.value;
+    const live = drag.live.value;
+    if (!current || !live || selected.value === null) return current?.page ?? null;
+    const place = { x: live.x / SHEET_GRID, y: live.y / SHEET_GRID, w: live.w / SHEET_GRID, h: live.h / SHEET_GRID };
+    return {
+        ...current.page,
+        boxes: current.page.boxes.map((box, i) => (i === selected.value ? { ...box, ...place } : box))
+    };
+});
+
+function onPress(event: PointerEvent) {
+    if (!editing.value || !(event.target instanceof Element)) return;
+    const handle = event.target.closest<HTMLElement>('[data-sheet-handle]')?.dataset.sheetHandle;
+    if (handle) drag.start(event, handle as DragHandle);
+    else if (event.target.closest('[data-sheet-box-selected]')) drag.start(event, 'move');
+}
+
+/** Arrow keys count only on the picked box itself (a text field inside the page keeps them). */
+function onKey(event: KeyboardEvent) {
+    if (event.target instanceof Element && event.target.hasAttribute('data-sheet-box-selected')) drag.keydown(event);
+}
+
+function onClickCapture(event: MouseEvent) {
+    if (drag.consumeClick()) event.stopPropagation();
+}
+
 function onSelect(drawn: number | null) {
     const raw = drawn === null ? undefined : page.value?.indexes[drawn];
     designer.selectShownBox(raw ?? null);
@@ -117,6 +193,15 @@ function boxLabel(drawn: number): string {
 </script>
 
 <style scoped lang="scss">
+.sheet-canvas__page--editing {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sheet-canvas__page--dragging {
+    cursor: grabbing;
+}
+
 .sheet-canvas {
     min-width: 0;
 }
