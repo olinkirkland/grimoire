@@ -22,6 +22,8 @@
         <Button
             full-width
             :disabled="index <= 0"
+            v-tooltip="t('Designer.Sheet.Actions.back')"
+            :aria-label="t('Designer.Sheet.Actions.back')"
             data-action="box-back"
             @click="designer.moveSheetBox(page, index, -1)"
         >

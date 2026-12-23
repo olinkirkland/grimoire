@@ -260,6 +260,17 @@ describe('the actions of a sheet box', () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WITH]));
     });
 
+    it('names the order buttons in full for assistive tech, though their text is short', async () => {
+        await open('with');
+        await select(1);
+        const forward = find('[data-action="box-forward"]');
+        const back = find('[data-action="box-back"]');
+        expect(forward?.getAttribute('aria-label')).toBe('Bring forward');
+        expect(back?.getAttribute('aria-label')).toBe('Send back');
+        expect(forward?.textContent?.trim()).toBe('Forward');
+        expect(back?.textContent?.trim()).toBe('Back');
+    });
+
     it('duplicates and selects the copy', async () => {
         await open('with');
         await select(0);
