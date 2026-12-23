@@ -3,7 +3,7 @@
         <li
             v-for="(chip, index) in chips"
             :key="chip.value"
-            class="chip-list__chip secondary sortable-full inline-flex items-center gap-1 py-1 pl-3 pr-1.5"
+            class="chip-list__chip secondary sortable-full inline-flex items-center gap-1 py-1 pl-4 pr-1.5"
             data-chip-row
             :data-chip="chip.value"
             tabindex="0"
