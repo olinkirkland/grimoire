@@ -2213,9 +2213,9 @@
                 "boxes": [
                     {
                         "x": 0.025,
-                        "y": 0.035,
-                        "w": 0.13,
-                        "h": 0.21,
+                        "y": 0.03,
+                        "w": 0.12,
+                        "h": 0.185,
                         "style": "plain",
                         "content": {
                             "kind": "image",
@@ -2224,9 +2224,9 @@
                     },
                     {
                         "x": 0.165,
-                        "y": 0.035,
-                        "w": 0.21,
-                        "h": 0.09,
+                        "y": 0.03,
+                        "w": 0.32,
+                        "h": 0.08,
                         "title": "Name",
                         "style": "outlined",
                         "content": {
@@ -2235,35 +2235,22 @@
                         }
                     },
                     {
-                        "x": 0.385,
-                        "y": 0.035,
-                        "w": 0.105,
-                        "h": 0.09,
-                        "title": "Path",
-                        "style": "outlined",
-                        "content": {
-                            "kind": "answer",
-                            "bind": "path"
-                        }
-                    },
-                    {
                         "x": 0.165,
                         "y": 0.135,
-                        "w": 0.325,
-                        "h": 0.11,
-                        "title": "About",
+                        "w": 0.32,
+                        "h": 0.08,
+                        "title": "Distinctive Features",
                         "style": "outlined",
-                        "fill": true,
                         "content": {
                             "kind": "text",
-                            "body": "**Heritage** {{heritage.name}}\n**Background** {{background}}\n**Features** {{personality.features}}"
+                            "body": "{{personality.features}}"
                         }
                     },
                     {
                         "x": 0.025,
-                        "y": 0.265,
-                        "w": 0.465,
-                        "h": 0.15,
+                        "y": 0.24,
+                        "w": 0.26,
+                        "h": 0.14,
                         "title": "Stats",
                         "style": "bar",
                         "fill": true,
@@ -2274,9 +2261,175 @@
                     },
                     {
                         "x": 0.025,
-                        "y": 0.435,
-                        "w": 0.225,
+                        "y": 0.405,
+                        "w": 0.1,
+                        "h": 0.15,
+                        "title": "Harm",
+                        "style": "outlined",
+                        "content": {
+                            "kind": "marks",
+                            "rows": [
+                                {
+                                    "label": "Bloodied",
+                                    "count": 1
+                                },
+                                {
+                                    "label": "Rattled",
+                                    "count": 1
+                                },
+                                {
+                                    "label": "Desperate",
+                                    "count": 1
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "x": 0.145,
+                        "y": 0.405,
+                        "w": 0.14,
+                        "h": 0.15,
+                        "style": "outlined",
+                        "fill": true,
+                        "content": {
+                            "kind": "text",
+                            "body": "**Mark:** +1t to a stat, then clear\n**Harm:** +1t connected stats\n**Critical:** greater effect, secondary effect, setup, spark"
+                        }
+                    },
+                    {
+                        "x": 0.305,
+                        "y": 0.24,
+                        "w": 0.18,
+                        "h": 0.215,
+                        "title": "Conditions",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "text",
+                            "body": "**+1t related:** daunted, winded, strained, battered, unsteady, confused"
+                        }
+                    },
+                    {
+                        "x": 0.315,
+                        "y": 0.34,
+                        "w": 0.16,
+                        "h": 0.1,
+                        "style": "plain",
+                        "content": {
+                            "kind": "write-in",
+                            "lines": 3
+                        }
+                    },
+                    {
+                        "x": 0.305,
+                        "y": 0.48,
+                        "w": 0.18,
+                        "h": 0.075,
+                        "style": "outlined",
+                        "content": {
+                            "kind": "text",
+                            "body": "**Vex:** fight, flight, freeze, freakout"
+                        }
+                    },
+                    {
+                        "x": 0.025,
+                        "y": 0.58,
+                        "w": 0.26,
+                        "h": 0.165,
+                        "title": "Backgrounds & Wises",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "text",
+                            "body": "**Heritage** {{heritage.name}}\n{{heritage.wises}}\n**Background** {{background}}\n{{background.wises}}"
+                        }
+                    },
+                    {
+                        "x": 0.305,
+                        "y": 0.58,
+                        "w": 0.18,
+                        "h": 0.165,
+                        "title": "Spark (+1d)",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "text",
+                            "body": "**Take spark:** roll a disaster; introduce a tangle; resolve a story arc; quarrel with an ally; ally changes bond"
+                        }
+                    },
+                    {
+                        "x": 0.315,
+                        "y": 0.705,
+                        "w": 0.16,
+                        "h": 0.03,
+                        "style": "plain",
+                        "content": {
+                            "kind": "marks",
+                            "rows": [
+                                {
+                                    "count": 2
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "x": 0.025,
+                        "y": 0.77,
+                        "w": 0.26,
                         "h": 0.2,
+                        "title": "Bonds",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "write-in",
+                            "lines": 5
+                        }
+                    },
+                    {
+                        "x": 0.305,
+                        "y": 0.77,
+                        "w": 0.18,
+                        "h": 0.2,
+                        "title": "Thread",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "text",
+                            "body": "**Spend thread:** establish character, setting, or scene details within your vantage. Doubtful details may require a story roll."
+                        }
+                    },
+                    {
+                        "x": 0.315,
+                        "y": 0.92,
+                        "w": 0.16,
+                        "h": 0.03,
+                        "style": "plain",
+                        "content": {
+                            "kind": "marks",
+                            "rows": [
+                                {
+                                    "shape": "circle",
+                                    "count": 2
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "x": 0.505,
+                        "y": 0.03,
+                        "w": 0.47,
+                        "h": 0.525,
+                        "title": "{{path}} Talents",
+                        "style": "bar",
+                        "content": {
+                            "kind": "talents"
+                        }
+                    },
+                    {
+                        "x": 0.505,
+                        "y": 0.58,
+                        "w": 0.225,
+                        "h": 0.165,
                         "title": "Traits",
                         "style": "bar",
                         "fill": true,
@@ -2287,10 +2440,10 @@
                         }
                     },
                     {
-                        "x": 0.265,
-                        "y": 0.435,
+                        "x": 0.75,
+                        "y": 0.58,
                         "w": 0.225,
-                        "h": 0.2,
+                        "h": 0.165,
                         "title": "Desires",
                         "style": "bar",
                         "fill": true,
@@ -2301,26 +2454,42 @@
                         }
                     },
                     {
-                        "x": 0.025,
-                        "y": 0.655,
-                        "w": 0.225,
-                        "h": 0.31,
-                        "title": "Marks",
-                        "style": "outlined",
+                        "x": 0.505,
+                        "y": 0.77,
+                        "w": 0.13,
+                        "h": 0.2,
+                        "title": "Character Arc",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "write-in",
+                            "lines": 4
+                        }
+                    },
+                    {
+                        "x": 0.655,
+                        "y": 0.77,
+                        "w": 0.13,
+                        "h": 0.2,
+                        "title": "Group Arc",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "write-in",
+                            "lines": 4
+                        }
+                    },
+                    {
+                        "x": 0.805,
+                        "y": 0.77,
+                        "w": 0.17,
+                        "h": 0.2,
+                        "title": "Experience",
+                        "style": "bar",
                         "content": {
                             "kind": "marks",
                             "rows": [
                                 {
-                                    "label": "Spark",
-                                    "count": 2
-                                },
-                                {
-                                    "label": "Thread",
-                                    "shape": "circle",
-                                    "count": 2
-                                },
-                                {
-                                    "label": "Experience",
                                     "count": 2
                                 },
                                 {
@@ -2328,55 +2497,17 @@
                                 },
                                 {
                                     "count": 4
+                                },
+                                {
+                                    "count": 5
+                                },
+                                {
+                                    "count": 6
+                                },
+                                {
+                                    "count": 7
                                 }
                             ]
-                        }
-                    },
-                    {
-                        "x": 0.265,
-                        "y": 0.655,
-                        "w": 0.225,
-                        "h": 0.31,
-                        "title": "Bonds",
-                        "style": "bar",
-                        "fill": true,
-                        "content": {
-                            "kind": "write-in",
-                            "lines": 6
-                        }
-                    },
-                    {
-                        "x": 0.51,
-                        "y": 0.035,
-                        "w": 0.465,
-                        "h": 0.71,
-                        "title": "{{path}} Talents",
-                        "style": "bar",
-                        "content": {
-                            "kind": "talents"
-                        }
-                    },
-                    {
-                        "x": 0.51,
-                        "y": 0.765,
-                        "w": 0.33,
-                        "h": 0.2,
-                        "title": "Notes",
-                        "style": "plain",
-                        "fill": true,
-                        "content": {
-                            "kind": "write-in"
-                        }
-                    },
-                    {
-                        "x": 0.855,
-                        "y": 0.765,
-                        "w": 0.12,
-                        "h": 0.2,
-                        "style": "plain",
-                        "content": {
-                            "kind": "image",
-                            "image": "high-fantasy.gnome-wizard"
                         }
                     }
                 ]
