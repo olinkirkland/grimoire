@@ -45,8 +45,15 @@ describe('test world content', () => {
             'names.japanese': 49,
             'names.orcish': 49,
             'names.slavic': 49,
-            'names.spanish': 50
+            'names.spanish': 50,
+            wises: 36
         });
+    });
+
+    it('writes wises as plain words, not ids', () => {
+        for (const item of parsed().lists['wises']?.items ?? []) {
+            expect(String(item)).not.toContain('-');
+        }
     });
 
     it('gives every background three wises', () => {
