@@ -38,6 +38,11 @@ export function usableLists(source: SuggestionSource, lists: SuggestionLists): s
     return source.lists.filter((id) => (lists[id]?.items.length ?? 0) > 0);
 }
 
+/** Whether building one by hand offers more than Randomize does: 2+ lists, or a template to fill. */
+export function hasSuggestionDialog(source: SuggestionSource): boolean {
+    return source.lists.length > 1 || (source.lists.length === 1 && Boolean(source.templates?.length));
+}
+
 /** A random item label of a list, or undefined when the list is missing or empty. */
 export function randomWord(id: string, lists: SuggestionLists, random: Random = Math.random): string | undefined {
     const item = pick(lists[id]?.items ?? [], random);

@@ -42,26 +42,57 @@ async function click(element: Element | null | undefined) {
 describe('SuggestionFrame', () => {
     beforeEach(() => localStorage.clear());
 
-    it('shows the badge, the prompt and both buttons inside the frame, not in the input', () => {
+    it('shows Randomize inside the input, and the badge, the prompt and the dialog button in the frame', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
         const frame = root.querySelector('[data-suggestion]');
         expect(frame?.textContent).toContain('Suggestion');
         expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
-        expect(frame?.querySelector('[data-action="randomize"]')).not.toBeNull();
-        expect(frame?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
-        expect(root.querySelector('.input-group .append')?.querySelector('button')).toBeNull();
+        expect(frame?.querySelector('[data-action="randomize"]')).toBeNull();
+        expect(frame?.querySelector('[data-action="suggestion-modal"] i.fa-bars')).not.toBeNull();
+        const append = root.querySelector('.input-group .append');
+        expect(append?.querySelectorAll('button')).toHaveLength(1);
+        const randomize = append?.querySelector('[data-action="randomize"]');
+        expect(randomize?.getAttribute('aria-label')).toBe('Randomize');
+        expect(randomize?.textContent?.trim()).toBe('');
+        expect(randomize?.querySelector('i.fa-random')).not.toBeNull();
     });
 
-    it('still shows the buttons in the frame when the suggestion has no prompt text', () => {
+    it('shows the whole prompt in a tooltip only when it is cut off', async () => {
+        const pinia = setup();
+        const block = worldBlock<TextFieldBlock>('heritage.name');
+        mount(TextFieldView, block, pinia);
+        const prompt = root.querySelector('[data-suggestion-text]') as HTMLElement;
+        const sizes = { scrollWidth: 300 };
+        Object.defineProperty(prompt, 'scrollWidth', { get: () => sizes.scrollWidth });
+        Object.defineProperty(prompt, 'clientWidth', { get: () => 200 });
+        prompt.dispatchEvent(new Event('pointerenter'));
+        await nextTick();
+        expect(prompt.dataset.tooltip).toBe(block.suggestion?.text);
+        sizes.scrollWidth = 200;
+        prompt.dispatchEvent(new Event('pointerenter'));
+        await nextTick();
+        expect(prompt.dataset.tooltip).toBe('');
+    });
+
+    it('shows no frame when there is neither a prompt nor a dialog', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         block.suggestion = { type: 'list', lists: ['story.traits'] };
         mount(TextFieldView, block, pinia);
+        expect(root.querySelector('[data-suggestion]')).toBeNull();
+        expect(root.querySelector('.input-group [data-action="randomize"]')).not.toBeNull();
+    });
+
+    it('keeps the frame for the dialog button when there is no prompt', () => {
+        const pinia = setup();
+        const block = worldBlock<TextFieldBlock>('heritage.name');
+        delete block.suggestion?.text;
+        mount(TextFieldView, block, pinia);
         const frame = root.querySelector('[data-suggestion]');
         expect(frame?.querySelector('[data-suggestion-text]')).toBeNull();
-        expect(frame?.querySelector('[data-action="randomize"]')).not.toBeNull();
+        expect(frame?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
     });
 
     it('randomize replaces an Input Text value with a filled template', async () => {
@@ -93,14 +124,14 @@ describe('SuggestionFrame', () => {
         expect(root.querySelector('[data-suggestion]')).toBeNull();
     });
 
-    it('puts the frame above an Input Text List, with buttons inside the entries inputs', () => {
+    it('puts the frame below an Input Text List, with buttons inside the entries inputs', () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
         mount(TextListView, block, pinia);
         const frame = root.querySelector('[data-suggestion]');
         expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
         expect(frame?.querySelector('button')).toBeNull();
-        expect(frame?.compareDocumentPosition(root.querySelector('ul') as Node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        expect(frame?.compareDocumentPosition(root.querySelector('ul') as Node)).toBe(Node.DOCUMENT_POSITION_PRECEDING);
         const entries = [...root.querySelectorAll('li')];
         expect(entries).toHaveLength(3);
         for (const [index, entry] of entries.entries()) {

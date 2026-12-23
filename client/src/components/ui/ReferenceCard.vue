@@ -1,6 +1,6 @@
 <template>
     <Card class="card--reference">
-        <div class="reference-card__body w-full">
+        <div class="reference-card__body w-full" :class="{ 'reference-card__body--row gap-1': row }">
             <h5 v-if="label" class="reference-card__ribbon" :class="`reference-card__ribbon--${color ?? 'surface'}`">
                 {{ label }}
             </h5>
@@ -13,8 +13,9 @@
 import Card from './Card.vue';
 
 // A step's instructions. With a `label`, it opens with a notched ribbon (in the `color` family, `surface` by
-// default) that the first line of text runs on from; without one, it is plain text on the card.
-defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface' }>();
+// default) that the first line of text runs on from; without one, it is plain text on the card. With `row` the ribbon
+// and the content share one centered row.
+defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface'; row?: boolean }>();
 </script>
 
 <style lang="scss" scoped>
@@ -26,6 +27,18 @@ defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface' }>();
 .reference-card__ribbon {
     float: left;
     margin-top: 0.2rem; // centers the 2rem ribbon on the first 2.24rem line
+}
+
+.reference-card__body--row {
+    display: flex;
+    align-items: center;
+
+    .reference-card__ribbon {
+        flex-shrink: 0;
+        // Centered by the row, so none of the offsets that line it up with running text
+        top: 0;
+        margin-top: 0;
+    }
 }
 
 .reference-card__ribbon--primary {
