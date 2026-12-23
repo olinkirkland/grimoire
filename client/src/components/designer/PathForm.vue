@@ -16,13 +16,23 @@
                 :value="fields.description"
                 @update="set('description', $event)"
             />
-            <RefInput
-                :label="t('Designer.Path.core-talent')"
-                name="coreTalent"
-                :options="coreTalents"
-                :value="fields.coreTalent"
-                @update="set('coreTalent', $event ?? '')"
-            />
+            <div class="flex flex-col gap-1.5" data-core-talent>
+                <CheckboxInput
+                    :label="t('Designer.Path.core-talent')"
+                    name="coreTalentOn"
+                    :value="coreOn"
+                    @update="toggleCore($event === true)"
+                />
+                <RefSelect
+                    name="coreTalent"
+                    :aria-label="t('Designer.Path.core-talent')"
+                    :options="coreTalents"
+                    :value="fields.coreTalent"
+                    :disabled="!coreOn"
+                    no-none
+                    @update="set('coreTalent', $event ?? '')"
+                />
+            </div>
             <StringListInput
                 :label="t('Designer.Path.talents')"
                 name="talents"
@@ -58,16 +68,17 @@ import { catalogIssues } from '@/utils/catalog-issues';
 import { allTags } from '@/utils/designer-data';
 import { itemRecord, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
 import { isRecord } from '@/utils/record';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
-import RefInput from '@/components/ui/RefInput.vue';
+import CheckboxInput from '@/components/ui/CheckboxInput.vue';
+import RefSelect from '@/components/ui/RefSelect.vue';
 import ComboBox from '@/components/ui/ComboBox.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
 // A path's form on the Data canvas (by its place in the draft's `paths`): every field the path schema allows but its
-// name and id (those are in the drawer, `DataProperties`), its core talent picked from the core talents, its other
+// name and id (those are in the drawer, `DataProperties`), its core talent (optional) picked from the core talents, its other
 // talents from the rest, and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
@@ -82,6 +93,19 @@ const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).p
 
 const coreTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, true) : []));
 const otherTalents = computed(() => (designer.draft ? talentIdsByCore(designer.draft, false) : []));
+
+// The core talent is optional: the box is ticked while the path names one. Ticked with nothing picked yet, it is
+// local to the form (the draft has no key until a talent is picked); the draft changing from outside (undo, redo,
+// another path) sets it again. A stored value that is broken still reads as ticked.
+const coreOn = ref(fields.value.coreTalent !== undefined);
+watch([() => props.index, () => fields.value.coreTalent], () => {
+    coreOn.value = fields.value.coreTalent !== undefined;
+});
+
+function toggleCore(on: boolean) {
+    coreOn.value = on;
+    if (!on && fields.value.coreTalent !== undefined) set('coreTalent', undefined);
+}
 
 function set(field: string, value: unknown) {
     designer.setPathField(props.index, field, value);

@@ -6,6 +6,7 @@
             :options="options"
             :name="name"
             :optional="optional"
+            :no-none="noNone"
             @update="emit('update', $event)"
         />
     </FieldShell>
@@ -24,6 +25,7 @@ defineProps<{
     name?: string;
     optional?: boolean;
     hint?: string;
+    noNone?: boolean;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined] }>();
 const id = useId();

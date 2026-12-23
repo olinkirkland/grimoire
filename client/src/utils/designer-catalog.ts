@@ -80,18 +80,11 @@ function withItems(document: WorldDocument, key: CatalogKey, items: unknown[]): 
 }
 
 /**
- * Adds a path named `name` at the end (its id: a uuid), based on the draft's first core
- * talent when it has one. Returns the new document and the path's index.
+ * Adds a path named `name` at the end (its id: a uuid), without a core talent. Returns the new document and the path's index.
  */
 export function addPath(document: WorldDocument, name: string): { document: WorldDocument; index: number } {
     const paths = rawItems(document, 'paths');
-    const core = talentIdsByCore(document, true)[0];
-    const path = {
-        id: uuid(),
-        name: name.trim(),
-        description: NEW_PATH_DESCRIPTION,
-        ...(core ? { coreTalent: core } : {})
-    };
+    const path = { id: uuid(), name: name.trim(), description: NEW_PATH_DESCRIPTION };
     return { document: withItems(document, 'paths', [...paths, path]), index: paths.length };
 }
 
