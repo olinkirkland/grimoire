@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #215 -->
+<!-- Next available ID: #216 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -12,6 +12,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 - [x] #198 **Grimwild's sheet** (M, after #197): a one-page landscape sheet in the default system, modeled on `references/paths/*/*_sheet.pdf`. The harm diagram is simplified to Stats, Marks and Text. Notes: replaces the sample sheet in `worlds/test-world.json`. A Grimwild logo needs a bundled image first (fixed images are built-in ids or `https://` URLs).
 - [x] #206 **Undo in the Designer** (M): Undo and Redo buttons in the top bar, with Ctrl+Z and Ctrl+Shift+Z (Cmd on Mac), step through every change to the draft: steps, data and, later, the sheet. Notes: `designer-store.ts` replaces `draft` on every change through `update()`, so history is a list of past drafts with a size limit. Typing in one field, and later one drag, is one step; Ctrl+Z inside a text box must not fight the browser's own undo. After an undo, fix up `stepIndex`, `talentIndex` and `selection` if what they point at is gone, as `designer-sync.ts` does. Opening a system, or taking over another tab's save, clears the history; saving keeps it.
 - [ ] #214 **New built-in portraits** (S, bug): the six new images in `client/public/portraits/high-fantasy/` become the whole built-in set, with descriptive file names; the old 14 stay deleted, and Doskvol and Woodland go from the catalog. `anonymous.jpg` comes back. Fixes the failing check on `main`. Notes: `utils/images.ts` and the tests that name old portraits.
+- [ ] #215 **Wises in plain words** (S): the 36 items of the default system's `wises` list read as plain lowercase words instead of ids ("legends-and-tales" becomes "legends and tales"). Notes: only the content of `worlds/test-world.json` changes; no code converts them.
 - [ ] #207 **Sheet editor: adding and editing boxes** (M, after #199): with nothing selected, the right panel offers a palette of the eight content kinds; with a box selected, its form: title, frame style, fill, position and size, and the fields of its kind (answers picked from the system's questions). Actions: duplicate, remove, bring forward, send back. Notes: forms take the raw box and emit a whole new one, like the block forms; reuse `RefSelect`, `ListEditor`, `PickImageModal` and the block problems list.
 - [ ] #208 **Sheet editor: dragging and resizing** (M, after #207): drag a selected box to move it, drag its edges and corners to resize it; arrow keys move it one grid cell and Shift+arrow resizes it. Everything snaps to `SHEET_GRID` and stays on the page; Escape cancels a drag. Notes: allow for the page's scale; write to the draft on release, so a drag is one undo step. The position math goes in a tested pure helper.
 - [ ] #200 **Half-size booklets** (M, after #208): A5 and half-letter pages, printed two to a side in folding order. Notes: a sheet page has no size field yet; half size can be an optional one.
