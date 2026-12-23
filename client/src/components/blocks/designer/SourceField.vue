@@ -18,7 +18,7 @@
                 :data-field="`${name}-list`"
                 @click="picking = true"
             >
-                <i class="fas fa-shapes"></i>
+                <i class="fas fa-external-link-square-alt"></i>
                 <span>{{ listId ? nameOf(listId) : t('Designer.PickLists.open-one') }}</span>
             </Button>
             <PickListsModal

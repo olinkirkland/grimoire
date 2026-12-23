@@ -15,7 +15,7 @@
                 :data-field="name"
                 @click="picking = true"
             >
-                <i class="fas fa-shapes"></i>
+                <i class="fas fa-external-link-square-alt"></i>
                 <span>{{ t('Designer.PickLists.open') }}</span>
             </Button>
         </div>
