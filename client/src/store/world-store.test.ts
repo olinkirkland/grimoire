@@ -166,7 +166,7 @@ describe('world library store', () => {
         expect(id.ok).toBe(true);
         const steps = JSON.parse(JSON.stringify(testWorld.steps)) as { blocks: unknown[] }[];
         steps[1].blocks[0] = { type: 'nope' };
-        store.saveWorld('half', { ...testWorld, steps });
+        void store.saveWorld('half', { ...testWorld, steps });
         const errors = store.errorsOf('half');
         expect(errors.length).toBeGreaterThan(0);
         expect(store.worldById('half')?.steps).toHaveLength(testWorld.steps.length);

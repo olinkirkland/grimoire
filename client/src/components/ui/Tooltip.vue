@@ -67,7 +67,7 @@ async function place() {
 watch(
     () => [props.anchor, props.text] as const,
     ([anchor, text]) => {
-        if (anchor && text) place();
+        if (anchor && text) void place();
     }
 );
 </script>

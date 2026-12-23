@@ -39,7 +39,7 @@ export function parseStoredWorld({ id, value }: StoredItem, reservedId: string):
 
 /** An id for a new world that `taken` doesn't have. */
 export function freshWorldId(taken: (id: string) => boolean): string {
-    let id = '';
+    let id: string;
     do id = `world-${uuid().slice(0, 8)}`;
     while (taken(id));
     return id;

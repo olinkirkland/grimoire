@@ -230,7 +230,7 @@ describe('opening a character', () => {
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/create/step/step-1'), { timeout: 10000 });
         expect(root.querySelector('[data-world-problems]')).toBeNull();
 
-        worlds.saveWorld(id, { name: 'Broken', steps: [{ id: 'one', label: 'One', blocks: [{}] }] });
+        void worlds.saveWorld(id, { name: 'Broken', steps: [{ id: 'one', label: 'One', blocks: [{}] }] });
         await router.push('/create');
         await vi.waitFor(() => expect(root.querySelector('[data-world-problems]')?.textContent).toContain('inspector'));
         expect(worlds.worldById(id)?.steps).toEqual([{ id: 'one', label: 'One', blocks: [] }]);
