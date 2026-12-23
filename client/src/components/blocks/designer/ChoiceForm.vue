@@ -1,13 +1,24 @@
 <template>
     <div class="flex flex-col gap-8" data-designer-form="choice">
-        <StringListInput
+        <ListEditor
             :label="t('Designer.Field.sources')"
             name="source"
-            :options="sources"
+            :items="stringsValue(fields.source)"
+            :create="() => ''"
             :add-label="t('Designer.Field.add-source')"
-            :value="fields.source"
-            @update="onSources"
-        />
+            @update="onSources($event.map(textValue))"
+        >
+            <template #default="{ item, index, set: setSource }">
+                <SourceField
+                    :label="`${t('Designer.Field.sources')} ${index + 1}`"
+                    :name="`source-${index}`"
+                    hide-label
+                    :binds="binds"
+                    :value="item"
+                    @update="setSource"
+                />
+            </template>
+        </ListEditor>
         <NumberInput
             :label="t('Designer.Field.pick')"
             name="pick"
@@ -43,11 +54,13 @@
 
 <script setup lang="ts">
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
+import ListEditor from '@/components/ui/ListEditor.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
 import RefInput from '@/components/ui/RefInput.vue';
-import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { stringsValue, textValue } from '@/utils/block-fields';
 import { useI18n } from 'vue-i18n';
+import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
 // The designer form of a `choice` block: pick `pick` options from one source or several offered together. A picked
@@ -56,7 +69,7 @@ const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
-const { binds, sources } = useDraftRefs(props);
+const { binds } = useDraftRefs(props);
 
 /** One source is stored as a string, several as a list; none removes the key (which then shows as a problem). */
 function onSources(list: string[]) {

@@ -2,39 +2,14 @@
     <FieldShell :label="label" :label-for="inputId" :hint="hint">
         <div class="combo-box relative" data-combo-box @focusout="onFocusOut">
             <div class="combo-box__field flex flex-wrap items-center gap-1.5 px-1.5 py-1.5" @click="focusInput">
-                <ul v-if="chips.length" ref="chipList" class="flex flex-wrap items-center gap-1.5" data-chips>
-                    <li
-                        v-for="(chip, index) in chips"
-                        :key="chip.value"
-                        class="combo-box__chip secondary sortable-full inline-flex items-center gap-1 py-1 pl-3 pr-1.5"
-                        data-chip-row
-                        :data-chip="chip.value"
-                        tabindex="0"
-                        :aria-label="chip.label"
-                        v-tooltip="t('Sortable.hint')"
-                    >
-                        <button
-                            v-if="chipAction"
-                            type="button"
-                            class="combo-box__chip-name"
-                            :aria-label="`${chipAction}: ${chip.label}`"
-                            data-chip-name
-                            @click.stop="emit('select', chip.value)"
-                        >
-                            {{ chip.label }}
-                        </button>
-                        <span v-else class="combo-box__chip-name" data-chip-name>{{ chip.label }}</span>
-                        <button
-                            type="button"
-                            class="combo-box__remove inline-flex items-center justify-center"
-                            :aria-label="`${removeLabel} ${chip.label}`"
-                            :data-remove="chip.value"
-                            @click.stop="remove(index)"
-                        >
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </li>
-                </ul>
+                <ChipList
+                    :chips="chips"
+                    :remove-label="removeLabel"
+                    :chip-action="chipAction"
+                    @remove="remove"
+                    @move="(from, to) => update(combo.moveValue(values, from, to))"
+                    @select="emit('select', $event)"
+                />
                 <input
                     :id="inputId"
                     ref="input"
@@ -86,14 +61,12 @@
 
 <script setup lang="ts">
 import { useListbox } from '@/composables/use-listbox';
-import { useSortableList } from '@/composables/use-sortable';
-import { vTooltip } from '@/directives/tooltip';
 import { removeAt } from '@/utils/array';
 import { stringsValue } from '@/utils/block-fields';
 import * as combo from '@/utils/combo-box';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { computed, ref, useId } from 'vue';
-import { useI18n } from 'vue-i18n';
+import ChipList from './ChipList.vue';
 import FieldShell from './FieldShell.vue';
 
 // A multi-value combobox: the chosen values are chips inside the field before the text cursor (× removes one,
@@ -112,14 +85,12 @@ const props = defineProps<{
     removeLabel: string;
     chipAction?: string;
 }>();
-const { t } = useI18n();
 const emit = defineEmits<{ update: [values: string[]]; select: [value: string] }>();
 
 const inputId = useId();
 const listboxId = useId();
 const input = ref<HTMLInputElement | null>(null);
 const listbox = ref<HTMLElement | null>(null);
-const chipList = ref<HTMLElement | null>(null);
 const draft = ref('');
 const open = ref(false);
 
@@ -190,12 +161,6 @@ function onKeydown(event: KeyboardEvent) {
     }
     onListboxKeydown(event);
 }
-
-useSortableList(chipList, {
-    rowAttribute: 'data-chip-row',
-    inline: true,
-    onReorder: (from, to) => update(combo.moveValue(values.value, from, to))
-});
 </script>
 
 <style scoped lang="scss">
@@ -208,37 +173,6 @@ useSortableList(chipList, {
 
     &:focus-within {
         @include focus-ring;
-    }
-}
-
-.combo-box__chip {
-    white-space: nowrap;
-    border-radius: 999px;
-    background-color: var(--chip-fill);
-    cursor: grab;
-}
-
-.combo-box__chip-name {
-    color: inherit;
-}
-
-button.combo-box__chip-name {
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.combo-box__remove {
-    width: 1.8rem;
-    height: 1.8rem;
-    color: var(--surface-dark);
-    border-radius: 999px;
-    cursor: pointer;
-    background: none;
-
-    &:hover,
-    &:focus-visible {
-        color: var(--primary-dark);
     }
 }
 

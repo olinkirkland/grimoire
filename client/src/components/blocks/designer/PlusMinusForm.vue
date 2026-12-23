@@ -17,12 +17,12 @@
             :value="fields.example"
             @update="set('example', $event)"
         />
-        <RefInput
+        <SourceField
             :label="t('Designer.Field.source')"
             name="source"
-            :options="sources"
+            :binds="binds"
             :value="fields.source"
-            @update="set('source', $event)"
+            @update="set('source', $event || undefined)"
         />
         <NumberInput
             :label="t('Designer.Field.plus')"
@@ -64,9 +64,9 @@
 
 <script setup lang="ts">
 import NumberInput from '@/components/ui/NumberInput.vue';
-import RefInput from '@/components/ui/RefInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
+import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
 // The designer form of a `plus-minus` ("Pick and Reject") block: a prompt and example, then `plus` options to pick
@@ -75,5 +75,5 @@ const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
-const { sources } = useDraftRefs(props);
+const { binds } = useDraftRefs(props);
 </script>

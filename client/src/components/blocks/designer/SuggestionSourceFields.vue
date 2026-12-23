@@ -8,13 +8,10 @@
             :value="source.text"
             @update="set('text', $event)"
         />
-        <ComboBox
+        <ListsField
             :label="t('Designer.Suggestion.lists')"
             :name="`${name}-lists`"
             :value="source.lists"
-            :options="listOptions"
-            :placeholder="t('Designer.Suggestion.lists-placeholder')"
-            :remove-label="t('Designer.Suggestion.remove-list')"
             @update="set('lists', $event)"
         />
         <ListEditor
@@ -42,13 +39,11 @@
 
 <script setup lang="ts">
 import ListEditor from '@/components/ui/ListEditor.vue';
-import ComboBox from '@/components/ui/ComboBox.vue';
 import TextInput from '@/components/ui/TextInput.vue';
-import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, setField, stringsValue } from '@/utils/block-fields';
-import { rawListName, rawLists } from '@/utils/designer-data';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ListsField from './ListsField.vue';
 
 // What a suggestion draws from: its prompt, the World Data lists the words come from and optional templates
 // (`{list-id}` slots). Fields are named `<name>-text`, `<name>-lists`, `<name>-template-N`. Emits the whole
@@ -56,16 +51,9 @@ import { useI18n } from 'vue-i18n';
 const props = defineProps<{ value: unknown; name: string; textLabel: string; textHint?: string }>();
 const emit = defineEmits<{ update: [source: Record<string, unknown>] }>();
 const { t } = useI18n();
-const designer = useDesignerStore();
 
 const source = computed(() => blockRecord(props.value));
 const templates = computed(() => stringsValue(source.value.templates));
-/** The draft's Data lists, shown by name and stored by id. */
-const listOptions = computed(() =>
-    designer.draft
-        ? Object.entries(rawLists(designer.draft)).map(([id, list]) => ({ value: id, label: rawListName(id, list) }))
-        : []
-);
 
 function set(key: string, value: unknown) {
     emit('update', setField({ lists: [], ...source.value }, key, value));

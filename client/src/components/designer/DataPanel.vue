@@ -36,56 +36,11 @@
             <EmptyMessage v-else-if="!shown.length" class="px-3" data-data-no-match>
                 {{ t('Designer.Data.no-match') }}
             </EmptyMessage>
-            <ul class="flex flex-col gap-1.5">
-                <template v-for="(row, at) in rows" :key="row.key">
-                    <li
-                        v-if="ruleBefore(at)"
-                        class="data-panel__rule my-1.5"
-                        :style="{ '--depth': row.depth }"
-                        role="separator"
-                        data-core-rule
-                    ></li>
-                    <li
-                        v-if="row.type === 'header'"
-                        class="data-panel__header small-heading muted px-3 pt-2.5"
-                        :style="{ '--depth': row.depth }"
-                        :data-data-header="row.path"
-                    >
-                        {{ row.segment }}
-                    </li>
-                    <RailListItem
-                        v-else
-                        class="data-panel__row"
-                        :style="{ '--depth': row.depth }"
-                        :indent="row.depth > 0"
-                        :label="row.item.name || t(`Designer.Data.untitled.${row.item.kind}`)"
-                        :current="isSelectedData(row.item, designer.selection)"
-                        aria-current="true"
-                        select-action="select-data"
-                        :data-data-item="row.item.key"
-                        :data-kind="row.item.kind"
-                        @select="select(row.item)"
-                    >
-                        <template #icon>
-                            <TalentIcon
-                                v-if="row.item.kind === 'talent'"
-                                :core="row.item.core"
-                                :label="t(row.item.core ? 'Create.Talents.core-talent' : 'Create.Talents.talent')"
-                            />
-                            <i
-                                v-else
-                                :class="row.item.kind === 'path' ? 'fas fa-route' : 'fas fa-shapes'"
-                                role="img"
-                                :aria-label="t(`Designer.Data.kind.${row.item.kind}`)"
-                                v-tooltip="t(`Designer.Data.kind.${row.item.kind}`)"
-                            ></i>
-                        </template>
-                        <template v-if="row.item.kind === 'talent' && row.item.page" #end>
-                            <Badge data-talent-page-badge>{{ t('Designer.Data.page-badge') }}</Badge>
-                        </template>
-                    </RailListItem>
-                </template>
-            </ul>
+            <DataTree
+                :items="shown"
+                :is-current="(item) => isSelectedData(item, designer.selection)"
+                @select="select"
+            />
         </div>
         <div class="data-panel__foot p-3">
             <Button primary full-width data-action="new-data" :data-kind="designer.dataFilter" @click="create">
@@ -97,34 +52,28 @@
 </template>
 
 <script setup lang="ts">
-import { vTooltip } from '@/directives/tooltip';
-import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import EmptyMessage from '@/components/ui/EmptyMessage.vue';
-import TalentIcon from '@/components/ui/TalentIcon.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import {
     DATA_KINDS,
     dataItems,
     filterDataItems,
-    isCoreItem,
     isSelectedData,
     sortedDataItems,
     type DataItem
 } from '@/utils/designer-data';
-import { dataTreeRows } from '@/utils/data-tree';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import RailListItem from './RailListItem.vue';
+import DataTree from './DataTree.vue';
 
-// Data mode of the left panel: the category chips (paths, talents, lists; one at a time) and a
-// search box (by name, id or a path's or talent's tag; a tag chip in a form fills it) above a scrolling list of that category sorted by name (talents: core first, a rule, then the rest; a talent with a page shows a Page badge). An empty
-// category shows an add button where the list would be. Dots in ids group items under small muted category headers
-// (`spells.fire.bolt` under `spells`, then `fire`), the items indented with dot leaders like talent pages under a
-// step; headers are labels, not buttons. A search lists what matches under their headers. New Path, New Talent or New List (following the category;
-// it adds an "Untitled …" item at once and selects it) is pinned at the bottom. Something in the list is always selected; its form fills the
+// Data mode of the left panel: the category chips (paths, talents, lists; one at a time) and a search box (by name, id
+// or a path's or talent's tag; a tag chip in a form fills it) above a scrolling list of that category (`DataTree`)
+// sorted by name (talents: core first). An empty category shows an add button where the list would be. A search lists
+// what matches under their headers. New Path, New Talent or New List (following the category; it adds an "Untitled …"
+// item at once and selects it) is pinned at the bottom. Something in the list is always selected; its form fills the
 // canvas and its name and id the drawer.
 const { t } = useI18n();
 const designer = useDesignerStore();
@@ -132,21 +81,6 @@ const designer = useDesignerStore();
 const items = computed(() => (designer.draft ? dataItems(designer.draft) : []));
 const listed = computed(() => sortedDataItems(items.value, designer.dataFilter));
 const shown = computed(() => filterDataItems(items.value, designer.dataFilter, designer.dataQuery));
-
-const rows = computed(() => dataTreeRows(shown.value));
-
-/** Whether the rule between core talents and the rest goes above the row at `at`. */
-function ruleBefore(at: number): boolean {
-    const row = rows.value[at];
-    const before = rows.value[at - 1];
-    return (
-        row.type === 'item' &&
-        before?.type === 'item' &&
-        before.depth === row.depth &&
-        isCoreItem(before.item) &&
-        !isCoreItem(row.item)
-    );
-}
 
 function select(item: DataItem) {
     if (item.kind === 'path') designer.selectPath(item.index);
@@ -164,18 +98,5 @@ function create() {
 <style scoped lang="scss">
 .data-panel__foot {
     border-top: 1px solid var(--surface-border);
-}
-
-.data-panel__rule {
-    margin-left: calc(var(--depth, 0) * 1.6rem);
-    border-top: 1px solid var(--surface-border);
-}
-
-.data-panel__row {
-    margin-left: calc(max(var(--depth, 0) - 1, 0) * 1.6rem);
-}
-
-.data-panel__header {
-    margin-left: calc(var(--depth, 0) * 1.6rem);
 }
 </style>

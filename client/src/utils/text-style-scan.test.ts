@@ -32,7 +32,7 @@ const SPACING_EXCEPTIONS: Record<string, string> = {
     'components/blocks/player/ChoiceView.vue': 'Haunted City only: separate cards instead of a ruled box',
     'components/blocks/player/FrameView.vue': "clears the root card of a frame's blocks, whichever they are",
     'components/designer/CanvasBlockFrame.vue': "clears the root card of a frame's blocks, whichever they are",
-    'components/designer/DataPanel.vue': 'indents calculated from the depth',
+    'components/designer/DataTree.vue': 'indents calculated from the depth',
     'components/designer/RailListItem.vue': 'a pseudo-element, evening out its letter spacing',
     'components/pages/create/CreationRail.vue': 'Haunted City only: loose tabs instead of a ruled row',
     'components/ui/Bubble.vue': 'calculated from the bubble size',
