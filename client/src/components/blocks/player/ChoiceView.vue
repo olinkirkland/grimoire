@@ -33,11 +33,7 @@
                     <small v-if="option.subtitle"
                         ><em>{{ option.subtitle }}</em></small
                     >
-                    <RichText
-                        v-if="option.description"
-                        :text="option.description"
-                        class="secondary mt-2"
-                    />
+                    <RichText v-if="option.description" :text="option.description" class="secondary mt-2" />
                 </ToggleCard>
             </li>
         </ul>
