@@ -736,6 +736,23 @@
                 "taken": "Another item of this kind already has this id."
             }
         },
+        "PickLists": {
+            "open": "Pick lists",
+            "open-one": "Pick a list",
+            "title": "Pick Lists",
+            "title-one": "Pick a List",
+            "empty": "This system has no lists yet. Add one under Data > Lists.",
+            "missing": "{id} (missing)",
+            "cancel": "Cancel",
+            "done": "Done"
+        },
+        "Source": {
+            "list": "A list",
+            "paths": "The paths",
+            "bind": "An earlier answer",
+            "bind-label": "Answer",
+            "pick-bind": "Pick an answer"
+        },
         "New": {
             "name": "Name",
             "create": "Create",
@@ -746,7 +763,6 @@
             "enabled": "Offer a suggestion",
             "text": "Prompt",
             "lists": "Lists",
-            "lists-placeholder": "Find a list",
             "remove-list": "Remove list",
             "templates": "Templates",
             "templates-hint": "List ids in braces: “{'{'}heritage.folk{'}'} of the {'{'}heritage.land{'}'}”. Without templates, one word from a random list.",

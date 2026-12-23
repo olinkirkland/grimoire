@@ -159,8 +159,8 @@ describe('drag preview', () => {
     });
 
     it('keeps the chips as they were: full strength in place, and an invisible pointer copy', () => {
-        const combo = readFileSync('src/components/ui/ComboBox.vue', 'utf8');
-        expect(combo).toContain('sortable-full');
+        const chips = readFileSync('src/components/ui/ChipList.vue', 'utf8');
+        expect(chips).toContain('sortable-full');
         expect(readFileSync('src/assets/scss/sortable.scss', 'utf8')).toMatch(
             /\.sortable-drop\.sortable-full \{\s*opacity: 1;/
         );

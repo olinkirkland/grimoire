@@ -56,6 +56,14 @@ async function chooseSelect(root: HTMLElement, selector: string, value: string) 
     await chooseOption(root.querySelector(selector), value);
 }
 
+/** Opens the list picker with the button named `field` and clicks a list in it. */
+async function pickList(root: HTMLElement, field: string, id: string) {
+    root.querySelector<HTMLElement>(`[data-field="${field}"]`)?.click();
+    await nextTick();
+    document.querySelector<HTMLElement>(`[data-pick-lists] [data-data-item="list-${id}"] button`)?.click();
+    await nextTick();
+}
+
 describe('designer block forms', () => {
     beforeEach(() => {
         localStorage.clear();
@@ -133,23 +141,56 @@ describe('designer block forms', () => {
         expect(last()).not.toHaveProperty('growable');
     });
 
-    it('offers the draft lists, paths and binds as sources, with a free-text fallback', async () => {
-        const { root, last } = mountForm('choice', { type: 'choice', source: 'lists.folk', bind: 'pick' });
-        const options = Array.from(root.querySelectorAll('[data-list="source"] select option')).map(
-            (option) => (option as HTMLOptionElement).value
-        );
-        expect(options).toEqual(expect.arrayContaining(['paths', 'lists.folk', 'name']));
-        expect(options).not.toContain('pick');
-        await choose(root, '[data-list="source"] select', '__other__');
-        await type(root, '[data-list="source"] input', 'lists.mood');
-        expect(last()).toMatchObject({ source: 'lists.mood' });
+    it('picks the kind of a source, then a list by name in the dialog or an earlier answer', async () => {
+        const { root, last } = mountForm('choice', { type: 'choice', source: 'paths', bind: 'pick' });
+        const kind = () => root.querySelector('[data-field="source-0-kind"]');
+        const list = () => root.querySelector('[data-field="source-0-list"]')?.textContent?.trim();
+        expect(await selectValues(kind())).toEqual(['list', 'paths', 'bind']);
+        expect(selectValue(kind())).toBe('paths');
+        await chooseOption(kind(), 'list');
+        expect(list()).toBe('Pick a list');
+        await pickList(root, 'source-0-list', 'folk');
+        expect(last()).toMatchObject({ source: 'lists.folk' });
+        expect(list()).toBe('Folk');
+        await chooseOption(kind(), 'bind');
+        const options = [...root.querySelectorAll<HTMLOptionElement>('[data-field="source-0-bind"] option')];
+        expect(options.map((option) => option.value)).toContain('name');
+        expect(options.map((option) => option.value)).not.toContain('pick');
+        await choose(root, '[data-field="source-0-bind"]', '__other__');
+        await type(root, '[data-field-other="source-0-bind"]', 'paths');
+        await type(root, '[data-field-other="source-0-bind"]', 'paths-taken');
+        expect(last()).toMatchObject({ source: 'paths-taken' });
+    });
+
+    it('shows the kind of the source that takes a removed row’s place', async () => {
+        const { root, last } = mountForm('choice', { type: 'choice', source: ['paths', '', 'name'], bind: 'pick' });
+        const kind = () => selectValue(root.querySelector('[data-field="source-0-kind"]'));
+        const remove = async () => {
+            root.querySelector<HTMLElement>('[data-list="source"] [data-action="list-remove"]')?.click();
+            await nextTick();
+        };
+        await remove();
+        expect(last()).toMatchObject({ source: ['', 'name'] });
+        expect(kind()).toBe('list');
+        await remove();
+        expect(kind()).toBe('bind');
+    });
+
+    it('picks the one source of a Pick and Reject block', async () => {
+        const { root, last } = mountForm('plus-minus', { type: 'plus-minus', source: 'name', bind: 'pick' });
+        const kind = () => root.querySelector('[data-field="source-kind"]');
+        expect(selectValue(kind())).toBe('bind');
+        await chooseOption(kind(), 'list');
+        expect(last()).not.toHaveProperty('source');
+        await pickList(root, 'source-list', 'folk');
+        expect(last()).toMatchObject({ source: 'lists.folk' });
     });
 
     it('stores one source as a string and several as a list; none removes it', async () => {
         const { root, last } = mountForm('choice', { type: 'choice', source: 'paths', bind: 'pick' });
         (root.querySelector('[data-action="list-add"]') as HTMLElement).click();
         await nextTick();
-        await choose(root, '[data-list="source"] li:nth-child(2) select', 'lists.folk');
+        await pickList(root, 'source-1-list', 'folk');
         expect(last()).toMatchObject({ source: ['paths', 'lists.folk'] });
         expect(root.querySelector('[data-action="list-up"], [data-action="list-down"]')).toBeNull();
         expect(root.querySelectorAll('[data-list="source"] [data-drag-handle]')).toHaveLength(2);
@@ -161,9 +202,9 @@ describe('designer block forms', () => {
         expect(last()).not.toHaveProperty('source');
     });
 
-    it('shows a reference the draft does not offer in the free-text input', () => {
+    it('shows a source list the draft does not have as missing', () => {
         const { root } = mountForm('choice', { type: 'choice', source: 'lists.gone', bind: 'pick' });
-        expect(root.querySelector<HTMLInputElement>('[data-list="source"] input')?.value).toBe('lists.gone');
+        expect(root.querySelector('[data-field="source-0-list"]')?.textContent?.trim()).toBe('gone (missing)');
     });
 
     it('picks where payloads go from the draft binds, and removes it when set back to none', async () => {
