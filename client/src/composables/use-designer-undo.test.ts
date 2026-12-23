@@ -118,4 +118,23 @@ describe('Designer undo controls', () => {
         expect(designer.canUndo).toBe(false);
         field.remove();
     });
+
+    it('keeps a selected block when Undo or Redo is pressed', async () => {
+        await mountDesigner();
+        const designer = useDesignerStore();
+        designer.selectBlock([0]);
+        designer.setSetting('name', 'A');
+        await nextTick();
+        for (const action of ['undo', 'redo']) {
+            const target = button(action) as HTMLButtonElement;
+            target.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+            target.click();
+            await nextTick();
+            expect(designer.selection).toEqual({ kind: 'block', path: [0] });
+        }
+        expect(designer.draft?.name).toBe('A');
+        // Another top bar button still lets go of the selection.
+        button('world-settings')?.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        expect(designer.selection).toBeNull();
+    });
 });
