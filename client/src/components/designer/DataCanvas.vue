@@ -1,7 +1,10 @@
 <template>
     <section class="data-canvas grow overflow-y-auto overflow-x-hidden p-6" data-data-canvas>
         <div class="data-canvas__column flex flex-col gap-6 mx-auto w-full">
-            <h2 v-if="heading" data-data-heading>{{ heading }}</h2>
+            <div v-if="heading" class="flex flex-col gap-1">
+                <h2 data-data-heading>{{ heading }}</h2>
+                <p v-if="trail" class="data-canvas__id" data-data-id>{{ trail }}</p>
+            </div>
             <PathForm v-if="selection?.kind === 'path'" :key="`path-${selection.index}`" :index="selection.index" />
             <TalentForm
                 v-else-if="selection?.kind === 'talent'"
@@ -20,6 +23,7 @@
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
 import { dataItems, isSelectedData } from '@/utils/designer-data';
+import { idTrail } from '@/utils/list-items';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ListProperties from './ListProperties.vue';
@@ -32,8 +36,12 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const selection = computed(() => designer.selection);
+const selectedItem = computed(() =>
+    designer.draft ? dataItems(designer.draft).find((it) => isSelectedData(it, selection.value)) : undefined
+);
+const trail = computed(() => (selectedItem.value?.id ? idTrail(selectedItem.value.id) : ''));
 const heading = computed(() => {
-    const item = designer.draft ? dataItems(designer.draft).find((it) => isSelectedData(it, selection.value)) : null;
+    const item = selectedItem.value;
     return item ? item.name || t(`Designer.Data.untitled.${item.kind}`) : '';
 });
 </script>
@@ -41,6 +49,11 @@ const heading = computed(() => {
 <style scoped lang="scss">
 .data-canvas {
     background-color: var(--background);
+}
+
+.data-canvas__id {
+    font-size: 1.2rem;
+    color: var(--surface-dark);
 }
 
 .data-canvas__column {

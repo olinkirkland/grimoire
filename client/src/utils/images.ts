@@ -20,28 +20,18 @@ export interface BuiltInImage {
 }
 
 /** The categories in catalog order. */
-export const IMAGE_CATEGORIES: readonly ImageCategory[] = [
-    { id: 'high-fantasy', label: 'High Fantasy' },
-    { id: 'doskvol', label: 'Doskvol' },
-    { id: 'woodland', label: 'Woodland' }
-];
+export const IMAGE_CATEGORIES: readonly ImageCategory[] = [{ id: 'high-fantasy', label: 'High Fantasy' }];
 
 /** Each category's image names (file names without `.jpg`), in catalog order. */
 const NAMES: Record<string, readonly string[]> = {
     'high-fantasy': [
         'tiefling-bard',
         'dragonborn-paladin',
-        'gnome-wizard',
-        'half-orc-barbarian',
-        'high-elf-monk',
-        'goliath-fighter',
-        'aasimar-warlock',
-        'firbolg-druid',
         'dwarf-cleric',
-        'tabaxi-ranger'
-    ],
-    doskvol: ['tycherosi-whisper', 'skovlander-cutter'],
-    woodland: ['badger-lord', 'mouse-chronicler']
+        'tabaxi-ranger',
+        'genasi-sorcerer',
+        'wood-elf-beast'
+    ]
 };
 
 /** The folder the built-in images are served from, under the app's base. */

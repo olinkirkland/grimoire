@@ -74,7 +74,7 @@
                             />
                             <i
                                 v-else
-                                :class="row.item.kind === 'path' ? 'fas fa-route' : 'fas fa-list'"
+                                :class="row.item.kind === 'path' ? 'fas fa-route' : 'fas fa-shapes'"
                                 role="img"
                                 :aria-label="t(`Designer.Data.kind.${row.item.kind}`)"
                                 v-tooltip="t(`Designer.Data.kind.${row.item.kind}`)"
