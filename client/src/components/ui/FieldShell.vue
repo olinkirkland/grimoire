@@ -12,7 +12,7 @@
         </component>
         <slot></slot>
         <p v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</p>
-        <p v-if="hint" class="field__hint flex items-start gap-2 p-2">
+        <p v-if="hint" class="field__hint flex items-start gap-2 p-3">
             <i class="field__hint-icon fas fa-info-circle" aria-hidden="true"></i>
             <span>{{ hint }}</span>
         </p>
@@ -63,14 +63,14 @@ const { t } = useI18n();
 .field__hint {
     font-size: 1.2rem;
     font-style: italic;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--ink);
     background-color: var(--overlay);
     border-radius: var(--radius);
 
     // Text and icon sit at 80%; the panel's own tint stays as is.
     > * {
-        opacity: 0.8;
+        opacity: 0.6;
     }
 }
 
