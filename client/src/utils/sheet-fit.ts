@@ -36,12 +36,26 @@ export function fits(contentHeight: number, capacity: number): boolean {
     return contentHeight <= capacity + TOLERANCE;
 }
 
-/** Merges overlapping stretches (the lines of side-by-side columns, say) into the stretches nothing may be cut through. */
-export function mergeBlocks(stretches: Slice[]): Slice[] {
+/** Lines may overlap by this fraction of the smallest line's height, since a glyph box can exceed its line height. */
+export const LINE_OVERLAP = 0.25;
+
+/**
+ * Whether an element is a drawn thing a cut must not cross (a bubble, a box, an image): one without elements or
+ * text inside. An element holding text is covered by the lines of its text, so a paragraph isn't one block.
+ */
+export function isDrawnLeaf(element: { childElementCount: number; textContent: string | null }): boolean {
+    return element.childElementCount === 0 && !element.textContent?.trim();
+}
+
+/**
+ * Merges overlapping stretches (the lines of side-by-side columns, say) into the stretches nothing may be cut through.
+ * Stretches overlapping by no more than `overlap` stay apart, so the lines of a paragraph can be cut between.
+ */
+export function mergeBlocks(stretches: Slice[], overlap = 0): Slice[] {
     const merged: Slice[] = [];
     for (const stretch of [...stretches].filter((s) => s.end > s.start).sort((a, b) => a.start - b.start)) {
         const last = merged.at(-1);
-        if (last && stretch.start < last.end - 0.01) last.end = Math.max(last.end, stretch.end);
+        if (last && stretch.start < last.end - Math.max(0.01, overlap)) last.end = Math.max(last.end, stretch.end);
         else merged.push({ ...stretch });
     }
     return merged;
@@ -49,24 +63,33 @@ export function mergeBlocks(stretches: Slice[]): Slice[] {
 
 /**
  * Cuts content `total` px tall into slices that each fit their page. `capacities[i]` is the room on page `i` (the
- * last one repeats). `blocks` are the measured line boxes and other fixed things (merged), which no cut may cross.
- * A slice ends at the latest of: an item or paragraph boundary (`breaks`), else the top of a block (a gap between
- * lines), else, only if one block is taller than the page, a whole number of lines (`lineHeight`). Slices follow each
- * other exactly, so nothing is lost or repeated, and each is at least one line, so this always ends.
+ * last one repeats). `blocks` are the measured line boxes and other drawn things, which no cut may cross (apart from
+ * `overlap`, the slight overlap of neighboring lines). A slice ends at the latest of: an item or paragraph boundary
+ * (`breaks`), else a gap between lines (the middle of it, so no descender is shaved), else, only if one block is
+ * taller than the page, a whole number of lines (`lineHeight`). Slices follow each other exactly, so nothing is lost
+ * or repeated, and each is at least one line, so this always ends.
  */
 export function splitSlices(
     total: number,
     breaks: number[],
     capacities: number[],
     lineHeight: number,
-    blocks: Slice[] = []
+    blocks: Slice[] = [],
+    overlap = 0
 ): Slice[] {
     const slices: Slice[] = [];
     const line = Math.max(1, lineHeight);
-    const merged = mergeBlocks(blocks);
-    const crosses = (y: number) => merged.some((block) => block.start + 0.01 < y && y < block.end - 0.01);
+    const merged = mergeBlocks(blocks, overlap);
+    const inset = Math.max(0.01, overlap);
+    const crosses = (y: number) => merged.some((block) => block.start + inset < y && y < block.end - inset);
     const items = [...new Set(breaks)].filter((value) => value > 0 && value < total && !crosses(value));
-    const gaps = merged.map((block) => block.start).filter((value) => value > 0 && value < total);
+    // Between one block and the next: its top, or the middle of the overlap or space between them.
+    const gaps = merged
+        .map((block, index) => {
+            const before = merged[index - 1];
+            return before ? (Math.min(before.end, block.start) + Math.max(before.end, block.start)) / 2 : block.start;
+        })
+        .filter((value) => value > 0 && value < total);
     let start = 0;
     while (total - start > TOLERANCE) {
         const room = Math.max(line, capacities[Math.min(slices.length, capacities.length - 1)] ?? line);

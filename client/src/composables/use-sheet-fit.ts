@@ -1,5 +1,14 @@
 import type { SheetBox } from '@/schema/sheet';
-import { continuationCapacity, fits, fitSizes, flows, splitSlices, type Slice } from '@/utils/sheet-fit';
+import {
+    continuationCapacity,
+    fits,
+    fitSizes,
+    flows,
+    isDrawnLeaf,
+    LINE_OVERLAP,
+    splitSlices,
+    type Slice
+} from '@/utils/sheet-fit';
 import { nextTick, onMounted, ref, watch, type Ref } from 'vue';
 
 /** How one box ended up: its text size, the stretches of content (more than one: the rest goes on extra pages). */
@@ -53,24 +62,30 @@ export function useSheetFit(options: {
         );
     }
 
-    /** Every line of text and every other drawn thing (bubbles, boxes) as a stretch that a cut must not cross. */
-    function blocks(content: HTMLElement): Slice[] {
+    /**
+     * Every line of text and every drawn thing (bubbles, boxes) as a stretch that a cut must not cross, and how much
+     * neighboring lines may overlap (a fraction of the shortest line, whatever size its text is).
+     */
+    function blocks(content: HTMLElement): { list: Slice[]; overlap: number } {
         const { toLocal } = geometry(content);
         const list: Slice[] = [];
+        let shortest = Infinity;
         const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
         const range = document.createRange();
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
             if (!node.textContent?.trim()) continue;
             range.selectNodeContents(node);
-            for (const rect of range.getClientRects())
+            for (const rect of range.getClientRects()) {
                 list.push({ start: toLocal(rect.top), end: toLocal(rect.bottom) });
+                shortest = Math.min(shortest, toLocal(rect.bottom) - toLocal(rect.top));
+            }
         }
         for (const element of content.querySelectorAll<HTMLElement>('*')) {
-            if (element.childElementCount) continue;
+            if (!isDrawnLeaf(element)) continue;
             const rect = element.getBoundingClientRect();
             if (rect.height > 0) list.push({ start: toLocal(rect.top), end: toLocal(rect.bottom) });
         }
-        return list;
+        return { list, overlap: Number.isFinite(shortest) ? shortest * LINE_OVERLAP : 0 };
     }
 
     async function measure() {
@@ -96,12 +111,14 @@ export function useSheetFit(options: {
         const smallest = fitSizes().at(-1) ?? null;
         const chrome = box.h * options.pageHeight() - room;
         const lineHeight = parseFloat(getComputedStyle(content.value).lineHeight) || (smallest ?? 8) * 1.667;
+        const drawn = blocks(content.value);
         const slices = splitSlices(
             content.value.offsetHeight,
             breaks(content.value),
             [room, continuationCapacity(options.pageHeight(), chrome)],
             lineHeight,
-            blocks(content.value)
+            drawn.list,
+            drawn.overlap
         );
         finish({ pt: smallest, slices });
     }

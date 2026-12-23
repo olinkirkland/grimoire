@@ -24,14 +24,16 @@
                 </Button>
                 <div class="ml-auto flex flex-wrap items-center gap-3">
                     <template v-if="view.world.sheet">
-                        <SelectInput
-                            name="paper"
-                            :label="t('SheetPage.paper')"
-                            hide-label
-                            :value="paper"
-                            :options="paperOptions"
-                            @update="onPaper"
-                        />
+                        <div class="sheet-page__paper">
+                            <SelectInput
+                                name="paper"
+                                :label="t('SheetPage.paper')"
+                                hide-label
+                                :value="paper"
+                                :options="paperOptions"
+                                @update="onPaper"
+                            />
+                        </div>
                         <Button primary data-action="print" @click="onPrint">
                             <i class="fas fa-print"></i>
                             <span>{{ t('SheetPage.print') }}</span>
@@ -276,6 +278,13 @@ async function onShare() {
 .sheet-page__bar,
 .sheet-page__notice {
     max-width: 11in;
+}
+
+// Wide enough for its option list; lifted as far as a button's face is, so the two line up.
+.sheet-page__paper {
+    position: relative;
+    top: var(--button-lift);
+    width: 16rem;
 }
 
 .sheet-page__back {

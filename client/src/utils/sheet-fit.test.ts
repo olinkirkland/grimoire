@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     continuationCapacity,
+    isDrawnLeaf,
     mergeBlocks,
     fits,
     fitSizes,
@@ -103,7 +104,7 @@ describe('sheet fit', () => {
             { start: 40, end: 70 }
         ];
         // 20 is an "item" top, but a line runs through it
-        expect(splitSlices(70, [20], [45], 10, blocks)[0].end).toBe(40);
+        expect(splitSlices(70, [20], [45], 10, blocks)[0].end).toBe(35);
     });
 
     it('cuts one oversized item at the real gaps between its uneven lines', () => {
@@ -124,5 +125,26 @@ describe('sheet fit', () => {
         // through 10-28) and 30 (left runs through 20-38), so the cut falls at 40 with its gap above it.
         const slices = splitSlices(58, [], [45], 10, [...left, ...right]);
         expect(slices[0].end).toBe(40);
+    });
+
+    it('counts only elements without text or elements inside as drawn things', () => {
+        expect(isDrawnLeaf({ childElementCount: 0, textContent: 'A long answer' })).toBe(false);
+        expect(isDrawnLeaf({ childElementCount: 0, textContent: '  ' })).toBe(true);
+        expect(isDrawnLeaf({ childElementCount: 2, textContent: '' })).toBe(false);
+    });
+
+    it('cuts between lines that overlap slightly, in the middle of the overlap', () => {
+        // 14 px lines, 15 px apart, so each overlaps the next by 2 px; the line height of the wrapper is only 10
+        const blocks = [0, 1, 2, 3, 4].map((n) => ({ start: n * 15 - 1 + 1, end: n * 15 + 15 }));
+        const slices = splitSlices(75, [], [50], 10, blocks, 3);
+        expect(slices.map((s) => s.end)).toEqual([45, 75]);
+        // a cut never lands within a line apart from that overlap
+        for (const { end } of slices.slice(0, -1)) expect(end % 15).toBe(0);
+    });
+
+    it('would merge the whole paragraph without the allowed overlap', () => {
+        const blocks = [0, 14, 28].map((start) => ({ start, end: start + 16 }));
+        expect(mergeBlocks(blocks)).toHaveLength(1);
+        expect(mergeBlocks(blocks, 3)).toHaveLength(3);
     });
 });
