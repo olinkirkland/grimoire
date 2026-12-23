@@ -1,8 +1,6 @@
-type Json = Record<string, unknown>;
+import { isRecord } from './record';
 
-function isRecord(value: unknown): value is Json {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
+type Json = Record<string, unknown>;
 
 function withoutPage(item: unknown): unknown {
     if (!isRecord(item) || !('page' in item)) return item;

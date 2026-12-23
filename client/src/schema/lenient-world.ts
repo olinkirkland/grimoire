@@ -2,6 +2,7 @@ import { frameConfig, MAX_FRAME_DEPTH } from '@/blocks/frame';
 import { leafBlockSchema } from '@/blocks/leaf-blocks';
 import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
+import { record } from '@/utils/record';
 import { isThemeId } from '@/utils/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
 import { withoutBrokenSources, withoutPayloadTargets, withoutSuggestions } from './lenient-trim';
@@ -15,12 +16,6 @@ import type { World } from './world';
 export interface WorldFallback {
     id: string;
     name: string;
-}
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
 }
 
 function list(value: unknown): unknown[] {

@@ -1,3 +1,5 @@
+import { firstNumbered } from './unique-name';
+
 /**
  * Ids for what the World Designer creates (steps, paths, talents, lists): a slug of the name typed at creation and
  * a short random suffix, like `fighter-x7k2`. The id is fixed once made, so renaming never changes it.
@@ -38,7 +40,8 @@ export function newId(name: string, taken: Iterable<string>, random: () => numbe
         if (!used.has(id)) return id;
     }
     // Practically unreachable: fall back to a counter so the result is still unique.
-    let n = 2;
-    while (used.has(`${base}-${n}`)) n++;
-    return `${base}-${n}`;
+    return firstNumbered(
+        (n) => `${base}-${n}`,
+        (id) => used.has(id)
+    );
 }

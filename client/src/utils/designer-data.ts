@@ -1,5 +1,6 @@
-import { hasTalentPage, rawItemId, rawItemName, rawItems, rawTalentCore } from './designer-catalog';
+import { draftTags, hasTalentPage, rawItemId, rawItemName, rawItems, rawTags, rawTalentCore } from './designer-catalog';
 import { v4 as uuid } from 'uuid';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -32,12 +33,6 @@ export type DataItem =
       }
     | { kind: 'list'; key: string; id: string; name: string };
 
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
-}
-
 /** The draft's lists as stored: whatever `lists` holds when it is an object, else none. */
 export function rawLists(document: WorldDocument): Record<string, unknown> {
     return record(document.lists) ?? {};
@@ -49,16 +44,9 @@ export function rawListName(id: string, list: unknown): string {
     return typeof label === 'string' && label.trim() ? label : id;
 }
 
-/** The strings of a stored `tags` value; anything else gives none. */
-export function rawTags(item: unknown): string[] {
-    const tags = record(item)?.tags;
-    return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string' && !!tag) : [];
-}
-
 /** Every tag used in the draft by paths and talents, each once, sorted. For suggestions only. */
 export function allTags(document: WorldDocument): string[] {
-    const stored = [...rawItems(document, 'paths'), ...rawItems(document, 'talents')];
-    return [...new Set(stored.flatMap(rawTags))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    return draftTags(document).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 }
 
 /** Every path, then every talent (core or not), then every list of the draft, each in stored order. */

@@ -44,6 +44,7 @@ import { itemRecord, rawItemName, rawItems } from '@/utils/designer-catalog';
 import { dataIdProblem } from '@/utils/data-id';
 import { countListReferences, dataIds } from '@/utils/data-refs';
 import { rawListName, rawLists, type DataKind } from '@/utils/designer-data';
+import { isRecord } from '@/utils/record';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CloseButton from './DrawerCloseButton.vue';
@@ -69,7 +70,7 @@ const raw = computed(() => {
     if (props.kind === 'list') return rawLists(designer.draft)[String(props.at)];
     return rawItems(designer.draft, props.kind === 'path' ? 'paths' : 'talents')[Number(props.at)];
 });
-const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
+const exists = computed(() => isRecord(raw.value));
 const fields = computed(() => itemRecord(raw.value));
 const name = computed(() => (props.kind === 'list' ? fields.value.label : fields.value.name));
 const id = computed(() => {

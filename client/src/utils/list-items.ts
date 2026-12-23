@@ -1,6 +1,9 @@
+import { clampIndex, moveItem, removeAt } from './array';
 import { dataIdProblem, type DataIdProblem } from './data-id';
 import { rawLists } from './designer-data';
 import { slugify } from './slug-id';
+import { nextFreeName } from './unique-name';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -22,12 +25,6 @@ export interface ListItemFields {
     description?: string;
     /** Any JSON value. */
     payload?: unknown;
-}
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
 }
 
 /** The stored items of list `id`: whatever `items` holds when it is an array, else none. */
@@ -64,50 +61,32 @@ export function setListItems(document: WorldDocument, id: string, items: unknown
     return { ...document, lists: { ...lists, [id]: { ...list, items } } };
 }
 
-/** `base`, or `base 2`, `base 3`… whichever no item of `taken` uses as its id. */
-function unusedLabel(base: string, taken: Set<string>): string {
-    if (!taken.has(base)) return base;
-    let n = 2;
-    while (taken.has(`${base} ${n}`)) n++;
-    return `${base} ${n}`;
-}
-
 /** Appends a new item (a word, `new item` or the next free `new item N`) to list `id`. */
 export function addListItem(document: WorldDocument, id: string): WorldDocument {
     const items = rawListItems(document, id);
-    const label = unusedLabel(NEW_ITEM_LABEL, new Set(items.map(rawListItemId)));
+    const label = nextFreeName(NEW_ITEM_LABEL, items.map(rawListItemId), ' ');
     return setListItems(document, id, [...items, label]);
 }
 
 /** Moves the item at `from` to `to` (both clamped to the list). */
 export function moveListItem(document: WorldDocument, id: string, from: number, to: number): WorldDocument {
-    const items = [...rawListItems(document, id)];
+    const items = rawListItems(document, id);
     if (from < 0 || from >= items.length) return document;
-    const target = Math.max(0, Math.min(items.length - 1, to));
+    const target = clampIndex(to, items.length);
     if (target === from) return document;
-    const [item] = items.splice(from, 1);
-    items.splice(target, 0, item);
-    return setListItems(document, id, items);
+    return setListItems(document, id, moveItem(items, from, target));
 }
 
 /** Removes the item at `index`. */
 export function removeListItem(document: WorldDocument, id: string, index: number): WorldDocument {
     const items = rawListItems(document, id);
     if (index < 0 || index >= items.length) return document;
-    return setListItems(
-        document,
-        id,
-        items.filter((_item, i) => i !== index)
-    );
+    return setListItems(document, id, removeAt(items, index));
 }
 
 /** An id for an item labeled `label` that turns into an object: its slug, unused by the other items. */
-function objectId(label: string, others: Set<string>): string {
-    const base = slugify(label) || 'item';
-    if (!others.has(base)) return base;
-    let n = 2;
-    while (others.has(`${base}-${n}`)) n++;
-    return `${base}-${n}`;
+function objectId(label: string, others: readonly string[]): string {
+    return nextFreeName(slugify(label) || 'item', others, '-');
 }
 
 /**
@@ -130,7 +109,7 @@ export function setListItemField(
     else if (typeof item === 'string' && value === undefined) next = item;
     else {
         const base = record(item) ?? {};
-        const others = new Set(items.filter((_other, i) => i !== index).map(rawListItemId));
+        const others = removeAt(items, index).map(rawListItemId);
         const label = typeof item === 'string' ? item : base.label;
         const object: Record<string, unknown> =
             typeof item === 'string' || typeof base.id !== 'string' || !base.id
@@ -157,9 +136,7 @@ export function listItemIdProblem(
     index: number,
     id: string
 ): ListItemIdProblem | null {
-    const others = rawListItems(document, listId)
-        .filter((_item, i) => i !== index)
-        .map(rawListItemId);
+    const others = removeAt(rawListItems(document, listId), index).map(rawListItemId);
     const problem = dataIdProblem(id, others);
     if (problem === 'characters' || problem === 'taken' || problem === 'empty') return problem;
     return id.includes('.') ? 'dot' : problem;

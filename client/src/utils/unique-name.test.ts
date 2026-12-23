@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { uniqueName } from './unique-name';
+import { firstNumbered, nextFreeName, uniqueName } from './unique-name';
 
 describe('uniqueName', () => {
     it('keeps a free name, trimmed', () => {
@@ -26,5 +26,31 @@ describe('uniqueName', () => {
 
     it('handles a name that is only a number in brackets', () => {
         expect(uniqueName('(1)', ['(1)'])).toBe('(2)');
+    });
+});
+
+describe('nextFreeName', () => {
+    it('keeps a free name, and compares names exactly', () => {
+        expect(nextFreeName('name', [], '-')).toBe('name');
+        expect(nextFreeName('name', ['Name', ' name'], '-')).toBe('name');
+    });
+
+    it('takes the first free number from 2, after the separator', () => {
+        expect(nextFreeName('name', ['name'], '-')).toBe('name-2');
+        expect(nextFreeName('new item', ['new item', 'new item 2', 'new item 4'], ' ')).toBe('new item 3');
+    });
+});
+
+describe('firstNumbered', () => {
+    it('counts up from its start until a name is free', () => {
+        const taken = new Set(['x5', 'x6']);
+        const next = (from?: number) =>
+            firstNumbered(
+                (n) => `x${n}`,
+                (name) => taken.has(name),
+                from
+            );
+        expect(next()).toBe('x2');
+        expect(next(5)).toBe('x7');
     });
 });

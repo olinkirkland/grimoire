@@ -1,5 +1,6 @@
 import { rawItemId, rawItemName, rawItems, rawTalentCore, hasTalentPage } from './designer-catalog';
 import { rawStepBlocks, rawSteps } from './designer-draft';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /** One stored talent as the Paths & Talents view lists it. */
@@ -33,7 +34,7 @@ function stringList(value: unknown): string[] {
 
 /** The talent ids a stored path names: its `coreTalent` first, then its `talents`. */
 function pathTalentIds(raw: unknown): string[] {
-    const item = typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+    const item = record(raw) ?? {};
     const core = typeof item.coreTalent === 'string' && item.coreTalent ? [item.coreTalent] : [];
     return [...core, ...stringList(item.talents)];
 }

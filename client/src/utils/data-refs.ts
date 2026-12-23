@@ -1,5 +1,6 @@
 import { LIST_PREFIX } from '@/schema/primitives';
 import type { DataKind } from './designer-data';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -15,10 +16,6 @@ import type { WorldDocument } from './world-library';
  */
 
 type Node = Record<string, unknown>;
-
-function record(value: unknown): Node | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Node) : null;
-}
 
 function records(value: unknown): Node[] {
     return Array.isArray(value)

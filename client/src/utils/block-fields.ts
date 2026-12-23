@@ -1,6 +1,7 @@
 import { unknownImages } from '@/blocks/image-picker';
 import { blockSchema, getBlockType } from '@/blocks/registry';
 import { formatJsonPath } from './json-path';
+import { record } from './record';
 
 /**
  * Pure helpers the designer block forms use to read and write a stored block, which may be unfinished or wrong:
@@ -12,7 +13,7 @@ export type BlockRecord = Record<string, unknown>;
 
 /** A stored block as an object: `{}` when it isn't one. */
 export function blockRecord(block: unknown): BlockRecord {
-    return typeof block === 'object' && block !== null && !Array.isArray(block) ? (block as BlockRecord) : {};
+    return record(block) ?? {};
 }
 
 /** Sets one field of a block and returns the new block; `undefined` removes the key. Unknown keys are kept. */

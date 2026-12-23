@@ -1,6 +1,7 @@
 import type { Block, BlockTypeName } from '@/blocks/registry';
 import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import type { DraftRefs } from './block-fields';
+import { nextFreeName } from './unique-name';
 
 /**
  * The block the palette adds for each type: valid by its own schema, with a bind no other block of the draft
@@ -10,10 +11,7 @@ import type { DraftRefs } from './block-fields';
 
 /** `base`, or `base-2`, `base-3`… whichever no bind of `taken` is. */
 export function freshBind(base: string, taken: readonly string[]): string {
-    if (!taken.includes(base)) return base;
-    let n = 2;
-    while (taken.includes(`${base}-${n}`)) n++;
-    return `${base}-${n}`;
+    return nextFreeName(base, taken, '-');
 }
 
 export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {

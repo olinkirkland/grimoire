@@ -87,6 +87,7 @@
 <script setup lang="ts">
 import { useSortableList } from '@/components/designer/use-sortable';
 import { vTooltip } from '@/directives/tooltip';
+import { removeAt } from '@/utils/array';
 import { stringsValue } from '@/utils/block-fields';
 import * as combo from '@/utils/combo-box';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
@@ -165,7 +166,7 @@ function choose(value: string | null) {
 }
 
 function remove(index: number) {
-    update(combo.removeAt(values.value, index));
+    update(removeAt(values.value, index));
     focusInput();
 }
 
@@ -192,7 +193,7 @@ function onKeydown(event: KeyboardEvent) {
         event.stopPropagation();
         open.value = false;
     } else if (event.key === 'Backspace' && !draft.value && values.value.length) {
-        update(combo.removeAt(values.value, values.value.length - 1));
+        update(removeAt(values.value, values.value.length - 1));
     }
 }
 

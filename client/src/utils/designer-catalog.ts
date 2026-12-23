@@ -1,4 +1,6 @@
 import { v4 as uuid } from 'uuid';
+import { moveItem, removeAt } from './array';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -12,12 +14,6 @@ export const NEW_PATH_DESCRIPTION = 'What following this path means.';
 export const NEW_TALENT_TEXT = 'What this talent lets the character do.';
 
 export type CatalogKey = 'paths' | 'talents';
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
-}
 
 /** The draft's paths or talents as stored: whatever the key holds when it is a list, else none. */
 export function rawItems(document: WorldDocument, key: CatalogKey): unknown[] {
@@ -60,13 +56,15 @@ export function itemIds(document: WorldDocument, key: CatalogKey): string[] {
     return [...new Set(rawItems(document, key).map(rawItemId).filter(Boolean))];
 }
 
-/** Every tag a stored path or talent gives, each once, in order. */
+/** The strings of a stored `tags` value; anything else gives none. */
+export function rawTags(item: unknown): string[] {
+    const tags = record(item)?.tags;
+    return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string' && !!tag) : [];
+}
+
+/** Every tag a stored path or talent gives, each once, in stored order (`allTags` in `designer-data` sorts them). */
 export function draftTags(document: WorldDocument): string[] {
-    const tags = [...rawItems(document, 'paths'), ...rawItems(document, 'talents')].flatMap((item) => {
-        const list = record(item)?.tags;
-        return Array.isArray(list) ? list.filter((tag): tag is string => typeof tag === 'string' && !!tag) : [];
-    });
-    return [...new Set(tags)];
+    return [...new Set([...rawItems(document, 'paths'), ...rawItems(document, 'talents')].flatMap(rawTags))];
 }
 
 /** The ids of the draft's core talents (or, with `core` false, its other talents), each once, in order. */
@@ -117,24 +115,18 @@ export function addTalent(
 }
 
 /** Moves the path or talent at `index` by `delta` places. Returns the document unchanged when it can't move. */
-export function moveItem(document: WorldDocument, key: CatalogKey, index: number, delta: number): WorldDocument {
-    const items = [...rawItems(document, key)];
+export function moveCatalogItem(document: WorldDocument, key: CatalogKey, index: number, delta: number): WorldDocument {
+    const items = rawItems(document, key);
     const target = index + delta;
     if (index < 0 || index >= items.length || target < 0 || target >= items.length) return document;
-    const [item] = items.splice(index, 1);
-    items.splice(target, 0, item);
-    return withItems(document, key, items);
+    return withItems(document, key, moveItem(items, index, target));
 }
 
 /** Removes the path or talent at `index`. A path's talents stay; paths that name a removed talent show a problem. */
-export function removeItem(document: WorldDocument, key: CatalogKey, index: number): WorldDocument {
+export function removeCatalogItem(document: WorldDocument, key: CatalogKey, index: number): WorldDocument {
     const items = rawItems(document, key);
     if (index < 0 || index >= items.length) return document;
-    return withItems(
-        document,
-        key,
-        items.filter((_item, i) => i !== index)
-    );
+    return withItems(document, key, removeAt(items, index));
 }
 
 /**

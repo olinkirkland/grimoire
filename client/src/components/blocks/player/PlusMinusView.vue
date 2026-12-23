@@ -26,6 +26,7 @@ import Card from '@/components/ui/Card.vue';
 import PlusMinusList from '@/components/ui/PlusMinusList.vue';
 import RichText from '@/components/ui/RichText.vue';
 import { sourceOptions } from '@/utils/block-options';
+import { record } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields } from './use-field';
@@ -38,9 +39,9 @@ const items = computed(() => (world.value ? sourceOptions(props.block.source, wo
 
 const value = computed(() => {
     const stored = fields.value[props.block.bind];
-    const record = typeof stored === 'object' && stored !== null && !Array.isArray(stored) ? stored : {};
+    const sides = record(stored);
     const list = (key: string) => {
-        const entry = (record as Record<string, unknown>)[key];
+        const entry = sides?.[key];
         return Array.isArray(entry) ? entry.filter((item): item is string => typeof item === 'string') : [];
     };
     return { plus: list('plus'), minus: list('minus') };

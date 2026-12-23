@@ -57,6 +57,7 @@ import { useDesignerStore } from '@/store/designer-store';
 import { catalogIssues } from '@/utils/catalog-issues';
 import { allTags } from '@/utils/designer-data';
 import { itemRecord, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
+import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
@@ -74,7 +75,7 @@ const designer = useDesignerStore();
 
 const paths = computed(() => (designer.draft ? rawItems(designer.draft, 'paths') : []));
 const raw = computed(() => paths.value[props.index]);
-const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
+const exists = computed(() => isRecord(raw.value));
 const fields = computed(() => itemRecord(raw.value));
 const tags = computed(() => (designer.draft ? allTags(designer.draft) : []));
 const issues = computed(() => (designer.draft ? (catalogIssues(designer.draft).paths.get(props.index) ?? []) : []));

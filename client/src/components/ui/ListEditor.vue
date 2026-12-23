@@ -43,6 +43,7 @@ import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import { useI18n } from 'vue-i18n';
 import { useSortableList } from '@/components/designer/use-sortable';
+import { moveItem, removeAt } from '@/utils/array';
 import { ref } from 'vue';
 import DragHandle from './DragHandle.vue';
 import FieldShell from './FieldShell.vue';
@@ -70,20 +71,14 @@ function setItem(index: number, value: unknown) {
 }
 
 function move(from: number, to: number) {
-    const items = [...props.items];
-    const [item] = items.splice(from, 1);
-    items.splice(to, 0, item);
-    emit('update', items);
+    emit('update', moveItem(props.items, from, to));
 }
 
 const rows = ref<HTMLElement | null>(null);
 useSortableList(rows, { rowAttribute: 'data-list-row', handle: '[data-drag-handle]', onReorder: move });
 
 function remove(index: number) {
-    emit(
-        'update',
-        props.items.filter((_item, i) => i !== index)
-    );
+    emit('update', removeAt(props.items, index));
 }
 </script>
 

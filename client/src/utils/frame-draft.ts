@@ -1,5 +1,7 @@
 import { MAX_FRAME_DEPTH, rawFrameHeight } from '@/blocks/frame';
+import { removeAt } from './array';
 import { withOwnerBlocks, type BlockOwner } from './designer-draft';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -15,12 +17,6 @@ export type BlockPlace = number[];
 export interface ListSpot {
     list: BlockPlace;
     index: number;
-}
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
 }
 
 /** Whether a stored block is a frame. */
@@ -94,7 +90,7 @@ export function removeBlockAt(document: WorldDocument, owner: BlockOwner, place:
     const at = place[place.length - 1];
     if (at === undefined) return document;
     return withList(document, owner, place.slice(0, -1), (list) =>
-        at < 0 || at >= list.length ? null : list.filter((_item, i) => i !== at)
+        at < 0 || at >= list.length ? null : removeAt(list, at)
     );
 }
 
@@ -160,7 +156,7 @@ export function transferBlock(
         if (!source || from.index < 0 || from.index >= source.length) return null;
         const block = source[from.index];
         if (!fitsIn(block, list)) return null;
-        const taken = changeList(blocks, from.list, (items) => items.filter((_item, i) => i !== from.index));
+        const taken = changeList(blocks, from.list, (items) => removeAt(items, from.index));
         const target = taken && listAt(taken, list);
         if (!target || to.index < 0 || to.index > target.length) return null;
         place = [...list, to.index];

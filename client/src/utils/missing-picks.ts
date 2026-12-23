@@ -1,5 +1,6 @@
 import { flatBlocks, type Block } from '@/blocks/registry';
 import type { World } from '@/schema/world';
+import { record } from './record';
 import { coreTalent, pickBudget } from './talent-picks';
 
 /** What a block still needs: picks to make or stat points to spend. */
@@ -18,15 +19,15 @@ function countPicks(value: unknown): number {
 }
 
 function plusMinus(value: unknown): { plus: number; minus: number } {
-    if (typeof value !== 'object' || value === null || Array.isArray(value)) return { plus: 0, minus: 0 };
-    const record = value as Record<string, unknown>;
-    return { plus: stringArray(record.plus).length, minus: stringArray(record.minus).length };
+    const sides = record(value);
+    return { plus: stringArray(sides?.plus).length, minus: stringArray(sides?.minus).length };
 }
 
 function spentPoints(value: unknown, base: number, statIds: string[]): number {
-    const record = typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
+    // Not `record()`: a list counts too, so a stat with the id `0` reads its first item.
+    const ratings = typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
     return statIds.reduce((sum, id) => {
-        const rating = record[id];
+        const rating = ratings[id];
         return sum + (typeof rating === 'number' ? rating - base : 0);
     }, 0);
 }
