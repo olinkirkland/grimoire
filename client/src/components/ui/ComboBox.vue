@@ -6,7 +6,7 @@
                     <li
                         v-for="(chip, index) in chips"
                         :key="chip.value"
-                        class="combo-box__chip inline-flex items-center gap-1 py-1 pl-3 pr-1.5"
+                        class="combo-box__chip secondary sortable-full inline-flex items-center gap-1 py-1 pl-3 pr-1.5"
                         data-chip-row
                         :data-chip="chip.value"
                         tabindex="0"
@@ -39,7 +39,7 @@
                     :id="inputId"
                     ref="input"
                     v-model="draft"
-                    class="combo-box__input flex-1 px-1 py-1"
+                    class="combo-box__input secondary flex-1 px-1 py-1"
                     role="combobox"
                     aria-autocomplete="list"
                     :aria-expanded="isOpen"
@@ -213,7 +213,6 @@ useSortableList(chipList, {
 }
 
 .combo-box__chip {
-    font-size: 1.4rem;
     white-space: nowrap;
     border-radius: 999px;
     background-color: var(--chip-fill);
@@ -222,11 +221,6 @@ useSortableList(chipList, {
     &:focus-visible {
         outline: 2px solid var(--primary-dark);
         outline-offset: 2px;
-    }
-
-    // While dragged, the chip itself sits at the spot it will land in, at full strength (rows are translucent).
-    &.sortable-drop {
-        opacity: 1;
     }
 }
 
@@ -244,7 +238,6 @@ button.combo-box__chip-name {
 .combo-box__remove {
     width: 1.8rem;
     height: 1.8rem;
-    font-size: 1.1rem;
     color: var(--surface-dark);
     border-radius: 999px;
     cursor: pointer;
@@ -258,8 +251,6 @@ button.combo-box__chip-name {
 
 .combo-box__input {
     min-width: 12rem;
-    font: inherit;
-    font-size: 1.4rem;
     color: inherit;
     background: none;
     border: none;

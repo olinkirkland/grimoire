@@ -4,10 +4,10 @@
         :class="{
             'btn--icon': icon,
             'btn--disabled': disabled,
+            disabled: disabled,
             'btn--primary': primary,
             'btn--danger': danger,
             'btn--square': square,
-            'btn--xl': xl,
             pressed: pressed || disabled,
             'full-width': fullWidth,
             'full-width-mobile': fullWidthMobile
@@ -23,9 +23,8 @@
 // The only 3D element: a darker slab under the face; pressing drops the face onto it. A theme can flatten and recolor
 // it with the `--button-*` tokens (variables.scss).
 // Variants (design system): default, primary (one per view: the next step), danger (delete or discard),
-// pressed, disabled (40%), icon-only, xl (the home call to action).
+// pressed, disabled (40%), icon-only.
 defineProps({
-    xl: Boolean,
     icon: Boolean,
     primary: Boolean,
     danger: Boolean,
@@ -61,6 +60,7 @@ button {
     border-radius: var(--button-radius);
     background-color: var(--button-fill);
     border: 1px solid var(--button-edge);
+    color: var(--text);
     cursor: pointer;
     transition: all 0.1s ease-in-out;
 }
@@ -82,7 +82,7 @@ button:not(:disabled):active > .btn__content {
     background-color: var(--surface-border);
 }
 
-// Hover swaps the tokens the face reads; `--text` colors whatever is on it (the universal rule in styles.scss)
+// Hover swaps the tokens the face reads; `--text` colors whatever is on it (`.btn__content`)
 .btn:not(:disabled):hover {
     --button-fill: var(--button-fill-hover);
     --button-edge: var(--button-edge-hover);
@@ -95,9 +95,6 @@ button:not(:disabled):active > .btn__content {
         background-color: var(--button-primary-fill);
         border: 1px solid var(--button-primary-edge);
         color: var(--button-primary-text);
-        :deep(*) {
-            color: inherit;
-        }
     }
     .btn__shadow {
         background-color: var(--primary-dark);
@@ -122,9 +119,6 @@ button:not(:disabled):active > .btn__content {
         background-color: var(--button-danger-fill);
         border: 1px solid var(--button-danger-edge);
         color: var(--button-danger-text);
-        :deep(*) {
-            color: inherit;
-        }
     }
     .btn__shadow {
         background-color: var(--danger-dark);
@@ -153,21 +147,8 @@ button:not(:disabled):active > .btn__content {
     }
 }
 
-// XL: the home page's call to action
-.btn.btn--xl > .btn__content {
-    height: 7.2rem;
-    padding: 0 6.4rem;
-    font-size: 3.2rem;
-
-    :deep(*) {
-        font-size: inherit;
-    }
-}
-
 // Disabled: the default cursor and no hover or press (#146). It still takes the pointer, so a tooltip can open.
 .btn--disabled {
-    opacity: 0.4;
-
     .btn__content {
         cursor: default;
     }

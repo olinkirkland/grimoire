@@ -6,7 +6,7 @@
                 :id="labelId"
                 v-tooltip="cutOff ? label : ''"
                 class="field__tag flex items-center px-3"
-                :class="{ 'field__tag--text': labelFor }"
+                :class="{ 'field__tag--text': labelFor && !dropdown }"
                 :for="labelFor"
                 @click="emit('label-click')"
                 @pointerenter="measure"
@@ -30,12 +30,12 @@
             <slot></slot>
         </template>
         <slot name="below"></slot>
-        <p v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</p>
+        <small v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</small>
         <small v-if="optional" :id="optionalId" class="field__optional muted">{{ t('Designer.Field.optional') }}</small>
-        <p v-if="hint" class="field__hint flex items-start gap-2 p-3">
-            <i class="field__hint-icon fas fa-info-circle" aria-hidden="true"></i>
-            <span>{{ hint }}</span>
-        </p>
+        <small v-if="hint" class="field__hint flex items-start gap-2 p-3">
+            <i class="field__hint-icon muted fas fa-info-circle" aria-hidden="true"></i>
+            <span class="muted">{{ hint }}</span>
+        </small>
     </div>
 </template>
 
@@ -49,7 +49,8 @@ import { vTooltip } from '@/directives/tooltip';
 // label is plain text above. Under the input: an error, a small "optional" (give it an `optionalId` and point the
 // control's `aria-describedby` at it) and a hint panel. `labelFor` ties the label to the input's id; `labelId`
 // gives the label an id, for a control named by `aria-labelledby`. `hideLabel` shows no label, only for assistive
-// tech. The `below` slot is a row under the field, before the error.
+// tech. `dropdown` marks a control that isn't typed into, so its label doesn't show the text cursor. The `below`
+// slot is a row under the field, before the error.
 const props = defineProps<{
     label: string;
     labelFor?: string;
@@ -59,6 +60,7 @@ const props = defineProps<{
     error?: string;
     hideLabel?: boolean;
     inline?: boolean;
+    dropdown?: boolean;
     optionalId?: string;
 }>();
 const emit = defineEmits<{ 'label-click': [] }>();
@@ -134,22 +136,15 @@ watch(
 }
 
 .field__error {
-    font-size: 1.2rem;
     color: var(--error);
 }
 
 .field__hint {
-    font-size: 1.2rem;
     font-style: italic;
     line-height: 1.5;
     color: var(--ink);
     background-color: var(--overlay);
     border-radius: var(--radius);
-
-    // Text and icon sit at 80%; the panel's own tint stays as is.
-    > * {
-        opacity: 0.6;
-    }
 }
 
 .field__hint-icon {

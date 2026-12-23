@@ -100,7 +100,6 @@ useSortableList(body, {
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--surface-dark);
     border-bottom: 1px solid var(--surface-border);
 }
 

@@ -15,7 +15,7 @@
         <span class="image-check-tile__image flex-none" aria-hidden="true">
             <ImageFrame :src="src" alt="" />
         </span>
-        <span class="image-check-tile__label" aria-hidden="true">{{ label }}</span>
+        <span class="image-check-tile__label secondary" aria-hidden="true">{{ label }}</span>
     </div>
 </template>
 
@@ -70,7 +70,6 @@ const emit = defineEmits<{ update: [value: boolean] }>();
 
 .image-check-tile__label {
     min-width: 0;
-    font-size: 1.3rem;
     overflow-wrap: anywhere;
 }
 </style>

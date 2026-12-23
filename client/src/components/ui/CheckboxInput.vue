@@ -10,7 +10,7 @@
             />
             <span>{{ label }}</span>
         </label>
-        <p v-if="hint" class="checkbox-input__hint">{{ hint }}</p>
+        <small v-if="hint" class="checkbox-input__hint">{{ hint }}</small>
     </div>
 </template>
 
@@ -27,12 +27,7 @@ function onChange(event: Event) {
 
 <style scoped lang="scss">
 .checkbox-input {
-    font-size: 1.4rem;
     cursor: pointer;
-
-    &:has(input:disabled) {
-        cursor: default;
-    }
 
     input {
         flex: none;
@@ -57,14 +52,14 @@ function onChange(event: Event) {
             border: solid var(--primary);
             border-width: 0 0.2rem 0.2rem 0;
             transform: translate(-50%, -50%) rotate(45deg);
-            opacity: 0;
+            display: none;
         }
 
         &:checked {
             border-color: var(--primary);
 
             &::after {
-                opacity: 1;
+                display: block;
             }
         }
 
@@ -78,7 +73,7 @@ function onChange(event: Event) {
                 height: 0;
                 border-width: 0 0 0.2rem;
                 transform: translate(-50%, -50%);
-                opacity: 1;
+                display: block;
             }
         }
 
@@ -86,16 +81,10 @@ function onChange(event: Event) {
             outline: 2px solid var(--primary-dark);
             outline-offset: 2px;
         }
-
-        &:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
     }
 }
 
 .checkbox-input__hint {
-    font-size: 1.2rem;
     font-style: italic;
     color: var(--surface-dark);
 }

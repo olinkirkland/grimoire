@@ -108,9 +108,8 @@ defineProps<{
 .sk-chip {
     height: 0.8rem;
     border-radius: 0.8rem;
-    background-color: var(--surface-dark);
-    border-color: var(--surface-dark);
-    opacity: 0.45;
+    background-color: color-mix(in srgb, var(--surface-dark) 45%, transparent);
+    border-color: color-mix(in srgb, var(--surface-dark) 45%, transparent);
 }
 
 .sk-box {

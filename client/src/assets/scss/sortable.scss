@@ -5,6 +5,11 @@
     opacity: 0.35;
 }
 
+// A row that stays at full strength while it is dragged (a combo box chip).
+.sortable-drop.sortable-full {
+    opacity: 1;
+}
+
 // The copy following the pointer.
 .sortable-fallback {
     // Size, background and border are copied from the tile picked up (`matchGhostLook`).

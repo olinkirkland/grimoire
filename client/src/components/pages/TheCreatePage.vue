@@ -193,7 +193,7 @@ function talentPathName(talentId: string): string {
 }
 
 .create__title {
-    color: var(--primary-dark);
+    color: var(--text);
 }
 
 .create__footer {

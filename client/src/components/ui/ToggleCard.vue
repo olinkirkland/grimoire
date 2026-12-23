@@ -1,5 +1,5 @@
 <template>
-    <div class="toggle-card" :class="{ selected: props.selected, dimmed: props.dimmed }">
+    <div class="toggle-card" :class="{ selected: props.selected, dimmed: props.dimmed, disabled: props.dimmed }">
         <slot></slot>
     </div>
 </template>
@@ -25,7 +25,7 @@ const props = defineProps({
     padding: 1rem 1.2rem;
     cursor: pointer;
     text-align: center;
-    transition: opacity 0.2s ease-in-out;
+    transition: opacity 0.2s ease-in-out; // the dimming fades
 
     :deep(em) {
         text-align: center;
@@ -40,17 +40,14 @@ const props = defineProps({
 
     &.selected {
         background-color: var(--primary-light);
-        color: var(--primary-dark);
 
         :deep(em) {
-            color: var(--primary-dark);
-            opacity: 0.7;
+            color: color-mix(in srgb, var(--primary-dark) 70%, transparent);
         }
     }
 
     // Can't be picked: no pointer cursor (#146)
     &.dimmed {
-        opacity: 0.45;
         cursor: default;
     }
 

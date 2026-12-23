@@ -13,10 +13,10 @@
             <span class="self-stretch min-w-0 grow pr-14 flex flex-col items-start gap-3">
                 <span class="character-card__name" data-card-name>{{ summary.name }}</span>
                 <Badge v-if="summary.path" class="character-card__path" data-card-path>{{ summary.path }}</Badge>
-                <span class="character-card__world" data-card-world>{{ summary.world }}</span>
+                <span class="character-card__world secondary" data-card-world>{{ summary.world }}</span>
                 <template v-if="edited">
                     <hr class="character-card__rule w-full mt-auto" />
-                    <span class="character-card__edited" data-card-edited>{{ edited }}</span>
+                    <small class="character-card__edited" data-card-edited>{{ edited }}</small>
                 </template>
             </span>
         </button>
@@ -98,7 +98,6 @@ const { t } = useI18n();
 }
 
 .character-card__world {
-    font-size: 1.4rem;
     color: var(--surface-dark);
 }
 
@@ -108,7 +107,6 @@ const { t } = useI18n();
 }
 
 .character-card__edited {
-    font-size: 1.3rem;
     font-style: italic;
     color: var(--surface-dark);
 }

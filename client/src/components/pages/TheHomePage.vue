@@ -183,7 +183,6 @@ async function onImportCharacter(event: Event) {
 
 .home__footer {
     font-size: 1.3rem;
-    color: var(--surface-dark);
     border-top: 1px solid var(--surface-border);
 }
 </style>

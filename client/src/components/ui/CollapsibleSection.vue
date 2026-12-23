@@ -25,7 +25,7 @@
                 @click="open = !open"
             >
                 <i class="fas" :class="open ? 'fa-chevron-down' : 'fa-chevron-right'" aria-hidden="true"></i>
-                <span class="collapsible-section__title">{{ heading }}</span>
+                <span class="collapsible-section__title secondary">{{ heading }}</span>
             </button>
             <slot name="header"></slot>
         </div>
@@ -89,7 +89,6 @@ const toggleLabel = computed(() =>
 }
 
 .collapsible-section__title {
-    font-size: 1.4rem;
     font-weight: 700;
     color: var(--ink);
 }

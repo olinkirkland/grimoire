@@ -1,6 +1,6 @@
 <template>
     <button type="button" class="text-link">
-        <slot></slot>
+        <small><slot></slot></small>
     </button>
 </template>
 
@@ -15,8 +15,6 @@
     padding: 0;
     color: var(--primary-dark);
     cursor: pointer;
-    font: inherit;
-    font-size: 1.2rem;
     text-decoration: underline;
 
     &:hover {
