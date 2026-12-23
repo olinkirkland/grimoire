@@ -112,11 +112,11 @@ describe('character store', () => {
         expect(savedList().map((entry) => entry.id)).toEqual(['a']);
     });
 
-    it('loads a character whose portrait is an old flat id without that portrait, and says nothing', () => {
+    it('loads a character whose portrait is a removed or flat portrait id without that portrait, and says nothing', () => {
         const old = sample('a', 'Ilsa');
         testStorage.setItem(
             CHARACTERS_KEY,
-            JSON.stringify([{ ...old, fields: { ...old.fields, 'identity.portrait': 'dwarf-cleric' } }])
+            JSON.stringify([{ ...old, fields: { ...old.fields, 'identity.portrait': 'woodland.badger-lord' } }])
         );
         const store = useCharacterStore();
         expect(store.characters.map((entry) => entry.id)).toEqual(['a']);
