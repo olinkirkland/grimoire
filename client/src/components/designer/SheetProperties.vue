@@ -1,20 +1,16 @@
 <template>
     <template v-if="box">
         <div class="flex items-center justify-between gap-3">
-            <h3 class="sheet-properties__title" data-sheet-box-name>{{ boxName(box, t) }}</h3>
+            <h3 class="sheet-properties__title" data-sheet-box-name>{{ boxName(box.entry, t) }}</h3>
             <CloseButton @click="designer.clearSelection()" />
         </div>
-        <dl class="sheet-properties__facts flex flex-col gap-1.5">
-            <div class="flex gap-2">
-                <dt>{{ t('Designer.Sheet.kind') }}</dt>
-                <dd data-sheet-box-kind>{{ kindName(box.kind, t) }}</dd>
-            </div>
-            <div class="flex gap-2">
-                <dt>{{ t('Designer.Sheet.on-page') }}</dt>
-                <dd>{{ t('Designer.Sheet.page', { n: designer.pageIndex + 1 }) }}</dd>
-            </div>
-        </dl>
-        <BlockProblems :issues="box.issues" />
+        <SheetBoxForm
+            :key="`${box.page}-${box.entry.index}`"
+            :box="box.entry.raw"
+            @update="designer.replaceSheetBox(box.page, box.entry.index, $event)"
+        />
+        <BlockProblems :issues="box.entry.issues" />
+        <SheetBoxActions :page="box.page" :index="box.entry.index" :count="boxCount" />
     </template>
     <template v-else-if="pageShown">
         <h3 class="sheet-properties__title" data-sheet-page-title>
@@ -52,6 +48,10 @@
             @cancel="confirming = false"
             @confirm="onRemove"
         />
+        <template v-if="designer.mode === 'edit'">
+            <hr class="sheet-properties__rule" data-drawer-rule />
+            <SheetBoxPalette />
+        </template>
     </template>
     <p v-else class="sheet-properties__note" data-sheet-no-page>{{ t('Designer.Sheet.no-page-properties') }}</p>
 </template>
@@ -61,15 +61,18 @@ import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { boxName, kindName } from '@/utils/sheet-box-name';
-import { rawOrientation, rawSheetPages, sheetBoxEntries } from '@/utils/sheet-draft';
+import { boxName } from '@/utils/sheet-box-name';
+import { rawOrientation, rawPageBoxes, rawSheetPages, sheetBoxEntries } from '@/utils/sheet-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
+import SheetBoxActions from './SheetBoxActions.vue';
+import SheetBoxForm from './SheetBoxForm.vue';
+import SheetBoxPalette from './SheetBoxPalette.vue';
 
-// The drawer of the Sheet tab: the picked box's name, kind and problems (editing a box comes later), or, with none
-// picked, the page's properties: its orientation and Remove page (which asks first).
+// The drawer of the Sheet tab: the picked box's name, form, problems and actions, or, with none picked, the page's
+// properties: its orientation, the box palette (edit mode) and Remove page (which asks first).
 const { t } = useI18n();
 const designer = useDesignerStore();
 
@@ -82,11 +85,13 @@ const pageShown = computed(
 const orientation = computed(() =>
     designer.draft ? rawOrientation(rawSheetPages(designer.draft)[designer.pageIndex]) : 'portrait'
 );
+const boxCount = computed(() => (designer.draft ? rawPageBoxes(designer.draft, designer.pageIndex).length : 0));
 const box = computed(() => {
     const selection = designer.selection;
     if (selection?.kind !== 'box' || !designer.draft || selection.page !== designer.pageIndex) return null;
     const entries = sheetBoxEntries(designer.draft, selection.page, designer.loaded?.errors ?? []);
-    return entries.find((entry) => entry.index === selection.box) ?? null;
+    const entry = entries.find((item) => item.index === selection.box);
+    return entry ? { page: selection.page, entry } : null;
 });
 
 function onRemove() {
@@ -104,12 +109,9 @@ function onRemove() {
     color: var(--surface-dark);
 }
 
-.sheet-properties__facts {
-    font-size: 1.4rem;
-
-    dt {
-        color: var(--surface-dark);
-    }
+.sheet-properties__rule {
+    border: 0;
+    border-top: 1px solid var(--surface-border);
 }
 
 .sheet-properties__note {

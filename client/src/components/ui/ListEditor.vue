@@ -20,6 +20,7 @@
                         type="button"
                         v-tooltip="t('Designer.List.remove')"
                         :aria-label="t('Designer.List.remove')"
+                        :disabled="items.length <= (min ?? 0)"
                         data-action="list-remove"
                         @click="remove(index)"
                     >
@@ -59,6 +60,8 @@ const props = defineProps<{
     addLabel?: string;
     optional?: boolean;
     hint?: string;
+    /** How many rows stay: Remove is disabled at this many. */
+    min?: number;
 }>();
 const emit = defineEmits<{ update: [items: unknown[]] }>();
 const { t } = useI18n();

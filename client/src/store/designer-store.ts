@@ -264,7 +264,16 @@ export const useDesignerStore = defineStore('designer', () => {
 
     const listItems = listItemActions({ draft, update, selection });
 
-    const sheet = sheetActions({ draft, update, mode, panel, view, pageIndex, selection });
+    const sheet = sheetActions({
+        draft,
+        update,
+        mode,
+        panel,
+        view,
+        pageIndex,
+        selection,
+        world: () => loaded.value?.world ?? null
+    });
 
     followLibrary(places);
 

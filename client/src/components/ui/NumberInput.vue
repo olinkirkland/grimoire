@@ -11,6 +11,7 @@
             :data-field="name"
             v-bind="NO_AUTOFILL"
             @input="onInput"
+            @change="onChange"
         />
     </FieldShell>
 </template>
@@ -18,12 +19,14 @@
 <script setup lang="ts">
 import { NO_AUTOFILL } from '@/utils/no-autofill';
 import { numberValue } from '@/utils/block-fields';
-import { useId } from 'vue';
+import { nextTick, useId } from 'vue';
 import FieldShell from './FieldShell.vue';
 
 // A whole-number field of a block form, with the schema's bounds. Emptied, it emits `undefined` and the key is
-// removed (a required one then shows as a problem).
-defineProps<{
+// removed (a required one then shows as a problem). With `commit`, it emits only when the entry is finished (Enter
+// or leaving the field), so the parent can hold the number to a range while it is not being typed; the field then
+// shows the stored value again, even when that is what it showed before.
+const props = defineProps<{
     label: string;
     value: unknown;
     name?: string;
@@ -31,14 +34,25 @@ defineProps<{
     max?: number;
     optional?: boolean;
     hint?: string;
+    commit?: boolean;
 }>();
 const emit = defineEmits<{ update: [value: number | undefined] }>();
 const id = useId();
 
-function onInput(event: Event) {
-    const text = (event.target as HTMLInputElement).value;
+function emitText(text: string) {
     const number = Number(text);
     emit('update', text === '' || !Number.isFinite(number) ? undefined : number);
+}
+
+function onInput(event: Event) {
+    if (!props.commit) emitText((event.target as HTMLInputElement).value);
+}
+
+function onChange(event: Event) {
+    if (!props.commit) return;
+    const input = event.target as HTMLInputElement;
+    emitText(input.value);
+    void nextTick(() => (input.value = String(numberValue(props.value) ?? '')));
 }
 </script>
 
