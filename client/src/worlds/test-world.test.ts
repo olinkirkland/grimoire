@@ -1,4 +1,7 @@
 import { parseWorld } from '@/schema/index';
+import type { SheetBox } from '@/schema/sheet';
+import { indexBinds } from '@/schema/world-index';
+import { variableTarget } from '@/utils/text-variables';
 import { describe, expect, it } from 'vitest';
 import testWorld from './test-world.json';
 
@@ -83,5 +86,51 @@ describe('test world content', () => {
             'mastered-theorem',
             'specialty-school'
         ]);
+    });
+
+    describe('Grimwild sheet', () => {
+        const boxes = () => parsed().sheet?.pages[0]?.boxes ?? [];
+        const label = (box: SheetBox) => box.title ?? `${box.content.kind} at ${box.x}, ${box.y}`;
+
+        it('is one landscape page', () => {
+            const pages = parsed().sheet?.pages ?? [];
+            expect(pages).toHaveLength(1);
+            expect(pages[0]?.orientation).toBe('landscape');
+        });
+
+        it('only uses binds the world has', () => {
+            const binds = indexBinds(parsed());
+            const used = new Set<string>();
+            for (const box of boxes()) {
+                if ('bind' in box.content && box.content.bind) used.add(box.content.bind);
+                const text = [box.title ?? '', box.content.kind === 'text' ? box.content.body : ''].join(' ');
+                for (const match of text.matchAll(/\{\{([^}]+)\}\}/g)) used.add((match[1] ?? '').trim());
+            }
+            expect(used.size).toBeGreaterThan(8);
+            for (const path of used) expect(variableTarget(binds, path) ?? binds.get(path), path).toBeTruthy();
+        });
+
+        it('keeps margins of 0.02 and overlaps only where one box is layered in another', () => {
+            const all = boxes();
+            for (const box of all) {
+                expect(box.x, label(box)).toBeGreaterThanOrEqual(0.02);
+                expect(box.y, label(box)).toBeGreaterThanOrEqual(0.02);
+                expect(box.x + box.w, label(box)).toBeLessThanOrEqual(0.98 + 1e-9);
+                expect(box.y + box.h, label(box)).toBeLessThanOrEqual(0.98 + 1e-9);
+            }
+            const overlaps: string[] = [];
+            all.forEach((a, i) =>
+                all.slice(i + 1).forEach((b) => {
+                    const across = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+                    const down = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+                    if (across > 1e-9 && down > 1e-9) overlaps.push(`${label(a)} > ${label(b)}`);
+                })
+            );
+            expect(overlaps).toEqual([
+                'Conditions > write-in at 0.315, 0.34',
+                'Spark (+1d) > marks at 0.315, 0.705',
+                'Thread > marks at 0.315, 0.92'
+            ]);
+        });
     });
 });
