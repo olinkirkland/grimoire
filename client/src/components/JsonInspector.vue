@@ -192,6 +192,10 @@ defineExpose({ open });
     border-radius: 0.4rem;
     color: var(--danger-dark);
 
+    ul {
+        color: var(--text);
+    }
+
     code {
         font-weight: bold;
     }

@@ -9,6 +9,8 @@ function mountField(props: {
     hint?: string;
     inline?: boolean;
     hideLabel?: boolean;
+    labelFor?: string;
+    dropdown?: boolean;
 }) {
     const { root, unmount } = mountComponent(() => h(FieldShell, props, () => h('input')));
     return { el: root.firstElementChild as HTMLElement, unmount };
@@ -35,6 +37,13 @@ describe('FieldShell', () => {
         expect(box?.querySelector('.field__tag')?.textContent?.trim()).toBe('Name');
         expect(box?.querySelector('input')).not.toBeNull();
         expect(el.querySelector('.field__label')).toBeNull();
+    });
+
+    it("gives only the label of a typed field the text cursor, not a dropdown's", () => {
+        const typed = mountField({ label: 'Name', inline: true, labelFor: 'a' }).el;
+        expect(typed.querySelector('.field__tag')?.classList.contains('field__tag--text')).toBe(true);
+        const dropdown = mountField({ label: 'Kind', inline: true, labelFor: 'b', dropdown: true }).el;
+        expect(dropdown.querySelector('.field__tag')?.classList.contains('field__tag--text')).toBe(false);
     });
 
     it('draws no segment when the label is hidden, but keeps it for assistive tech', () => {

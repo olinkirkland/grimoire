@@ -78,7 +78,7 @@ const emit = defineEmits<{ select: [] }>();
 
 .rail-item__select {
     text-align: left;
-    color: inherit;
+    color: var(--text);
     background: transparent;
     border-radius: var(--radius);
     overflow: hidden;

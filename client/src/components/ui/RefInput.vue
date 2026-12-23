@@ -1,5 +1,13 @@
 <template>
-    <FieldShell :label="label" :label-for="id" :optional="optional" :optional-id="optionalId" :hint="hint" inline>
+    <FieldShell
+        :label="label"
+        :label-for="id"
+        :optional="optional"
+        :optional-id="optionalId"
+        :hint="hint"
+        inline
+        dropdown
+    >
         <RefSelect
             :id="id"
             :described-by="optional ? optionalId : undefined"

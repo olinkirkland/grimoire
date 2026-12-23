@@ -40,7 +40,6 @@ const props = defineProps({
 
     &.selected {
         background-color: var(--primary-light);
-        color: var(--primary-dark);
 
         :deep(em) {
             color: var(--primary-dark);

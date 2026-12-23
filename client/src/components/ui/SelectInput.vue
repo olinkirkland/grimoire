@@ -251,6 +251,7 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
 }
 
 .select-input__value {
+    color: var(--text);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -270,7 +271,6 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
     @include designer-listbox;
     z-index: 900;
     font-family: var(--body);
-    color: var(--primary);
 }
 
 .select-input__option {

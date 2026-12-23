@@ -81,7 +81,6 @@ const emit = defineEmits<{ toggle: [] }>();
         box-shadow: none;
         background: var(--primary-light);
         border-color: var(--primary);
-        color: var(--primary-dark);
 
         .path-card__plate {
             border-color: var(--primary);

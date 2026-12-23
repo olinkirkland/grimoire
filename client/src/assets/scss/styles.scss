@@ -1,8 +1,23 @@
-* {
+// Text inherits: the page sets the face, size (body 16px; `.secondary` 14px; `<small>` 12px) and color once, here.
+// Dialogs, popovers and tooltips are teleported to <body>, so they inherit it too. A themed root (`data-theme`)
+// re-resolves `--text` for its own theme, because an inherited color is already a value, not a token.
+body {
     font-family: var(--body);
     font-synthesis: none; // a missing face must never fake bold or italic
     font-size: 1.6rem;
     color: var(--text);
+}
+
+[data-theme] {
+    color: var(--text);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
 }
 
 // Each emphasis means one thing (design/design-system/design-system.md, "What each emphasis means"):
@@ -10,15 +25,11 @@
 strong,
 b {
     font-weight: bold;
-    font-size: inherit;
-    color: inherit;
 }
 
 em,
 i:not([class*='fa']) {
     font-style: italic;
-    font-size: inherit;
-    color: inherit;
 }
 
 // The root of a world's own page (creation, sheet), which carries the world's `data-theme`: it repaints the app's
@@ -83,12 +94,6 @@ h2 {
     filter: drop-shadow(var(--shadow-title));
     width: fit-content;
     max-width: 100%;
-
-    // The universal rule above would give nested elements their own font and color
-    * {
-        font: inherit;
-        color: inherit;
-    }
 }
 
 h3 {
@@ -140,9 +145,6 @@ h5,
 
 p {
     line-height: 1.4;
-    :not(h5) {
-        font-size: inherit;
-    }
 
     span.br {
         display: block;
@@ -197,22 +199,27 @@ pre {
     opacity: var(--muted-opacity);
 }
 
+// The three text sizes: body 16px, `.secondary` 14px (descriptions, empty messages, labels), `<small>` 12px (hints, counts)
 small {
     font-size: 1.2rem;
 }
 
-// Secondary text: labels, "also known as" lines, badges
 .secondary {
     font-size: 1.4rem;
 }
 
-// Small heading: table headers
+// Section label: small uppercase bold ("Small heading": table headers, group titles)
 .small-heading {
     font-size: 1.2rem;
     font-weight: bold;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
     color: var(--surface-dark);
+}
+
+// A control or text that can't be used right now
+.disabled {
+    opacity: 0.4;
 }
 
 .full-width {
@@ -229,7 +236,7 @@ small {
 }
 
 i {
-    font-size: 1.2rem;
+    font-size: 1.2rem; // icons
 }
 
 * {
@@ -259,10 +266,6 @@ a {
     border-bottom: 0.1rem dashed currentColor;
     font-style: italic;
     width: fit-content;
-
-    * {
-        font-size: inherit;
-    }
 
     &:hover {
         color: var(--primary-dark);

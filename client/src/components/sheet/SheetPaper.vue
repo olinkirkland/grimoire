@@ -105,7 +105,7 @@ const scale = computed(() => fitScale(size.value.width, props.available ?? null)
 }
 
 .sheet-paper__page {
-    // Black ink on white paper, whatever the theme. Every element's color is `--text`, so setting it here is enough.
+    // Black ink on white paper, whatever the theme. Text inherits its color, so setting it here is enough.
     --text: #000000;
     --sheet-ink: #000000;
     --sheet-paper: #ffffff;

@@ -159,6 +159,10 @@ useSortableList(innerList, {
     i {
         color: inherit;
     }
+
+    > span {
+        color: var(--text);
+    }
 }
 
 .canvas-block__frame {

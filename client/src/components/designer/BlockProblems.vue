@@ -38,6 +38,10 @@ const { t } = useI18n();
     i {
         color: inherit;
     }
+
+    span {
+        color: var(--text);
+    }
 }
 
 .block-problems__item code {

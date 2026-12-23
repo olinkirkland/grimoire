@@ -91,7 +91,7 @@ function cycle(id: string) {
     background: none;
     border: none;
     border-radius: var(--radius);
-    color: var(--ink);
+    color: var(--text);
     cursor: pointer;
     font-style: italic;
     text-align: left;
@@ -100,7 +100,7 @@ function cycle(id: string) {
         background-color: var(--pick-fill-hover);
     }
 
-    // `--text` colors the mark and the label (the universal rule in styles.scss)
+    // `--text` colors the mark and the label (the button's own color)
     &[data-state='plus'] {
         --text: var(--pick-plus);
     }

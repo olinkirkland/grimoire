@@ -61,6 +61,7 @@ button {
     border-radius: var(--button-radius);
     background-color: var(--button-fill);
     border: 1px solid var(--button-edge);
+    color: var(--text);
     cursor: pointer;
     transition: all 0.1s ease-in-out;
 }
@@ -82,7 +83,7 @@ button:not(:disabled):active > .btn__content {
     background-color: var(--surface-border);
 }
 
-// Hover swaps the tokens the face reads; `--text` colors whatever is on it (the universal rule in styles.scss)
+// Hover swaps the tokens the face reads; `--text` colors whatever is on it (`.btn__content`)
 .btn:not(:disabled):hover {
     --button-fill: var(--button-fill-hover);
     --button-edge: var(--button-edge-hover);
@@ -95,9 +96,6 @@ button:not(:disabled):active > .btn__content {
         background-color: var(--button-primary-fill);
         border: 1px solid var(--button-primary-edge);
         color: var(--button-primary-text);
-        :deep(*) {
-            color: inherit;
-        }
     }
     .btn__shadow {
         background-color: var(--primary-dark);
@@ -122,9 +120,6 @@ button:not(:disabled):active > .btn__content {
         background-color: var(--button-danger-fill);
         border: 1px solid var(--button-danger-edge);
         color: var(--button-danger-text);
-        :deep(*) {
-            color: inherit;
-        }
     }
     .btn__shadow {
         background-color: var(--danger-dark);
