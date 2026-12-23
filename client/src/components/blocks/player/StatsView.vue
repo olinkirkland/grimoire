@@ -18,8 +18,16 @@
                             <i class="fas fa-minus"></i>
                         </Button>
                         <div class="flex flex-col items-center grow">
-                            <strong class="stats-view__value" aria-live="polite">{{ rating(stat.id) }}</strong>
+                            <strong class="stats-view__value" aria-live="polite">{{ total(stat.id) }}</strong>
                             <span class="stats-view__name">{{ stat.label }}</span>
+                            <small
+                                v-for="(bonus, index) in bonuses?.get(stat.id)"
+                                :key="index"
+                                class="muted text-center"
+                                data-stat-bonus
+                            >
+                                {{ t('Create.Stats.bonus', { amount: signed(bonus.amount), from: bonus.from }) }}
+                            </small>
                             <RichText v-if="stat.description" :text="stat.description" class="muted text-center" />
                         </div>
                         <Button
@@ -42,13 +50,16 @@ import type { StatsBlock } from '@/blocks/stats';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import RichText from '@/components/ui/RichText.vue';
+import { bonusTotal, statBonuses } from '@/utils/effects';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields } from './use-field';
 
+// Shows each stat's total: the player's own rating plus what their path and talents add, with a note for each
+// bonus. Points, limits and the saved answer use the player's own rating only.
 const props = defineProps<{ block: StatsBlock }>();
 const { t } = useI18n();
-const { fields, write } = useCharacterFields();
+const { fields, world, write } = useCharacterFields();
 
 const ratings = computed((): Record<string, number> => {
     const stored = fields.value[props.block.bind];
@@ -68,6 +79,16 @@ const left = computed(
 
 function rating(id: string): number {
     return ratings.value[id] ?? props.block.base;
+}
+
+const bonuses = computed(() => (world.value ? statBonuses(world.value, fields.value, props.block.bind) : null));
+
+function total(id: string): number {
+    return rating(id) + bonusTotal(bonuses.value?.get(id));
+}
+
+function signed(amount: number): string {
+    return amount < 0 ? `−${-amount}` : `+${amount}`;
 }
 
 function change(id: string, delta: number) {

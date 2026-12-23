@@ -5,6 +5,7 @@ import { suggestionListIssues } from '@/blocks/suggestion';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
 import { markupVariables } from '@/utils/markup';
 import { variableProblem } from '@/utils/text-variables';
+import { checkEffects } from './effect-refs';
 import { checkPayloadTargets } from './payload-refs';
 import { PATHS_SOURCE, LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
@@ -90,6 +91,7 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
     errors.push(...checkTextVariables(world));
     errors.push(...checkPathTalents(world));
     errors.push(...checkPrerequisites(world));
+    errors.push(...checkEffects(world));
     errors.push(...checkPayloadTargets(world));
     errors.push(...checkSheetRefs(world));
     return errors;

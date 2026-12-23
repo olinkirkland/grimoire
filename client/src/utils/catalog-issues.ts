@@ -1,6 +1,8 @@
+import { statsConfig, type StatsBlock } from '@/blocks/stats';
 import { crossRefIssues } from '@/schema/cross-refs';
 import { pathSchema, talentSchema, type Path, type Talent, type World } from '@/schema/world';
 import type { BlockIssue } from './block-fields';
+import { eachBlock } from './data-refs';
 import { rawItems } from './designer-catalog';
 import { formatJsonPath } from './json-path';
 import { record } from './record';
@@ -20,6 +22,16 @@ function talentShell(raw: unknown): unknown {
     return rest;
 }
 
+/** The draft's usable Stats blocks, from steps and talent pages: what effects can name. */
+function statsBlocks(document: WorldDocument): StatsBlock[] {
+    const found: StatsBlock[] = [];
+    eachBlock(document, (raw) => {
+        const result = raw.type === 'stats' ? statsConfig.safeParse(raw) : null;
+        if (result?.success) found.push(result.data);
+    });
+    return found;
+}
+
 function add(map: Map<number, BlockIssue[]>, index: number, path: readonly PropertyKey[], message: string) {
     map.set(index, [...(map.get(index) ?? []), { path: formatJsonPath(path), message }]);
 }
@@ -27,7 +39,7 @@ function add(map: Map<number, BlockIssue[]>, index: number, path: readonly Prope
 /**
  * Every problem of the draft's paths and talents: what each one's own schema finds (a talent's page blocks
  * left out), then the links the schema can't check (duplicate ids, a talent's missing path, a path's core
- * talent count, prerequisites that point at nothing), worked out among the paths and talents that pass their
+ * talent count, prerequisites and effects that point at nothing), worked out among the paths and talents that pass their
  * own check. Never throws, whatever the draft holds.
  */
 export function catalogIssues(document: WorldDocument): CatalogIssues {
@@ -51,7 +63,8 @@ export function catalogIssues(document: WorldDocument): CatalogIssues {
         id: 'draft',
         name: 'Draft',
         lists: {},
-        steps: [],
+        // Only what effects can name; a step's own problems are not listed here.
+        steps: [{ id: 'stats', label: 'Stats', blocks: statsBlocks(document) }],
         paths: paths.map((item) => item.value),
         talents: talents.map((item) => item.value)
     };

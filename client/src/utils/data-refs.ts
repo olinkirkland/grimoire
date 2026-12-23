@@ -11,7 +11,8 @@ import type { WorldDocument } from './world-library';
  * What refers to what:
  * - a path: talent prerequisites of kind `path`;
  * - a talent: paths' `coreTalent` and `talents`, prerequisites of kind `talent`, and binds keyed by it
- *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget`, `{{…}}` text variables and the sheet);
+ *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget`, stat effects, `{{…}}` text variables
+ *   and the sheet);
  * - a list: option sources (`lists.<id>`), suggestion lists and the `{<id>}` braces of their templates.
  */
 
@@ -27,7 +28,7 @@ function records(value: unknown): Node[] {
 }
 
 /** Every block of the document (step and talent pages, inside frames too) and every talent tracker. */
-function eachBlock(document: Node, visit: (block: Node) => void) {
+export function eachBlock(document: Node, visit: (block: Node) => void) {
     const walk = (blocks: unknown) => {
         for (const block of records(blocks)) {
             visit(block);
@@ -139,6 +140,9 @@ function renameTalentRefs(document: Node, from: string, to: string, talentIds: r
         else if (typeof block.source === 'string') block.source = ref(block.source);
         if (block.type === 'text' && typeof block.body === 'string') block.body = variables(block.body);
     });
+    for (const owner of [...records(document.paths), ...records(document.talents)])
+        for (const effect of records(owner.effects))
+            if (typeof effect.bind === 'string') effect.bind = bind(effect.bind);
     eachSheetBox(document, (box, content) => {
         if (typeof box.title === 'string') box.title = variables(box.title);
         if (typeof content.bind === 'string') content.bind = bind(content.bind);

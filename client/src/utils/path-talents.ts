@@ -1,4 +1,6 @@
+import { sourceList } from '@/blocks/options';
 import { flatBlocks } from '@/blocks/registry';
+import { PATHS_SOURCE } from '@/schema/primitives';
 import type { Path, Talent, World } from '@/schema/world';
 
 /**
@@ -37,14 +39,19 @@ export function talentPath(world: World, talentId: string, preferred?: string): 
     return world.paths.find((path) => pathHasTalent(path, talentId));
 }
 
-/** The path the character follows: the answer a talent picker reads its path from, when it is a string. */
+/**
+ * The path the character follows: the answer a talent picker reads its path from, when it is a string. In a world
+ * without a talent picker, the answer of the first Choice that offers the paths.
+ */
 export function characterPathId(world: World, fields: Readonly<Record<string, unknown>>): string | undefined {
-    for (const step of world.steps) {
-        for (const block of flatBlocks(step.blocks)) {
-            if (block.type !== 'talent-picker') continue;
-            const value = fields[block.pathFrom];
-            if (typeof value === 'string' && value) return value;
-        }
+    const blocks = world.steps.flatMap((step) => flatBlocks(step.blocks));
+    const pickers = blocks.flatMap((block) => (block.type === 'talent-picker' ? [block.pathFrom] : []));
+    const choices = blocks.flatMap((block) =>
+        block.type === 'choice' && sourceList(block.source).includes(PATHS_SOURCE) ? [block.bind] : []
+    );
+    for (const bind of pickers.length ? pickers : choices) {
+        const value = fields[bind];
+        if (typeof value === 'string' && value) return value;
     }
     return undefined;
 }

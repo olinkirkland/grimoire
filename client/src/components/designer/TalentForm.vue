@@ -39,6 +39,7 @@
                 @select="designer.setDataQuery($event)"
             />
             <PrerequisiteList :index="index" :value="fields.prerequisites" @update="set('prerequisites', $event)" />
+            <EffectList :value="fields.effects" @update="set('effects', $event)" />
             <TalentTrackers :value="fields.trackers" @update="set('trackers', $event)" />
             <TalentPageField :index="index" />
         </form>
@@ -55,6 +56,7 @@ import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
+import EffectList from './EffectList.vue';
 import PrerequisiteList from './PrerequisiteList.vue';
 import TalentPageField from './TalentPageField.vue';
 import TalentTrackers from './TalentTrackers.vue';
@@ -64,7 +66,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 
 // A talent's form on the Data canvas (by its place in the draft's `talents`): every field the talent schema allows but
 // its name and id (those are in the drawer, `DataProperties`; it names no path: paths name their talents), its
-// prerequisites, trackers and page, and its problems.
+// prerequisites, effects, trackers and page, and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
