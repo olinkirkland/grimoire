@@ -2,17 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { SortableEvent } from 'sortablejs';
 import { describe, expect, it, vi } from 'vitest';
 import { rowFits } from '@/utils/canvas-transfer';
-import {
-    clearDropSpot,
-    DROP_SPOT_ATTRIBUTE,
-    finishDrop,
-    markDropSpot,
-    matchGhostLook,
-    ORIGIN_CLASS,
-    originCopy,
-    followAwaySpot,
-    rowsBefore
-} from './use-sortable';
+import { finishDrop, followAway, matchGhostLook, rowsBefore, standInTile } from './use-sortable';
 
 function list(...names: string[]): HTMLElement {
     const element = document.createElement('ol');
@@ -55,13 +45,12 @@ describe('use-sortable', () => {
         expect(texts(element)).toEqual(['a', 'b']);
     });
 
-    it('leaves an inert, translucent copy that is not a row', () => {
+    it('keeps a stand-in that is inert, not a row and not translucent', () => {
         const row = list('a').children[0] as HTMLElement;
-        row.classList.add('sortable-chosen');
-        const copy = originCopy(row, 'data-row');
+        row.classList.add('sortable-chosen', 'sortable-drop');
+        const copy = standInTile(row, 'data-row');
         expect(copy.hasAttribute('data-row')).toBe(false);
-        expect(copy.classList.contains(ORIGIN_CLASS)).toBe(true);
-        expect(copy.classList.contains('sortable-chosen')).toBe(false);
+        expect(copy.className).toBe('');
         expect(copy.getAttribute('aria-hidden')).toBe('true');
         expect(copy.textContent).toBe('a');
     });
@@ -150,70 +139,65 @@ describe('palette drop', () => {
     });
 });
 
-describe('drop spot', () => {
-    it('draws the dragged row as a solid tile with no border, overriding its own outline, and gives its look back', () => {
-        const row = document.createElement('div');
-        row.innerHTML = '<span class="drag-handle"></span><div class="panel"></div>';
-        markDropSpot(row);
-        expect(row.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(true);
-        expect(row.style.getPropertyValue('height')).toBe('2rem');
-        expect(row.style.getPropertyPriority('height')).toBe('important');
-        expect(row.style.getPropertyValue('padding-top')).toBe('0px');
-        // No dashed edges, outline or picture: only the tile's color.
-        for (const side of ['top', 'right', 'bottom', 'left'])
-            expect(row.style.getPropertyValue(`border-${side}-style`), side).toBe('none');
-        expect(row.style.getPropertyValue('outline-style') || row.style.getPropertyValue('outline')).toMatch(/none/);
-        expect(row.style.getPropertyValue('background-image')).toBe('none');
-        clearDropSpot(row);
-        expect(row.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
-        expect(row.getAttribute('style') ?? '').toBe('');
-    });
-
-    it('hides everything inside the drop spot and pulses it, on every canvas list and the palette', () => {
-        const frame = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
-        expect(frame).toMatch(/> \* \{\s*display: none !important;/);
-        expect(frame).toMatch(/opacity: 0\.1;[\s\S]*opacity: 0\.25;/);
-        expect(frame).toMatch(
-            /prefers-reduced-motion: reduce\) \{\s*animation: none !important;\s*opacity: 0\.25 !important;/
-        );
-        expect(frame).not.toContain('dashed var(--primary)');
-        for (const file of ['CanvasBlockFrame.vue', 'DesignerCanvas.vue'])
-            expect(readFileSync(`src/components/designer/${file}`, 'utf8'), file).toContain('dropSpot: true');
-    });
-});
-
-describe('away drop spot (palette tiles)', () => {
+describe('drag preview', () => {
     const flush = () => new Promise((resolve) => setTimeout(resolve));
+    const scss = readFileSync('src/assets/scss/sortable.scss', 'utf8');
 
-    it('hides the tile in its own list and draws the drop spot only in another, back and forth', async () => {
+    it('shows the dragged row itself, translucent and at full size, with no line, tile, pulse or copy', () => {
+        expect(scss).toMatch(/\.sortable-drop \{\s*opacity: 0\.35;\s*\}/);
+        expect(scss).not.toMatch(/dashed|height: 0|sortable-origin/);
+        const frame = readFileSync('src/components/designer/CanvasBlockFrame.vue', 'utf8');
+        expect(frame).not.toMatch(/drop-spot|pulse/);
+        for (const file of ['CanvasBlockFrame.vue', 'DesignerCanvas.vue', 'ListItemTable.vue'])
+            expect(readFileSync(`src/components/designer/${file}`, 'utf8'), file).not.toContain('dropSpot');
+    });
+
+    it('leaves no copy in the home list of a dragged row (only palette tiles get a stand-in)', () => {
+        const source = readFileSync('src/composables/use-sortable.ts', 'utf8');
+        expect(source).toContain('if (!options.standIn) return;');
+        expect(source).not.toMatch(/markDropSpot|clearDropSpot|DROP_SPOT|originCopy|sortable-origin/);
+    });
+
+    it('keeps the chips as they were: full strength in place, and an invisible pointer copy', () => {
+        const combo = readFileSync('src/components/ui/ComboBox.vue', 'utf8');
+        expect(combo).toMatch(/&\.sortable-drop \{\s*opacity: 1;/);
+        expect(readFileSync('src/composables/use-sortable.ts', 'utf8')).toContain("setProperty('opacity', '0')");
+    });
+
+    it('keeps exactly one visible tile in the palette during and after a drag, back and forth', async () => {
         const palette = list('text', 'frame');
         const canvas = document.createElement('div');
+        const visible = () =>
+            Array.from(palette.children).filter((child) => (child as HTMLElement).style.display !== 'none');
         const tile = palette.children[0] as HTMLElement;
-        const stop = followAwaySpot(tile, palette);
-        // Still in the palette: hidden (its translucent copy stands in), no drop spot.
-        expect(tile.style.getPropertyValue('display')).toBe('none');
-        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
-        // Over the canvas: the drop spot.
+        const standIn = standInTile(tile, 'data-row');
+        tile.after(standIn);
+        const stop = followAway(tile, palette);
+        // Still in the palette: the real tile is hidden, its stand-in shows.
+        expect(visible().map((child) => child.textContent)).toEqual(['text', 'frame']);
+        expect(visible()).not.toContain(tile);
+        // Over the canvas: the tile shows there, the palette keeps its stand-in.
         canvas.appendChild(tile);
         await flush();
         expect(tile.style.getPropertyValue('display')).toBe('');
-        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(true);
-        // Back in the palette (SortableJS reverts it there without an event): hidden again.
+        expect(visible().map((child) => child.textContent)).toEqual(['text', 'frame']);
+        // Back over the palette: hidden again, still one tile.
         palette.insertBefore(tile, palette.firstChild);
         await flush();
-        expect(tile.style.getPropertyValue('display')).toBe('none');
-        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
+        expect(visible().map((child) => child.textContent)).toEqual(['text', 'frame']);
+        // The drag ends (also when canceled): no stand-in is left and the tile looks normal.
         stop();
+        standIn.remove();
         expect(tile.getAttribute('style') ?? '').toBe('');
-        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
+        expect(texts(palette)).toEqual(['text', 'frame']);
     });
 
     it('stops following once the drag ends', async () => {
         const palette = list('text');
         const tile = palette.children[0] as HTMLElement;
-        followAwaySpot(tile, palette)();
-        document.createElement('div').appendChild(tile);
+        followAway(tile, palette)();
+        palette.appendChild(document.createElement('li'));
         await flush();
-        expect(tile.hasAttribute(DROP_SPOT_ATTRIBUTE)).toBe(false);
+        expect(tile.getAttribute('style') ?? '').toBe('');
     });
 });
