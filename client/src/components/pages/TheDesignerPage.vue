@@ -101,6 +101,7 @@ import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
+import { useDesignerUndo } from '@/composables/use-designer-undo';
 import { useEventListener } from '@/composables/use-event-listener';
 import { PageName } from '@/router/page-name';
 import { useDesignerStore } from '@/store/designer-store';
@@ -260,7 +261,8 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
 // A selected block is let go by a press anywhere outside it (the canvas, the rail, the top bar) or by Escape.
 // Presses in the properties drawer (which edits it) and in dialogs keep it; while a dialog is open, Escape
 // closes the dialog instead.
-const KEEPS_SELECTION = '[data-canvas-block], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel]';
+const KEEPS_SELECTION =
+    '[data-canvas-block], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel], [data-history-controls]';
 
 function onPointerDown(event: Event) {
     if (designer.selection?.kind !== 'block') return;
@@ -275,6 +277,7 @@ function onKeydown(event: KeyboardEvent) {
     designer.clearSelection();
 }
 
+useDesignerUndo();
 useEventListener(window, 'beforeunload', onBeforeUnload);
 useEventListener(document, 'pointerdown', onPointerDown);
 useEventListener(document, 'keydown', onKeydown);

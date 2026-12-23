@@ -20,7 +20,8 @@ import { computed, ref, shallowRef } from 'vue';
 import { blockActions } from './designer-block-actions';
 import { catalogActions } from './designer-catalog-actions';
 import { listItemActions } from './designer-list-actions';
-import { followLibrary } from './designer-sync';
+import { createDesignerHistory } from './designer-history';
+import { followLibrary, repairPlace } from './designer-sync';
 import type {
     DesignerMode,
     DesignerOpenResult,
@@ -54,6 +55,7 @@ export const useDesignerStore = defineStore('designer', () => {
     /** The Data category the left panel lists. */
     const dataFilter = ref<DataKind>('path');
     const testFields = ref<Record<string, FieldValue>>({});
+    const history = createDesignerHistory(draft);
 
     const dirty = computed(() => draft.value !== null && documentText(draft.value) !== savedText.value);
     /** The draft loaded leniently, with every problem the strict check finds. */
@@ -83,6 +85,7 @@ export const useDesignerStore = defineStore('designer', () => {
     }
 
     function close() {
+        history.clear();
         worldId.value = null;
         draft.value = null;
         savedText.value = '';
@@ -169,8 +172,38 @@ export const useDesignerStore = defineStore('designer', () => {
         selection.value = null;
     }
 
+    /** The one way the draft changes: every change is recorded for undo here. */
     function update(next: WorldDocument) {
+        const previous = draft.value;
         draft.value = next;
+        if (previous) history.record(previous, next);
+    }
+
+    /** Only the draft is undone: in Test mode only answers change. */
+    const canUndo = computed(() => mode.value === 'edit' && history.undoCount.value > 0);
+    const canRedo = computed(() => mode.value === 'edit' && history.redoCount.value > 0);
+
+    const places = {
+        worldId,
+        draft,
+        savedText,
+        dirty,
+        panel,
+        view,
+        stepIndex,
+        talentIndex,
+        selection,
+        selectCatalog,
+        clearHistory: history.clear
+    };
+
+    /** Steps back one change, then shows something that still exists. */
+    function undo() {
+        if (canUndo.value && history.undo() && draft.value) repairPlace(places, draft.value, true);
+    }
+
+    function redo() {
+        if (canRedo.value && history.redo() && draft.value) repairPlace(places, draft.value, true);
     }
 
     /** Adds a step called `name` at the end and shows it. */
@@ -224,7 +257,7 @@ export const useDesignerStore = defineStore('designer', () => {
 
     const listItems = listItemActions({ draft, update, selection });
 
-    followLibrary({ worldId, draft, savedText, dirty, panel, view, stepIndex, talentIndex, selection, selectCatalog });
+    followLibrary(places);
 
     function setSetting(key: WorldSettingKey, value: string) {
         if (draft.value) update(setWorldSetting(draft.value, key, value));
@@ -258,6 +291,14 @@ export const useDesignerStore = defineStore('designer', () => {
         selection,
         dataFilter,
         testFields,
+        canUndo,
+        canRedo,
+        undo,
+        redo,
+        /** Start and end one undo step spanning several changes (typing in a field, a drag). */
+        beginGroup: history.begin,
+        endGroup: history.end,
+        group: history.group,
         open,
         close,
         save,
