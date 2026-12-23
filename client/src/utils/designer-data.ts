@@ -144,7 +144,7 @@ export function isSelectedData(
 /** The draft without list `id`. References to it stay; the Problems panel flags them. */
 export function removeList(document: WorldDocument, id: string): WorldDocument {
     const lists = rawLists(document);
-    if (!Object.hasOwn(lists, id)) return document;
+    if (!Object.prototype.hasOwnProperty.call(lists, id)) return document;
     const { [id]: _gone, ...rest } = lists;
     return { ...document, lists: rest };
 }
