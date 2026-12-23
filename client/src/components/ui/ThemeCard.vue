@@ -23,7 +23,7 @@
 <script setup lang="ts">
 // A theme as a tile: its name, then its colors as overlapping circles, on its own background. The card carries `data-theme`, so every token
 // inside it is the theme's own. The selected card has an olive ring.
-import type { ThemeId } from '@/utils/theme';
+import type { ThemeId } from '@/utils/ui/theme';
 
 defineProps<{ theme: ThemeId; name: string; selected: boolean }>();
 const emit = defineEmits<{ select: [theme: ThemeId] }>();

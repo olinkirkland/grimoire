@@ -64,8 +64,8 @@ import {
     ruleKind,
     withRuleKind,
     type RuleKind
-} from '@/utils/designer-catalog';
-import { generatedRuleMessage } from '@/utils/prerequisite-message';
+} from '@/utils/designer/designer-catalog';
+import { generatedRuleMessage } from '@/utils/character/prerequisite-message';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';

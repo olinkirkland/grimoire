@@ -57,7 +57,7 @@ import Button from '@/components/ui/Button.vue';
 import PayloadEditor from '@/components/ui/PayloadEditor.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { listItemFields, listItemIdProblem, rawListItems } from '@/utils/list-items';
+import { listItemFields, listItemIdProblem, rawListItems } from '@/utils/designer/list-items';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CloseButton from './DrawerCloseButton.vue';

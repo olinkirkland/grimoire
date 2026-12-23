@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { listItemFields, rawListItems } from '@/utils/list-items';
+import { listItemFields, rawListItems } from '@/utils/designer/list-items';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ListItemTable from './ListItemTable.vue';

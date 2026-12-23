@@ -36,7 +36,7 @@ import ChipList from '@/components/ui/ChipList.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import { removeAt } from '@/utils/array';
 import { stringsValue } from '@/utils/block-fields';
-import { moveValue } from '@/utils/combo-box';
+import { moveValue } from '@/utils/ui/combo-box';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useListNames } from './use-list-names';

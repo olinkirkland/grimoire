@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { anonymousUrl } from '@/utils/images';
+import { anonymousUrl } from '@/utils/ui/images';
 import { computed, ref, watch } from 'vue';
 
 // A 3:4 image (or the theme's `--image-*` shape) that fills its box, cropped from the top: the image at `src`, or Anonymous when there is none or it

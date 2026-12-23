@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 import type { Block } from '@/blocks/registry';
-import { missingFor } from '@/utils/missing-picks';
+import { missingFor } from '@/utils/character/missing-picks';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields } from './use-field';

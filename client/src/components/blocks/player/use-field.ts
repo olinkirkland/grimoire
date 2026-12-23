@@ -1,6 +1,6 @@
 import type { World } from '@/schema';
 import type { FieldValue } from '@/schema/character';
-import { isEmptyValue } from '@/utils/character-fields';
+import { isEmptyValue } from '@/utils/character/character-fields';
 import { useCharacterStore } from '@/store/character-store';
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue';
 

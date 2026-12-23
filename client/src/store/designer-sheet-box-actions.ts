@@ -1,9 +1,17 @@
 import type { SheetContentKind } from '@/schema/sheet';
 import type { World } from '@/schema/world';
-import { appendBox, duplicateBox, moveBox, removeBox, replaceBox, setRect, type Cells } from '@/utils/sheet-box-edit';
-import { newBox } from '@/utils/sheet-box-new';
-import { rawPageBoxes } from '@/utils/sheet-draft';
-import type { WorldDocument } from '@/utils/world-library';
+import {
+    appendBox,
+    duplicateBox,
+    moveBox,
+    removeBox,
+    replaceBox,
+    setRect,
+    type Cells
+} from '@/utils/sheet/sheet-box-edit';
+import { newBox } from '@/utils/sheet/sheet-box-new';
+import { rawPageBoxes } from '@/utils/sheet/sheet-draft';
+import type { WorldDocument } from '@/utils/world/world-library';
 import type { Ref, ShallowRef } from 'vue';
 import type { DesignerMode, DesignerSelection } from './designer-types';
 

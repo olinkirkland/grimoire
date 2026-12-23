@@ -47,7 +47,7 @@ import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
 import type { ValidationError } from '@/schema';
 import { useDesignerStore } from '@/store/designer-store';
-import { problemTarget } from '@/utils/problem-target';
+import { problemTarget } from '@/utils/designer/problem-target';
 import { useI18n } from 'vue-i18n';
 
 // The draft's problems, from the strict check: where each one is and what is wrong. A world with problems

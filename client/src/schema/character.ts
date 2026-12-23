@@ -1,5 +1,5 @@
 import { getBlockType } from '@/blocks/registry';
-import { withEffects } from '@/utils/effects';
+import { withEffects } from '@/utils/character/effects';
 import { formatJsonPath } from '@/utils/json-path';
 import { z } from 'zod';
 import { zodErrors, type ParseResult, type ValidationError } from './result';

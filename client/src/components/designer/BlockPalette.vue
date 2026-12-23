@@ -19,7 +19,7 @@ import BlockSkeleton from '@/components/ui/BlockSkeleton.vue';
 import ListButton from '@/components/ui/ListButton.vue';
 import { blockTypes } from '@/blocks/registry';
 import { useDesignerStore } from '@/store/designer-store';
-import { CANVAS_GROUP, listFrame } from '@/utils/canvas-transfer';
+import { CANVAS_GROUP, listFrame } from '@/utils/designer/canvas-transfer';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSortableList } from '@/composables/use-sortable';

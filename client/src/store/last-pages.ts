@@ -1,4 +1,4 @@
-import { deleteItem, LAST_PAGES_KEY, readItem, readItems, writeItem } from '@/utils/storage-util';
+import { deleteItem, LAST_PAGES_KEY, readItem, readItems, writeItem } from '@/utils/storage/storage-util';
 import { ref } from 'vue';
 
 /** A creation page a character was last on. `done` has no id of its own. */

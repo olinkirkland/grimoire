@@ -38,7 +38,7 @@
 // the ways to start under a "Getting Started" title.
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
-import type { CharacterSummary } from '@/utils/character-summary';
+import type { CharacterSummary } from '@/utils/character/character-summary';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 

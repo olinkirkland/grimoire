@@ -5,7 +5,7 @@ import { createI18n } from 'vue-i18n';
 import { blockTypes } from '@/blocks/registry';
 import { useDesignerStore } from '@/store/designer-store';
 import BlockPalette from './BlockPalette.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mountPalette() {
     const i18n = createI18n({

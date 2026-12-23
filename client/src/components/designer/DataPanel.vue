@@ -64,7 +64,7 @@ import {
     isSelectedData,
     sortedDataItems,
     type DataItem
-} from '@/utils/designer-data';
+} from '@/utils/designer/designer-data';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DataTree from './DataTree.vue';

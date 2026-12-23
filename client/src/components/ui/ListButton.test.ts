@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { h } from 'vue';
 import ListButton from './ListButton.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mountButton(props: Record<string, unknown> = {}) {
     const { root, unmount } = mountComponent(() => h(ListButton, props, () => 'Hello'));

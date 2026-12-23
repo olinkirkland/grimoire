@@ -10,8 +10,8 @@ import {
     setListItemField,
     setListItemId as setDraftListItemId,
     type ListItemField
-} from '@/utils/list-items';
-import type { WorldDocument } from '@/utils/world-library';
+} from '@/utils/designer/list-items';
+import type { WorldDocument } from '@/utils/world/world-library';
 import type { Ref, ShallowRef } from 'vue';
 import type { DesignerSelection } from './designer-types';
 

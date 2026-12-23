@@ -62,8 +62,8 @@
 import { useListbox } from '@/composables/use-listbox';
 import { removeAt } from '@/utils/array';
 import { stringsValue } from '@/utils/block-fields';
-import * as combo from '@/utils/combo-box';
-import { NO_AUTOFILL } from '@/utils/no-autofill';
+import * as combo from '@/utils/ui/combo-box';
+import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { computed, ref, useId } from 'vue';
 import ChipList from './ChipList.vue';
 import FieldShell from './FieldShell.vue';

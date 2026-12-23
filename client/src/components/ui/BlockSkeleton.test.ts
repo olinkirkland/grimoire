@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import { blockTypes } from '@/blocks/registry';
 import BlockSkeleton from './BlockSkeleton.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mountSkeleton(type: string) {
     const { root } = mountComponent(() => h(BlockSkeleton, { type }));

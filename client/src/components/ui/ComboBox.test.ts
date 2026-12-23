@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { h, nextTick, ref } from 'vue';
-import type { ComboOption } from '@/utils/combo-box';
+import type { ComboOption } from '@/utils/ui/combo-box';
 import ComboBox from './ComboBox.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 let unmount: () => void;

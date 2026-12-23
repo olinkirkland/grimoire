@@ -1,17 +1,17 @@
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { router } from '@/router';
 import { parseWorld, type Character } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
-import { withSnapshot } from '@/utils/character-io';
-import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage-util';
+import { withSnapshot } from '@/utils/character/character-io';
+import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 const OTHER = { ...testWorld, id: 'other-world', name: 'Other World' };
 

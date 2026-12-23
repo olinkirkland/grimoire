@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import ReferenceCard from './ReferenceCard.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 async function mount(props: Record<string, unknown>) {
     const { root } = mountComponent(() => h(ReferenceCard, props, () => h('p', 'Choose a path below.')));

@@ -1,6 +1,6 @@
-import { memoryBackend } from '@/utils/idb';
-import { flushStorage, setStorageBackend, WORLDS_KEY } from '@/utils/storage-util';
-import { testStorage } from '@/utils/test-storage';
+import { memoryBackend } from '@/utils/storage/idb';
+import { flushStorage, setStorageBackend, WORLDS_KEY } from '@/utils/storage/storage-util';
+import { testStorage } from '@/test/test-storage';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

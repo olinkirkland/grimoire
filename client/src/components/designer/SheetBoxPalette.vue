@@ -27,8 +27,8 @@ import ListButton from '@/components/ui/ListButton.vue';
 import { vTooltip } from '@/directives/tooltip';
 import type { SheetContentKind } from '@/schema/sheet';
 import { useDesignerStore } from '@/store/designer-store';
-import { SHEET_KINDS } from '@/utils/sheet-box-name';
-import { canAddKind, needsAnswer } from '@/utils/sheet-box-new';
+import { SHEET_KINDS } from '@/utils/sheet/sheet-box-name';
+import { canAddKind, needsAnswer } from '@/utils/sheet/sheet-box-new';
 import { useI18n } from 'vue-i18n';
 
 // The box palette of the Sheet tab's drawer: a tile for each kind of box. Clicking one (or Enter or Space on it) adds

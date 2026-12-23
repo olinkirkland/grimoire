@@ -22,8 +22,8 @@
 // It is teleported to the body, so it shows Grimwild Light unless the anchor's page has a theme that needs its own
 // tooltips (`tooltipTheme`). It opens below the anchor, or above when there is no room, and stays inside the viewport.
 import { ref, watch, nextTick, computed } from 'vue';
-import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/popover-placement';
-import { tooltipTheme } from '@/utils/theme';
+import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/ui/popover-placement';
+import { tooltipTheme } from '@/utils/ui/theme';
 
 const props = defineProps<{ id: string; text: string; anchor: HTMLElement | null }>();
 

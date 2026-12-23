@@ -1,8 +1,8 @@
 import Modal from '@/components/ui/Modal.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
-import { wrapIndex } from '@/utils/combo-box';
-import { mountComponent } from '@/utils/mount-component-test-helper';
-import { stepIndex } from '@/utils/select-listbox';
+import { wrapIndex } from '@/utils/ui/combo-box';
+import { mountComponent } from '@/test/mount-component-test-helper';
+import { stepIndex } from '@/utils/ui/select-listbox';
 import { describe, expect, it, vi } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import { useListbox, type ListboxOptions } from './use-listbox';

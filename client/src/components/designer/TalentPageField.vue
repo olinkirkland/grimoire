@@ -19,8 +19,8 @@
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
-import { ownerBlocks } from '@/utils/designer-draft';
+import { hasTalentPage, rawItems } from '@/utils/designer/designer-catalog';
+import { ownerBlocks } from '@/utils/designer/designer-draft';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import FieldShell from '@/components/ui/FieldShell.vue';

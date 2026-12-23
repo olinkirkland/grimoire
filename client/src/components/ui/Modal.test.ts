@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import Modal from './Modal.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 // The real <Transition>, not the test stub: the dialog must keep its keys and focus handling while it fades.
 vi.unmock('vue');

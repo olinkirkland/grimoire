@@ -1,6 +1,6 @@
 import { dataIdSchema, gameTextSchema } from '@/schema/primitives';
 import type { JsonPathSegment } from '@/utils/json-path';
-import { templateListIds } from '@/utils/suggestion';
+import { templateListIds } from '@/utils/character/suggestion';
 import { z } from 'zod';
 
 const sourceShape = {

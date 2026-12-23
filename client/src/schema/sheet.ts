@@ -1,4 +1,4 @@
-import { isHttpsUrl } from '@/utils/images';
+import { isHttpsUrl } from '@/utils/ui/images';
 import { z } from 'zod';
 import { bindPathSchema, dataIdSchema, gameTextSchema } from './primitives';
 

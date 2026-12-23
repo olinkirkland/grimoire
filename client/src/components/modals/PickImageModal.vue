@@ -38,7 +38,7 @@ import Button from '@/components/ui/Button.vue';
 import CollapsibleSection from '@/components/ui/CollapsibleSection.vue';
 import ImageTile from '@/components/ui/ImageTile.vue';
 import Modal from '@/components/ui/Modal.vue';
-import { groupImages, imageUrl } from '@/utils/images';
+import { groupImages, imageUrl } from '@/utils/ui/images';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 

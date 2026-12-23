@@ -5,7 +5,7 @@ import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import PlusMinusView from './PlusMinusView.vue';
-import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
+import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 

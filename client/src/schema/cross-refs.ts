@@ -4,7 +4,7 @@ import type { RefSite } from '@/blocks/block-type';
 import { suggestionListIssues } from '@/blocks/suggestion';
 import { formatJsonPath, type JsonPathSegment } from '@/utils/json-path';
 import { markupVariables } from '@/utils/markup';
-import { variableProblem } from '@/utils/text-variables';
+import { variableProblem } from '@/utils/character/text-variables';
 import { checkEffects } from './effect-refs';
 import { checkPayloadTargets } from './payload-refs';
 import { PATHS_SOURCE, LIST_PREFIX } from './primitives';

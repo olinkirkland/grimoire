@@ -1,5 +1,5 @@
 import { useWorldStore } from '@/store/world-store';
-import { readFileText } from '@/utils/file-util';
+import { readFileText } from '@/utils/storage/file-util';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 

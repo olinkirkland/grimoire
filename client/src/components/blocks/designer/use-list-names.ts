@@ -1,5 +1,5 @@
 import { useDesignerStore } from '@/store/designer-store';
-import { rawListName, rawLists } from '@/utils/designer-data';
+import { rawListName, rawLists } from '@/utils/designer/designer-data';
 import { useI18n } from 'vue-i18n';
 
 /** How the block forms show a list they store by id: its name, or the id marked as missing when the draft lacks it. */

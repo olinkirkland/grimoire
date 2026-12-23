@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { NO_AUTOFILL } from '@/utils/no-autofill';
+import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { textValue } from '@/utils/block-fields';
 import { useId } from 'vue';
 import FieldShell from './FieldShell.vue';

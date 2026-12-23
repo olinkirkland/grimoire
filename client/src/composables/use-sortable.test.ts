@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { SortableEvent } from 'sortablejs';
 import { describe, expect, it, vi } from 'vitest';
-import { rowFits } from '@/utils/canvas-transfer';
+import { rowFits } from '@/utils/designer/canvas-transfer';
 import { finishDrop, followAway, matchGhostLook, rowsBefore, standInTile } from './use-sortable';
 
 function list(...names: string[]): HTMLElement {

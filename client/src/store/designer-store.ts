@@ -1,6 +1,6 @@
 import type { FieldValue } from '@/schema';
-import { indexAfterReorder } from '@/utils/catalog-groups';
-import { isEmptyValue } from '@/utils/character-fields';
+import { indexAfterReorder } from '@/utils/designer/catalog-groups';
+import { isEmptyValue } from '@/utils/character/character-fields';
 import {
     addStep as addDraftStep,
     documentText,
@@ -13,11 +13,11 @@ import {
     worldSetting,
     type BlockOwner,
     type WorldSettingKey
-} from '@/utils/designer-draft';
-import type { DataKind } from '@/utils/designer-data';
-import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world-library';
+} from '@/utils/designer/designer-draft';
+import type { DataKind } from '@/utils/designer/designer-data';
+import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world/world-library';
 import { uniqueName } from '@/utils/unique-name';
-import { withDocumentTheme, type ThemeId } from '@/utils/theme';
+import { withDocumentTheme, type ThemeId } from '@/utils/ui/theme';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
 import { blockActions } from './designer-block-actions';

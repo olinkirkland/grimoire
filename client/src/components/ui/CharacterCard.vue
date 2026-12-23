@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
-import type { CharacterSummary } from '@/utils/character-summary';
+import type { CharacterSummary } from '@/utils/character/character-summary';
 import { useI18n } from 'vue-i18n';
 import Badge from './Badge.vue';
 import Button from './Button.vue';

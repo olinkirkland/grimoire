@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { NO_AUTOFILL } from '@/utils/no-autofill';
+import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { computed, ref, useAttrs, useSlots } from 'vue';
 
 defineProps<{

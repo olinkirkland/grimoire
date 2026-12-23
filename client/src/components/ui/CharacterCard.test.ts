@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
-import type { CharacterSummary } from '@/utils/character-summary';
+import type { CharacterSummary } from '@/utils/character/character-summary';
 import CharacterCard from './CharacterCard.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 const wizard: CharacterSummary = {
     id: 'c1',

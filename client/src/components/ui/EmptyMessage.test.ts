@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import EmptyMessage from './EmptyMessage.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 describe('EmptyMessage', () => {
     it('shows its text as a secondary paragraph', () => {

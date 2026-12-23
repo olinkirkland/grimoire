@@ -40,8 +40,8 @@
 <script setup lang="ts">
 import type { SheetPage } from '@/schema/sheet';
 import type { BoxFit } from '@/composables/use-sheet-fit';
-import type { Slice } from '@/utils/sheet-fit';
-import { DEFAULT_PAPER, fitScale, pageSize, PAPERS, PX_PER_INCH, type PaperId } from '@/utils/sheet-paper';
+import type { Slice } from '@/utils/sheet/sheet-fit';
+import { DEFAULT_PAPER, fitScale, pageSize, PAPERS, PX_PER_INCH, type PaperId } from '@/utils/sheet/sheet-paper';
 import { computed } from 'vue';
 import type { SheetContext } from './sheet-context';
 import SheetBox from './SheetBox.vue';

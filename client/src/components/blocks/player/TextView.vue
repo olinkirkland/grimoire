@@ -9,8 +9,8 @@ import type { TextBlock } from '@/blocks/text';
 import ReferenceCard from '@/components/ui/ReferenceCard.vue';
 import RichText from '@/components/ui/RichText.vue';
 import { indexBinds } from '@/schema/world-index';
-import { withEffects } from '@/utils/effects';
-import { variableText } from '@/utils/text-variables';
+import { withEffects } from '@/utils/character/effects';
+import { variableText } from '@/utils/character/text-variables';
 import { computed } from 'vue';
 import { useCharacterFields } from './use-field';
 

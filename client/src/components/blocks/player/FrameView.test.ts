@@ -2,7 +2,7 @@ import type { FrameBlock } from '@/blocks/frame';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import FrameView from './FrameView.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 

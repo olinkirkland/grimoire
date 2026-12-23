@@ -4,7 +4,7 @@ import { createI18n } from 'vue-i18n';
 import ListEditor from '@/components/ui/ListEditor.vue';
 import ItemActions from './ItemActions.vue';
 import StepProperties from './StepProperties.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mount(render: () => ReturnType<typeof h>) {
     const i18n = createI18n({

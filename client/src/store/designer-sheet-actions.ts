@@ -1,8 +1,14 @@
-import { indexAfterReorder } from '@/utils/catalog-groups';
-import { addSheetPage, moveSheetPage, rawSheetPages, removeSheetPage, setSheetOrientation } from '@/utils/sheet-draft';
+import { indexAfterReorder } from '@/utils/designer/catalog-groups';
+import {
+    addSheetPage,
+    moveSheetPage,
+    rawSheetPages,
+    removeSheetPage,
+    setSheetOrientation
+} from '@/utils/sheet/sheet-draft';
 import type { SheetOrientation } from '@/schema/sheet';
 import type { World } from '@/schema/world';
-import type { WorldDocument } from '@/utils/world-library';
+import type { WorldDocument } from '@/utils/world/world-library';
 import type { Ref, ShallowRef } from 'vue';
 import { sheetBoxActions } from './designer-sheet-box-actions';
 import type { DesignerMode, DesignerPanel, DesignerSelection, DesignerView } from './designer-types';

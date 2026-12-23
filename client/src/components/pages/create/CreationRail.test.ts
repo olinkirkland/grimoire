@@ -1,12 +1,12 @@
 import { router } from '@/router';
 import { parseWorld, type World } from '@/schema';
-import { creationPages } from '@/utils/creation-pages';
+import { creationPages } from '@/utils/character/creation-pages';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it, vi } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import { pickedPathName, type CreationEntry } from './creation-entries';
 import CreationRail from './CreationRail.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function loadWorld(): World {
     const result = parseWorld(testWorld);

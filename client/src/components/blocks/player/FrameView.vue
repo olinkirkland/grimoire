@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { isFrameChild, type FrameBlock } from '@/blocks/frame';
 import Card from '@/components/ui/Card.vue';
-import { childrenBare, frameLayoutClasses, framePanel } from '@/utils/frame-layout';
+import { childrenBare, frameLayoutClasses, framePanel } from '@/utils/ui/frame-layout';
 import { computed } from 'vue';
 import BlockMissing from './BlockMissing.vue';
 import { leafViews } from './leaf-views';

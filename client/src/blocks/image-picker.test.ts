@@ -1,4 +1,4 @@
-import { IMAGE_IDS } from '@/utils/images';
+import { IMAGE_IDS } from '@/utils/ui/images';
 import { describe, expect, it } from 'vitest';
 import { imagePickerConfig, imagePickerValue, offeredImages, unknownImages } from './image-picker';
 import { blockSchema } from './registry';

@@ -57,8 +57,8 @@
 <script setup lang="ts">
 import Badge from '@/components/ui/Badge.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
-import { dataTreeRows } from '@/utils/data-tree';
-import { isCoreItem, type DataItem } from '@/utils/designer-data';
+import { dataTreeRows } from '@/utils/designer/data-tree';
+import { isCoreItem, type DataItem } from '@/utils/designer/designer-data';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DataKindIcon from './DataKindIcon.vue';

@@ -1,6 +1,6 @@
 import type { ValidationError, World } from '@/schema';
-import { mergeStored } from '@/utils/merge-stored';
-import { deleteItem, onStoredChange, readItems, WORLDS_KEY, writeItem } from '@/utils/storage-util';
+import { mergeStored } from '@/utils/storage/merge-stored';
+import { deleteItem, onStoredChange, readItems, WORLDS_KEY, writeItem } from '@/utils/storage/storage-util';
 import { copyName, uniqueName } from '@/utils/unique-name';
 import {
     duplicateDocument,
@@ -13,7 +13,7 @@ import {
     type LoadedWorld,
     type WorldDocument,
     type WorldImportError
-} from '@/utils/world-library';
+} from '@/utils/world/world-library';
 import defaultWorld from '@/worlds/test-world.json';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';

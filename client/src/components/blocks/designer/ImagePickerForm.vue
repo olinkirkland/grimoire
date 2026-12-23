@@ -36,7 +36,7 @@ import FieldShell from '@/components/ui/FieldShell.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { offeredImages } from '@/blocks/image-picker';
 import { stringsValue } from '@/utils/block-fields';
-import { IMAGE_IDS } from '@/utils/images';
+import { IMAGE_IDS } from '@/utils/ui/images';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';

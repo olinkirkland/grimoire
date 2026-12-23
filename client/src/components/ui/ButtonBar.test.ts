@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import ButtonBar from './ButtonBar.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mountBar(props: { fullWidth?: boolean } = {}) {
     const { root } = mountComponent(() => h(ButtonBar, props, () => [h('button', 'A'), h('button', 'B')]));

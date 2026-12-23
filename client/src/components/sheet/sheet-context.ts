@@ -1,12 +1,12 @@
 import type { FieldValue } from '@/schema/character';
 import type { Talent, World } from '@/schema/world';
 import { indexBinds, type BlockSite } from '@/schema/world-index';
-import { sourceOptions } from '@/utils/block-options';
-import { withEffects } from '@/utils/effects';
+import { sourceOptions } from '@/utils/character/block-options';
+import { withEffects } from '@/utils/character/effects';
 import { isRecord } from '@/utils/record';
-import { heldTalentIds } from '@/utils/talent-answers';
-import { orderChosen } from '@/utils/talent-list';
-import { variableText } from '@/utils/text-variables';
+import { heldTalentIds } from '@/utils/character/talent-answers';
+import { orderChosen } from '@/utils/character/talent-list';
+import { variableText } from '@/utils/character/text-variables';
 
 /** What every view of the sheet reads: the system and one character's answers, effects applied (none when blank). */
 export interface SheetContext {

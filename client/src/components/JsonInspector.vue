@@ -76,7 +76,7 @@ import { useEventListener } from '@/composables/use-event-listener';
 import { useCharacterStore } from '@/store/character-store';
 import { useDebugStore } from '@/store/debug-store';
 import { useWorldStore } from '@/store/world-store';
-import { inspectorKeyAction } from '@/utils/inspector-keys';
+import { inspectorKeyAction } from '@/utils/ui/inspector-keys';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';

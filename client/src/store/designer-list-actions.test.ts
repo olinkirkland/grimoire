@@ -1,5 +1,5 @@
-import { WORLDS_KEY } from '@/utils/storage-util';
-import { testStorage } from '@/utils/test-storage';
+import { WORLDS_KEY } from '@/utils/storage/storage-util';
+import { testStorage } from '@/test/test-storage';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useDesignerStore } from './designer-store';

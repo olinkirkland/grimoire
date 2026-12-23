@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import FieldShell from './FieldShell.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mountField(props: {
     label: string;

@@ -38,7 +38,7 @@
 import { computed, nextTick, onMounted, ref, shallowRef, useId, watch } from 'vue';
 import { useDismiss } from '@/composables/use-dismiss';
 import { useEventListener } from '@/composables/use-event-listener';
-import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/popover-placement';
+import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/ui/popover-placement';
 import Modal from './Modal.vue';
 
 const props = defineProps<{ label: string; hover?: boolean; width?: string }>();

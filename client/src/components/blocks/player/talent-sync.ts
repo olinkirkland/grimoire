@@ -1,7 +1,7 @@
 import { flatBlocks, type Block } from '@/blocks/registry';
 import type { FieldValue } from '@/schema/character';
 import type { World } from '@/schema/world';
-import { syncTalentPicks } from '@/utils/talent-picks';
+import { syncTalentPicks } from '@/utils/character/talent-picks';
 
 type Write = (bind: string, value: FieldValue | undefined) => void;
 

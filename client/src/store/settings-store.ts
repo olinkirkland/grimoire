@@ -1,5 +1,5 @@
-import { DEFAULT_CHARACTER_SORT, isCharacterSort, type CharacterSort } from '@/utils/character-sort';
-import { CHARACTERS_KEY, readHomeSort, storedBytes, WORLDS_KEY, writeHomeSort } from '@/utils/storage-util';
+import { DEFAULT_CHARACTER_SORT, isCharacterSort, type CharacterSort } from '@/utils/character/character-sort';
+import { CHARACTERS_KEY, readHomeSort, storedBytes, WORLDS_KEY, writeHomeSort } from '@/utils/storage/storage-util';
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
@@ -11,7 +11,7 @@ export interface StorageUsage {
 
 /**
  * App preferences kept in this browser, and what app Settings shows about its saved data. The theme comes from
- * the active world (utils/theme.ts).
+ * the active world (utils/ui/theme.ts).
  */
 export const useSettingsStore = defineStore('settings', () => {
     /** What the saved characters and worlds take now. Read when asked, since storage isn't reactive. */

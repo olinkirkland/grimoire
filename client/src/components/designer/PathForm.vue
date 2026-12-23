@@ -64,9 +64,9 @@
 
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
-import { catalogIssues } from '@/utils/catalog-issues';
-import { allTags } from '@/utils/designer-data';
-import { itemRecord, rawItems, talentIdsByCore } from '@/utils/designer-catalog';
+import { catalogIssues } from '@/utils/designer/catalog-issues';
+import { allTags } from '@/utils/designer/designer-data';
+import { itemRecord, rawItems, talentIdsByCore } from '@/utils/designer/designer-catalog';
 import { isRecord } from '@/utils/record';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';

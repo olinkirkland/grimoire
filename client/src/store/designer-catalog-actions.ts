@@ -1,4 +1,4 @@
-import { indexAfterMove, indexAfterRemove } from '@/utils/catalog-groups';
+import { indexAfterMove, indexAfterRemove } from '@/utils/designer/catalog-groups';
 import {
     addPath as addDraftPath,
     addTalent as addDraftTalent,
@@ -8,7 +8,7 @@ import {
     setItemField,
     startTalentPage as startDraftTalentPage,
     type CatalogKey
-} from '@/utils/designer-catalog';
+} from '@/utils/designer/designer-catalog';
 import {
     addList as addDraftList,
     dataItems,
@@ -19,11 +19,11 @@ import {
     sortedDataItems,
     UNTITLED_DATA,
     type DataKind
-} from '@/utils/designer-data';
-import { dataIds, renameDataId as renameDraftId } from '@/utils/data-refs';
-import { dataIdProblem } from '@/utils/data-id';
+} from '@/utils/designer/designer-data';
+import { dataIds, renameDataId as renameDraftId } from '@/utils/designer/data-refs';
+import { dataIdProblem } from '@/utils/designer/data-id';
 import { uniqueName } from '@/utils/unique-name';
-import type { WorldDocument } from '@/utils/world-library';
+import type { WorldDocument } from '@/utils/world/world-library';
 import { ref, type Ref, type ShallowRef } from 'vue';
 import type { DesignerSelection, DesignerView } from './designer-types';
 

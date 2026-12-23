@@ -4,7 +4,7 @@ import type { Pinia } from 'pinia';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import JsonInspector from './JsonInspector.vue';
-import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
+import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
 
 let pinia: Pinia;
 

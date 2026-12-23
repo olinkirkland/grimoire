@@ -2,7 +2,7 @@ import { flatBlocks } from '@/blocks/registry';
 import { PageName } from '@/router/page-name';
 import { PATHS_SOURCE } from '@/schema/primitives';
 import type { World } from '@/schema/world';
-import type { CreationPage } from '@/utils/creation-pages';
+import type { CreationPage } from '@/utils/character/creation-pages';
 import type { RouteLocationRaw } from 'vue-router';
 
 /** A place in the flow: a creation page or the final Done state. */

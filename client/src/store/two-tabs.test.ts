@@ -1,7 +1,7 @@
 import type { Character } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
-import { memoryBackend, type MemoryDatabase } from '@/utils/idb';
-import type { TabChannel } from '@/utils/tab-channel';
+import { memoryBackend, type MemoryDatabase } from '@/utils/storage/idb';
+import type { TabChannel } from '@/utils/storage/tab-channel';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, type Pinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -34,7 +34,7 @@ async function settle() {
 async function openTab() {
     vi.resetModules();
     sessionStorage.clear();
-    const storage = await import('@/utils/storage-util');
+    const storage = await import('@/utils/storage/storage-util');
     const { useCharacterStore } = await import('./character-store');
     const { useWorldStore } = await import('./world-store');
     const { useDesignerStore } = await import('./designer-store');

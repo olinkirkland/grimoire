@@ -1,9 +1,9 @@
 import { characterSchema, parseCharacter, type Character, type FieldValue, type World } from '@/schema';
 import { zodErrors } from '@/schema/result';
-import { withSnapshot } from '@/utils/character-io';
-import { snapshotWorld } from '@/utils/world-snapshot';
-import { validFields } from '@/utils/character-fields';
-import { mergeStored } from '@/utils/merge-stored';
+import { withSnapshot } from '@/utils/character/character-io';
+import { snapshotWorld } from '@/utils/world/world-snapshot';
+import { validFields } from '@/utils/character/character-fields';
+import { mergeStored } from '@/utils/storage/merge-stored';
 import {
     CHARACTERS_KEY,
     deleteItem,
@@ -15,7 +15,7 @@ import {
     writeCurrentCharacterId,
     writeItem,
     type StoredItem
-} from '@/utils/storage-util';
+} from '@/utils/storage/storage-util';
 import { defineStore } from 'pinia';
 import { v4 as uuid } from 'uuid';
 import { computed, ref, watch } from 'vue';
@@ -28,7 +28,7 @@ export type { LastPage } from './last-pages';
 export type CharacterNotice = 'invalid-save' | 'save-failed' | 'deleted-elsewhere';
 
 /**
- * The saved characters, kept in IndexedDB (read at startup: utils/storage-util.ts), and the one being made or
+ * The saved characters, kept in IndexedDB (read at startup: utils/storage/storage-util.ts), and the one being made or
  * edited. A new character joins the list with its first answer, so an untouched one never leaves an empty card behind.
  * Each character names its own world; the creation flow runs the world of the character in hand.
  *

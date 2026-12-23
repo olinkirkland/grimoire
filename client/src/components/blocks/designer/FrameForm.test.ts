@@ -1,11 +1,11 @@
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
-import { chooseOption, selectValues } from '@/utils/select-input-test-helper';
-import { WORLDS_KEY } from '@/utils/storage-util';
+import { chooseOption, selectValues } from '@/test/select-input-test-helper';
+import { WORLDS_KEY } from '@/utils/storage/storage-util';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import FrameForm from './FrameForm.vue';
-import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
+import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
 
 const FRAME = {
     type: 'frame',

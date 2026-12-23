@@ -38,7 +38,7 @@ import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
-import { characterSummary } from '@/utils/character-summary';
+import { characterSummary } from '@/utils/character/character-summary';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';

@@ -1,7 +1,7 @@
 import type { BlockTypeName } from '@/blocks/registry';
 import { draftRefs } from '@/utils/block-fields';
-import { defaultBlock } from '@/utils/block-defaults';
-import type { BlockOwner } from '@/utils/designer-draft';
+import { defaultBlock } from '@/utils/designer/block-defaults';
+import type { BlockOwner } from '@/utils/designer/designer-draft';
 import {
     insertInList,
     placeAfterRemove,
@@ -11,8 +11,8 @@ import {
     transferBlock as transferDraftBlock,
     type BlockPlace,
     type ListSpot
-} from '@/utils/frame-draft';
-import type { WorldDocument } from '@/utils/world-library';
+} from '@/utils/designer/frame-draft';
+import type { WorldDocument } from '@/utils/world/world-library';
 import type { ComputedRef, Ref, ShallowRef } from 'vue';
 import type { DesignerSelection } from './designer-types';
 
