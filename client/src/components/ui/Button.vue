@@ -68,12 +68,16 @@ button {
 button.pressed > .btn__content,
 button:not(:disabled):active > .btn__content {
     transition: unset;
-    filter: brightness(0.95);
+    filter: brightness(var(--button-press-brightness));
     top: 0;
 }
 
+// Pressed look (never on a disabled button, which also carries the `pressed` class). The per-variant fill falls back
+// to whatever fill the face has now.
+button:not(:disabled).pressed > .btn__content,
 button:not(:disabled):active > .btn__content {
-    scale: var(--button-press-scale);
+    background-color: var(--button-fill-pressed, var(--button-fill));
+    box-shadow: var(--button-press-ring);
 }
 
 .btn__shadow {
@@ -103,6 +107,10 @@ button:not(:disabled):active > .btn__content {
         --button-primary-fill: var(--button-primary-fill-hover);
         --button-primary-edge: var(--button-primary-edge-hover);
     }
+    &:not(:disabled).pressed > .btn__content,
+    &:not(:disabled):active > .btn__content {
+        background-color: var(--button-primary-fill-pressed, var(--button-primary-fill));
+    }
 }
 
 .btn--square {
@@ -128,6 +136,10 @@ button:not(:disabled):active > .btn__content {
         --button-danger-edge: var(--button-danger-edge-hover);
         --button-danger-text: var(--button-danger-text-hover);
     }
+    &:not(:disabled).pressed > .btn__content,
+    &:not(:disabled):active > .btn__content {
+        background-color: var(--button-danger-fill-pressed, var(--button-danger-fill));
+    }
 }
 
 // Icon-only button
@@ -144,6 +156,13 @@ button:not(:disabled):active > .btn__content {
     }
     .btn__shadow {
         background-color: transparent;
+    }
+    &:not(:disabled):hover > .btn__content {
+        background-color: var(--button-icon-fill-hover);
+    }
+    &:not(:disabled).pressed > .btn__content,
+    &:not(:disabled):active > .btn__content {
+        background-color: var(--button-icon-fill-pressed);
     }
 }
 

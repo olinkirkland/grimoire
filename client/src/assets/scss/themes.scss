@@ -45,28 +45,36 @@
     --muted-opacity: 0.75;
     --page-glow: radial-gradient(70rem 32rem at 50% 6rem, rgba(255, 176, 102, 0.1), transparent 70%);
 
-    // Flat outlined pills; the primary one is white and lights up orange
+    // Flat solid pills: a step lighter than the panels, brighter on hover, darker with an orange ring when pressed.
+    // Contrast of text on every fill (4.5:1 needed): default #ebebeb on #424242 8.4, #525252 6.6, #323232 10.7;
+    // primary #1d1d1d on #f4f4f4 15.3, #ffffff 16.9, #cfcfcf 10.8; danger #ffffff on #b71f1f 6.5, #d63232 4.8, #8f1818 9.1
     --button-radius: 99px;
     --button-padding: 1.8rem;
     --button-lift: 0;
     --button-slab: none;
-    --button-press-scale: 0.97;
-    --button-fill: transparent;
-    --button-edge: #d8d8d8;
-    --button-fill-hover: var(--primary-light);
-    --button-edge-hover: var(--primary);
-    --button-text-hover: var(--primary-dark);
+    --button-press-brightness: 1;
+    --button-press-ring: inset 0 0 0 2px var(--primary);
+    --button-fill: #424242;
+    --button-edge: transparent;
+    --button-fill-hover: #525252;
+    --button-edge-hover: transparent;
+    --button-text-hover: var(--text);
+    --button-fill-pressed: #323232;
+    --button-icon-fill-hover: var(--button-fill-hover);
+    --button-icon-fill-pressed: var(--button-fill-pressed);
     --button-primary-fill: var(--secondary-dark);
-    --button-primary-edge: var(--secondary-dark);
+    --button-primary-edge: transparent;
     --button-primary-text: var(--on-primary);
-    --button-primary-fill-hover: var(--primary);
-    --button-primary-edge-hover: var(--primary);
-    --button-danger-fill: transparent;
-    --button-danger-edge: var(--danger);
-    --button-danger-text: var(--danger);
-    --button-danger-fill-hover: var(--danger);
-    --button-danger-edge-hover: var(--danger);
-    --button-danger-text-hover: var(--on-primary);
+    --button-primary-fill-hover: #ffffff;
+    --button-primary-edge-hover: transparent;
+    --button-primary-fill-pressed: #cfcfcf;
+    --button-danger-fill: #b71f1f; // Its own red: --danger is a pale text color
+    --button-danger-edge: transparent;
+    --button-danger-text: #ffffff;
+    --button-danger-fill-hover: #d63232;
+    --button-danger-edge-hover: transparent;
+    --button-danger-text-hover: #ffffff;
+    --button-danger-fill-pressed: #8f1818;
 
     --card-edge: transparent;
     --card-shadow: var(--shadow-sm);
