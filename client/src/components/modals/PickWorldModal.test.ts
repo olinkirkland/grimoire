@@ -1,35 +1,22 @@
 import App from '@/App.vue';
 import { testStorage } from '@/utils/test-storage';
-import i18n from '@/i18n/locale';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID } from '@/store/world-store';
 import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
-import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, nextTick } from 'vue';
+import { nextTick } from 'vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const WOODS = { ...testWorld, id: 'woods', name: 'The Woods', description: 'Deep and green.', theme: 'woodland' };
 const BROKEN = { ...testWorld, id: 'broken', name: 'Broken', steps: [{ id: 'one', label: 'One', blocks: [{}] }] };
 
 async function mountApp(path = '/') {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
-    const app = createApp(App);
-    app.use(i18n);
-    app.use(pinia);
-    app.use(router);
-    app.mount(root);
+    const { root, unmount } = mountComponent(App, { pinia: true, router });
     await router.push(path);
     await nextTick();
-    const unmount = () => {
-        app.unmount();
-        root.remove();
-    };
     return { root, unmount, characters: useCharacterStore() };
 }
 
@@ -63,7 +50,7 @@ describe('the world picker', () => {
 
     it('shows every library world as a card; one with problems is disabled with the reason', async () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WOODS, BROKEN]));
-        const { root, unmount } = await mountApp();
+        const { root } = await mountApp();
         await newCharacter(root);
         expect(find('[data-pick-world]')).not.toBeNull();
         const names = Array.from(document.body.querySelectorAll('[data-pick-name]')).map((name) => name.textContent);
@@ -81,7 +68,6 @@ describe('the world picker', () => {
         await nextTick();
         expect(find('[data-pick-world]')).not.toBeNull();
         expect(router.currentRoute.value.path).toBe('/');
-        unmount();
     });
 
     it('starts the character in the world picked', async () => {

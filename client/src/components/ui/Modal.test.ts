@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
-import i18n from '@/i18n/locale';
+import { h, nextTick, ref } from 'vue';
 import Modal from './Modal.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 // The real <Transition>, not the test stub: the dialog must keep its keys and focus handling while it fades.
 vi.unmock('vue');
@@ -16,38 +16,32 @@ async function afterLeave() {
 }
 
 async function mountModal() {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
     const open = ref(false);
     const closes = { count: 0 };
     const showFirst = ref(true);
-    const app = createApp({
-        render: () => [
-            h('button', { id: 'opener', onClick: () => (open.value = true) }, 'Open'),
-            h(
-                Modal,
-                {
-                    open: open.value,
-                    title: 'Settings',
-                    'data-modal': 'test',
-                    onClose: () => {
-                        closes.count++;
-                        open.value = false;
-                    }
-                },
-                {
-                    default: () => h('p', 'Body text'),
-                    actions: () => [
-                        ...(showFirst.value ? [h('button', { id: 'first' }, 'One')] : []),
-                        h('button', { id: 'last' }, 'Two')
-                    ]
+    const mounted = mountComponent(() => [
+        h('button', { id: 'opener', onClick: () => (open.value = true) }, 'Open'),
+        h(
+            Modal,
+            {
+                open: open.value,
+                title: 'Settings',
+                'data-modal': 'test',
+                onClose: () => {
+                    closes.count++;
+                    open.value = false;
                 }
-            )
-        ]
-    });
-    app.use(i18n);
-    app.mount(root);
-    const opener = root.querySelector<HTMLButtonElement>('#opener');
+            },
+            {
+                default: () => h('p', 'Body text'),
+                actions: () => [
+                    ...(showFirst.value ? [h('button', { id: 'first' }, 'One')] : []),
+                    h('button', { id: 'last' }, 'Two')
+                ]
+            }
+        )
+    ]);
+    const opener = mounted.root.querySelector<HTMLButtonElement>('#opener');
     if (!opener) throw new Error('no opener');
     const dialog = () => document.body.querySelector<HTMLElement>('[role="dialog"]');
     const openIt = async () => {
@@ -57,8 +51,7 @@ async function mountModal() {
         await nextTick();
     };
     const unmount = async () => {
-        app.unmount();
-        root.remove();
+        mounted.unmount();
         await afterLeave();
     };
     return { opener, open, closes, showFirst, dialog, openIt, unmount };
@@ -176,19 +169,13 @@ describe('Modal', () => {
 
 describe('Modal theme', () => {
     async function mountIn(theme: string | undefined) {
-        const root = document.createElement('div');
-        if (theme) root.dataset.theme = theme;
-        document.body.appendChild(root);
         const open = ref(false);
         const pageTheme = ref(theme);
-        const app = createApp({
-            render: () => {
-                if (pageTheme.value) root.dataset.theme = pageTheme.value;
-                return h(Modal, { open: open.value, title: 'T', onClose: () => (open.value = false) });
-            }
-        });
-        app.use(i18n);
-        app.mount(root);
+        const mounted = mountComponent(() =>
+            h('div', { 'data-theme': pageTheme.value }, [
+                h(Modal, { open: open.value, title: 'T', onClose: () => (open.value = false) })
+            ])
+        );
         const show = async () => {
             open.value = true;
             await nextTick();
@@ -201,8 +188,7 @@ describe('Modal theme', () => {
             await afterLeave();
         };
         const unmount = async () => {
-            app.unmount();
-            root.remove();
+            mounted.unmount();
             await afterLeave();
         };
         return { show, themeNow, close, unmount, pageTheme };

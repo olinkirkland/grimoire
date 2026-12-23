@@ -1,32 +1,19 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { chooseOption, selectEntries, selectValue } from '@/utils/select-input-test-helper';
 import { CHARACTERS_KEY, HOME_SORT_KEY } from '@/utils/storage-util';
-import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 async function mountHome() {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
     // Through a RouterView, so opening a character really lands on the create page and its resume.
-    const app = createApp({ render: () => h(RouterView) });
-    app.use(i18n);
-    app.use(pinia);
-    app.use(router);
-    app.mount(root);
+    const { root, unmount } = mountComponent(() => h(RouterView), { pinia: true, router });
     await router.push('/');
     await nextTick();
-    const unmount = () => {
-        app.unmount();
-        root.remove();
-    };
     return { root, unmount, store: useCharacterStore() };
 }
 
@@ -56,7 +43,7 @@ describe('TheHomePage', () => {
     });
 
     it('has the logo, tagline, Manage Systems and Settings in the header, and no world panel', async () => {
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         const header = root.querySelector('[data-home-header]');
         expect(header?.querySelector('h1')?.textContent).toBe('Grimoire');
         expect(header?.textContent).toContain('A Character Keeper for Grimwild');
@@ -70,7 +57,6 @@ describe('TheHomePage', () => {
         expect(settings?.textContent?.trim()).toBe('');
         expect(header?.querySelector('[data-action="manage-worlds"] i')).toBeNull();
         expect(root.querySelector('[data-world-panel]')).toBeNull();
-        unmount();
     });
 
     it('with no characters shows Getting Started and the three start buttons, without Continue or the grid', async () => {
@@ -103,14 +89,13 @@ describe('TheHomePage', () => {
                 character('x', 'Aldo')
             ])
         );
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         const panel = root.querySelector('[data-quick-actions]');
         expect(panel?.querySelector('h2')).toBeNull();
         expect(panel?.querySelector('[data-continue-name]')?.textContent).toBe('Corin (Wizard)');
         expect(panel?.querySelector('[data-continue-meta]')?.textContent).toBe('Grimwild · Last edited 2 days ago');
         expect(panel?.querySelector('[data-continue-row] ~ hr ~ div [data-action="new-character"]')).not.toBeNull();
         expect(panel?.querySelectorAll('[data-continue-row] button')).toHaveLength(1);
-        unmount();
     });
 
     it.each([
@@ -137,7 +122,7 @@ describe('TheHomePage', () => {
 
     it('shows each character as one card button with its world and when it was last edited', async () => {
         testStorage.setItem(CHARACTERS_KEY, JSON.stringify([character('a', 'Ilsa', ago(2)), character('b', 'Vera')]));
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         expect(root.querySelector('[data-characters-heading]')?.textContent?.trim()).toBe('Your Characters (2)');
         const cards = root.querySelectorAll<HTMLButtonElement>('button.character-card');
         expect(cards).toHaveLength(2);
@@ -147,7 +132,6 @@ describe('TheHomePage', () => {
         // No delete or edit buttons on the cards
         expect(root.querySelectorAll('.character-card button')).toHaveLength(0);
         expect(root.querySelector('.trash')).toBeNull();
-        unmount();
     });
 
     it('opens a character in the editor at the page it was last on from its card', async () => {
@@ -180,7 +164,6 @@ describe('TheHomePage', () => {
         const second = await mountHome();
         expect(selectValue(second.root.querySelector('[data-field="home-sort"]'))).toBe('name');
         expect(cardNames(second.root)).toEqual(['Aldo', 'Bram', 'Vera']);
-        second.unmount();
     });
 
     it('starts a fresh character from the New Character button', async () => {
@@ -199,14 +182,13 @@ describe('TheHomePage', () => {
 
     it('loads a character file, giving a duplicate a new id, and opens its sheet', async () => {
         testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
-        const { root, store, unmount } = await mountHome();
+        const { root, store } = await mountHome();
         await importFile(root, JSON.stringify(sampleCharacter()));
         await vi.waitFor(() => expect(store.characters).toHaveLength(2));
         const added = store.characters[1];
         expect(added?.id).not.toBe('sample-ilsa');
         expect(added?.fields['identity.name']).toBe('Ilsa');
         await vi.waitFor(() => expect(router.currentRoute.value.path).toBe(`/sheet/${added?.id}`), { timeout: 5000 });
-        unmount();
     });
 
     it.each([
@@ -218,23 +200,21 @@ describe('TheHomePage', () => {
             "doesn't match its system"
         ]
     ])('rejects an import with %s and says why', async (_, text, message) => {
-        const { root, store, unmount } = await mountHome();
+        const { root, store } = await mountHome();
         await importFile(root, text);
         await vi.waitFor(() => expect(root.querySelector('[data-import-error]')?.textContent).toContain(message));
         expect(store.characters).toHaveLength(0);
-        unmount();
     });
 
     it('opens Manage Worlds from the header', async () => {
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         root.querySelector<HTMLButtonElement>('[data-action="manage-worlds"]')?.click();
         await nextTick();
         expect(document.body.querySelector('[data-manage-worlds]')).not.toBeNull();
-        unmount();
     });
 
     it('opens the app Settings modal from its button', async () => {
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         expect(document.body.querySelector('[data-app-settings]')).toBeNull();
         root.querySelector<HTMLButtonElement>('[data-action="open-settings"]')?.click();
         await nextTick();
@@ -242,7 +222,6 @@ describe('TheHomePage', () => {
         document.body.querySelector<HTMLButtonElement>('[data-action="close-settings"]')?.click();
         await nextTick();
         await vi.waitFor(() => expect(document.body.querySelector('[data-app-settings]')).toBeNull());
-        unmount();
     });
 
     describe('deleting a character', () => {
@@ -264,7 +243,7 @@ describe('TheHomePage', () => {
 
         it('asks first, then removes the character on confirm; Continue moves to the next most recent', async () => {
             seed();
-            const { root, store, unmount } = await mountHome();
+            const { root, store } = await mountHome();
             expect(root.querySelector('[data-continue-name]')?.textContent).toContain('Newest');
             await askDelete(root, 'Newest');
             expect(router.currentRoute.value.path).toBe('/');
@@ -278,18 +257,16 @@ describe('TheHomePage', () => {
             await press('[data-modal="delete-character"] [data-action="confirm-delete"]');
             expect(store.characters).toHaveLength(0);
             expect(root.querySelector('[data-continue-row]')).toBeNull();
-            unmount();
         });
 
         it('keeps the character on cancel', async () => {
             seed();
-            const { root, store, unmount } = await mountHome();
+            const { root, store } = await mountHome();
             await askDelete(root, 'Older');
             expect(modal()).not.toBeNull();
             await press('[data-modal="delete-character"] [data-action="cancel-delete"]');
             expect(store.characters).toHaveLength(2);
             expect(cardNames(root)).toHaveLength(2);
-            unmount();
         });
     });
 });

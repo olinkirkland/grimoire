@@ -1,12 +1,11 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
 import { chooseOption, selectValues } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import FrameForm from './FrameForm.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
 const FRAME = {
     type: 'frame',
@@ -25,34 +24,23 @@ const WORLD = {
     steps: [{ id: 'one', label: 'One', blocks: [FRAME] }]
 };
 
-let unmount: () => void = () => {};
-
 function mountForm(block: unknown) {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     const designer = useDesignerStore();
     designer.open('mine');
     const current = ref(block);
     const emitted: unknown[] = [];
-    const app = createApp({
-        render: () =>
+    const { root } = mountComponent(
+        () =>
             h(FrameForm, {
                 block: current.value,
                 onUpdate: (next: unknown) => {
                     emitted.push(next);
                     current.value = next;
                 }
-            })
-    });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
-    unmount = () => {
-        app.unmount();
-        root.remove();
-    };
+            }),
+        { pinia }
+    );
     return { root, designer, last: () => emitted[emitted.length - 1] };
 }
 
@@ -61,7 +49,6 @@ describe('FrameForm', () => {
         localStorage.clear();
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
-    afterEach(() => unmount());
 
     it('offers none, plain and glass and writes the chosen style', async () => {
         const { root, last } = mountForm(FRAME);

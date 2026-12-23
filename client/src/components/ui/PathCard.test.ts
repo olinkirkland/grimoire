@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import PathCard from './PathCard.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 let toggles = 0;
 
@@ -14,10 +14,7 @@ function mount(props: {
     selected?: boolean;
 }) {
     toggles = 0;
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    app = createApp({ render: () => h(PathCard, { ...props, onToggle: () => toggles++ }) });
-    app.mount(root);
+    ({ root } = mountComponent(() => h(PathCard, { ...props, onToggle: () => toggles++ })));
     return root.querySelector<HTMLElement>('.path-card') as HTMLElement;
 }
 
@@ -29,11 +26,6 @@ const fighter = {
 };
 
 describe('PathCard', () => {
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
-
     it('renders the name, other names, description and core talent', () => {
         const card = mount(fighter);
         expect(card.querySelector('h1')?.textContent).toBe('Fighter');

@@ -1,15 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createApp, h } from 'vue';
-import i18n from '@/i18n/locale';
+import { h } from 'vue';
 import DragHandle from './DragHandle.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 describe('DragHandle', () => {
     it('renders a focusable grip with the drag attribute and an accessible label', () => {
-        const root = document.createElement('div');
-        const app = createApp({ render: () => h(DragHandle, { item: 'Identity' }) });
-        app.use(i18n);
-        app.mount(root);
+        const { root } = mountComponent(() => h(DragHandle, { item: 'Identity' }));
         const handle = root.firstElementChild as HTMLElement;
         expect(handle.hasAttribute('data-drag-handle')).toBe(true);
         expect(handle.classList.contains('drag-handle')).toBe(true);
@@ -17,7 +14,6 @@ describe('DragHandle', () => {
         expect(handle.getAttribute('tabindex')).toBe('0');
         expect(handle.getAttribute('role')).toBe('button');
         expect(handle.querySelector('i.fa-grip-vertical')).not.toBeNull();
-        app.unmount();
     });
 
     it('is hidden until its row is hovered or focused, and shown during a drag', () => {

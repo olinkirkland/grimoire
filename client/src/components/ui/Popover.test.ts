@@ -1,11 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createApp, nextTick } from 'vue';
-import i18n from '@/i18n/locale';
+import { nextTick } from 'vue';
 import Popover from './Popover.vue';
 import { choosePlacement, horizontalOffsets } from '@/utils/popover-placement';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 let root: HTMLElement;
-let app: ReturnType<typeof createApp> | undefined;
 
 function mockMedia(narrow: boolean) {
     vi.stubGlobal('matchMedia', () => ({
@@ -16,18 +15,14 @@ function mockMedia(narrow: boolean) {
 }
 
 async function mount(props: Record<string, unknown> = {}) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    app = createApp({
+    ({ root } = mountComponent({
         components: { Popover },
         setup: () => ({ props }),
         template: `<Popover label="Why" v-bind="props">
             <template #anchor="{ attrs }"><button class="anchor" v-bind="attrs">?</button></template>
             <section><p>Reason</p></section>
         </Popover><button class="outside">out</button>`
-    });
-    app.use(i18n);
-    app.mount(root);
+    }));
     await nextTick();
 }
 
@@ -35,8 +30,6 @@ const anchor = () => root.querySelector<HTMLButtonElement>('.anchor');
 const panel = () => document.querySelector('.popover__panel');
 
 afterEach(() => {
-    app?.unmount();
-    root.remove();
     vi.unstubAllGlobals();
 });
 

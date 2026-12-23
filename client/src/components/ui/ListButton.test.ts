@@ -1,29 +1,26 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createApp, h } from 'vue';
+import { h } from 'vue';
 import ListButton from './ListButton.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 function mountButton(props: Record<string, unknown> = {}) {
-    const root = document.createElement('div');
-    const app = createApp({ render: () => h(ListButton, props, () => 'Hello') });
-    app.mount(root);
-    return { button: root.firstElementChild as HTMLButtonElement, unmount: () => app.unmount() };
+    const { root, unmount } = mountComponent(() => h(ListButton, props, () => 'Hello'));
+    return { button: root.firstElementChild as HTMLButtonElement, unmount };
 }
 
 describe('ListButton', () => {
     it('renders its slot in a button', () => {
-        const { button, unmount } = mountButton();
+        const { button } = mountButton();
         expect(button.tagName).toBe('BUTTON');
         expect(button.type).toBe('button');
         expect(button.textContent).toBe('Hello');
-        unmount();
     });
 
     it('emits click', () => {
         const onClick = vi.fn();
-        const { button, unmount } = mountButton({ onClick });
+        const { button } = mountButton({ onClick });
         button.click();
         expect(onClick).toHaveBeenCalledTimes(1);
-        unmount();
     });
 
     it('applies state and flat classes', () => {
@@ -33,13 +30,11 @@ describe('ListButton', () => {
         unmount();
         const plain = mountButton();
         expect(plain.button.className).not.toContain('--');
-        plain.unmount();
     });
 
     it('passes attributes through', () => {
-        const { button, unmount } = mountButton({ 'data-add-block': 'x', 'aria-label': 'Name' });
+        const { button } = mountButton({ 'data-add-block': 'x', 'aria-label': 'Name' });
         expect(button.getAttribute('data-add-block')).toBe('x');
         expect(button.getAttribute('aria-label')).toBe('Name');
-        unmount();
     });
 });

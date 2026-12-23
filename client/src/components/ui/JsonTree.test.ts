@@ -1,7 +1,7 @@
-import i18n from '@/i18n/locale';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import JsonTree from './JsonTree.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const data = {
     id: 'test-world',
@@ -11,17 +11,11 @@ const data = {
     ]
 };
 
-let app: App | undefined;
-
 async function mount() {
     const copied: string[] = [];
-    const root = document.createElement('div');
-    document.body.append(root);
-    app = createApp({
-        render: () => h(JsonTree, { data, label: 'world', onCopyPath: (path: string) => copied.push(path) })
-    });
-    app.use(i18n);
-    app.mount(root);
+    const { root } = mountComponent(() =>
+        h(JsonTree, { data, label: 'world', onCopyPath: (path: string) => copied.push(path) })
+    );
     await nextTick();
     return { root, copied };
 }
@@ -31,11 +25,6 @@ const paths = (root: HTMLElement) =>
 const row = (root: HTMLElement, path: string) => root.querySelector<HTMLElement>(`[data-path="${path}"]`)!;
 const key = (target: HTMLElement, name: string) =>
     target.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true }));
-
-afterEach(() => {
-    app?.unmount();
-    document.body.innerHTML = '';
-});
 
 describe('JsonTree', () => {
     it('starts with the root open and shows child counts', async () => {

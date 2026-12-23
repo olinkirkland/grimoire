@@ -1,21 +1,16 @@
-import i18n from '@/i18n/locale';
 import { router } from '@/router';
 import { useDebugStore } from '@/store/debug-store';
-import { createPinia, type Pinia } from 'pinia';
+import type { Pinia } from 'pinia';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createApp, nextTick, type App } from 'vue';
+import { nextTick } from 'vue';
 import JsonInspector from './JsonInspector.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | undefined;
 let pinia: Pinia;
 
 async function mount() {
-    const root = document.createElement('div');
-    document.body.append(root);
-    app = createApp(JsonInspector);
-    pinia = createPinia();
-    app.use(pinia).use(i18n).use(router);
-    app.mount(root);
+    pinia = freshPinia();
+    const { root } = mountComponent(JsonInspector, { pinia, router });
     await nextTick();
     return root;
 }
@@ -27,8 +22,6 @@ const dialog = () => document.querySelector('[role="dialog"]');
 
 afterEach(() => {
     vi.restoreAllMocks();
-    app?.unmount();
-    document.body.innerHTML = '';
 });
 
 describe('JsonInspector', () => {

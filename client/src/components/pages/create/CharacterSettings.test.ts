@@ -1,33 +1,20 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { CHARACTERS_KEY } from '@/utils/storage-util';
-import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 async function mountEditor() {
     testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
-    const app = createApp({ render: () => h(RouterView) });
-    app.use(i18n);
-    app.use(pinia);
-    app.use(router);
-    app.mount(root);
+    const { root, unmount } = mountComponent(() => h(RouterView), { pinia: true, router });
     const store = useCharacterStore();
     store.select('sample-ilsa');
     await router.push('/create/step/heritage');
     await vi.waitFor(() => expect(root.querySelector('[data-action="settings"]')).not.toBeNull(), { timeout: 10000 });
-    const unmount = () => {
-        app.unmount();
-        root.remove();
-    };
     return { root, store, unmount };
 }
 

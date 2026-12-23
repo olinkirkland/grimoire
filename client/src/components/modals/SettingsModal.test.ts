@@ -1,28 +1,18 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import SettingsModal from './SettingsModal.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
-let root: HTMLElement;
 const open = ref(true);
 let closes = 0;
 
 function mount() {
     closes = 0;
     open.value = true;
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
-    app = createApp({ render: () => h(SettingsModal, { open: open.value, onClose: () => closes++ }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    mountComponent(() => h(SettingsModal, { open: open.value, onClose: () => closes++ }), { pinia: true });
 }
 
 /** The modal is teleported to the body. */
@@ -30,10 +20,6 @@ const find = <T extends HTMLElement = HTMLElement>(selector: string) => document
 
 describe('SettingsModal', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('shows only the saved data: no theme picker', async () => {
         mount();

@@ -1,31 +1,23 @@
 import type { PlusMinusBlock } from '@/blocks/plus-minus';
 import { flatBlocks } from '@/blocks/registry';
-import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import PlusMinusView from './PlusMinusView.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(edit: (block: PlusMinusBlock) => PlusMinusBlock = (block) => block) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
     const found = (world?.steps ?? [])
         .flatMap((step) => flatBlocks(step.blocks ?? []))
         .find((candidate): candidate is PlusMinusBlock => candidate.type === 'plus-minus');
     if (!found) throw new Error('fixture changed');
     const block = edit(found);
-    app = createApp({ render: () => h(PlusMinusView, { block }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(() => h(PlusMinusView, { block }), { pinia }));
     return block;
 }
 
@@ -39,10 +31,6 @@ function marks() {
 
 describe('PlusMinusView (Pick and Reject)', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('shows the prompt with the example after it in muted italics', () => {
         mount();

@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { h, nextTick } from 'vue';
 import RichText from './RichText.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 async function render(text: string, variable?: (path: string) => string) {
-    const root = document.createElement('div');
-    const app = createApp({ render: () => h(RichText, { text, variable }) });
-    app.mount(root);
+    const { root, unmount } = mountComponent(() => h(RichText, { text, variable }));
     await nextTick();
     const html = root.innerHTML;
     const element = root.firstElementChild;
-    app.unmount();
+    unmount();
     return { html, element };
 }
 

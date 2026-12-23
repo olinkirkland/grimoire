@@ -1,31 +1,24 @@
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
-import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import TalentPickerView from './TalentPickerView.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(fields: Record<string, string | string[]>, mode?: TalentPickerBlock['mode']) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
     const block = world?.steps.flatMap((step) => step.blocks).find((candidate) => candidate.type === 'talent-picker');
     if (!block) throw new Error('fixture changed');
     const store = useCharacterStore();
     for (const [bind, value] of Object.entries(fields)) store.setField(bind, value);
-    app = createApp({
-        render: () => h(TalentPickerView, { block: { ...(block as TalentPickerBlock), ...(mode ? { mode } : {}) } })
-    });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(
+        () => h(TalentPickerView, { block: { ...(block as TalentPickerBlock), ...(mode ? { mode } : {}) } }),
+        { pinia }
+    ));
 }
 
 /** The talent card whose name is `name` (in the list below, unless `chosen`). */
@@ -46,10 +39,6 @@ function lockButton(talent: HTMLElement | undefined): HTMLButtonElement | null |
 
 describe('TalentPickerView', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('shows a Wizard Arcane Training dimmed, with a lock that explains why', async () => {
         mount({ path: 'wizard', 'talents.chosen': ['spellcraft'] });

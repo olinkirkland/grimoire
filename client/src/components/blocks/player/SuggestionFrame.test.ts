@@ -1,15 +1,14 @@
 import type { TextFieldBlock } from '@/blocks/text-field';
 import type { TextListBlock } from '@/blocks/text-list';
-import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App, type Component } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick, type Component } from 'vue';
 import TextFieldView from './TextFieldView.vue';
 import TextListView from './TextListView.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 /** The default world's block binding `bind`, or a changed copy of it. */
@@ -30,12 +29,7 @@ function setup() {
 }
 
 function mount(view: Component, block: unknown, pinia: ReturnType<typeof createPinia>) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    app = createApp({ render: () => h(view, { block }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(() => h(view, { block }), { pinia }));
 }
 
 const field = (bind: string) => useCharacterStore().character.fields[bind];
@@ -47,10 +41,6 @@ async function click(element: Element | null | undefined) {
 
 describe('SuggestionFrame', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('shows the badge and prompt in the frame, and both buttons inside the input', () => {
         const pinia = setup();

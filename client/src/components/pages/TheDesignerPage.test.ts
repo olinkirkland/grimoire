@@ -1,4 +1,3 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
@@ -6,10 +5,10 @@ import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { memoryBackend } from '@/utils/idb';
 import { setStorageBackend, WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const MINE = { ...testWorld, id: 'mine', name: 'My World' };
 const HALF = {
@@ -25,21 +24,11 @@ const HALF = {
 let unmount: () => void = () => {};
 
 async function mountAt(path: string) {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    setActivePinia(createPinia());
-    const app = createApp({ render: () => h(RouterView) });
-    app.use(i18n);
-    app.use(createPinia());
-    app.use(router);
-    app.mount(root);
+    const mounted = mountComponent(() => h(RouterView), { pinia: true, router });
+    unmount = mounted.unmount;
     await router.push(path);
     await nextTick();
-    unmount = () => {
-        app.unmount();
-        root.remove();
-    };
-    return root;
+    return mounted.root;
 }
 
 const find = (selector: string) => document.body.querySelector<HTMLElement>(selector);
@@ -69,7 +58,6 @@ describe('TheDesignerPage', () => {
         localStorage.clear();
         testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE, HALF]));
     });
-    afterEach(() => unmount());
 
     it('refuses the default world and an unknown one, with a link Home', async () => {
         await mountAt(`/designer/${DEFAULT_WORLD_ID}`);

@@ -1,4 +1,3 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { parseWorld, type Character } from '@/schema';
@@ -10,27 +9,16 @@ import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const OTHER = { ...testWorld, id: 'other-world', name: 'Other World' };
 
 async function mountHome() {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
-    const app = createApp({ render: () => h(RouterView) });
-    app.use(i18n);
-    app.use(pinia);
-    app.use(router);
-    app.mount(root);
+    const { root, unmount } = mountComponent(() => h(RouterView), { pinia: true, router });
     await router.push('/');
     await nextTick();
-    const unmount = () => {
-        app.unmount();
-        root.remove();
-    };
     return { root, unmount, worlds: useWorldStore(), characters: useCharacterStore() };
 }
 
@@ -65,17 +53,16 @@ describe('Manage worlds', () => {
     });
 
     it('shows the way into the world library in the Home header, with no current world', async () => {
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         expect(root.querySelector('[data-home-header] [data-action="manage-worlds"]')?.textContent).toContain(
             'Manage Systems'
         );
         expect(root.querySelector('[data-world-name]')).toBeNull();
-        unmount();
     });
 
     it('lists the worlds with no current marker; the default has no Edit or Delete, the others do', async () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
-        const { unmount } = await mountHome();
+        await mountHome();
         await openManage();
         expect(rowNames()).toEqual(['Grimwild', 'Other World']);
         expect(document.body.querySelector('.manage-worlds__row--active')).toBeNull();
@@ -89,20 +76,18 @@ describe('Manage worlds', () => {
         expect(otherRow?.querySelector('[data-action="delete-world"]')).not.toBeNull();
         expect(find('[data-manage-worlds] [data-action="close-worlds"]')).toBeNull();
         expect(find('[data-manage-worlds]')?.textContent).toContain('A system defines');
-        unmount();
     });
 
     it('makes a new world and duplicates one', async () => {
-        const { unmount } = await mountHome();
+        await mountHome();
         await openManage();
         await click('[data-action="new-world"]');
         await click(`[data-world-row="${DEFAULT_WORLD_ID}"] [data-action="duplicate-world"]`);
         expect(rowNames()).toEqual(['Grimwild', 'Untitled World', 'Grimwild (copy)']);
-        unmount();
     });
 
     it('imports a world file, and says why an invalid one was refused', async () => {
-        const { worlds, unmount } = await mountHome();
+        const { worlds } = await mountHome();
         await openManage();
         const input = find('[data-world-import-input]') as HTMLInputElement;
         const upload = (text: string) => {
@@ -115,12 +100,11 @@ describe('Manage worlds', () => {
         upload(JSON.stringify(OTHER));
         await vi.waitFor(() => expect(rowNames()).toContain('Other World'));
         expect(find('[data-world-import-error]')).toBeNull();
-        unmount();
     });
 
     it('Edit opens the designer for that world', async () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
-        const { root, unmount } = await mountHome();
+        const { root } = await mountHome();
         await openManage();
         const push = vi.spyOn(router, 'push');
         await click('[data-world-row="other-world"] [data-action="edit-world"]');
@@ -132,7 +116,6 @@ describe('Manage worlds', () => {
         expect(router.currentRoute.value.path).toBe('/designer/other-world');
         expect(root.querySelector('[data-designer-name]')?.textContent).toBe('Other World');
         expect(find('[data-manage-worlds]')).toBeNull();
-        unmount();
     });
 });
 
@@ -146,7 +129,7 @@ describe('Deleting a world', () => {
 
     it('confirms, then removes the world; cancel keeps it', async () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
-        const { worlds, unmount } = await mountHome();
+        const { worlds } = await mountHome();
         await openManage();
         await click('[data-world-row="other-world"] [data-action="delete-world"]');
         expect(confirmModal()?.textContent).toContain('Delete Other World for good?');
@@ -157,21 +140,19 @@ describe('Deleting a world', () => {
         await click('[data-action="confirm-delete-world"]');
         expect(rowNames()).toEqual(['Grimwild']);
         expect(worlds.entries).toHaveLength(1);
-        unmount();
     });
 
     it('says how many characters use the world, and keeps them', async () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const mine = (id: string) => ({ ...sampleCharacter(), id, worldId: 'other-world' });
         testStorage.setItem(CHARACTERS_KEY, JSON.stringify([mine('a'), mine('b')]));
-        const { characters, unmount } = await mountHome();
+        const { characters } = await mountHome();
         await openManage();
         await click('[data-world-row="other-world"] [data-action="delete-world"]');
         expect(find('[data-delete-world-characters]')?.textContent).toContain('2 characters were made in this system');
         await click('[data-action="confirm-delete-world"]');
         expect(rowNames()).toEqual(['Grimwild']);
         expect(characters.characters).toHaveLength(2);
-        unmount();
     });
 
     it('keeps the characters readable after a reload, even when another character is saved after the delete', async () => {

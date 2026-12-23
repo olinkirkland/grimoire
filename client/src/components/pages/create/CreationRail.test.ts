@@ -1,12 +1,12 @@
-import i18n from '@/i18n/locale';
 import { router } from '@/router';
 import { parseWorld, type World } from '@/schema';
 import { creationPages } from '@/utils/creation-pages';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
+import { h, nextTick, ref } from 'vue';
 import { pickedPathName, type CreationEntry } from './creation-entries';
 import CreationRail from './CreationRail.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 function loadWorld(): World {
     const result = parseWorld(testWorld);
@@ -19,21 +19,18 @@ const world = loadWorld();
 const fields = { path: 'wizard', 'talents.chosen': ['spellcraft', 'alchemist'] };
 
 async function mountRail(entries: CreationEntry[], labels: (string | undefined)[], current = ref(0)) {
-    const root = document.createElement('div');
-    const app = createApp({
-        render: () => h(CreationRail, { entries, current: current.value, missing: [], labels })
-    });
-    app.use(i18n);
-    app.use(router);
-    app.mount(root);
+    const { root, unmount } = mountComponent(
+        () => h(CreationRail, { entries, current: current.value, missing: [], labels }),
+        { router }
+    );
     await nextTick();
-    return { root, app };
+    return { root, unmount };
 }
 
 describe('CreationRail', () => {
     it('adds a tab for each chosen talent page, marked core or plain', async () => {
         const entries = creationPages(world, fields);
-        const { root, app } = await mountRail(entries, []);
+        const { root } = await mountRail(entries, []);
 
         const tabs = Array.from(root.querySelectorAll('a'));
         expect(tabs).toHaveLength(entries.length);
@@ -42,17 +39,15 @@ describe('CreationRail', () => {
         expect(talentTabs.map((tab) => tab.querySelector('svg')?.querySelectorAll('path').length)).toEqual([2, 1]);
         expect(talentTabs[0]?.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
         expect(tabs[0]?.getAttribute('aria-current')).toBe('step');
-        app.unmount();
     });
 
     it('shows a given label in place of the step label', async () => {
         const entries = creationPages(world, fields);
         const labels = entries.map((entry) => (entry.id === 'path' ? 'Path of the Wizard' : undefined));
-        const { root, app } = await mountRail(entries, labels);
+        const { root } = await mountRail(entries, labels);
         const texts = Array.from(root.querySelectorAll('a')).map((tab) => tab.textContent?.trim());
         expect(texts).toContain('Path of the Wizard');
         expect(texts).not.toContain('Path');
-        app.unmount();
     });
 });
 
@@ -70,7 +65,7 @@ describe('CreationRail scrolling', () => {
         });
         const entries = creationPages(world, fields);
         const current = ref(3);
-        const { root, app } = await mountRail(entries, [], current);
+        const { root, unmount } = await mountRail(entries, [], current);
 
         expect(root.querySelector('[aria-current="step"]')?.textContent?.trim()).toBe('Path');
         // Tab 3 starts at 240px; centerd in a 100px row: 240 + 40 - 50
@@ -82,7 +77,7 @@ describe('CreationRail scrolling', () => {
         expect(scrollTo).toHaveBeenLastCalledWith({ left: 390, behavior: 'smooth' });
         expect(scrollTo.mock.contexts.every((context) => (context as Element).tagName === 'NAV')).toBe(true);
 
-        app.unmount();
+        unmount();
         vi.restoreAllMocks();
     });
 });

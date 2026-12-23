@@ -1,27 +1,19 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref, type App } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import ImageFrame from './ImageFrame.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(initial: string | null) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
     const src = ref(initial);
-    app = createApp({ render: () => h(ImageFrame, { src: src.value, alt: 'Me' }) });
-    app.mount(root);
+    ({ root } = mountComponent(() => h(ImageFrame, { src: src.value, alt: 'Me' })));
     return src;
 }
 
 const img = () => root.querySelector('img');
 
 describe('ImageFrame', () => {
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
-
     it('shows Anonymous when there is no image', () => {
         mount(null);
         expect(img()?.getAttribute('src')).toMatch(/\/portraits\/anonymous\.jpg$/);

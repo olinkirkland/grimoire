@@ -1,23 +1,19 @@
-import i18n from '@/i18n/locale';
 import { describe, expect, it } from 'vitest';
-import { createApp, h } from 'vue';
+import { h } from 'vue';
 import FieldShell from './FieldShell.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 function mountField(props: { label: string; optional?: boolean; hint?: string }) {
-    const root = document.createElement('div');
-    const app = createApp({ render: () => h(FieldShell, props, () => h('input')) });
-    app.use(i18n);
-    app.mount(root);
-    return { el: root.firstElementChild as HTMLElement, unmount: () => app.unmount() };
+    const { root, unmount } = mountComponent(() => h(FieldShell, props, () => h('input')));
+    return { el: root.firstElementChild as HTMLElement, unmount };
 }
 
 describe('FieldShell', () => {
     it('shows its label and the optional marker as small text', () => {
-        const { el, unmount } = mountField({ label: 'Badge', optional: true });
+        const { el } = mountField({ label: 'Badge', optional: true });
         const smalls = Array.from(el.querySelectorAll('.field__label small')).map((small) => small.textContent);
         expect(smalls).toEqual(['Badge', 'optional']);
         expect(el.querySelector('.field__optional')?.tagName).toBe('SMALL');
-        unmount();
     });
 
     it('puts a hint in a panel with an info icon, and shows no panel without one', () => {
@@ -28,6 +24,5 @@ describe('FieldShell', () => {
         unmount();
         const bare = mountField({ label: 'Name' });
         expect(bare.el.querySelector('.field__hint')).toBeNull();
-        bare.unmount();
     });
 });
