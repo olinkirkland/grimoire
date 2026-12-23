@@ -39,7 +39,7 @@
                 </div>
             </li>
         </ul>
-        <p class="size-h2 suggestion-modal__preview" data-preview>{{ preview }}</p>
+        <p class="mt-5 suggestion-modal__preview" data-preview>{{ preview }}</p>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">
