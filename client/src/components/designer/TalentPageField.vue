@@ -1,6 +1,6 @@
 <template>
     <FieldShell :label="t('Designer.Talent.page-section')" :hint="t('Designer.Talent.page-hint')">
-        <p class="talent-page-field__status" data-talent-page-status>
+        <p class="talent-page-field__status secondary" data-talent-page-status>
             {{ page ? t('Designer.Talent.page-blocks', { count: blocks }, blocks) : t('Designer.Talent.page-none') }}
         </p>
         <div>
@@ -38,7 +38,6 @@ const blocks = computed(() =>
 
 <style scoped lang="scss">
 .talent-page-field__status {
-    font-size: 1.4rem;
     color: var(--surface-dark);
 }
 </style>

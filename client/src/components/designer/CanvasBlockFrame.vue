@@ -17,7 +17,7 @@
             :class="`canvas-block__frame--${panel ? frameStyle : 'none'}`"
             :data-layout="layout"
         >
-            <p class="canvas-block__frame-label flex items-center gap-2">
+            <p class="canvas-block__frame-label small-heading flex items-center gap-2">
                 <i class="fas fa-border-all"></i>
                 <span>{{ t('Designer.Frame.name', { n: frameNumber(pageBlocks, item.path) }) }}</span>
                 <span v-if="!item.block" class="canvas-block__problem" data-broken-block>
@@ -182,12 +182,6 @@ useSortableList(innerList, {
 }
 
 .canvas-block__frame-label {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-
     i {
         color: inherit;
     }

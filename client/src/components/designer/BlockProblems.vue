@@ -1,5 +1,5 @@
 <template>
-    <div v-if="issues.length" class="block-problems flex flex-col gap-2 p-3" data-block-problems>
+    <div v-if="issues.length" class="block-problems secondary flex flex-col gap-2 p-3" data-block-problems>
         <p class="block-problems__title flex items-center gap-2">
             <i class="fas fa-exclamation-triangle"></i>
             <span>{{ t('Designer.Drawer.problems', issues.length) }}</span>
@@ -25,7 +25,6 @@ const { t } = useI18n();
 
 <style scoped lang="scss">
 .block-problems {
-    font-size: 1.3rem;
     background-color: var(--overlay);
     border-left: 3px solid var(--color-gold);
     border-radius: var(--radius);

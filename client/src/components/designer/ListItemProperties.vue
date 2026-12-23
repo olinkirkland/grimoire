@@ -1,10 +1,10 @@
 <template>
     <section class="flex flex-col gap-8" data-list-item-properties>
         <div class="flex items-center justify-between gap-3">
-            <h3 class="list-item-properties__title">{{ t('Designer.ListItem.title') }}</h3>
+            <h3 class="small-heading">{{ t('Designer.ListItem.title') }}</h3>
             <CloseButton @click="designer.selectListItem(listId)" />
         </div>
-        <p v-if="!fields" class="list-item-properties__note" data-item-missing>{{ t('Designer.ListItem.missing') }}</p>
+        <EmptyMessage v-if="!fields" data-item-missing>{{ t('Designer.ListItem.missing') }}</EmptyMessage>
         <template v-else>
             <form class="flex flex-col gap-8" @submit.prevent>
                 <TextInput
@@ -46,12 +46,13 @@
             >
                 {{ t('Designer.ListItem.remove') }}
             </Button>
-            <p v-if="count < 2" class="list-item-properties__note" data-last-item>{{ t('Designer.ListItem.last') }}</p>
+            <EmptyMessage v-if="count < 2" data-last-item>{{ t('Designer.ListItem.last') }}</EmptyMessage>
         </template>
     </section>
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import PayloadEditor from '@/components/ui/PayloadEditor.vue';
 import TextInput from '@/components/ui/TextInput.vue';
@@ -89,18 +90,3 @@ function commitId() {
         idText.value = id.value;
 }
 </script>
-
-<style scoped lang="scss">
-.list-item-properties__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
-.list-item-properties__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-</style>

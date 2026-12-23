@@ -3,7 +3,7 @@
         <p v-if="block.prompt || block.example" class="plus-minus-view__prompt">
             <RichText v-if="block.prompt" tag="span" :text="block.prompt" />
             <template v-if="block.prompt && block.example">{{ ' ' }}</template>
-            <RichText v-if="block.example" tag="span" class="plus-minus-view__example" :text="block.example" />
+            <RichText v-if="block.example" tag="span" class="muted plus-minus-view__example" :text="block.example" />
         </p>
         <PlusMinusList
             :items="items"
@@ -51,10 +51,3 @@ function onChange(next: { plus: string[]; minus: string[] }) {
     write(props.block.bind, next.plus.length || next.minus.length ? next : undefined);
 }
 </script>
-
-<style scoped lang="scss">
-.plus-minus-view__example {
-    font-style: italic;
-    opacity: 0.6;
-}
-</style>

@@ -1,6 +1,6 @@
 <template>
     <div class="tracker-view flex flex-wrap items-center gap-3">
-        <span class="tracker-view__label">{{ block.label }}</span>
+        <small class="tracker-view__label">{{ block.label }}</small>
         <span v-if="block.kind === 'pool'" class="tracker-view__pool">
             {{ t('Create.Tracker.pool', { count: value }) }}
         </span>
@@ -22,9 +22,9 @@
                     :faded="index > block.count"
                 />
             </component>
-            <span v-if="block.growth" class="muted tracker-view__growth">
+            <small v-if="block.growth" class="muted">
                 {{ t('Create.Tracker.growth', { count: block.growth }, block.growth) }}
-            </span>
+            </small>
         </span>
     </div>
 </template>
@@ -59,7 +59,6 @@ function onBox(index: number) {
 .tracker-view__label {
     text-transform: uppercase;
     letter-spacing: 0.1rem;
-    font-size: 1.2rem;
 }
 
 .tracker-view__box {
@@ -71,9 +70,5 @@ function onBox(index: number) {
     &:is(button) {
         cursor: pointer;
     }
-}
-
-.tracker-view__growth {
-    font-size: 1.2rem;
 }
 </style>

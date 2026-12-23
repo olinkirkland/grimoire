@@ -11,7 +11,7 @@
                 <ImageFrame :src="summary.portrait" alt="" />
             </span>
             <span class="self-stretch min-w-0 grow pr-14 flex flex-col items-start gap-3">
-                <span class="character-card__name" data-card-name>{{ summary.name }}</span>
+                <span class="h2 character-card__name" data-card-name>{{ summary.name }}</span>
                 <Badge v-if="summary.path" class="character-card__path" data-card-path>{{ summary.path }}</Badge>
                 <span class="character-card__world secondary" data-card-world>{{ summary.world }}</span>
                 <template v-if="edited">
@@ -89,11 +89,6 @@ const { t } = useI18n();
 }
 
 .character-card__name {
-    font-family: var(--title);
-    font-size: 2.2rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--secondary-dark);
     overflow-wrap: anywhere;
 }
 

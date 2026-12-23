@@ -5,15 +5,19 @@
             <li v-for="entry in worldStore.entries" :key="entry.id">
                 <ListButton
                     class="pick-world__card flex-col items-start gap-1 px-5 py-4"
-                    :class="{ 'pick-world__card--disabled': entry.problems > 0 }"
+                    :class="{ disabled: entry.problems > 0 }"
                     :disabled="entry.problems > 0"
                     :data-pick-row="entry.id"
                     :data-disabled="entry.problems > 0 || undefined"
                     @click="emit('pick', entry.id)"
                 >
-                    <span class="pick-world__name" data-pick-name>{{ entry.name }}</span>
-                    <RichText v-if="entry.description" class="pick-world__description" :text="entry.description" />
-                    <span v-if="entry.problems" class="pick-world__reason" data-pick-reason>
+                    <span class="h2 pick-world__name" data-pick-name>{{ entry.name }}</span>
+                    <RichText
+                        v-if="entry.description"
+                        class="pick-world__description secondary"
+                        :text="entry.description"
+                    />
+                    <span v-if="entry.problems" class="pick-world__reason secondary" data-pick-reason>
                         {{ t('Worlds.Pick.invalid', { count: entry.problems }, entry.problems) }}
                     </span>
                 </ListButton>
@@ -46,7 +50,6 @@ const worldStore = useWorldStore();
 
 .pick-world__intro,
 .pick-world__description {
-    font-size: 1.4rem;
     color: var(--surface-dark);
 }
 
@@ -57,18 +60,10 @@ const worldStore = useWorldStore();
 }
 
 .pick-world__name {
-    font-family: var(--title);
-    font-size: 1.8rem;
-    font-weight: 700;
     color: var(--primary-dark);
 }
 
-.pick-world__card--disabled {
-    opacity: 0.6;
-}
-
 .pick-world__reason {
-    font-size: 1.3rem;
     font-style: italic;
     color: var(--danger-dark);
 }

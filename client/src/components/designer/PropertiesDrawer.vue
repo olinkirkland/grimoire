@@ -25,12 +25,12 @@
         />
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
-                <h3 class="properties-drawer__title" data-block-type>{{ typeLabel }}</h3>
+                <h3 class="small-heading" data-block-type>{{ typeLabel }}</h3>
                 <CloseButton @click="designer.clearSelection()" />
             </div>
             <div
                 v-if="selectedBlock.path.length > 1"
-                class="properties-drawer__frame flex items-center justify-between gap-3 p-2.5"
+                class="properties-drawer__frame secondary flex items-center justify-between gap-3 p-2.5"
                 data-inside-frame
             >
                 <span>{{ t('Designer.Frame.inside', { n: frameNumber(blocks, parentPath) }) }}</span>
@@ -46,10 +46,10 @@
                 :block="selectedBlock.raw"
                 @update="onUpdate"
             />
-            <p v-else class="properties-drawer__note" data-no-form>{{ t('Designer.Drawer.no-form') }}</p>
+            <EmptyMessage v-else data-no-form>{{ t('Designer.Drawer.no-form') }}</EmptyMessage>
             <BlockProblems :issues="blockIssues(selectedBlock.raw)" />
             <details class="properties-drawer__details" data-block-json-section>
-                <summary class="properties-drawer__summary">{{ t('Designer.Drawer.json') }}</summary>
+                <summary class="properties-drawer__summary small-heading">{{ t('Designer.Drawer.json') }}</summary>
                 <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
             </details>
             <BlockActions :path="selectedBlock.path" :type-label="typeLabel" />
@@ -61,7 +61,7 @@
                 :index="designer.stepIndex"
             />
             <div v-else-if="designer.blockOwner?.kind === 'talent' && talentExists" class="flex flex-col gap-2.5">
-                <p class="properties-drawer__note" data-talent-page-note>{{ t('Designer.Canvas.page-intro') }}</p>
+                <EmptyMessage data-talent-page-note>{{ t('Designer.Canvas.page-intro') }}</EmptyMessage>
                 <Button
                     full-width
                     data-action="talent-properties"
@@ -80,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import { designerFormFor } from '@/components/blocks/designer';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockIssues } from '@/utils/block-fields';
@@ -153,44 +154,23 @@ function onUpdate(block: unknown) {
     border-left: 1px solid var(--surface-border);
 }
 
-.properties-drawer__title {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .properties-drawer__rule {
     border: 0;
     border-top: 1px solid var(--surface-border);
 }
 
 .properties-drawer__frame {
-    font-size: 1.4rem;
     background-color: var(--overlay);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);
 }
 
-.properties-drawer__note,
-.properties-drawer__hint {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-
 .properties-drawer__summary {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
     cursor: pointer;
 }
 
 .properties-drawer__json {
     font-family: monospace;
-    font-size: 1.2rem;
     background-color: var(--overlay);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius);

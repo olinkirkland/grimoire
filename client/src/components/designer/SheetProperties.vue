@@ -17,7 +17,7 @@
             {{ t('Designer.Sheet.page-properties', { n: designer.pageIndex + 1 }) }}
         </h3>
         <div class="flex flex-col gap-2">
-            <span class="sheet-properties__label">{{ t('Designer.Sheet.orientation') }}</span>
+            <span class="small-heading">{{ t('Designer.Sheet.orientation') }}</span>
             <ButtonBar full-width data-sheet-orientation-bar>
                 <Button
                     v-for="option in ORIENTATIONS"
@@ -53,10 +53,11 @@
             <SheetBoxPalette />
         </template>
     </template>
-    <p v-else class="sheet-properties__note" data-sheet-no-page>{{ t('Designer.Sheet.no-page-properties') }}</p>
+    <EmptyMessage v-else data-sheet-no-page>{{ t('Designer.Sheet.no-page-properties') }}</EmptyMessage>
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
@@ -102,21 +103,8 @@ function onRemove() {
 
 <style scoped lang="scss">
 .sheet-properties__title,
-.sheet-properties__label {
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .sheet-properties__rule {
     border: 0;
     border-top: 1px solid var(--surface-border);
-}
-
-.sheet-properties__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
 }
 </style>

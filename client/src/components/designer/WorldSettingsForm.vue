@@ -1,7 +1,7 @@
 <template>
     <form class="world-settings flex flex-col gap-8" data-world-settings @submit.prevent>
         <label class="flex flex-col gap-1.5">
-            <span class="world-settings__label">{{ t('Designer.Settings.name') }}</span>
+            <span class="small-heading">{{ t('Designer.Settings.name') }}</span>
             <input
                 class="world-settings__field px-2.5 py-2"
                 :value="setting('name')"
@@ -11,7 +11,7 @@
             />
         </label>
         <label class="flex flex-col gap-1.5">
-            <span class="world-settings__label">{{ t('Designer.Settings.description') }}</span>
+            <span class="small-heading">{{ t('Designer.Settings.description') }}</span>
             <textarea
                 class="world-settings__field px-2.5 py-2"
                 rows="6"
@@ -22,7 +22,7 @@
             ></textarea>
         </label>
         <div class="flex flex-col gap-1.5">
-            <span class="world-settings__label">{{ t('Designer.Settings.theme') }}</span>
+            <span class="small-heading">{{ t('Designer.Settings.theme') }}</span>
             <div
                 class="world-settings__themes grid grid-cols-2 gap-3"
                 role="group"
@@ -41,7 +41,9 @@
         <Button full-width data-action="export-world" @click="emit('export')">
             {{ t('Designer.export') }}
         </Button>
-        <p class="world-settings__id">{{ t('Designer.Settings.id', { id: designer.worldId ?? '' }) }}</p>
+        <p class="world-settings__id">
+            <small>{{ t('Designer.Settings.id', { id: designer.worldId ?? '' }) }}</small>
+        </p>
     </form>
 </template>
 
@@ -75,14 +77,6 @@ function onInput(key: WorldSettingKey, event: Event) {
 </script>
 
 <style scoped lang="scss">
-.world-settings__label {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .world-settings__field {
     font: inherit;
     color: var(--primary);
@@ -98,7 +92,6 @@ function onInput(key: WorldSettingKey, event: Event) {
 }
 
 .world-settings__id {
-    font-size: 1.2rem;
     font-style: italic;
     color: var(--surface-dark);
 }

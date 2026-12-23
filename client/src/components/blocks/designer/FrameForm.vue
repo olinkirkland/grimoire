@@ -23,16 +23,16 @@
             </ButtonBar>
         </FieldShell>
         <FieldShell :label="t('Designer.Frame.blocks')">
-            <p v-if="!inner.length" class="frame-form__empty" data-frame-blocks-empty>
+            <EmptyMessage v-if="!inner.length" data-frame-blocks-empty>
                 {{ t('Designer.Frame.no-blocks') }}
-            </p>
+            </EmptyMessage>
             <ul v-else class="flex flex-col gap-2">
                 <li v-for="(block, index) in inner" :key="index">
                     <ListButton :data-frame-block="index" @click="select(index)">
                         <i class="frame-form__icon fas fa-arrow-right"></i>
                         <span class="flex flex-col">
                             <strong>{{ typeName(block) }}</strong>
-                            <span v-if="summary(block)" class="frame-form__summary">{{ summary(block) }}</span>
+                            <small v-if="summary(block)" class="frame-form__summary">{{ summary(block) }}</small>
                         </span>
                     </ListButton>
                 </li>
@@ -46,6 +46,7 @@ import { FRAME_LAYOUTS, FRAME_STYLES } from '@/blocks/frame';
 import { getBlockType } from '@/blocks/registry';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import ListButton from '@/components/ui/ListButton.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
@@ -90,18 +91,11 @@ function select(index: number) {
 </script>
 
 <style scoped lang="scss">
-.frame-form__empty {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-
 .frame-form__icon {
     color: var(--primary);
 }
 
 .frame-form__summary {
-    font-size: 1.2rem;
     color: var(--surface-dark);
 }
 </style>

@@ -6,7 +6,7 @@
         data-manage-worlds
         @close="emit('close')"
     >
-        <p class="manage-worlds__intro">{{ t('Worlds.Manage.intro') }}</p>
+        <p class="manage-worlds__intro secondary">{{ t('Worlds.Manage.intro') }}</p>
         <div class="flex flex-wrap gap-3">
             <Button data-action="new-world" @click="onCreate">
                 <i class="fas fa-plus-circle"></i>
@@ -33,7 +33,7 @@
             >
                 <div class="flex flex-col grow">
                     <span class="manage-worlds__name" data-row-name>{{ entry.name }}</span>
-                    <span v-if="meta(entry)" class="manage-worlds__meta">{{ meta(entry) }}</span>
+                    <span v-if="meta(entry)" class="manage-worlds__meta secondary">{{ meta(entry) }}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                     <Button
@@ -178,7 +178,6 @@ function onEdit(id: string) {
 }
 
 .manage-worlds__intro {
-    font-size: 1.4rem;
     color: var(--surface-dark);
 }
 
@@ -192,7 +191,6 @@ function onEdit(id: string) {
 }
 
 .manage-worlds__meta {
-    font-size: 1.3rem;
     font-style: italic;
     color: var(--surface-dark);
 }

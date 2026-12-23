@@ -25,7 +25,7 @@
                     </Button>
                 </ButtonBar>
             </div>
-            <span class="json-inspector__hint grow max-md:hidden">{{ t('Inspector.hint') }}</span>
+            <span class="muted grow max-md:hidden">{{ t('Inspector.hint') }}</span>
             <Button v-if="debugStore.enabled" type="button" danger data-action="reset-db" @click="resetOpen = true">
                 {{ t('Inspector.Reset.button') }}
             </Button>
@@ -41,7 +41,7 @@
             </ul>
         </section>
 
-        <p v-if="status" class="json-inspector__status" role="status">{{ status }}</p>
+        <p v-if="status" class="muted" role="status">{{ status }}</p>
 
         <ConfirmModal
             :open="resetOpen"
@@ -178,11 +178,6 @@ defineExpose({ open });
     background-color: var(--background);
     color: var(--text);
     font-family: var(--body);
-}
-
-.json-inspector__hint,
-.json-inspector__status {
-    opacity: 0.7;
 }
 
 .json-inspector__errors {

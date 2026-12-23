@@ -6,7 +6,7 @@
                     <BlockSkeleton :type="type" />
                     <span class="flex flex-col gap-1">
                         <strong>{{ t(`Designer.Blocks.${type}.name`) }}</strong>
-                        <span class="block-palette__description">{{ t(`Designer.Blocks.${type}.description`) }}</span>
+                        <small class="block-palette__description">{{ t(`Designer.Blocks.${type}.description`) }}</small>
                     </span>
                 </ListButton>
             </li>
@@ -53,7 +53,6 @@ useSortableList(tileList, {
 }
 
 .block-palette__description {
-    font-size: 1.2rem;
     color: var(--surface-dark);
 }
 </style>

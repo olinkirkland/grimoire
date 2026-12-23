@@ -81,13 +81,14 @@
                 />
             </template>
         </template>
-        <p v-if="kind === 'talents'" class="sheet-kind__note" data-no-box-fields>
+        <EmptyMessage v-if="kind === 'talents'" data-no-box-fields>
             {{ t('Designer.Sheet.Box.no-fields') }}
-        </p>
+        </EmptyMessage>
     </div>
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import PickImageModal from '@/components/modals/PickImageModal.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
@@ -152,11 +153,3 @@ function onPick(id: string) {
     set('image', id);
 }
 </script>
-
-<style scoped lang="scss">
-.sheet-kind__note {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-</style>

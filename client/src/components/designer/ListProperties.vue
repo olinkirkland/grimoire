@@ -1,7 +1,7 @@
 <template>
     <section class="flex flex-col gap-8" data-list-properties>
         <div class="flex flex-col gap-2.5">
-            <h4 class="list-properties__title">{{ t('Designer.ListData.items') }}</h4>
+            <h4 class="small-heading">{{ t('Designer.ListData.items') }}</h4>
             <ListItemTable
                 :items="items"
                 :selected="selectedItem"
@@ -38,13 +38,3 @@ const selectedItem = computed(() => {
     return selection?.kind === 'list' && selection.id === props.listId ? selection.item : undefined;
 });
 </script>
-
-<style scoped lang="scss">
-.list-properties__title {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-</style>

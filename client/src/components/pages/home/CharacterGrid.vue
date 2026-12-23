@@ -59,7 +59,6 @@ function editedLabel(summary: CharacterSummary): string | null {
 
 <style scoped lang="scss">
 .character-grid__heading {
-    font-size: 1.8rem;
     letter-spacing: 0.1rem;
 }
 

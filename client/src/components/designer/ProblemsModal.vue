@@ -8,7 +8,7 @@
     >
         <p v-if="!problems.length">{{ t('Designer.Problems.none') }}</p>
         <template v-else>
-            <p class="problems-modal__intro">{{ t('Designer.Problems.intro') }}</p>
+            <EmptyMessage>{{ t('Designer.Problems.intro') }}</EmptyMessage>
             <ul class="problems-modal__list flex flex-col overflow-y-auto">
                 <li
                     v-for="(problem, index) in problems"
@@ -17,7 +17,11 @@
                     data-problem
                 >
                     <div class="flex flex-col grow min-w-0">
-                        <code class="problems-modal__path">{{ problem.path || t('Designer.Problems.root') }}</code>
+                        <small
+                            ><code class="problems-modal__path">{{
+                                problem.path || t('Designer.Problems.root')
+                            }}</code></small
+                        >
                         <span>{{ problem.message }}</span>
                     </div>
                     <Button
@@ -37,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
 import Modal from '@/components/ui/Modal.vue';
@@ -77,12 +82,6 @@ function goTo(path: string) {
 </script>
 
 <style scoped lang="scss">
-.problems-modal__intro {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
-}
-
 .problems-modal__list {
     max-height: 40vh;
     border: 1px solid var(--surface-border);
@@ -95,7 +94,6 @@ function goTo(path: string) {
 
 .problems-modal__path {
     font-family: monospace;
-    font-size: 1.2rem;
     color: var(--primary-dark);
 }
 </style>

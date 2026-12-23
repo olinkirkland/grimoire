@@ -27,15 +27,15 @@
         </div>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
             <div v-if="!listed.length" class="flex flex-col gap-3 px-3" data-data-empty>
-                <p class="data-panel__empty">{{ t('Designer.Data.empty-cta') }}</p>
+                <EmptyMessage>{{ t('Designer.Data.empty-cta') }}</EmptyMessage>
                 <Button primary full-width data-action="add-first" @click="create">
                     <i class="fas fa-plus-circle"></i>
                     <span>{{ t(`Designer.Data.new.${designer.dataFilter}`) }}</span>
                 </Button>
             </div>
-            <p v-else-if="!shown.length" class="data-panel__empty px-3" data-data-no-match>
+            <EmptyMessage v-else-if="!shown.length" class="px-3" data-data-no-match>
                 {{ t('Designer.Data.no-match') }}
-            </p>
+            </EmptyMessage>
             <ul class="flex flex-col gap-1.5">
                 <template v-for="(row, at) in rows" :key="row.key">
                     <li
@@ -47,7 +47,7 @@
                     ></li>
                     <li
                         v-if="row.type === 'header'"
-                        class="data-panel__header px-3"
+                        class="data-panel__header small-heading muted px-3"
                         :style="{ '--depth': row.depth }"
                         :data-data-header="row.path"
                     >
@@ -101,6 +101,7 @@ import { vTooltip } from '@/directives/tooltip';
 import Badge from '@/components/ui/Badge.vue';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
@@ -182,17 +183,5 @@ function create() {
 .data-panel__header {
     margin-left: calc(var(--depth, 0) * 1.6rem);
     padding-top: 0.6rem;
-    font-size: 1.1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-    opacity: 70%;
-}
-
-.data-panel__empty {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
 }
 </style>

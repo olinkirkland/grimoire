@@ -1,8 +1,10 @@
 <template>
     <Modal :open="open" :title="t('AppSettings.title')" class="app-settings" data-app-settings @close="emit('close')">
         <section class="flex flex-col gap-2" data-storage-usage>
-            <h4 class="app-settings__label">{{ t('AppSettings.data') }}</h4>
-            <p class="app-settings__hint">{{ t('AppSettings.data-intro') }}</p>
+            <h4 class="small-heading">{{ t('AppSettings.data') }}</h4>
+            <p class="app-settings__hint">
+                <small>{{ t('AppSettings.data-intro') }}</small>
+            </p>
             <ul class="app-settings__rows flex flex-col">
                 <li class="flex justify-between gap-4 px-4 py-2" data-usage="characters">
                     <span>{{ t('AppSettings.characters', characterCount) }}</span>
@@ -57,16 +59,7 @@ watch(
 </script>
 
 <style scoped lang="scss">
-.app-settings__label {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--surface-dark);
-}
-
 .app-settings__hint {
-    font-size: 1.2rem;
     font-style: italic;
     color: var(--surface-dark);
 }

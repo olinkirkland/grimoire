@@ -2,7 +2,7 @@
     <div class="flex flex-col grow min-h-0" data-steps-panel>
         <div class="grow min-h-0 overflow-y-auto px-3 pb-3">
             <div v-if="!designer.steps.length" class="flex flex-col gap-3 px-3" data-steps-empty>
-                <p class="step-rail__empty">{{ t('Designer.Rail.no-steps') }}</p>
+                <EmptyMessage>{{ t('Designer.Rail.no-steps') }}</EmptyMessage>
                 <Button primary full-width data-action="add-first-step" @click="showNew = true">
                     <i class="fas fa-plus-circle"></i>
                     <span>{{ t('Designer.Rail.add') }}</span>
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { pickerStepIndex, talentPages } from '@/utils/catalog-groups';
@@ -100,11 +101,5 @@ useSortableList(list, {
 <style scoped lang="scss">
 .step-rail__foot {
     border-top: 1px solid var(--surface-border);
-}
-
-.step-rail__empty {
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--surface-dark);
 }
 </style>

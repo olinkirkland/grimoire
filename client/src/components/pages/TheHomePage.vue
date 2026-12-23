@@ -24,7 +24,7 @@
                 @sort="settingsStore.setHomeSort"
             />
         </div>
-        <footer class="home__footer w-full px-8 py-6 flex justify-center">
+        <footer class="home__footer secondary w-full px-8 py-6 flex justify-center">
             <p>{{ t('Home.footer') }}</p>
         </footer>
         <input
@@ -182,7 +182,6 @@ async function onImportCharacter(event: Event) {
 }
 
 .home__footer {
-    font-size: 1.3rem;
     border-top: 1px solid var(--surface-border);
 }
 </style>
