@@ -1,7 +1,9 @@
 <template>
-    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint">
+    <FieldShell :label="label" :label-for="id" :optional="optional" :optional-id="optionalId" :hint="hint" inline>
         <RefSelect
             :id="id"
+            :described-by="optional ? optionalId : undefined"
+            :other-to="`#${otherId}`"
             :value="value"
             :options="options"
             :name="name"
@@ -10,6 +12,9 @@
             :placeholder="placeholder"
             @update="emit('update', $event)"
         />
+        <template #below>
+            <div :id="otherId" class="empty:hidden"></div>
+        </template>
     </FieldShell>
 </template>
 
@@ -31,4 +36,6 @@ defineProps<{
 }>();
 const emit = defineEmits<{ update: [value: string | undefined] }>();
 const id = useId();
+const optionalId = `${id}-optional`;
+const otherId = `${id}-other`;
 </script>

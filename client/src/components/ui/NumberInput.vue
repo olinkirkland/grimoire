@@ -1,14 +1,23 @@
 <template>
-    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint">
+    <FieldShell
+        class="number-field"
+        :label="label"
+        :label-for="id"
+        :optional="optional"
+        :optional-id="optionalId"
+        :hint="hint"
+        inline
+    >
         <input
             :id="id"
-            class="number-input px-2.5 py-2"
+            class="number-input w-full px-2.5 py-2"
             type="number"
             step="1"
             :min="min"
             :max="max"
             :value="numberValue(value) ?? ''"
             :data-field="name"
+            :aria-describedby="optional ? optionalId : undefined"
             v-bind="NO_AUTOFILL"
             @input="onInput"
             @change="onChange"
@@ -38,6 +47,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ update: [value: number | undefined] }>();
 const id = useId();
+const optionalId = `${id}-optional`;
 
 function emitText(text: string) {
     const number = Number(text);
@@ -61,6 +71,10 @@ function onChange(event: Event) {
 
 .number-input {
     @include designer-input;
-    max-width: 12rem;
+}
+
+// Narrow, but with room for the label segment as well as the number.
+.number-field {
+    max-width: 22rem;
 }
 </style>
