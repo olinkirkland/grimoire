@@ -1,9 +1,19 @@
 <template>
     <section
         class="sheet-box absolute overflow-hidden"
-        :class="[`sheet-box--${box.style}`, { 'sheet-box--filled': box.fill }]"
+        :class="[
+            `sheet-box--${box.style}`,
+            { 'sheet-box--filled': box.fill, 'sheet-box--selectable': selectable, 'sheet-box--selected': selected }
+        ]"
         :style="{ left: percent(box.x), top: percent(box.y), width: percent(box.w), height: percent(box.h) }"
         :data-sheet-box="box.content.kind"
+        :data-sheet-box-selected="selected ? '' : undefined"
+        :tabindex="selectable ? 0 : undefined"
+        :role="selectable ? 'button' : undefined"
+        :aria-pressed="selectable ? !!selected : undefined"
+        :aria-label="selectable ? label : undefined"
+        @click="onClick"
+        @keydown="onKeydown"
     >
         <h2 v-if="box.title" class="sheet-box__title shrink-0">
             <RichText :text="box.title" tag="span" :variable="(path) => answerText(context, path)" empty="" />
@@ -54,8 +64,27 @@ const props = defineProps<{
     /** Height of the page in CSS px. */
     pageHeight: number;
     fixed?: { pt: number | null; slice: Slice };
+    /** The Designer's editing: the box can be picked (by click, Enter or Space), and shows when it is. Off when printing. */
+    selectable?: boolean;
+    selected?: boolean;
+    /** What a picked box is called to assistive technology. */
+    label?: string;
 }>();
-const emit = defineEmits<{ fit: [fit: BoxFit] }>();
+const emit = defineEmits<{ fit: [fit: BoxFit]; select: [] }>();
+
+function onClick(event: MouseEvent) {
+    if (!props.selectable) return;
+    // Not the page behind it: the box on top takes the click.
+    event.stopPropagation();
+    emit('select');
+}
+
+function onKeydown(event: KeyboardEvent) {
+    if (!props.selectable || event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' '))
+        return;
+    event.preventDefault();
+    emit('select');
+}
 
 const body = ref<HTMLElement | null>(null);
 const content = ref<HTMLElement | null>(null);
@@ -94,6 +123,27 @@ function percent(fraction: number): string {
     display: flex;
     flex-direction: column;
     gap: 0;
+}
+
+// Outlines don't take room, so picking a box never moves anything in it; inside the box, so the page edge doesn't clip them.
+.sheet-box--selectable {
+    cursor: pointer;
+
+    &:hover {
+        outline: 1px dashed var(--primary);
+        outline-offset: -1px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-dark);
+        outline-offset: -2px;
+    }
+}
+
+.sheet-box--selected,
+.sheet-box--selected:hover {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
 }
 
 .sheet-box--bar,

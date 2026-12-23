@@ -545,7 +545,42 @@
         "Panel": {
             "label": "System contents",
             "steps": "Steps",
-            "data": "Data"
+            "data": "Data",
+            "sheet": "Sheet"
+        },
+        "Sheet": {
+            "page": "Page {n}",
+            "portrait": "Portrait",
+            "landscape": "Landscape",
+            "add": "Add page",
+            "empty": "This system has no printed sheet yet. Add a page to start one.",
+            "boxes": "Boxes on this page",
+            "no-boxes": "This page has no boxes yet.",
+            "has-problem": "This box has a problem",
+            "unknown-box": "Unknown box",
+            "none-shown": "No page to show.",
+            "Zoom": {
+                "fit": "Fit",
+                "actual": "100%"
+            },
+            "Kinds": {
+                "text": "Text",
+                "answer": "Answer",
+                "write-in": "Write-in",
+                "choices": "Choices",
+                "stats": "Stats",
+                "marks": "Marks",
+                "talents": "Talents",
+                "image": "Image"
+            },
+            "kind": "Kind",
+            "on-page": "On",
+            "page-properties": "Page {n}",
+            "orientation": "Orientation",
+            "remove": "Remove page",
+            "remove-title": "Remove this page?",
+            "remove-body": "Page {n} and all its boxes will be removed from the draft.",
+            "no-page-properties": "Add a page to start the sheet."
         },
         "Step": {
             "title": "Step properties",

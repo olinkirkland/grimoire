@@ -1,10 +1,13 @@
 /**
  * What a world problem is about, found from its path: a step (and maybe one block, by its place: its index in the
- * step's blocks, then in each frame down to it), a talent page's block, a path, a talent or a list.
+ * step's blocks, then in each frame down to it), a talent page's block, a sheet page or one of its boxes (by their
+ * places in the stored sheet), a path, a talent or a list.
  */
 export type ProblemTarget =
     | { kind: 'step'; index: number; block: number[] | null }
     | { kind: 'talent-page'; index: number; block: number[] }
+    | { kind: 'sheet-page'; index: number }
+    | { kind: 'sheet-box'; page: number; box: number }
     | { kind: 'path'; index: number }
     | { kind: 'talent'; index: number }
     | { kind: 'list'; id: string };
@@ -24,6 +27,9 @@ function blockPlace(rest: string): number[] | null {
 export function problemTarget(path: string): ProblemTarget | null {
     const step = /^steps\[(\d+)\]/.exec(path);
     if (step) return { kind: 'step', index: Number(step[1]), block: blockPlace(path.slice(step[0].length)) };
+    const sheet = /^sheet\.pages\[(\d+)\](?:\.boxes\[(\d+)\])?/.exec(path);
+    if (sheet && sheet[2] !== undefined) return { kind: 'sheet-box', page: Number(sheet[1]), box: Number(sheet[2]) };
+    if (sheet) return { kind: 'sheet-page', index: Number(sheet[1]) };
     const talent = /^talents\[(\d+)\]/.exec(path);
     const talentBlock = talent && blockPlace(path.slice(talent[0].length));
     if (talent && talentBlock) return { kind: 'talent-page', index: Number(talent[1]), block: talentBlock };

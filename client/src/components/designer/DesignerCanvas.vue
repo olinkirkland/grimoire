@@ -100,7 +100,7 @@ const direction = useStepDirection(() => {
     if (!designer.draft) return -1;
     if (designer.view === 'catalog') return railPosition(designer.draft, { view: 'catalog' });
     const index = designer.view === 'talent' ? designer.talentIndex : designer.stepIndex;
-    return railPosition(designer.draft, { view: designer.view, index });
+    return railPosition(designer.draft, { view: designer.view === 'talent' ? 'talent' : 'step', index });
 });
 const blockList = ref<HTMLElement | null>(null);
 useSortableList(blockList, {
