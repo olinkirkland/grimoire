@@ -3,10 +3,13 @@
  * kind of Data (paths, talents, lists). For `uniqueName`, a name that clashes with one in `taken`
  * (any case, spaces around it ignored) gets " (2)" appended, or, when it already ends in "(n)", that number counts
  * up until the name is free: a second "Countermagic" becomes "Countermagic (2)", a second "Countermagic (2)" becomes
- * "Countermagic (3)".
+ * "Countermagic (3)". `copyName` names a copy, comparing names the same way.
  */
 
 const NUMBERED = /^(.*?)\s*\((\d+)\)$/;
+
+/** The "(copy)" or "(copy 2)" endings of a name, however many it has. */
+const COPY_ENDINGS = /(?:\s*\(copy(?: \d+)?\))+$/i;
 
 const key = (name: string) => name.trim().toLowerCase();
 
@@ -38,5 +41,19 @@ export function uniqueName(name: string, taken: Iterable<string>): string {
         (n) => `${base} (${n})`.trim(),
         (candidate) => used.has(key(candidate)),
         numbered ? Number(numbered[2]) + 1 : 2
+    );
+}
+
+/**
+ * The name of a copy of `name`: "<name> (copy)", then "<name> (copy 2)", "<name> (copy 3)"…, the first that no name
+ * in `taken` uses. A copy of a copy is numbered as another copy of the original.
+ */
+export function copyName(name: string, taken: Iterable<string>): string {
+    const base = name.trim().replace(COPY_ENDINGS, '');
+    const used = new Set([...taken].map(key));
+    return firstNumbered(
+        (n) => `${base} ${n === 1 ? '(copy)' : `(copy ${n})`}`.trim(),
+        (candidate) => used.has(key(candidate)),
+        1
     );
 }

@@ -58,10 +58,10 @@ export function newWorldDocument(id: string): WorldDocument {
     };
 }
 
-/** A deep copy of `document` under a new id, named "<name> (copy)". */
+/** A deep copy of `document` under a new id and name. */
 export function duplicateDocument(document: unknown, name: string, id: string): WorldDocument {
     const copy = JSON.parse(JSON.stringify(document ?? {})) as unknown;
-    return { ...record(copy), id, name: `${name} (copy)` };
+    return { ...record(copy), id, name };
 }
 
 /** Why a world file couldn't be imported. Each has an app text under `Worlds.import-error`. */
