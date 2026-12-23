@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-markov-fields>
+    <div class="flex flex-col gap-8" data-markov-fields>
         <TextInput
             :label="t('Designer.Suggestion.badge')"
             name="suggestion-badge"

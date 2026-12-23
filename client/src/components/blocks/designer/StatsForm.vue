@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="stats">
+    <div class="flex flex-col gap-8" data-designer-form="stats">
         <ListEditor
             :label="t('Designer.Field.stats')"
             name="stats"

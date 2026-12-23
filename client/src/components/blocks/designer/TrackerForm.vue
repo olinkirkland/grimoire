@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="tracker">
+    <div class="flex flex-col gap-8" data-designer-form="tracker">
         <TextInput
             :label="t('Designer.Field.label')"
             name="label"

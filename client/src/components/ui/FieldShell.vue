@@ -4,9 +4,10 @@
             :is="labelFor ? 'label' : 'span'"
             :id="labelId"
             class="field__label flex items-center gap-2"
+            :class="{ 'sr-only': hideLabel }"
             :for="labelFor"
         >
-            <small :class="{ 'sr-only': hideLabel }">{{ label }}</small>
+            <small>{{ label }}</small>
             <small v-if="optional" class="field__optional">{{ t('Designer.Field.optional') }}</small>
         </component>
         <slot></slot>

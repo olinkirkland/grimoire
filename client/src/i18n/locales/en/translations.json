@@ -163,8 +163,6 @@
             "reroll": "Re-roll {list}",
             "lock": "Lock {list}",
             "unlock": "Unlock {list}",
-            "preview": "Result",
-            "words": "Words in {list}",
             "use": "Use",
             "cancel": "Cancel",
             "markov": {

@@ -2,11 +2,10 @@
     <Card class="text-field">
         <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
             <span>{{ block.label }}</span>
-            <template v-if="listSuggestion" #append>
-                <SuggestionButtons :suggestion="listSuggestion" @fill="onInput" />
-            </template>
         </InputGroup>
-        <SuggestionFrame v-if="listSuggestion" :text="listSuggestion.text" />
+        <SuggestionFrame v-if="listSuggestion" :text="listSuggestion.text">
+            <SuggestionButtons :suggestion="listSuggestion" :class="{ 'mt-3': listSuggestion.text }" @fill="onInput" />
+        </SuggestionFrame>
         <MarkovSuggestionView
             v-else-if="block.suggestion?.type === 'markov'"
             :suggestion="block.suggestion"

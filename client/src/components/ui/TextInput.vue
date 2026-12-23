@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint" :error="error">
+    <FieldShell :label="label" :label-for="id" :optional="optional" :hint="hint" :error="error" :hide-label="hideLabel">
         <textarea
             v-if="multiline"
             :id="id"
@@ -41,6 +41,8 @@ const props = defineProps<{
     value: unknown;
     name?: string;
     optional?: boolean;
+    /** Hides the visible label; it stays for assistive tech. */
+    hideLabel?: boolean;
     multiline?: boolean;
     hint?: string;
     placeholder?: string;

@@ -14,8 +14,9 @@ import RichText from '@/components/ui/RichText.vue';
 import { useI18n } from 'vue-i18n';
 
 // The suggestion frame: a gray ribbon (the Text blocks' badge; `badge` replaces its "Suggestion"), and the designer's
-// prompt (italic plain text, or world markup with `markup`). A List Suggestion's buttons live inside the input
-// (InputGroup's append slot); a Markov Suggestion puts its controls in the default slot, under the text.
+// prompt (italic plain text, or world markup with `markup`). Both kinds of suggestion put their controls in the default
+// slot, under the text: a List Suggestion on an Input Text its Randomize and More options buttons, a Markov Suggestion
+// its name generator. (An Input Text List keeps its buttons inside each entry's input instead.)
 defineProps<{ text?: string; badge?: string; markup?: boolean }>();
 const { t } = useI18n();
 </script>

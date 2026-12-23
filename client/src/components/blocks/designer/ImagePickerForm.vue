@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="image-picker">
+    <div class="flex flex-col gap-8" data-designer-form="image-picker">
         <FieldShell :label="t('Designer.Field.images')">
             <div class="flex items-center justify-between gap-3">
                 <span class="image-picker-form__count" data-images-count>

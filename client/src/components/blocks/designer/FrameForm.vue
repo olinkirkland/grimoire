@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="frame">
+    <div class="flex flex-col gap-8" data-designer-form="frame">
         <SelectInput
             :label="t('Designer.Frame.style')"
             name="style"

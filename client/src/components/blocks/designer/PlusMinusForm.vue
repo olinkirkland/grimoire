@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-5" data-designer-form="plus-minus">
+    <div class="flex flex-col gap-8" data-designer-form="plus-minus">
         <TextInput
             :label="t('Designer.Field.pick-prompt')"
             name="prompt"

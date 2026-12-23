@@ -1,5 +1,5 @@
 <template>
-    <form class="world-settings flex flex-col gap-5" data-world-settings @submit.prevent>
+    <form class="world-settings flex flex-col gap-8" data-world-settings @submit.prevent>
         <label class="flex flex-col gap-1.5">
             <span class="world-settings__label">{{ t('Designer.Settings.name') }}</span>
             <input
