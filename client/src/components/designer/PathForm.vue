@@ -58,6 +58,7 @@
                 @update="set('tags', $event.length ? $event : undefined)"
                 @select="designer.setDataQuery($event)"
             />
+            <EffectList :value="fields.effects" @update="set('effects', $event)" />
         </form>
         <BlockProblems :issues="issues" />
     </div>
@@ -72,6 +73,7 @@ import { isRecord } from '@/utils/record';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
+import EffectList from './EffectList.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import RefSelect from '@/components/ui/RefSelect.vue';
 import ComboBox from '@/components/ui/ComboBox.vue';
@@ -80,7 +82,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 
 // A path's form on the Data canvas (by its place in the draft's `paths`): every field the path schema allows but its
 // name and id (those are in the drawer, `DataProperties`), its core talent (optional) picked from the core talents,
-// its other talents from the rest, and its problems.
+// its other talents from the rest, its effects, and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();

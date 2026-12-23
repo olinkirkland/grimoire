@@ -419,4 +419,23 @@ describe('TheDesignerPage: Data', () => {
         await type('[data-prerequisite] [data-field="message"]', '   ');
         expect(hint()).toContain('Not for characters with spellcaster');
     });
+
+    it('adds an effect to a path, changes its stat and amount, and removes it', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-filter="path"]');
+        await click('[data-data-item="path-0"] [data-action="select-data"]');
+        const effects = () => (useDesignerStore().draft?.paths as { effects?: unknown[] }[])[0].effects;
+        const add = findAll('[data-path-form] [data-action="list-add"]').at(-1);
+        expect(add?.textContent).toContain('Add effect');
+        add?.click();
+        await nextTick();
+        expect(effects()).toEqual([{ kind: 'stat', bind: 'stats', stat: 'brawn', amount: 1 }]);
+        await click('[data-effect] [data-field="stat"]');
+        await click('[data-select-options] [data-option="stats.wits"]');
+        await type('[data-effect] [data-field="amount"]', '-2');
+        expect(effects()).toEqual([{ kind: 'stat', bind: 'stats', stat: 'wits', amount: -2 }]);
+        await click('[data-list="effects"] [data-action="list-remove"]');
+        expect(effects()).toBeUndefined();
+    });
 });

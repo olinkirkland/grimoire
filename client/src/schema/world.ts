@@ -2,7 +2,7 @@ import { blockSchema } from '@/blocks/registry';
 import { trackerConfig } from '@/blocks/tracker';
 import { THEME_IDS } from '@/utils/theme';
 import { z } from 'zod';
-import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
+import { bindPathSchema, dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import { listSchema } from './list';
 import { sheetSchema } from './sheet';
 
@@ -11,6 +11,12 @@ export const stepSchema = z.strictObject({
     label: gameTextSchema,
     blocks: z.array(blockSchema)
 });
+
+/** One thing a path or talent adds to the answers of a character who has it. It is worked out live, never saved. */
+export const effectSchema = z.discriminatedUnion('kind', [
+    /** Adds `amount` (it may be negative) to a stat of the Stats block at `bind`: free, and past its max if need be. */
+    z.strictObject({ kind: z.literal('stat'), bind: bindPathSchema, stat: idSchema, amount: z.int() })
+]);
 
 export const pathSchema = z.strictObject({
     id: dataIdSchema,
@@ -23,7 +29,9 @@ export const pathSchema = z.strictObject({
     /** Non-core talents tied to the path: `path-only` pickers offer only these. */
     talents: z.array(dataIdSchema).optional(),
     /** What following this path gives, e.g. `spellcaster`; `tag` prerequisites read it. */
-    tags: z.array(idSchema).optional()
+    tags: z.array(idSchema).optional(),
+    /** What following this path adds to the character's answers. */
+    effects: z.array(effectSchema).optional()
 });
 
 export const trackerSchema = trackerConfig;
@@ -53,6 +61,8 @@ export const talentSchema = z.strictObject({
     tags: z.array(idSchema).optional(),
     /** Rules that must all hold for the talent to be picked. None means always available. */
     prerequisites: z.array(prerequisiteSchema).optional(),
+    /** What holding this talent adds to the character's answers. */
+    effects: z.array(effectSchema).optional(),
     trackers: z.array(trackerSchema).optional(),
     /** A talent with blocks gets its own page right after the step holding the talent picker. */
     blocks: z.array(blockSchema).optional()
@@ -75,6 +85,7 @@ export const worldSchema = z.strictObject({
 });
 
 export type Step = z.infer<typeof stepSchema>;
+export type Effect = z.infer<typeof effectSchema>;
 export type Path = z.infer<typeof pathSchema>;
 export type Tracker = z.infer<typeof trackerSchema>;
 export type Talent = z.infer<typeof talentSchema>;

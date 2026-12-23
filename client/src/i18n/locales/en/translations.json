@@ -117,7 +117,8 @@
         "Stats": {
             "points-left": "No points left to spend (of {total}) | 1 point left to spend (of {total}) | {left} points left to spend (of {total})",
             "lower": "Lower {stat}",
-            "raise": "Raise {stat}"
+            "raise": "Raise {stat}",
+            "bonus": "{amount} from {from}"
         },
         "Tracker": {
             "pool": "{count}d",
@@ -538,6 +539,14 @@
             "message": "Message",
             "players-see": "Players see: “{message}”",
             "no-message": "Pick a target to see the message players get."
+        },
+        "Effect": {
+            "title": "Effects",
+            "hint": "What it adds for a character who has it. A stat bonus costs no points and can go past the maximum.",
+            "no-stats": "Effects add to stats, and this system has no Stats block yet.",
+            "add": "Add effect",
+            "stat": "Stat",
+            "amount": "Add"
         },
         "Panel": {
             "label": "System contents",

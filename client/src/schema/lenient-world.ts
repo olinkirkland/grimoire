@@ -5,12 +5,14 @@ import type { z } from 'zod';
 import { record } from '@/utils/record';
 import { isThemeId } from '@/utils/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
+import { withoutBrokenEffects } from './effect-refs';
 import { readSheet, withoutSheetBoxes } from './lenient-sheet';
 import { withoutBrokenSources, withoutPayloadTargets, withoutSuggestions } from './lenient-trim';
 import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import type { List } from './list';
 import { listSchema } from './list';
-import { pathSchema, talentSchema, trackerSchema, type Path, type Step, type Talent, type Tracker } from './world';
+import { effectSchema, pathSchema, talentSchema, trackerSchema } from './world';
+import type { Effect, Path, Step, Talent, Tracker } from './world';
 import type { World } from './world';
 
 /** What a world falls back to when its own id or name can't be used. */
@@ -52,15 +54,26 @@ function readBlocks(value: unknown, depth = 0): Block[] {
     });
 }
 
+function readPath(input: unknown): Path | null {
+    const item = record(input);
+    if (!item) return null;
+    // Its effects are checked one by one, so one broken effect doesn't cost the whole path.
+    const { effects, ...rest } = item;
+    const shell = pathSchema.safeParse(rest);
+    if (!shell.success) return null;
+    return { ...shell.data, ...(effects !== undefined ? { effects: valid<Effect>(effects, effectSchema) } : {}) };
+}
+
 function readTalent(input: unknown): Talent | null {
     const item = record(input);
     if (!item) return null;
-    // Its blocks and trackers are checked one by one, so one broken block doesn't cost the whole talent.
-    const { blocks, trackers, ...rest } = item;
+    // Its blocks, trackers and effects are checked one by one, so one broken block doesn't cost the whole talent.
+    const { blocks, trackers, effects, ...rest } = item;
     const shell = talentSchema.safeParse(rest);
     if (!shell.success) return null;
     return {
         ...shell.data,
+        ...(effects !== undefined ? { effects: valid<Effect>(effects, effectSchema) } : {}),
         ...(blocks !== undefined ? { blocks: readBlocks(blocks) } : {}),
         ...(trackers !== undefined ? { trackers: valid<Tracker>(trackers, trackerSchema) } : {})
     };
@@ -98,7 +111,7 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
         ...(description.success ? { description: description.data } : {}),
         ...(isThemeId(doc.theme) ? { theme: doc.theme } : {}),
         lists,
-        paths: uniqueById(valid<Path>(doc.paths, pathSchema)),
+        paths: uniqueById(list(doc.paths).flatMap((item) => readPath(item) ?? [])),
         talents: uniqueById(list(doc.talents).flatMap((item) => readTalent(item) ?? [])),
         steps: uniqueById(list(doc.steps).flatMap((item) => readStep(item) ?? [])),
         ...(sheet ? { sheet } : {})
@@ -114,9 +127,10 @@ function pruneBrokenRefs(world: World): World {
         const found = crossRefIssues(current).filter(({ path }) => path.at(-2) !== 'images');
         if (!found.length) return current;
         // A suggestion that names a missing list loses only the suggestion, never its block; a block with several
-        // sources loses only the missing ones; a broken payload target loses only the payload write; a sheet loses
-        // only the boxes that show something missing.
-        const targets = withoutPayloadTargets(withoutSheetBoxes(current, found), found);
+        // sources loses only the missing ones; a broken payload target loses only the payload write; a path or
+        // talent loses only its broken effects; a sheet loses only the boxes that show something missing.
+        const effects = withoutBrokenEffects(withoutSheetBoxes(current, found), found);
+        const targets = withoutPayloadTargets(effects.world, effects.rest);
         const trimmed = withoutBrokenSources(
             targets.world,
             targets.rest.filter(({ path }) => !path.includes('suggestion'))

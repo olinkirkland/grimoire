@@ -1,4 +1,5 @@
 import type { Block, BlockTypeName } from '@/blocks/registry';
+import type { StatsBlock } from '@/blocks/stats';
 import type { SheetContentKind } from '@/schema/sheet';
 import type { World } from '@/schema/world';
 import { indexBinds } from '@/schema/world-index';
@@ -25,6 +26,19 @@ function nameOf(block: Block, bind: string): string {
     return label || bind;
 }
 
+/** Every stat of a Stats block, as the part of its answer: `stats.brawn`, called "stats: Brawn (stats.brawn)". */
+function statParts(block: StatsBlock): BindOption[] {
+    return block.stats.map((stat) => ({
+        value: `${block.bind}.${stat.id}`,
+        label: `${nameOf(block, block.bind)}: ${plain(stat.label) || stat.id} (${block.bind}.${stat.id})`
+    }));
+}
+
+/** The stats an effect can add to: those of every Stats block of the world. */
+export function statOptions(world: World): BindOption[] {
+    return [...indexBinds(world).values()].flatMap(({ block }) => (block.type === 'stats' ? statParts(block) : []));
+}
+
 /**
  * The answers of the world a box of this kind can be bound to, in the order of the steps, each named by its question
  * (and the bind when that differs). An answer box also offers the parts of a stats or plus-minus answer.
@@ -37,12 +51,7 @@ export function sheetBindOptions(world: World, kind: SheetContentKind): BindOpti
         const name = nameOf(block, bind);
         options.push({ value: bind, label: name === bind ? bind : `${name} (${bind})` });
         if (kind !== 'answer') continue;
-        if (block.type === 'stats')
-            for (const stat of block.stats)
-                options.push({
-                    value: `${bind}.${stat.id}`,
-                    label: `${name}: ${plain(stat.label) || stat.id} (${bind}.${stat.id})`
-                });
+        if (block.type === 'stats') options.push(...statParts(block));
         if (block.type === 'plus-minus')
             for (const side of ['plus', 'minus'] as const)
                 options.push({ value: `${bind}.${side}`, label: `${name}: ${side} (${bind}.${side})` });

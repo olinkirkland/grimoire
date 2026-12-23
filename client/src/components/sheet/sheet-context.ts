@@ -2,12 +2,13 @@ import type { FieldValue } from '@/schema/character';
 import type { Talent, World } from '@/schema/world';
 import { indexBinds, type BlockSite } from '@/schema/world-index';
 import { sourceOptions } from '@/utils/block-options';
+import { withEffects } from '@/utils/effects';
 import { isRecord } from '@/utils/record';
 import { heldTalentIds } from '@/utils/talent-answers';
 import { orderChosen } from '@/utils/talent-list';
 import { variableText } from '@/utils/text-variables';
 
-/** What every view of the sheet reads: the system and one character's answers (none for a blank sheet). */
+/** What every view of the sheet reads: the system and one character's answers with effects applied (none for a blank sheet). */
 export interface SheetContext {
     world: World;
     fields: Readonly<Record<string, FieldValue>>;
@@ -15,7 +16,8 @@ export interface SheetContext {
 }
 
 export function sheetContext(world: World, fields: Readonly<Record<string, FieldValue>> = {}): SheetContext {
-    return { world, fields, binds: indexBinds(world) };
+    const binds = indexBinds(world);
+    return { world, fields: withEffects(world, fields, binds), binds };
 }
 
 /** An answer as text, as `{{path}}` shows it; '' without one. */
