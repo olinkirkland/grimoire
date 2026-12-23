@@ -36,7 +36,7 @@
                     <RichText
                         v-if="option.description"
                         :text="option.description"
-                        class="choice__text secondary mt-2"
+                        class="secondary mt-2"
                     />
                 </ToggleCard>
             </li>

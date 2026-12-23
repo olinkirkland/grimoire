@@ -27,7 +27,7 @@
                 <!-- Over the row's left edge, in the gutter, as on canvas blocks; the only place a row is grabbed. -->
                 <DragHandle class="list-table__handle" />
                 <span class="list-table__cell list-table__id px-2.5 py-4" role="cell" data-cell="id">
-                    <span class="list-table__clamp">{{ item.id }}</span>
+                    <small class="list-table__clamp">{{ item.id }}</small>
                 </span>
                 <span class="list-table__cell px-2.5 py-4" role="cell" data-cell="name">
                     <span class="list-table__clamp">{{ item.label }}</span>

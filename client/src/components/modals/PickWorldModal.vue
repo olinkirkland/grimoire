@@ -1,10 +1,10 @@
 <template>
     <Modal :open="open" :title="t('Worlds.Pick.title')" class="pick-world" data-pick-world @close="emit('close')">
-        <p class="pick-world__intro">{{ t('Worlds.Pick.intro') }}</p>
+        <p class="pick-world__intro secondary">{{ t('Worlds.Pick.intro') }}</p>
         <ul class="pick-world__list flex flex-col gap-3" data-pick-list>
             <li v-for="entry in worldStore.entries" :key="entry.id">
                 <ListButton
-                    class="pick-world__card flex-col items-start gap-1 px-5 py-4"
+                    class="flex-col items-start gap-1 px-5 py-4"
                     :class="{ disabled: entry.problems > 0 }"
                     :disabled="entry.problems > 0"
                     :data-pick-row="entry.id"

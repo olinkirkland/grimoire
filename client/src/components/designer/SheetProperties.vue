@@ -1,7 +1,7 @@
 <template>
     <template v-if="box">
         <div class="flex items-center justify-between gap-3">
-            <h3 class="sheet-properties__title" data-sheet-box-name>{{ boxName(box.entry, t) }}</h3>
+            <h3 class="small-heading" data-sheet-box-name>{{ boxName(box.entry, t) }}</h3>
             <CloseButton @click="designer.clearSelection()" />
         </div>
         <SheetBoxForm
@@ -13,7 +13,7 @@
         <SheetBoxActions :page="box.page" :index="box.entry.index" :count="boxCount" />
     </template>
     <template v-else-if="pageShown">
-        <h3 class="sheet-properties__title" data-sheet-page-title>
+        <h3 class="small-heading" data-sheet-page-title>
             {{ t('Designer.Sheet.page-properties', { n: designer.pageIndex + 1 }) }}
         </h3>
         <div class="flex flex-col gap-2">
@@ -102,7 +102,6 @@ function onRemove() {
 </script>
 
 <style scoped lang="scss">
-.sheet-properties__title,
 .sheet-properties__rule {
     border: 0;
     border-top: 1px solid var(--surface-border);

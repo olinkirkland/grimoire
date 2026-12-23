@@ -86,6 +86,10 @@ h1 {
 // The logo as a page's own heading takes the heading size, not the 64px of the logo alone
 h1.logo {
     font-size: 4rem;
+
+    @media (max-width: 767.98px) {
+        font-size: 3rem;
+    }
 }
 
 // Title: solid dark bronze in Grimwild Light
