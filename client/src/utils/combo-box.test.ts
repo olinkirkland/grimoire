@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { removeAt } from './array';
-import { addValue, labelOf, matchingOptions, moveValue, normalizeOptions, valueForText } from './combo-box';
+import { addValue, labelOf, matchingOptions, moveValue, normalizeOptions, valueForText, wrapIndex } from './combo-box';
 
 const options = normalizeOptions([
     'magic',
@@ -47,5 +47,12 @@ describe('combo-box', () => {
         expect(moveValue(['a', 'b', 'c'], 2, 0)).toEqual(['c', 'a', 'b']);
         expect(moveValue(['a', 'b', 'c'], 1, 9)).toEqual(['a', 'c', 'b']);
         expect(moveValue(['a', 'b'], 4, 0)).toEqual(['a', 'b']);
+    });
+
+    it('moves the highlight with the up and down arrows, wrapping past the ends', () => {
+        expect([-1, 0, 2].map((index) => wrapIndex(index, 'ArrowDown', 3))).toEqual([0, 1, 0]);
+        expect([-1, 0, 2].map((index) => wrapIndex(index, 'ArrowUp', 3))).toEqual([2, 2, 1]);
+        expect(wrapIndex(0, 'Home', 3)).toBeNull();
+        expect(wrapIndex(-1, 'ArrowDown', 0)).toBeNull();
     });
 });
