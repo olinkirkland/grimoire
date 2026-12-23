@@ -261,13 +261,14 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
 }
 
 // A selected block or sheet box stays selected until something else is, its drawer's X is pressed or Escape is; a
-// press outside it does nothing. While a dialog is open, Escape closes the dialog instead.
+// press outside it does nothing, and neither does Escape in Test mode, where the drawer is locked. While a dialog is
+// open, Escape closes the dialog instead.
 
 /** Whether a block or a sheet box is selected. */
 const holdsBox = () => designer.selection?.kind === 'block' || designer.selection?.kind === 'box';
 
 function onKeydown(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || event.defaultPrevented || !holdsBox()) return;
+    if (event.key !== 'Escape' || event.defaultPrevented || designer.mode === 'test' || !holdsBox()) return;
     if (document.querySelector('[data-modal-backdrop]')) return;
     designer.clearSelection();
 }

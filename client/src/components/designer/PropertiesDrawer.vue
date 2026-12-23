@@ -1,6 +1,8 @@
 <template>
     <aside
-        class="properties-drawer flex flex-col gap-8 p-5 overflow-y-auto"
+        class="properties-drawer flex flex-col gap-8 p-5"
+        :class="testing ? 'inactive overflow-hidden' : 'overflow-y-auto'"
+        :inert="testing || undefined"
         :aria-label="t('Designer.Drawer.label')"
         data-properties-drawer
     >
@@ -104,9 +106,11 @@ import StepProperties from './StepProperties.vue';
 // headed by its type's name, with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
 // naming the frame with a button that selects it; or, with nothing selected, the step's
 // properties (for a step) or a note on when players see it and a button that opens the talent's properties in Data mode (for a talent page), then a
-// rule and the block palette for the step or talent page on the canvas.
+// rule and the block palette for the step or talent page on the canvas. In Test mode it only shows: it can't be clicked,
+// scrolled or tabbed into.
 const { t } = useI18n();
 const designer = useDesignerStore();
+const testing = computed(() => designer.mode === 'test');
 
 const blocks = computed(() =>
     designer.draft && designer.loaded && designer.blockOwner
