@@ -1,4 +1,5 @@
 import { statsConfig, type StatsBlock } from '@/blocks/stats';
+import { textListConfig, type TextListBlock } from '@/blocks/text-list';
 import { crossRefIssues } from '@/schema/cross-refs';
 import { pathSchema, talentSchema, type Path, type Talent, type World } from '@/schema/world';
 import type { BlockIssue } from './block-fields';
@@ -22,11 +23,12 @@ function talentShell(raw: unknown): unknown {
     return rest;
 }
 
-/** The draft's usable Stats blocks, from steps and talent pages: what effects can name. */
-function statsBlocks(document: WorldDocument): StatsBlock[] {
-    const found: StatsBlock[] = [];
+/** The draft's usable Stats and Input Text List blocks, from steps and talent pages: what effects can name. */
+function effectTargets(document: WorldDocument): (StatsBlock | TextListBlock)[] {
+    const found: (StatsBlock | TextListBlock)[] = [];
     eachBlock(document, (raw) => {
-        const result = raw.type === 'stats' ? statsConfig.safeParse(raw) : null;
+        const config = raw.type === 'stats' ? statsConfig : raw.type === 'text-list' ? textListConfig : null;
+        const result = config?.safeParse(raw);
         if (result?.success) found.push(result.data);
     });
     return found;
@@ -64,7 +66,7 @@ export function catalogIssues(document: WorldDocument): CatalogIssues {
         name: 'Draft',
         lists: {},
         // Only what effects can name; a step's own problems are not listed here.
-        steps: [{ id: 'stats', label: 'Stats', blocks: statsBlocks(document) }],
+        steps: [{ id: 'targets', label: 'Targets', blocks: effectTargets(document) }],
         paths: paths.map((item) => item.value),
         talents: talents.map((item) => item.value)
     };

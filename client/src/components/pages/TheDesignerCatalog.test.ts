@@ -435,7 +435,14 @@ describe('TheDesignerPage: Data', () => {
         await click('[data-select-options] [data-option="stats.wits"]');
         await type('[data-effect] [data-field="amount"]', '-2');
         expect(effects()).toEqual([{ kind: 'stat', bind: 'stats', stat: 'wits', amount: -2 }]);
-        await click('[data-list="effects"] [data-action="list-remove"]');
+        await click('[data-effect] [data-field="kind"]');
+        await click('[data-select-options] [data-option="list"]');
+        await click('[data-effect] [data-field="list"]');
+        await click('[data-select-options] [data-option="heritage.wises"]');
+        await type('[data-effect] [data-list="entries"] input', 'War');
+        expect(effects()).toEqual([{ kind: 'list', bind: 'heritage.wises', entries: ['War'] }]);
+        findAll('[data-list="effects"] [data-action="list-remove"]').at(-1)?.click();
+        await nextTick();
         expect(effects()).toBeUndefined();
     });
 });

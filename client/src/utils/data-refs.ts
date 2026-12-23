@@ -11,7 +11,7 @@ import type { WorldDocument } from './world-library';
  * What refers to what:
  * - a path: talent prerequisites of kind `path`;
  * - a talent: paths' `coreTalent` and `talents`, prerequisites of kind `talent`, and binds keyed by it
- *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget`, stat effects, `{{…}}` text variables
+ *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget`, effects, `{{…}}` text variables
  *   and the sheet);
  * - a list: option sources (`lists.<id>`), suggestion lists and the `{<id>}` braces of their templates.
  */

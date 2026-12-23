@@ -20,6 +20,30 @@ function mount(patch: Partial<TextListBlock>) {
     ({ root } = mountComponent(() => h(TextListView, { block }), { pinia }));
 }
 
+describe('TextListView added entries', () => {
+    it('shows the entries of the path after the slots, read-only, uncounted and unsaved', async () => {
+        mount({ count: 1, max: 2, growable: true });
+        const store = useCharacterStore();
+        const path = store.world?.paths.find(({ id }) => id === 'fighter');
+        if (!path) throw new Error('fixture changed');
+        path.effects = [{ kind: 'list', bind: 'personality.features', entries: ['Scarred'] }];
+        store.setField('path', 'fighter');
+        await nextTick();
+        const added = () => [...root.querySelectorAll('[data-added-entry]')];
+        expect(added()).toHaveLength(1);
+        expect(added()[0].textContent).toContain('Scarred');
+        expect(added()[0].textContent).toContain('from Fighter');
+        expect(added()[0].querySelector('input, button, a')).toBeNull();
+        // One slot of two is used, so the player can still add one.
+        expect(root.querySelectorAll('input')).toHaveLength(1);
+        expect(root.textContent).toContain('Add');
+        expect(store.character.fields['personality.features']).toBeUndefined();
+        store.setField('path', 'wizard');
+        await nextTick();
+        expect(added()).toHaveLength(0);
+    });
+});
+
 describe('TextListView remove link', () => {
     it('shows no link for fixed entries', () => {
         mount({ count: 3, growable: false });

@@ -94,7 +94,8 @@
         "TextList": {
             "add": "Add",
             "remove": "Remove",
-            "remove-entry": "Remove entry {n}"
+            "remove-entry": "Remove entry {n}",
+            "from": "from {from}"
         },
         "Choice": {
             "no-options": "Nothing to choose from yet. Earlier answers fill this list.",
@@ -542,11 +543,19 @@
         },
         "Effect": {
             "title": "Effects",
-            "hint": "What it adds for a character who has it. A stat bonus costs no points and can go past the maximum.",
-            "no-stats": "Effects add to stats, and this system has no Stats block yet.",
+            "hint": "What it adds for a character who has it. Bonuses cost no points and can go past the maximum. Added entries don't count against the list's limit.",
+            "no-targets": "Effects add to stats and lists, and this system has no Stats or Input Text List block yet.",
             "add": "Add effect",
+            "kind": "Kind",
+            "kinds": {
+                "stat": "Add to a stat",
+                "list": "Add entries to a list"
+            },
             "stat": "Stat",
-            "amount": "Add"
+            "amount": "Add",
+            "list": "List",
+            "entries": "Entries",
+            "add-entry": "Add entry"
         },
         "Panel": {
             "label": "System contents",

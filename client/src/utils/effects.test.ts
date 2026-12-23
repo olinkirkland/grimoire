@@ -1,11 +1,15 @@
 import { parseWorld, type World } from '@/schema';
+import { parseCharacter, type FieldValue } from '@/schema/character';
+import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { answerText, sheetContext, sheetStats } from '@/components/sheet/sheet-context';
 import type { Effect } from '@/schema/world';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
-import { statBonuses, withEffects } from './effects';
+import { validFields } from './character-fields';
+import { listEntries, statBonuses, withEffects } from './effects';
 
 const add = (stat: string, amount: number, bind = 'stats'): Effect => ({ kind: 'stat', bind, stat, amount });
+const entries = (bind: string, ...texts: string[]): Effect => ({ kind: 'list', bind, entries: texts });
 
 /** The test world with these effects on its Fighter path and on the Fighter's core talent. */
 function worldWith(fighter: Effect[], mastery: Effect[] = []): World {
@@ -58,6 +62,45 @@ describe('effects', () => {
             blocks: step.blocks.filter((block) => block.type !== 'talent-picker')
         }));
         expect(withEffects(world, { path: 'fighter', stats: { brawn: 1 } }).stats).toEqual({ brawn: 2 });
+    });
+
+    it('adds entries to a list after the player’s own, naming where each comes from', () => {
+        const world = worldWith([entries('heritage.wises', 'War', ' ')], [entries('heritage.wises', 'Blades')]);
+        const fields = { path: 'fighter', 'heritage.wises': ['Woods'] };
+        expect(withEffects(world, fields)['heritage.wises']).toEqual(['Woods', 'War', 'Blades']);
+        expect(listEntries(world, fields, 'heritage.wises')).toEqual([
+            { text: 'War', from: 'Fighter' },
+            { text: 'Blades', from: 'Weapon Mastery' }
+        ]);
+        expect(fields['heritage.wises']).toEqual(['Woods']);
+        expect(withEffects(world, { path: 'fighter' })['heritage.wises']).toEqual(['War', 'Blades']);
+        expect(answerText(sheetContext(world, fields), 'heritage.wises')).toBe('Woods, War, Blades');
+        expect(listEntries(world, { ...fields, path: 'wizard' }, 'heritage.wises')).toEqual([]);
+    });
+
+    it('skips entries for something that is not a list, or for the page of a talent not held', () => {
+        const world = worldWith([entries('talents.spellcraft.theorems', 'Gate')]);
+        const fields = { path: 'fighter' };
+        expect(withEffects(world, fields)).toBe(fields);
+        world.paths[0].effects = [entries('stats', 'x'), entries('nope', 'x')];
+        const other = { path: world.paths[0].id };
+        expect(withEffects(world, other)).toBe(other);
+    });
+
+    it('lets a pick be an entry an effect adds to its source, until the effect is gone', () => {
+        const character = sampleCharacter();
+        const fields: Record<string, FieldValue> = { ...character.fields };
+        const pick = Object.keys(fields).find((bind) => bind.startsWith('talents.mastered-theorem.'));
+        if (!pick) throw new Error('fixture changed');
+        fields[pick] = 'Added Gate';
+        const plain = worldWith([]);
+        const world = structuredClone(plain);
+        for (const path of world.paths)
+            if (path.id === 'wizard') path.effects = [entries('talents.spellcraft.theorems', 'Added Gate')];
+        expect(parseCharacter({ ...character, fields }, world).ok).toBe(true);
+        expect(validFields(fields, world)[pick]).toBe('Added Gate');
+        expect(parseCharacter({ ...character, fields }, plain).ok).toBe(false);
+        expect(pick in validFields(fields, plain)).toBe(false);
     });
 
     it('shows the totals on the sheet and in its text, and leaves a blank sheet blank', () => {
