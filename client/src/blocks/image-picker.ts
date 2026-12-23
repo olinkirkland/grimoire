@@ -2,6 +2,7 @@ import { bindPathSchema, dataIdSchema } from '@/schema/primitives';
 import { IMAGE_IDS, isHttpsUrl } from '@/utils/images';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { freshBind } from './default-refs';
 
 /**
  * A grid of built-in images to pick one from, and with `allowUrl` a field for an image URL of the player's own.
@@ -40,6 +41,7 @@ export function imagePickerValue(config: Pick<ImagePickerBlock, 'images' | 'allo
 export const imagePickerBlock = {
     type: 'image-picker',
     config: imagePickerConfig,
+    defaultBlock: (refs) => ({ type: 'image-picker', allowUrl: true, bind: freshBind('image', refs.binds) }),
     refs: (config) => ({ bind: config.bind }),
     value: (config) => imagePickerValue(config),
     // An image id from an older catalog, or a URL the block no longer allows, costs the character only its image.

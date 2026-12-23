@@ -1,6 +1,7 @@
 import { bindPathSchema, gameTextSchema, idSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { freshBind } from './default-refs';
 
 const statSchema = z.strictObject({
     id: idSchema,
@@ -33,6 +34,17 @@ export type StatsBlock = z.infer<typeof statsConfig>;
 export const statsBlock = {
     type: 'stats',
     config: statsConfig,
+    defaultBlock: (refs) => ({
+        type: 'stats',
+        stats: [
+            { id: 'strength', label: 'Strength' },
+            { id: 'wits', label: 'Wits' }
+        ],
+        base: 1,
+        points: 2,
+        max: 3,
+        bind: freshBind('stats', refs.binds)
+    }),
     refs: (config) => ({ bind: config.bind }),
     value: (config) => {
         const rating = z.int().min(config.base).max(config.max);

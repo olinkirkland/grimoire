@@ -6,8 +6,9 @@ import { inputType, leafBlockConfigs, leafBlockTypes, type LeafBlock } from './l
 export type { LeafBlock } from './leaf-blocks';
 
 /**
- * Every block type. Adding a type that holds no other blocks means writing its module and listing it in
- * `leaf-blocks.ts` (its type and its config); `blockSchema` and frames pick it up from there.
+ * Every block type. Adding a type that holds no other blocks means writing its module, listing it in `leafBlockTypes`
+ * (`leaf-blocks.ts`), and giving it a player view, a designer form and its translations (`Designer.Blocks.<type>`).
+ * `blockSchema` and frames pick it up from the list.
  */
 export const blockTypes = [...leafBlockTypes, frameBlock] as const;
 

@@ -57,7 +57,6 @@
         "copied": "Copied {path}",
         "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This system has 1 error | This system has {count} errors",
-        "no-world": "No system is loaded.",
         "Reset": {
             "button": "Reset IndexedDB",
             "title": "Reset IndexedDB?",
@@ -77,9 +76,7 @@
         "confirm-delete": "Delete"
     },
     "Create": {
-        "title": "Create a character",
         "pages": "Steps",
-        "next": "Next",
         "finish": "Finish",
         "home": "Home",
         "path-of": "Path of the {path}",
@@ -198,7 +195,6 @@
         "loading": "Opening the character…",
         "not-found": "There's no saved character here. It may have been deleted.",
         "back-home": "Back to your characters",
-        "no-world": "The system couldn't be loaded, so the character can't be shown.",
         "coming-later": "The character sheet is coming later."
     },
     "CharacterIO": {
@@ -255,7 +251,6 @@
             "edit": "Edit",
             "test": "Test"
         },
-        "problems": "No problems | 1 problem | {count} problems",
         "no-problems": "No problems",
         "more-problems": "+{count} other problem | +{count} other problems",
         "save": "Save",
@@ -435,10 +430,6 @@
             "pick-prompt-hint": "Shown above the options. Use **bold** and _italic_.",
             "pick-example": "Example",
             "pick-example-hint": "Shown after the prompt in muted italics, e.g. \"e.g., Brave and rash, **not** quiet.\"",
-            "lists": "Lists",
-            "add-list": "Add list",
-            "target": "Target",
-            "target-hint": "The bind of the field the word goes into.",
             "stats": "Stats",
             "add-stat": "Add stat",
             "stat-label": "Name",
@@ -481,8 +472,7 @@
         },
         "Catalog": {
             "untitled-path": "Untitled path",
-            "untitled-talent": "Untitled talent",
-            "also": "Also: {names}"
+            "untitled-talent": "Untitled talent"
         },
         "Path": {
             "title": "Path",

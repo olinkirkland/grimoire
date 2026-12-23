@@ -58,6 +58,18 @@ describe('world library store', () => {
         expect(store.duplicate('nope')).toBeNull();
     });
 
+    it('numbers repeated copies, also when a copy is duplicated', () => {
+        const store = useWorldStore();
+        const nameOfCopy = (id: string) => store.worldById(store.duplicate(id) ?? '')?.name;
+        expect(nameOfCopy(DEFAULT_WORLD_ID)).toBe('Grimwild (copy)');
+        expect(nameOfCopy(DEFAULT_WORLD_ID)).toBe('Grimwild (copy 2)');
+        for (const [name, next] of [
+            ['Grimwild (copy)', 'Grimwild (copy 3)'],
+            ['Grimwild (copy 2)', 'Grimwild (copy 4)']
+        ])
+            expect(nameOfCopy(store.entries.find((entry) => entry.name === name)?.id ?? '')).toBe(next);
+    });
+
     it('imports a valid world, giving it a new id when its id is taken', () => {
         const store = useWorldStore();
         const own = store.importText(JSON.stringify({ ...testWorld, id: 'my-world', name: 'Mine' }));

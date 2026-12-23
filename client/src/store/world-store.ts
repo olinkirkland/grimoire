@@ -1,6 +1,7 @@
 import type { ValidationError, World } from '@/schema';
 import { mergeStored } from '@/utils/merge-stored';
 import { deleteItem, onStoredChange, readItems, WORLDS_KEY, writeItem } from '@/utils/storage-util';
+import { copyName } from '@/utils/unique-name';
 import {
     duplicateDocument,
     freshWorldId,
@@ -144,11 +145,17 @@ export const useWorldStore = defineStore('world', () => {
         return add(newWorldDocument(freshWorldId(has)));
     }
 
-    /** Adds a copy of a world under a new id, named "… (copy)". Returns its id, or null if there is none by that id. */
+    /**
+     * Adds a copy of a world under a new id, named "… (copy)", or "… (copy 2)" and so on when that name is taken.
+     * Returns its id, or null if there is none by that id.
+     */
     function duplicate(id: string): string | null {
         const document = documents.value.find((candidate) => candidate.id === id);
         if (!document) return null;
-        const name = worldById(id)?.name ?? id;
+        const name = copyName(
+            worldById(id)?.name ?? id,
+            entries.value.map((entry) => entry.name)
+        );
         return add(duplicateDocument(document, name, freshWorldId(has)));
     }
 

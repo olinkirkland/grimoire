@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { firstNumbered, nextFreeName, uniqueName } from './unique-name';
+import { copyName, firstNumbered, nextFreeName, uniqueName } from './unique-name';
 
 describe('uniqueName', () => {
     it('keeps a free name, trimmed', () => {
@@ -26,6 +26,35 @@ describe('uniqueName', () => {
 
     it('handles a name that is only a number in brackets', () => {
         expect(uniqueName('(1)', ['(1)'])).toBe('(2)');
+    });
+});
+
+describe('copyName', () => {
+    it('numbers copies from the second on', () => {
+        expect(copyName('Grimwild', ['Grimwild'])).toBe('Grimwild (copy)');
+        expect(copyName('Grimwild', ['Grimwild', 'Grimwild (copy)'])).toBe('Grimwild (copy 2)');
+        expect(copyName('Grimwild', ['Grimwild (copy)', 'Grimwild (copy 2)'])).toBe('Grimwild (copy 3)');
+    });
+
+    it('takes the first free number', () => {
+        expect(copyName('Grimwild', ['Grimwild (copy)', 'Grimwild (copy 3)'])).toBe('Grimwild (copy 2)');
+        expect(copyName('Grimwild (copy 2)', ['Grimwild (copy 2)'])).toBe('Grimwild (copy)');
+    });
+
+    it('numbers a copy of a copy as a copy of the original', () => {
+        const taken = ['Grimwild', 'Grimwild (copy)', 'Grimwild (copy 2)'];
+        for (const name of [...taken, 'Grimwild (copy) (copy)'])
+            expect(copyName(name, taken), name).toBe('Grimwild (copy 3)');
+    });
+
+    it('ignores case and spaces around names', () => {
+        expect(copyName(' grimwild ', [' GRIMWILD (Copy) '])).toBe('grimwild (copy 2)');
+    });
+
+    it('leaves other endings alone, and handles a name that is only an ending', () => {
+        expect(copyName('Grimwild (2)', [])).toBe('Grimwild (2) (copy)');
+        expect(copyName('Photocopy', [])).toBe('Photocopy (copy)');
+        expect(copyName('(copy)', ['(copy)'])).toBe('(copy 2)');
     });
 });
 

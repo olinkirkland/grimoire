@@ -1,6 +1,7 @@
 import { bindPathSchema, gameTextSchema, sourceRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { defaultSource, freshBind } from './default-refs';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 
 /**
@@ -24,6 +25,13 @@ export type PlusMinusBlock = z.infer<typeof plusMinusConfig>;
 export const plusMinusBlock = {
     type: 'plus-minus',
     config: plusMinusConfig,
+    defaultBlock: (refs) => ({
+        type: 'plus-minus',
+        source: defaultSource(refs),
+        plus: 2,
+        minus: 1,
+        bind: freshBind('traits', refs.binds)
+    }),
     refs: (config) => ({ bind: config.bind, sources: [{ key: ['source'], ref: config.source }] }),
     value: (config, ctx) => {
         const option = optionIdSchema(resolveOptionIds(config.source, ctx));

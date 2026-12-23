@@ -63,6 +63,7 @@ export const frameConfig = buildFrameConfig();
 export const frameBlock = {
     type: 'frame',
     config: frameConfig,
+    defaultBlock: () => ({ type: 'frame', style: 'none', layout: 'vertical', blocks: [] }),
     refs: () => ({})
 } satisfies BlockType<FrameBlock>;
 

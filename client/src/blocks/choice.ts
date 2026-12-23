@@ -1,6 +1,7 @@
 import { bindPathSchema, sourceRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType, RefSite } from './block-type';
+import { defaultSource, freshBind } from './default-refs';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 
 /**
@@ -24,6 +25,12 @@ export type ChoiceBlock = z.infer<typeof choiceConfig>;
 export const choiceBlock = {
     type: 'choice',
     config: choiceConfig,
+    defaultBlock: (refs) => ({
+        type: 'choice',
+        source: defaultSource(refs),
+        pick: 1,
+        bind: freshBind('choice', refs.binds)
+    }),
     refs: (config) => {
         const sources: RefSite[] = Array.isArray(config.source)
             ? config.source.map((ref, i) => ({ key: ['source', i], ref }))

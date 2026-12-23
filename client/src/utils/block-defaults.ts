@@ -1,59 +1,9 @@
-import type { Block, BlockTypeName } from '@/blocks/registry';
-import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
-import type { DraftRefs } from './block-fields';
-import { nextFreeName } from './unique-name';
+import type { DraftRefs } from '@/blocks/default-refs';
+import { getBlockType, type Block, type BlockTypeName } from '@/blocks/registry';
 
-/**
- * The block the palette adds for each type: valid by its own schema, with a bind no other block of the draft
- * uses, and references to the draft's first list or bind where it has one. The texts are world content (like
- * `NEW_STEP_LABEL`), written into the world, not app text.
- */
-
-/** `base`, or `base-2`, `base-3`… whichever no bind of `taken` is. */
-export function freshBind(base: string, taken: readonly string[]): string {
-    return nextFreeName(base, taken, '-');
-}
-
+/** The block the palette adds for a type (see `BlockType.defaultBlock`). */
 export function defaultBlock(type: BlockTypeName, refs: DraftRefs): Block {
-    const bind = (base: string) => freshBind(base, refs.binds);
-    const list = `${LIST_PREFIX}${refs.lists[0] ?? 'words'}`;
-    const source = refs.lists.length ? list : PATHS_SOURCE;
-    switch (type) {
-        case 'text':
-            return { type, badge: 'Guide', body: 'Tell the player what to do here.' };
-        case 'text-field':
-            return { type, label: 'Name', bind: bind('name') };
-        case 'image-picker':
-            return { type, allowUrl: true, bind: bind('image') };
-        case 'text-list':
-            return { type, count: 3, bind: bind('list') };
-        case 'choice':
-            return { type, source, pick: 1, bind: bind('choice') };
-        case 'plus-minus':
-            return { type, source, plus: 2, minus: 1, bind: bind('traits') };
-        case 'stats':
-            return {
-                type,
-                stats: [
-                    { id: 'strength', label: 'Strength' },
-                    { id: 'wits', label: 'Wits' }
-                ],
-                base: 1,
-                points: 2,
-                max: 3,
-                bind: bind('stats')
-            };
-        case 'talent-picker':
-            return {
-                type,
-                pathFrom: refs.binds.includes('path') ? 'path' : (refs.binds[0] ?? 'path'),
-                mode: 'path-only',
-                picks: 2,
-                bind: bind('talents')
-            };
-        case 'tracker':
-            return { type, label: 'Tracker', kind: 'boxes', count: 3 };
-        case 'frame':
-            return { type, style: 'none', layout: 'vertical', blocks: [] };
-    }
+    const blockType = getBlockType(type);
+    if (!blockType) throw new Error(`Unknown block type "${type}"`);
+    return blockType.defaultBlock(refs);
 }
