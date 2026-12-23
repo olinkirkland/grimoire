@@ -8,7 +8,7 @@ import { heldTalentIds } from '@/utils/talent-answers';
 import { orderChosen } from '@/utils/talent-list';
 import { variableText } from '@/utils/text-variables';
 
-/** What every view of the sheet reads: the system and one character's answers with effects applied (none for a blank sheet). */
+/** What every view of the sheet reads: the system and one character's answers, effects applied (none when blank). */
 export interface SheetContext {
     world: World;
     fields: Readonly<Record<string, FieldValue>>;
