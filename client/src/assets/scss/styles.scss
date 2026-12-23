@@ -147,13 +147,13 @@ h5,
     // notched right end) cuts the V notches so they never stretch with the label width.
     background-color: var(--badge-color);
     color: var(--background);
-    height: 2rem;
+    height: 1.8rem; // Fits in one line of text
     padding: 0 1rem;
     margin-right: 0.4rem;
     mask-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 20'%3E%3Cpath d='M0 0H5V20H0L5 10Z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 18'%3E%3Cpath d='M0 0H5V18H0L5 9Z'/%3E%3C/svg%3E"),
         linear-gradient(#000, #000),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 20'%3E%3Cpath d='M0 0H5L0 10L5 20H0Z'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 18'%3E%3Cpath d='M0 0H5L0 9L5 18H0Z'/%3E%3C/svg%3E");
     mask-repeat: no-repeat;
     mask-size:
         0.5rem 100%,
@@ -163,6 +163,31 @@ h5,
         left center,
         center,
         right center;
+}
+
+// Haunted City's ribbon is distressed: deeper notches, small nicks in both edges and a faint crease ("Nicked", badge 1 in
+// design/haunted-badges/). The nicked middle repeats under the label, between the two ends in the padding.
+[data-theme='haunted-city'] :is(h5, .ribbon) {
+    padding: 0 1.2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 43 18' width='43' height='18'%3E%3Cpath d='M30 0L26 18' stroke='black' stroke-opacity='0.12' stroke-width='.7' fill='none'/%3E%3Cpath d='M30.9 0L26.9 18' stroke='white' stroke-opacity='0.08' stroke-width='.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 4.3rem 1.8rem;
+    background-origin: border-box;
+    mask-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' width='12' height='18'%3E%3Cpath d='M12 0H0L6 9L0 18H12Z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 43 18' width='43' height='18'%3E%3Cpath d='M0,0 31.8,0 33,2.4 34,2.3 34.1,0 35.3,0 37,2.1 38.1,0 43,0 43,18 34.6,18 33,16.4 30.3,18 24.9,18 24,15.8 22.4,18 15.8,18 14,15.5 11.1,18 0,18z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' width='12' height='18'%3E%3Cpath d='M0 0H12L6 9L12 18H0Z'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat, repeat-x, no-repeat;
+    mask-size:
+        1.2rem 1.8rem,
+        4.3rem 1.8rem,
+        1.2rem 1.8rem;
+    mask-position:
+        left top,
+        0 0,
+        right top;
+    mask-origin: border-box, content-box, border-box;
+    mask-clip: border-box, content-box, border-box;
 }
 
 p {
