@@ -39,7 +39,11 @@ function partKeys(block: Block): string[] {
 }
 
 /** Why `path` shows nothing in this world, or `null` when some block answers it. */
-export function variableProblem(world: World, path: string, binds = indexBinds(world)): string | null {
+export function variableProblem(
+    world: World,
+    path: string,
+    binds: ReadonlyMap<string, BlockSite> = indexBinds(world)
+): string | null {
     const target = variableTarget(binds, path);
     if (!target) return `"{{${path}}}" shows nothing: no block binds "${path}"`;
     if (target.key === undefined) return null;
@@ -103,7 +107,12 @@ function blockValue(target: VariableTarget, world: World, fields: Fields): strin
  * number as written, stats as "Brawn 2, Wits 1" and a plus-minus answer as "+Brave, −Patient". `''` when there is
  * no answer yet or no block answers the path. The result is plain text, never markup.
  */
-export function variableText(world: World, fields: Fields, path: string, binds = indexBinds(world)): string {
+export function variableText(
+    world: World,
+    fields: Fields,
+    path: string,
+    binds: ReadonlyMap<string, BlockSite> = indexBinds(world)
+): string {
     const target = variableTarget(binds, path);
     return target ? blockValue(target, world, fields).trim() : '';
 }

@@ -2205,5 +2205,182 @@
                 }
             ]
         }
-    ]
+    ],
+    "sheet": {
+        "pages": [
+            {
+                "orientation": "landscape",
+                "boxes": [
+                    {
+                        "x": 0.025,
+                        "y": 0.035,
+                        "w": 0.13,
+                        "h": 0.21,
+                        "style": "plain",
+                        "content": {
+                            "kind": "image",
+                            "bind": "identity.portrait"
+                        }
+                    },
+                    {
+                        "x": 0.165,
+                        "y": 0.035,
+                        "w": 0.21,
+                        "h": 0.09,
+                        "title": "Name",
+                        "style": "outlined",
+                        "content": {
+                            "kind": "answer",
+                            "bind": "identity.name"
+                        }
+                    },
+                    {
+                        "x": 0.385,
+                        "y": 0.035,
+                        "w": 0.105,
+                        "h": 0.09,
+                        "title": "Path",
+                        "style": "outlined",
+                        "content": {
+                            "kind": "answer",
+                            "bind": "path"
+                        }
+                    },
+                    {
+                        "x": 0.165,
+                        "y": 0.135,
+                        "w": 0.325,
+                        "h": 0.11,
+                        "title": "About",
+                        "style": "outlined",
+                        "fill": true,
+                        "content": {
+                            "kind": "text",
+                            "body": "**Heritage** {{heritage.name}}\n**Background** {{background}}\n**Features** {{personality.features}}"
+                        }
+                    },
+                    {
+                        "x": 0.025,
+                        "y": 0.265,
+                        "w": 0.465,
+                        "h": 0.15,
+                        "title": "Stats",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "stats",
+                            "bind": "stats"
+                        }
+                    },
+                    {
+                        "x": 0.025,
+                        "y": 0.435,
+                        "w": 0.225,
+                        "h": 0.2,
+                        "title": "Traits",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "choices",
+                            "bind": "personality.traits",
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "x": 0.265,
+                        "y": 0.435,
+                        "w": 0.225,
+                        "h": 0.2,
+                        "title": "Desires",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "choices",
+                            "bind": "personality.desires",
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "x": 0.025,
+                        "y": 0.655,
+                        "w": 0.225,
+                        "h": 0.31,
+                        "title": "Marks",
+                        "style": "outlined",
+                        "content": {
+                            "kind": "marks",
+                            "rows": [
+                                {
+                                    "label": "Spark",
+                                    "count": 2
+                                },
+                                {
+                                    "label": "Thread",
+                                    "shape": "circle",
+                                    "count": 2
+                                },
+                                {
+                                    "label": "Experience",
+                                    "count": 2
+                                },
+                                {
+                                    "count": 3
+                                },
+                                {
+                                    "count": 4
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "x": 0.265,
+                        "y": 0.655,
+                        "w": 0.225,
+                        "h": 0.31,
+                        "title": "Bonds",
+                        "style": "bar",
+                        "fill": true,
+                        "content": {
+                            "kind": "write-in",
+                            "lines": 6
+                        }
+                    },
+                    {
+                        "x": 0.51,
+                        "y": 0.035,
+                        "w": 0.465,
+                        "h": 0.71,
+                        "title": "{{path}} Talents",
+                        "style": "bar",
+                        "content": {
+                            "kind": "talents"
+                        }
+                    },
+                    {
+                        "x": 0.51,
+                        "y": 0.765,
+                        "w": 0.33,
+                        "h": 0.2,
+                        "title": "Notes",
+                        "style": "plain",
+                        "fill": true,
+                        "content": {
+                            "kind": "write-in"
+                        }
+                    },
+                    {
+                        "x": 0.855,
+                        "y": 0.765,
+                        "w": 0.12,
+                        "h": 0.2,
+                        "style": "plain",
+                        "content": {
+                            "kind": "image",
+                            "image": "high-fantasy.gnome-wizard"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
 }

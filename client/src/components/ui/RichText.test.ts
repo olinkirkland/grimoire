@@ -33,6 +33,12 @@ describe('RichText variables', () => {
         expect(element?.textContent).toBe('Born ….');
     });
 
+    it('shows the `empty` text instead, also when that is nothing', () => {
+        const { root } = mountComponent(() => h(RichText, { text: 'Born {{a}}.', variable: () => '', empty: '' }));
+        expect(root.textContent).toBe('Born .');
+        expect(root.querySelector('.rich-text__variable--empty')).not.toBeNull();
+    });
+
     it('keeps a variable as written without a resolver', async () => {
         const { element } = await render('Born {{heritage.name}}.');
         expect(element?.textContent).toBe('Born {{heritage.name}}.');

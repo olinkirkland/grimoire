@@ -4,6 +4,7 @@ import { THEME_IDS } from '@/utils/theme';
 import { z } from 'zod';
 import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import { listSchema } from './list';
+import { sheetSchema } from './sheet';
 
 export const stepSchema = z.strictObject({
     id: idSchema,
@@ -68,7 +69,9 @@ export const worldSchema = z.strictObject({
     lists: z.record(dataIdSchema, listSchema),
     paths: z.array(pathSchema),
     talents: z.array(talentSchema),
-    steps: z.array(stepSchema)
+    steps: z.array(stepSchema),
+    /** The printed character sheet. A world without one has no sheet to show. */
+    sheet: sheetSchema.optional()
 });
 
 export type Step = z.infer<typeof stepSchema>;

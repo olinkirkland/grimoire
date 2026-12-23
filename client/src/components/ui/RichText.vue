@@ -8,11 +8,11 @@ import { computed, h, type FunctionalComponent, type VNodeChild } from 'vue';
 
 // World text with `**bold**`, `_italic_` and line breaks, rendered as elements (never as HTML). With `variable`,
 // each `{{bind.path}}` shows what it returns, as plain text (an answer is never read as HTML or markup); an empty
-// answer shows a muted "…" so the sentence still reads. Without it, a variable stays as written.
-const props = withDefaults(defineProps<{ text: string; tag?: string; variable?: (path: string) => string }>(), {
-    tag: 'p',
-    variable: undefined
-});
+// answer shows a muted "…" (or the `empty` text) so the sentence still reads. Without it, a variable stays as written.
+const props = withDefaults(
+    defineProps<{ text: string; tag?: string; variable?: (path: string) => string; empty?: string }>(),
+    { tag: 'p', variable: undefined, empty: '…' }
+);
 
 const nodes = computed(() => parseMarkup(props.text));
 
@@ -20,7 +20,7 @@ function renderVariable(path: string): VNodeChild {
     if (!props.variable) return `{{${path}}}`;
     const value = props.variable(path);
     if (value) return h('span', { class: 'rich-text__variable', 'data-variable': path }, value);
-    return h('span', { class: 'rich-text__variable rich-text__variable--empty', 'data-variable': path }, '…');
+    return h('span', { class: 'rich-text__variable rich-text__variable--empty', 'data-variable': path }, props.empty);
 }
 
 function render(list: MarkupNode[]): VNodeChild[] {

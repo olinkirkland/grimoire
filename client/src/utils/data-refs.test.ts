@@ -56,6 +56,29 @@ describe('renameDataId', () => {
         expect(text(before)).toEqual(text(world()));
     });
 
+    it("renames a talent in the sheet's titles, texts and binds", () => {
+        const box = { x: 0, y: 0, w: 0.5, h: 0.5, style: 'plain' };
+        const document = {
+            ...world(),
+            sheet: {
+                pages: [
+                    {
+                        orientation: 'portrait',
+                        boxes: [
+                            { ...box, title: '{{talents.a.x}}', content: { kind: 'answer', bind: 'talents.a.x' } },
+                            { ...box, content: { kind: 'text', body: 'Of {{ talents.a.x }}, {{talents.ab.x}}' } }
+                        ]
+                    }
+                ]
+            },
+            talents: [{ id: 'a' }, { id: 'ab' }]
+        } as WorldDocument;
+        const sheet = JSON.stringify(renameDataId(document, 'talent', 0, 'b').sheet);
+        expect(sheet).toContain('"title":"{{talents.b.x}}"');
+        expect(sheet).toContain('"bind":"talents.b.x"');
+        expect(sheet).toContain('Of {{ talents.b.x }}, {{talents.ab.x}}');
+    });
+
     it('renames a list used as an option source', () => {
         const after = renameDataId(world(), 'list', 'magic.schools', 'magic.colleges');
         expect(parseWorld(after).ok).toBe(true);
