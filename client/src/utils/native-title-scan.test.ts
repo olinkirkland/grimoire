@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 // No native `title` hover text (#145): controls show hints with `v-tooltip` (directives/tooltip.ts) and keep an
 // `aria-label`. `title` stays allowed on <img> (its alt-like caption) and on components whose `title` is a prop.
 const SRC = join(__dirname, '..');
-const ALLOWED_TAGS = new Set(['img', 'Modal', 'ConfirmModal', 'ListCard']);
+const ALLOWED_TAGS = new Set(['img', 'Modal', 'ConfirmModal']);
 
 function vueFiles(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
