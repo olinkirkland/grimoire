@@ -15,7 +15,7 @@
             <span class="rail-item__label grow">{{ label }}</span>
             <slot name="end"></slot>
         </button>
-        <DragHandle v-if="handle" class="rail-item__handle px-5" :item="label" />
+        <DragHandle v-if="handle" class="rail-item__handle px-5" />
     </li>
 </template>
 

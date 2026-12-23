@@ -14,7 +14,8 @@ describe('catalog issues', () => {
                 { id: 'fighter', name: 'Fighter', description: 'Fights.', coreTalent: 'mastery' },
                 { id: 'Bad Id', name: 'Bad', description: 'x', coreTalent: 'mastery' },
                 { id: 'wizard', name: 'Wizard', description: 'Casts.', coreTalent: 'ghost', talents: ['lost', 'nope'] },
-                { id: 'rogue', name: 'Rogue', description: 'Sneaks.' }
+                { id: 'rogue', name: 'Rogue', description: 'Sneaks.', coreTalent: '' },
+                { id: 'monk', name: 'Monk', description: 'Meditates.' }
             ],
             talents: [
                 'junk',
@@ -42,6 +43,8 @@ describe('catalog issues', () => {
             'talents[1]: "nope" is not an existing talent'
         ]);
         expect(messages(issues.paths.get(3))[0]).toMatch(/^coreTalent: /);
+        // No core talent at all is fine.
+        expect(issues.paths.get(4)).toBeUndefined();
         expect(issues.talents.get(0)?.length).toBeGreaterThan(0);
         // A page's blocks are checked by their own forms.
         expect(issues.talents.get(1)).toBeUndefined();

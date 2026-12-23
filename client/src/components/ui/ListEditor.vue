@@ -8,7 +8,7 @@
                 data-list-row
             >
                 <!-- Hangs off the row's left edge, in the list's gutter, centered on the row's full height. -->
-                <DragHandle class="list-editor__handle" :item="t('Designer.List.row', { list: label, n: index + 1 })" />
+                <DragHandle class="list-editor__handle" />
                 <div class="list-editor__body grow flex flex-col gap-2 min-w-0">
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>

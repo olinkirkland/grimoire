@@ -7,10 +7,7 @@
         "loading": "Loading your characters…"
     },
     "Sortable": {
-        "reorder": "Reorder {item}",
-        "hint-vertical": "Drag, or press Alt+↑/↓, to reorder",
-        "hint-horizontal": "Drag, or press Alt+←/→, to reorder",
-        "moved": "Moved to position {position} of {total}"
+        "hint": "Drag to reorder"
     },
     "Modal": {
         "close": "Close"
@@ -404,8 +401,7 @@
         "List": {
             "remove": "Remove",
             "add": "Add",
-            "empty": "None yet.",
-            "row": "{list}, item {n}"
+            "empty": "None yet."
         },
         "Field": {
             "optional": "optional",
