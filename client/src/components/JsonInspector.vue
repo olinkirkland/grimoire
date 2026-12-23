@@ -43,18 +43,19 @@
 
         <p v-if="status" class="json-inspector__status" role="status">{{ status }}</p>
 
-        <Modal :open="resetOpen" :title="t('Inspector.Reset.title')" data-modal="reset-db" @close="resetOpen = false">
-            <p>{{ t('Inspector.Reset.confirm') }}</p>
-            <template #actions>
-                <Button data-action="cancel-reset-db" @click="resetOpen = false">
-                    <span>{{ t('Inspector.Reset.cancel') }}</span>
-                </Button>
-                <Button danger data-action="confirm-reset-db" @click="onReset">
-                    <i class="fas fa-trash-alt"></i>
-                    <span>{{ t('Inspector.Reset.reset') }}</span>
-                </Button>
-            </template>
-        </Modal>
+        <ConfirmModal
+            :open="resetOpen"
+            :title="t('Inspector.Reset.title')"
+            :message="t('Inspector.Reset.confirm')"
+            :cancel-label="t('Inspector.Reset.cancel')"
+            :confirm-label="t('Inspector.Reset.reset')"
+            cancel-action="cancel-reset-db"
+            confirm-action="confirm-reset-db"
+            icon="fas fa-trash-alt"
+            data-modal="reset-db"
+            @cancel="resetOpen = false"
+            @confirm="onReset"
+        />
 
         <JsonTree
             :key="activeTab"
@@ -68,9 +69,9 @@
 
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import JsonTree from '@/components/ui/JsonTree.vue';
-import Modal from '@/components/ui/Modal.vue';
 import { useCharacterStore } from '@/store/character-store';
 import { useDebugStore } from '@/store/debug-store';
 import { useWorldStore } from '@/store/world-store';

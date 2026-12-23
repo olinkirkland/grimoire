@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addValue, labelOf, matchingOptions, moveValue, normalizeOptions, removeAt, valueForText } from './combo-box';
+import { removeAt } from './array';
+import { addValue, labelOf, matchingOptions, moveValue, normalizeOptions, valueForText } from './combo-box';
 
 const options = normalizeOptions([
     'magic',

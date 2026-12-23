@@ -4,9 +4,9 @@ import {
     addTalent,
     draftTags,
     itemIds,
-    moveItem,
+    moveCatalogItem,
     rawItemName,
-    removeItem,
+    removeCatalogItem,
     ruleKind,
     setItemField,
     startTalentPage,
@@ -74,14 +74,14 @@ describe('designer catalog helpers', () => {
     });
 
     it('moves and removes paths and talents', () => {
-        expect(ids(moveItem(ORIGINAL, 'paths', 0, 1), 'paths')).toEqual(['wizard', 'fighter']);
-        expect(moveItem(ORIGINAL, 'paths', 0, -1)).toBe(ORIGINAL);
-        expect(moveItem(ORIGINAL, 'talents', 3, 1)).toBe(ORIGINAL);
+        expect(ids(moveCatalogItem(ORIGINAL, 'paths', 0, 1), 'paths')).toEqual(['wizard', 'fighter']);
+        expect(moveCatalogItem(ORIGINAL, 'paths', 0, -1)).toBe(ORIGINAL);
+        expect(moveCatalogItem(ORIGINAL, 'talents', 3, 1)).toBe(ORIGINAL);
         // A removed path's talents stay.
-        const removed = removeItem(ORIGINAL, 'paths', 0);
+        const removed = removeCatalogItem(ORIGINAL, 'paths', 0);
         expect(ids(removed, 'paths')).toEqual(['wizard']);
         expect(ids(removed, 'talents')).toEqual(ids(ORIGINAL, 'talents'));
-        expect(removeItem(ORIGINAL, 'talents', 9)).toBe(ORIGINAL);
+        expect(removeCatalogItem(ORIGINAL, 'talents', 9)).toBe(ORIGINAL);
     });
 
     it('sets and removes one field, leaving references to an old id alone', () => {

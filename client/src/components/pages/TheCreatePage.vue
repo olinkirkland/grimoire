@@ -72,7 +72,7 @@ import { useCharacterFields } from '@/components/blocks/player/use-field';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
-import { PageName } from '@/router';
+import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
 import { creationPages } from '@/utils/creation-pages';

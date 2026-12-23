@@ -22,7 +22,8 @@
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
-import { useDesignerStore, type DesignerPanel } from '@/store/designer-store';
+import { useDesignerStore } from '@/store/designer-store';
+import type { DesignerPanel } from '@/store/designer-types';
 import { useI18n } from 'vue-i18n';
 import DataPanel from './DataPanel.vue';
 import StepRail from './StepRail.vue';

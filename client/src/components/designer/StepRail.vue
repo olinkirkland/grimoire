@@ -47,7 +47,7 @@ import { useI18n } from 'vue-i18n';
 import NewStepModal from './NewStepModal.vue';
 import StepRailItem from './StepRailItem.vue';
 import TalentPageRailItem from './TalentPageRailItem.vue';
-import { useSortableList } from './use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 
 // Steps mode of the left panel: the draft's steps, each dragged to a new place by its grip, then Add step
 // pinned at the bottom (the panel's call to action; it asks for the new step's name). With no steps, the add button takes the list's place. Talent pages are listed under the first step holding a talent

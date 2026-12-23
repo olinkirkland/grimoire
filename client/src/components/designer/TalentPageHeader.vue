@@ -19,6 +19,7 @@ import Button from '@/components/ui/Button.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from '@/utils/designer-catalog';
+import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -29,7 +30,7 @@ const { t } = useI18n();
 const designer = useDesignerStore();
 
 const raw = computed(() => (designer.draft ? rawItems(designer.draft, 'talents')[props.index] : undefined));
-const exists = computed(() => typeof raw.value === 'object' && raw.value !== null && !Array.isArray(raw.value));
+const exists = computed(() => isRecord(raw.value));
 const name = computed(() => rawItemName(raw.value));
 const core = computed(() => rawTalentCore(raw.value));
 const page = computed(() => hasTalentPage(raw.value));

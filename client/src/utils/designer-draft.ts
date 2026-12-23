@@ -1,4 +1,6 @@
 import { newId } from './slug-id';
+import { moveItem, removeAt } from './array';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /**
@@ -19,12 +21,6 @@ export function copyDocument(document: WorldDocument): WorldDocument {
 /** A document as comparable text: two drafts with the same text are the same. */
 export function documentText(document: WorldDocument): string {
     return JSON.stringify(document);
-}
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
 }
 
 /** The draft's steps as stored: whatever `steps` holds when it is a list, else none. */
@@ -76,22 +72,17 @@ export function renameStep(document: WorldDocument, index: number, label: string
 
 /** Moves the step at `index` by `delta` places. Returns the document unchanged when it can't move. */
 export function moveStep(document: WorldDocument, index: number, delta: number): WorldDocument {
-    const steps = [...rawSteps(document)];
+    const steps = rawSteps(document);
     const target = index + delta;
     if (index < 0 || index >= steps.length || target < 0 || target >= steps.length) return document;
-    const [step] = steps.splice(index, 1);
-    steps.splice(target, 0, step);
-    return withSteps(document, steps);
+    return withSteps(document, moveItem(steps, index, target));
 }
 
 /** Removes the step at `index`. */
 export function removeStep(document: WorldDocument, index: number): WorldDocument {
     const steps = rawSteps(document);
     if (index < 0 || index >= steps.length) return document;
-    return withSteps(
-        document,
-        steps.filter((_step, i) => i !== index)
-    );
+    return withSteps(document, removeAt(steps, index));
 }
 
 /** A world setting as text: '' when it is missing or not a string. */
@@ -188,15 +179,13 @@ export function moveBlock(
     return withOwnerBlocks(document, owner, (blocks) => {
         const target = blockIndex + delta;
         if (blockIndex < 0 || blockIndex >= blocks.length || target < 0 || target >= blocks.length) return null;
-        const [block] = blocks.splice(blockIndex, 1);
-        blocks.splice(target, 0, block);
-        return blocks;
+        return moveItem(blocks, blockIndex, target);
     });
 }
 
 /** Removes a block of an owner. */
 export function removeBlock(document: WorldDocument, owner: BlockOwner, blockIndex: number): WorldDocument {
     return withOwnerBlocks(document, owner, (blocks) =>
-        blockIndex < 0 || blockIndex >= blocks.length ? null : blocks.filter((_block, i) => i !== blockIndex)
+        blockIndex < 0 || blockIndex >= blocks.length ? null : removeAt(blocks, blockIndex)
     );
 }

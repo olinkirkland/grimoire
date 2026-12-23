@@ -1,3 +1,4 @@
+import { clampIndex } from '@/utils/array';
 import {
     addListItem as addDraftListItem,
     itemPlaceAfterMove,
@@ -12,7 +13,7 @@ import {
 } from '@/utils/list-items';
 import type { WorldDocument } from '@/utils/world-library';
 import type { Ref, ShallowRef } from 'vue';
-import type { DesignerSelection } from './designer-store';
+import type { DesignerSelection } from './designer-types';
 
 /** What the list item actions need from the designer store. */
 export interface ListItemContext {
@@ -92,5 +93,5 @@ function rawId(document: WorldDocument, id: string, index: number): string {
 
 /** `to` clamped to the places of list `id`'s items, as `moveListItem` clamps it. */
 function rawIndex(document: WorldDocument, id: string, to: number): number {
-    return Math.max(0, Math.min(rawListItems(document, id).length - 1, to));
+    return clampIndex(to, rawListItems(document, id).length);
 }

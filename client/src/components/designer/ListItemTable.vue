@@ -43,7 +43,7 @@ import DragHandle from '@/components/ui/DragHandle.vue';
 import { payloadPreview, type ListItemFields } from '@/utils/list-items';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useSortableList } from './use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 
 // A list's items on the Data canvas as a table: id, name, description and payload (one line of JSON), each cell cut
 // to two lines. Clicking a row (or Enter on it) selects it, and its fields open in the drawer. Rows reorder by the

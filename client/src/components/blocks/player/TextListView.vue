@@ -44,6 +44,7 @@ import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import TextLink from '@/components/ui/TextLink.vue';
+import { removeAt } from '@/utils/array';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionButtons from './SuggestionButtons.vue';
@@ -92,9 +93,6 @@ function onAdd() {
 }
 
 function onRemove(index: number) {
-    store(
-        slots.value.filter((_, i) => i !== index),
-        slotCount.value - 1
-    );
+    store(removeAt(slots.value, index), slotCount.value - 1);
 }
 </script>

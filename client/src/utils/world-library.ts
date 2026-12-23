@@ -1,6 +1,7 @@
 import { loadWorldLeniently, parseWorld, type ValidationError, type World } from '@/schema';
 import { idSchema } from '@/schema/primitives';
 import { v4 as uuid } from 'uuid';
+import { isRecord, record } from './record';
 import type { StoredItem } from './storage-util';
 import { stripBookPages } from './strip-book-pages';
 
@@ -25,8 +26,7 @@ export function loadDocument(document: unknown, fallbackId: string): LoadedWorld
 }
 
 function isDocument(value: unknown): value is WorldDocument {
-    if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
-    return idSchema.safeParse((value as { id?: unknown }).id).success;
+    return isRecord(value) && idSchema.safeParse(value.id).success;
 }
 
 /**
@@ -61,8 +61,7 @@ export function newWorldDocument(id: string): WorldDocument {
 /** A deep copy of `document` under a new id, named "<name> (copy)". */
 export function duplicateDocument(document: unknown, name: string, id: string): WorldDocument {
     const copy = JSON.parse(JSON.stringify(document ?? {})) as unknown;
-    const base = typeof copy === 'object' && copy !== null && !Array.isArray(copy) ? copy : {};
-    return { ...(base as Record<string, unknown>), id, name: `${name} (copy)` };
+    return { ...record(copy), id, name: `${name} (copy)` };
 }
 
 /** Why a world file couldn't be imported. Each has an app text under `Worlds.import-error`. */

@@ -1,5 +1,6 @@
 // The logic of `ui/ComboBox.vue`: which options match what is typed, and how the chosen values change when one is
 // added, removed or moved. Values are what is stored (a tag, a list id); labels are what is shown.
+import { clampIndex, moveItem } from './array';
 
 /** One choice of a combobox: the value stored and the label shown (the value itself when left out). */
 export interface ComboOption {
@@ -60,17 +61,7 @@ export function addValue(values: readonly string[], value: string | null): strin
     return [...values, value];
 }
 
-/** The chosen values without the one at `index`. */
-export function removeAt(values: readonly string[], index: number): string[] {
-    return values.filter((_, place) => place !== index);
-}
-
 /** The chosen values with the one at `from` moved to `to` (clamped to the list); the same order when out of range. */
 export function moveValue(values: readonly string[], from: number, to: number): string[] {
-    const next = [...values];
-    if (from < 0 || from >= next.length) return next;
-    const target = Math.max(0, Math.min(next.length - 1, to));
-    const [moved] = next.splice(from, 1);
-    next.splice(target, 0, moved);
-    return next;
+    return moveItem(values, from, clampIndex(to, values.length));
 }

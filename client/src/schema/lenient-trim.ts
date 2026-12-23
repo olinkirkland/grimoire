@@ -1,3 +1,4 @@
+import { record } from '@/utils/record';
 import type { CrossRefIssue } from './cross-refs';
 import type { World } from './world';
 
@@ -5,12 +6,6 @@ import type { World } from './world';
  * Small repairs the lenient loader makes before it leaves whole blocks out: a broken suggestion, or a few broken
  * sources of a block that has others, cost only that part of the block.
  */
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
-}
 
 /** The object at `path` inside `root`, if there is one. */
 function nodeAt(root: unknown, path: readonly (string | number)[]): Record<string, unknown> | null {

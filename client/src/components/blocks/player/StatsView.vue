@@ -52,6 +52,7 @@ const { fields, write } = useCharacterFields();
 
 const ratings = computed((): Record<string, number> => {
     const stored = fields.value[props.block.bind];
+    // Not `record()`: a list counts too, so a stat with the id `0` reads its first item.
     const record = typeof stored === 'object' && stored !== null ? (stored as Record<string, unknown>) : {};
     return Object.fromEntries(
         props.block.stats.map((stat) => {

@@ -2,9 +2,9 @@ import { indexAfterMove, indexAfterRemove } from '@/utils/catalog-groups';
 import {
     addPath as addDraftPath,
     addTalent as addDraftTalent,
-    moveItem,
+    moveCatalogItem,
     rawItems,
-    removeItem,
+    removeCatalogItem,
     setItemField,
     startTalentPage as startDraftTalentPage,
     type CatalogKey
@@ -25,7 +25,7 @@ import { dataIdProblem } from '@/utils/data-id';
 import { uniqueName } from '@/utils/unique-name';
 import type { WorldDocument } from '@/utils/world-library';
 import { ref, type Ref, type ShallowRef } from 'vue';
-import type { DesignerSelection, DesignerView } from './designer-store';
+import type { DesignerSelection, DesignerView } from './designer-types';
 
 /** What the Paths & Talents actions need from the designer store. */
 export interface CatalogContext {
@@ -97,7 +97,7 @@ export function catalogActions(context: CatalogContext) {
 
     function move(key: CatalogKey, index: number, delta: number) {
         if (!draft.value) return;
-        const next = moveItem(draft.value, key, index, delta);
+        const next = moveCatalogItem(draft.value, key, index, delta);
         if (next === draft.value) return;
         update(next);
         const selected = selectedIndex(key);
@@ -108,7 +108,7 @@ export function catalogActions(context: CatalogContext) {
 
     function remove(key: CatalogKey, index: number) {
         if (!draft.value) return;
-        const next = removeItem(draft.value, key, index);
+        const next = removeCatalogItem(draft.value, key, index);
         if (next === draft.value) return;
         update(next);
         const selected = selectedIndex(key);

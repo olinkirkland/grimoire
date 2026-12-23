@@ -13,22 +13,25 @@
         >
             <i class="fas fa-trash"></i>
         </Button>
-        <Modal :open="removing" :title="removeTitle" v-bind="{ [`data-remove-${name}`]: '' }" @close="removing = false">
-            <p>{{ removeBody }}</p>
-            <template #actions>
-                <Button data-action="cancel" @click="removing = false">{{ t('Designer.cancel') }}</Button>
-                <Button danger :data-action="`confirm-remove-${name}`" @click="confirmRemove">
-                    {{ removeLabel }}
-                </Button>
-            </template>
-        </Modal>
+        <ConfirmModal
+            :open="removing"
+            :title="removeTitle"
+            :message="removeBody"
+            :cancel-label="t('Designer.cancel')"
+            :confirm-label="removeLabel"
+            cancel-action="cancel"
+            :confirm-action="`confirm-remove-${name}`"
+            v-bind="{ [`data-remove-${name}`]: '' }"
+            @cancel="removing = false"
+            @confirm="confirmRemove"
+        />
     </div>
 </template>
 
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
-import Modal from '@/components/ui/Modal.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 

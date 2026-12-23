@@ -22,7 +22,7 @@ import { useDesignerStore } from '@/store/designer-store';
 import { CANVAS_GROUP, listFrame } from '@/utils/canvas-transfer';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useSortableList } from './use-sortable';
+import { useSortableList } from '@/composables/use-sortable';
 
 // The block palette: every block type with a skeleton preview and a short description. A tile adds its type's
 // default block only by being dragged onto the canvas (the page or a frame's panel) and dropped at the drop spot;

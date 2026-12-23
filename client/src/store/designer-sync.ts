@@ -1,7 +1,7 @@
 import { documentText, rawSteps } from '@/utils/designer-draft';
 import type { WorldDocument } from '@/utils/world-library';
 import { watch, type Ref } from 'vue';
-import type { DesignerPanel, DesignerSelection, DesignerView } from './designer-store';
+import type { DesignerPanel, DesignerSelection, DesignerView } from './designer-types';
 import { useWorldStore } from './world-store';
 
 interface SyncContext {

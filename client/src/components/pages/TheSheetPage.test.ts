@@ -1,6 +1,7 @@
 import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
-import { PageName, router } from '@/router';
+import { router } from '@/router';
+import { PageName } from '@/router/page-name';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { encodeSharePayload } from '@/utils/share-link';

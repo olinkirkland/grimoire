@@ -85,6 +85,7 @@ import { blockIssues } from '@/utils/block-fields';
 import { hasTalentPage, rawItems } from '@/utils/designer-catalog';
 import Button from '@/components/ui/Button.vue';
 import { canvasBlockAt, canvasBlocks, frameNumber } from '@/utils/designer-canvas';
+import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockActions from './BlockActions.vue';
@@ -120,8 +121,7 @@ const hasBlocks = computed(() => {
 const talentExists = computed(() => {
     const owner = designer.blockOwner;
     if (owner?.kind !== 'talent' || !designer.draft) return false;
-    const raw = rawItems(designer.draft, 'talents')[owner.index];
-    return typeof raw === 'object' && raw !== null && !Array.isArray(raw);
+    return isRecord(rawItems(designer.draft, 'talents')[owner.index]);
 });
 const selectedBlock = computed(() => {
     const selection = designer.selection;

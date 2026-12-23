@@ -3,18 +3,13 @@ import { pathSchema, talentSchema, type Path, type Talent, type World } from '@/
 import type { BlockIssue } from './block-fields';
 import { rawItems } from './designer-catalog';
 import { formatJsonPath } from './json-path';
+import { record } from './record';
 import type { WorldDocument } from './world-library';
 
 /** The problems of each stored path and talent, by its place in the draft's `paths` or `talents`. */
 export interface CatalogIssues {
     paths: Map<number, BlockIssue[]>;
     talents: Map<number, BlockIssue[]>;
-}
-
-function record(value: unknown): Record<string, unknown> | null {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-        ? (value as Record<string, unknown>)
-        : null;
 }
 
 /** A talent without its page's blocks, which their own forms check, when `blocks` is a list. */

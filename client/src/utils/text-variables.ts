@@ -2,6 +2,7 @@ import type { Block } from '@/blocks/registry';
 import { indexBinds, type BlockSite } from '@/schema/world-index';
 import type { World } from '@/schema/world';
 import { sourceOptions } from './block-options';
+import { isRecord } from './record';
 
 /**
  * `{{bind.path}}` variables in a Text block's body: what each one shows for a character, and whether the world
@@ -51,10 +52,6 @@ export function variableProblem(world: World, path: string, binds = indexBinds(w
 function strings(value: unknown): string[] {
     const list = typeof value === 'string' ? [value] : Array.isArray(value) ? value : [];
     return list.filter((item): item is string => typeof item === 'string' && item.trim() !== '');
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /** A value of no known block: text as typed, a list comma-separated, a number as written. */
