@@ -66,6 +66,7 @@ import PathCard from '@/components/ui/PathCard.vue';
 import RichText from '@/components/ui/RichText.vue';
 import ToggleCard from '@/components/ui/ToggleCard.vue';
 import { sourceOptions, type BlockOption } from '@/utils/block-options';
+import { withEffects } from '@/utils/effects';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { applyPayload } from './payload';
@@ -76,7 +77,9 @@ const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();
 const selected = useStringListField(() => props.block.bind);
 
-const options = computed(() => (world.value ? sourceOptions(props.block.source, world.value, fields.value) : []));
+const options = computed(() =>
+    world.value ? sourceOptions(props.block.source, world.value, withEffects(world.value, fields.value)) : []
+);
 const hasText = computed(() => options.value.some((option) => option.description));
 const atLimit = computed(() => selected.value.length >= props.block.pick);
 const hasPaths = computed(() => options.value.some((option) => option.path));

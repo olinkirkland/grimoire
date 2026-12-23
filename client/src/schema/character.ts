@@ -1,4 +1,5 @@
 import { getBlockType } from '@/blocks/registry';
+import { withEffects } from '@/utils/effects';
 import { formatJsonPath } from '@/utils/json-path';
 import { z } from 'zod';
 import { zodErrors, type ParseResult, type ValidationError } from './result';
@@ -38,10 +39,12 @@ export function parseCharacter(input: unknown, world: World): ParseResult<Charac
 
     const binds = indexBinds(world);
     const fields: Record<string, FieldValue> = {};
+    // A pick may be an entry an effect adds to its source. Effects read unchecked answers safely.
+    const context = { world, fields: withEffects(world, character.fields as Record<string, FieldValue>, binds) };
     for (const [bind, value] of Object.entries(character.fields)) {
         const site = binds.get(bind);
         const blockType = site && getBlockType(site.block.type);
-        const schema = site && blockType?.value?.(site.block, { world, fields: character.fields });
+        const schema = site && blockType?.value?.(site.block, context);
         if (!schema) {
             errors.push({ path: formatJsonPath(['fields', bind]), message: `No block in this world binds "${bind}"` });
             continue;

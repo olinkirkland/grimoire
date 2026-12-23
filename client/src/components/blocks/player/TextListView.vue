@@ -26,6 +26,10 @@
                     {{ t('Create.TextList.remove') }}
                 </TextLink>
             </li>
+            <li v-for="(entry, index) in added" :key="`added-${index}`" class="flex flex-col gap-1" data-added-entry>
+                <span class="text-list__added panel px-4 py-2">{{ entry.text }}</span>
+                <small class="muted">{{ t('Create.TextList.from', { from: entry.from }) }}</small>
+            </li>
         </ul>
         <div v-if="canGrow">
             <Button @click="onAdd">
@@ -48,6 +52,7 @@ import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import TextLink from '@/components/ui/TextLink.vue';
 import { removeAt } from '@/utils/array';
+import { listEntries } from '@/utils/effects';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionButtons from './SuggestionButtons.vue';
@@ -57,10 +62,11 @@ import { useCharacterFields, useStringListField } from './use-field';
 // One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile. With a
 // suggestion, its frame (ribbon + prompt) sits below the list and each entry has its own Randomize and dialog
 // buttons inside its input (InputGroup's append slot), which fill that entry: from the shared suggestion, or from the
-// entry's own ("Different per entry").
+// entry's own ("Different per entry"). Entries the character's path and talents add follow, each naming its source:
+// they can't be edited, don't count against the list's entries and are never saved.
 const props = defineProps<{ block: TextListBlock }>();
 const { t } = useI18n();
-const { write } = useCharacterFields();
+const { fields, world, write } = useCharacterFields();
 const values = useStringListField(() => props.block.bind);
 
 /** Empty slots shown after the stored values (added with "Add", or emptied while typing). */
@@ -77,6 +83,8 @@ const suggestions = computed(() =>
     })
 );
 const canGrow = computed(() => Boolean(props.block.growable) && slotCount.value < limit.value);
+
+const added = computed(() => (world.value ? listEntries(world.value, fields.value, props.block.bind) : []));
 
 /** Stores the slots without trailing empty ones and keeps `visible` slots on screen. */
 function store(list: string[], visible: number) {
@@ -100,3 +108,9 @@ function onRemove(index: number) {
     store(removeAt(slots.value, index), slotCount.value - 1);
 }
 </script>
+
+<style scoped lang="scss">
+.text-list__added {
+    overflow-wrap: anywhere;
+}
+</style>

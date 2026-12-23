@@ -26,6 +26,7 @@ import Card from '@/components/ui/Card.vue';
 import PlusMinusList from '@/components/ui/PlusMinusList.vue';
 import RichText from '@/components/ui/RichText.vue';
 import { sourceOptions } from '@/utils/block-options';
+import { withEffects } from '@/utils/effects';
 import { record } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -35,7 +36,9 @@ const props = defineProps<{ block: PlusMinusBlock }>();
 const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();
 
-const items = computed(() => (world.value ? sourceOptions(props.block.source, world.value, fields.value) : []));
+const items = computed(() =>
+    world.value ? sourceOptions(props.block.source, world.value, withEffects(world.value, fields.value)) : []
+);
 
 const value = computed(() => {
     const stored = fields.value[props.block.bind];

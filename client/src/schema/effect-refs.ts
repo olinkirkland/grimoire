@@ -3,7 +3,7 @@ import type { CrossRefIssue } from './cross-refs';
 import { indexBinds } from './world-index';
 import type { Effect, World } from './world';
 
-/** An effect of a path or talent must name an existing Stats block, by its bind, and one of its stats. */
+/** An effect of a path or talent must name, by its bind, an existing Stats block and one of its stats, or a list. */
 export function checkEffects(world: World): CrossRefIssue[] {
     const errors: CrossRefIssue[] = [];
     const binds = indexBinds(world);
@@ -11,7 +11,13 @@ export function checkEffects(world: World): CrossRefIssue[] {
         effects?.forEach((effect, e) => {
             const at = [...owner, 'effects', e];
             const block = binds.get(effect.bind)?.block;
-            if (block?.type !== 'stats')
+            if (effect.kind === 'list') {
+                if (block?.type !== 'text-list')
+                    errors.push({
+                        path: [...at, 'bind'],
+                        message: `"${effect.bind}" is not an existing Input Text List`
+                    });
+            } else if (block?.type !== 'stats')
                 errors.push({ path: [...at, 'bind'], message: `"${effect.bind}" is not an existing Stats block` });
             else if (!block.stats.some((stat) => stat.id === effect.stat))
                 errors.push({

@@ -26,6 +26,12 @@ function nameOf(block: Block, bind: string): string {
     return label || bind;
 }
 
+/** A whole answer as an option, with the bind when its name differs. */
+function bindOption(block: Block, bind: string): BindOption {
+    const name = nameOf(block, bind);
+    return { value: bind, label: name === bind ? bind : `${name} (${bind})` };
+}
+
 /** Every stat of a Stats block, as the part of its answer: `stats.brawn`, called "stats: Brawn (stats.brawn)". */
 function statParts(block: StatsBlock): BindOption[] {
     return block.stats.map((stat) => ({
@@ -39,6 +45,13 @@ export function statOptions(world: World): BindOption[] {
     return [...indexBinds(world).values()].flatMap(({ block }) => (block.type === 'stats' ? statParts(block) : []));
 }
 
+/** The lists an effect can add entries to: every Input Text List of the world. */
+export function listOptions(world: World): BindOption[] {
+    return [...indexBinds(world)].flatMap(([bind, { block }]) =>
+        block.type === 'text-list' ? [bindOption(block, bind)] : []
+    );
+}
+
 /**
  * The answers of the world a box of this kind can be bound to, in the order of the steps, each named by its question
  * (and the bind when that differs). An answer box also offers the parts of a stats or plus-minus answer.
@@ -49,7 +62,7 @@ export function sheetBindOptions(world: World, kind: SheetContentKind): BindOpti
     for (const [bind, { block }] of indexBinds(world)) {
         if (types && !types.includes(block.type)) continue;
         const name = nameOf(block, bind);
-        options.push({ value: bind, label: name === bind ? bind : `${name} (${bind})` });
+        options.push(bindOption(block, bind));
         if (kind !== 'answer') continue;
         if (block.type === 'stats') options.push(...statParts(block));
         if (block.type === 'plus-minus')

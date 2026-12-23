@@ -2,6 +2,7 @@ import { getBlockType } from '@/blocks/registry';
 import type { FieldValue } from '@/schema/character';
 import { indexBinds } from '@/schema/world-index';
 import type { World } from '@/schema/world';
+import { withEffects } from './effects';
 import { withoutStaleTalentAnswers } from './talent-answers';
 
 /** True when an answer this empty should be removed rather than stored. */
@@ -20,9 +21,11 @@ export function validFields(fields: Readonly<Record<string, FieldValue>>, world:
     let current = withoutStaleTalentAnswers(fields, world);
     for (let pass = 0; pass < 10; pass++) {
         const next: Record<string, FieldValue> = {};
+        // A pick may be an entry an effect adds to its source.
+        const context = { world, fields: withEffects(world, current, binds) };
         for (const [bind, value] of Object.entries(current)) {
             const site = binds.get(bind);
-            const schema = site && getBlockType(site.block.type)?.value?.(site.block, { world, fields: current });
+            const schema = site && getBlockType(site.block.type)?.value?.(site.block, context);
             if (schema?.safeParse(value).success) next[bind] = value;
         }
         if (Object.keys(next).length === Object.keys(current).length) return next;

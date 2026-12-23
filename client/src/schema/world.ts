@@ -15,7 +15,9 @@ export const stepSchema = z.strictObject({
 /** One thing a path or talent adds to the answers of a character who has it. It is worked out live, never saved. */
 export const effectSchema = z.discriminatedUnion('kind', [
     /** Adds `amount` (it may be negative) to a stat of the Stats block at `bind`: free, and past its max if need be. */
-    z.strictObject({ kind: z.literal('stat'), bind: bindPathSchema, stat: idSchema, amount: z.int() })
+    z.strictObject({ kind: z.literal('stat'), bind: bindPathSchema, stat: idSchema, amount: z.int() }),
+    /** Adds entries to the Input Text List at `bind`, after the player's own and not counted against its limit. */
+    z.strictObject({ kind: z.literal('list'), bind: bindPathSchema, entries: z.array(gameTextSchema).min(1) })
 ]);
 
 export const pathSchema = z.strictObject({
