@@ -1,12 +1,12 @@
 <template>
     <header class="designer-bar px-5 py-2.5" data-designer-bar>
         <!-- Three columns, `1fr auto 1fr`: the mode toggle sits in the middle of the whole header, whatever the sides hold. -->
-        <div class="designer-bar__side flex items-center gap-3 min-w-0">
+        <div class="designer-bar__side flex items-center gap-5 min-w-0">
             <Button data-action="exit-designer" @click="emit('exit')">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>{{ t('Designer.exit') }}</span>
+                <i class="fas fa-door-open"></i>
             </Button>
-            <strong class="designer-bar__name min-w-0" data-designer-name>{{ name }}</strong>
+            <p class="designer-bar__name min-w-0" data-designer-name>{{ name }}</p>
+            <p />
         </div>
         <div role="group" :aria-label="t('Designer.mode')">
             <ButtonBar>
