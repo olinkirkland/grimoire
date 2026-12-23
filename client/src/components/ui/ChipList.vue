@@ -8,7 +8,7 @@
             :data-chip="chip.value"
             tabindex="0"
             :aria-label="chip.label"
-            v-tooltip="t('Sortable.hint')"
+            v-tooltip="chip.tooltip ?? t('Sortable.hint')"
         >
             <button
                 v-if="chipAction"
@@ -41,9 +41,9 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // Chosen values as a row of chips: × removes one and dragging reorders. With `chipAction`, a chip's name is a button
-// that emits `select`. Nothing is drawn without chips.
+// that emits `select`. A chip's tooltip is its own, else the drag hint. Nothing is drawn without chips.
 defineProps<{
-    chips: readonly { value: string; label: string }[];
+    chips: readonly { value: string; label: string; tooltip?: string }[];
     removeLabel: string;
     chipAction?: string;
 }>();

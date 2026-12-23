@@ -155,6 +155,7 @@ describe('suggestion fields', () => {
     it('shows a list the draft lacks as missing, keeps it when picking and lets it be removed', async () => {
         const suggestion = { type: 'list', lists: ['gone', 'land'] };
         const { root, last } = mountForm(TextFieldForm, { ...BLOCK, suggestion });
+        expect(root.querySelector<HTMLElement>('[data-chip="land"]')?.dataset.tooltip).toBe('land');
         expect(root.querySelector('[data-chip="gone"] [data-chip-name]')?.textContent?.trim()).toBe('gone (missing)');
         await addList(root, 'folk');
         expect(last()).toMatchObject({ suggestion: { lists: ['gone', 'land', 'folk'] } });

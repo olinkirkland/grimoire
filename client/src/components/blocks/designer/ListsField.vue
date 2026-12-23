@@ -41,7 +41,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useListNames } from './use-list-names';
 
-// Several of the draft's lists, stored by id: chips with the lists' names (× removes, dragging reorders) and a button
+// Several of the draft's lists, stored by id: chips with the lists' names and their ids in a tooltip (× removes, dragging reorders) and a button
 // that opens the list picker. An id the draft doesn't have shows as missing and can be removed.
 const props = defineProps<{ label: string; name: string; value: unknown; hint?: string }>();
 const emit = defineEmits<{ update: [ids: string[]] }>();
@@ -51,7 +51,7 @@ const { nameOf } = useListNames();
 const picking = ref(false);
 const field = ref<HTMLElement | null>(null);
 const ids = computed(() => stringsValue(props.value).filter(Boolean));
-const chips = computed(() => ids.value.map((id) => ({ value: id, label: nameOf(id) })));
+const chips = computed(() => ids.value.map((id) => ({ value: id, label: nameOf(id), tooltip: id })));
 
 /** The clicked × goes with its chip, so focus moves to the button. */
 function remove(index: number) {
