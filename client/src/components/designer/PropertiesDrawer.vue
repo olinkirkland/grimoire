@@ -4,8 +4,9 @@
         :aria-label="t('Designer.Drawer.label')"
         data-properties-drawer
     >
+        <SheetProperties v-if="designer.panel === 'sheet'" />
         <DataProperties
-            v-if="designer.selection?.kind === 'path' || designer.selection?.kind === 'talent'"
+            v-else-if="designer.selection?.kind === 'path' || designer.selection?.kind === 'talent'"
             :key="`${designer.selection.kind}-${designer.selection.index}`"
             :kind="designer.selection.kind"
             :at="designer.selection.index"
@@ -94,9 +95,10 @@ import BlockProblems from './BlockProblems.vue';
 import CloseButton from './DrawerCloseButton.vue';
 import DataProperties from './DataProperties.vue';
 import ListItemProperties from './ListItemProperties.vue';
+import SheetProperties from './SheetProperties.vue';
 import StepProperties from './StepProperties.vue';
 
-// The properties drawer: the selected path's, talent's or list's Properties (name, id, remove; the rest of its form
+// The properties drawer: on the Sheet tab, the box's or the page's (`SheetProperties`); else the selected path's, talent's or list's Properties (name, id, remove; the rest of its form
 // is on the Data canvas), or the selected list item's (`ListItemProperties`); or the selected block's designer form,
 // headed by its type's name, with its remove action, its own problems and its stored JSON (collapsed), and, for a block inside a frame, a bar
 // naming the frame with a button that selects it; or, with nothing selected, the step's

@@ -60,6 +60,10 @@ function goTo(path: string) {
     if (target.kind === 'step') {
         designer.selectStep(target.index);
         if (target.block !== null) designer.selectBlock(target.block);
+    } else if (target.kind === 'sheet-page') {
+        designer.selectSheetPage(target.index);
+    } else if (target.kind === 'sheet-box') {
+        designer.selectBox(target.page, target.box);
     } else if (target.kind === 'talent-page') {
         designer.selectTalentPage(target.index);
         designer.selectBlock(target.block);

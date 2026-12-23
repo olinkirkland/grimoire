@@ -1,9 +1,19 @@
 <template>
     <section
         class="sheet-box absolute overflow-hidden"
-        :class="[`sheet-box--${box.style}`, { 'sheet-box--filled': box.fill }]"
+        :class="[
+            `sheet-box--${box.style}`,
+            { 'sheet-box--filled': box.fill, 'sheet-box--selectable': selectable, 'sheet-box--selected': selected }
+        ]"
         :style="{ left: percent(box.x), top: percent(box.y), width: percent(box.w), height: percent(box.h) }"
         :data-sheet-box="box.content.kind"
+        :data-sheet-box-selected="selected ? '' : undefined"
+        :tabindex="selectable ? 0 : undefined"
+        :role="selectable ? 'button' : undefined"
+        :aria-pressed="selectable ? !!selected : undefined"
+        :aria-label="selectable ? label : undefined"
+        @click="onClick"
+        @keydown="onKeydown"
     >
         <h2 v-if="box.title" class="sheet-box__title shrink-0">
             <RichText :text="box.title" tag="span" :variable="(path) => answerText(context, path)" empty="" />
@@ -54,8 +64,27 @@ const props = defineProps<{
     /** Height of the page in CSS px. */
     pageHeight: number;
     fixed?: { pt: number | null; slice: Slice };
+    /** The Designer's editing: the box can be picked (by click, Enter or Space), and shows when it is. Off when printing. */
+    selectable?: boolean;
+    selected?: boolean;
+    /** What a picked box is called to assistive technology. */
+    label?: string;
 }>();
-const emit = defineEmits<{ fit: [fit: BoxFit] }>();
+const emit = defineEmits<{ fit: [fit: BoxFit]; select: [] }>();
+
+function onClick(event: MouseEvent) {
+    if (!props.selectable) return;
+    // Not the page behind it: the box on top takes the click.
+    event.stopPropagation();
+    emit('select');
+}
+
+function onKeydown(event: KeyboardEvent) {
+    if (!props.selectable || event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' '))
+        return;
+    event.preventDefault();
+    emit('select');
+}
 
 const body = ref<HTMLElement | null>(null);
 const content = ref<HTMLElement | null>(null);
@@ -94,6 +123,40 @@ function percent(fraction: number): string {
     display: flex;
     flex-direction: column;
     gap: 0;
+}
+
+// Picking is drawn with outlines (they take no room, so nothing moves) kept inside the box (so the page edge
+// doesn't clip them), as thick on screen at any scale: `--sheet-scale` is how far the page is shrunk. They are only
+// there when the Designer makes the box selectable, so neither the sheet page nor print has them.
+.sheet-box--selectable {
+    --pick: calc(1px / var(--sheet-scale, 1));
+
+    cursor: pointer;
+
+    &:hover {
+        outline: calc(2 * var(--pick)) solid var(--primary);
+        outline-offset: calc(-2 * var(--pick));
+    }
+
+    &:focus-visible {
+        outline: calc(3 * var(--pick)) solid var(--primary-dark);
+        outline-offset: calc(-3 * var(--pick));
+    }
+}
+
+// A light tint of the primary color over the box, to stand out from the black borders. It takes no clicks.
+.sheet-box--selected,
+.sheet-box--selected:hover {
+    outline: calc(3 * var(--pick)) solid var(--primary);
+    outline-offset: calc(-3 * var(--pick));
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+        pointer-events: none;
+    }
 }
 
 .sheet-box--bar,

@@ -20,6 +20,7 @@ import { computed, ref, shallowRef } from 'vue';
 import { blockActions } from './designer-block-actions';
 import { catalogActions } from './designer-catalog-actions';
 import { listItemActions } from './designer-list-actions';
+import { sheetActions } from './designer-sheet-actions';
 import { createDesignerHistory } from './designer-history';
 import { followLibrary, repairPlace } from './designer-sync';
 import type {
@@ -49,6 +50,8 @@ export const useDesignerStore = defineStore('designer', () => {
     /** The step shown on the canvas: its place in the draft's stored `steps`, or -1 when there is none. */
     const stepIndex = ref(-1);
     const view = ref<DesignerView>('step');
+    /** The sheet page shown (in the `sheet` view): its place in the draft's stored `sheet.pages`, or -1. */
+    const pageIndex = ref(-1);
     /** The talent whose page the canvas shows (in the `talent` view): its place in the draft's `talents`. */
     const talentIndex = ref(-1);
     const selection = ref<DesignerSelection>(null);
@@ -92,6 +95,7 @@ export const useDesignerStore = defineStore('designer', () => {
         mode.value = 'edit';
         panel.value = 'steps';
         stepIndex.value = -1;
+        pageIndex.value = -1;
         view.value = 'step';
         talentIndex.value = -1;
         selection.value = null;
@@ -125,6 +129,7 @@ export const useDesignerStore = defineStore('designer', () => {
     function setMode(next: DesignerMode) {
         if (next === mode.value) return;
         if (mode.value === 'test') testFields.value = {};
+        if (selection.value?.kind === 'box') selection.value = null;
         mode.value = next;
     }
 
@@ -135,6 +140,7 @@ export const useDesignerStore = defineStore('designer', () => {
     function setPanel(next: DesignerPanel) {
         if (next === panel.value) return;
         if (next === 'data') selectCatalog();
+        else if (next === 'sheet') sheet.showSheet();
         else {
             panel.value = 'steps';
             view.value = 'step';
@@ -156,7 +162,7 @@ export const useDesignerStore = defineStore('designer', () => {
     function selectCatalog() {
         view.value = 'catalog';
         panel.value = 'data';
-        if (selection.value?.kind === 'block') selection.value = null;
+        if (selection.value?.kind === 'block' || selection.value?.kind === 'box') selection.value = null;
         catalog.ensureDataSelection();
     }
 
@@ -191,6 +197,7 @@ export const useDesignerStore = defineStore('designer', () => {
         panel,
         view,
         stepIndex,
+        pageIndex,
         talentIndex,
         selection,
         selectCatalog,
@@ -257,6 +264,8 @@ export const useDesignerStore = defineStore('designer', () => {
 
     const listItems = listItemActions({ draft, update, selection });
 
+    const sheet = sheetActions({ draft, update, mode, panel, view, pageIndex, selection });
+
     followLibrary(places);
 
     function setSetting(key: WorldSettingKey, value: string) {
@@ -285,6 +294,7 @@ export const useDesignerStore = defineStore('designer', () => {
         mode,
         panel,
         stepIndex,
+        pageIndex,
         view,
         talentIndex,
         blockOwner,
@@ -318,6 +328,7 @@ export const useDesignerStore = defineStore('designer', () => {
         writeTestField,
         ...blocks,
         ...catalog,
-        ...listItems
+        ...listItems,
+        ...sheet
     };
 });

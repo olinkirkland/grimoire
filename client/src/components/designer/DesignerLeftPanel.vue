@@ -15,6 +15,7 @@
             </ButtonBar>
         </div>
         <StepRail v-if="designer.panel === 'steps'" />
+        <SheetPanel v-else-if="designer.panel === 'sheet'" />
         <DataPanel v-else />
     </nav>
 </template>
@@ -26,14 +27,15 @@ import { useDesignerStore } from '@/store/designer-store';
 import type { DesignerPanel } from '@/store/designer-types';
 import { useI18n } from 'vue-i18n';
 import DataPanel from './DataPanel.vue';
+import SheetPanel from './SheetPanel.vue';
 import StepRail from './StepRail.vue';
 
-// The designer's left panel: Steps / Data at the top, then the steps (with talent pages) or the world's paths,
-// talents and lists. Each list scrolls between its fixed head and its Add button pinned at the bottom.
+// The designer's left panel: Steps / Data / Sheet at the top, then the steps (with talent pages), the world's paths,
+// talents and lists, or the sheet's pages and the boxes of the one shown. Each list scrolls between its fixed head and its Add button pinned at the bottom.
 const { t } = useI18n();
 const designer = useDesignerStore();
 
-const MODES: DesignerPanel[] = ['steps', 'data'];
+const MODES: DesignerPanel[] = ['steps', 'data', 'sheet'];
 </script>
 
 <style scoped lang="scss">

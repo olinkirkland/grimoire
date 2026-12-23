@@ -15,9 +15,11 @@
             :style="{
                 width: `${size.width}in`,
                 height: `${size.height}in`,
+                '--sheet-scale': selectable ? scale : undefined,
                 transform: scale < 1 ? `scale(${scale})` : undefined
             }"
             :data-sheet-page="page.orientation"
+            @click="selectable && emit('select', null)"
         >
             <SheetBox
                 v-for="(box, index) in page.boxes"
@@ -26,7 +28,11 @@
                 :context="context"
                 :page-height="size.height * PX_PER_INCH"
                 :fixed="continuation"
+                :selectable="selectable"
+                :selected="selectable && selected === index"
+                :label="boxLabel?.(index)"
                 @fit="emit('fit', index, $event)"
+                @select="emit('select', index)"
             />
         </article>
     </div>
@@ -42,7 +48,8 @@ import type { SheetContext } from './sheet-context';
 import SheetBox from './SheetBox.vue';
 
 // One page of paper at true size, or shrunk as a whole (so nothing in it moves) to fit `available` CSS px.
-// An extra page (`continuation`) holds one box, showing only its part of the content.
+// An extra page (`continuation`) holds one box, showing only its part of the content. The Designer makes the boxes
+// `selectable`; printing and the sheet page never do.
 const props = withDefaults(
     defineProps<{
         page: SheetPage;
@@ -50,10 +57,22 @@ const props = withDefaults(
         available?: number | null;
         paper?: PaperId;
         continuation?: { pt: number | null; slice: Slice };
+        /** The Designer's editing: boxes can be picked, and a click on the empty page picks none (`select` with null). */
+        selectable?: boolean;
+        /** The picked box (its place among the page's boxes). */
+        selected?: number | null;
+        boxLabel?: (box: number) => string;
     }>(),
-    { available: null, paper: DEFAULT_PAPER, continuation: undefined }
+    {
+        available: null,
+        paper: DEFAULT_PAPER,
+        continuation: undefined,
+        selectable: false,
+        selected: null,
+        boxLabel: undefined
+    }
 );
-const emit = defineEmits<{ fit: [box: number, fit: BoxFit] }>();
+const emit = defineEmits<{ fit: [box: number, fit: BoxFit]; select: [box: number | null] }>();
 
 const size = computed(() => pageSize(props.page.orientation, PAPERS[props.paper]));
 const scale = computed(() => fitScale(size.value.width, props.available ?? null));

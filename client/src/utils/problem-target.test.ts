@@ -20,3 +20,19 @@ describe('problemTarget', () => {
         expect(problemTarget('name')).toBeNull();
     });
 });
+
+describe('problemTarget for the sheet', () => {
+    it('finds a sheet page, and a box on it', () => {
+        expect(problemTarget('sheet.pages[1].orientation')).toEqual({ kind: 'sheet-page', index: 1 });
+        expect(problemTarget('sheet.pages[0]')).toEqual({ kind: 'sheet-page', index: 0 });
+        expect(problemTarget('sheet.pages[2].boxes[3].content.bind')).toEqual({
+            kind: 'sheet-box',
+            page: 2,
+            box: 3
+        });
+    });
+    it('is null for a sheet path that names no page', () => {
+        expect(problemTarget('sheet')).toBeNull();
+        expect(problemTarget('sheet.pages')).toBeNull();
+    });
+});

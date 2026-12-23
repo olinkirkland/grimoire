@@ -2,6 +2,7 @@ import { rawItems } from '@/utils/designer-catalog';
 import { rawLists } from '@/utils/designer-data';
 import { documentText, ownerBlocks, rawSteps, type BlockOwner } from '@/utils/designer-draft';
 import { rawListItems } from '@/utils/list-items';
+import { rawPageBoxes, rawSheetPages } from '@/utils/sheet-draft';
 import { record } from '@/utils/record';
 import type { WorldDocument } from '@/utils/world-library';
 import { watch, type Ref } from 'vue';
@@ -16,6 +17,8 @@ interface SyncContext {
     panel: Ref<DesignerPanel>;
     view: Ref<DesignerView>;
     stepIndex: Ref<number>;
+    /** The sheet page shown, its place in the stored `sheet.pages`; -1 when there is none. */
+    pageIndex: Ref<number>;
     talentIndex: Ref<number>;
     selection: Ref<DesignerSelection>;
     selectCatalog: () => void;
@@ -36,9 +39,21 @@ function blockExists(document: WorldDocument, owner: BlockOwner, place: readonly
 }
 
 /** Whether what the selection points at is still in the draft. */
-function selectionExists(document: WorldDocument, selection: DesignerSelection, owner: BlockOwner | null): boolean {
+function selectionExists(
+    document: WorldDocument,
+    selection: DesignerSelection,
+    owner: BlockOwner | null,
+    page: number
+): boolean {
     if (!selection) return false;
     if (selection.kind === 'block') return owner !== null && blockExists(document, owner, selection.path);
+    if (selection.kind === 'box')
+        return (
+            selection.page === page &&
+            selection.page >= 0 &&
+            selection.box >= 0 &&
+            selection.box < rawPageBoxes(document, selection.page).length
+        );
     if (selection.kind === 'path') return selection.index >= 0 && selection.index < rawItems(document, 'paths').length;
     if (selection.kind === 'talent')
         return selection.index >= 0 && selection.index < rawItems(document, 'talents').length;
@@ -51,7 +66,7 @@ function selectionExists(document: WorldDocument, selection: DesignerSelection, 
  * page and selection stay when they are still there (`keepSelection`), else they move to the nearest one left.
  */
 export function repairPlace(context: SyncContext, document: WorldDocument, keepSelection: boolean) {
-    const { panel, view, stepIndex, talentIndex, selection } = context;
+    const { panel, view, stepIndex, pageIndex, talentIndex, selection } = context;
     stepIndex.value = Math.min(Math.max(stepIndex.value, 0), rawSteps(document).length - 1);
     const talents = Array.isArray(document.talents) ? document.talents.length : 0;
     if (talentIndex.value >= talents) {
@@ -61,7 +76,10 @@ export function repairPlace(context: SyncContext, document: WorldDocument, keepS
     let owner: BlockOwner | null = null;
     if (view.value === 'talent' && talentIndex.value !== -1) owner = { kind: 'talent', index: talentIndex.value };
     else if (view.value === 'step' && stepIndex.value !== -1) owner = { kind: 'step', index: stepIndex.value };
-    if (!keepSelection || !selectionExists(document, selection.value, owner)) selection.value = null;
+    const pages = rawSheetPages(document).length;
+    pageIndex.value = pages ? Math.min(Math.max(pageIndex.value, 0), pages - 1) : -1;
+    const shown = view.value === 'sheet' ? pageIndex.value : -1;
+    if (!keepSelection || !selectionExists(document, selection.value, owner, shown)) selection.value = null;
     if (panel.value === 'data') context.selectCatalog();
 }
 

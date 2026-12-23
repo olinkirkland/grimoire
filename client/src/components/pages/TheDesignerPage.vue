@@ -30,7 +30,8 @@
                     :class="{ 'designer__panes--bare': dataMode && !hasDataItems }"
                 >
                     <DesignerLeftPanel />
-                    <DataCanvas v-if="dataMode && hasDataItems" />
+                    <SheetCanvas v-if="designer.panel === 'sheet'" />
+                    <DataCanvas v-else-if="dataMode && hasDataItems" />
                     <DesignerCanvas v-else-if="!dataMode" />
                     <PropertiesDrawer v-if="!dataMode || hasDataItems" />
                 </div>
@@ -97,6 +98,7 @@ import DesignerLeftPanel from '@/components/designer/DesignerLeftPanel.vue';
 import DesignerTopBar from '@/components/designer/DesignerTopBar.vue';
 import ProblemsModal from '@/components/designer/ProblemsModal.vue';
 import PropertiesDrawer from '@/components/designer/PropertiesDrawer.vue';
+import SheetCanvas from '@/components/designer/SheetCanvas.vue';
 import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
@@ -258,21 +260,24 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
     event.returnValue = '';
 }
 
-// A selected block is let go by a press anywhere outside it (the canvas, the rail, the top bar) or by Escape.
-// Presses in the properties drawer (which edits it) and in dialogs keep it; while a dialog is open, Escape
-// closes the dialog instead.
+// A selected block or sheet box is let go by a press anywhere outside it (the canvas, the rail, the top bar) or by
+// Escape. Presses in the properties drawer (which edits it), in dialogs, on Undo and Redo and on the sheet's Fit /
+// 100% toggle keep it; while a dialog is open, Escape closes the dialog instead.
 const KEEPS_SELECTION =
-    '[data-canvas-block], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel], [data-history-controls]';
+    '[data-canvas-block], [data-sheet-box], [data-sheet-toolbar], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel], [data-history-controls]';
+
+/** Whether a block or a sheet box is selected. */
+const holdsBox = () => designer.selection?.kind === 'block' || designer.selection?.kind === 'box';
 
 function onPointerDown(event: Event) {
-    if (designer.selection?.kind !== 'block') return;
+    if (!holdsBox()) return;
     const target = event.target;
     if (target instanceof Element && target.closest(KEEPS_SELECTION)) return;
     designer.clearSelection();
 }
 
 function onKeydown(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || event.defaultPrevented || designer.selection?.kind !== 'block') return;
+    if (event.key !== 'Escape' || event.defaultPrevented || !holdsBox()) return;
     if (document.querySelector('[data-modal-backdrop]')) return;
     designer.clearSelection();
 }
