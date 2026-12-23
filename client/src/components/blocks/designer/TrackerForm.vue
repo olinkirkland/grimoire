@@ -23,7 +23,6 @@
         <NumberInput
             :label="t('Designer.Field.growth')"
             name="growth"
-            optional
             :min="0"
             :hint="t('Designer.Field.growth-hint')"
             :value="fields.growth"

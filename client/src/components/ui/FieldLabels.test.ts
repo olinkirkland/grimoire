@@ -49,23 +49,6 @@ describe('inline labels', () => {
         expect(root.querySelector('label.field__label')?.textContent?.trim()).toBe('Thing');
     });
 
-    it.each([
-        ['TextInput', TextInput, 'input', {}],
-        ['multi-line TextInput', TextInput, 'textarea', { multiline: true }],
-        ['NumberInput', NumberInput, 'input', {}],
-        ['SelectInput', SelectInput, 'button', { options: [] }],
-        ['RefInput', RefInput, 'select', { options: [] }]
-    ])(
-        '%s writes "optional" under the field and describes the control with it',
-        (_name, component, selector, props) => {
-            const root = mountOne(component, { ...props, optional: true });
-            const optional = root.querySelector('.field__optional') as HTMLElement;
-            expect(optional.textContent).toBe('optional');
-            expect(root.querySelector(selector)?.getAttribute('aria-describedby')).toBe(optional.id);
-            expect(root.querySelector('.field__tag, .field__label')?.textContent).not.toContain('optional');
-        }
-    );
-
     it('draws the "Other…" input of a ref field on its own row, outside the field box', () => {
         const root = mountOne(RefInput, { value: 'custom', options: ['a'] });
         const other = root.querySelector('[data-field-other]') ?? root.querySelector('.ref-select__input');

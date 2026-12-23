@@ -20,7 +20,6 @@
             v-if="kind === 'write-in'"
             :label="t('Designer.Sheet.Box.lines')"
             name="lines"
-            optional
             :min="0"
             :max="60"
             :value="content.lines"
@@ -30,7 +29,6 @@
             v-if="kind === 'choices'"
             :label="t('Designer.Sheet.Box.columns')"
             name="columns"
-            optional
             :min="1"
             :max="8"
             :value="content.columns"

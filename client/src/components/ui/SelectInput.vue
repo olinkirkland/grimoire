@@ -2,8 +2,6 @@
     <FieldShell
         :label="label"
         :label-id="labelId"
-        :optional="optional"
-        :optional-id="optionalId"
         :hint="hint"
         :hide-label="hideLabel"
         inline
@@ -21,7 +19,6 @@
             :aria-controls="listboxId"
             :aria-activedescendant="activeId"
             :aria-labelledby="`${labelId} ${valueId}`"
-            :aria-describedby="optional ? optionalId : undefined"
             :disabled="disabled"
             :data-field="name"
             :data-value="current"
@@ -109,7 +106,6 @@ const emit = defineEmits<{ update: [value: string | undefined] }>();
 const { t } = useI18n();
 const id = useId();
 const labelId = `${id}-label`;
-const optionalId = `${id}-optional`;
 const valueId = `${id}-value`;
 const listboxId = `${id}-listbox`;
 
