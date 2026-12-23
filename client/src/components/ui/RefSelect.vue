@@ -2,6 +2,7 @@
     <div class="ref-select flex flex-col gap-1.5">
         <select
             :id="id"
+            ref="select"
             class="ref-select__select px-2 py-2"
             :value="typing ? OTHER : current"
             :aria-label="ariaLabel"
@@ -66,6 +67,27 @@ const typing = ref(current.value !== '' && !offered(current.value));
 watch(current, (value) => {
     if (value !== '' && !offered(value)) typing.value = true;
 });
+
+// The browser leaves nothing selected when the value had no option; Vue won't set an unchanged value again once the
+// option exists, so set it after the options change.
+const select = ref<HTMLSelectElement | null>(null);
+watch(
+    [
+        current,
+        () => props.placeholder,
+        () => props.options,
+        typing,
+        () => props.noNone,
+        () => props.optional,
+        () => props.disabled
+    ],
+    () => {
+        const element = select.value;
+        const wanted = typing.value ? OTHER : current.value;
+        if (element && element.value !== wanted) element.value = wanted;
+    },
+    { flush: 'post' }
+);
 
 function emitValue(value: string) {
     emit('update', props.optional && !value ? undefined : value);

@@ -30,7 +30,7 @@
                     :value="fields.coreTalent"
                     :disabled="!coreOn"
                     no-none
-                    :placeholder="coreOn ? t('Designer.Path.pick-core-talent') : undefined"
+                    :placeholder="t('Designer.Path.pick-core-talent')"
                     @update="set('coreTalent', $event ?? '')"
                 />
             </div>

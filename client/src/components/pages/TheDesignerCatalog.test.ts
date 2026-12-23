@@ -270,6 +270,8 @@ describe('TheDesignerPage: Data', () => {
         expect(rogue()).not.toHaveProperty('coreTalent');
         expect(tick.checked).toBe(false);
         expect(core.disabled).toBe(true);
+        // A browser leaves nothing selected here; ticking must bring the prompt back.
+        core.selectedIndex = -1;
         tick.click();
         await nextTick();
         expect(tick.checked).toBe(true);
