@@ -105,6 +105,31 @@ describe('TheDesignerPage', () => {
         expect(find('[data-left-out]')).not.toBeNull();
     });
 
+    it('locks the properties drawer in Test mode on every tab, and keeps the selected block', async () => {
+        await mountAt('/designer/half');
+        await click('[data-canvas-block]');
+        const selection = { kind: 'block', path: [0] };
+        expect(useDesignerStore().selection).toEqual(selection);
+        const drawer = () => find('[data-properties-drawer]') as HTMLElement;
+        expect(drawer().hasAttribute('inert')).toBe(false);
+        expect(drawer().classList).toContain('overflow-y-auto');
+
+        await click('[data-mode="test"]');
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await nextTick();
+        expect(drawer().hasAttribute('inert')).toBe(true);
+        expect(drawer().classList).toContain('overflow-hidden');
+        expect(drawer().classList).not.toContain('overflow-y-auto');
+        await click('[data-mode="edit"]');
+        expect(drawer().hasAttribute('inert')).toBe(false);
+        expect(useDesignerStore().selection).toEqual(selection);
+
+        await click('[data-mode="test"]');
+        useDesignerStore().setPanel('sheet');
+        await nextTick();
+        expect(drawer().hasAttribute('inert')).toBe(true);
+    });
+
     it("disables Problems when there are none, and a problem's go-to button selects its block", async () => {
         await mountAt('/designer/mine');
         const none = find('[data-action="show-problems"]') as HTMLButtonElement;

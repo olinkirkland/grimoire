@@ -269,6 +269,11 @@ small {
     opacity: 0.4;
 }
 
+// A whole panel that can't be used right now: still easy to read
+.inactive {
+    opacity: 0.7;
+}
+
 .full-width {
     width: 100%;
 }
