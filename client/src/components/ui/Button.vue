@@ -8,7 +8,6 @@
             'btn--primary': primary,
             'btn--danger': danger,
             'btn--square': square,
-            'btn--xl': xl,
             pressed: pressed || disabled,
             'full-width': fullWidth,
             'full-width-mobile': fullWidthMobile
@@ -24,9 +23,8 @@
 // The only 3D element: a darker slab under the face; pressing drops the face onto it. A theme can flatten and recolor
 // it with the `--button-*` tokens (variables.scss).
 // Variants (design system): default, primary (one per view: the next step), danger (delete or discard),
-// pressed, disabled (40%), icon-only, xl (the home call to action).
+// pressed, disabled (40%), icon-only.
 defineProps({
-    xl: Boolean,
     icon: Boolean,
     primary: Boolean,
     danger: Boolean,
@@ -147,13 +145,6 @@ button:not(:disabled):active > .btn__content {
     .btn__shadow {
         background-color: transparent;
     }
-}
-
-// XL: the home page's call to action
-.btn.btn--xl > .btn__content {
-    height: 7.2rem;
-    padding: 0 6.4rem;
-    font-size: 3.2rem;
 }
 
 // Disabled: the default cursor and no hover or press (#146). It still takes the pointer, so a tooltip can open.

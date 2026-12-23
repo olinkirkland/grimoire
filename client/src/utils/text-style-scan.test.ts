@@ -57,7 +57,6 @@ const NOT_CLEANED = [
     'components/pages/home/CharacterGrid.vue',
     'components/pages/home/HomeHeader.vue',
     'components/pages/home/QuickActionPanel.vue',
-    'components/ui/Button.vue',
     'components/ui/CharacterCard.vue',
     'components/ui/Modal.vue',
     'components/ui/Popover.vue',
@@ -104,7 +103,7 @@ describe('no font-size or opacity in component styles', () => {
         expect(stale).toEqual([]);
     });
 
-    it('no file is on both lists, and none is in components/ui/ or the sheet by accident', () => {
+    it('no file is on both lists, and the sheet is not on the not-cleaned list', () => {
         expect(NOT_CLEANED.filter((file) => file in APPROVED)).toEqual([]);
         expect(NOT_CLEANED.filter((file) => file.startsWith(SHEET_DIR))).toEqual([]);
     });

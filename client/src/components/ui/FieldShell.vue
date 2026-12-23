@@ -49,7 +49,8 @@ import { vTooltip } from '@/directives/tooltip';
 // label is plain text above. Under the input: an error, a small "optional" (give it an `optionalId` and point the
 // control's `aria-describedby` at it) and a hint panel. `labelFor` ties the label to the input's id; `labelId`
 // gives the label an id, for a control named by `aria-labelledby`. `hideLabel` shows no label, only for assistive
-// tech. `dropdown` marks a control that isn't typed into, so its label doesn't show the text cursor. The `below` slot is a row under the field, before the error.
+// tech. `dropdown` marks a control that isn't typed into, so its label doesn't show the text cursor. The `below`
+// slot is a row under the field, before the error.
 const props = defineProps<{
     label: string;
     labelFor?: string;

@@ -235,8 +235,17 @@ small {
     backdrop-filter: blur(2px);
 }
 
-i {
-    font-size: 1.2rem; // icons
+// Icons are 12px, but one inside text follows the text's size. Plain `<i>` (italic text) is not an icon.
+i[class*='fa'] {
+    font-size: 1.2rem;
+}
+
+:is(p, h2, a) i[class*='fa'] {
+    font-size: inherit;
+}
+
+code {
+    font: inherit; // not the browser's monospace
 }
 
 * {

@@ -29,10 +29,6 @@ function onChange(event: Event) {
 .checkbox-input {
     cursor: pointer;
 
-    &:has(input:disabled) {
-        cursor: default;
-    }
-
     input {
         flex: none;
         appearance: none;
@@ -84,10 +80,6 @@ function onChange(event: Event) {
         &:focus-visible {
             outline: 2px solid var(--primary-dark);
             outline-offset: 2px;
-        }
-
-        &:disabled {
-            cursor: default;
         }
     }
 }
