@@ -1,14 +1,5 @@
 <template>
-    <FieldShell
-        :label="label"
-        :label-for="id"
-        :optional="optional"
-        :optional-id="optionalId"
-        :hint="hint"
-        :error="error"
-        :hide-label="hideLabel"
-        :inline="!multiline"
-    >
+    <FieldShell :label="label" :label-for="id" :hint="hint" :error="error" :hide-label="hideLabel" :inline="!multiline">
         <textarea
             v-if="multiline"
             :id="id"
@@ -18,7 +9,6 @@
             :placeholder="placeholder"
             :data-field="name"
             :aria-invalid="error ? 'true' : undefined"
-            :aria-describedby="optional ? optionalId : undefined"
             v-bind="NO_AUTOFILL"
             @input="onInput"
             @blur="emit('blur')"
@@ -31,7 +21,6 @@
             :placeholder="placeholder"
             :data-field="name"
             :aria-invalid="error ? 'true' : undefined"
-            :aria-describedby="optional ? optionalId : undefined"
             v-bind="NO_AUTOFILL"
             @input="onInput"
             @blur="emit('blur')"
@@ -63,7 +52,6 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ update: [value: string | undefined]; blur: [] }>();
 const id = useId();
-const optionalId = `${id}-optional`;
 
 function onInput(event: Event) {
     const target = event.target as HTMLInputElement | HTMLTextAreaElement;

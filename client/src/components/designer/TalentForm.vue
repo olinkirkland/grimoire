@@ -27,7 +27,6 @@
             <ComboBox
                 :label="t('Designer.Talent.tags')"
                 name="tags"
-                optional
                 :options="tags"
                 allow-custom
                 :hint="t('Designer.Talent.tags-hint')"

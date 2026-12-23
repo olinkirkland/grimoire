@@ -2,7 +2,6 @@
     <ListEditor
         :label="t('Designer.Talent.trackers')"
         name="trackers"
-        optional
         :add-label="t('Designer.Talent.add-tracker')"
         :items="trackers"
         :create="create"

@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :label="label" :label-for="inputId" :optional="optional" :hint="hint">
+    <FieldShell :label="label" :label-for="inputId" :hint="hint">
         <div class="combo-box relative" data-combo-box @focusout="onFocusOut">
             <div class="combo-box__field flex flex-wrap items-center gap-1.5 px-1.5 py-1.5" @click="focusInput">
                 <ul v-if="chips.length" ref="chipList" class="flex flex-wrap items-center gap-1.5" data-chips>
@@ -107,7 +107,6 @@ const props = defineProps<{
     options: readonly (string | combo.ComboOption)[];
     allowCustom?: boolean;
     name?: string;
-    optional?: boolean;
     hint?: string;
     placeholder?: string;
     removeLabel: string;

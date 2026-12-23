@@ -5,7 +5,6 @@ import { mountComponent } from '@/utils/mount-component-test-helper';
 
 function mountField(props: {
     label: string;
-    optional?: boolean;
     hint?: string;
     inline?: boolean;
     hideLabel?: boolean;
@@ -17,19 +16,11 @@ function mountField(props: {
 }
 
 describe('FieldShell', () => {
-    it('puts the label above as plain text, and "optional" small under the field', () => {
-        const { el } = mountField({ label: 'Badge', optional: true });
+    it('puts the label above as plain text', () => {
+        const { el } = mountField({ label: 'Badge' });
         const label = el.querySelector('.field__label');
         expect(label?.textContent?.trim()).toBe('Badge');
         expect(label?.querySelector('small')).toBeNull();
-        const optional = el.querySelector('.field__optional');
-        expect(optional?.tagName).toBe('SMALL');
-        expect(optional?.textContent).toBe('optional');
-        expect(optional?.classList.contains('field-note')).toBe(true);
-        // after the input, not beside the label
-        expect(el.querySelector('input')?.compareDocumentPosition(optional as Node)).toBe(
-            Node.DOCUMENT_POSITION_FOLLOWING
-        );
     });
 
     it('draws an inline label as a segment inside the field box, before the control', () => {
@@ -53,14 +44,14 @@ describe('FieldShell', () => {
         expect(el.querySelector('.field__label')?.classList.contains('sr-only')).toBe(true);
     });
 
-    it('orders the error, "optional" and hint under the field', () => {
+    it('puts the error before the hint, under the field', () => {
         const { root } = mountComponent(() =>
-            h(FieldShell, { label: 'A', optional: true, hint: 'Help', error: 'Bad' }, () => h('input'))
+            h(FieldShell, { label: 'A', hint: 'Help', error: 'Bad' }, () => h('input'))
         );
-        const order = Array.from(root.querySelectorAll('.field__error, .field__optional, .field__hint')).map((node) =>
+        const order = Array.from(root.querySelectorAll('.field__error, .field__hint')).map((node) =>
             [...node.classList].find((name) => name.startsWith('field__'))
         );
-        expect(order).toEqual(['field__error', 'field__optional', 'field__hint']);
+        expect(order).toEqual(['field__error', 'field__hint']);
     });
 
     it('puts a hint in a panel with an info icon, and shows no panel without one', () => {

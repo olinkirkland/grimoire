@@ -37,7 +37,6 @@
             <StringListInput
                 :label="t('Designer.Path.talents')"
                 name="talents"
-                optional
                 :options="otherTalents"
                 :hint="t('Designer.Path.talents-hint')"
                 :add-label="t('Designer.Path.add-talent')"
@@ -47,7 +46,6 @@
             <ComboBox
                 :label="t('Designer.Path.tags')"
                 name="tags"
-                optional
                 :options="tags"
                 allow-custom
                 :hint="t('Designer.Path.tags-hint')"
