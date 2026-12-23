@@ -1,6 +1,12 @@
 <template>
     <FieldShell :label="label" :optional="optional" :hint="hint">
-        <ol v-if="items.length" ref="rows" class="list-editor flex flex-col gap-2.5" :data-list="name">
+        <ol
+            v-if="items.length"
+            ref="rows"
+            class="list-editor flex flex-col gap-2.5"
+            :class="{ 'list-editor--fixed': fixed }"
+            :data-list="name"
+        >
             <li
                 v-for="(item, index) in items"
                 :key="index"
@@ -8,7 +14,7 @@
                 data-list-row
             >
                 <!-- Hangs off the row's left edge, in the list's gutter, centered on the row's full height. -->
-                <DragHandle class="list-editor__handle" />
+                <DragHandle v-if="!fixed" class="list-editor__handle" />
                 <div class="list-editor__body grow flex flex-col gap-2 min-w-0">
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>
@@ -62,6 +68,8 @@ const props = defineProps<{
     hint?: string;
     /** How many rows stay: Remove is disabled at this many. */
     min?: number;
+    /** The rows keep their order: no grip, no gutter for it and no dragging. */
+    fixed?: boolean;
 }>();
 const emit = defineEmits<{ update: [items: unknown[]] }>();
 const { t } = useI18n();
@@ -78,7 +86,8 @@ function move(from: number, to: number) {
 }
 
 const rows = ref<HTMLElement | null>(null);
-useSortableList(rows, { rowAttribute: 'data-list-row', handle: '[data-drag-handle]', onReorder: move });
+if (!props.fixed)
+    useSortableList(rows, { rowAttribute: 'data-list-row', handle: '[data-drag-handle]', onReorder: move });
 
 // Remove is centered on the row's first control: the row's first line, below the label of a labeled field. It is
 // measured (the labels differ by form) and kept up to date as the rows change size.
@@ -118,6 +127,10 @@ function remove(index: number) {
     list-style: none;
     // The gutter the rows' grips hang in, so nothing pokes out of the list (and clips, or scrolls the form sideways).
     padding-left: 2.4rem;
+}
+
+.list-editor--fixed {
+    padding-left: 0;
 }
 
 .list-editor__add {

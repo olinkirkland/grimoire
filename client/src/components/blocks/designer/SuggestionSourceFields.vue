@@ -21,6 +21,7 @@
             :label="t('Designer.Suggestion.templates')"
             :name="`${name}-templates`"
             optional
+            fixed
             :hint="t('Designer.Suggestion.templates-hint')"
             :add-label="t('Designer.Suggestion.add-template')"
             :items="templates"
