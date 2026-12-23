@@ -124,6 +124,24 @@ describe('parseWorld', () => {
         if (choice.type !== 'choice') throw new Error('fixture changed');
         choice.source = 'lists.professions';
         expectError(missingList, `steps[${b}].blocks[1].source`);
+
+        // A list named like a built-in object property is still missing.
+        choice.source = 'lists.constructor';
+        expectError(missingList, `steps[${b}].blocks[1].source`);
+    });
+
+    it('rejects a suggestion list named like a built-in object property', () => {
+        const w = world();
+        const s = stepIndex(w, 'heritage');
+        const b = w.steps[s].blocks.findIndex((block) => block.type === 'text-field');
+        const block = w.steps[s].blocks[b];
+        if (block.type !== 'text-field') throw new Error('fixture changed');
+        block.suggestion = { type: 'list', lists: ['constructor'] };
+        expectError(
+            w,
+            `steps[${s}].blocks[${b}].suggestion.lists[0]`,
+            /Suggestion list "constructor" is not in World Data/
+        );
     });
 
     it('reads lists (not tables): items are words or objects, at least one, ids unique', () => {

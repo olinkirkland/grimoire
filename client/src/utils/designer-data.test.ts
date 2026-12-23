@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addList, allTags, dataItems, filterDataItems, rawListName, setListLabel } from './designer-data';
+import { addList, allTags, dataItems, filterDataItems, rawListName, removeList, setListLabel } from './designer-data';
 import type { WorldDocument } from './world-library';
 
 const DOCUMENT: WorldDocument = {
@@ -27,6 +27,11 @@ const DOCUMENT: WorldDocument = {
 };
 
 describe('designer data', () => {
+    it('removes no list when the id is only a built-in object property', () => {
+        expect(removeList(DOCUMENT, 'constructor')).toBe(DOCUMENT);
+        expect(Object.keys(removeList(DOCUMENT, 'unused').lists as object)).toEqual(['origins', 'styles']);
+    });
+
     it('lists paths, core talents, talents and lists in order', () => {
         const items = dataItems(DOCUMENT);
         expect(items.map((item) => `${item.kind}:${item.name}`)).toEqual([
