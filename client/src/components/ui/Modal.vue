@@ -53,9 +53,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useEventListener } from '@/composables/use-event-listener';
 import { themeAround } from '@/utils/theme';
-
-/** Open dialogs, the last one on top: only it answers keys that reach the document. */
-const openStack: symbol[] = [];
+import { isTopModal, isTopModalFor, pushModal, removeModal } from '@/utils/modal-stack';
 
 // Extra attributes (data-*, classes) go on the dialog, not the teleport.
 defineOptions({ inheritAttrs: false });
@@ -109,14 +107,10 @@ function trapTab(event: KeyboardEvent) {
 
 const self = Symbol('modal');
 
-function isTop(): boolean {
-    return openStack[openStack.length - 1] === self;
-}
-
 /** Focus fell out of the dialog (to the body, as when the focused control was removed): bring it back in. */
 function recoverFocus() {
     const active = document.activeElement;
-    if (!dialog.value || !isTop() || (active && active !== document.body && active.isConnected)) return;
+    if (!dialog.value || !isTopModal(self) || (active && active !== document.body && active.isConnected)) return;
     (firstControl() ?? dialog.value).focus();
 }
 
@@ -125,7 +119,7 @@ const attached = ref(false);
 
 /** Keys that reach the document because nothing inside the dialog has focus. */
 function onDocumentKeydown(event: KeyboardEvent) {
-    if (!isTop() || !dialog.value || dialog.value.contains(event.target as Node | null)) return;
+    if (!isTopModalFor(self, event) || !dialog.value || dialog.value.contains(event.target as Node | null)) return;
     if (event.key === 'Escape') {
         event.preventDefault();
         emit('close');
@@ -141,7 +135,7 @@ useEventListener(document, 'keydown', onDocumentKeydown, { when: attached });
 let observer: MutationObserver | null = null;
 
 function attach() {
-    if (!openStack.includes(self)) openStack.push(self);
+    pushModal(self);
     attached.value = true;
     if (dialog.value && typeof MutationObserver !== 'undefined') {
         observer = new MutationObserver(recoverFocus);
@@ -150,8 +144,7 @@ function attach() {
 }
 
 function detach() {
-    const index = openStack.indexOf(self);
-    if (index !== -1) openStack.splice(index, 1);
+    removeModal(self);
     attached.value = false;
     observer?.disconnect();
     observer = null;
