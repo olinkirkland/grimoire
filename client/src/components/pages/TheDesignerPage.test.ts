@@ -248,6 +248,37 @@ describe('TheDesignerPage', () => {
         expect(find('[data-designer-name]')?.textContent).toBe('Whole');
     });
 
+    it('numbers a changed name when its field loses focus, but not one that was only visited', async () => {
+        await mountAt('/designer/half');
+        await addStep('One');
+        expect(railLabels()).toEqual(['One', 'One (2)']);
+        await click('[data-rail-step="1"] [data-action="select-step"]');
+        const field = '[data-step-properties] [data-field="step-label"]';
+        const blur = async () => {
+            find(field)?.dispatchEvent(new Event('blur'));
+            await nextTick();
+        };
+        await blur();
+        expect(railLabels()).toEqual(['One', 'One (2)']);
+        await type(field, 'Two');
+        await type(field, 'One');
+        await blur();
+        expect(railLabels()).toEqual(['One', 'One (2)']);
+        await type(field, 'Two');
+        await blur();
+        await type(field, 'One');
+        await blur();
+        expect(railLabels()).toEqual(['One (3)', 'One (2)']);
+
+        await click('[data-designer-bar] [data-action="world-settings"]');
+        await vi.waitFor(() => expect(find('[data-settings-modal]')).not.toBeNull());
+        await type('[data-settings-modal] [data-setting="name"]', 'My World');
+        expect(find('[data-designer-name]')?.textContent).toBe('My World');
+        // Closing the dialog counts as done typing too.
+        await click('[data-settings-modal] .modal__close');
+        await vi.waitFor(() => expect(find('[data-designer-name]')?.textContent).toBe('My World (2)'));
+    });
+
     it('picks the world theme from Properties and themes only the canvas', async () => {
         await mountAt('/designer/half');
         expect(find('[data-designer-canvas]')?.getAttribute('data-theme')).toBe('grimwild-light');

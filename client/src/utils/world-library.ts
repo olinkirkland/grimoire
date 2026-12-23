@@ -45,12 +45,12 @@ export function freshWorldId(taken: (id: string) => boolean): string {
     return id;
 }
 
-/** A new, empty world: one empty step, nothing else. */
-export function newWorldDocument(id: string): WorldDocument {
+/** A new, empty world called `name`: one empty step, nothing else. */
+export function newWorldDocument(id: string, name = UNTITLED_WORLD): WorldDocument {
     return {
         schemaVersion: 1,
         id,
-        name: UNTITLED_WORLD,
+        name,
         lists: {},
         paths: [],
         talents: [],

@@ -153,11 +153,11 @@ export function catalogActions(context: CatalogContext) {
 
     /**
      * New Data in the Data panel: a path, a talent or a list called `name` (by default "Untitled Path" and so on),
-     * numbered when another item of its kind has that name; shown and selected.
+     * numbered when another item of its kind uses that name; shown and selected.
      */
     function addData(kind: DataKind, name: string = UNTITLED_DATA[kind]) {
         if (!draft.value) return;
-        const unique = uniqueName(name, dataNames(draft.value, kind)) || UNTITLED_DATA[kind];
+        const unique = uniqueName(name.trim() || UNTITLED_DATA[kind], dataNames(draft.value, kind));
         if (kind === 'path') return addPath(unique);
         if (kind === 'list') return addList(unique);
         addTalent(false, unique);

@@ -1,7 +1,7 @@
 import type { ValidationError, World } from '@/schema';
 import { mergeStored } from '@/utils/merge-stored';
 import { deleteItem, onStoredChange, readItems, WORLDS_KEY, writeItem } from '@/utils/storage-util';
-import { copyName } from '@/utils/unique-name';
+import { copyName, uniqueName } from '@/utils/unique-name';
 import {
     duplicateDocument,
     freshWorldId,
@@ -9,6 +9,7 @@ import {
     newWorldDocument,
     parseStoredWorld,
     readWorldText,
+    UNTITLED_WORLD,
     type LoadedWorld,
     type WorldDocument,
     type WorldImportError
@@ -140,9 +141,14 @@ export const useWorldStore = defineStore('world', () => {
         return document.id;
     }
 
-    /** Adds a new, empty world ("Untitled World", one empty step). Returns its id. */
+    /** The names in the library, leaving out the world `except`. */
+    function worldNames(except?: string): string[] {
+        return entries.value.filter((entry) => entry.id !== except).map((entry) => entry.name);
+    }
+
+    /** Adds a new, empty world ("Untitled World", numbered when that name is in use; one empty step). Returns its id. */
     function create(): string {
-        return add(newWorldDocument(freshWorldId(has)));
+        return add(newWorldDocument(freshWorldId(has), uniqueName(UNTITLED_WORLD, worldNames())));
     }
 
     /**
@@ -152,19 +158,16 @@ export const useWorldStore = defineStore('world', () => {
     function duplicate(id: string): string | null {
         const document = documents.value.find((candidate) => candidate.id === id);
         if (!document) return null;
-        const name = copyName(
-            worldById(id)?.name ?? id,
-            entries.value.map((entry) => entry.name)
-        );
+        const name = copyName(worldById(id)?.name ?? id, worldNames());
         return add(duplicateDocument(document, name, freshWorldId(has)));
     }
 
-    /** Adds a world from the text of a `.json` file. It must be valid; one whose id is taken gets a new id. */
+    /** Adds a world from the text of a `.json` file. It must be valid; a taken id is replaced, a taken name numbered. */
     function importText(text: string): WorldImportResult {
         const read = readWorldText(text);
         if (!read.ok) return read;
         const id = has(read.document.id) ? freshWorldId(has) : read.document.id;
-        return { ok: true, id: add({ ...read.document, id }) };
+        return { ok: true, id: add({ ...read.document, id, name: uniqueName(read.world.name, worldNames()) }) };
     }
 
     /**
@@ -195,6 +198,7 @@ export const useWorldStore = defineStore('world', () => {
 
     return {
         entries,
+        worldNames,
         notice,
         has,
         worldById,

@@ -18,6 +18,22 @@ describe('uniqueName', () => {
         );
     });
 
+    it('counts past the highest number in use, even when the plain name is free', () => {
+        expect(uniqueName('foo', ['bar'])).toBe('foo');
+        expect(uniqueName('foo', ['foo'])).toBe('foo (2)');
+        expect(uniqueName('foo', ['foo (3)'])).toBe('foo (4)');
+        expect(uniqueName('foo', ['foo', 'Foo (5)', 'foo (3)', 'food (9)'])).toBe('foo (6)');
+        expect(uniqueName('foo (3)', ['foo (3)', 'foo (7)'])).toBe('foo (8)');
+    });
+
+    it('keeps a number that is free, and treats a very long one as part of the name', () => {
+        expect(uniqueName('foo (2)', ['foo (3)'])).toBe('foo (2)');
+        expect(uniqueName('foo', ['foo (12345678901234567890)'])).toBe('foo');
+        expect(uniqueName('foo (12345678901234567890)', ['foo (12345678901234567890)'])).toBe(
+            'foo (12345678901234567890) (2)'
+        );
+    });
+
     it('counts up an existing trailing (n)', () => {
         expect(uniqueName('Countermagic (2)', ['Countermagic', 'Countermagic (2)'])).toBe('Countermagic (3)');
         expect(uniqueName('Countermagic(7)', ['Countermagic(7)'])).toBe('Countermagic (8)');

@@ -5,15 +5,18 @@ import {
     addStep as addDraftStep,
     documentText,
     moveStep as moveDraftStep,
+    rawStepLabel,
     rawSteps,
     removeStep as removeDraftStep,
     renameStep as renameDraftStep,
     setWorldSetting,
+    worldSetting,
     type BlockOwner,
     type WorldSettingKey
 } from '@/utils/designer-draft';
 import type { DataKind } from '@/utils/designer-data';
 import { loadDocument, type LoadedWorld, type WorldDocument } from '@/utils/world-library';
+import { uniqueName } from '@/utils/unique-name';
 import { withDocumentTheme, type ThemeId } from '@/utils/theme';
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
@@ -213,16 +216,29 @@ export const useDesignerStore = defineStore('designer', () => {
         if (canRedo.value && history.redo() && draft.value) repairPlace(places, draft.value, true);
     }
 
-    /** Adds a step called `name` at the end and shows it. */
+    /** The names of the draft's steps, leaving out the one at `except`. */
+    function stepNames(except?: number): string[] {
+        return steps.value.filter((_, index) => index !== except).map(rawStepLabel);
+    }
+
+    /** Adds a step called `name` (numbered when another step uses that name) at the end and shows it. */
     function addStep(name: string) {
         if (!draft.value) return;
-        const added = addDraftStep(draft.value, name);
+        const added = addDraftStep(draft.value, uniqueName(name, stepNames()));
         update(added.document);
         selectStep(added.index);
     }
 
     function renameStep(index: number, label: string) {
         if (draft.value) update(renameDraftStep(draft.value, index, label));
+    }
+
+    /** Makes a step's name unique among the steps, once typing is done. */
+    function settleStepName(index: number) {
+        const name = rawStepLabel(steps.value[index]);
+        if (!name.trim()) return;
+        const unique = uniqueName(name, stepNames(index));
+        if (unique !== name) renameStep(index, unique);
     }
 
     /** Moves a step by `delta` places; the canvas keeps showing the step it showed. */
@@ -281,6 +297,15 @@ export const useDesignerStore = defineStore('designer', () => {
         if (draft.value) update(setWorldSetting(draft.value, key, value));
     }
 
+    /** Makes the draft's own name unique in the library, once typing is done. */
+    function settleWorldName() {
+        if (!draft.value || !worldId.value) return;
+        const name = worldSetting(draft.value, 'name');
+        if (!name.trim()) return;
+        const unique = uniqueName(name, worldStore.worldNames(worldId.value));
+        if (unique !== name) setSetting('name', unique);
+    }
+
     /** Sets the world's Default Theme (its `theme`). */
     function setTheme(id: ThemeId) {
         if (draft.value) update(withDocumentTheme(draft.value, id));
@@ -329,10 +354,12 @@ export const useDesignerStore = defineStore('designer', () => {
         clearSelection,
         addStep,
         renameStep,
+        settleStepName,
         moveStep,
         reorderStep,
         removeStep,
         setSetting,
+        settleWorldName,
         setTheme,
         writeTestField,
         ...blocks,

@@ -8,6 +8,7 @@
                 data-setting="name"
                 v-bind="NO_AUTOFILL"
                 @input="onInput('name', $event)"
+                @blur="settled.done"
             />
         </label>
         <label class="flex flex-col gap-1.5">
@@ -51,6 +52,7 @@
 import ThemeCard from '@/components/ui/ThemeCard.vue';
 import Button from '@/components/ui/Button.vue';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
+import { useSettledName } from '@/composables/use-settled-name';
 import { useDesignerStore } from '@/store/designer-store';
 import { worldSetting, type WorldSettingKey } from '@/utils/designer-draft';
 import { documentTheme, THEME_IDS, type ThemeId } from '@/utils/theme';
@@ -58,6 +60,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // Properties: the world's name, description and theme, written into the draft as they change.
+// A changed name is made unique in the library once typing is done.
 // The id is shown but not edited: the library and saved characters know the world by it.
 const { t } = useI18n();
 const emit = defineEmits<{ export: [] }>();
@@ -69,8 +72,11 @@ function setting(key: WorldSettingKey): string {
 
 const theme = computed((): ThemeId => (designer.draft ? documentTheme(designer.draft) : 'grimwild-light'));
 
+const settled = useSettledName(() => setting('name'), designer.settleWorldName);
+
 function onInput(key: WorldSettingKey, event: Event) {
     const target = event.target;
+    if (key === 'name') settled.typing();
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)
         designer.setSetting(key, target.value);
 }
