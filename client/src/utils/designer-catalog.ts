@@ -80,7 +80,8 @@ function withItems(document: WorldDocument, key: CatalogKey, items: unknown[]): 
 }
 
 /**
- * Adds a path named `name` at the end (its id: a uuid), without a core talent. Returns the new document and the path's index.
+ * Adds a path named `name` at the end (its id: a uuid), without a core talent. Returns the new document and the
+ * path's index.
  */
 export function addPath(document: WorldDocument, name: string): { document: WorldDocument; index: number } {
     const paths = rawItems(document, 'paths');

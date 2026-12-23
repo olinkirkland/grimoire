@@ -9,7 +9,8 @@
             :data-field="name"
             @change="onSelect"
         >
-            <option v-if="!noNone && (optional || (current === '' && !typing))" value="">
+            <option v-if="placeholder && current === '' && !typing" value="" disabled>{{ placeholder }}</option>
+            <option v-if="!noNone && !placeholder && (optional || (current === '' && !typing))" value="">
                 {{ t('Designer.Field.none') }}
             </option>
             <option v-for="option in options" :key="option" :value="option">{{ option }}</option>
@@ -49,6 +50,8 @@ const props = defineProps<{
     disabled?: boolean;
     /** Leaves out the "(none)" entry: a value is picked, or the field is left off elsewhere. */
     noNone?: boolean;
+    /** Shown as a disabled, empty entry while nothing is picked (instead of "(none)"). */
+    placeholder?: string;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined] }>();
 const { t } = useI18n();

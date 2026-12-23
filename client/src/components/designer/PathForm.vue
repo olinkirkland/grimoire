@@ -30,6 +30,7 @@
                     :value="fields.coreTalent"
                     :disabled="!coreOn"
                     no-none
+                    :placeholder="coreOn ? t('Designer.Path.pick-core-talent') : undefined"
                     @update="set('coreTalent', $event ?? '')"
                 />
             </div>
@@ -78,8 +79,8 @@ import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 
 // A path's form on the Data canvas (by its place in the draft's `paths`): every field the path schema allows but its
-// name and id (those are in the drawer, `DataProperties`), its core talent (optional) picked from the core talents, its other
-// talents from the rest, and its problems.
+// name and id (those are in the drawer, `DataProperties`), its core talent (optional) picked from the core talents,
+// its other talents from the rest, and its problems.
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();

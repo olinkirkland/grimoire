@@ -17,7 +17,8 @@
     cursor: grab;
 }
 
-// The grip (`ui/DragHandle.vue`) shows while its row is hovered or has focus inside, and always during a drag. Touch has no hover.
+// The grip (`ui/DragHandle.vue`) shows while its row is hovered or has focus inside, and always during a drag.
+// Touch has no hover.
 .drag-handle {
     opacity: 0;
     transition: opacity 0.12s;

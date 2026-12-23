@@ -13,7 +13,7 @@
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>
                 <!-- Level with the row's first control (its input), however tall the row grows. -->
-                <div class="list-editor__remove flex shrink-0">
+                <div class="list-editor__remove flex items-center shrink-0">
                     <Button
                         icon
                         type="button"
@@ -136,8 +136,10 @@ function remove(index: number) {
 
 .list-editor__remove {
     align-self: flex-start;
+    // No height of its own: the button, centered on the line at `--remove-top`, overflows evenly both ways and adds
+    // nothing to the row's height.
+    height: 0;
     margin-top: var(--remove-top, 1.6rem);
-    transform: translateY(-50%);
 }
 
 .list-editor__row {

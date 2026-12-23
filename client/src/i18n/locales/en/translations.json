@@ -490,6 +490,7 @@
             "tagline": "Tagline",
             "description": "Description",
             "core-talent": "Core talent",
+            "pick-core-talent": "Pick a core talent",
             "talents": "Talents",
             "talents-hint": "Other talents tied to this path. A path-only talent picker offers only these.",
             "add-talent": "Add Talent",

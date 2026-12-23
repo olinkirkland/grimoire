@@ -278,7 +278,9 @@ describe('TheDesignerPage: Data', () => {
         expect(rogue()).not.toHaveProperty('coreTalent');
         const offered = Array.from(core.options).map((option) => option.value);
         expect(offered).toEqual(expect.arrayContaining(coreIds));
-        expect(offered).not.toContain('');
+        expect(Array.from(core.options).map((option) => option.textContent)).not.toContain('(none)');
+        expect(core.selectedOptions[0]?.textContent).toBe('Pick a core talent');
+        expect(core.selectedOptions[0]?.disabled).toBe(true);
         expect(offered).not.toContain('bulwark');
         core.value = coreIds[1];
         core.dispatchEvent(new Event('change'));
