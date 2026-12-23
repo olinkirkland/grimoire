@@ -1,5 +1,5 @@
-import { documentText } from '@/utils/designer-draft';
-import type { WorldDocument } from '@/utils/world-library';
+import { documentText } from '@/utils/designer/designer-draft';
+import type { WorldDocument } from '@/utils/world/world-library';
 import { ref, type ShallowRef } from 'vue';
 
 /** How many steps the Designer remembers. */

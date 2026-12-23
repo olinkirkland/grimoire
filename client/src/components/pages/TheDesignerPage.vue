@@ -110,8 +110,8 @@ import { useDesignerStore } from '@/store/designer-store';
 import type { DesignerOpenResult } from '@/store/designer-types';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
-import { dataItems, sortedDataItems } from '@/utils/designer-data';
-import { downloadJson } from '@/utils/file-util';
+import { dataItems, sortedDataItems } from '@/utils/designer/designer-data';
+import { downloadJson } from '@/utils/storage/file-util';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {

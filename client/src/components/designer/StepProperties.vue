@@ -37,7 +37,7 @@ import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useSettledName } from '@/composables/use-settled-name';
 import { useDesignerStore } from '@/store/designer-store';
-import { rawStepLabel } from '@/utils/designer-draft';
+import { rawStepLabel } from '@/utils/designer/designer-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 

@@ -1,12 +1,12 @@
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
-import { CHARACTERS_KEY } from '@/utils/storage-util';
+import { CHARACTERS_KEY } from '@/utils/storage/storage-util';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 async function mountEditor() {
     testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));

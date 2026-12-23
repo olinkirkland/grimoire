@@ -1,10 +1,10 @@
-import { rawItems } from '@/utils/designer-catalog';
-import { rawLists } from '@/utils/designer-data';
-import { documentText, ownerBlocks, rawSteps, type BlockOwner } from '@/utils/designer-draft';
-import { rawListItems } from '@/utils/list-items';
-import { rawPageBoxes, rawSheetPages } from '@/utils/sheet-draft';
+import { rawItems } from '@/utils/designer/designer-catalog';
+import { rawLists } from '@/utils/designer/designer-data';
+import { documentText, ownerBlocks, rawSteps, type BlockOwner } from '@/utils/designer/designer-draft';
+import { rawListItems } from '@/utils/designer/list-items';
+import { rawPageBoxes, rawSheetPages } from '@/utils/sheet/sheet-draft';
 import { record } from '@/utils/record';
-import type { WorldDocument } from '@/utils/world-library';
+import type { WorldDocument } from '@/utils/world/world-library';
 import { watch, type Ref } from 'vue';
 import type { DesignerPanel, DesignerSelection, DesignerView } from './designer-types';
 import { useWorldStore } from './world-store';

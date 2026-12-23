@@ -50,7 +50,7 @@
 
 <script setup lang="ts">
 import DragHandle from '@/components/ui/DragHandle.vue';
-import { listColumns, payloadPreview, type ListItemFields } from '@/utils/list-items';
+import { listColumns, payloadPreview, type ListItemFields } from '@/utils/designer/list-items';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSortableList } from '@/composables/use-sortable';

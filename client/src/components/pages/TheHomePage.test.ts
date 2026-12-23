@@ -1,13 +1,13 @@
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
-import { chooseOption, selectEntries, selectValue } from '@/utils/select-input-test-helper';
-import { CHARACTERS_KEY, HOME_SORT_KEY } from '@/utils/storage-util';
+import { chooseOption, selectEntries, selectValue } from '@/test/select-input-test-helper';
+import { CHARACTERS_KEY, HOME_SORT_KEY } from '@/utils/storage/storage-util';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 async function mountHome() {
     // Through a RouterView, so opening a character really lands on the create page and its resume.

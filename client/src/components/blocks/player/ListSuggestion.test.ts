@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick, type Component } from 'vue';
 import TextFieldView from './TextFieldView.vue';
 import TextListView from './TextListView.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 

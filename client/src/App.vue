@@ -21,8 +21,8 @@
 import JsonInspector from '@/components/JsonInspector.vue';
 import Tooltip from '@/components/ui/Tooltip.vue';
 import { TOOLTIP_ID, tooltipState } from '@/controllers/tooltip';
-import { isStorageLoaded, loadStorage, onStorageDeleted } from '@/utils/storage-util';
-import { applyTheme, DEFAULT_THEME } from '@/utils/theme';
+import { isStorageLoaded, loadStorage, onStorageDeleted } from '@/utils/storage/storage-util';
+import { applyTheme, DEFAULT_THEME } from '@/utils/ui/theme';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -37,7 +37,7 @@ void loadStorage().then(() => (loaded.value = true));
 const slow = ref(false);
 setTimeout(() => (slow.value = true), 300);
 
-// The app shows Grimwild Light; a world's theme is set only on that world's own pages (utils/theme.ts).
+// The app shows Grimwild Light; a world's theme is set only on that world's own pages (utils/ui/theme.ts).
 applyTheme(DEFAULT_THEME);
 </script>
 

@@ -432,7 +432,7 @@ section {
     }
 }
 
-// A frame's horizontal layout (`utils/frame-layout.ts`): its blocks side by side in equal columns, stacked one under
+// A frame's horizontal layout (`utils/ui/frame-layout.ts`): its blocks side by side in equal columns, stacked one under
 // another when the frame itself is narrower than 40rem (a container query on `.frame-container`, the frame's own box,
 // so a narrow designer canvas stacks them too).
 .frame-container {

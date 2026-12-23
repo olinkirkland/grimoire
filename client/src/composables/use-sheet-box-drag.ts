@@ -1,6 +1,6 @@
 import { SHEET_GRID } from '@/schema/sheet';
-import { dragCells, keyCells, sameCells, type DragHandle } from '@/utils/sheet-box-drag';
-import type { Cells } from '@/utils/sheet-box-edit';
+import { dragCells, keyCells, sameCells, type DragHandle } from '@/utils/sheet/sheet-box-drag';
+import type { Cells } from '@/utils/sheet/sheet-box-edit';
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue';
 
 /** How far the pointer must go, in screen px, before a press is a drag and not a click. */

@@ -24,8 +24,8 @@
 
 <script setup lang="ts">
 import { useDesignerStore } from '@/store/designer-store';
-import { dataItems, isSelectedData } from '@/utils/designer-data';
-import { idTrail } from '@/utils/list-items';
+import { dataItems, isSelectedData } from '@/utils/designer/designer-data';
+import { idTrail } from '@/utils/designer/list-items';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ListProperties from './ListProperties.vue';

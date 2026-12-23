@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
-import type { Missing } from '@/utils/missing-picks';
+import type { Missing } from '@/utils/character/missing-picks';
 import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { entryLocation, type CreationEntry } from './creation-entries';

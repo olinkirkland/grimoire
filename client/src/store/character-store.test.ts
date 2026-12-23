@@ -1,7 +1,7 @@
 import type { Character } from '@/schema';
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
-import { memoryBackend } from '@/utils/idb';
+import { memoryBackend } from '@/utils/storage/idb';
 import {
     flushStorage,
     setStorageBackend,
@@ -9,7 +9,7 @@ import {
     CURRENT_CHARACTER_KEY,
     LAST_PAGES_KEY,
     WORLDS_KEY
-} from '@/utils/storage-util';
+} from '@/utils/storage/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

@@ -43,7 +43,7 @@ import {
     usableLists,
     type SuggestionLists,
     type SuggestionSource
-} from '@/utils/suggestion';
+} from '@/utils/character/suggestion';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionModal from './SuggestionModal.vue';

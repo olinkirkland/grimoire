@@ -60,7 +60,7 @@ import SelectInput from '@/components/ui/SelectInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, listValue, setField, textValue, type BlockRecord } from '@/utils/block-fields';
-import { listOptions, statOptions } from '@/utils/sheet-binds';
+import { listOptions, statOptions } from '@/utils/sheet/sheet-binds';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 

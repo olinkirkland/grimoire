@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import Popover from './Popover.vue';
-import { choosePlacement, horizontalOffsets } from '@/utils/popover-placement';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { choosePlacement, horizontalOffsets } from '@/utils/ui/popover-placement';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 

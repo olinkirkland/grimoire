@@ -44,7 +44,7 @@
 import RichText from '@/components/ui/RichText.vue';
 import { useSheetFit, type BoxFit } from '@/composables/use-sheet-fit';
 import type { SheetBox, SheetContentKind } from '@/schema/sheet';
-import { flows, type Slice } from '@/utils/sheet-fit';
+import { flows, type Slice } from '@/utils/sheet/sheet-fit';
 import { computed, ref, type Component } from 'vue';
 import { answerText, type SheetContext } from './sheet-context';
 import SheetAnswer from './SheetAnswer.vue';

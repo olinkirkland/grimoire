@@ -41,8 +41,8 @@
 import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { pickerStepIndex, talentPages } from '@/utils/catalog-groups';
-import { rawStepId, rawStepLabel } from '@/utils/designer-draft';
+import { pickerStepIndex, talentPages } from '@/utils/designer/catalog-groups';
+import { rawStepId, rawStepLabel } from '@/utils/designer/designer-draft';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import NewStepModal from './NewStepModal.vue';

@@ -19,7 +19,7 @@ import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Button from '@/components/ui/Button.vue';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from '@/utils/designer-catalog';
+import { hasTalentPage, rawItemName, rawItems, rawTalentCore } from '@/utils/designer/designer-catalog';
 import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';

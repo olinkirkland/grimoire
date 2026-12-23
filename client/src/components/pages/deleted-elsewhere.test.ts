@@ -2,7 +2,7 @@ import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { useDesignerStore } from '@/store/designer-store';
-import { memoryBackend } from '@/utils/idb';
+import { memoryBackend } from '@/utils/storage/idb';
 import {
     CHARACTERS_KEY,
     itemKey,
@@ -10,13 +10,13 @@ import {
     loadStorage,
     setStorageBackend,
     WORLDS_KEY
-} from '@/utils/storage-util';
+} from '@/utils/storage/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { h } from 'vue';
 import { RouterView } from 'vue-router';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 // What is open here gets changed in another tab: the database changes, and this tab reads it when shown again.
 

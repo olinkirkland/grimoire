@@ -51,7 +51,7 @@ import SelectInput from '@/components/ui/SelectInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { SHEET_BOX_STYLES, SHEET_GRID } from '@/schema/sheet';
 import { blockRecord, setField } from '@/utils/block-fields';
-import { cellsOf, setBoxCell, type CellKey } from '@/utils/sheet-box-edit';
+import { cellsOf, setBoxCell, type CellKey } from '@/utils/sheet/sheet-box-edit';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SheetBoxKindFields from './SheetBoxKindFields.vue';

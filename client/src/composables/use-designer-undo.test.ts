@@ -1,8 +1,8 @@
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
-import { WORLDS_KEY } from '@/utils/storage-util';
-import { testStorage } from '@/utils/test-storage';
+import { WORLDS_KEY } from '@/utils/storage/storage-util';
+import { testStorage } from '@/test/test-storage';
 import testWorld from '@/worlds/test-world.json';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';

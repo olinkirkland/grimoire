@@ -3,7 +3,7 @@ import { leafBlockSchema } from '@/blocks/leaf-blocks';
 import { blockSchema, isFrame, type Block } from '@/blocks/registry';
 import type { z } from 'zod';
 import { record } from '@/utils/record';
-import { isThemeId } from '@/utils/theme';
+import { isThemeId } from '@/utils/ui/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
 import { withoutBrokenEffects } from './effect-refs';
 import { readSheet, withoutSheetBoxes } from './lenient-sheet';

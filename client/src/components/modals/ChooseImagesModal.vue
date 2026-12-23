@@ -55,7 +55,15 @@ import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import CollapsibleSection from '@/components/ui/CollapsibleSection.vue';
 import ImageCheckTile from '@/components/ui/ImageCheckTile.vue';
 import Modal from '@/components/ui/Modal.vue';
-import { groupImages, IMAGE_IDS, imageUrl, setGroup, triState, type ImageGroup, type TriState } from '@/utils/images';
+import {
+    groupImages,
+    IMAGE_IDS,
+    imageUrl,
+    setGroup,
+    triState,
+    type ImageGroup,
+    type TriState
+} from '@/utils/ui/images';
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 

@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { NO_AUTOFILL } from '@/utils/no-autofill';
+import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { stringsValue, textValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import ListEditor from './ListEditor.vue';

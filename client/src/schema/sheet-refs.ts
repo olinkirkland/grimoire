@@ -1,8 +1,8 @@
 import type { Block, BlockTypeName } from '@/blocks/registry';
-import { getImage, isHttpsUrl } from '@/utils/images';
+import { getImage, isHttpsUrl } from '@/utils/ui/images';
 import type { JsonPathSegment } from '@/utils/json-path';
 import { markupVariables } from '@/utils/markup';
-import { variableProblem, variableTarget } from '@/utils/text-variables';
+import { variableProblem, variableTarget } from '@/utils/character/text-variables';
 import type { CrossRefIssue } from './cross-refs';
 import type { SheetContent } from './sheet';
 import { indexBinds } from './world-index';

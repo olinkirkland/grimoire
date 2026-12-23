@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import RichText from './RichText.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 async function render(text: string, variable?: (path: string) => string) {
     const { root, unmount } = mountComponent(() => h(RichText, { text, variable }));

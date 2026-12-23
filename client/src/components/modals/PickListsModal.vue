@@ -44,7 +44,7 @@ import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import Modal from '@/components/ui/Modal.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
-import { dataItems, filterDataItems, sortedDataItems } from '@/utils/designer-data';
+import { dataItems, filterDataItems, sortedDataItems } from '@/utils/designer/designer-data';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 

@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
 import TalentIcon from '@/components/ui/TalentIcon.vue';
-import type { DataItem } from '@/utils/designer-data';
+import type { DataItem } from '@/utils/designer/designer-data';
 import { useI18n } from 'vue-i18n';
 
 // The icon of a Data item's kind: a path, a talent (core or not) or a list.

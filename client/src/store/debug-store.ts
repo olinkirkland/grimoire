@@ -1,4 +1,4 @@
-import { deleteStorage } from '@/utils/storage-util';
+import { deleteStorage } from '@/utils/storage/storage-util';
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 

@@ -8,7 +8,7 @@ import {
     LINE_OVERLAP,
     splitSlices,
     type Slice
-} from '@/utils/sheet-fit';
+} from '@/utils/sheet/sheet-fit';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue';
 
 /** How one box ended up: its text size, the stretches of content (more than one: the rest goes on extra pages). */
@@ -21,7 +21,7 @@ export interface BoxFit {
  * Makes a box's content fit: shrinks its text in steps, and if it still doesn't fit at the smallest size, cuts it
  * into slices between items for extra pages. Measured at true size on `[data-sheet-body]` (offsets, which a preview's
  * scale doesn't change), after the fonts load and again whenever `watched` changes. jsdom has no layout, so
- * without a height everything counts as fitting. The decisions themselves are in `utils/sheet-fit.ts`.
+ * without a height everything counts as fitting. The decisions themselves are in `utils/sheet/sheet-fit.ts`.
  */
 export function useSheetFit(options: {
     box: () => SheetBox;

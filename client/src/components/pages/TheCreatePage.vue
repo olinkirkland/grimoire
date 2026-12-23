@@ -64,7 +64,7 @@
 
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
-import { characterPathId, talentPath } from '@/utils/path-talents';
+import { characterPathId, talentPath } from '@/utils/character/path-talents';
 import BlockList from '@/components/blocks/player/BlockList.vue';
 import TalentCard from '@/components/blocks/player/TalentCard.vue';
 import { syncTalentPickers } from '@/components/blocks/player/talent-sync';
@@ -75,10 +75,10 @@ import TalentIcon from '@/components/ui/TalentIcon.vue';
 import { PageName } from '@/router/page-name';
 import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
-import { creationPages } from '@/utils/creation-pages';
-import { missingForBlocks } from '@/utils/missing-picks';
-import { useStepDirection } from '@/utils/step-direction';
-import { resolveTheme } from '@/utils/theme';
+import { creationPages } from '@/utils/character/creation-pages';
+import { missingForBlocks } from '@/utils/character/missing-picks';
+import { useStepDirection } from '@/utils/character/step-direction';
+import { resolveTheme } from '@/utils/ui/theme';
 import { computed, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';

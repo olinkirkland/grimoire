@@ -1,5 +1,5 @@
 // The themes besides Grimwild Light (variables.scss), from design/variations/themes.html. A theme is a `data-theme`
-// attribute (utils/theme.ts): <html> carries Grimwild Light, a world's own pages carry the world's theme, and a Theme
+// attribute (utils/ui/theme.ts): <html> carries Grimwild Light, a world's own pages carry the world's theme, and a Theme
 // Card sets the same attribute on itself to show its theme.
 // Each theme sets the color tokens and the three font roles. Tokens the design doesn't name (surface-dark, overlay,
 // danger, shadows) are picked to sit with its palette. A theme may also set the component tokens (variables.scss),

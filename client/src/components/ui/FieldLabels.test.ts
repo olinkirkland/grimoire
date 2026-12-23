@@ -1,4 +1,4 @@
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import NumberInput from './NumberInput.vue';

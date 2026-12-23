@@ -50,7 +50,7 @@ import type { StatsBlock } from '@/blocks/stats';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import RichText from '@/components/ui/RichText.vue';
-import { bonusTotal, statBonuses } from '@/utils/effects';
+import { bonusTotal, statBonuses } from '@/utils/character/effects';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields } from './use-field';

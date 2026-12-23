@@ -32,8 +32,8 @@
 // "Your Characters (N)": the sort select and a grid of cards, each opening its character. `summaries` come sorted.
 import CharacterCard from '@/components/ui/CharacterCard.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
-import { isCharacterSort, type CharacterSort } from '@/utils/character-sort';
-import type { CharacterSummary } from '@/utils/character-summary';
+import { isCharacterSort, type CharacterSort } from '@/utils/character/character-sort';
+import type { CharacterSummary } from '@/utils/character/character-summary';
 import { relativeTime } from '@/utils/relative-time';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';

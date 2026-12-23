@@ -1,6 +1,6 @@
 import { blockSchema } from '@/blocks/registry';
 import { trackerConfig } from '@/blocks/tracker';
-import { THEME_IDS } from '@/utils/theme';
+import { THEME_IDS } from '@/utils/ui/theme';
 import { z } from 'zod';
 import { bindPathSchema, dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import { listSchema } from './list';

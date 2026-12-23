@@ -1,7 +1,7 @@
 import { parseWorld } from '@/schema/index';
 import type { SheetBox } from '@/schema/sheet';
 import { indexBinds } from '@/schema/world-index';
-import { variableTarget } from '@/utils/text-variables';
+import { variableTarget } from '@/utils/character/text-variables';
 import { describe, expect, it } from 'vitest';
 import testWorld from './test-world.json';
 

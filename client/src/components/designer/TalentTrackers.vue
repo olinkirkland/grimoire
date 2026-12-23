@@ -17,7 +17,7 @@
 import TrackerForm from '@/components/blocks/designer/TrackerForm.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { draftRefs, listValue } from '@/utils/block-fields';
-import { defaultBlock } from '@/utils/block-defaults';
+import { defaultBlock } from '@/utils/designer/block-defaults';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ListEditor from '@/components/ui/ListEditor.vue';

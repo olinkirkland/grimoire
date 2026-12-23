@@ -1,6 +1,6 @@
-import { catalogIssues } from '@/utils/catalog-issues';
-import { renameDataId } from '@/utils/data-refs';
-import type { WorldDocument } from '@/utils/world-library';
+import { catalogIssues } from '@/utils/designer/catalog-issues';
+import { renameDataId } from '@/utils/designer/data-refs';
+import type { WorldDocument } from '@/utils/world/world-library';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
 import { loadWorldLeniently, parseWorld } from './index';

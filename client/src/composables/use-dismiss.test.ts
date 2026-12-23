@@ -1,4 +1,4 @@
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 import { describe, expect, it, vi } from 'vitest';
 import { h, nextTick, ref, Teleport } from 'vue';
 import { useDismiss, type DismissOptions } from './use-dismiss';

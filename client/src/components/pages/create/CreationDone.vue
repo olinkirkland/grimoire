@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
-import type { Missing } from '@/utils/missing-picks';
+import type { Missing } from '@/utils/character/missing-picks';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { entryLocation, type CreationEntry } from './creation-entries';

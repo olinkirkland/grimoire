@@ -52,8 +52,8 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useEventListener } from '@/composables/use-event-listener';
-import { themeAround } from '@/utils/theme';
-import { isTopModal, isTopModalFor, pushModal, removeModal } from '@/utils/modal-stack';
+import { themeAround } from '@/utils/ui/theme';
+import { isTopModal, isTopModalFor, pushModal, removeModal } from '@/utils/ui/modal-stack';
 
 // Extra attributes (data-*, classes) go on the dialog, not the teleport.
 defineOptions({ inheritAttrs: false });

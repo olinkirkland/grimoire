@@ -1,7 +1,7 @@
 import { parseWorld, type Character, type World } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import type { SheetBox, SheetContent } from '@/schema/sheet';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';

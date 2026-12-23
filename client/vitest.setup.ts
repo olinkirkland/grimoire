@@ -1,5 +1,5 @@
-import { memoryBackend } from '@/utils/idb';
-import { setStorageBackend } from '@/utils/storage-util';
+import { memoryBackend } from '@/utils/storage/idb';
+import { setStorageBackend } from '@/utils/storage/storage-util';
 import { beforeEach, vi } from 'vitest';
 
 // Transitions finish at once in tests, like Vue Test Utils' transition stubs: <Transition> renders its child and
@@ -28,7 +28,7 @@ vi.mock('vue', async (importOriginal) => {
 });
 
 // Saved data lives in IndexedDB, which jsdom lacks: every test starts with an empty, in-memory database, already
-// loaded, so stores read what a test seeds (utils/test-storage.ts) at once. The browser's own storage starts empty too.
+// loaded, so stores read what a test seeds (test/test-storage.ts) at once. The browser's own storage starts empty too.
 beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();

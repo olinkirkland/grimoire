@@ -1,14 +1,14 @@
 import App from '@/App.vue';
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID } from '@/store/world-store';
-import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage-util';
+import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 const WOODS = { ...testWorld, id: 'woods', name: 'The Woods', description: 'Deep and green.', theme: 'woodland' };
 const BROKEN = { ...testWorld, id: 'broken', name: 'Broken', steps: [{ id: 'one', label: 'One', blocks: [{}] }] };

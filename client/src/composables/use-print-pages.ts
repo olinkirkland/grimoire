@@ -1,4 +1,4 @@
-import { printPageCss } from '@/utils/sheet-paper';
+import { printPageCss } from '@/utils/sheet/sheet-paper';
 import { onBeforeUnmount, onMounted } from 'vue';
 
 /** While the component is mounted, the document knows the named print pages of every paper (`printPageCss`). */

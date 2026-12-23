@@ -1,7 +1,7 @@
 import { useDesignerStore } from '@/store/designer-store';
-import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
-import { WORLDS_KEY } from '@/utils/storage-util';
-import { testStorage } from '@/utils/test-storage';
+import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
+import { WORLDS_KEY } from '@/utils/storage/storage-util';
+import { testStorage } from '@/test/test-storage';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import PickListsModal from './PickListsModal.vue';

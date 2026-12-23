@@ -3,7 +3,7 @@ import { useCharacterStore } from '@/store/character-store';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import ImagePickerView from './ImagePickerView.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 

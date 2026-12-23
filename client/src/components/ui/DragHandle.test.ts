@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import DragHandle from './DragHandle.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 describe('DragHandle', () => {
     it('renders a mouse-only grip: not focusable, hidden from assistive technology, with one tooltip string', () => {

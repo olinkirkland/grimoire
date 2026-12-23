@@ -51,11 +51,11 @@
 <script setup lang="ts">
 import ThemeCard from '@/components/ui/ThemeCard.vue';
 import Button from '@/components/ui/Button.vue';
-import { NO_AUTOFILL } from '@/utils/no-autofill';
+import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { useSettledName } from '@/composables/use-settled-name';
 import { useDesignerStore } from '@/store/designer-store';
-import { worldSetting, type WorldSettingKey } from '@/utils/designer-draft';
-import { documentTheme, THEME_IDS, type ThemeId } from '@/utils/theme';
+import { worldSetting, type WorldSettingKey } from '@/utils/designer/designer-draft';
+import { documentTheme, THEME_IDS, type ThemeId } from '@/utils/ui/theme';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 

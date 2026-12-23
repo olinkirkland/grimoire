@@ -1,5 +1,5 @@
-import { flushStorage } from '@/utils/storage-util';
-import { documentText } from '@/utils/designer-draft';
+import { flushStorage } from '@/utils/storage/storage-util';
+import { documentText } from '@/utils/designer/designer-draft';
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';

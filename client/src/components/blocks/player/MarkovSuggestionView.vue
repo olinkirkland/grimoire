@@ -37,7 +37,7 @@ import type { MarkovSuggestion } from '@/blocks/suggestion';
 import Button from '@/components/ui/Button.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import { useNameGeneratorStore } from '@/store/name-generator-store';
-import { generateMarkovName, namesOf, rollName } from '@/utils/markov-name';
+import { generateMarkovName, namesOf, rollName } from '@/utils/character/markov-name';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionFrame from './SuggestionFrame.vue';

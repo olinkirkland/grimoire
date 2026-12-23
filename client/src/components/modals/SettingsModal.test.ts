@@ -1,10 +1,10 @@
-import { testStorage } from '@/utils/test-storage';
-import { WORLDS_KEY } from '@/utils/storage-util';
+import { testStorage } from '@/test/test-storage';
+import { WORLDS_KEY } from '@/utils/storage/storage-util';
 import testWorld from '@/worlds/test-world.json';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import SettingsModal from './SettingsModal.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 const open = ref(true);
 let closes = 0;

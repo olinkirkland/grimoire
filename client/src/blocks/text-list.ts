@@ -1,5 +1,5 @@
 import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
-import type { SuggestionSource } from '@/utils/suggestion';
+import type { SuggestionSource } from '@/utils/character/suggestion';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { freshBind } from './default-refs';

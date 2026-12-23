@@ -1,8 +1,8 @@
-import { chooseOption, selectEntries, selectListbox, selectValue } from '@/utils/select-input-test-helper';
+import { chooseOption, selectEntries, selectListbox, selectValue } from '@/test/select-input-test-helper';
 import { describe, expect, it } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import SelectInput, { type SelectOption } from './SelectInput.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 const OPTIONS: SelectOption[] = [
     { value: 'apple', label: 'Apple' },

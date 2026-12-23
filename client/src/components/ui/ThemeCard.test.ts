@@ -1,8 +1,8 @@
-import type { ThemeId } from '@/utils/theme';
+import type { ThemeId } from '@/utils/ui/theme';
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import ThemeCard from './ThemeCard.vue';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 let picked: ThemeId[] = [];

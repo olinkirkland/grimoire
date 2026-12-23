@@ -1,7 +1,7 @@
 import type { StatsBlock } from '@/blocks/stats';
 import type { FieldValue } from '@/schema/character';
 import type { World } from '@/schema/world';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
 import { computed, defineComponent, h, nextTick, ref } from 'vue';

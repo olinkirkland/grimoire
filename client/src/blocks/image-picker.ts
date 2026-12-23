@@ -1,5 +1,5 @@
 import { bindPathSchema, dataIdSchema } from '@/schema/primitives';
-import { IMAGE_IDS, isHttpsUrl } from '@/utils/images';
+import { IMAGE_IDS, isHttpsUrl } from '@/utils/ui/images';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { freshBind } from './default-refs';

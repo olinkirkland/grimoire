@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import type { SheetContentOf } from '@/schema/sheet';
-import { imageSrc } from '@/utils/images';
+import { imageSrc } from '@/utils/ui/images';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { SheetContext } from './sheet-context';

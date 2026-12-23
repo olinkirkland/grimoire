@@ -1,7 +1,7 @@
 import type { Character } from '@/schema';
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
-import { CHARACTERS_KEY } from '@/utils/storage-util';
+import { CHARACTERS_KEY } from '@/utils/storage/storage-util';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';

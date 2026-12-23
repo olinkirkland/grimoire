@@ -3,7 +3,7 @@ import { h, nextTick, ref, withDirectives } from 'vue';
 import Tooltip from './Tooltip.vue';
 import { vTooltip } from '@/directives/tooltip';
 import { TOOLTIP_DELAY, TOOLTIP_ID, tooltipState } from '@/controllers/tooltip';
-import { mountComponent } from '@/utils/mount-component-test-helper';
+import { mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
 let unmount: () => void;

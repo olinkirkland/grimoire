@@ -48,7 +48,7 @@ import Card from '@/components/ui/Card.vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import TextLink from '@/components/ui/TextLink.vue';
 import { removeAt } from '@/utils/array';
-import { listEntries } from '@/utils/effects';
+import { listEntries } from '@/utils/character/effects';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionButtons from './SuggestionButtons.vue';

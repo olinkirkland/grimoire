@@ -13,8 +13,8 @@
 
 <script setup lang="ts">
 import { SHEET_GRID } from '@/schema/sheet';
-import { RESIZE_HANDLES, type DragHandle } from '@/utils/sheet-box-drag';
-import type { Cells } from '@/utils/sheet-box-edit';
+import { RESIZE_HANDLES, type DragHandle } from '@/utils/sheet/sheet-box-drag';
+import type { Cells } from '@/utils/sheet/sheet-box-edit';
 import { computed, type StyleValue } from 'vue';
 
 // The grips of the selected box: a square on each corner and on the middle of each edge, drawn over the page (the

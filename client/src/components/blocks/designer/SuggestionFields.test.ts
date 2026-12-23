@@ -1,12 +1,12 @@
-import { testStorage } from '@/utils/test-storage';
+import { testStorage } from '@/test/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
-import { chooseOption, selectValue } from '@/utils/select-input-test-helper';
-import { WORLDS_KEY } from '@/utils/storage-util';
+import { chooseOption, selectValue } from '@/test/select-input-test-helper';
+import { WORLDS_KEY } from '@/utils/storage/storage-util';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick, ref, type Component } from 'vue';
 import TextFieldForm from './TextFieldForm.vue';
 import TextListForm from './TextListForm.vue';
-import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
+import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
 
 const WORLD = {
     schemaVersion: 1,
