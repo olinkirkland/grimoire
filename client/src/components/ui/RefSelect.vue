@@ -84,7 +84,7 @@ watch(
     () => {
         const element = select.value;
         const wanted = typing.value ? OTHER : current.value;
-        if (element && element.value !== wanted) element.value = wanted;
+        if (element && (element.selectedIndex < 0 || element.value !== wanted)) element.value = wanted;
     },
     { flush: 'post' }
 );
