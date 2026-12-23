@@ -2,3 +2,5 @@
     - Data:
         - Path > Core Talent: Should have a checkbox that enables the whole option, rather than (none) and a drop-down. Ticking the checkbox enables the drop-down. Not ticking the checkbox (or unticking it) saves NO Core Talent associated with this Path.
         - Path > Talents: Rearranging Talents: the thumb should hang off the left side, and be centered. The trash icon should be centered to the first row (if there's more rows it doesn't recenter)
+        - Path and Talents should both have Payloads; Should be able to update the player model when this is added. Like, if a Path or a Talent increases Stats. How best to implement this and future proof it?
+    - Keyboard shortcuts: I noticed you added keyboard shortcuts (Alt + arrows) to some tooltips when rearranging. Get rid of all these keyboard shortcuts and remove the unneeded text from the relevant tooltips
