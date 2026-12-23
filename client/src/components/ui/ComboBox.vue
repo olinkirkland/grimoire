@@ -231,7 +231,6 @@ useSortableList(chipList, {
 button.combo-box__chip-name {
     background: none;
     border: none;
-    padding: 0;
     cursor: pointer;
 }
 

@@ -1,7 +1,7 @@
 <template>
     <div
         class="talent-card flex flex-col gap-1 w-full"
-        :class="{ 'talent-card--chosen': chosen, 'talent-card--unavailable': unavailable }"
+        :class="{ 'talent-card--chosen px-6.5 py-5': chosen, 'talent-card--unavailable': unavailable }"
     >
         <header class="flex items-center gap-4 w-full">
             <Button
@@ -61,7 +61,6 @@ const open = ref(false);
 
 <style scoped lang="scss">
 .talent-card--chosen {
-    padding: 1.2rem 1.6rem;
     border-radius: var(--radius);
     background-color: var(--primary-light);
     box-shadow: var(--shadow-sm);
@@ -73,7 +72,6 @@ const open = ref(false);
 }
 
 .talent-card__title {
-    margin: 0;
     text-align: left;
 }
 

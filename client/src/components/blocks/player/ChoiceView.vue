@@ -4,9 +4,20 @@
         <ul
             v-else
             class="choice__options grid"
-            :class="hasPaths ? 'choice__options--paths' : hasText ? 'choice__options--long' : 'choice__options--short'"
+            :class="
+                hasPaths
+                    ? 'choice__options--paths gap-6.5'
+                    : hasText
+                      ? 'choice__options--long'
+                      : 'choice__options--short'
+            "
         >
-            <li v-for="option in options" :key="option.id" class="choice__cell flex">
+            <li
+                v-for="option in options"
+                :key="option.id"
+                class="choice__cell flex"
+                :class="{ '-mr-px -mb-px': !hasPaths }"
+            >
                 <PathCard
                     v-if="option.path"
                     :name="option.label"
@@ -111,7 +122,6 @@ function onCustom(text: string) {
 .choice__options {
     // Paths keep their own gapped grid; ledger variants below are one ruled box.
     &--paths {
-        gap: 1.6rem;
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         @media (max-width: 767px) {
@@ -121,7 +131,6 @@ function onCustom(text: string) {
 
     &--short,
     &--long {
-        gap: 0;
         border: 1px solid var(--surface-border);
         border-radius: var(--radius);
         background-color: var(--background);
@@ -130,7 +139,6 @@ function onCustom(text: string) {
         // Each cell draws its right and bottom rule and overhangs its track by 1px, so the
         // box clips the outer ones and a partly filled last row still looks right.
         .choice__cell {
-            margin: 0 -1px -1px 0;
             border-right: 1px solid var(--surface-border);
             border-bottom: 1px solid var(--surface-border);
         }

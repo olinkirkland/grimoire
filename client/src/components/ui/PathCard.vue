@@ -1,6 +1,6 @@
 <template>
     <div
-        class="path-card flex"
+        class="path-card flex p-2.5"
         :class="{ 'path-card--selected': selected }"
         role="button"
         tabindex="0"
@@ -14,7 +14,7 @@
             <p v-if="tagline" class="path-card__tagline">{{ tagline }}</p>
             <small class="path-card__ornament" aria-hidden="true">⬥⬥⬥</small>
             <p v-if="description" class="path-card__description">{{ description }}</p>
-            <p v-if="coreTalent" class="path-card__core mt-auto flex gap-2 items-center">
+            <p v-if="coreTalent" class="path-card__core mt-auto px-4 py-1.5 flex gap-2 items-center">
                 <TalentIcon core />
                 <span>{{ coreTalent }}</span>
             </p>
@@ -41,7 +41,6 @@ const emit = defineEmits<{ toggle: [] }>();
 
 <style scoped lang="scss">
 .path-card {
-    padding: 0.6rem;
     border-radius: var(--radius);
     background: var(--option-fill);
     border: 1px solid var(--option-edge);
@@ -70,7 +69,6 @@ const emit = defineEmits<{ toggle: [] }>();
     }
 
     &__core {
-        padding: 0.4rem 1rem;
         border-radius: var(--radius);
         background: var(--overlay);
     }

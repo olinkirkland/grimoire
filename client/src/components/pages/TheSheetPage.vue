@@ -1,6 +1,6 @@
 <template>
     <main
-        class="sheet-page world-page grow overflow-y-auto flex flex-col items-center gap-6 p-6 max-md:p-3"
+        class="sheet-page world-page grow overflow-y-auto flex flex-col items-center gap-6 p-6 max-md:p-3 print:p-0!"
         :data-theme="theme"
     >
         <nav class="sheet-page__bar w-full flex flex-wrap items-center gap-3">
@@ -258,7 +258,6 @@ async function onShare() {
     .sheet-page {
         display: block !important;
         height: auto !important;
-        padding: 0 !important;
         overflow: visible !important;
         background: #ffffff !important;
     }

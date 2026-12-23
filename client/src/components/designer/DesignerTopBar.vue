@@ -1,5 +1,5 @@
 <template>
-    <header class="designer-bar px-5 py-2.5" data-designer-bar>
+    <header class="designer-bar px-5 py-2.5 gap-x-8" data-designer-bar>
         <!-- Three columns, `1fr auto 1fr`: the mode toggle sits in the middle of the whole header, whatever the sides hold. -->
         <div class="designer-bar__side flex items-center gap-5 min-w-0">
             <Button data-action="exit-designer" @click="emit('exit')">
@@ -117,7 +117,6 @@ const problemsTooltip = computed(() => {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    column-gap: 2rem;
     background-color: var(--background);
     border-bottom: 1px solid var(--surface-border);
 }

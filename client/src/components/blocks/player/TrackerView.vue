@@ -65,7 +65,6 @@ function onBox(index: number) {
     display: inline-flex;
     background: none;
     border: none;
-    padding: 0;
 
     &:is(button) {
         cursor: pointer;

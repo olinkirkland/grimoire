@@ -10,7 +10,12 @@
     >
         <span class="theme-card__name">{{ name }}</span>
         <span class="theme-card__dots flex" aria-hidden="true">
-            <i v-for="token in DOTS" :key="token" :style="{ backgroundColor: `var(--${token})` }"></i>
+            <i
+                v-for="(token, index) in DOTS"
+                :key="token"
+                :class="{ '-ml-3': index > 0 }"
+                :style="{ backgroundColor: `var(--${token})` }"
+            ></i>
         </span>
     </button>
 </template>
@@ -64,9 +69,5 @@ const DOTS = ['primary', 'primary-dark', 'secondary', 'secondary-dark', 'ink'];
     height: 2.4rem;
     border-radius: 50%;
     border: 2px solid var(--background);
-
-    & + i {
-        margin-left: -0.8rem;
-    }
 }
 </style>

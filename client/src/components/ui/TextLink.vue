@@ -12,7 +12,6 @@
 .text-link {
     background: none;
     border: 0;
-    padding: 0;
     color: var(--primary-dark);
     cursor: pointer;
     text-decoration: underline;

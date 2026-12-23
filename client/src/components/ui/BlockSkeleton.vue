@@ -1,5 +1,5 @@
 <template>
-    <div class="block-skeleton" :data-skeleton="type" aria-hidden="true">
+    <div class="block-skeleton gap-2 p-3" :data-skeleton="type" aria-hidden="true">
         <template v-if="type === 'text'">
             <span class="sk sk-chip sk-w-3"></span>
             <span class="sk sk-bar sk-w-10"></span>
@@ -11,7 +11,7 @@
             <span class="sk sk-box sk-h-4 sk-w-10"></span>
         </template>
         <template v-else-if="type === 'image-picker'">
-            <div class="sk-row">
+            <div class="sk-row gap-1.5">
                 <span v-for="tile in 4" :key="tile" class="sk sk-box sk-square sk-grow"></span>
             </div>
             <span class="sk sk-box sk-h-3 sk-w-10"></span>
@@ -22,20 +22,20 @@
             <span class="sk sk-box sk-h-3 sk-w-10"></span>
         </template>
         <template v-else-if="type === 'choice'">
-            <div class="sk-row">
+            <div class="sk-row gap-1.5">
                 <span class="sk sk-box sk-h-8 sk-grow"></span>
                 <span class="sk sk-box sk-h-8 sk-grow"></span>
                 <span class="sk sk-box sk-h-8 sk-grow"></span>
             </div>
         </template>
         <template v-else-if="type === 'plus-minus'">
-            <div class="sk-row">
-                <div class="sk-col sk-grow">
+            <div class="sk-row gap-1.5">
+                <div class="sk-col gap-1.5 sk-grow">
                     <span class="sk sk-chip sk-w-5"></span>
                     <span class="sk sk-bar sk-w-9"></span>
                     <span class="sk sk-bar sk-w-7"></span>
                 </div>
-                <div class="sk-col sk-grow">
+                <div class="sk-col gap-1.5 sk-grow">
                     <span class="sk sk-chip sk-w-5"></span>
                     <span class="sk sk-bar sk-w-9"></span>
                     <span class="sk sk-bar sk-w-7"></span>
@@ -43,15 +43,15 @@
             </div>
         </template>
         <template v-else-if="type === 'stats'">
-            <div v-for="row in 3" :key="row" class="sk-row sk-center">
+            <div v-for="row in 3" :key="row" class="sk-row gap-1.5 sk-center">
                 <span class="sk sk-bar sk-w-4"></span>
-                <span class="sk-dots">
+                <span class="sk-dots gap-1">
                     <span v-for="dot in 4" :key="dot" class="sk sk-dot"></span>
                 </span>
             </div>
         </template>
         <template v-else-if="type === 'talent-picker'">
-            <div class="sk-row">
+            <div class="sk-row gap-1.5">
                 <span class="sk sk-box sk-h-9 sk-grow"></span>
                 <span class="sk sk-box sk-h-9 sk-grow"></span>
                 <span class="sk sk-box sk-h-9 sk-grow"></span>
@@ -59,12 +59,12 @@
         </template>
         <template v-else-if="type === 'tracker'">
             <span class="sk sk-bar sk-w-4"></span>
-            <div class="sk-row">
+            <div class="sk-row gap-1.5">
                 <span v-for="box in 5" :key="box" class="sk sk-box sk-square"></span>
             </div>
         </template>
         <template v-else-if="type === 'frame'">
-            <div class="sk-frame sk-col">
+            <div class="sk-frame sk-col gap-1.5 p-1.5">
                 <span class="sk sk-bar sk-w-7"></span>
                 <span class="sk sk-box sk-h-3 sk-w-10"></span>
                 <span class="sk sk-box sk-h-3 sk-w-10"></span>
@@ -85,10 +85,8 @@ defineProps<{
 .block-skeleton {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
     width: 9rem;
     flex-shrink: 0;
-    padding: 0.8rem;
     background-color: var(--background);
     border: 1px dashed var(--surface-border);
     border-radius: var(--radius);
@@ -129,13 +127,11 @@ defineProps<{
 
 .sk-row {
     display: flex;
-    gap: 0.4rem;
 }
 
 .sk-col {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
 }
 
 .sk-center {
@@ -149,11 +145,9 @@ defineProps<{
 
 .sk-dots {
     display: flex;
-    gap: 0.3rem;
 }
 
 .sk-frame {
-    padding: 0.4rem;
     border: 1px solid var(--surface-dark);
     border-radius: 0.3rem;
 }

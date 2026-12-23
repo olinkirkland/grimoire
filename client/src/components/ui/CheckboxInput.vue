@@ -3,6 +3,7 @@
         <label class="checkbox-input flex items-center gap-3 py-1">
             <input
                 type="checkbox"
+                class="m-1"
                 :checked="value === true"
                 :indeterminate="indeterminate === true"
                 :data-field="name"
@@ -35,7 +36,6 @@ function onChange(event: Event) {
         position: relative;
         width: 2rem;
         height: 2rem;
-        margin: 0.2rem;
         background-color: var(--background);
         border: 2px solid var(--surface-dark);
         border-radius: min(var(--radius), 5px); // A rounder one would pass for a radio button
