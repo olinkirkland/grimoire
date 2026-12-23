@@ -100,7 +100,7 @@ describe('TheDesignerPage: Data', () => {
         expect(rows.findIndex((row) => row.hasAttribute('data-core-rule'))).toBe(cores);
         await click('[data-filter="list"]');
         expect(findAll('[data-data-item]')).toHaveLength(Object.keys(testWorld.lists).length);
-        expect(find('[data-data-item][data-kind="list"] .fa-list')).not.toBeNull();
+        expect(find('[data-data-item][data-kind="list"] .fa-shapes')).not.toBeNull();
         await click('[data-panel="steps"]');
         expect(find('[data-steps-panel]')).not.toBeNull();
     });
