@@ -1,11 +1,16 @@
 # Tasks
 
-<!-- Next available ID: #196 -->
+<!-- Next available ID: #201 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #196 **Printed sheet: format and preview** (L): the sheet is a black and white printed page, played on in pencil; the app only previews and prints it (no editing, no new saved character fields). A system gets an optional `sheet`: pages (portrait or landscape) with boxes placed on a free grid in fractions of the page. Each box has an optional title, a style (solid black title bar, outlined, or plain with a heading, with an optional light gray fill) and one content kind: Text (markdown and `{{answers}}`), Answer, Write-in (blank lines or area), Choices (every option with a circle: filled when picked, crossed when rejected), Stats, Marks (empty boxes or circles), Talents (only the character's own, with text and empty trackers) or Image (portrait or logo). Black ink on white whatever the app theme, headings in the system theme's font, and no meaning carried by color. The sheet page shows the pages at true size; a system without a sheet shows "This system has no sheet yet".
+- [ ] #197 **Printed sheet: printing** (M, after #196): a Print action with a choice of US Letter or A4 (boxes stretch to fit). Content too long for its box shrinks to a readable minimum, then continues on an extra page under a repeated title. A blank sheet can be printed without a character.
+- [ ] #198 **Grimwild's sheet** (M, after #197): a one-page landscape sheet in the default system, modeled on `references/paths/*/*_sheet.pdf`. The harm diagram is simplified to Stats, Marks and Text.
+- [ ] #199 **Sheet editor in the Designer** (L, after #198): a Sheet tab where pages and boxes are added, dragged, resized, edited and removed.
+- [ ] #200 **Half-size booklets** (M, after #199): A5 and half-letter pages, printed two to a side in folding order.
 - [ ] #193 **Flag missing lists named like built-ins** (S): a suggestion naming a list that doesn't exist passes validation when its id is a built-in object name such as `constructor`. Use `Object.hasOwn` instead of `in` in `blocks/suggestion.ts` (`suggestionListIssues`), `schema/cross-refs.ts` (`listExists`) and `utils/designer-data.ts` (`removeList`), with tests.
 - [ ] #194 **Modal removed while opening leaves the stack** (S): from reading only, reproduce it in a test first. In `ui/Modal.vue`, a modal unmounted before its opening `nextTick` resolves still calls `attach()`, so it stays in the open-dialog stack and the dialog beneath may ignore Escape.
 - [ ] #195 **Templates hint shows a dotted list id** (S): the Input Text form's Templates hint shows `{heritage-folk}` and `{heritage-land}`; the default system's ids are `heritage.folk` and `heritage.land`.
