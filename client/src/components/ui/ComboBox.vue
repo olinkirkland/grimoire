@@ -201,14 +201,14 @@ useSortableList(chipList, {
 
 <style scoped lang="scss">
 @use '@/assets/scss/designer-fields' as *;
+@use '@/assets/scss/focus-ring' as *;
 
 .combo-box__field {
     @include designer-input;
     cursor: text;
 
     &:focus-within {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
+        @include focus-ring;
     }
 }
 
@@ -217,11 +217,6 @@ useSortableList(chipList, {
     border-radius: 999px;
     background-color: var(--chip-fill);
     cursor: grab;
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
-    }
 }
 
 .combo-box__chip-name {

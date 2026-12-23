@@ -145,7 +145,6 @@ watch(
         }
 
         &:focus-visible {
-            outline: 2px solid var(--primary-dark);
             outline-offset: -3px;
         }
 

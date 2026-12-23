@@ -192,11 +192,6 @@ function onCustom(text: string) {
                 border-color: var(--primary);
                 background-color: var(--primary-light);
             }
-
-            &:focus-visible {
-                outline-color: var(--primary-dark);
-                outline-offset: 2px;
-            }
         }
     }
 }

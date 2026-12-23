@@ -41,11 +41,6 @@ defineProps<{
         cursor: default;
     }
 
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.2rem;
-    }
-
     &--flat {
         background: none;
         border-color: transparent;

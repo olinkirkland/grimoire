@@ -33,15 +33,6 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
         border-color: var(--primary);
     }
 
-    &:focus {
-        outline: none;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
-    }
-
     &--selected {
         border-color: var(--primary);
         box-shadow: 0 0 0 2px var(--primary);

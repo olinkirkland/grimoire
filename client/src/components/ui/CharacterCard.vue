@@ -66,15 +66,6 @@ const { t } = useI18n();
         border-color: var(--primary-dark);
         box-shadow: var(--shadow-md);
     }
-
-    &:focus {
-        outline: none;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
-    }
 }
 
 // Over the card's top-right corner. `.btn` sets position: relative, so this needs more specificity than it.

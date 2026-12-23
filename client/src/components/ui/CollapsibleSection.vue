@@ -71,15 +71,6 @@ const toggleLabel = computed(() =>
         color: var(--primary-dark);
         background: var(--overlay);
     }
-
-    &:focus {
-        outline: none;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
-    }
 }
 
 .collapsible-section__toggle--wide {

@@ -88,21 +88,21 @@ function onPressEnterKey() {
 </script>
 
 <style scoped lang="scss">
+@use '@/assets/scss/focus-ring' as *;
+
 .input-group {
     border-radius: var(--radius);
     height: 3.2rem;
     min-height: 3.2rem;
     background-color: var(--input-fill);
     border: 1px solid var(--input-edge);
-    outline: none;
 
     &:hover {
         border-color: var(--input-edge-hover);
     }
 
     &:focus-within {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.2rem;
+        @include focus-ring;
         > .prepend * {
             color: var(--primary-dark);
         }

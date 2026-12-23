@@ -113,11 +113,6 @@ useSortableList(body, {
     &:hover {
         border-color: var(--primary);
     }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
-    }
 }
 
 .list-table__item--selected,

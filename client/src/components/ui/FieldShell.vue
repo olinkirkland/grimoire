@@ -77,6 +77,8 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
 </script>
 
 <style scoped lang="scss">
+@use '@/assets/scss/focus-ring' as *;
+
 .field__label {
     letter-spacing: normal;
     color: var(--surface-dark);
@@ -94,8 +96,7 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
     }
 
     &:focus-within {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
+        @include focus-ring;
     }
 }
 

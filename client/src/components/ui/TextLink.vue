@@ -19,10 +19,5 @@
     &:hover {
         color: var(--primary);
     }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.2rem;
-    }
 }
 </style>

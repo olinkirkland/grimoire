@@ -76,11 +76,6 @@ function onChange(event: Event) {
                 display: block;
             }
         }
-
-        &:focus-visible {
-            outline: 2px solid var(--primary-dark);
-            outline-offset: 2px;
-        }
     }
 }
 

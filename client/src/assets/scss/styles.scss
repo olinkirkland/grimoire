@@ -1,3 +1,5 @@
+@use 'focus-ring' as *;
+
 // Text inherits: the page sets the face, size (body 16px; `.secondary` 14px; `<small>` 12px) and color once, here.
 // Dialogs, popovers and tooltips are teleported to <body>, so they inherit it too. A themed root (`data-theme`)
 // re-resolves `--text` for its own theme, because an inherited color is already a value, not a token.
@@ -282,6 +284,12 @@ code {
 
 :focus {
     outline: none;
+}
+
+// The one focus ring for keyboard focus. A component overrides only what differs (inset rings, ThemeCard) or draws
+// it on a parent with the `focus-ring` mixin.
+:focus-visible {
+    @include focus-ring;
 }
 
 a {

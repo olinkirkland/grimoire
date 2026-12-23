@@ -77,6 +77,8 @@ function onInput(key: WorldSettingKey, event: Event) {
 </script>
 
 <style scoped lang="scss">
+@use '@/assets/scss/focus-ring' as *;
+
 .world-settings__field {
     font: inherit;
     color: var(--primary);
@@ -86,8 +88,7 @@ function onInput(key: WorldSettingKey, event: Event) {
     resize: vertical;
 
     &:focus {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
+        @include focus-ring;
     }
 }
 
