@@ -1,11 +1,13 @@
 # Tasks
 
-<!-- Next available ID: #191 -->
+<!-- Next available ID: #193 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #191 **Shared popup and listbox behavior** (M): `composables/` gets `useEventListener`, `useDismiss` and `useListbox`, and `SelectInput`, `ComboBox`, `Popover` and `Modal` use them instead of their own copies. The above/below placement rule lives in one place. No behavior change. See `codebase-report/codebase-review.md`, item 6.
+- [ ] #192 **Shared test mounting and lenient-trim tests** (S): one `mountComponent` test helper (Pinia, i18n, cleanup) replaces the copied `mount()` functions, and `schema/lenient-trim.ts` gets its own tests. See `codebase-report/codebase-review.md`, item 10.
 - [x] #188 **Number repeated system copies** (S): duplicating a system whose copy already exists gives "Grimwild (copy 2)", then "(copy 3)", instead of a second "Grimwild (copy)". Duplicating a copy counts up too, rather than adding another "(copy)".
 - [x] #189 **One definition per block type** (M): each block's config and default live in its own module, both leaf lists come from one array, and a test checks that every type has its translations. Views and forms stay in their typed maps. No behavior change. See `codebase-report/codebase-review.md`, item 8.
 - [x] #190 **Remove unused code and translations** (S): the unused `ui/ListCard.vue`, `migrateDraft` if any of it is left, and the unused translation keys. Confirm each is unused first. See `codebase-report/codebase-review.md`, "Small cleanups".
