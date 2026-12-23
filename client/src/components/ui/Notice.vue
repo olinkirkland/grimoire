@@ -1,7 +1,7 @@
 <template>
     <div class="notice flex items-center gap-4 py-3 px-5 w-full" role="status">
         <i class="fas fa-info-circle"></i>
-        <p class="grow">{{ message }}</p>
+        <p class="secondary grow">{{ message }}</p>
         <Button icon type="button" :aria-label="dismissLabel" @click="emit('dismiss')">
             <i class="fas fa-times"></i>
         </Button>
@@ -27,10 +27,6 @@ const emit = defineEmits<{ dismiss: [] }>();
 
     > i {
         color: var(--color-gold);
-    }
-
-    p {
-        font-size: 1.4rem;
     }
 }
 </style>

@@ -15,7 +15,7 @@
             type="button"
             role="combobox"
             class="select-input flex items-center gap-2 py-2 pl-2 pr-3"
-            :class="{ 'select-input--open': isOpen }"
+            :class="{ 'select-input--open': isOpen, disabled }"
             aria-haspopup="listbox"
             :aria-expanded="isOpen"
             :aria-controls="listboxId"
@@ -246,7 +246,6 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
 
     &:disabled {
         cursor: default;
-        opacity: 0.6;
     }
 }
 
@@ -258,7 +257,6 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
 }
 
 .select-input__chevron {
-    font-size: 1rem;
     color: var(--primary);
     transition: transform 0.15s ease;
 
@@ -278,10 +276,6 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
 
     &--current {
         font-weight: bold;
-    }
-
-    i {
-        font-size: 1rem;
     }
 }
 

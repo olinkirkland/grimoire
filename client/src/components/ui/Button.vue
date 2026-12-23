@@ -4,6 +4,7 @@
         :class="{
             'btn--icon': icon,
             'btn--disabled': disabled,
+            disabled: disabled,
             'btn--primary': primary,
             'btn--danger': danger,
             'btn--square': square,
@@ -153,16 +154,10 @@ button:not(:disabled):active > .btn__content {
     height: 7.2rem;
     padding: 0 6.4rem;
     font-size: 3.2rem;
-
-    :deep(*) {
-        font-size: inherit;
-    }
 }
 
 // Disabled: the default cursor and no hover or press (#146). It still takes the pointer, so a tooltip can open.
 .btn--disabled {
-    opacity: 0.4;
-
     .btn__content {
         cursor: default;
     }

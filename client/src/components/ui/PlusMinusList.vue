@@ -16,14 +16,14 @@
                 </li>
             </ul>
         </Card>
-        <p class="pick-reject__tally muted flex flex-wrap gap-4">
+        <small class="pick-reject__tally muted flex flex-wrap gap-4">
             <span>
                 <i class="fas fa-circle" aria-hidden="true"></i> {{ plusLabel }} {{ plus.length }}/{{ plusMax }}
             </span>
             <span v-if="minusMax > 0">
                 <i class="fas fa-ban" aria-hidden="true"></i> {{ minusLabel }} {{ minus.length }}/{{ minusMax }}
             </span>
-        </p>
+        </small>
     </div>
 </template>
 
@@ -121,19 +121,10 @@ function cycle(id: string) {
 
 .pick-reject__mark {
     flex-shrink: 0;
-    font-size: 1.1rem;
     font-style: normal;
 }
 
 .pick-reject__label {
     overflow-wrap: anywhere;
-}
-
-.pick-reject__tally {
-    font-size: 1.2rem;
-
-    i {
-        font-size: 1rem;
-    }
 }
 </style>

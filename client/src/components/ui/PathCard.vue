@@ -12,7 +12,7 @@
         <div class="path-card__plate flex flex-col items-center grow gap-2.5 p-6.5">
             <h1 class="path-card__name">{{ name }}</h1>
             <p v-if="tagline" class="path-card__tagline">{{ tagline }}</p>
-            <p class="path-card__ornament" aria-hidden="true">⬥⬥⬥</p>
+            <small class="path-card__ornament" aria-hidden="true">⬥⬥⬥</small>
             <p v-if="description" class="path-card__description">{{ description }}</p>
             <p v-if="coreTalent" class="path-card__core mt-auto flex gap-2 items-center">
                 <TalentIcon core />
@@ -66,7 +66,6 @@ const emit = defineEmits<{ toggle: [] }>();
 
     &__ornament {
         color: var(--surface-dark);
-        font-size: 1.2rem;
         letter-spacing: 0.6rem;
     }
 

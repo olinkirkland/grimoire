@@ -2,7 +2,11 @@
     <button
         type="button"
         class="list-button flex items-center gap-3 w-full"
-        :class="[flat ? 'list-button--flat py-1.5 px-3' : 'p-3', state ? `list-button--${state}` : '']"
+        :class="[
+            flat ? 'list-button--flat py-1.5 px-3' : 'p-3',
+            state ? `list-button--${state}` : '',
+            state === 'minus' ? 'muted' : ''
+        ]"
     >
         <slot></slot>
     </button>
@@ -59,8 +63,6 @@ defineProps<{
     }
 
     &--minus {
-        opacity: 0.7;
-
         :deep(.list-button__label) {
             text-decoration: line-through;
         }

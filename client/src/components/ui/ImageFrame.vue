@@ -59,7 +59,6 @@ function onError() {
 
 .image-frame__placeholder {
     font-size: 2.4rem;
-    color: var(--surface-dark);
-    opacity: 0.6;
+    color: color-mix(in srgb, var(--surface-dark) 60%, transparent);
 }
 </style>

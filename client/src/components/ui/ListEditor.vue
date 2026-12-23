@@ -28,7 +28,7 @@
                 </div>
             </li>
         </ol>
-        <p v-else class="list-editor__empty">{{ t('Designer.List.empty') }}</p>
+        <EmptyMessage v-else>{{ t('Designer.List.empty') }}</EmptyMessage>
         <div class="list-editor__add">
             <Button type="button" full-width data-action="list-add" @click="emit('update', [...items, create()])">
                 <i class="fas fa-plus"></i>
@@ -45,6 +45,7 @@ import { useI18n } from 'vue-i18n';
 import { useSortableList } from '@/composables/use-sortable';
 import { moveItem, removeAt } from '@/utils/array';
 import { nextTick, onBeforeUnmount, onMounted, onUpdated, ref } from 'vue';
+import EmptyMessage from './EmptyMessage.vue';
 import DragHandle from './DragHandle.vue';
 import FieldShell from './FieldShell.vue';
 
@@ -145,11 +146,5 @@ function remove(index: number) {
 .list-editor__row {
     background-color: var(--overlay);
     border-radius: var(--radius);
-}
-
-.list-editor__empty {
-    font-size: 1.2rem;
-    font-style: italic;
-    color: var(--surface-dark);
 }
 </style>

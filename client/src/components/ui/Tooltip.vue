@@ -5,7 +5,7 @@
             :id="id"
             ref="panel"
             role="tooltip"
-            class="tooltip fixed px-3 py-1.5"
+            class="tooltip secondary fixed px-3 py-1.5"
             :class="[`tooltip--${side}`, { 'tooltip--multiline': multiline }]"
             :style="style"
             :data-theme="theme"
@@ -82,7 +82,6 @@ watch(
     border: 1px solid #000;
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
-    font-size: 1.3rem;
     line-height: 1.4;
     text-align: center;
     pointer-events: none;

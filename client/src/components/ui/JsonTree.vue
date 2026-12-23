@@ -10,13 +10,13 @@
                 :aria-label="t('Inspector.search')"
                 @keydown.down.prevent="focusRow(activeIndex)"
             />
-            <span v-if="query" class="json-tree__matches" aria-live="polite">
+            <span v-if="query" class="json-tree__matches muted" aria-live="polite">
                 {{ t('Inspector.matches', { count: matchCount }, matchCount) }}
             </span>
         </div>
         <ul
             ref="treeEl"
-            class="json-tree__rows grow overflow-auto py-1"
+            class="json-tree__rows secondary grow overflow-auto py-1"
             role="tree"
             :aria-label="label"
             @keydown="onKeydown"
@@ -42,7 +42,7 @@
                         <template v-else>{{ part.text }}</template>
                     </template>
                 </span>
-                <span v-if="row.kind === 'object' || row.kind === 'array'" class="json-tree__count">
+                <span v-if="row.kind === 'object' || row.kind === 'array'" class="json-tree__count muted">
                     {{
                         t(row.kind === 'array' ? 'Inspector.items' : 'Inspector.keys', { count: row.count }, row.count)
                     }}
@@ -199,19 +199,13 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .json-tree__matches {
-    opacity: 0.7;
     white-space: nowrap;
 }
 
 .json-tree__rows {
     line-height: 1.6;
 
-    // The global `*` rule sets the body font on every element, so set it on each one here.
-    &,
-    * {
-        font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-        font-size: 1.3rem;
-    }
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 
 .json-tree__row {
@@ -249,7 +243,6 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .json-tree__count {
-    opacity: 0.6;
     font-style: italic;
 }
 
@@ -266,7 +259,7 @@ function onKeydown(event: KeyboardEvent) {
     }
 
     &--null {
-        opacity: 0.6;
+        color: color-mix(in srgb, var(--text) 60%, transparent);
     }
 }
 

@@ -14,7 +14,7 @@
             ref="panel"
             role="dialog"
             :aria-label="label"
-            class="popover__panel absolute z-50"
+            class="popover__panel secondary absolute z-50"
             data-floating-panel
             :class="`popover__panel--${side}`"
             :style="panelStyle"
@@ -22,7 +22,7 @@
             <slot></slot>
         </div>
         <Modal v-if="narrow" :open="isOpen" :title="label" @close="close">
-            <div :id="panelId" class="popover__panel popover__panel--modal"><slot></slot></div>
+            <div :id="panelId" class="popover__panel secondary popover__panel--modal"><slot></slot></div>
         </Modal>
     </span>
 </template>
@@ -132,7 +132,6 @@ useEventListener(media, 'change', onMedia);
     border: 1px solid #000;
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
-    font-size: 1.4rem;
     text-align: left;
 
     // The notch: a rotated square sharing the panel's fill and border.

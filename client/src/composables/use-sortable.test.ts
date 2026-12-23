@@ -160,7 +160,10 @@ describe('drag preview', () => {
 
     it('keeps the chips as they were: full strength in place, and an invisible pointer copy', () => {
         const combo = readFileSync('src/components/ui/ComboBox.vue', 'utf8');
-        expect(combo).toMatch(/&\.sortable-drop \{\s*opacity: 1;/);
+        expect(combo).toContain('sortable-full');
+        expect(readFileSync('src/assets/scss/sortable.scss', 'utf8')).toMatch(
+            /\.sortable-drop\.sortable-full \{\s*opacity: 1;/
+        );
         expect(readFileSync('src/composables/use-sortable.ts', 'utf8')).toContain("setProperty('opacity', '0')");
     });
 

@@ -141,9 +141,8 @@ function onPressEnterKey() {
             outline: none;
         }
         &::placeholder {
-            opacity: var(--muted-opacity);
             font-style: italic;
-            color: var(--text);
+            color: color-mix(in srgb, var(--text) calc(var(--muted-opacity) * 100%), transparent);
         }
     }
 
@@ -152,7 +151,6 @@ function onPressEnterKey() {
         border: none;
         color: var(--primary);
         cursor: pointer;
-        font-size: 1.2rem;
         min-width: 3.2rem;
         width: 3.2rem;
         display: none;
