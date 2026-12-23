@@ -24,7 +24,7 @@ Run from root or `client/`:
 - **Structure (`client/src/`):**
     - `components/ui/` — presentational only (props in, events out; no store/router access).
     - `components/steps/`, `modals/`, `tooltips/`, `pages/` — feature components composing `ui/`.
-    - `store/` (Pinia), `controllers/` (modal/tooltip orchestration), `directives/` (Vue directives, e.g. `v-tooltip`), `utils/` (pure helpers), `types/types.ts`.
+    - `store/` (Pinia), `controllers/` (modal/tooltip orchestration), `directives/` (Vue directives, e.g. `v-tooltip`), `composables/` (shared `use-*` logic), `utils/` (pure helpers), `types/types.ts`.
     - Keep files under ~300 lines. Extract repeated visual patterns into `ui/`.
 - **Reuse UI Components:** Always use existing `client/src/components/ui/` components (or restore/port from git / `legacy/client/src/components/ui/`). Never hand-roll custom buttons, toggles, bars, or controls without user approval (workers ask Repo Hub -> Repo Hub asks user).
 - **No Autofill:** Every text input uses `ui/TextInput` or `v-bind="NO_AUTOFILL"` from `utils/no-autofill.ts`, so password managers and browsers don't autofill game content (enforced by `utils/no-autofill-scan.test.ts`).
