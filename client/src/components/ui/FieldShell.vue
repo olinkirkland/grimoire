@@ -31,7 +31,9 @@
         </template>
         <slot name="below"></slot>
         <small v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</small>
-        <small v-if="optional" :id="optionalId" class="field__optional muted">{{ t('Designer.Field.optional') }}</small>
+        <FieldNote v-if="optional" :id="optionalId" class="field__optional">{{
+            t('Designer.Field.optional')
+        }}</FieldNote>
         <small v-if="hint" class="field__hint flex items-start gap-2 p-3">
             <i class="field__hint-icon muted fas fa-info-circle" aria-hidden="true"></i>
             <span class="muted">{{ hint }}</span>
@@ -40,9 +42,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useCutOff } from '@/composables/use-cut-off';
 import { vTooltip } from '@/directives/tooltip';
+import FieldNote from './FieldNote.vue';
 
 // A labeled form field of the designer. With `inline` (one-line inputs) the label sits in a tinted segment at the
 // left inside the field, like InputGroup, and the border and focus ring belong to the whole field; otherwise the
@@ -69,16 +73,7 @@ const { t } = useI18n();
 
 // The tag's tooltip shows the full label, but only when the segment cuts it off.
 const tagText = ref<HTMLElement | null>(null);
-const cutOff = ref(false);
-function measure() {
-    const text = tagText.value;
-    cutOff.value = !!text && text.scrollWidth > text.clientWidth;
-}
-onMounted(measure);
-watch(
-    () => props.label,
-    () => void nextTick(measure)
-);
+const { cutOff, measure } = useCutOff(tagText, () => props.label);
 </script>
 
 <style scoped lang="scss">

@@ -25,6 +25,7 @@ describe('FieldShell', () => {
         const optional = el.querySelector('.field__optional');
         expect(optional?.tagName).toBe('SMALL');
         expect(optional?.textContent).toBe('optional');
+        expect(optional?.classList.contains('field-note')).toBe(true);
         // after the input, not beside the label
         expect(el.querySelector('input')?.compareDocumentPosition(optional as Node)).toBe(
             Node.DOCUMENT_POSITION_FOLLOWING
@@ -56,8 +57,8 @@ describe('FieldShell', () => {
         const { root } = mountComponent(() =>
             h(FieldShell, { label: 'A', optional: true, hint: 'Help', error: 'Bad' }, () => h('input'))
         );
-        const order = Array.from(root.querySelectorAll('.field__error, .field__optional, .field__hint')).map(
-            (node) => node.className.split(' ')[0]
+        const order = Array.from(root.querySelectorAll('.field__error, .field__optional, .field__hint')).map((node) =>
+            [...node.classList].find((name) => name.startsWith('field__'))
         );
         expect(order).toEqual(['field__error', 'field__optional', 'field__hint']);
     });
