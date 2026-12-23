@@ -1,11 +1,14 @@
 # Tasks
 
-<!-- Next available ID: #188 -->
+<!-- Next available ID: #191 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] #188 **Number repeated system copies** (S): duplicating a system whose copy already exists gives "Grimwild (copy 2)", then "(copy 3)", instead of a second "Grimwild (copy)". Duplicating a copy counts up too, rather than adding another "(copy)".
+- [ ] #189 **One definition per block type** (M): each block's config and default live in its own module, both leaf lists come from one array, and a test checks that every type has its translations. Views and forms stay in their typed maps. No behavior change. See `codebase-report/codebase-review.md`, item 8.
+- [ ] #190 **Remove unused code and translations** (S): the unused `ui/ListCard.vue`, `migrateDraft` if any of it is left, and the unused translation keys. Confirm each is unused first. See `codebase-report/codebase-review.md`, "Small cleanups".
 - [x] #185 **Share the copied data helpers** (S): one `record()` guard, one move/remove-by-index helper, one next-free-name helper and one tag collector replace the copies across `schema/` and `utils/`. No behavior change. See `codebase-report/codebase-review.md`, item 4.
 - [x] #186 **One confirm dialog** (S): add `ui/ConfirmModal` and use it for every hand-built confirm (item actions, steps, systems, characters, the Designer, Home, JSON inspector). Same text, look and behavior. See `codebase-report/codebase-review.md`, item 5.
 - [x] #187 **Untangle imports** (S): `ui/` no longer imports from `designer/`, `PageName` gets its own file, and the runtime import cycle through the router and the type cycles in the Designer code are gone. No ESLint. See `codebase-report/codebase-review.md`, item 7.
