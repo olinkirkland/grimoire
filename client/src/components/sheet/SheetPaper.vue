@@ -19,7 +19,6 @@
                 transform: scale < 1 ? `scale(${scale})` : undefined
             }"
             :data-sheet-page="page.orientation"
-            @click="selectable && emit('select', null)"
         >
             <SheetBox
                 v-for="(box, index) in page.boxes"
@@ -72,7 +71,7 @@ const props = withDefaults(
         boxLabel: undefined
     }
 );
-const emit = defineEmits<{ fit: [box: number, fit: BoxFit]; select: [box: number | null] }>();
+const emit = defineEmits<{ fit: [box: number, fit: BoxFit]; select: [box: number] }>();
 
 const size = computed(() => pageSize(props.page.orientation, PAPERS[props.paper]));
 const scale = computed(() => fitScale(size.value.width, props.available ?? null));

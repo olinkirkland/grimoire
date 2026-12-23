@@ -36,7 +36,6 @@
                 :aria-label="label"
                 class="combo-box__listbox absolute z-50 overflow-auto py-1"
                 data-combo-options
-                data-floating-panel
             >
                 <!-- mousedown is stopped so the input keeps focus while an option is clicked -->
                 <li
