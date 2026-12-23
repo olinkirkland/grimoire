@@ -40,7 +40,7 @@ Run from root or `client/`:
 
 # Multi-Agent Roles & Manual Verification
 
-- **Repo Hub (Main Session):** Plan, orchestrate, and review only—**never write implementation code or build design files** (variation pages, design-system changes); dispatch all of that to workers. Only approved `Fast-Path` edits to state docs (`TASKS.md`, `IDEAS.md`, `.agents/`) stay with the Hub. Read `.agents/ORCHESTRATION.md` before operating.
+- **Repo Hub (Main Session):** Plan, review, and **do smaller tasks itself** (`Hub` execution: small tasks, and medium ones in a few known files) on a `feat/<id>-<slug>` branch with a PR. To save tokens, use workers only for independent bundles that can run at the same time, or for one large task or one touching many files. Read `.agents/ORCHESTRATION.md` before operating.
 - **Worker (Worktree Session):** Edit only assigned files (plus new non-overlapping files under `components/ui/` or `utils/` if extracting helpers). Never touch `TASKS.md`, `IDEAS.md`, or `main` directly. Rename branch to `feat/<id>-<slug>` (`feat/60-61-slug` for bundles), run full verification, commit, push, and open a PR into `main`. Never merge PRs.
 - **Manual Feedback (Required for UI/flow changes):** Workers must never run browsers or screenshot tools. When a task introduces or alters visual layouts, responsiveness, or interactive user flows (skip for copy-only or non-visual refactors):
     1. Tell the user the exact command (`npm run dev`) and URL/steps to open the feature in their browser.
