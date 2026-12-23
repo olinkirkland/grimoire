@@ -195,7 +195,14 @@
         "loading": "Opening the character…",
         "not-found": "There's no saved character here. It may have been deleted.",
         "back-home": "Back to your characters",
-        "coming-later": "The character sheet is coming later."
+        "no-sheet": "This system has no sheet yet",
+        "sheet-needs-system": "The sheet comes with the system, so it can only be shown when the system is in your library."
+    },
+    "Sheet": {
+        "picked": "(picked)",
+        "rejected": "(rejected)",
+        "starts-at": "starts at {amount}",
+        "character-image": "The character's image"
     },
     "CharacterIO": {
         "bad-json": "That file isn't a character: it isn't valid JSON.",

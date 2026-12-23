@@ -52,15 +52,19 @@
             <p v-if="shared" class="sheet-page__shared muted">
                 {{ view.fromSnapshot ? t('SheetPage.other-world', { world: view.world.name }) : t('SheetPage.shared') }}
             </p>
-            <section class="sheet-page__tbd w-full flex flex-col items-center gap-3 py-12" data-tbd>
+            <CharacterSheet v-if="view.world.sheet" :world="view.world" :fields="view.character.fields" />
+            <section v-else class="w-full flex flex-col items-center gap-3 py-12" data-no-sheet>
                 <h1>{{ characterName || t('HomeDeck.unnamed') }}</h1>
-                <p class="muted">{{ t('SheetPage.coming-later') }}</p>
+                <p class="muted">
+                    {{ t(view.fromSnapshot ? 'SheetPage.sheet-needs-system' : 'SheetPage.no-sheet') }}
+                </p>
             </section>
         </template>
     </main>
 </template>
 
 <script setup lang="ts">
+import CharacterSheet from '@/components/sheet/CharacterSheet.vue';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
@@ -85,7 +89,8 @@ type View =
 
 /**
  * One character's page: a saved one by id, or a shared one decoded from the link's hash.
- * The sheet itself is removed for now (to be redesigned); the page shows the name and the actions.
+ * Shows the printed sheet of the character's system, filled in; only a preview, nothing on it can be edited. A shared
+ * character carries no copy of the sheet, so it needs its system in the library.
  */
 const { t } = useI18n();
 const route = useRoute();
@@ -173,9 +178,14 @@ async function onShare() {
 </script>
 
 <style scoped lang="scss">
+// Pages shrink to the width there is; without a fixed gutter, a scrollbar coming and going would resize them forever.
+.sheet-page {
+    scrollbar-gutter: stable;
+}
+
 .sheet-page__bar,
 .sheet-page__notice {
-    max-width: 210mm;
+    max-width: 11in;
 }
 
 .sheet-page__back {

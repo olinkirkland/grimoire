@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import { record } from '@/utils/record';
 import { isThemeId } from '@/utils/theme';
 import { crossRefIssues, type CrossRefIssue } from './cross-refs';
+import { readSheet, withoutSheetBoxes } from './lenient-sheet';
 import { withoutBrokenSources, withoutPayloadTargets, withoutSuggestions } from './lenient-trim';
 import { dataIdSchema, gameTextSchema, idSchema } from './primitives';
 import type { List } from './list';
@@ -88,6 +89,7 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
         const list = listSchema.safeParse(value);
         if (dataIdSchema.safeParse(key).success && list.success) lists[key] = list.data;
     }
+    const sheet = readSheet(doc.sheet);
     const world: World = {
         schemaVersion: 1,
         id: id.success ? id.data : fallback.id,
@@ -98,7 +100,8 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
         lists,
         paths: uniqueById(valid<Path>(doc.paths, pathSchema)),
         talents: uniqueById(list(doc.talents).flatMap((item) => readTalent(item) ?? [])),
-        steps: uniqueById(list(doc.steps).flatMap((item) => readStep(item) ?? []))
+        steps: uniqueById(list(doc.steps).flatMap((item) => readStep(item) ?? [])),
+        ...(sheet ? { sheet } : {})
     };
     return pruneBrokenRefs(world);
 }
@@ -111,8 +114,9 @@ function pruneBrokenRefs(world: World): World {
         const found = crossRefIssues(current).filter(({ path }) => path.at(-2) !== 'images');
         if (!found.length) return current;
         // A suggestion that names a missing list loses only the suggestion, never its block; a block with several
-        // sources loses only the missing ones; a broken payload target loses only the payload write.
-        const targets = withoutPayloadTargets(current, found);
+        // sources loses only the missing ones; a broken payload target loses only the payload write; a sheet loses
+        // only the boxes that show something missing.
+        const targets = withoutPayloadTargets(withoutSheetBoxes(current, found), found);
         const trimmed = withoutBrokenSources(
             targets.world,
             targets.rest.filter(({ path }) => !path.includes('suggestion'))

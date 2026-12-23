@@ -4,7 +4,10 @@ import { PageName } from '@/router/page-name';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
 import { encodeSharePayload } from '@/utils/share-link';
-import { CHARACTERS_KEY } from '@/utils/storage-util';
+import { withSnapshot } from '@/utils/character-io';
+import { CHARACTERS_KEY, WORLDS_KEY } from '@/utils/storage-util';
+import testWorld from '@/worlds/test-world.json';
+import { parseWorld } from '@/schema';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
@@ -29,15 +32,37 @@ describe('TheSheetPage', () => {
         expect(router.resolve('/sheet/shared#xyz').name).toBe(PageName.SHARED_SHEET);
     });
 
-    it("shows a saved character's name, the sheet-later message, and Edit, Export and Share", async () => {
+    it("shows a saved character's filled-in sheet, and Edit, Export and Share", async () => {
         testStorage.setItem(CHARACTERS_KEY, JSON.stringify([sampleCharacter()]));
         const { root } = await mountAt('/sheet/sample-ilsa');
-        await vi.waitFor(() => expect(root.querySelector('[data-tbd]')).not.toBeNull(), { timeout: 5000 });
-        expect(root.querySelector('[data-tbd] h1')?.textContent).toBe('Ilsa');
-        expect(root.textContent).toContain('The character sheet is coming later.');
+        await vi.waitFor(() => expect(root.querySelector('[data-sheet-page]')).not.toBeNull(), { timeout: 5000 });
+        expect(root.querySelector('[data-sheet-box="answer"]')?.textContent).toContain('Ilsa');
+        expect(root.querySelector('[data-no-sheet]')).toBeNull();
         for (const action of ['home', 'edit', 'export', 'share']) expect(button(root, action)).not.toBeNull();
         expect(button(root, 'print')).toBeNull();
         expect(button(root, 'save')).toBeNull();
+    });
+
+    it('says so when the system has no sheet, and keeps the actions', async () => {
+        const { sheet: _sheet, ...world } = testWorld;
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([{ ...world, id: 'plain' }]));
+        testStorage.setItem(CHARACTERS_KEY, JSON.stringify([{ ...sampleCharacter(), worldId: 'plain' }]));
+        const { root } = await mountAt('/sheet/sample-ilsa');
+        await vi.waitFor(() => expect(root.querySelector('[data-no-sheet]')).not.toBeNull(), { timeout: 5000 });
+        expect(root.querySelector('[data-no-sheet] h1')?.textContent).toBe('Ilsa');
+        expect(root.textContent).toContain('This system has no sheet yet');
+        expect(root.querySelector('[data-sheet]')).toBeNull();
+        for (const action of ['home', 'edit', 'export', 'share']) expect(button(root, action)).not.toBeNull();
+    });
+
+    it("says a shared character's sheet needs its system, when the library doesn't have it", async () => {
+        const world = parseWorld({ ...testWorld, id: 'elsewhere' });
+        if (!world.ok) throw new Error('invalid world');
+        const character = withSnapshot({ ...sampleCharacter(), schemaVersion: 1, worldId: 'elsewhere' }, world.value);
+        const { root } = await mountAt(`/sheet/shared#${await encodeSharePayload(character)}`);
+        await vi.waitFor(() => expect(root.querySelector('[data-no-sheet]')).not.toBeNull(), { timeout: 5000 });
+        expect(root.textContent).toContain('only be shown when the system is in your library');
+        expect(root.textContent).not.toContain('This system has no sheet yet');
     });
 
     it('Edit selects the character and opens the creation flow', async () => {
@@ -59,7 +84,8 @@ describe('TheSheetPage', () => {
     it('shows a shared character read-only and saves it on request', async () => {
         const payload = await encodeSharePayload(sampleCharacter());
         const { root, store } = await mountAt(`/sheet/shared#${payload}`);
-        await vi.waitFor(() => expect(root.querySelector('[data-tbd]')).not.toBeNull(), { timeout: 5000 });
+        await vi.waitFor(() => expect(root.querySelector('[data-sheet-page]')).not.toBeNull(), { timeout: 5000 });
+        expect(root.querySelector('[data-sheet-box="answer"]')?.textContent).toContain('Ilsa');
         expect(root.textContent).toContain('A shared character, read-only.');
         expect(button(root, 'edit')).toBeNull();
         expect(store.characters).toHaveLength(0);

@@ -11,7 +11,7 @@ import type { WorldDocument } from './world-library';
  * What refers to what:
  * - a path: talent prerequisites of kind `path`;
  * - a talent: paths' `coreTalent` and `talents`, prerequisites of kind `talent`, and binds keyed by it
- *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget` and `{{…}}` text variables);
+ *   (`talents.<id>.…`: block binds, bind sources, `pathFrom`, `payloadTarget`, `{{…}}` text variables and the sheet);
  * - a list: option sources (`lists.<id>`), suggestion lists and the `{<id>}` braces of their templates.
  */
 
@@ -39,6 +39,12 @@ function eachBlock(document: Node, visit: (block: Node) => void) {
         walk(talent.blocks);
         walk(talent.trackers);
     }
+}
+
+/** Every box of the document's sheet, with its content. */
+function eachSheetBox(document: Node, visit: (box: Node, content: Node) => void) {
+    for (const page of records(record(document.sheet)?.pages))
+        for (const box of records(page.boxes)) visit(box, record(box.content) ?? {});
 }
 
 /** A block's suggestion and its per-entry suggestions: each place that names lists and templates. */
@@ -119,6 +125,11 @@ function renameTalentRefs(document: Node, from: string, to: string, talentIds: r
     }
     renamePrerequisites(document, 'talent', from, to);
     const bind = bindRenamer(from, to, talentIds);
+    const variables = (text: string) =>
+        text.replace(
+            VARIABLE,
+            (_match, before: string, path: string, after: string) => `{{${before}${bind(path)}${after}}}`
+        );
     const ref = (value: unknown) => (typeof value === 'string' && !value.startsWith(LIST_PREFIX) ? bind(value) : value);
     eachBlock(document, (block) => {
         if (typeof block.bind === 'string') block.bind = bind(block.bind);
@@ -126,10 +137,12 @@ function renameTalentRefs(document: Node, from: string, to: string, talentIds: r
         if (typeof block.payloadTarget === 'string') block.payloadTarget = bind(block.payloadTarget);
         if (Array.isArray(block.source)) block.source = block.source.map(ref);
         else if (typeof block.source === 'string') block.source = ref(block.source);
-        if (block.type === 'text' && typeof block.body === 'string')
-            block.body = block.body.replace(VARIABLE, (_match, before: string, path: string, after: string) => {
-                return `{{${before}${bind(path)}${after}}}`;
-            });
+        if (block.type === 'text' && typeof block.body === 'string') block.body = variables(block.body);
+    });
+    eachSheetBox(document, (box, content) => {
+        if (typeof box.title === 'string') box.title = variables(box.title);
+        if (typeof content.bind === 'string') content.bind = bind(content.bind);
+        if (typeof content.body === 'string') content.body = variables(content.body);
     });
 }
 

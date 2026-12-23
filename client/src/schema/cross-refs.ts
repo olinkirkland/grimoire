@@ -8,6 +8,7 @@ import { variableProblem } from '@/utils/text-variables';
 import { checkPayloadTargets } from './payload-refs';
 import { PATHS_SOURCE, LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
+import { checkSheetRefs } from './sheet-refs';
 import { indexBinds, walkBlocks } from './world-index';
 import type { World } from './world';
 
@@ -89,6 +90,7 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
     errors.push(...checkPathTalents(world));
     errors.push(...checkPrerequisites(world));
     errors.push(...checkPayloadTargets(world));
+    errors.push(...checkSheetRefs(world));
     return errors;
 }
 
