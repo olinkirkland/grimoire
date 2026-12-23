@@ -51,8 +51,12 @@ describe('TalentPickerView', () => {
         const store = useCharacterStore();
         store.character.worldId = imported.id;
         store.setField('path', 'fighter');
-        const block = testWorld.steps.flatMap((step) => step.blocks).find((b) => b.type === 'talent-picker');
-        ({ root } = mountComponent(() => h(TalentPickerView, { block: block as unknown as TalentPickerBlock }), {
+        const block = useWorldStore()
+            .worldById(DEFAULT_WORLD_ID)
+            ?.steps.flatMap((step) => step.blocks)
+            .find((candidate) => candidate.type === 'talent-picker');
+        if (!block) throw new Error('fixture changed');
+        ({ root } = mountComponent(() => h(TalentPickerView, { block: block as TalentPickerBlock }), {
             pinia
         }));
         await nextTick();
