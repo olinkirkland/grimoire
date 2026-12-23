@@ -93,11 +93,6 @@ const open = ref(false);
     i {
         color: inherit;
     }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.2rem;
-    }
 }
 
 .talent-card__source {

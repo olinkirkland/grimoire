@@ -1,7 +1,7 @@
 <template>
     <button
         type="button"
-        class="list-button flex items-center gap-3 w-full"
+        class="list-button panel hover-edge flex items-center gap-3 w-full"
         :class="[
             flat ? 'list-button--flat py-1.5 px-3' : 'p-3',
             state ? `list-button--${state}` : '',
@@ -24,26 +24,14 @@ defineProps<{
 
 <style scoped lang="scss">
 .list-button {
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     cursor: pointer;
     text-align: left;
-
-    &:hover:not(:disabled, [aria-disabled='true']) {
-        border-color: var(--primary);
-    }
 
     // Disabled: the default cursor and no hover (#146). `aria-disabled` keeps the button focusable, so a tooltip can
     // tell keyboard users why.
     &:disabled,
     &[aria-disabled='true'] {
         cursor: default;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.2rem;
     }
 
     &--flat {

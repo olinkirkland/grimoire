@@ -178,6 +178,7 @@ defineExpose({ open });
     background-color: var(--background);
     color: var(--text);
     font-family: var(--body);
+    outline: none; // focused by script only
 }
 
 .json-inspector__errors {

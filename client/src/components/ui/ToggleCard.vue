@@ -35,7 +35,7 @@ const props = defineProps({
     }
 
     &:focus-visible {
-        outline: 2px solid var(--primary);
+        outline-color: var(--primary);
         outline-offset: -2px;
     }
 

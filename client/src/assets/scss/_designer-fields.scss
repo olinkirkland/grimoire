@@ -1,3 +1,5 @@
+@use 'focus-ring' as *;
+
 // Shared look of the designer's form inputs (the World Designer's properties drawer).
 @mixin designer-input {
     font: inherit;
@@ -15,8 +17,7 @@
     }
 
     &:focus {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 2px;
+        @include focus-ring;
     }
 }
 

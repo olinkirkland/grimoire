@@ -1,0 +1,6 @@
+// The app's one focus ring. The global `:focus-visible` rule (styles.scss) uses it; a ring that can't hang on
+// `:focus-visible` of its own element (`:focus-within` on a parent, `:focus` on a text field) includes it too.
+@mixin focus-ring {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}

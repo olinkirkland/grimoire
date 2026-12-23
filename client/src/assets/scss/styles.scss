@@ -1,3 +1,5 @@
+@use 'focus-ring' as *;
+
 // Text inherits: the page sets the face, size (body 16px; `.secondary` 14px; `<small>` 12px) and color once, here.
 // Dialogs, popovers and tooltips are teleported to <body>, so they inherit it too. A themed root (`data-theme`)
 // re-resolves `--text` for its own theme, because an inherited color is already a value, not a token.
@@ -282,6 +284,31 @@ code {
 
 :focus {
     outline: none;
+}
+
+// The one focus ring for keyboard focus. A component overrides only what differs (inset rings, ThemeCard) or draws
+// it on a parent with the `focus-ring` mixin.
+:focus-visible {
+    @include focus-ring;
+}
+
+// The bordered box: the page's paper with a thin edge and the theme's corners. A component overrides only what
+// differs (another fill, a hover or selected edge, a different radius) in its own scoped style, which outranks it.
+.panel {
+    background-color: var(--background);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+}
+
+// Hover looks for interactive items, applied in the template. A disabled item (`disabled` or `aria-disabled`) shows
+// none. A selected or current item leaves the class off (or sets its own edge or fill in a scoped rule that is more
+// specific), so its look holds under the pointer.
+.hover-edge:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--primary);
+}
+
+.hover-fill:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--overlay);
 }
 
 a {

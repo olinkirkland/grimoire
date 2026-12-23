@@ -30,7 +30,7 @@
             </div>
             <div
                 v-if="selectedBlock.path.length > 1"
-                class="properties-drawer__frame secondary flex items-center justify-between gap-3 p-2.5"
+                class="properties-drawer__frame panel secondary flex items-center justify-between gap-3 p-2.5"
                 data-inside-frame
             >
                 <span>{{ t('Designer.Frame.inside', { n: frameNumber(blocks, parentPath) }) }}</span>
@@ -50,7 +50,7 @@
             <BlockProblems :issues="blockIssues(selectedBlock.raw)" />
             <details class="properties-drawer__details" data-block-json-section>
                 <summary class="properties-drawer__summary small-heading">{{ t('Designer.Drawer.json') }}</summary>
-                <pre class="properties-drawer__json mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
+                <pre class="properties-drawer__json panel mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
             </details>
             <BlockActions :path="selectedBlock.path" :type-label="typeLabel" />
         </template>
@@ -161,8 +161,6 @@ function onUpdate(block: unknown) {
 
 .properties-drawer__frame {
     background-color: var(--overlay);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
 }
 
 .properties-drawer__summary {
@@ -172,7 +170,5 @@ function onUpdate(block: unknown) {
 .properties-drawer__json {
     font-family: monospace;
     background-color: var(--overlay);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
 }
 </style>

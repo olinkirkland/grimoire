@@ -24,7 +24,7 @@
             <li
                 v-for="(row, index) in rows"
                 :key="row.id"
-                class="json-tree__row flex items-center gap-1 pr-2"
+                class="json-tree__row hover-fill flex items-center gap-1 pr-2"
                 role="treeitem"
                 :style="{ '--depth': row.depth }"
                 :data-path="row.id"
@@ -213,12 +213,8 @@ function onKeydown(event: KeyboardEvent) {
     cursor: default;
     border-radius: 0.2rem;
 
-    &:hover,
     &:focus {
         background-color: var(--overlay);
-    }
-
-    &:focus {
         outline: 2px solid var(--primary);
         outline-offset: -2px;
     }

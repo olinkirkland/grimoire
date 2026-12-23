@@ -9,7 +9,7 @@
         <p v-if="!problems.length">{{ t('Designer.Problems.none') }}</p>
         <template v-else>
             <EmptyMessage>{{ t('Designer.Problems.intro') }}</EmptyMessage>
-            <ul class="problems-modal__list flex flex-col overflow-y-auto">
+            <ul class="problems-modal__list panel flex flex-col overflow-y-auto">
                 <li
                     v-for="(problem, index) in problems"
                     :key="index"
@@ -84,8 +84,6 @@ function goTo(path: string) {
 <style scoped lang="scss">
 .problems-modal__list {
     max-height: 40vh;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
 
     li + li {
         border-top: 1px solid var(--surface-border);

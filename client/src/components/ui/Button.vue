@@ -42,11 +42,6 @@ button {
     background-color: transparent;
     flex-shrink: 0;
     border-radius: var(--button-radius);
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.2rem;
-    }
 }
 
 .full-width > .btn__content {

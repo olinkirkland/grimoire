@@ -24,7 +24,7 @@
             :dismiss-label="t('Notice.dismiss')"
             @dismiss="dismissImportError"
         />
-        <ul class="manage-worlds__list flex flex-col">
+        <ul class="manage-worlds__list panel flex flex-col">
             <li
                 v-for="entry in worldStore.entries"
                 :key="entry.id"
@@ -179,11 +179,6 @@ function onEdit(id: string) {
 
 .manage-worlds__intro {
     color: var(--surface-dark);
-}
-
-.manage-worlds__list {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
 }
 
 .manage-worlds__row + .manage-worlds__row {

@@ -8,8 +8,8 @@
                 hasPaths
                     ? 'choice__options--paths gap-6.5'
                     : hasText
-                      ? 'choice__options--long'
-                      : 'choice__options--short'
+                      ? 'choice__options--long panel'
+                      : 'choice__options--short panel'
             "
         >
             <li
@@ -131,9 +131,6 @@ function onCustom(text: string) {
 
     &--short,
     &--long {
-        border: 1px solid var(--surface-border);
-        border-radius: var(--radius);
-        background-color: var(--background);
         overflow: hidden;
 
         // Each cell draws its right and bottom rule and overhangs its track by 1px, so the
@@ -193,6 +190,7 @@ function onCustom(text: string) {
                 background-color: var(--primary-light);
             }
 
+            // Separate cards have room for the usual ring, so not the inset one of a ruled cell
             &:focus-visible {
                 outline-color: var(--primary-dark);
                 outline-offset: 2px;

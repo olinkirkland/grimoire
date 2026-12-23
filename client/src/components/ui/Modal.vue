@@ -11,7 +11,7 @@
             >
                 <div
                     ref="dialog"
-                    class="modal relative flex flex-col w-full"
+                    class="modal panel relative flex flex-col w-full"
                     role="dialog"
                     aria-modal="true"
                     :aria-labelledby="titleId"
@@ -235,9 +235,6 @@ onBeforeUnmount(() => {
 
 .modal {
     max-width: 44rem;
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
 
     &:focus {

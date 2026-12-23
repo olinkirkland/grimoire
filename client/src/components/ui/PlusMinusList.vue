@@ -112,11 +112,6 @@ function cycle(id: string) {
             text-decoration: var(--pick-minus-line);
         }
     }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: 0.1rem;
-    }
 }
 
 .pick-reject__mark {

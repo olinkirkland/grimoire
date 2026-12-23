@@ -1,5 +1,5 @@
 <template>
-    <div class="notice flex items-center gap-4 py-3 px-5 w-full" role="status">
+    <div class="notice panel flex items-center gap-4 py-3 px-5 w-full" role="status">
         <i class="fas fa-info-circle"></i>
         <p class="secondary grow">{{ message }}</p>
         <Button icon type="button" :aria-label="dismissLabel" @click="emit('dismiss')">
@@ -19,10 +19,7 @@ const emit = defineEmits<{ dismiss: [] }>();
 <style scoped lang="scss">
 // A card with a gold edge on the left: gold is for messages, never for actions (olive) or danger (red).
 .notice {
-    border: 1px solid var(--surface-border);
     border-left: 0.4rem solid var(--color-gold);
-    border-radius: var(--radius);
-    background-color: var(--background);
     box-shadow: var(--shadow-sm);
 
     > i {

@@ -11,6 +11,10 @@ import { describe, expect, it } from 'vitest';
 //
 // Spacing (padding, margin, gap) comes from Tailwind classes in the template (#224), with its own exceptions: values that
 // are calculated or set by a theme, and elements the template can't put a class on.
+//
+// The focus ring is one global `:focus-visible` rule (#225), also the `focus-ring` mixin for rings drawn on a parent. A
+// component's `<style>` sets `outline` (or `outline-color`, `-offset`, `-style`, `-width`) only to hide it on an element
+// that is focused by script, or to change what differs (an inset ring, a selected one).
 const SRC = join(__dirname, '..');
 
 // Exceptions, each with its reason.
@@ -37,6 +41,18 @@ const SPACING_EXCEPTIONS: Record<string, string> = {
     'components/ui/ListEditor.vue': 'measured in script (--remove-top)',
     'components/ui/Popover.vue': 'sections that come in through the slot'
 };
+const OUTLINE_EXCEPTIONS: Record<string, string> = {
+    'components/JsonInspector.vue': 'the dialog is focused by script; no ring',
+    'components/blocks/player/ChoiceView.vue': 'Haunted City: separate cards undo the inset ring of ToggleCard',
+    'components/pages/create/CreationRail.vue': 'an inset ring (offset only)',
+    'components/ui/ComboBox.vue': 'the typing field inside the box hides its own ring; the box draws it',
+    'components/ui/FieldShell.vue': 'the control inside hides its own ring; the shell draws it',
+    'components/ui/InputGroup.vue': 'the input inside hides its own ring; the group draws it',
+    'components/ui/JsonTree.vue': 'tree rows are focused by script, so the ring follows `:focus`, inset',
+    'components/ui/Modal.vue': 'the dialog is focused by script; no ring',
+    'components/ui/ThemeCard.vue': 'a transparent ring that turns solid when focused or selected, in the theme colors',
+    'components/ui/ToggleCard.vue': 'an inset ring (color and offset only)'
+};
 // The printed sheet sets its own sizes in points; everything under this folder is exempt.
 const SHEET_DIR = 'components/sheet/';
 
@@ -50,6 +66,7 @@ function vueFiles(dir: string): string[] {
 
 const STYLE_BLOCK = /<style[^>]*>([\s\S]*?)<\/style>/g;
 const TEXT_DECLARATION = /(?:^|[;{\s])(?:font-size|opacity)\s*:/;
+const OUTLINE_DECLARATION = /(?:^|[;{\s])outline(?:-[a-z]+)?\s*:/;
 const SPACING_DECLARATION = /(?:^|[;{\s])(?:(?:padding|margin)(?:-[a-z]+)*|(?:row-|column-)?gap)\s*:/;
 
 function filesDeclaring(declaration: RegExp): string[] {
@@ -63,7 +80,8 @@ function filesDeclaring(declaration: RegExp): string[] {
 
 describe.each([
     { what: 'font-size or opacity', declaration: TEXT_DECLARATION, exceptions: TEXT_EXCEPTIONS },
-    { what: 'padding, margin or gap', declaration: SPACING_DECLARATION, exceptions: SPACING_EXCEPTIONS }
+    { what: 'padding, margin or gap', declaration: SPACING_DECLARATION, exceptions: SPACING_EXCEPTIONS },
+    { what: 'outline (the focus ring)', declaration: OUTLINE_DECLARATION, exceptions: OUTLINE_EXCEPTIONS }
 ])('no $what in component styles', ({ declaration, exceptions }) => {
     const offenders = filesDeclaring(declaration);
 

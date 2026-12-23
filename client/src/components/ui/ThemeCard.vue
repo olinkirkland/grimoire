@@ -1,7 +1,7 @@
 <template>
     <button
         type="button"
-        class="theme-card flex flex-col gap-3 p-4"
+        class="theme-card panel flex flex-col gap-3 p-4"
         :class="{ 'theme-card--selected': selected }"
         :data-theme="theme"
         :data-theme-card="theme"
@@ -36,9 +36,6 @@ const DOTS = ['primary', 'primary-dark', 'secondary', 'secondary-dark', 'ink'];
     min-width: 0;
     text-align: left;
     cursor: pointer;
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     outline: 2px solid transparent;
     outline-offset: 2px;
 
