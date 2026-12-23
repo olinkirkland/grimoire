@@ -23,7 +23,7 @@
                         data-action="reroll"
                         @click="reroll(id)"
                     >
-                        <i class="fas fa-dice"></i>
+                        <i class="fas fa-random"></i>
                     </Button>
                     <Button
                         icon

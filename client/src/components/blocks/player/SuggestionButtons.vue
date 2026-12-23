@@ -1,15 +1,15 @@
 <template>
     <div class="flex gap-2 shrink-0" data-suggestion-buttons>
         <Button
-            :icon="compact"
+            v-if="only !== 'dialog'"
+            icon
             :disabled="!canRoll"
-            v-tooltip="compact ? randomizeLabel : undefined"
-            :aria-label="compact ? randomizeLabel : undefined"
+            v-tooltip="randomizeLabel"
+            :aria-label="randomizeLabel"
             data-action="randomize"
             @click="randomize"
         >
-            <i class="fas fa-dice"></i>
-            <span v-if="!compact">{{ t('Create.Suggestion.randomize') }}</span>
+            <i class="fas fa-random"></i>
         </Button>
         <Button
             v-if="showModalButton"
@@ -20,7 +20,7 @@
             data-action="suggestion-modal"
             @click="modalOpen = true"
         >
-            <i class="fas fa-sliders-h"></i>
+            <i class="fas fa-bars"></i>
         </Button>
         <SuggestionModal
             v-if="showModalButton"
@@ -37,17 +37,23 @@
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
-import { randomSuggestion, usableLists, type SuggestionLists, type SuggestionSource } from '@/utils/suggestion';
+import {
+    hasSuggestionDialog,
+    randomSuggestion,
+    usableLists,
+    type SuggestionLists,
+    type SuggestionSource
+} from '@/utils/suggestion';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionModal from './SuggestionModal.vue';
 import { useCharacterFields } from './use-field';
 
-// A suggestion's buttons: Randomize (one suggestion straight into the field) and, unless it would only repeat
-// Randomize (one list, no templates), a dialog to build one by hand. `compact` makes Randomize icon-only, for the
-// buttons beside each entry of an Input Text List; `entry` names that entry (#1, #2, …) in the buttons' labels.
+// A suggestion's icon buttons: Randomize (one suggestion straight into the field) and, unless it would only repeat
+// Randomize (one list, no templates), a dialog to build one by hand. An Input Text List shows both in each entry's
+// input, with `entry` (#1, #2, …) in their labels; an Input Text shows `only` one in its input and one in the frame.
 // The view decides what a suggestion fills (`fill`).
-const props = defineProps<{ suggestion: SuggestionSource; compact?: boolean; entry?: number }>();
+const props = defineProps<{ suggestion: SuggestionSource; only?: 'randomize' | 'dialog'; entry?: number }>();
 const emit = defineEmits<{ fill: [text: string] }>();
 const { t } = useI18n();
 const { world } = useCharacterFields();
@@ -58,9 +64,7 @@ const listLabels = computed(() =>
     Object.fromEntries(props.suggestion.lists.map((id) => [id, world.value?.lists[id]?.label ?? id]))
 );
 const canRoll = computed(() => usableLists(props.suggestion, lists.value).length > 0);
-const showModalButton = computed(
-    () => !(props.suggestion.lists.length === 1 && !(props.suggestion.templates ?? []).length)
-);
+const showModalButton = computed(() => props.only !== 'randomize' && hasSuggestionDialog(props.suggestion));
 const randomizeLabel = computed(() =>
     props.entry === undefined
         ? t('Create.Suggestion.randomize')

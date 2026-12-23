@@ -1,6 +1,5 @@
 <template>
     <Card class="text-list">
-        <SuggestionFrame v-if="block.suggestion?.enabled && block.suggestion.text" :text="block.suggestion.text" />
         <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
             <li v-for="(item, index) in slots" :key="index" class="flex flex-col gap-1">
                 <InputGroup
@@ -11,7 +10,6 @@
                     <span>#{{ index + 1 }}</span>
                     <template v-if="suggestions[index]" #append>
                         <SuggestionButtons
-                            compact
                             :entry="index + 1"
                             :suggestion="suggestions[index]"
                             @fill="(text: string) => onInput(index, text)"
@@ -35,6 +33,11 @@
                 <span>{{ t('Create.TextList.add') }}</span>
             </Button>
         </div>
+        <SuggestionFrame
+            v-if="block.suggestion?.enabled && block.suggestion.text"
+            :text="block.suggestion.text"
+            one-line
+        />
     </Card>
 </template>
 
@@ -52,8 +55,9 @@ import SuggestionFrame from './SuggestionFrame.vue';
 import { useCharacterFields, useStringListField } from './use-field';
 
 // One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile. With a
-// suggestion, its frame (ribbon + prompt) sits above the list and each entry has its own Randomize and dialog
-// buttons inside its input (InputGroup's append slot), which fill that entry: from the shared suggestion, or from the entry's own ("Different per entry").
+// suggestion, its frame (ribbon + prompt) sits below the list and each entry has its own Randomize and dialog
+// buttons inside its input (InputGroup's append slot), which fill that entry: from the shared suggestion, or from the
+// entry's own ("Different per entry").
 const props = defineProps<{ block: TextListBlock }>();
 const { t } = useI18n();
 const { write } = useCharacterFields();

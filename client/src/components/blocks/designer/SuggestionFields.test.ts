@@ -91,6 +91,8 @@ describe('suggestion fields', () => {
             suggestion: { type: 'list', lists: [], templates: ['x'] }
         });
         const input = root.querySelector('[data-field="suggestion-template-0"]') as HTMLInputElement;
+        // Templates keep their order: nothing to drag them by
+        expect(input.closest('[data-list-row]')?.querySelector('[data-drag-handle]')).toBeNull();
         const label = root.querySelector(`label[for="${input.id}"]`);
         expect(label?.textContent?.trim()).toBe('Template 1');
         expect(label?.classList.contains('sr-only')).toBe(true);
