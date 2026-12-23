@@ -224,20 +224,9 @@ useSortableList(chipList, {
         outline-offset: 2px;
     }
 
-    // While dragged, the chip itself sits at the spot it will land in (the list's default drop line is for vertical rows).
+    // While dragged, the chip itself sits at the spot it will land in, at full strength (rows are translucent).
     &.sortable-drop {
-        height: auto;
-        min-height: 0;
-        margin: 0;
-        padding: 0.25rem 0.375rem 0.25rem 0.75rem;
-        border: none;
-        background-color: var(--chip-fill);
-
-        > * {
-            visibility: visible;
-            height: auto;
-            overflow: visible;
-        }
+        opacity: 1;
     }
 }
 
