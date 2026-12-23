@@ -3,7 +3,7 @@ import type { TextListBlock } from '@/blocks/text-list';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick, type Component } from 'vue';
 import TextFieldView from './TextFieldView.vue';
 import TextListView from './TextListView.vue';
@@ -169,7 +169,7 @@ describe('List Suggestion', () => {
         expect(field('personality.features')).toEqual([preview]);
     });
 
-    it('the modal rolls one row per template list, locks rows and uses the preview', async () => {
+    it('the modal shows one box per template list, locks words and uses the result', async () => {
         const pinia = setup();
         mount(TextFieldView, worldBlock<TextFieldBlock>('heritage.name'), pinia);
         await click(root.querySelector('[data-action="suggestion-modal"]'));
@@ -190,11 +190,44 @@ describe('List Suggestion', () => {
         const before = word();
         await click(rows[0].querySelector('[data-action="lock"]'));
         expect(rows[0].querySelector<HTMLButtonElement>('[data-action="reroll"]')?.disabled).toBe(true);
+        expect(rows[0].querySelector('[data-action="reroll"]')?.textContent).toBe(before);
+        expect(rows[0].querySelector('[data-word-list]')?.textContent).toBe('Folk');
+        await click(modal?.querySelector('[data-action="roll-all"]'));
         expect(word()).toBe(before);
 
         const preview = modal?.querySelector('[data-preview]')?.textContent ?? '';
         expect(preview).toContain(before ?? '?');
         await click(modal?.querySelector('[data-action="use-suggestion"]'));
         expect(field('heritage.name')).toBe(preview);
+    });
+
+    it('a click on a word rerolls only that word, and Roll All rolls every unlocked one', async () => {
+        const pinia = setup();
+        mount(TextFieldView, worldBlock<TextFieldBlock>('heritage.name'), pinia);
+        await click(root.querySelector('[data-action="suggestion-modal"]'));
+        await nextTick();
+        const modal = document.body.querySelector('[data-suggestion-modal]');
+        const words = () => [...(modal?.querySelectorAll('[data-word]') ?? [])].map((word) => word.textContent);
+        const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+        const rollAll = modal?.querySelector<HTMLButtonElement>('[data-action="roll-all"]');
+        await click(rollAll);
+        const first = words();
+
+        random.mockReturnValue(0.999);
+        await click(modal?.querySelector('[data-row="heritage.mood"] [data-action="reroll"]'));
+        const second = words();
+        expect(second[0]).toBe(first[0]);
+        expect(second[1]).not.toBe(first[1]);
+        expect(second[2]).toBe(first[2]);
+
+        await click(modal?.querySelector('[data-row="heritage.folk"] [data-action="lock"]'));
+        await click(rollAll);
+        expect(words()[0]).toBe(first[0]);
+        expect(words()[2]).not.toBe(first[2]);
+
+        for (const id of ['heritage.mood', 'heritage.land'])
+            await click(modal?.querySelector(`[data-row="${id}"] [data-action="lock"]`));
+        expect(rollAll?.disabled).toBe(true);
+        random.mockRestore();
     });
 });
