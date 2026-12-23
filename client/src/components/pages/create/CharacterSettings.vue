@@ -15,24 +15,26 @@
         </Button>
     </Modal>
     <!-- Opens over Settings, so Cancel lands back on the Delete button there. -->
-    <Modal :open="confirmOpen" :title="t('Settings.confirm-title')" data-modal="confirm" @close="confirmOpen = false">
-        <p>{{ t('Settings.confirm', { name }) }}</p>
-        <template #actions>
-            <Button data-action="cancel-delete" @click="confirmOpen = false">
-                <span>{{ t('Settings.cancel') }}</span>
-            </Button>
-            <Button danger data-action="confirm-delete" @click="onDelete">
-                <i class="fas fa-trash-alt"></i>
-                <span>{{ t('Settings.confirm-delete') }}</span>
-            </Button>
-        </template>
-    </Modal>
+    <ConfirmModal
+        :open="confirmOpen"
+        :title="t('Settings.confirm-title')"
+        :message="t('Settings.confirm', { name })"
+        :cancel-label="t('Settings.cancel')"
+        :confirm-label="t('Settings.confirm-delete')"
+        cancel-action="cancel-delete"
+        confirm-action="confirm-delete"
+        icon="fas fa-trash-alt"
+        data-modal="confirm"
+        @cancel="confirmOpen = false"
+        @confirm="onDelete"
+    />
 </template>
 
 <script setup lang="ts">
 // The editor's Settings: for now only deleting the character, which asks first because it can't be undone.
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
 import { useCharacterStore } from '@/store/character-store';

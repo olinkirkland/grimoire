@@ -48,18 +48,20 @@
                 <span>{{ t('Designer.Settings.delete') }}</span>
             </Button>
         </Modal>
-        <Modal :open="confirmDelete" :title="t('Worlds.Delete.title')" data-delete-world @close="confirmDelete = false">
-            <p>{{ t('Worlds.Delete.body', { world: designer.loaded?.world.name ?? '' }) }}</p>
+        <ConfirmModal
+            :open="confirmDelete"
+            :title="t('Worlds.Delete.title')"
+            :message="t('Worlds.Delete.body', { world: designer.loaded?.world.name ?? '' })"
+            :cancel-label="t('Worlds.Delete.cancel')"
+            :confirm-label="t('Worlds.Delete.confirm')"
+            cancel-action="cancel-delete-world"
+            confirm-action="confirm-delete-world"
+            data-delete-world
+            @cancel="confirmDelete = false"
+            @confirm="onDeleteWorld"
+        >
             <p v-if="characterCount">{{ t('Worlds.Delete.characters', { count: characterCount }, characterCount) }}</p>
-            <template #actions>
-                <Button data-action="cancel-delete-world" @click="confirmDelete = false">{{
-                    t('Worlds.Delete.cancel')
-                }}</Button>
-                <Button danger data-action="confirm-delete-world" @click="onDeleteWorld">{{
-                    t('Worlds.Delete.confirm')
-                }}</Button>
-            </template>
-        </Modal>
+        </ConfirmModal>
         <ProblemsModal :open="showProblems" :problems="designer.loaded?.errors ?? []" @close="showProblems = false" />
         <Modal :open="pendingLeave !== null" :title="t('Designer.Leave.title')" data-leave @close="cancelLeave">
             <p>{{ t('Designer.Leave.body') }}</p>
@@ -97,6 +99,7 @@ import ProblemsModal from '@/components/designer/ProblemsModal.vue';
 import PropertiesDrawer from '@/components/designer/PropertiesDrawer.vue';
 import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
 import { PageName } from '@/router';
 import { useDesignerStore, type DesignerOpenResult } from '@/store/designer-store';

@@ -35,23 +35,19 @@
             data-import-input
             @change="onImportCharacter"
         />
-        <Modal
+        <ConfirmModal
             :open="pendingDelete !== null"
             :title="t('HomeDeck.confirm-title')"
+            :message="t('HomeDeck.confirm', { name: pendingDelete?.name ?? '' })"
+            :cancel-label="t('Settings.cancel')"
+            :confirm-label="t('Settings.confirm-delete')"
+            cancel-action="cancel-delete"
+            confirm-action="confirm-delete"
+            icon="fas fa-trash-alt"
             data-modal="delete-character"
-            @close="pendingDelete = null"
-        >
-            <p>{{ t('HomeDeck.confirm', { name: pendingDelete?.name ?? '' }) }}</p>
-            <template #actions>
-                <Button data-action="cancel-delete" @click="pendingDelete = null">
-                    <span>{{ t('Settings.cancel') }}</span>
-                </Button>
-                <Button danger data-action="confirm-delete" @click="onDelete">
-                    <i class="fas fa-trash-alt"></i>
-                    <span>{{ t('Settings.confirm-delete') }}</span>
-                </Button>
-            </template>
-        </Modal>
+            @cancel="pendingDelete = null"
+            @confirm="onDelete"
+        />
         <SettingsModal :open="settingsOpen" @close="settingsOpen = false" />
         <ManageWorldsModal :open="manageOpen" @close="manageOpen = false" />
         <PickWorldModal :open="starter.picking.value" @close="starter.cancel" @pick="starter.pick" />
@@ -64,8 +60,7 @@
 import ManageWorldsModal from '@/components/modals/ManageWorldsModal.vue';
 import PickWorldModal from '@/components/modals/PickWorldModal.vue';
 import SettingsModal from '@/components/modals/SettingsModal.vue';
-import Button from '@/components/ui/Button.vue';
-import Modal from '@/components/ui/Modal.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { useStartCharacter } from '@/controllers/start-character';

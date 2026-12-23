@@ -70,25 +70,22 @@
             </li>
         </ul>
     </Modal>
-    <Modal
+    <ConfirmModal
         :open="pendingDelete !== null"
         :title="t('Worlds.Delete.title')"
+        :message="t('Worlds.Delete.body', { world: pendingDelete?.name ?? '' })"
+        :cancel-label="t('Worlds.Delete.cancel')"
+        :confirm-label="t('Worlds.Delete.confirm')"
+        cancel-action="cancel-delete-world"
+        confirm-action="confirm-delete-world"
         data-delete-world
-        @close="pendingDelete = null"
+        @cancel="pendingDelete = null"
+        @confirm="onDelete"
     >
-        <p>{{ t('Worlds.Delete.body', { world: pendingDelete?.name ?? '' }) }}</p>
         <p v-if="pendingCount" data-delete-world-characters>
             {{ t('Worlds.Delete.characters', { count: pendingCount }, pendingCount) }}
         </p>
-        <template #actions>
-            <Button data-action="cancel-delete-world" @click="pendingDelete = null">{{
-                t('Worlds.Delete.cancel')
-            }}</Button>
-            <Button danger data-action="confirm-delete-world" @click="onDelete">{{
-                t('Worlds.Delete.confirm')
-            }}</Button>
-        </template>
-    </Modal>
+    </ConfirmModal>
     <input
         ref="fileInput"
         class="hidden"
@@ -103,6 +100,7 @@
 // The world library: every world and what can be done with each (a world can be duplicated, edited or deleted here). There is no
 // current world: a character's world is picked when it is started.
 import Button from '@/components/ui/Button.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { vTooltip } from '@/directives/tooltip';

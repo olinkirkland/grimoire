@@ -10,21 +10,24 @@
                 <span>{{ t('Designer.Rail.remove') }}</span>
             </Button>
         </div>
-        <Modal :open="removing" :title="t('Designer.Rail.remove-title')" data-remove-step @close="removing = false">
-            <p>{{ t('Designer.Rail.remove-body', { step: label || t('Designer.Rail.untitled') }) }}</p>
-            <template #actions>
-                <Button data-action="cancel" @click="removing = false">{{ t('Designer.cancel') }}</Button>
-                <Button danger data-action="confirm-remove-step" @click="confirmRemove">
-                    {{ t('Designer.Rail.remove') }}
-                </Button>
-            </template>
-        </Modal>
+        <ConfirmModal
+            :open="removing"
+            :title="t('Designer.Rail.remove-title')"
+            :message="t('Designer.Rail.remove-body', { step: label || t('Designer.Rail.untitled') })"
+            :cancel-label="t('Designer.cancel')"
+            :confirm-label="t('Designer.Rail.remove')"
+            cancel-action="cancel"
+            confirm-action="confirm-remove-step"
+            data-remove-step
+            @cancel="removing = false"
+            @confirm="confirmRemove"
+        />
     </section>
 </template>
 
 <script setup lang="ts">
 import Button from '@/components/ui/Button.vue';
-import Modal from '@/components/ui/Modal.vue';
+import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { rawStepLabel } from '@/utils/designer-draft';
