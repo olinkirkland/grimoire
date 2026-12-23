@@ -1,3 +1,5 @@
+import { choosePlacement } from './popover-placement';
+
 // Pure helpers of ui/SelectInput: the entries its listbox shows, keyboard moves, type-to-jump and placement.
 
 export interface ListboxEntry {
@@ -87,10 +89,9 @@ export function placeListbox(
     height: number,
     viewport: { width: number; height: number }
 ): ListboxPosition {
-    const roomBelow = viewport.height - trigger.bottom - LISTBOX_GAP;
-    const roomAbove = trigger.top - LISTBOX_GAP;
     const width = Math.min(trigger.width, viewport.width - 2 * LISTBOX_MARGIN);
     const left = Math.max(LISTBOX_MARGIN, Math.min(trigger.left, viewport.width - LISTBOX_MARGIN - width));
-    if (roomBelow >= height || roomBelow >= roomAbove) return { left, width, top: trigger.bottom + LISTBOX_GAP };
+    const side = choosePlacement(trigger, height, viewport.height, LISTBOX_GAP);
+    if (side === 'below') return { left, width, top: trigger.bottom + LISTBOX_GAP };
     return { left, width, bottom: viewport.height - trigger.top + LISTBOX_GAP };
 }

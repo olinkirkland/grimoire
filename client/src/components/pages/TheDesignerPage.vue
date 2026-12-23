@@ -101,6 +101,7 @@ import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
+import { useEventListener } from '@/composables/use-event-listener';
 import { PageName } from '@/router/page-name';
 import { useDesignerStore } from '@/store/designer-store';
 import type { DesignerOpenResult } from '@/store/designer-types';
@@ -108,7 +109,7 @@ import { useCharacterStore } from '@/store/character-store';
 import { useWorldStore } from '@/store/world-store';
 import { dataItems, sortedDataItems } from '@/utils/designer-data';
 import { downloadJson } from '@/utils/file-util';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
     onBeforeRouteLeave,
@@ -274,17 +275,10 @@ function onKeydown(event: KeyboardEvent) {
     designer.clearSelection();
 }
 
-onMounted(() => {
-    window.addEventListener('beforeunload', onBeforeUnload);
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeydown);
-});
-onBeforeUnmount(() => {
-    window.removeEventListener('beforeunload', onBeforeUnload);
-    document.removeEventListener('pointerdown', onPointerDown);
-    document.removeEventListener('keydown', onKeydown);
-    designer.close();
-});
+useEventListener(window, 'beforeunload', onBeforeUnload);
+useEventListener(document, 'pointerdown', onPointerDown);
+useEventListener(document, 'keydown', onKeydown);
+onBeforeUnmount(() => designer.close());
 </script>
 
 <style scoped lang="scss">

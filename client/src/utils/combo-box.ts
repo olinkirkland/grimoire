@@ -65,3 +65,11 @@ export function addValue(values: readonly string[], value: string | null): strin
 export function moveValue(values: readonly string[], from: number, to: number): string[] {
     return moveItem(values, from, clampIndex(to, values.length));
 }
+
+/** The highlight after ArrowUp/Down among `count` options, wrapping past either end; null for any other key. */
+export function wrapIndex(index: number, key: string, count: number): number | null {
+    if (!count || (key !== 'ArrowDown' && key !== 'ArrowUp')) return null;
+    const step = key === 'ArrowDown' ? 1 : -1;
+    if (index < 0) return step > 0 ? 0 : count - 1;
+    return (index + step + count) % count;
+}
