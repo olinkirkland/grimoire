@@ -4,8 +4,8 @@
         :class="{ 'is-append-slot-empty': isAppendSlotEmpty }"
     >
         <div
-            class="prepend flex shrink-0 items-center px-5 mr-2.5 h-full gap-4"
-            :class="{ 'is-prepend-slot-empty': isPrependSlotEmpty }"
+            class="prepend flex shrink-0 items-center mr-2.5 h-full gap-4"
+            :class="isPrependSlotEmpty ? 'is-prepend-slot-empty' : 'px-5'"
         >
             <slot></slot>
         </div>
@@ -127,7 +127,6 @@ function onPressEnterKey() {
     }
 
     .is-prepend-slot-empty {
-        padding: 0;
         border: none;
         background: none;
     }

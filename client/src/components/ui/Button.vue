@@ -15,7 +15,7 @@
         :disabled="disabled"
     >
         <div class="btn__shadow absolute w-full h-full"></div>
-        <div class="btn__content relative -top-1 flex items-center px-5 gap-4"><slot></slot></div>
+        <div class="btn__content relative -top-1 flex items-center gap-4"><slot></slot></div>
     </button>
 </template>
 
@@ -114,9 +114,9 @@ button:not(:disabled):active > .btn__content {
 }
 
 .btn--square {
+    --button-padding: 0;
     width: 3.65rem; // Same as when just an icon is in it
     > .btn__content {
-        padding: 0;
         justify-content: center;
     }
 }
@@ -147,7 +147,7 @@ button:not(:disabled):active > .btn__content {
     .btn__content {
         width: 3.2rem;
         height: 3.2rem;
-        padding: 0 1.25rem; // Wider pill padding would stretch it
+        --button-padding: 1.25rem; // Wider pill padding would stretch it
         background-color: transparent;
         border: none;
         top: 0;

@@ -8,7 +8,7 @@
         @click.stop="emit('select')"
     >
         <!-- Outside the block, in the left gutter, centered; the only place a block is grabbed. -->
-        <DragHandle class="canvas-block__handle" />
+        <DragHandle class="canvas-block__handle py-3" />
         <!-- A frame: its panel (or none), holding its own blocks (frames too), each selectable and dragged into, out
              of or within it, laid out as the frame says. -->
         <div
@@ -24,10 +24,11 @@
                     {{ t('Designer.Canvas.broken', { type: typeLabel }) }}
                 </span>
             </p>
+            <!-- Columns leave room for each block's grip in the gutter on its left. -->
             <div
                 ref="innerList"
                 class="canvas-block__inner gap-6 pl-10"
-                :class="layoutClasses"
+                :class="[layoutClasses, { 'gap-x-14.5': layout === 'horizontal' }]"
                 :data-frame-list="placeKey(item.path)"
             >
                 <CanvasBlockFrame
@@ -129,7 +130,6 @@ useSortableList(innerList, {
     left: -2.4rem;
     width: 2rem;
     transform: translateY(-50%);
-    padding: 0.8rem 0;
     color: var(--surface-dark);
     touch-action: none;
 }
@@ -189,11 +189,6 @@ useSortableList(innerList, {
 
 .canvas-block__inner {
     min-height: 6rem;
-}
-
-// Columns leave room for each block's grip in the gutter on its left.
-.canvas-block__inner.frame-layout--horizontal {
-    column-gap: 3.6rem;
 }
 
 .canvas-block__drop-hint {

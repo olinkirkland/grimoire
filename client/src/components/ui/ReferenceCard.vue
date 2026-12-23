@@ -1,7 +1,12 @@
 <template>
     <Card class="card--reference">
         <div class="reference-card__body w-full" :class="{ 'reference-card__body--row gap-1': row }">
-            <h5 v-if="label" class="reference-card__ribbon" :class="`reference-card__ribbon--${color ?? 'surface'}`">
+            <!-- Beside running text, the margin centers the ribbon on the first line. -->
+            <h5
+                v-if="label"
+                class="reference-card__ribbon"
+                :class="[`reference-card__ribbon--${color ?? 'surface'}`, { 'mt-1': !row }]"
+            >
                 {{ label }}
             </h5>
             <slot></slot>
@@ -26,7 +31,6 @@ defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface'; row?:
 
 .reference-card__ribbon {
     float: left;
-    margin-top: 0.2rem; // centers the 2rem ribbon on the first 2.24rem line
 }
 
 .reference-card__body--row {
@@ -37,7 +41,6 @@ defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface'; row?:
         flex-shrink: 0;
         // Centered by the row, so none of the offsets that line it up with running text
         top: 0;
-        margin-top: 0;
     }
 }
 

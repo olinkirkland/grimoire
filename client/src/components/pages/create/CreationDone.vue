@@ -1,6 +1,6 @@
 <template>
     <Card class="creation-done">
-        <h3>{{ t('Create.Done.title') }}</h3>
+        <h3 class="mb-1.5">{{ t('Create.Done.title') }}</h3>
         <p>{{ t('Create.Done.body') }}</p>
         <template v-if="open.length">
             <p>{{ t('Create.Done.missing') }}</p>

@@ -2,7 +2,7 @@
     <ReferenceCard
         :label="badge || t('Create.Suggestion.badge')"
         :row="oneLine"
-        class="suggestion-frame w-full"
+        class="suggestion-frame w-full p-4!"
         data-suggestion
     >
         <template v-if="text">
@@ -48,7 +48,6 @@ const { cutOff, measure } = useCutOff(prompt, () => props.text);
 // The ReferenceCard's fill, border and shadow give way to a 10% tint behind the content.
 .suggestion-frame {
     position: relative;
-    padding: 1rem;
     border: none;
     background: none;
     box-shadow: none;

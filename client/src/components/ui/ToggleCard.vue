@@ -1,5 +1,8 @@
 <template>
-    <div class="toggle-card" :class="{ selected: props.selected, dimmed: props.dimmed, disabled: props.dimmed }">
+    <div
+        class="toggle-card px-5 py-4"
+        :class="{ selected: props.selected, dimmed: props.dimmed, disabled: props.dimmed }"
+    >
         <slot></slot>
     </div>
 </template>
@@ -22,7 +25,6 @@ const props = defineProps({
     justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 1rem 1.2rem;
     cursor: pointer;
     text-align: center;
     transition: opacity 0.2s ease-in-out; // the dimming fades

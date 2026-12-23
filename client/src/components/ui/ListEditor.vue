@@ -1,10 +1,12 @@
 <template>
     <FieldShell :label="label" :optional="optional" :hint="hint">
+        <!-- The left padding is the gutter the rows' grips hang in, so nothing pokes out of the list (and clips, or
+             scrolls the form sideways). -->
         <ol
             v-if="items.length"
             ref="rows"
             class="list-editor flex flex-col gap-2.5"
-            :class="{ 'list-editor--fixed': fixed }"
+            :class="{ 'pl-10': !fixed }"
             :data-list="name"
         >
             <li
@@ -14,7 +16,7 @@
                 data-list-row
             >
                 <!-- Hangs off the row's left edge, in the list's gutter, centered on the row's full height. -->
-                <DragHandle v-if="!fixed" class="list-editor__handle" />
+                <DragHandle v-if="!fixed" class="list-editor__handle py-3 pr-1.5" />
                 <div class="list-editor__body grow flex flex-col gap-2 min-w-0">
                     <slot :item="item" :index="index" :set="(value: unknown) => setItem(index, value)"></slot>
                 </div>
@@ -35,7 +37,7 @@
             </li>
         </ol>
         <EmptyMessage v-else>{{ t('Designer.List.empty') }}</EmptyMessage>
-        <div class="list-editor__add">
+        <div class="list-editor__add mt-3">
             <Button type="button" full-width data-action="list-add" @click="emit('update', [...items, create()])">
                 <i class="fas fa-plus"></i>
                 <span>{{ addLabel ?? t('Designer.List.add') }}</span>
@@ -125,16 +127,6 @@ function remove(index: number) {
 <style scoped lang="scss">
 .list-editor {
     list-style: none;
-    // The gutter the rows' grips hang in, so nothing pokes out of the list (and clips, or scrolls the form sideways).
-    padding-left: 2.4rem;
-}
-
-.list-editor--fixed {
-    padding-left: 0;
-}
-
-.list-editor__add {
-    margin-top: 0.8rem;
 }
 
 .list-editor__handle {
@@ -142,7 +134,6 @@ function remove(index: number) {
     top: 50%;
     left: -2.4rem;
     width: 2.4rem;
-    padding: 0.8rem 0.4rem 0.8rem 0;
     transform: translateY(-50%);
     color: var(--surface-dark);
     touch-action: none;

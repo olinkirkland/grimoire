@@ -40,14 +40,14 @@
                 <template v-for="(row, at) in rows" :key="row.key">
                     <li
                         v-if="ruleBefore(at)"
-                        class="data-panel__rule"
+                        class="data-panel__rule my-1.5"
                         :style="{ '--depth': row.depth }"
                         role="separator"
                         data-core-rule
                     ></li>
                     <li
                         v-if="row.type === 'header'"
-                        class="data-panel__header small-heading muted px-3"
+                        class="data-panel__header small-heading muted px-3 pt-2.5"
                         :style="{ '--depth': row.depth }"
                         :data-data-header="row.path"
                     >
@@ -168,12 +168,7 @@ function create() {
 
 .data-panel__rule {
     margin-left: calc(var(--depth, 0) * 1.6rem);
-}
-
-.data-panel__rule {
     border-top: 1px solid var(--surface-border);
-    margin-top: 0.4rem;
-    margin-bottom: 0.4rem;
 }
 
 .data-panel__row {
@@ -182,6 +177,5 @@ function create() {
 
 .data-panel__header {
     margin-left: calc(var(--depth, 0) * 1.6rem);
-    padding-top: 0.6rem;
 }
 </style>

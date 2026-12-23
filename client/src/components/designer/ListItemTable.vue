@@ -9,7 +9,7 @@
                 {{ t(`Designer.ListItem.column.${column}`) }}
             </span>
         </div>
-        <div ref="body" class="list-table__body flex flex-col" role="rowgroup" data-list-items>
+        <div ref="body" class="list-table__body flex flex-col gap-2.5 pt-2.5" role="rowgroup" data-list-items>
             <div
                 v-for="(item, index) in items"
                 :key="index"
@@ -25,7 +25,7 @@
                 @keydown.space.self.prevent="emit('select', index)"
             >
                 <!-- Over the row's left edge, in the gutter, as on canvas blocks; the only place a row is grabbed. -->
-                <DragHandle class="list-table__handle" />
+                <DragHandle class="list-table__handle py-3" />
                 <span class="list-table__cell list-table__id px-2.5 py-4" role="cell" data-cell="id">
                     <small class="list-table__clamp">{{ item.id }}</small>
                 </span>
@@ -88,17 +88,12 @@ useSortableList(body, {
     display: grid;
 }
 
-// Rows sit a little apart; the divider is drawn in the gap under each, so a hovered or selected row's border
-// never touches it.
-.list-table__body {
-    gap: 0.6rem;
-    padding-top: 0.6rem;
-}
-
 .list-table__head {
     border-bottom: 1px solid var(--surface-border);
 }
 
+// Rows sit a little apart; the divider is drawn in the gap under each, so a hovered or selected row's border
+// never touches it.
 .list-table__item {
     border: 1px solid transparent;
     border-radius: var(--radius);
@@ -137,7 +132,6 @@ useSortableList(body, {
     left: -2.4rem;
     width: 2rem;
     transform: translateY(-50%);
-    padding: 0.8rem 0;
     color: var(--surface-dark);
     touch-action: none;
 }

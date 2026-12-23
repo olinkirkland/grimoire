@@ -49,10 +49,6 @@ const emit = defineEmits<{ update: [value: boolean] }>();
 
 // The checkbox's own text is kept for screen readers only; the file name beside the thumbnail shows it.
 .image-check-tile__check {
-    :deep(.checkbox-input) {
-        padding: 0;
-    }
-
     :deep(.checkbox-input > span) {
         position: absolute;
         width: 1px;

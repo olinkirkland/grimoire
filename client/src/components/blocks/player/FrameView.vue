@@ -7,7 +7,7 @@
         :data-frame="block.style"
         :data-layout="block.layout"
     >
-        <div class="frame-view__blocks gap-6 w-full" :class="layoutClasses">
+        <div class="frame-view__blocks w-full" :class="[layoutClasses, panel ? 'gap-9.5' : 'gap-6']">
             <section
                 v-for="(child, index) in block.blocks"
                 :key="index"
@@ -44,10 +44,6 @@ const layoutClasses = computed(() => frameLayoutClasses(props.block.layout));
 </script>
 
 <style scoped lang="scss">
-.frame-view--panel .frame-view__blocks {
-    gap: 2.4rem;
-}
-
 // Card's `glass` clears its paper fill; the frame puts the translucent one back (stronger than Card's rule).
 .frame-view.card.frame-view--glass {
     background-color: rgb(255, 255, 255, 0.1);

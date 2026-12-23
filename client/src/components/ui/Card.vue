@@ -1,8 +1,9 @@
 <template>
     <div
-        class="card w-full max-w-full p-8 flex-none flex flex-col items-start gap-4"
+        class="card w-full max-w-full flex-none flex flex-col items-start gap-4"
         :class="[
             overflow ? 'card--allow-overflow overflow-visible' : 'overflow-y-auto overflow-x-hidden',
+            inset ? 'p-4' : 'p-8',
             { 'card--with-shadow': shadow, 'card--inset': inset, glass: glass }
         ]"
     >
@@ -51,13 +52,8 @@ defineProps({
     }
 
     &--inset {
-        padding: 1rem;
         background-color: var(--overlay);
         box-shadow: none;
     }
-}
-
-:deep(h3) {
-    margin-bottom: 0.4rem;
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
     <Card shadow class="quick-actions" data-quick-actions>
         <template v-if="last">
-            <h3 class="quick-actions__heading secondary">{{ t('Home.continue-heading') }}</h3>
+            <h3 class="quick-actions__heading secondary mb-1.5">{{ t('Home.continue-heading') }}</h3>
             <!-- The whole row continues; the Continue button inside it is the keyboard way in, and its click
                  bubbles to the row, so it fires once. -->
             <div

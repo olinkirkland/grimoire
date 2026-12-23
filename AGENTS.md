@@ -36,6 +36,7 @@ Run from root or `client/`:
 - **Tailwind v4 (layout only):** Configured in `client/src/assets/tailwind.css` (`reset.scss` is the only reset).
     - _Allowed:_ padding, margin, gap, flex, simple grids (`grid`, `grid-cols-N`), sizing, position/inset/z-index, overflow, and `max-md:` (`768px`) breakpoints.
     - _Forbidden:_ `font-*`, `text-*`, `leading-*`, `tracking-*`, `bg-*`, shadows, arbitrary `[...]` values, or custom grid templates (keep these in SCSS).
+    - _Spacing:_ components never set `padding`, `margin` or `gap` in `<style>`; use these classes in the template (enforced by `utils/text-style-scan.test.ts`, which lists the exceptions: calculated or theme-set values and elements the template can't reach; `components/sheet/` is exempt).
     - _Scale:_ 1 step = `0.25rem` (`2.5px` at `10px` root font-size); round off-scale values to the nearest step. Avoid utility-colliding class names (`.flex`, `.table`, `.block`, `.hidden`).
 
 # Multi-Agent Roles & Manual Verification

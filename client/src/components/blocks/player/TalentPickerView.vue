@@ -28,7 +28,8 @@
                     :value="showUnavailable"
                     @update="showUnavailable = $event === true"
                 />
-                <Card v-if="rows.length" overflow class="talent-picker__rows">
+                <!-- Rows run edge to edge; the card stays able to overflow so a lock's popover isn't clipped. -->
+                <Card v-if="rows.length" overflow class="talent-picker__rows p-0!">
                     <ul class="flex flex-col w-full">
                         <li
                             v-for="row in rows"
@@ -212,11 +213,6 @@ function remove(id: string) {
     @media (max-width: 767px) {
         grid-template-columns: 1fr;
     }
-}
-
-// Rows run edge to edge; the card stays able to overflow so a lock's popover isn't clipped.
-.talent-picker__rows {
-    padding: 0;
 }
 
 .talent-picker__row {
