@@ -260,21 +260,11 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
     event.returnValue = '';
 }
 
-// A selected block or sheet box is let go by a press anywhere outside it (the canvas, the rail, the top bar) or by
-// Escape. Presses in the properties drawer (which edits it), in dialogs, on Undo and Redo and on the sheet's Fit /
-// 100% toggle keep it; while a dialog is open, Escape closes the dialog instead.
-const KEEPS_SELECTION =
-    '[data-canvas-block], [data-sheet-box], [data-sheet-handle], [data-sheet-toolbar], [data-properties-drawer], [data-modal-backdrop], [data-floating-panel], [data-history-controls]';
+// A selected block or sheet box stays selected until something else is, its drawer's X is pressed or Escape is; a
+// press outside it does nothing. While a dialog is open, Escape closes the dialog instead.
 
 /** Whether a block or a sheet box is selected. */
 const holdsBox = () => designer.selection?.kind === 'block' || designer.selection?.kind === 'box';
-
-function onPointerDown(event: Event) {
-    if (!holdsBox()) return;
-    const target = event.target;
-    if (target instanceof Element && target.closest(KEEPS_SELECTION)) return;
-    designer.clearSelection();
-}
 
 function onKeydown(event: KeyboardEvent) {
     if (event.key !== 'Escape' || event.defaultPrevented || !holdsBox()) return;
@@ -284,7 +274,6 @@ function onKeydown(event: KeyboardEvent) {
 
 useDesignerUndo();
 useEventListener(window, 'beforeunload', onBeforeUnload);
-useEventListener(document, 'pointerdown', onPointerDown);
 useEventListener(document, 'keydown', onKeydown);
 onBeforeUnmount(() => designer.close());
 </script>

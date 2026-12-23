@@ -296,7 +296,7 @@ describe('TheDesignerPage', () => {
         expect(find('[data-designer-bar]')?.closest('[data-theme]')).toBeNull();
     });
 
-    it('lets go of a selected block on a press outside it or on Escape, but not in the drawer or a dialog', async () => {
+    it('keeps a selected block on a press anywhere, and lets it go on the X or Escape, but not behind a dialog', async () => {
         await mountAt('/designer/half');
         const selected = () => find('.canvas-block--selected');
         const press = async (target: Element) => {
@@ -308,31 +308,28 @@ describe('TheDesignerPage', () => {
             await nextTick();
         };
 
-        // A press on the block itself, or in the drawer, keeps it selected.
+        // A press on the block, in the drawer, on the empty canvas, the top bar or the page keeps it selected.
         await click('[data-canvas-block="0"]');
-        await press(find('[data-canvas-block="0"]') as HTMLElement);
-        expect(selected()).not.toBeNull();
-        await press(find('[data-properties-drawer] [data-field="body"]') as HTMLElement);
+        for (const place of [
+            '[data-canvas-block="0"]',
+            '[data-properties-drawer] [data-field="body"]',
+            '[data-designer-canvas]',
+            '[data-designer-bar]'
+        ]) {
+            await press(find(place) as HTMLElement);
+            await click(place);
+            expect(selected(), place).not.toBeNull();
+        }
+        await press(document.body);
         expect(selected()).not.toBeNull();
         expect(find('[data-designer-form="text"]')).not.toBeNull();
 
-        // A press in a popup teleported out of the drawer (a dropdown's options) keeps it too.
-        const popup = document.createElement('ul');
-        popup.setAttribute('data-floating-panel', '');
-        const option = document.createElement('li');
-        popup.appendChild(option);
-        document.body.appendChild(popup);
-        await press(option);
-        expect(selected()).not.toBeNull();
-        popup.remove();
-
-        // A press on the empty canvas or the page lets it go.
-        await press(find('[data-designer-canvas]') as HTMLElement);
+        // Another block takes over; the drawer's X lets go.
+        await click('[data-canvas-block="1"]');
+        expect(selected()?.getAttribute('data-canvas-block')).toBe('1');
+        await click('[data-properties-drawer] [data-action="close-drawer"]');
         expect(selected()).toBeNull();
         expect(find('[data-block-palette]')).not.toBeNull();
-        await click('[data-canvas-block="1"]');
-        await press(document.body);
-        expect(selected()).toBeNull();
 
         // Escape lets it go, also from a field in the drawer.
         await click('[data-canvas-block="0"]');

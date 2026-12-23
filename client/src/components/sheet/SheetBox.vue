@@ -72,11 +72,8 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ fit: [fit: BoxFit]; select: [] }>();
 
-function onClick(event: MouseEvent) {
-    if (!props.selectable) return;
-    // Not the page behind it: the box on top takes the click.
-    event.stopPropagation();
-    emit('select');
+function onClick() {
+    if (props.selectable) emit('select');
 }
 
 function onKeydown(event: KeyboardEvent) {

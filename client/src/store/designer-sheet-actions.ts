@@ -52,9 +52,9 @@ export function sheetActions(context: SheetContext) {
         if (mode.value === 'edit' && pageIndex.value === page && box >= 0) selection.value = { kind: 'box', page, box };
     }
 
-    /** Selects a box of the page shown, or nothing (null). */
-    function selectShownBox(box: number | null) {
-        if (box === null || mode.value !== 'edit' || pageIndex.value === -1) selection.value = null;
+    /** Selects a box of the page shown (nothing in Test mode, which has no selection). */
+    function selectShownBox(box: number) {
+        if (mode.value !== 'edit' || pageIndex.value === -1) selection.value = null;
         else selection.value = { kind: 'box', page: pageIndex.value, box };
     }
 

@@ -42,7 +42,6 @@
                 :style="listboxStyle"
                 :data-theme="theme"
                 data-select-options
-                data-floating-panel
                 @mousedown.prevent
             >
                 <li

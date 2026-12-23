@@ -25,7 +25,7 @@
         </div>
         <div class="designer-bar__side flex items-center justify-end gap-3 min-w-0">
             <!-- The tooltips sit on the wrappers: a disabled button gets no pointer events (see the style). -->
-            <span class="designer-bar__undo flex items-center gap-2" data-history-controls>
+            <span class="designer-bar__undo flex items-center gap-2">
                 <span class="designer-bar__history" v-tooltip="t('Designer.undo')">
                     <Button
                         :disabled="!designer.canUndo"

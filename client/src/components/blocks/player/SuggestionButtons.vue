@@ -20,7 +20,7 @@
             data-action="suggestion-modal"
             @click="modalOpen = true"
         >
-            <i class="fas fa-bars"></i>
+            <i class="fas fa-external-link-square-alt"></i>
         </Button>
         <SuggestionModal
             v-if="showModalButton"

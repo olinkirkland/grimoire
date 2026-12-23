@@ -50,7 +50,7 @@ describe('SuggestionFrame', () => {
         expect(frame?.textContent).toContain('Suggestion');
         expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
         expect(frame?.querySelector('[data-action="randomize"]')).toBeNull();
-        expect(frame?.querySelector('[data-action="suggestion-modal"] i.fa-bars')).not.toBeNull();
+        expect(frame?.querySelector('[data-action="suggestion-modal"] i.fa-external-link-square-alt')).not.toBeNull();
         const append = root.querySelector('.input-group .append');
         expect(append?.querySelectorAll('button')).toHaveLength(1);
         const randomize = append?.querySelector('[data-action="randomize"]');

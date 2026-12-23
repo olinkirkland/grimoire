@@ -107,7 +107,7 @@ describe('the Designer sheet tab', () => {
         expect(rows('[data-sheet-page-row]').length).toBe(3);
     });
 
-    it('selects a box by click, with the drawer naming it, and lets it go on Escape or a click on the page', async () => {
+    it('selects a box by click, with the drawer naming it, and lets it go on Escape but not on a click on the page', async () => {
         await open('with');
         const boxes = findAll('[data-sheet-box]');
         boxes[0].click();
@@ -124,8 +124,9 @@ describe('the Designer sheet tab', () => {
         await nextTick();
         expect(useDesignerStore().selection).toEqual({ kind: 'box', page: 0, box: 2 });
         find('[data-sheet-page]')?.click();
+        find('[data-sheet-page]')?.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
         await nextTick();
-        expect(useDesignerStore().selection).toBeNull();
+        expect(useDesignerStore().selection).toEqual({ kind: 'box', page: 0, box: 2 });
     });
 
     it('selects by keyboard and from the list, the broken box showing its problems', async () => {

@@ -15,7 +15,6 @@
             role="dialog"
             :aria-label="label"
             class="popover__panel secondary absolute z-50"
-            data-floating-panel
             :class="`popover__panel--${side}`"
             :style="panelStyle"
         >

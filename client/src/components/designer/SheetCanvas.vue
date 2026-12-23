@@ -195,9 +195,9 @@ function onClickCapture(event: MouseEvent) {
     if (drag.consumeClick()) event.stopPropagation();
 }
 
-function onSelect(drawn: number | null) {
-    const raw = drawn === null ? undefined : page.value?.indexes[drawn];
-    designer.selectShownBox(raw ?? null);
+function onSelect(drawn: number) {
+    const raw = page.value?.indexes[drawn];
+    if (raw !== undefined) designer.selectShownBox(raw);
 }
 
 function boxLabel(drawn: number): string {
