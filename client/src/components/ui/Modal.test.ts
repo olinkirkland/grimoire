@@ -167,6 +167,128 @@ describe('Modal', () => {
     });
 });
 
+describe('stacked Modals', () => {
+    /** A lower dialog and one opened over it. `upperMounted` can take the upper one out of the page. */
+    async function mountStacked() {
+        const lowerOpen = ref(false);
+        const upperOpen = ref(false);
+        const upperMounted = ref(true);
+        const closes = { lower: 0, upper: 0 };
+        const mounted = mountComponent(() => [
+            h(
+                Modal,
+                {
+                    open: lowerOpen.value,
+                    title: 'Lower',
+                    'data-modal': 'lower',
+                    onClose: () => {
+                        closes.lower++;
+                        lowerOpen.value = false;
+                    }
+                },
+                {
+                    default: () => h('p', 'Lower body'),
+                    actions: () => [h('button', { id: 'lower-action' }, 'Lower')]
+                }
+            ),
+            ...(upperMounted.value
+                ? [
+                      h(
+                          Modal,
+                          {
+                              open: upperOpen.value,
+                              title: 'Upper',
+                              'data-modal': 'upper',
+                              onClose: () => {
+                                  closes.upper++;
+                                  upperOpen.value = false;
+                              }
+                          },
+                          {
+                              default: () => h('p', 'Upper body'),
+                              actions: () => [h('button', { id: 'upper-action' }, 'Upper')]
+                          }
+                      )
+                  ]
+                : [])
+        ]);
+        const dialog = (name: string) => document.body.querySelector<HTMLElement>(`[data-modal="${name}"]`);
+        const openBoth = async () => {
+            lowerOpen.value = true;
+            await nextTick();
+            await nextTick();
+            upperOpen.value = true;
+            await nextTick();
+            await nextTick();
+        };
+        const unmount = async () => {
+            mounted.unmount();
+            await afterLeave();
+        };
+        return { lowerOpen, upperOpen, upperMounted, closes, dialog, openBoth, unmount };
+    }
+
+    it('sends Tab into the top dialog when focus was lost', async () => {
+        const modal = await mountStacked();
+        await modal.openBoth();
+        (document.activeElement as HTMLElement | null)?.blur();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+        expect(modal.dialog('upper')?.contains(document.activeElement)).toBe(true);
+        expect(modal.dialog('lower')?.contains(document.activeElement)).toBe(false);
+        await modal.unmount();
+    });
+
+    it('keeps Tab inside the top dialog when focus is in it', async () => {
+        const modal = await mountStacked();
+        await modal.openBoth();
+        // Tab from the top dialog's last control wraps to its own X, not into the dialog beneath.
+        const upperAction = document.querySelector<HTMLElement>('#upper-action');
+        upperAction?.focus();
+        upperAction?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+        expect(document.activeElement).toBe(modal.dialog('upper')?.querySelector('.modal__close'));
+        await modal.unmount();
+    });
+
+    it('closes only the top dialog on Escape, and the one beneath on the next Escape', async () => {
+        const modal = await mountStacked();
+        await modal.openBoth();
+        (document.activeElement as HTMLElement | null)?.blur();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(modal.closes.upper).toBe(1);
+        expect(modal.closes.lower).toBe(0);
+        // Let the top dialog leave the stack before the next key.
+        await nextTick();
+        await afterLeave();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(modal.closes.upper).toBe(1);
+        expect(modal.closes.lower).toBe(1);
+        await modal.unmount();
+    });
+
+    it('leaves the dialog beneath answering keys when the open top dialog is unmounted', async () => {
+        const modal = await mountStacked();
+        await modal.openBoth();
+        modal.upperMounted.value = false;
+        await nextTick();
+        await afterLeave();
+        (document.activeElement as HTMLElement | null)?.blur();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(modal.closes.lower).toBe(1);
+        expect(modal.closes.upper).toBe(0);
+        await modal.unmount();
+    });
+
+    it('returns focus to the dialog beneath when the top one closes', async () => {
+        const modal = await mountStacked();
+        await modal.openBoth();
+        modal.upperOpen.value = false;
+        await nextTick();
+        await nextTick();
+        expect(modal.dialog('lower')?.contains(document.activeElement)).toBe(true);
+        await modal.unmount();
+    });
+});
+
 describe('Modal theme', () => {
     async function mountIn(theme: string | undefined) {
         const open = ref(false);
