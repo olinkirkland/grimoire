@@ -9,7 +9,7 @@ import {
     splitSlices,
     type Slice
 } from '@/utils/sheet-fit';
-import { nextTick, onMounted, ref, watch, type Ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue';
 
 /** How one box ended up: its text size, the stretches of content (more than one: the rest goes on extra pages). */
 export interface BoxFit {
@@ -105,7 +105,8 @@ export function useSheetFit(options: {
         for (const size of fitSizes()) {
             pt.value = size;
             await nextTick();
-            if (current !== run) return;
+            // Stops quietly when the box went (another page was shown) or a newer measure began.
+            if (current !== run || !body.value || !content.value) return;
             if (fits(content.value.offsetHeight, room)) return finish({ pt: size, slices: [] });
         }
         const smallest = fitSizes().at(-1) ?? null;
@@ -127,6 +128,10 @@ export function useSheetFit(options: {
         if (options.enabled()) void measure();
     }
     onMounted(start);
+    // A measure still going when the box unmounts is cancelled.
+    onBeforeUnmount(() => {
+        run++;
+    });
     watch(options.watched, start);
     return { pt, slice };
 }

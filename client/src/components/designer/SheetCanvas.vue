@@ -1,13 +1,13 @@
 <template>
     <section
-        class="sheet-canvas world-page flex flex-col overflow-hidden"
+        class="sheet-canvas world-page flex flex-col gap-0 overflow-hidden"
         :data-theme="theme"
         :data-canvas-mode="designer.mode"
         :data-sheet-zoom="zoom"
         data-designer-canvas
         data-sheet-canvas
     >
-        <div class="sheet-canvas__bar flex items-center justify-between gap-3 px-6 py-3" data-sheet-toolbar>
+        <div v-if="page" class="sheet-canvas__bar flex items-center justify-between gap-3 px-6 py-3" data-sheet-toolbar>
             <span class="sheet-canvas__title">{{ t('Designer.Sheet.page', { n: designer.pageIndex + 1 }) }}</span>
             <ButtonBar data-sheet-zoom-bar>
                 <Button
@@ -64,8 +64,8 @@ const designer = useDesignerStore();
 
 const ZOOMS = ['fit', 'actual'] as const;
 const zoom = ref<(typeof ZOOMS)[number]>('fit');
-/** The canvas's padding on both sides, in px (`p-6` is 1.5rem at the 10px root). */
-const GUTTER = 30;
+/** The canvas's padding on one side, in px (`p-6` is 1.5rem, which is 15px at the 10px root). */
+const GUTTER = 15;
 
 const scroller = ref<HTMLElement | null>(null);
 const size = useElementSize(scroller);

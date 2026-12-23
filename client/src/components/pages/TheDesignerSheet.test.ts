@@ -4,7 +4,7 @@ import { mountComponent } from '@/utils/mount-component-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import { testStorage } from '@/utils/test-storage';
 import testWorld from '@/worlds/test-world.json';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
 
@@ -192,19 +192,19 @@ describe('the Designer sheet tab', () => {
     it('shrinks the page to fit the canvas, and draws it at true size in 100%', async () => {
         await withCanvas(400, 5000, async () => {
             await open('with');
-            expect(inches()).toBeCloseTo((400 - 60) / 96, 3);
+            expect(inches()).toBeCloseTo((400 - 30) / 96, 3);
             await click('[data-zoom="actual"]');
             expect(inches()).toBeCloseTo(8.5, 3);
             await click('[data-zoom="fit"]');
-            expect(inches()).toBeCloseTo((400 - 60) / 96, 3);
+            expect(inches()).toBeCloseTo((400 - 30) / 96, 3);
         });
     });
 
     it('fits the page to the canvas height too', async () => {
         await withCanvas(5000, 560, async () => {
             await open('with');
-            // A portrait page 8.5 x 11 in, in 560 - 60 px of height.
-            expect(inches()).toBeCloseTo(((560 - 60) * 8.5) / 11 / 96, 3);
+            // A portrait page 8.5 x 11 in, in 560 - 30 px of height.
+            expect(inches()).toBeCloseTo(((560 - 30) * 8.5) / 11 / 96, 3);
         });
     });
 
@@ -213,6 +213,51 @@ describe('the Designer sheet tab', () => {
             await open('with');
             expect(inches()).toBeCloseTo(8.5, 3);
         });
+    });
+
+    it('sets the page scale for the outlines while boxes can be picked, and only then', async () => {
+        await withCanvas(400, 5000, async () => {
+            await open('with');
+            const scale = () => find('[data-sheet-page]')?.style.getPropertyValue('--sheet-scale');
+            expect(Number(scale())).toBeCloseTo((400 - 30) / 96 / 8.5, 3);
+            await click('[data-zoom="actual"]');
+            expect(Number(scale())).toBe(1);
+            await click('[data-mode="test"]');
+            expect(scale()).toBe('');
+        });
+    });
+
+    it('hides the toolbar when there is no page', async () => {
+        await open('without');
+        expect(find('[data-sheet-toolbar]')).toBeNull();
+        expect(find('[data-sheet-none]')).not.toBeNull();
+        await click('[data-action="add-first-page"]');
+        expect(find('[data-sheet-toolbar]')?.textContent).toContain('Page 1');
+    });
+
+    it('lists no boxes in Test mode, where nothing can be picked', async () => {
+        await open('with');
+        expect(find('[data-sheet-box-list]')).not.toBeNull();
+        await click('[data-mode="test"]');
+        expect(find('[data-sheet-box-list]')).toBeNull();
+        await click('[data-mode="edit"]');
+        expect(find('[data-sheet-box-list]')).not.toBeNull();
+    });
+
+    it('scrolls the row of a box picked on the canvas into view', async () => {
+        const scrolled = vi.fn();
+        HTMLElement.prototype.scrollIntoView = scrolled;
+        try {
+            await open('with');
+            findAll('[data-sheet-box]')[1].click();
+            await nextTick();
+            await nextTick();
+            expect(scrolled).toHaveBeenCalledWith({ block: 'nearest' });
+            expect(scrolled.mock.contexts.at(-1)).toBe(find('[data-sheet-box-row="3"]'));
+        } finally {
+            // @ts-expect-error jsdom has none
+            delete HTMLElement.prototype.scrollIntoView;
+        }
     });
 
     it('shows the sheet blank in Edit mode and filled with the Test answers in Test mode', async () => {

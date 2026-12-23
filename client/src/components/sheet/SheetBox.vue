@@ -125,25 +125,38 @@ function percent(fraction: number): string {
     gap: 0;
 }
 
-// Outlines don't take room, so picking a box never moves anything in it; inside the box, so the page edge doesn't clip them.
+// Picking is drawn with outlines (they take no room, so nothing moves) kept inside the box (so the page edge
+// doesn't clip them), as thick on screen at any scale: `--sheet-scale` is how far the page is shrunk. They are only
+// there when the Designer makes the box selectable, so neither the sheet page nor print has them.
 .sheet-box--selectable {
+    --pick: calc(1px / var(--sheet-scale, 1));
+
     cursor: pointer;
 
     &:hover {
-        outline: 1px dashed var(--primary);
-        outline-offset: -1px;
+        outline: calc(2 * var(--pick)) solid var(--primary);
+        outline-offset: calc(-2 * var(--pick));
     }
 
     &:focus-visible {
-        outline: 2px solid var(--primary-dark);
-        outline-offset: -2px;
+        outline: calc(3 * var(--pick)) solid var(--primary-dark);
+        outline-offset: calc(-3 * var(--pick));
     }
 }
 
+// A light tint of the primary color over the box, to stand out from the black borders. It takes no clicks.
 .sheet-box--selected,
 .sheet-box--selected:hover {
-    outline: 2px solid var(--primary);
-    outline-offset: -2px;
+    outline: calc(3 * var(--pick)) solid var(--primary);
+    outline-offset: calc(-3 * var(--pick));
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+        pointer-events: none;
+    }
 }
 
 .sheet-box--bar,

@@ -27,7 +27,7 @@
                     </template>
                 </RailListItem>
             </ol>
-            <template v-if="shown">
+            <template v-if="shown && designer.mode === 'edit'">
                 <h3 class="sheet-panel__heading px-3 pt-5 pb-2">{{ t('Designer.Sheet.boxes') }}</h3>
                 <p v-if="!boxes.length" class="sheet-panel__note px-3" data-no-boxes>
                     {{ t('Designer.Sheet.no-boxes') }}
@@ -72,7 +72,7 @@ import { vTooltip } from '@/directives/tooltip';
 import { useDesignerStore } from '@/store/designer-store';
 import { boxName } from '@/utils/sheet-box-name';
 import { rawOrientation, rawSheetPages, sheetBoxEntries } from '@/utils/sheet-draft';
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import RailListItem from './RailListItem.vue';
 
@@ -92,6 +92,15 @@ const boxes = computed(() =>
 const selectedBox = computed(() =>
     designer.selection?.kind === 'box' && designer.selection.page === designer.pageIndex ? designer.selection.box : -1
 );
+
+// A box picked on the canvas may be a row below the visible part of the list: bring it into view.
+watch(selectedBox, async (box) => {
+    if (box === -1) return;
+    await nextTick();
+    const row = document.querySelector<HTMLElement>(`[data-sheet-box-row="${box + 1}"]`);
+    // jsdom has no scrolling.
+    if (typeof row?.scrollIntoView === 'function') row.scrollIntoView({ block: 'nearest' });
+});
 
 const list = ref<HTMLElement | null>(null);
 useSortableList(list, {

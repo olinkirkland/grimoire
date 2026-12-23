@@ -15,6 +15,7 @@
             :style="{
                 width: `${size.width}in`,
                 height: `${size.height}in`,
+                '--sheet-scale': selectable ? scale : undefined,
                 transform: scale < 1 ? `scale(${scale})` : undefined
             }"
             :data-sheet-page="page.orientation"
