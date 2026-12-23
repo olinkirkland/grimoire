@@ -1,7 +1,7 @@
 <template>
     <button
         type="button"
-        class="image-tile panel p-1.5"
+        class="image-tile panel hover-edge p-1.5"
         :class="{ 'image-tile--selected': selected }"
         :aria-pressed="selected ? 'true' : 'false'"
         :aria-label="label"
@@ -26,10 +26,6 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
     border-radius: var(--image-radius);
     cursor: pointer;
     transition: border-color 0.15s ease-in-out;
-
-    &:hover {
-        border-color: var(--primary);
-    }
 
     &--selected {
         border-color: var(--primary);

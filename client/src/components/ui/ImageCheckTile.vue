@@ -1,6 +1,6 @@
 <template>
     <div
-        class="image-check-tile panel p-2 flex items-center gap-3"
+        class="image-check-tile panel hover-edge p-2 flex items-center gap-3"
         :class="{ 'image-check-tile--on': value }"
         @click="emit('update', !value)"
     >
@@ -34,10 +34,6 @@ const emit = defineEmits<{ update: [value: boolean] }>();
     min-width: 0;
     cursor: pointer;
     transition: border-color 0.15s ease-in-out;
-
-    &:hover {
-        border-color: var(--primary);
-    }
 
     &--on {
         border-color: var(--primary);

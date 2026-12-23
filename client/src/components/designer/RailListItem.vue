@@ -1,7 +1,12 @@
 <template>
     <li
         class="rail-item flex items-center"
-        :class="{ 'rail-item--current': current, 'rail-item--indent px-5': indent, 'drag-host': handle }"
+        :class="{
+            'rail-item--current': current,
+            'rail-item--indent px-5': indent,
+            'drag-host': handle,
+            'hover-fill': !current
+        }"
     >
         <button
             class="rail-item__select flex items-center gap-2 grow min-w-0 px-3 py-2"
@@ -45,10 +50,6 @@ const emit = defineEmits<{ select: [] }>();
     border-radius: var(--radius);
     border: 1px solid transparent;
     color: var(--surface-dark);
-
-    &:hover {
-        background-color: var(--overlay);
-    }
 }
 
 .rail-item--indent::before {
@@ -64,10 +65,6 @@ const emit = defineEmits<{ select: [] }>();
     background-color: var(--primary-light);
     border-color: var(--primary);
     color: var(--primary-dark);
-
-    &:hover {
-        background-color: var(--primary-light);
-    }
 }
 
 .rail-item__handle {

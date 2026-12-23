@@ -300,6 +300,17 @@ code {
     border-radius: var(--radius);
 }
 
+// Hover looks for interactive items, applied in the template. A disabled item (`disabled` or `aria-disabled`) shows
+// none. A selected or current item leaves the class off (or sets its own edge or fill in a scoped rule that is more
+// specific), so its look holds under the pointer.
+.hover-edge:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--primary);
+}
+
+.hover-fill:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--overlay);
+}
+
 a {
     display: inline-flex;
     gap: 0.4rem;

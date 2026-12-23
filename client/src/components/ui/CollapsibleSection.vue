@@ -5,7 +5,7 @@
                 v-if="$slots.header"
                 v-tooltip="toggleLabel"
                 type="button"
-                class="collapsible-section__toggle flex items-center justify-center flex-none"
+                class="collapsible-section__toggle hover-fill flex items-center justify-center flex-none"
                 :aria-expanded="open ? 'true' : 'false'"
                 :aria-controls="bodyId"
                 :aria-label="toggleLabel"
@@ -17,7 +17,7 @@
             <button
                 v-else
                 type="button"
-                class="collapsible-section__toggle flex items-center gap-3 px-1"
+                class="collapsible-section__toggle hover-fill flex items-center gap-3 px-1"
                 :class="{ 'collapsible-section__toggle--wide grow px-3': wide }"
                 :aria-expanded="open ? 'true' : 'false'"
                 :aria-controls="bodyId"
@@ -69,7 +69,6 @@ const toggleLabel = computed(() =>
 
     &:hover {
         color: var(--primary-dark);
-        background: var(--overlay);
     }
 }
 

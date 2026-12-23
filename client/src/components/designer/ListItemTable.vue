@@ -14,7 +14,7 @@
                 v-for="(item, index) in items"
                 :key="index"
                 class="list-table__row list-table__item drag-host relative"
-                :class="{ 'list-table__item--selected': index === selected }"
+                :class="{ 'list-table__item--selected': index === selected, 'hover-edge': index !== selected }"
                 role="row"
                 :style="{ gridTemplateColumns: template }"
                 tabindex="0"
@@ -108,10 +108,6 @@ useSortableList(body, {
         height: 1px;
         background-color: var(--surface-border);
         pointer-events: none;
-    }
-
-    &:hover {
-        border-color: var(--primary);
     }
 }
 
