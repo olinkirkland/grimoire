@@ -5,7 +5,7 @@
             <!-- The whole row continues; the Continue button inside it is the keyboard way in, and its click
                  bubbles to the row, so it fires once. -->
             <div
-                class="quick-actions__row w-full px-5 py-4 flex items-center justify-between gap-4 max-md:flex-col max-md:items-start"
+                class="quick-actions__row panel w-full px-5 py-4 flex items-center justify-between gap-4 max-md:flex-col max-md:items-start"
                 data-continue-row
                 @click="emit('continue', last.id)"
             >
@@ -58,8 +58,6 @@ const meta = computed(() => [props.last?.world, props.edited].filter(Boolean).jo
 }
 
 .quick-actions__row {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     background-color: var(--overlay);
     // Clickable, but no hover state of its own; the Continue button keeps its usual one.
     cursor: pointer;

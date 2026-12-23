@@ -292,6 +292,14 @@ code {
     @include focus-ring;
 }
 
+// The bordered box: the page's paper with a thin edge and the theme's corners. A component overrides only what
+// differs (another fill, a hover or selected edge, a different radius) in its own scoped style, which outranks it.
+.panel {
+    background-color: var(--background);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+}
+
 a {
     display: inline-flex;
     gap: 0.4rem;

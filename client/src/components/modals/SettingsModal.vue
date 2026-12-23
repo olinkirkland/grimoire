@@ -5,7 +5,7 @@
             <p class="app-settings__hint">
                 <small>{{ t('AppSettings.data-intro') }}</small>
             </p>
-            <ul class="app-settings__rows flex flex-col">
+            <ul class="app-settings__rows panel flex flex-col">
                 <li class="flex justify-between gap-4 px-4 py-2" data-usage="characters">
                     <span>{{ t('AppSettings.characters', characterCount) }}</span>
                     <span>{{ formatBytes(usage.characters) }}</span>
@@ -65,9 +65,6 @@ watch(
 }
 
 .app-settings__rows {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
-
     li + li {
         border-top: 1px solid var(--surface-border);
     }

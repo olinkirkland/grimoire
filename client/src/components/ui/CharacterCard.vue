@@ -2,7 +2,7 @@
     <!-- The whole card is the open button; the delete button sits over its corner, beside it (buttons can't nest). -->
     <div class="character-card-wrap relative w-full h-full">
         <button
-            class="character-card w-full h-full p-6 flex items-start gap-5"
+            class="character-card panel w-full h-full p-6 flex items-start gap-5"
             type="button"
             :aria-label="t('HomeDeck.open-named', { name: summary.name })"
             @click="emit('open', summary.id)"
@@ -52,9 +52,6 @@ const { t } = useI18n();
 <style scoped lang="scss">
 .character-card {
     min-height: 17rem;
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
     text-align: left;
     cursor: pointer;

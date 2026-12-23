@@ -1,7 +1,7 @@
 <template>
     <button
         type="button"
-        class="list-button flex items-center gap-3 w-full"
+        class="list-button panel flex items-center gap-3 w-full"
         :class="[
             flat ? 'list-button--flat py-1.5 px-3' : 'p-3',
             state ? `list-button--${state}` : '',
@@ -24,9 +24,6 @@ defineProps<{
 
 <style scoped lang="scss">
 .list-button {
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     cursor: pointer;
     text-align: left;
 

@@ -1,6 +1,6 @@
 <template>
     <div
-        class="image-check-tile p-2 flex items-center gap-3"
+        class="image-check-tile panel p-2 flex items-center gap-3"
         :class="{ 'image-check-tile--on': value }"
         @click="emit('update', !value)"
     >
@@ -32,9 +32,6 @@ const emit = defineEmits<{ update: [value: boolean] }>();
 <style scoped lang="scss">
 .image-check-tile {
     min-width: 0;
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius);
     cursor: pointer;
     transition: border-color 0.15s ease-in-out;
 

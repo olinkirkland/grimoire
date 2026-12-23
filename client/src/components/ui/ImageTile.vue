@@ -1,7 +1,7 @@
 <template>
     <button
         type="button"
-        class="image-tile p-1.5"
+        class="image-tile panel p-1.5"
         :class="{ 'image-tile--selected': selected }"
         :aria-pressed="selected ? 'true' : 'false'"
         :aria-label="label"
@@ -23,8 +23,6 @@ defineProps<{ src: string | null; label: string; selected?: boolean }>();
 <style scoped lang="scss">
 .image-tile {
     display: block;
-    background-color: var(--background);
-    border: 1px solid var(--surface-border);
     border-radius: var(--image-radius);
     cursor: pointer;
     transition: border-color 0.15s ease-in-out;
