@@ -1,6 +1,6 @@
 import { mountComponent } from '@/utils/mount-component-test-helper';
 import { describe, expect, it } from 'vitest';
-import { h } from 'vue';
+import { h, nextTick } from 'vue';
 import NumberInput from './NumberInput.vue';
 import RefInput from './RefInput.vue';
 import SelectInput from './SelectInput.vue';
@@ -71,5 +71,31 @@ describe('inline labels', () => {
         const other = root.querySelector('[data-field-other]') ?? root.querySelector('.ref-select__input');
         expect(other).not.toBeNull();
         expect(root.querySelector('[data-field-box]')?.contains(other)).toBe(false);
+    });
+});
+
+describe('inline label tooltip and ref field row', () => {
+    it('sets the tag tooltip only when the label is cut off', async () => {
+        const root = mountOne(TextInput, { label: 'A very long label' });
+        const text = root.querySelector('.field__tag span') as HTMLElement;
+        const tag = root.querySelector('.field__tag') as HTMLElement;
+        const sizes = { scrollWidth: 120, clientWidth: 80 };
+        Object.defineProperty(text, 'scrollWidth', { get: () => sizes.scrollWidth });
+        Object.defineProperty(text, 'clientWidth', { get: () => sizes.clientWidth });
+        tag.dispatchEvent(new Event('pointerenter'));
+        await nextTick();
+        // cut off: the tooltip directive holds the full text
+        expect((tag as unknown as { _tooltip?: { text: string } })._tooltip?.text).toBe('A very long label');
+        sizes.scrollWidth = 80;
+        tag.dispatchEvent(new Event('pointerenter'));
+        await nextTick();
+        expect((tag as unknown as { _tooltip?: { text: string } })._tooltip?.text ?? '').toBe('');
+    });
+
+    it('keeps the empty "Other…" host from taking space until it is used', () => {
+        const root = mountOne(RefInput, { value: 'a', options: ['a'] });
+        const host = root.querySelector('.field > div:not([data-field-box])') as HTMLElement;
+        expect(host.children.length).toBe(0);
+        expect(host.classList.contains('empty:hidden')).toBe(true);
     });
 });

@@ -197,6 +197,10 @@ pre {
     opacity: var(--muted-opacity);
 }
 
+small {
+    font-size: 1.2rem;
+}
+
 // Secondary text: labels, "also known as" lines, badges
 .secondary {
     font-size: 1.4rem;

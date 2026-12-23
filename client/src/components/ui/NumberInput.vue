@@ -10,7 +10,7 @@
     >
         <input
             :id="id"
-            class="number-input px-2.5 py-2"
+            class="number-input w-full px-2.5 py-2"
             type="number"
             step="1"
             :min="min"

@@ -4,12 +4,14 @@
             <component
                 :is="labelFor ? 'label' : 'span'"
                 :id="labelId"
-                v-tooltip="label"
+                v-tooltip="cutOff ? label : ''"
                 class="field__tag flex items-center px-3"
+                :class="{ 'field__tag--text': labelFor }"
                 :for="labelFor"
                 @click="emit('label-click')"
+                @pointerenter="measure"
             >
-                <small>{{ label }}</small>
+                <span ref="tagText" class="secondary">{{ label }}</span>
             </component>
             <div class="field__control grow min-w-0">
                 <slot></slot>
@@ -19,7 +21,7 @@
             <component
                 :is="labelFor ? 'label' : 'span'"
                 :id="labelId"
-                class="field__label"
+                class="field__label secondary"
                 :class="{ 'sr-only': hideLabel }"
                 :for="labelFor"
             >
@@ -29,7 +31,7 @@
         </template>
         <slot name="below"></slot>
         <p v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</p>
-        <small v-if="optional" :id="optionalId" class="field__optional">{{ t('Designer.Field.optional') }}</small>
+        <small v-if="optional" :id="optionalId" class="field__optional muted">{{ t('Designer.Field.optional') }}</small>
         <p v-if="hint" class="field__hint flex items-start gap-2 p-3">
             <i class="field__hint-icon fas fa-info-circle" aria-hidden="true"></i>
             <span>{{ hint }}</span>
@@ -38,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { vTooltip } from '@/directives/tooltip';
 
@@ -62,10 +64,24 @@ const props = defineProps<{
 const emit = defineEmits<{ 'label-click': [] }>();
 const boxed = computed(() => props.inline && !props.hideLabel);
 const { t } = useI18n();
+
+// The tag's tooltip shows the full label, but only when the segment cuts it off.
+const tagText = ref<HTMLElement | null>(null);
+const cutOff = ref(false);
+function measure() {
+    const text = tagText.value;
+    cutOff.value = !!text && text.scrollWidth > text.clientWidth;
+}
+onMounted(measure);
+watch(
+    () => props.label,
+    () => void nextTick(measure)
+);
 </script>
 
 <style scoped lang="scss">
 .field__label {
+    letter-spacing: normal;
     color: var(--surface-dark);
 }
 
@@ -75,7 +91,8 @@ const { t } = useI18n();
     border: 1px solid var(--input-edge);
     border-radius: var(--radius);
 
-    &:hover {
+    // No hover border while the control is disabled.
+    &:hover:not(:has(:disabled)) {
         border-color: var(--input-edge-hover);
     }
 
@@ -89,14 +106,19 @@ const { t } = useI18n();
     max-width: 50%;
     min-width: 0;
     flex-shrink: 0;
-    cursor: text;
+    letter-spacing: normal;
     color: var(--ink);
     background-color: var(--surface);
     border-right: 1px solid var(--input-edge);
     border-top-left-radius: var(--radius);
     border-bottom-left-radius: var(--radius);
 
-    small {
+    // The label of a text input shows the text cursor; a dropdown's keeps the default one.
+    &.field__tag--text {
+        cursor: text;
+    }
+
+    span {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -109,10 +131,6 @@ const { t } = useI18n();
     border: 0 !important;
     border-radius: 0 !important;
     outline: none !important;
-}
-
-.field__optional {
-    opacity: 0.6;
 }
 
 .field__error {

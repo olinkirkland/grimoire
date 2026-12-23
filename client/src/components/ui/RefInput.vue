@@ -13,7 +13,7 @@
             @update="emit('update', $event)"
         />
         <template #below>
-            <div :id="otherId"></div>
+            <div :id="otherId" class="empty:hidden"></div>
         </template>
     </FieldShell>
 </template>

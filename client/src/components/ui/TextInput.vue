@@ -12,7 +12,7 @@
         <textarea
             v-if="multiline"
             :id="id"
-            class="text-input px-2.5 py-2"
+            class="text-input w-full px-2.5 py-2"
             rows="4"
             :value="textValue(value)"
             :placeholder="placeholder"
@@ -26,7 +26,7 @@
         <input
             v-else
             :id="id"
-            class="text-input px-2.5 py-2"
+            class="text-input w-full px-2.5 py-2"
             :value="textValue(value)"
             :placeholder="placeholder"
             :data-field="name"
@@ -45,8 +45,9 @@ import { textValue } from '@/utils/block-fields';
 import { useId } from 'vue';
 import FieldShell from './FieldShell.vue';
 
-// A text field of a block form (a one-line one has its label inside it, a multi-line one above it). An optional field emptied emits `undefined`, so its key is removed instead of
-// storing an empty string. Blur tells the parent typing is done. A stored value of the wrong type shows as its JSON, ready to be typed over.
+// A text field of a block form (a one-line one has its label inside it, a multi-line one above it). An optional field emptied
+// emits `undefined`, so its key is removed instead of storing an empty string. Blur tells the parent typing is done.
+// A stored value of the wrong type shows as its JSON, ready to be typed over.
 const props = defineProps<{
     label: string;
     value: unknown;
