@@ -22,6 +22,7 @@
                     v-if="mode === 'same'"
                     name="suggestion"
                     :text-label="t('Designer.Suggestion.text')"
+                    :text-hint="t('Designer.Suggestion.text-hint')"
                     :value="suggestion"
                     @update="emitSuggestion($event)"
                 />
@@ -30,6 +31,7 @@
                         :label="t('Designer.Suggestion.text')"
                         name="suggestion-text"
                         optional
+                        :hint="t('Designer.Suggestion.text-hint-entries')"
                         :value="suggestion.text"
                         @update="emitSuggestion(setField(suggestion, 'text', $event))"
                     />

@@ -2,7 +2,6 @@
     <SuggestionFrame
         :badge="suggestion.badge || t('Create.Suggestion.markov.badge')"
         :text="suggestion.text ?? t('Create.Suggestion.markov.text')"
-        markup
     >
         <div class="markov-suggestion flex flex-col gap-4 mt-3" data-markov-suggestion>
             <div

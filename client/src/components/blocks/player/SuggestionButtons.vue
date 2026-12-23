@@ -1,7 +1,6 @@
 <template>
     <div class="flex gap-2 shrink-0" data-suggestion-buttons>
         <Button
-            v-if="only !== 'dialog'"
             icon
             :disabled="!canRoll"
             v-tooltip="randomizeLabel"
@@ -28,6 +27,7 @@
             :suggestion="suggestion"
             :lists="lists"
             :list-labels="listLabels"
+            :prompt="prompt"
             @close="modalOpen = false"
             @use="onUse"
         />
@@ -50,10 +50,10 @@ import SuggestionModal from './SuggestionModal.vue';
 import { useCharacterFields } from './use-field';
 
 // A suggestion's icon buttons: Randomize (one suggestion straight into the field) and, unless it would only repeat
-// Randomize (one list, no templates), a dialog to build one by hand. An Input Text List shows both in each entry's
-// input, with `entry` (#1, #2, …) in their labels; an Input Text shows `only` one in its input and one in the frame.
+// Randomize (one list, no templates), a dialog to build one by hand, which opens with the designer's `prompt`. They sit
+// inside the input; an Input Text List shows them in each entry's, with `entry` (#1, #2, …) in their labels.
 // The view decides what a suggestion fills (`fill`).
-const props = defineProps<{ suggestion: SuggestionSource; only?: 'randomize' | 'dialog'; entry?: number }>();
+const props = defineProps<{ suggestion: SuggestionSource; prompt?: string; entry?: number }>();
 const emit = defineEmits<{ fill: [text: string] }>();
 const { t } = useI18n();
 const { world } = useCharacterFields();
@@ -64,7 +64,7 @@ const listLabels = computed(() =>
     Object.fromEntries(props.suggestion.lists.map((id) => [id, world.value?.lists[id]?.label ?? id]))
 );
 const canRoll = computed(() => usableLists(props.suggestion, lists.value).length > 0);
-const showModalButton = computed(() => props.only !== 'randomize' && hasSuggestionDialog(props.suggestion));
+const showModalButton = computed(() => hasSuggestionDialog(props.suggestion));
 const randomizeLabel = computed(() =>
     props.entry === undefined
         ? t('Create.Suggestion.randomize')

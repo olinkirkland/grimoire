@@ -152,7 +152,6 @@
         },
         "world-problems": "This system has 1 problem, so part of it is left out. Open the inspector (~) for details. | This system has {count} problems, so parts of it are left out. Open the inspector (~) for details.",
         "Suggestion": {
-            "badge": "Suggestion",
             "randomize": "Randomize",
             "randomize-entry": "Randomize entry #{n}",
             "more": "More options",
@@ -762,6 +761,8 @@
             "title": "Suggestion",
             "enabled": "Offer a suggestion",
             "text": "Prompt",
+            "text-hint": "Shown at the top of the Suggestion dialog. With one list and no templates there is no dialog, so it isn't shown.",
+            "text-hint-entries": "Shown at the top of each entry's Suggestion dialog. An entry with one list and no templates has no dialog.",
             "lists": "Lists",
             "remove-list": "Remove list",
             "templates": "Templates",

@@ -1,5 +1,6 @@
 <template>
     <Modal :open="open" :title="t('Create.Suggestion.title')" data-suggestion-modal @close="emit('close')">
+        <p v-if="prompt" class="secondary" data-suggestion-prompt>{{ prompt }}</p>
         <SelectInput
             v-if="templates.length > 1"
             :label="t('Create.Suggestion.template')"
@@ -66,13 +67,14 @@ import {
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// Building a suggestion by hand: a template (with 2+), one row per list it uses with that list's current word,
+// Building a suggestion by hand: the designer's prompt, a template (with 2+), one row per list it uses with that list's current word,
 // re-roll and lock, the result as it stands and "Use", which hands it to the field.
 const props = defineProps<{
     open: boolean;
     suggestion: SuggestionSource;
     lists: SuggestionLists;
     listLabels: Readonly<Record<string, string>>;
+    prompt?: string;
 }>();
 const emit = defineEmits<{ close: []; use: [text: string] }>();
 const { t } = useI18n();

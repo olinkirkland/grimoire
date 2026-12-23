@@ -12,6 +12,7 @@
                 v-if="type === 'list'"
                 name="suggestion"
                 :text-label="t('Designer.Suggestion.text')"
+                :text-hint="t('Designer.Suggestion.text-hint')"
                 :value="suggestion"
                 @update="emit('update', { ...$event, type: 'list' })"
             />
