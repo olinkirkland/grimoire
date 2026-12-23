@@ -113,22 +113,24 @@ function checkTextVariables(world: World): CrossRefIssue[] {
 }
 
 /**
- * A path's `coreTalent` must name an existing talent marked core, and its `talents` existing talents that are not
- * core (a core talent is given through `coreTalent`, never picked).
+ * A path's `coreTalent`, when it has one, must name an existing talent marked core, and its `talents` existing
+ * talents that are not core (a core talent is given through `coreTalent`, never picked).
  */
 function checkPathTalents(world: World): CrossRefIssue[] {
     const errors: CrossRefIssue[] = [];
     // The first talent of each id: a duplicate id is its own problem.
     const talents = new Map([...world.talents].reverse().map((talent) => [talent.id, talent]));
     world.paths.forEach((path, i) => {
-        const core = talents.get(path.coreTalent);
-        if (!core)
-            errors.push({
-                path: ['paths', i, 'coreTalent'],
-                message: `"${path.coreTalent}" is not an existing talent`
-            });
-        else if (!core.core)
-            errors.push({ path: ['paths', i, 'coreTalent'], message: `"${path.coreTalent}" is not a core talent` });
+        if (path.coreTalent !== undefined) {
+            const core = talents.get(path.coreTalent);
+            if (!core)
+                errors.push({
+                    path: ['paths', i, 'coreTalent'],
+                    message: `"${path.coreTalent}" is not an existing talent`
+                });
+            else if (!core.core)
+                errors.push({ path: ['paths', i, 'coreTalent'], message: `"${path.coreTalent}" is not a core talent` });
+        }
         path.talents?.forEach((id, t) => {
             const talent = talents.get(id);
             if (!talent)

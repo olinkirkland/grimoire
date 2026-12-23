@@ -1,6 +1,5 @@
 import Sortable, { type SortableEvent } from 'sortablejs';
 import { onBeforeUnmount, watch, type Ref } from 'vue';
-import { handleReorderKey } from './sortable-keys';
 import type { SortableListOptions, Transfer } from './sortable-options';
 
 /** The classes SortableJS puts on rows, styled in `assets/scss/sortable.scss`. */
@@ -128,24 +127,15 @@ function sortableGroup(group: NonNullable<SortableListOptions['group']>): Sortab
 
 /**
  * Lets the rows of `list` be reordered by dragging (SortableJS): the row itself shows translucent where it will
- * land, the rows it left close up and the others slide aside (no slide for reduced motion). Alt+arrow keys on a
- * row's grip move it too (see `handleReorderKey`).
+ * land, the rows it left close up and the others slide aside (no slide for reduced motion).
  */
 export function useSortableList(list: Ref<HTMLElement | null>, options: SortableListOptions) {
     let sortable: Sortable | null = null;
     let standIn: HTMLElement | null = null;
     let look: TileLook | null = null;
     let stopFollowing: (() => void) | null = null;
-    let keyTarget: HTMLElement | null = null;
-
-    function onKeydown(event: KeyboardEvent) {
-        if (!keyTarget || options.disabled?.() || options.sort === false) return;
-        handleReorderKey(event, keyTarget, options);
-    }
 
     function destroy() {
-        keyTarget?.removeEventListener('keydown', onKeydown);
-        keyTarget = null;
         standIn?.remove();
         standIn = null;
         stopFollowing?.();
@@ -159,8 +149,6 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
         (element) => {
             destroy();
             if (!element) return;
-            keyTarget = element;
-            element.addEventListener('keydown', onKeydown);
             sortable = Sortable.create(element, {
                 ...SORTABLE_CLASSES,
                 draggable: `[${options.rowAttribute}]`,

@@ -200,10 +200,14 @@ describe('parseWorld', () => {
         expectError(w, 'paths[0].talents[2]', /is a core talent/);
     });
 
-    it('requires a core talent on every path, and lets paths share one', () => {
+    it('lets a path have no core talent, but not an empty one, and lets paths share one', () => {
         const w = structuredClone(testWorld) as unknown as { paths: Record<string, unknown>[] };
         delete w.paths[0].coreTalent;
-        expect(parseWorld(w).ok).toBe(false);
+        expect(parseWorld(w).ok).toBe(true);
+
+        const empty = world();
+        empty.paths[0].coreTalent = '';
+        expect(parseWorld(empty).ok).toBe(false);
 
         const shared = world();
         shared.paths[1].coreTalent = 'weapon-mastery';

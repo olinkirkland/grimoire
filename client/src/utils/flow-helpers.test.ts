@@ -93,6 +93,20 @@ describe('missing picks', () => {
         );
     });
 
+    it('gives a path without a core talent no core pick, and still blocks nothing else', () => {
+        const noCore = structuredClone(testWorld) as unknown as { paths: Record<string, unknown>[] };
+        delete noCore.paths[0].coreTalent;
+        const parsed = parseWorld(noCore);
+        if (!parsed.ok) throw new Error(JSON.stringify(parsed.errors));
+        const bare = parsed.value;
+        expect(coreTalent(bare, 'fighter')).toBeUndefined();
+        // Only the budget of picks is open: no core talent is counted, so two picks finish the step.
+        expect(missingFor(picker, { path: 'fighter' }, bare)).toEqual({ kind: 'picks', count: 1 });
+        expect(missingFor(picker, { path: 'fighter', 'talents.chosen': ['bulwark'] }, bare)).toBe(null);
+        expect(syncTalentPicks(picker, bare, 'fighter', ['weapon-mastery', 'bulwark'])).toEqual(['bulwark']);
+        expect(canPick(picker, bare, 'fighter', [], 'bulwark')).toBe(true);
+    });
+
     it('reports nothing for a complete character', () => {
         const { fields } = sampleCharacter();
         for (const step of world.steps) expect(missingForBlocks(step.blocks, fields, world), step.id).toEqual([]);

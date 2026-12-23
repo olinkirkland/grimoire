@@ -10,8 +10,8 @@
                         data-chip-row
                         :data-chip="chip.value"
                         tabindex="0"
-                        :aria-label="t('Sortable.reorder', { item: chip.label })"
-                        v-tooltip="t('Sortable.hint-horizontal')"
+                        :aria-label="chip.label"
+                        v-tooltip="t('Sortable.hint')"
                     >
                         <button
                             v-if="chipAction"
@@ -97,7 +97,7 @@ import { useI18n } from 'vue-i18n';
 import FieldShell from './FieldShell.vue';
 
 // A multi-value combobox: the chosen values are chips inside the field before the text cursor (× removes one,
-// dragging or Alt+←/→ reorders), and typing shows a listbox of the options not yet chosen that match. Arrows move
+// dragging reorders), and typing shows a listbox of the options not yet chosen that match. Arrows move
 // through it, Enter or a click adds, Escape closes it, Backspace in an empty input removes the last chip. With
 // `allowCustom`, Enter also adds typed text no option offers. Options may carry labels: chips and the listbox show
 // labels, the emitted list holds values. With `chipAction`, a chip's name is a button that emits `select`.

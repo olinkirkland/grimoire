@@ -149,6 +149,9 @@ function percent(fraction: number): string {
 .sheet-box--selected:hover {
     outline: calc(3 * var(--pick)) solid var(--primary);
     outline-offset: calc(-3 * var(--pick));
+    // The picked box is dragged by hand (touch drags it too; the canvas scrolls from the rest of the page).
+    cursor: move;
+    touch-action: none;
 
     &::after {
         content: '';

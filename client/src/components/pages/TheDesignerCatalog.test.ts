@@ -248,7 +248,7 @@ describe('TheDesignerPage: Data', () => {
         expect(find(drawer)).not.toBeNull();
     });
 
-    it('adds a path with a core talent and talents, and removes it after a confirm', async () => {
+    it('adds a path, gives it an optional core talent and talents, and removes it after a confirm', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');
         await newData('path', 'Rogue');
@@ -262,18 +262,52 @@ describe('TheDesignerPage: Data', () => {
         expect((useDesignerStore().draft?.paths as { id: string }[])[testWorld.paths.length].id).toBe(rogueId);
         await rename('Rogue');
         expect(find('[data-path-form] [data-field="id"]')).toBeNull();
-        // The core talent select offers only core talents and starts on the first one.
+        // The core talent is optional: a new path starts unticked with the select disabled, then ticking enables it.
+        const rogue = () => (useDesignerStore().draft?.paths as Record<string, unknown>[])[testWorld.paths.length];
+        const tick = find('[data-path-form] [data-field="coreTalentOn"]') as HTMLInputElement;
         const core = find('[data-path-form] [data-field="coreTalent"]') as HTMLSelectElement;
         const coreIds = testWorld.talents.filter((talent) => talent.core).map((talent) => talent.id);
-        expect(core.value).toBe(coreIds[0]);
+        expect(rogue()).not.toHaveProperty('coreTalent');
+        expect(tick.checked).toBe(false);
+        expect(core.disabled).toBe(true);
+        // A browser leaves nothing selected here; ticking must bring the prompt back.
+        core.selectedIndex = -1;
+        tick.click();
+        await nextTick();
+        expect(tick.checked).toBe(true);
+        expect(core.disabled).toBe(false);
+        // Ticked with nothing picked, the draft still has no core talent and the select has no "(none)".
+        expect(rogue()).not.toHaveProperty('coreTalent');
         const offered = Array.from(core.options).map((option) => option.value);
         expect(offered).toEqual(expect.arrayContaining(coreIds));
+        expect(Array.from(core.options).map((option) => option.textContent)).not.toContain('(none)');
+        expect(core.selectedOptions[0]?.textContent).toBe('Pick a core talent');
+        expect(core.selectedOptions[0]?.disabled).toBe(true);
         expect(offered).not.toContain('bulwark');
         core.value = coreIds[1];
         core.dispatchEvent(new Event('change'));
         await nextTick();
-        const rogue = () => (useDesignerStore().draft?.paths as Record<string, unknown>[])[testWorld.paths.length];
         expect(rogue().coreTalent).toBe(coreIds[1]);
+        // Unticking removes the key; ticking again starts with nothing picked.
+        tick.click();
+        await nextTick();
+        expect(rogue()).not.toHaveProperty('coreTalent');
+        expect(core.disabled).toBe(true);
+        tick.click();
+        await nextTick();
+        expect(core.value).not.toBe(coreIds[1]);
+        core.value = coreIds[1];
+        core.dispatchEvent(new Event('change'));
+        await nextTick();
+        // Undo puts the ticked state back with the draft: first the pick goes, then the untick is redone.
+        useDesignerStore().undo();
+        await nextTick();
+        expect(rogue()).not.toHaveProperty('coreTalent');
+        expect(tick.checked).toBe(false);
+        useDesignerStore().undo();
+        await nextTick();
+        expect(rogue().coreTalent).toBe(coreIds[1]);
+        expect(tick.checked).toBe(true);
         // Talents tied to the path are picked from the non-core talents.
         await click('[data-path-form] [data-action="list-add"]');
         const pick = find('[data-path-form] [data-list="talents"] select') as HTMLSelectElement;
