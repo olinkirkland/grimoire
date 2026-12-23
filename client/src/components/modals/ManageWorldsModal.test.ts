@@ -102,6 +102,17 @@ describe('Manage worlds', () => {
         expect(find('[data-world-import-error]')).toBeNull();
     });
 
+    it('Blank sheet opens the empty sheet, only for a system that has one', async () => {
+        const { sheet: _sheet, ...plain } = OTHER;
+        testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER, { ...plain, id: 'plain-world', name: 'Plain' }]));
+        await mountHome();
+        await openManage();
+        expect(find('[data-world-row="plain-world"] [data-action="blank-sheet"]')).toBeNull();
+        const push = vi.spyOn(router, 'push');
+        await click('[data-world-row="other-world"] [data-action="blank-sheet"]');
+        expect(push).toHaveBeenCalledWith({ name: 'blank-sheet-page', params: { worldId: 'other-world' } });
+    });
+
     it('Edit opens the designer for that world', async () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([OTHER]));
         const { root } = await mountHome();

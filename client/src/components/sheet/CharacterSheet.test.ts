@@ -162,6 +162,13 @@ describe('CharacterSheet', () => {
         expect(count(show({ kind: 'talents' }), '[data-talent]')).toBe(0);
     });
 
+    it('talents: a space follows the name and surrounds the growth label', () => {
+        const text = show({ kind: 'talents' }, ilsa).querySelector('[data-talent="spellcraft"] p')?.textContent ?? '';
+        expect(text).toMatch(/^[^:]+: \S/);
+        expect(text).toMatch(/\S Growth: \S/);
+        expect(text).not.toMatch(/:\S/);
+    });
+
     it('talents: a pool and a counter are spaces to write in, with their start below', () => {
         const world = worldWith(boxOf({ kind: 'talents' }));
         const talent = world.talents.find(({ id }) => id === 'spellcraft');

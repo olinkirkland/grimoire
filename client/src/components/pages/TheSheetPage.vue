@@ -9,23 +9,44 @@
                 <span>{{ t('SheetPage.home') }}</span>
             </Button>
             <template v-if="view.status === 'ok'">
-                <Button v-if="!shared && !view.fromSnapshot" data-action="edit" @click="onEdit">
+                <Button v-if="view.character && !shared && !view.fromSnapshot" data-action="edit" @click="onEdit">
                     <i class="fas fa-pen"></i>
                     <span>{{ t('SheetPage.edit') }}</span>
                 </Button>
-                <Button v-if="shared && !view.fromSnapshot" primary data-action="save" @click="onSave">
+                <Button
+                    v-if="view.character && shared && !view.fromSnapshot"
+                    primary
+                    data-action="save"
+                    @click="onSave"
+                >
                     <i class="fas fa-save"></i>
                     <span>{{ t('SheetPage.save') }}</span>
                 </Button>
-                <div class="ml-auto flex flex-wrap gap-3">
-                    <Button data-action="export" @click="onExport">
-                        <i class="fas fa-download"></i>
-                        <span>{{ t('SheetPage.export') }}</span>
-                    </Button>
-                    <Button data-action="share" @click="onShare">
-                        <i class="fas fa-link"></i>
-                        <span>{{ t('SheetPage.share') }}</span>
-                    </Button>
+                <div class="ml-auto flex flex-wrap items-center gap-3">
+                    <template v-if="view.world.sheet">
+                        <SelectInput
+                            name="paper"
+                            :label="t('SheetPage.paper')"
+                            hide-label
+                            :value="paper"
+                            :options="paperOptions"
+                            @update="onPaper"
+                        />
+                        <Button primary data-action="print" @click="onPrint">
+                            <i class="fas fa-print"></i>
+                            <span>{{ t('SheetPage.print') }}</span>
+                        </Button>
+                    </template>
+                    <template v-if="view.character">
+                        <Button data-action="export" @click="onExport">
+                            <i class="fas fa-download"></i>
+                            <span>{{ t('SheetPage.export') }}</span>
+                        </Button>
+                        <Button data-action="share" @click="onShare">
+                            <i class="fas fa-link"></i>
+                            <span>{{ t('SheetPage.share') }}</span>
+                        </Button>
+                    </template>
                 </div>
             </template>
         </nav>
@@ -52,9 +73,14 @@
             <p v-if="shared" class="sheet-page__shared muted">
                 {{ view.fromSnapshot ? t('SheetPage.other-world', { world: view.world.name }) : t('SheetPage.shared') }}
             </p>
-            <CharacterSheet v-if="view.world.sheet" :world="view.world" :fields="view.character.fields" />
+            <CharacterSheet
+                v-if="view.world.sheet"
+                :world="view.world"
+                :fields="view.character?.fields"
+                :paper="paper"
+            />
             <section v-else class="w-full flex flex-col items-center gap-3 py-12" data-no-sheet>
-                <h1>{{ characterName || t('HomeDeck.unnamed') }}</h1>
+                <h1>{{ characterName || (view.character ? t('HomeDeck.unnamed') : view.world.name) }}</h1>
                 <p class="muted">
                     {{ t(view.fromSnapshot ? 'SheetPage.sheet-needs-system' : 'SheetPage.no-sheet') }}
                 </p>
@@ -67,6 +93,8 @@
 import CharacterSheet from '@/components/sheet/CharacterSheet.vue';
 import Button from '@/components/ui/Button.vue';
 import Notice from '@/components/ui/Notice.vue';
+import SelectInput, { type SelectOption } from '@/components/ui/SelectInput.vue';
+import { usePrintPages } from '@/composables/use-print-pages';
 import { useOpenCharacter } from '@/controllers/open-character';
 import { PageName } from '@/router/page-name';
 import type { Character, World } from '@/schema';
@@ -77,6 +105,7 @@ import { SUMMARY_BINDS } from '@/utils/character-summary';
 import { resolveTheme } from '@/utils/theme';
 import { copyText, downloadJson } from '@/utils/file-util';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
+import { DEFAULT_PAPER, PAPER_IDS, type PaperId } from '@/utils/sheet-paper';
 import { decodeSharePayload, encodeSharePayload, shareUrl } from '@/utils/share-link';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -85,12 +114,13 @@ import { useRoute, useRouter } from 'vue-router';
 type View =
     | { status: 'loading' | 'missing' }
     | { status: 'error'; message: string }
-    | { status: 'ok'; character: Character; world: World; fromSnapshot: boolean };
+    | { status: 'ok'; character: Character | null; world: World; fromSnapshot: boolean };
 
 /**
  * One character's page: a saved one by id, or a shared one decoded from the link's hash.
  * Shows the printed sheet of the character's system, filled in; only a preview, nothing on it can be edited. A shared
- * character carries no copy of the sheet, so it needs its system in the library.
+ * character carries no copy of the sheet, so it needs its system in the library. Without a character (a system's
+ * blank sheet, by its id) it shows the empty sheet. Either can be printed, on the chosen paper.
  */
 const { t } = useI18n();
 const route = useRoute();
@@ -104,6 +134,10 @@ const message = ref<string | null>(null);
 const fallbackLink = ref<string | null>(null);
 
 const view = computed((): View => {
+    if (route.name === PageName.BLANK_SHEET) {
+        const world = worldStore.worldById(String(route.params.worldId));
+        return world ? { status: 'ok', character: null, world, fromSnapshot: false } : { status: 'missing' };
+    }
     if (shared.value) return sharedView.value;
     const character = characterStore.characters.find((entry) => entry.id === route.params.characterId);
     if (!character) return { status: 'missing' };
@@ -132,7 +166,7 @@ const theme = computed(() => resolveTheme(view.value.status === 'ok' ? view.valu
 
 const characterName = computed(() => {
     const value = view.value;
-    const name = value.status === 'ok' ? value.character.fields[SUMMARY_BINDS.name] : undefined;
+    const name = value.status === 'ok' && value.character ? value.character.fields[SUMMARY_BINDS.name] : undefined;
     return typeof name === 'string' ? name.trim() : '';
 });
 
@@ -143,7 +177,7 @@ function dismiss() {
 
 function current() {
     const value = view.value;
-    if (value.status !== 'ok') return null;
+    if (value.status !== 'ok' || !value.character) return null;
     // A snapshot world can't rebuild a snapshot of the full world, so that copy is passed on as it came.
     return value.fromSnapshot ? value.character : withSnapshot(value.character, value.world);
 }
@@ -152,7 +186,7 @@ const opener = useOpenCharacter();
 
 function onEdit() {
     const value = view.value;
-    if (value.status === 'ok') opener.open(value.character.id);
+    if (value.status === 'ok' && value.character) opener.open(value.character.id);
 }
 
 function onSave() {
@@ -167,6 +201,22 @@ function onExport() {
     if (character) downloadJson(exportFileName(character.fields[SUMMARY_BINDS.name]), character);
 }
 
+// The paper to print on, for the preview and the print alike.
+const paper = ref<PaperId>(DEFAULT_PAPER);
+const paperOptions = computed((): SelectOption[] =>
+    PAPER_IDS.map((id) => ({ value: id, label: t(`SheetPage.paper-${id}`) }))
+);
+usePrintPages();
+
+function onPaper(value: string | undefined) {
+    const id = PAPER_IDS.find((entry) => entry === value);
+    if (id) paper.value = id;
+}
+
+function onPrint() {
+    window.print();
+}
+
 async function onShare() {
     const character = current();
     if (!character) return;
@@ -176,6 +226,46 @@ async function onShare() {
     fallbackLink.value = copied ? null : link;
 }
 </script>
+
+<style lang="scss">
+// On paper only the sheet's pages: no app chrome, and nothing that scrolls or has a fixed height, which would clip
+// the print to one page.
+@media print {
+    html,
+    body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+    }
+
+    body > :not(#app) {
+        display: none !important;
+    }
+
+    .app-layout:has(.sheet-page) {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+
+        > :not(.sheet-page) {
+            display: none !important;
+        }
+    }
+
+    .sheet-page {
+        display: block !important;
+        height: auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+    }
+
+    .sheet-page > :not([data-sheet]):not(:has([data-sheet])) {
+        display: none !important;
+    }
+}
+</style>
 
 <style scoped lang="scss">
 // Pages shrink to the width there is; without a fixed gutter, a scrollbar coming and going would resize them forever.

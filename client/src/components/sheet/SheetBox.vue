@@ -8,16 +8,30 @@
         <h2 v-if="box.title" class="sheet-box__title shrink-0">
             <RichText :text="box.title" tag="span" :variable="(path) => answerText(context, path)" empty="" />
         </h2>
-        <div class="sheet-box__body grow min-h-0 overflow-hidden" data-sheet-body>
-            <component :is="views[box.content.kind]" :content="box.content" :context="context" />
+        <div
+            ref="body"
+            class="sheet-box__body grow min-h-0 overflow-hidden"
+            :style="{ fontSize: shownPt ? `${shownPt}pt` : undefined }"
+            data-sheet-body
+        >
+            <div
+                class="overflow-hidden"
+                :style="shownSlice ? { height: `${shownSlice.end - shownSlice.start}px` } : {}"
+            >
+                <div ref="content" :style="shownSlice ? { marginTop: `${-shownSlice.start}px` } : {}">
+                    <component :is="views[box.content.kind]" :content="box.content" :context="context" />
+                </div>
+            </div>
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
 import RichText from '@/components/ui/RichText.vue';
+import { useSheetFit, type BoxFit } from '@/composables/use-sheet-fit';
 import type { SheetBox, SheetContentKind } from '@/schema/sheet';
-import type { Component } from 'vue';
+import type { Slice } from '@/utils/sheet-fit';
+import { computed, ref, type Component } from 'vue';
 import { answerText, type SheetContext } from './sheet-context';
 import SheetAnswer from './SheetAnswer.vue';
 import SheetChoices from './SheetChoices.vue';
@@ -28,8 +42,30 @@ import SheetTalents from './SheetTalents.vue';
 import SheetText from './SheetText.vue';
 import SheetWriteIn from './SheetWriteIn.vue';
 
-// One box of a page: its place, title, frame and fill, around the view of its content. What doesn't fit is cut off.
-defineProps<{ box: SheetBox; context: SheetContext }>();
+// One box of a page: its place, title, frame and fill, around the view of its content. Content too long for the box
+// shrinks, then goes on extra pages (`fit` tells the sheet how; an extra page's box is `fixed` to its part of it).
+const props = defineProps<{
+    box: SheetBox;
+    context: SheetContext;
+    /** Height of the page in CSS px. */
+    pageHeight: number;
+    fixed?: { pt: number | null; slice: Slice };
+}>();
+const emit = defineEmits<{ fit: [fit: BoxFit] }>();
+
+const body = ref<HTMLElement | null>(null);
+const content = ref<HTMLElement | null>(null);
+const fitted = useSheetFit({
+    box: () => props.box,
+    pageHeight: () => props.pageHeight,
+    watched: () => [props.box, props.context, props.pageHeight],
+    body,
+    content,
+    enabled: () => !props.fixed,
+    onFit: (fit) => emit('fit', fit)
+});
+const shownPt = computed(() => (props.fixed ? props.fixed.pt : fitted.pt.value));
+const shownSlice = computed(() => (props.fixed ? props.fixed.slice : fitted.slice.value));
 
 /** The view of each kind of content. Each takes `content` and `context`. */
 const views: Record<SheetContentKind, Component> = {
