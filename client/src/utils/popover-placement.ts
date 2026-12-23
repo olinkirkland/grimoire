@@ -5,13 +5,14 @@ export const POPOVER_GAP = 10;
 /** Keeps the panel this far from the viewport's side edges. */
 export const POPOVER_MARGIN = 8;
 
-/** Opens below the anchor unless that does not fit and there is more room above. */
+/** Opens below the anchor unless that does not fit (with `gap` px between them) and there is more room above. */
 export function choosePlacement(
     anchor: { top: number; bottom: number },
     panelHeight: number,
-    viewportHeight: number
+    viewportHeight: number,
+    gap = POPOVER_GAP
 ): PopoverSide {
-    const needed = panelHeight + POPOVER_GAP;
+    const needed = panelHeight + gap;
     const roomBelow = viewportHeight - anchor.bottom;
     const roomAbove = anchor.top;
     return roomBelow >= needed || roomBelow >= roomAbove ? 'below' : 'above';

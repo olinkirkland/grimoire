@@ -1,15 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
-import { createPinia, setActivePinia } from 'pinia';
+import { h, nextTick } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { blockTypes } from '@/blocks/registry';
 import { useDesignerStore } from '@/store/designer-store';
 import BlockPalette from './BlockPalette.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 function mountPalette() {
-    const pinia = createPinia();
-    setActivePinia(pinia);
     const i18n = createI18n({
         legacy: false,
         locale: 'en',
@@ -17,15 +15,12 @@ function mountPalette() {
         fallbackWarn: false,
         messages: { en: {} }
     });
-    const root = document.createElement('div');
-    const app = createApp({ render: () => h(BlockPalette) });
-    app.use(pinia).use(i18n).mount(root);
-    return { root, unmount: () => app.unmount() };
+    return mountComponent(() => h(BlockPalette), { pinia: true, i18n });
 }
 
 describe('BlockPalette', () => {
     it('shows a skeleton preview for every block type, with no heading, plus icon or hover overlay', () => {
-        const { root, unmount } = mountPalette();
+        const { root } = mountPalette();
         for (const { type } of blockTypes) {
             const tile = root.querySelector(`[data-add-block="${type}"]`);
             expect(tile, type).not.toBeNull();
@@ -35,18 +30,16 @@ describe('BlockPalette', () => {
         }
         expect(root.querySelector('h3')).toBeNull();
         expect(root.querySelector('.fa-plus')).toBeNull();
-        unmount();
     });
 
     it('adds nothing on a plain click', async () => {
-        const { root, unmount } = mountPalette();
+        const { root } = mountPalette();
         const designer = useDesignerStore();
         const before = designer.draft;
         (root.querySelector('[data-add-block="text"] button') as HTMLButtonElement).click();
         await nextTick();
         expect(designer.draft).toBe(before);
         expect(designer.selection).toBeNull();
-        unmount();
     });
 
     it('drags tiles out only, counting the canvas blocks they are dropped among', () => {

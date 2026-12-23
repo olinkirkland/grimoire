@@ -1,27 +1,19 @@
 import type { ThemeId } from '@/utils/theme';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import ThemeCard from './ThemeCard.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 let picked: ThemeId[] = [];
 
 function mount(props: { theme: ThemeId; name: string; selected: boolean }) {
     picked = [];
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    app = createApp({ render: () => h(ThemeCard, { ...props, onSelect: (id: ThemeId) => picked.push(id) }) });
-    app.mount(root);
+    ({ root } = mountComponent(() => h(ThemeCard, { ...props, onSelect: (id: ThemeId) => picked.push(id) })));
     return root.querySelector<HTMLButtonElement>('.theme-card') as HTMLButtonElement;
 }
 
 describe('ThemeCard', () => {
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
-
     it('shows the name and five color circles in its own theme', () => {
         const card = mount({ theme: 'woodland', name: 'Woodland', selected: false });
         expect(card.getAttribute('data-theme')).toBe('woodland');

@@ -1,32 +1,27 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
-import i18n from '@/i18n/locale';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import type { ComboOption } from '@/utils/combo-box';
 import ComboBox from './ComboBox.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 let root: HTMLElement;
-let app: ReturnType<typeof createApp> | undefined;
+let unmount: () => void;
 
 async function mount(initial: string[], options: (string | ComboOption)[], allowCustom = false) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
     const value = ref(initial);
     const selected: string[] = [];
-    app = createApp({
-        render: () =>
-            h(ComboBox, {
-                label: 'Tags',
-                value: value.value,
-                options,
-                allowCustom,
-                removeLabel: 'Remove',
-                chipAction: 'Search',
-                onUpdate: (values: string[]) => (value.value = values),
-                onSelect: (chosen: string) => selected.push(chosen)
-            })
-    });
-    app.use(i18n);
-    app.mount(root);
+    ({ root, unmount } = mountComponent(() =>
+        h(ComboBox, {
+            label: 'Tags',
+            value: value.value,
+            options,
+            allowCustom,
+            removeLabel: 'Remove',
+            chipAction: 'Search',
+            onUpdate: (values: string[]) => (value.value = values),
+            onSelect: (chosen: string) => selected.push(chosen)
+        })
+    ));
     await nextTick();
     return { value, selected };
 }
@@ -50,11 +45,6 @@ async function key(name: string, init: KeyboardEventInit = {}, target: Element =
     await nextTick();
     await nextTick();
 }
-
-afterEach(() => {
-    app?.unmount();
-    root.remove();
-});
 
 describe('ComboBox', () => {
     it('is a combobox tied to its listbox', async () => {
@@ -99,8 +89,7 @@ describe('ComboBox', () => {
         await type('fresh');
         await key('Enter');
         expect(custom.value.value).toEqual(['fresh']);
-        app?.unmount();
-        root.remove();
+        unmount();
 
         const fixed = await mount([], ['magic']);
         await type('fresh');

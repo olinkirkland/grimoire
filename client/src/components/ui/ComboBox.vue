@@ -85,13 +85,14 @@
 </template>
 
 <script setup lang="ts">
+import { useListbox } from '@/composables/use-listbox';
 import { useSortableList } from '@/composables/use-sortable';
 import { vTooltip } from '@/directives/tooltip';
 import { removeAt } from '@/utils/array';
 import { stringsValue } from '@/utils/block-fields';
 import * as combo from '@/utils/combo-box';
 import { NO_AUTOFILL } from '@/utils/no-autofill';
-import { computed, nextTick, ref, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import FieldShell from './FieldShell.vue';
 
@@ -122,19 +123,21 @@ const listbox = ref<HTMLElement | null>(null);
 const chipList = ref<HTMLElement | null>(null);
 const draft = ref('');
 const open = ref(false);
-/** The highlighted option's place in `matches`; -1 for none. */
-const active = ref(-1);
 
 const allOptions = computed(() => combo.normalizeOptions(props.options));
 const values = computed(() => stringsValue(props.value).filter(Boolean));
 const chips = computed(() => values.value.map((value) => ({ value, label: combo.labelOf(value, allOptions.value) })));
 const matches = computed(() => combo.matchingOptions(allOptions.value, values.value, draft.value));
 const isOpen = computed(() => open.value && matches.value.length > 0);
-const activeId = computed(() => (isOpen.value && active.value >= 0 ? optionId(active.value) : undefined));
-
-function optionId(index: number): string {
-    return `${listboxId}-${index}`;
-}
+const { active, activeId, optionId, onListboxKeydown } = useListbox({
+    id: listboxId,
+    listbox,
+    isOpen,
+    count: () => matches.value.length,
+    step: combo.wrapIndex,
+    pick: onEnter,
+    close: () => (open.value = false)
+});
 
 /** With custom values a plain Enter adds what was typed, so nothing starts highlighted; otherwise the first match. */
 function resetActive() {
@@ -170,31 +173,23 @@ function remove(index: number) {
     focusInput();
 }
 
-function moveHighlight(step: number) {
-    open.value = true;
-    const count = matches.value.length;
-    if (!count) return;
-    active.value = active.value < 0 ? (step > 0 ? 0 : count - 1) : (active.value + step + count) % count;
-    void nextTick(() => listbox.value?.querySelector(`#${CSS.escape(optionId(active.value))}`)?.scrollIntoView?.());
+/** Enter adds the highlighted option, else what the typed text stands for. */
+function onEnter(index: number) {
+    const highlighted = isOpen.value && index >= 0 ? matches.value[index] : undefined;
+    choose(highlighted ? highlighted.value : combo.valueForText(draft.value, allOptions.value, !!props.allowCustom));
 }
 
 function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        moveHighlight(event.key === 'ArrowDown' ? 1 : -1);
-    } else if (event.key === 'Enter') {
-        event.preventDefault();
-        const highlighted = isOpen.value && active.value >= 0 ? matches.value[active.value] : undefined;
-        choose(
-            highlighted ? highlighted.value : combo.valueForText(draft.value, allOptions.value, !!props.allowCustom)
-        );
-    } else if (event.key === 'Escape' && isOpen.value) {
-        event.preventDefault();
-        event.stopPropagation();
-        open.value = false;
-    } else if (event.key === 'Backspace' && !draft.value && values.value.length) {
-        update(removeAt(values.value, values.value.length - 1));
+    if (event.key === 'Backspace') {
+        if (!draft.value && values.value.length) update(removeAt(values.value, values.value.length - 1));
+        return;
     }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        // The arrows also open the list, and never move the text cursor, even with nothing to highlight.
+        event.preventDefault();
+        open.value = true;
+    }
+    onListboxKeydown(event);
 }
 
 useSortableList(chipList, {

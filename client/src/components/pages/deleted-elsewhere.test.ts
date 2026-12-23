@@ -1,4 +1,3 @@
-import i18n from '@/i18n/locale';
 import { router } from '@/router';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
 import { useCharacterStore } from '@/store/character-store';
@@ -15,15 +14,15 @@ import {
 import testWorld from '@/worlds/test-world.json';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, h, type App } from 'vue';
+import { h } from 'vue';
 import { RouterView } from 'vue-router';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 // What is open here gets changed in another tab: the database changes, and this tab reads it when shown again.
 
 const CHARACTER = itemKey(CHARACTERS_KEY, 'sample-ilsa');
 const PAGE = itemKey(LAST_PAGES_KEY, 'sample-ilsa');
 const WORLD = itemKey(WORLDS_KEY, 'mine');
-let app: App;
 let data: Map<string, unknown>;
 
 const stored = (value: unknown) => JSON.stringify({ order: 1, value });
@@ -31,9 +30,7 @@ const find = (selector: string) => document.body.querySelector<HTMLElement>(sele
 const showTab = () => document.dispatchEvent(new Event('visibilitychange'));
 
 async function mountAt(path: string) {
-    const root = document.body.appendChild(document.createElement('div'));
-    app = createApp({ render: () => h(RouterView) });
-    app.use(i18n).use(router).mount(root);
+    mountComponent(() => h(RouterView), { router });
     await router.push(path);
 }
 
@@ -49,8 +46,6 @@ describe('deleted in another tab', () => {
     });
     afterEach(async () => {
         await router.push('/');
-        app.unmount();
-        document.body.innerHTML = '';
     });
 
     it('the character in hand: goes Home and says so, without bringing it back', async () => {

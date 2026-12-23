@@ -51,6 +51,7 @@
 // Escape and Tab also work when focus was lost (the focused button was removed): focus is put back in the dialog.
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useEventListener } from '@/composables/use-event-listener';
 import { themeAround } from '@/utils/theme';
 
 /** Open dialogs, the last one on top: only it answers keys that reach the document. */
@@ -119,6 +120,9 @@ function recoverFocus() {
     (firstControl() ?? dialog.value).focus();
 }
 
+/** Whether the open dialog has rendered, so keys and changes to its content are watched. */
+const attached = ref(false);
+
 /** Keys that reach the document because nothing inside the dialog has focus. */
 function onDocumentKeydown(event: KeyboardEvent) {
     if (!isTop() || !dialog.value || dialog.value.contains(event.target as Node | null)) return;
@@ -131,12 +135,14 @@ function onDocumentKeydown(event: KeyboardEvent) {
     }
 }
 
+useEventListener(document, 'keydown', onDocumentKeydown, { when: attached });
+
 // Re-rendered rows can take the focused control away without any focus event, so watch the dialog's content.
 let observer: MutationObserver | null = null;
 
 function attach() {
     if (!openStack.includes(self)) openStack.push(self);
-    document.addEventListener('keydown', onDocumentKeydown);
+    attached.value = true;
     if (dialog.value && typeof MutationObserver !== 'undefined') {
         observer = new MutationObserver(recoverFocus);
         observer.observe(dialog.value, { childList: true, subtree: true });
@@ -146,7 +152,7 @@ function attach() {
 function detach() {
     const index = openStack.indexOf(self);
     if (index !== -1) openStack.splice(index, 1);
-    document.removeEventListener('keydown', onDocumentKeydown);
+    attached.value = false;
     observer?.disconnect();
     observer = null;
 }

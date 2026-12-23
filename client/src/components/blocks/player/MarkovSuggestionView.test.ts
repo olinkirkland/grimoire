@@ -1,14 +1,13 @@
 import type { TextFieldBlock } from '@/blocks/text-field';
-import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
 import { useNameGeneratorStore } from '@/store/name-generator-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import TextFieldView from './TextFieldView.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 /** The default world's character Name block (a Markov Suggestion), or a changed copy of it. */
@@ -25,12 +24,7 @@ let pinia: ReturnType<typeof createPinia>;
 
 function mount(block: TextFieldBlock) {
     useCharacterStore().startNew(DEFAULT_WORLD_ID);
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    app = createApp({ render: () => h(TextFieldView, { block }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(() => h(TextFieldView, { block }), { pinia }));
 }
 
 const name = () => useCharacterStore().character.fields['identity.name'];
@@ -50,11 +44,6 @@ describe('MarkovSuggestionView', () => {
         localStorage.clear();
         pinia = createPinia();
         setActivePinia(pinia);
-    });
-    afterEach(() => {
-        app?.unmount();
-        app = null;
-        root?.remove();
     });
 
     it('shows the badge, instructions and one checkbox per list, ticked as the designer set', () => {

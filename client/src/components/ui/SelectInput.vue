@@ -62,6 +62,9 @@
 </template>
 
 <script setup lang="ts">
+import { useDismiss } from '@/composables/use-dismiss';
+import { useEventListener } from '@/composables/use-event-listener';
+import { useListbox } from '@/composables/use-listbox';
 import { textValue } from '@/utils/block-fields';
 import * as listboxUtil from '@/utils/select-listbox';
 import { themeAround } from '@/utils/theme';
@@ -102,8 +105,6 @@ const listboxId = `${id}-listbox`;
 const trigger = ref<HTMLButtonElement | null>(null);
 const listbox = ref<HTMLElement | null>(null);
 const open = ref(false);
-/** The highlighted entry's place in `entries`; -1 for none. */
-const active = ref(-1);
 const position = ref<listboxUtil.ListboxPosition | null>(null);
 /** The theme around the trigger, carried onto the teleported listbox so it keeps the page's colors. */
 const theme = ref<string | undefined>();
@@ -116,7 +117,16 @@ const entries = computed(() =>
 );
 const currentLabel = computed(() => entries.value.find((entry) => entry.value === current.value)?.label ?? '');
 const isOpen = computed(() => open.value && !props.disabled);
-const activeId = computed(() => (isOpen.value && active.value >= 0 ? optionId(active.value) : undefined));
+const { active, activeId, optionId, highlight, onListboxKeydown } = useListbox({
+    id: listboxId,
+    listbox,
+    isOpen,
+    count: () => entries.value.length,
+    step: listboxUtil.stepIndex,
+    pick,
+    close,
+    scroll: { block: 'nearest' }
+});
 const listboxStyle = computed(() => {
     const place = position.value;
     if (!place) return { visibility: 'hidden' as const };
@@ -127,14 +137,10 @@ const listboxStyle = computed(() => {
     };
 });
 
-function optionId(index: number): string {
-    return `${listboxId}-${index}`;
-}
-
-function show(highlight?: number) {
+function show(start?: number) {
     if (props.disabled) return;
     theme.value = themeAround(trigger.value);
-    active.value = highlight ?? entries.value.findIndex((entry) => entry.value === current.value);
+    active.value = start ?? entries.value.findIndex((entry) => entry.value === current.value);
     open.value = true;
 }
 
@@ -155,13 +161,6 @@ function pick(index: number) {
     trigger.value?.focus();
     if (!entry || entry.value === current.value) return;
     emit('update', entry.value === '' ? undefined : entry.value);
-}
-
-function highlight(index: number) {
-    active.value = index;
-    void nextTick(() =>
-        listbox.value?.querySelector(`#${CSS.escape(optionId(index))}`)?.scrollIntoView?.({ block: 'nearest' })
-    );
 }
 
 let typed = '';
@@ -189,23 +188,16 @@ function onKeydown(event: KeyboardEvent) {
         }
         return;
     }
-    if (key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
+    if (key === 'Tab') {
         close();
-    } else if (key === 'Tab') {
-        close();
-    } else if (key === 'Enter' || (key === ' ' && !typed) || (key === 'ArrowUp' && event.altKey)) {
+    } else if ((key === ' ' && !typed) || (key === 'ArrowUp' && event.altKey)) {
         event.preventDefault();
         pick(active.value);
     } else if (listboxUtil.isTypeaheadKey(event)) {
         event.preventDefault();
         typeahead(key);
     } else {
-        const next = listboxUtil.stepIndex(active.value, key, entries.value.length);
-        if (next === null) return;
-        event.preventDefault();
-        highlight(next);
+        onListboxKeydown(event);
     }
 }
 
@@ -219,28 +211,15 @@ async function place() {
     if (active.value >= 0) highlight(active.value);
 }
 
-function onDocumentPointer(event: Event) {
-    const target = event.target instanceof Node ? event.target : null;
-    if (target && (trigger.value?.contains(target) || listbox.value?.contains(target))) return;
-    close();
-}
-
-function listen(on: boolean) {
-    const method = on ? 'addEventListener' : 'removeEventListener';
-    document[method]('pointerdown', onDocumentPointer, true);
-    window[method]('scroll', place, true);
-    window[method]('resize', place);
-}
+useDismiss({ open: isOpen, close, inside: () => [trigger.value, listbox.value], press: 'pointerdown' });
+useEventListener(window, 'scroll', place, { capture: true, when: isOpen });
+useEventListener(window, 'resize', place, { when: isOpen });
 
 watch(isOpen, (now) => {
-    listen(now);
     if (now) void place();
 });
 
-onBeforeUnmount(() => {
-    listen(false);
-    clearTimeout(typedTimer);
-});
+onBeforeUnmount(() => clearTimeout(typedTimer));
 </script>
 
 <style scoped lang="scss">

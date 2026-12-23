@@ -1,22 +1,13 @@
 import type { FrameBlock } from '@/blocks/frame';
-import i18n from '@/i18n/locale';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h } from 'vue';
 import FrameView from './FrameView.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(block: FrameBlock) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
-    app = createApp({ render: () => h(FrameView, { block }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(() => h(FrameView, { block }), { pinia: true }));
 }
 
 const blocks: FrameBlock['blocks'] = [
@@ -26,10 +17,6 @@ const blocks: FrameBlock['blocks'] = [
 
 describe('FrameView', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('renders each block inside one panel', () => {
         mount({ type: 'frame', style: 'plain', layout: 'vertical', blocks });

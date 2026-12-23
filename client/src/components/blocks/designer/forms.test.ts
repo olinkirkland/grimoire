@@ -1,13 +1,12 @@
 import { blockTypes, type BlockTypeName } from '@/blocks/registry';
 import { testStorage } from '@/utils/test-storage';
-import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
 import { chooseOption, selectValue, selectValues } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import { designerForms } from './index';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
 const WORLD = {
     schemaVersion: 1,
@@ -19,35 +18,24 @@ const WORLD = {
     steps: [{ id: 'one', label: 'One', blocks: [{ type: 'text-field', label: 'Name', bind: 'name' }] }]
 };
 
-let unmount: () => void = () => {};
-
 /** Mounts the form of `type` on `block`; returns the root and the blocks it emitted, the last one fed back in. */
 function mountForm(type: BlockTypeName, block: unknown) {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     useDesignerStore().open('mine');
     const current = ref(block);
     const emitted: unknown[] = [];
-    const app = createApp({
-        render: () =>
+    const { root, unmount } = mountComponent(
+        () =>
             h(designerForms[type], {
                 block: current.value,
                 onUpdate: (next: unknown) => {
                     emitted.push(next);
                     current.value = next;
                 }
-            })
-    });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
-    unmount = () => {
-        app.unmount();
-        root.remove();
-    };
-    return { root, emitted, last: () => emitted[emitted.length - 1] };
+            }),
+        { pinia }
+    );
+    return { root, unmount, emitted, last: () => emitted[emitted.length - 1] };
 }
 
 async function type(root: HTMLElement, selector: string, value: string) {
@@ -73,7 +61,6 @@ describe('designer block forms', () => {
         localStorage.clear();
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
-    afterEach(() => unmount());
 
     it('shows every form for a missing, empty or wrongly typed block without failing', () => {
         const junk = (type: string) => ({
@@ -88,7 +75,7 @@ describe('designer block forms', () => {
         });
         for (const { type } of blockTypes) {
             for (const block of [undefined, 'junk', {}, junk(type)]) {
-                const { root } = mountForm(type, block);
+                const { root, unmount } = mountForm(type, block);
                 expect(root.querySelector(`[data-designer-form="${type}"]`), type).not.toBeNull();
                 unmount();
             }

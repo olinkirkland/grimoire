@@ -1,8 +1,8 @@
-import i18n from '@/i18n/locale';
 import { describe, expect, it } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { h, nextTick } from 'vue';
 import type { CharacterSummary } from '@/utils/character-summary';
 import CharacterCard from './CharacterCard.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const wizard: CharacterSummary = {
     id: 'c1',
@@ -18,18 +18,15 @@ async function mount(props: {
     onOpen?: (id: string) => void;
     onDelete?: (id: string) => void;
 }) {
-    const root = document.createElement('div');
-    const app = createApp({ render: () => h(CharacterCard, props) });
-    app.use(i18n);
-    app.mount(root);
+    const { root } = mountComponent(() => h(CharacterCard, props));
     await nextTick();
-    return { root, app };
+    return { root };
 }
 
 describe('CharacterCard', () => {
     it('is one open button showing the name, path badge, world and last edit', async () => {
         const opened: string[] = [];
-        const { root, app } = await mount({
+        const { root } = await mount({
             summary: wizard,
             edited: 'Last edited 2 days ago',
             onOpen: (id: string) => opened.push(id)
@@ -46,13 +43,12 @@ describe('CharacterCard', () => {
         expect(card.querySelector('[data-card-name] ~ [data-card-path]')).not.toBeNull();
         card.click();
         expect(opened).toEqual(['c1']);
-        app.unmount();
     });
 
     it('has a delete button that asks to delete without opening the card', async () => {
         const opened: string[] = [];
         const deleted: string[] = [];
-        const { root, app } = await mount({
+        const { root } = await mount({
             summary: wizard,
             onOpen: (id: string) => opened.push(id),
             onDelete: (id: string) => deleted.push(id)
@@ -62,14 +58,12 @@ describe('CharacterCard', () => {
         button?.click();
         expect(deleted).toEqual(['c1']);
         expect(opened).toEqual([]);
-        app.unmount();
     });
 
     it('hides the badge until a path is chosen, and the last-edit line when unknown', async () => {
-        const { root, app } = await mount({ summary: { ...wizard, path: '' } });
+        const { root } = await mount({ summary: { ...wizard, path: '' } });
         expect(root.querySelector('[data-card-path]')).toBeNull();
         expect(root.querySelector('[data-card-edited]')).toBeNull();
         expect(root.querySelector('hr')).toBeNull();
-        app.unmount();
     });
 });

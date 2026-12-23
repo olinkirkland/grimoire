@@ -1,13 +1,12 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { router } from '@/router';
 import { useDesignerStore } from '@/store/designer-store';
 import { WORLDS_KEY } from '@/utils/storage-util';
 import testWorld from '@/worlds/test-world.json';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick } from 'vue';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const MINE = { ...testWorld, id: 'mine', name: 'My World' };
 const pagedTalents = testWorld.talents.filter((talent) => 'blocks' in talent).length;
@@ -15,21 +14,11 @@ const pagedTalents = testWorld.talents.filter((talent) => 'blocks' in talent).le
 let unmount: () => void = () => {};
 
 async function mountAt(path: string) {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    setActivePinia(createPinia());
-    const app = createApp({ render: () => h(RouterView) });
-    app.use(i18n);
-    app.use(createPinia());
-    app.use(router);
-    app.mount(root);
+    const mounted = mountComponent(() => h(RouterView), { pinia: true, router });
+    unmount = mounted.unmount;
     await router.push(path);
     await nextTick();
-    unmount = () => {
-        app.unmount();
-        root.remove();
-    };
-    return root;
+    return mounted.root;
 }
 
 const find = (selector: string) => document.body.querySelector<HTMLElement>(selector);
@@ -79,7 +68,6 @@ describe('TheDesignerPage: Data', () => {
         localStorage.clear();
         testStorage.setItem(WORLDS_KEY, JSON.stringify([MINE]));
     });
-    afterEach(() => unmount());
 
     it('lists talent pages under the talent picker step, and data in its own mode', async () => {
         await mountAt('/designer/mine');

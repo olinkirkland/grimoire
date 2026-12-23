@@ -1,28 +1,23 @@
-import i18n from '@/i18n/locale';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import PayloadEditor from './PayloadEditor.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 let root: HTMLElement;
-let app: ReturnType<typeof createApp> | undefined;
+let unmount: () => void;
 
 function mount(initial: unknown) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
     const value = ref(initial);
     const emitted: unknown[] = [];
-    app = createApp({
-        render: () =>
-            h(PayloadEditor, {
-                value: value.value,
-                onUpdate: (next: unknown) => {
-                    emitted.push(next);
-                    value.value = next;
-                }
-            })
-    });
-    app.use(i18n);
-    app.mount(root);
+    ({ root, unmount } = mountComponent(() =>
+        h(PayloadEditor, {
+            value: value.value,
+            onUpdate: (next: unknown) => {
+                emitted.push(next);
+                value.value = next;
+            }
+        })
+    ));
     return { value, emitted };
 }
 
@@ -36,16 +31,10 @@ async function type(text: string) {
 }
 
 describe('PayloadEditor', () => {
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
-
     it('shows the payload as JSON, or nothing without one', () => {
         mount(['a', 'b']);
         expect(JSON.parse(textarea().value)).toEqual(['a', 'b']);
-        app?.unmount();
-        root.remove();
+        unmount();
         mount(undefined);
         expect(textarea().value).toBe('');
     });

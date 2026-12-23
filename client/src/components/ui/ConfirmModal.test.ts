@@ -1,48 +1,35 @@
-import i18n from '@/i18n/locale';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref, type App } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import ConfirmModal from './ConfirmModal.vue';
-
-let app: App | null = null;
-
-afterEach(() => {
-    app?.unmount();
-    app = null;
-    document.body.innerHTML = '';
-});
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 async function mountConfirm(extra: Record<string, unknown> = {}) {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
     const events: string[] = [];
     const open = ref(true);
-    app = createApp({
-        render: () =>
-            h(
-                ConfirmModal,
-                {
-                    open: open.value,
-                    title: 'Delete world',
-                    message: 'This is for good.',
-                    cancelLabel: 'Cancel',
-                    confirmLabel: 'Delete',
-                    cancelAction: 'cancel-delete',
-                    confirmAction: 'confirm-delete',
-                    'data-modal': 'test',
-                    onConfirm: () => events.push('confirm'),
-                    onCancel: () => events.push('cancel'),
-                    ...extra
-                },
-                { default: () => h('p', { 'data-extra': '' }, 'Two characters go too.') }
-            )
-    });
-    app.use(i18n);
-    app.mount(root);
+    const { unmount } = mountComponent(() =>
+        h(
+            ConfirmModal,
+            {
+                open: open.value,
+                title: 'Delete world',
+                message: 'This is for good.',
+                cancelLabel: 'Cancel',
+                confirmLabel: 'Delete',
+                cancelAction: 'cancel-delete',
+                confirmAction: 'confirm-delete',
+                'data-modal': 'test',
+                onConfirm: () => events.push('confirm'),
+                onCancel: () => events.push('cancel'),
+                ...extra
+            },
+            { default: () => h('p', { 'data-extra': '' }, 'Two characters go too.') }
+        )
+    );
     await nextTick();
     await nextTick();
     const dialog = document.body.querySelector<HTMLElement>('[role="dialog"]');
     if (!dialog) throw new Error('no dialog');
-    return { dialog, events };
+    return { dialog, events, unmount };
 }
 
 const click = (dialog: HTMLElement, selector: string) => dialog.querySelector<HTMLElement>(selector)?.click();
@@ -68,7 +55,7 @@ describe('ConfirmModal', () => {
     it('shows an icon only when given one', async () => {
         const plain = await mountConfirm();
         expect(plain.dialog.querySelector('[data-action="confirm-delete"] i')).toBeNull();
-        app?.unmount();
+        plain.unmount();
         const { dialog } = await mountConfirm({ icon: 'fas fa-trash-alt' });
         expect(dialog.querySelector('[data-action="confirm-delete"] i')?.className).toBe('fas fa-trash-alt');
     });

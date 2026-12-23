@@ -1,23 +1,14 @@
 import type { ImagePickerBlock } from '@/blocks/image-picker';
-import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import ImagePickerView from './ImagePickerView.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(block: ImagePickerBlock) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
-    app = createApp({ render: () => h(ImagePickerView, { block }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(() => h(ImagePickerView, { block }), { pinia: true }));
 }
 
 const find = <T extends HTMLElement = HTMLElement>(selector: string) => document.body.querySelector<T>(selector);
@@ -34,10 +25,6 @@ const BLOCK: ImagePickerBlock = {
 
 describe('ImagePickerView', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('shows Anonymous with no caption until an image is picked, and no URL field unless allowed', () => {
         mount(BLOCK);

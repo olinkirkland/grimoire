@@ -1,13 +1,12 @@
-import i18n from '@/i18n/locale';
 import { testStorage } from '@/utils/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
 import { chooseOption, selectValue } from '@/utils/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage-util';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref, type Component } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick, ref, type Component } from 'vue';
 import TextFieldForm from './TextFieldForm.vue';
 import TextListForm from './TextListForm.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
 const WORLD = {
     schemaVersion: 1,
@@ -19,34 +18,23 @@ const WORLD = {
     steps: [{ id: 'one', label: 'One', blocks: [{ type: 'text-field', label: 'Name', bind: 'name' }] }]
 };
 
-let unmount: () => void = () => {};
-
 function mountForm(form: Component, block: unknown) {
-    const root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     useDesignerStore().open('mine');
     const current = ref(block);
     const emitted: unknown[] = [];
-    const app = createApp({
-        render: () =>
+    const { root, unmount } = mountComponent(
+        () =>
             h(form, {
                 block: current.value,
                 onUpdate: (next: unknown) => {
                     emitted.push(next);
                     current.value = next;
                 }
-            })
-    });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
-    unmount = () => {
-        app.unmount();
-        root.remove();
-    };
-    return { root, last: () => emitted[emitted.length - 1] };
+            }),
+        { pinia }
+    );
+    return { root, unmount, last: () => emitted[emitted.length - 1] };
 }
 
 async function type(root: HTMLElement, selector: string, value: string) {
@@ -83,7 +71,6 @@ describe('suggestion fields', () => {
         localStorage.clear();
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
-    afterEach(() => unmount());
 
     it('offers a suggestion type on an Input Text, (None) by default', async () => {
         const { root, last } = mountForm(TextFieldForm, BLOCK);
@@ -155,7 +142,7 @@ describe('suggestion fields', () => {
         expect(empty.root.querySelector('[data-field="suggestion-type"]')).toBeNull();
         await tick(empty.root, '[data-field="suggestion-enabled"]', false);
         expect(empty.last()).toEqual(LIST);
-        unmount();
+        empty.unmount();
 
         const filled = mountForm(TextListForm, {
             type: 'text-list',
@@ -170,7 +157,7 @@ describe('suggestion fields', () => {
     it('offers the entry mode on an Input Text List only', () => {
         const field = mountForm(TextFieldForm, { ...BLOCK, suggestion: { type: 'list', lists: [] } });
         expect(field.root.querySelector('[data-field="suggestion-mode"]')).toBeNull();
-        unmount();
+        field.unmount();
         const list = mountForm(TextListForm, { ...LIST, suggestion: { enabled: true, lists: [] } });
         expect(list.root.querySelector('[data-field="suggestion-mode"]')).not.toBeNull();
     });

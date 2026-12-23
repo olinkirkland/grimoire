@@ -36,7 +36,9 @@
 // Opens on click; with `hover` it also opens while the pointer is over it (for information only). Escape, a click
 // outside and a second click on the anchor close it. It opens below the anchor, or above when there is no room.
 // Under 768px the same content opens as a modal instead (`label` is its title).
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, shallowRef, useId, watch } from 'vue';
+import { useDismiss } from '@/composables/use-dismiss';
+import { useEventListener } from '@/composables/use-event-listener';
 import { choosePlacement, horizontalOffsets, POPOVER_GAP, type PopoverSide } from '@/utils/popover-placement';
 import Modal from './Modal.vue';
 
@@ -95,41 +97,31 @@ async function place() {
     offsets.value = horizontalOffsets(anchor, box.width, window.innerWidth);
 }
 
-function onDocumentClick(event: MouseEvent) {
-    if (narrow.value || !root.value || !(event.target instanceof Node) || root.value.contains(event.target)) return;
-    close();
-}
+// Under 768px the modal decides what a click outside does. Escape is not kept from the rest of the page.
+useDismiss({
+    open: isOpen,
+    close,
+    inside: () => [root.value],
+    press: 'click',
+    pressCloses: () => !narrow.value,
+    escape: true
+});
 
-function onKey(event: KeyboardEvent) {
-    if (event.key === 'Escape') close();
-}
-
-let media: MediaQueryList | null = null;
+const media = shallowRef<MediaQueryList | null>(null);
 function onMedia(event: { matches: boolean }) {
     narrow.value = event.matches;
     if (event.matches) hovered.value = false;
 }
 
 watch(isOpen, (open) => {
-    const method = open ? 'addEventListener' : 'removeEventListener';
-    document[method]('click', onDocumentClick as EventListener, true);
-    document[method]('keydown', onKey as EventListener);
     if (open) place();
 });
 
 onMounted(() => {
-    media = window.matchMedia?.('(max-width: 767px)') ?? null;
-    if (media) {
-        onMedia(media);
-        media.addEventListener('change', onMedia);
-    }
+    media.value = window.matchMedia?.('(max-width: 767px)') ?? null;
+    if (media.value) onMedia(media.value);
 });
-
-onBeforeUnmount(() => {
-    media?.removeEventListener('change', onMedia);
-    document.removeEventListener('click', onDocumentClick as EventListener, true);
-    document.removeEventListener('keydown', onKey as EventListener);
-});
+useEventListener(media, 'change', onMedia);
 </script>
 
 <style scoped lang="scss">

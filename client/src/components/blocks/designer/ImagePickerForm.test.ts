@@ -1,27 +1,20 @@
-import i18n from '@/i18n/locale';
 import { useDesignerStore } from '@/store/designer-store';
 import { IMAGE_IDS } from '@/utils/images';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import ImagePickerForm from './ImagePickerForm.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(block: Record<string, unknown>) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     useDesignerStore().open('mine');
     const current = ref<unknown>(block);
-    app = createApp({
-        render: () => h(ImagePickerForm, { block: current.value, onUpdate: (next: unknown) => (current.value = next) })
-    });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(
+        () => h(ImagePickerForm, { block: current.value, onUpdate: (next: unknown) => (current.value = next) }),
+        { pinia }
+    ));
     return current;
 }
 
@@ -38,10 +31,6 @@ async function click(selector: string) {
 
 describe('ImagePickerForm', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('counts the available images and opens the chooser', async () => {
         const images = ['woodland.badger-lord', 'doskvol.skovlander-cutter', 'doskvol.tycherosi-whisper'];

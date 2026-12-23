@@ -72,11 +72,12 @@ import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
 import JsonTree from '@/components/ui/JsonTree.vue';
+import { useEventListener } from '@/composables/use-event-listener';
 import { useCharacterStore } from '@/store/character-store';
 import { useDebugStore } from '@/store/debug-store';
 import { useWorldStore } from '@/store/world-store';
 import { inspectorKeyAction } from '@/utils/inspector-keys';
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
@@ -167,8 +168,7 @@ function onKeydown(event: KeyboardEvent) {
     open.value = action === 'toggle' ? !open.value : false;
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown));
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
+useEventListener(window, 'keydown', onKeydown);
 
 defineExpose({ open });
 </script>

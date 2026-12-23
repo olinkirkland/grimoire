@@ -1,20 +1,16 @@
-import i18n from '@/i18n/locale';
-import { createPinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type Component } from 'vue';
+import { h, nextTick, type Component } from 'vue';
 import InputGroup from '@/components/ui/InputGroup.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { NO_AUTOFILL } from './no-autofill';
+import { mountComponent } from './mount-component-test-helper';
 
 async function mount(component: Component, props: Record<string, unknown>) {
-    const root = document.createElement('div');
-    const app = createApp({ render: () => h(component, props) });
-    app.use(i18n).use(createPinia());
-    app.mount(root);
+    const { root, unmount } = mountComponent(() => h(component, props), { pinia: true });
     await nextTick();
-    return { root, app };
+    return { root, unmount };
 }
 
 function expectQuiet(element: Element | null) {
@@ -30,27 +26,25 @@ function expectQuiet(element: Element | null) {
 
 describe('shared text inputs', () => {
     it('InputGroup turns browser and password-manager autofill off', async () => {
-        const { root, app } = await mount(InputGroup, { modelValue: '', placeholder: 'Name' });
+        const { root } = await mount(InputGroup, { modelValue: '', placeholder: 'Name' });
         expectQuiet(root.querySelector('input'));
-        app.unmount();
     });
 
     it('designer TextInput (single and multi line) keeps data-field and turns autofill off', async () => {
         for (const multiline of [false, true]) {
-            const { root, app } = await mount(TextInput, { label: 'Name', value: '', name: 'name', multiline });
+            const { root, unmount } = await mount(TextInput, { label: 'Name', value: '', name: 'name', multiline });
             const field = root.querySelector('[data-field="name"]');
             expectQuiet(field);
             expect(field?.id).not.toMatch(/name/i);
-            app.unmount();
+            unmount();
         }
     });
 
     it('NumberInput and StringListInput turn autofill off too', async () => {
         const number = await mount(NumberInput, { label: 'Count', value: 1, name: 'count' });
         expectQuiet(number.root.querySelector('input'));
-        number.app.unmount();
+        number.unmount();
         const list = await mount(StringListInput, { label: 'Tags', value: ['a'], name: 'tags' });
         expectQuiet(list.root.querySelector('input'));
-        list.app.unmount();
     });
 });

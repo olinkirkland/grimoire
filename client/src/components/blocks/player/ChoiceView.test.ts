@@ -1,38 +1,26 @@
 import type { ChoiceBlock } from '@/blocks/choice';
-import i18n from '@/i18n/locale';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
-import { createPinia, setActivePinia } from 'pinia';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, type App } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { h, nextTick } from 'vue';
 import ChoiceView from './ChoiceView.vue';
+import { freshPinia, mountComponent } from '@/utils/mount-component-test-helper';
 
-let app: App | null = null;
 let root: HTMLElement;
 
 function mount(predicate: (block: ChoiceBlock) => boolean) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    const pinia = createPinia();
-    setActivePinia(pinia);
+    const pinia = freshPinia();
     const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
     const block = [...(world?.steps ?? []), ...(world?.talents ?? [])]
         .flatMap((owner) => owner.blocks ?? [])
         .find((candidate): candidate is ChoiceBlock => candidate.type === 'choice' && predicate(candidate));
     if (!block) throw new Error('fixture changed');
-    app = createApp({ render: () => h(ChoiceView, { block }) });
-    app.use(i18n);
-    app.use(pinia);
-    app.mount(root);
+    ({ root } = mountComponent(() => h(ChoiceView, { block }), { pinia }));
     return block;
 }
 
 describe('ChoiceView', () => {
     beforeEach(() => localStorage.clear());
-    afterEach(() => {
-        app?.unmount();
-        root.remove();
-    });
 
     it('renders path options as path cards and selects on click', async () => {
         const block = mount((candidate) => candidate.source === 'paths');

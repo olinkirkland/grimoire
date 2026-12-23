@@ -1,23 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, h, nextTick, ref, withDirectives } from 'vue';
+import { h, nextTick, ref, withDirectives } from 'vue';
 import Tooltip from './Tooltip.vue';
 import { vTooltip } from '@/directives/tooltip';
 import { TOOLTIP_DELAY, TOOLTIP_ID, tooltipState } from '@/controllers/tooltip';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 let root: HTMLElement;
-let app: ReturnType<typeof createApp> | undefined;
+let unmount: () => void;
 const text = ref<string | undefined>('Move up');
 
 function mount(attrs: Record<string, string> = {}) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
-    app = createApp({
-        render: () => [
-            withDirectives(h('button', { class: 'anchor', ...attrs }, '↑'), [[vTooltip, text.value]]),
-            h(Tooltip, { id: TOOLTIP_ID, text: tooltipState.text, anchor: tooltipState.anchor })
-        ]
-    });
-    app.mount(root);
+    ({ root, unmount } = mountComponent(() => [
+        withDirectives(h('button', { class: 'anchor', ...attrs }, '↑'), [[vTooltip, text.value]]),
+        h(Tooltip, { id: TOOLTIP_ID, text: tooltipState.text, anchor: tooltipState.anchor })
+    ]));
 }
 
 const anchor = () => root.querySelector<HTMLButtonElement>('.anchor')!;
@@ -35,8 +31,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-    app?.unmount();
-    root.remove();
+    unmount();
     vi.useRealTimers();
 });
 
@@ -124,8 +119,7 @@ describe('Tooltip', () => {
         anchor().dispatchEvent(new Event('pointerenter'));
         await wait(TOOLTIP_DELAY);
         expect(panel()).not.toBeNull();
-        app?.unmount();
-        app = undefined;
+        unmount();
         expect(tooltipState.anchor).toBeNull();
     });
 });

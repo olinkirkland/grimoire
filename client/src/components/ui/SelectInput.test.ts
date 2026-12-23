@@ -1,8 +1,8 @@
-import i18n from '@/i18n/locale';
 import { chooseOption, selectEntries, selectListbox, selectValue } from '@/utils/select-input-test-helper';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createApp, h, nextTick, ref } from 'vue';
+import { describe, expect, it } from 'vitest';
+import { h, nextTick, ref } from 'vue';
 import SelectInput, { type SelectOption } from './SelectInput.vue';
+import { mountComponent } from '@/utils/mount-component-test-helper';
 
 const OPTIONS: SelectOption[] = [
     { value: 'apple', label: 'Apple' },
@@ -12,29 +12,23 @@ const OPTIONS: SelectOption[] = [
 ];
 
 let root: HTMLElement;
-let app: ReturnType<typeof createApp> | undefined;
 
 async function mount(initial: unknown, props: Record<string, unknown> = {}) {
-    root = document.createElement('div');
-    document.body.appendChild(root);
     const value = ref(initial);
     const emitted: (string | undefined)[] = [];
-    app = createApp({
-        render: () =>
-            h(SelectInput, {
-                label: 'Fruit',
-                name: 'fruit',
-                value: value.value,
-                options: OPTIONS,
-                ...props,
-                onUpdate: (next: string | undefined) => {
-                    emitted.push(next);
-                    value.value = next;
-                }
-            })
-    });
-    app.use(i18n);
-    app.mount(root);
+    ({ root } = mountComponent(() =>
+        h(SelectInput, {
+            label: 'Fruit',
+            name: 'fruit',
+            value: value.value,
+            options: OPTIONS,
+            ...props,
+            onUpdate: (next: string | undefined) => {
+                emitted.push(next);
+                value.value = next;
+            }
+        })
+    ));
     await nextTick();
     return { value, emitted };
 }
@@ -50,12 +44,6 @@ async function key(name: string, init: KeyboardEventInit = {}) {
     trigger().dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, ...init }));
     await nextTick();
 }
-
-afterEach(() => {
-    app?.unmount();
-    app = undefined;
-    root?.remove();
-});
 
 describe('SelectInput', () => {
     it('shows the chosen label on a combobox button wired to its label and listbox', async () => {
