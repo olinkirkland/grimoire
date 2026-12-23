@@ -208,6 +208,6 @@ describe('CharacterSheet', () => {
         const blank = show(portrait);
         expect(blank.querySelector('img')).toBeNull();
         expect(blank.querySelector('[data-image]')).not.toBeNull();
-        expect(show({ kind: 'image', image: 'high-fantasy.gnome-wizard' }).querySelector('img')).not.toBeNull();
+        expect(show({ kind: 'image', image: 'high-fantasy.genasi-sorcerer' }).querySelector('img')).not.toBeNull();
     });
 });

@@ -19,7 +19,7 @@ async function click(selector: string) {
 
 const BLOCK: ImagePickerBlock = {
     type: 'image-picker',
-    images: ['high-fantasy.dwarf-cleric', 'woodland.badger-lord'],
+    images: ['high-fantasy.dwarf-cleric', 'high-fantasy.tabaxi-ranger'],
     bind: 'identity.portrait'
 };
 
@@ -38,14 +38,11 @@ describe('ImagePickerView', () => {
         mount(BLOCK);
         await click('[data-action="choose-image"]');
         const categories = [...document.body.querySelectorAll('[data-pick-image] [data-image-category]')];
-        expect(categories.map((section) => section.getAttribute('data-image-category'))).toEqual([
-            'high-fantasy',
-            'woodland'
-        ]);
+        expect(categories.map((section) => section.getAttribute('data-image-category'))).toEqual(['high-fantasy']);
         expect(categories.every((section) => section.getAttribute('data-collapsible') === 'closed')).toBe(true);
         expect(categories[0].textContent?.trim()).toBe('High Fantasy');
         const tiles = [...document.body.querySelectorAll<HTMLButtonElement>('[data-pick-image] [data-image]')];
-        expect(tiles.map((tile) => tile.getAttribute('aria-label'))).toEqual(['dwarf-cleric.jpg', 'badger-lord.jpg']);
+        expect(tiles.map((tile) => tile.getAttribute('aria-label'))).toEqual(['dwarf-cleric.jpg', 'tabaxi-ranger.jpg']);
         expect(tiles.every((tile) => tile.textContent?.trim() === '')).toBe(true);
     });
 
@@ -55,31 +52,31 @@ describe('ImagePickerView', () => {
         const use = () => find<HTMLButtonElement>('[data-pick-image] [data-action="use"]');
         expect(use()?.disabled).toBe(true);
 
-        await click('[data-image="woodland.badger-lord"]');
-        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
+        await click('[data-image="high-fantasy.tabaxi-ranger"]');
+        expect(find('[data-image="high-fantasy.tabaxi-ranger"]')?.getAttribute('aria-pressed')).toBe('true');
         expect(useCharacterStore().character.fields['identity.portrait']).toBeUndefined();
         expect(find('[data-pick-image]')).not.toBeNull();
         expect(use()?.disabled).toBe(false);
 
         await click('[data-pick-image] [data-action="use"]');
-        expect(useCharacterStore().character.fields['identity.portrait']).toBe('woodland.badger-lord');
+        expect(useCharacterStore().character.fields['identity.portrait']).toBe('high-fantasy.tabaxi-ranger');
         expect(find('[data-pick-image]')).toBeNull();
         expect(root.querySelector('[data-image-current] img')?.getAttribute('src')).toMatch(
-            /portraits\/woodland\/badger-lord\.jpg$/
+            /portraits\/high-fantasy\/tabaxi-ranger\.jpg$/
         );
 
         // It reopens with the current image highlighted; Cancel drops a new highlight.
         await click('[data-action="choose-image"]');
-        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(find('[data-image="high-fantasy.tabaxi-ranger"]')?.getAttribute('aria-pressed')).toBe('true');
         expect(use()?.disabled).toBe(false);
         await click('[data-image="high-fantasy.dwarf-cleric"]');
-        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('false');
+        expect(find('[data-image="high-fantasy.tabaxi-ranger"]')?.getAttribute('aria-pressed')).toBe('false');
         await click('[data-pick-image] [data-action="cancel"]');
         expect(find('[data-pick-image]')).toBeNull();
-        expect(useCharacterStore().character.fields['identity.portrait']).toBe('woodland.badger-lord');
+        expect(useCharacterStore().character.fields['identity.portrait']).toBe('high-fantasy.tabaxi-ranger');
 
         await click('[data-action="choose-image"]');
-        expect(find('[data-image="woodland.badger-lord"]')?.getAttribute('aria-pressed')).toBe('true');
+        expect(find('[data-image="high-fantasy.tabaxi-ranger"]')?.getAttribute('aria-pressed')).toBe('true');
     });
 
     it('keeps the URL field on the step when allowed', async () => {
