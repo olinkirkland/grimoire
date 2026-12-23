@@ -3,7 +3,7 @@ import type { TextListBlock } from '@/blocks/text-list';
 import { useCharacterStore } from '@/store/character-store';
 import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick, type Component } from 'vue';
 import TextFieldView from './TextFieldView.vue';
 import TextListView from './TextListView.vue';
@@ -39,60 +39,43 @@ async function click(element: Element | null | undefined) {
     await nextTick();
 }
 
-describe('SuggestionFrame', () => {
+describe('List Suggestion', () => {
     beforeEach(() => localStorage.clear());
 
-    it('shows Randomize inside the input, and the badge, the prompt and the dialog button in the frame', () => {
+    it('shows Randomize and the dialog button inside the input, and no panel', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
-        const frame = root.querySelector('[data-suggestion]');
-        expect(frame?.textContent).toContain('Suggestion');
-        expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
-        expect(frame?.querySelector('[data-action="randomize"]')).toBeNull();
-        expect(frame?.querySelector('[data-action="suggestion-modal"] i.fa-external-link-square-alt')).not.toBeNull();
         const append = root.querySelector('.input-group .append');
-        expect(append?.querySelectorAll('button')).toHaveLength(1);
+        expect(append?.querySelectorAll('button')).toHaveLength(2);
         const randomize = append?.querySelector('[data-action="randomize"]');
         expect(randomize?.getAttribute('aria-label')).toBe('Randomize');
-        expect(randomize?.textContent?.trim()).toBe('');
         expect(randomize?.querySelector('i.fa-random')).not.toBeNull();
-    });
-
-    it('shows the whole prompt in a tooltip only when it is cut off', async () => {
-        const pinia = setup();
-        const block = worldBlock<TextFieldBlock>('heritage.name');
-        mount(TextFieldView, block, pinia);
-        const prompt = root.querySelector('[data-suggestion-text]') as HTMLElement;
-        const sizes = { scrollWidth: 300 };
-        Object.defineProperty(prompt, 'scrollWidth', { get: () => sizes.scrollWidth });
-        Object.defineProperty(prompt, 'clientWidth', { get: () => 200 });
-        prompt.dispatchEvent(new Event('pointerenter'));
-        await nextTick();
-        expect(prompt.dataset.tooltip).toBe(block.suggestion?.text);
-        sizes.scrollWidth = 200;
-        prompt.dispatchEvent(new Event('pointerenter'));
-        await nextTick();
-        expect(prompt.dataset.tooltip).toBe('');
-    });
-
-    it('shows no frame when there is neither a prompt nor a dialog', () => {
-        const pinia = setup();
-        const block = worldBlock<TextFieldBlock>('heritage.name');
-        block.suggestion = { type: 'list', lists: ['story.traits'] };
-        mount(TextFieldView, block, pinia);
+        expect(append?.querySelector('[data-action="suggestion-modal"] i.fa-external-link-square-alt')).not.toBeNull();
         expect(root.querySelector('[data-suggestion]')).toBeNull();
-        expect(root.querySelector('.input-group [data-action="randomize"]')).not.toBeNull();
+        expect(root.textContent).not.toContain(block.suggestion?.text);
     });
 
-    it('keeps the frame for the dialog button when there is no prompt', () => {
+    it("shows the designer's prompt at the top of the dialog", async () => {
+        const pinia = setup();
+        const block = worldBlock<TextFieldBlock>('heritage.name');
+        mount(TextFieldView, block, pinia);
+        await click(root.querySelector('[data-action="suggestion-modal"]'));
+        await nextTick();
+        const prompt = () => document.body.querySelector('[data-suggestion-modal] [data-suggestion-prompt]');
+        expect(prompt()?.textContent).toBe(block.suggestion?.text);
+        expect(prompt()?.previousElementSibling).toBeNull();
+    });
+
+    it('shows no prompt in the dialog when the designer wrote none', async () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         delete block.suggestion?.text;
         mount(TextFieldView, block, pinia);
-        const frame = root.querySelector('[data-suggestion]');
-        expect(frame?.querySelector('[data-suggestion-text]')).toBeNull();
-        expect(frame?.querySelector('[data-action="suggestion-modal"]')).not.toBeNull();
+        await click(root.querySelector('[data-action="suggestion-modal"]'));
+        await nextTick();
+        expect(document.body.querySelector('[data-suggestion-modal]')).not.toBeNull();
+        expect(document.body.querySelector('[data-suggestion-prompt]')).toBeNull();
     });
 
     it('randomize replaces an Input Text value with a filled template', async () => {
@@ -124,14 +107,12 @@ describe('SuggestionFrame', () => {
         expect(root.querySelector('[data-suggestion]')).toBeNull();
     });
 
-    it('puts the frame below an Input Text List, with buttons inside the entries inputs', () => {
+    it('puts the buttons inside each input of an Input Text List, and shows no panel', () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
         mount(TextListView, block, pinia);
-        const frame = root.querySelector('[data-suggestion]');
-        expect(frame?.querySelector('[data-suggestion-text]')?.textContent?.trim()).toBe(block.suggestion?.text);
-        expect(frame?.querySelector('button')).toBeNull();
-        expect(frame?.compareDocumentPosition(root.querySelector('ul') as Node)).toBe(Node.DOCUMENT_POSITION_PRECEDING);
+        expect(root.querySelector('[data-suggestion]')).toBeNull();
+        expect(root.textContent).not.toContain(block.suggestion?.text);
         const entries = [...root.querySelectorAll('li')];
         expect(entries).toHaveLength(3);
         for (const [index, entry] of entries.entries()) {
@@ -168,7 +149,6 @@ describe('SuggestionFrame', () => {
         const block = worldBlock<TextListBlock>('personality.features');
         block.suggestion = { enabled: true, lists: ['story.traits'] };
         mount(TextListView, block, pinia);
-        expect(root.querySelector('[data-suggestion]')).toBeNull();
         await click(root.querySelectorAll('li')[2].querySelector('[data-action="randomize"]'));
         const filled = field('personality.features') as string[];
         expect(filled.slice(0, 2)).toEqual(['', '']);
@@ -177,17 +157,19 @@ describe('SuggestionFrame', () => {
 
     it("the modal's Use fills the entry it was opened from", async () => {
         const pinia = setup();
-        mount(TextListView, worldBlock<TextListBlock>('personality.features'), pinia);
+        const block = worldBlock<TextListBlock>('personality.features');
+        mount(TextListView, block, pinia);
         await click(root.querySelectorAll('li')[0].querySelector('[data-action="suggestion-modal"]'));
         await nextTick();
         const modal = document.body.querySelector('[data-suggestion-modal]');
+        expect(modal?.querySelector('[data-suggestion-prompt]')?.textContent).toBe(block.suggestion?.text);
         const preview = modal?.querySelector('[data-preview]')?.textContent ?? '';
         expect(preview).toMatch(/ and /);
         await click(modal?.querySelector('[data-action="use-suggestion"]'));
         expect(field('personality.features')).toEqual([preview]);
     });
 
-    it('the modal rolls one row per template list, locks rows and uses the preview', async () => {
+    it('the modal shows one box per template list, locks words and uses the result', async () => {
         const pinia = setup();
         mount(TextFieldView, worldBlock<TextFieldBlock>('heritage.name'), pinia);
         await click(root.querySelector('[data-action="suggestion-modal"]'));
@@ -208,11 +190,44 @@ describe('SuggestionFrame', () => {
         const before = word();
         await click(rows[0].querySelector('[data-action="lock"]'));
         expect(rows[0].querySelector<HTMLButtonElement>('[data-action="reroll"]')?.disabled).toBe(true);
+        expect(rows[0].querySelector('[data-action="reroll"]')?.textContent).toBe(before);
+        expect(rows[0].querySelector('[data-word-list]')?.textContent).toBe('Folk');
+        await click(modal?.querySelector('[data-action="roll-all"]'));
         expect(word()).toBe(before);
 
         const preview = modal?.querySelector('[data-preview]')?.textContent ?? '';
         expect(preview).toContain(before ?? '?');
         await click(modal?.querySelector('[data-action="use-suggestion"]'));
         expect(field('heritage.name')).toBe(preview);
+    });
+
+    it('a click on a word rerolls only that word, and Roll All rolls every unlocked one', async () => {
+        const pinia = setup();
+        mount(TextFieldView, worldBlock<TextFieldBlock>('heritage.name'), pinia);
+        await click(root.querySelector('[data-action="suggestion-modal"]'));
+        await nextTick();
+        const modal = document.body.querySelector('[data-suggestion-modal]');
+        const words = () => [...(modal?.querySelectorAll('[data-word]') ?? [])].map((word) => word.textContent);
+        const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+        const rollAll = modal?.querySelector<HTMLButtonElement>('[data-action="roll-all"]');
+        await click(rollAll);
+        const first = words();
+
+        random.mockReturnValue(0.999);
+        await click(modal?.querySelector('[data-row="heritage.mood"] [data-action="reroll"]'));
+        const second = words();
+        expect(second[0]).toBe(first[0]);
+        expect(second[1]).not.toBe(first[1]);
+        expect(second[2]).toBe(first[2]);
+
+        await click(modal?.querySelector('[data-row="heritage.folk"] [data-action="lock"]'));
+        await click(rollAll);
+        expect(words()[0]).toBe(first[0]);
+        expect(words()[2]).not.toBe(first[2]);
+
+        for (const id of ['heritage.mood', 'heritage.land'])
+            await click(modal?.querySelector(`[data-row="${id}"] [data-action="lock"]`));
+        expect(rollAll?.disabled).toBe(true);
+        random.mockRestore();
     });
 });

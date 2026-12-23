@@ -1,5 +1,18 @@
 <template>
     <Modal :open="open" :title="t('Create.Suggestion.title')" data-suggestion-modal @close="emit('close')">
+        <p v-if="prompt" class="secondary" data-suggestion-prompt>{{ prompt }}</p>
+        <ul class="suggestion-modal__words flex flex-wrap justify-center gap-3">
+            <SuggestionWord
+                v-for="id in rows"
+                :key="id"
+                :label="listLabel(id)"
+                :word="words[id]"
+                :locked="locked.has(id)"
+                :data-row="id"
+                @reroll="reroll(id)"
+                @toggle-lock="toggleLock(id)"
+            />
+        </ul>
         <SelectInput
             v-if="templates.length > 1"
             :label="t('Create.Suggestion.template')"
@@ -8,38 +21,19 @@
             :options="templateOptions"
             @update="onTemplate($event)"
         />
-        <ul class="suggestion-modal__rows flex flex-col gap-2">
-            <li v-for="id in rows" :key="id" class="suggestion-modal__row p-3" :data-row="id">
-                <div class="flex items-center gap-3">
-                    <div class="flex flex-col grow min-w-0">
-                        <small class="small-heading">{{ listLabel(id) }}</small>
-                        <span data-word>{{ words[id] ?? '—' }}</span>
-                    </div>
-                    <Button
-                        icon
-                        :disabled="locked.has(id)"
-                        v-tooltip="t('Create.Suggestion.reroll', { list: listLabel(id) })"
-                        :aria-label="t('Create.Suggestion.reroll', { list: listLabel(id) })"
-                        data-action="reroll"
-                        @click="reroll(id)"
-                    >
-                        <i class="fas fa-random"></i>
-                    </Button>
-                    <Button
-                        icon
-                        :pressed="locked.has(id)"
-                        v-tooltip="lockLabel(id)"
-                        :aria-label="lockLabel(id)"
-                        :aria-pressed="locked.has(id)"
-                        data-action="lock"
-                        @click="toggleLock(id)"
-                    >
-                        <i class="fas" :class="locked.has(id) ? 'fa-lock' : 'fa-lock-open'"></i>
-                    </Button>
-                </div>
-            </li>
-        </ul>
-        <p class="mt-5 suggestion-modal__preview" data-preview>{{ preview }}</p>
+        <div class="flex items-center justify-center gap-4 mt-3">
+            <p class="suggestion-modal__preview min-w-0" data-preview>{{ preview }}</p>
+            <Button
+                icon
+                :disabled="!canRollAll"
+                v-tooltip="t('Create.Suggestion.roll-all')"
+                :aria-label="t('Create.Suggestion.roll-all')"
+                data-action="roll-all"
+                @click="rollAll"
+            >
+                <i class="fas fa-dice"></i>
+            </Button>
+        </div>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">
@@ -65,14 +59,17 @@ import {
 } from '@/utils/suggestion';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import SuggestionWord from './SuggestionWord.vue';
 
-// Building a suggestion by hand: a template (with 2+), one row per list it uses with that list's current word,
-// re-roll and lock, the result as it stands and "Use", which hands it to the field.
+// Building a suggestion by hand: the designer's prompt, one box per list the template uses (its current word, which
+// rolls a new one, and a lock), the template (with 2+), the result as it stands with Roll All, and "Use", which hands
+// the result to the field.
 const props = defineProps<{
     open: boolean;
     suggestion: SuggestionSource;
     lists: SuggestionLists;
     listLabels: Readonly<Record<string, string>>;
+    prompt?: string;
 }>();
 const emit = defineEmits<{ close: []; use: [text: string] }>();
 const { t } = useI18n();
@@ -86,7 +83,10 @@ const words = ref<SuggestionWords>({});
 const locked = ref(new Set<string>());
 const preview = computed(() => composeSuggestion(props.suggestion, template.value, words.value));
 
-/** Rolls every unlocked row's word. */
+/** Whether Roll All would change anything: some list has words and isn't locked. */
+const canRollAll = computed(() => rows.value.some((id) => words.value[id] !== undefined && !locked.value.has(id)));
+
+/** Rolls every unlocked list's word. */
 function rollAll() {
     words.value = { ...words.value, ...rollWords(rows.value, props.lists, words.value, locked.value) };
 }
@@ -125,26 +125,17 @@ function toggleLock(id: string) {
 function listLabel(id: string): string {
     return props.listLabels[id] ?? id;
 }
-
-function lockLabel(id: string): string {
-    const key = locked.value.has(id) ? 'Create.Suggestion.unlock' : 'Create.Suggestion.lock';
-    return t(key, { list: listLabel(id) });
-}
 </script>
 
 <style scoped lang="scss">
-.suggestion-modal__rows {
+.suggestion-modal__words {
     list-style: none;
-}
-
-.suggestion-modal__row {
-    background-color: var(--overlay);
-    border-radius: var(--radius);
 }
 
 .suggestion-modal__preview {
     font-style: italic;
     text-align: center;
     color: var(--primary-dark);
+    overflow-wrap: anywhere;
 }
 </style>

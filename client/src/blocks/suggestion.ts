@@ -4,7 +4,7 @@ import { templateListIds } from '@/utils/suggestion';
 import { z } from 'zod';
 
 const sourceShape = {
-    /** The prompt shown to players: above the buttons, or (per entry) as that entry's placeholder. */
+    /** The prompt shown to players: at the top of the Suggestion dialog, or (per entry) as that entry's placeholder. */
     text: gameTextSchema.optional(),
     /** World Data list ids the words come from. */
     lists: z.array(dataIdSchema),
@@ -94,7 +94,7 @@ export type SuggestionMode = (typeof SUGGESTION_MODES)[number];
 
 /**
  * An Input Text List's suggestion. "same" (the default): the top-level lists and templates serve every entry.
- * "per-entry": `entries[i]` serves entry i, one per fixed entry; the top-level prompt stays above the list. An entry
+ * "per-entry": `entries[i]` serves entry i, one per fixed entry; the top-level prompt opens every entry's dialog. An entry
  * with no lists only lends its prompt, as the entry's placeholder.
  * Each mode's fields are kept while the other is chosen, so switching back loses nothing.
  */

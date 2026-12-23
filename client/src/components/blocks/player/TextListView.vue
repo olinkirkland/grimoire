@@ -12,6 +12,7 @@
                         <SuggestionButtons
                             :entry="index + 1"
                             :suggestion="suggestions[index]"
+                            :prompt="block.suggestion?.text"
                             @fill="(text: string) => onInput(index, text)"
                         />
                     </template>
@@ -37,11 +38,6 @@
                 <span>{{ t('Create.TextList.add') }}</span>
             </Button>
         </div>
-        <SuggestionFrame
-            v-if="block.suggestion?.enabled && block.suggestion.text"
-            :text="block.suggestion.text"
-            one-line
-        />
     </Card>
 </template>
 
@@ -56,14 +52,13 @@ import { listEntries } from '@/utils/effects';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SuggestionButtons from './SuggestionButtons.vue';
-import SuggestionFrame from './SuggestionFrame.vue';
 import { useCharacterFields, useStringListField } from './use-field';
 
 // One card per question: numbered input groups (#1, #2, …) in a row of three, one column on mobile. With a
-// suggestion, its frame (ribbon + prompt) sits below the list and each entry has its own Randomize and dialog
-// buttons inside its input (InputGroup's append slot), which fill that entry: from the shared suggestion, or from the
-// entry's own ("Different per entry"). Entries the character's path and talents add follow, each naming its source:
-// they can't be edited, don't count against the list's entries and are never saved.
+// suggestion, each entry has its own Randomize and dialog buttons inside its input (InputGroup's append slot), which fill
+// that entry: from the shared suggestion, or from the entry's own ("Different per entry"). Entries the character's path
+// and talents add follow, each naming its source: they can't be edited, don't count against the list's entries and are
+// never saved.
 const props = defineProps<{ block: TextListBlock }>();
 const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();

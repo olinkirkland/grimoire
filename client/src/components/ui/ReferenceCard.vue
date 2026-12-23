@@ -1,11 +1,11 @@
 <template>
     <Card class="card--reference">
-        <div class="reference-card__body w-full" :class="{ 'reference-card__body--row gap-1': row }">
+        <div class="reference-card__body w-full">
             <!-- Beside running text, the margin centers the ribbon on the first line and keeps it within that line. -->
             <h5
                 v-if="label"
-                class="reference-card__ribbon"
-                :class="[`reference-card__ribbon--${color ?? 'surface'}`, { 'mt-0.5': !row }]"
+                class="reference-card__ribbon mt-0.5"
+                :class="`reference-card__ribbon--${color ?? 'surface'}`"
             >
                 {{ label }}
             </h5>
@@ -18,9 +18,8 @@
 import Card from './Card.vue';
 
 // A step's instructions. With a `label`, it opens with a notched ribbon (in the `color` family, `surface` by
-// default) that the first line of text runs on from; without one, it is plain text on the card. With `row` the ribbon
-// and the content share one centered row.
-defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface'; row?: boolean }>();
+// default) that the first line of text runs on from; without one, it is plain text on the card.
+defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface' }>();
 </script>
 
 <style lang="scss" scoped>
@@ -31,17 +30,8 @@ defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface'; row?:
 
 .reference-card__ribbon {
     float: left;
-    // Lined up by its margin or its row, not by the offset of a ribbon inside running text
+    // Lined up by its margin, not by the offset of a ribbon inside running text
     top: 0;
-}
-
-.reference-card__body--row {
-    display: flex;
-    align-items: center;
-
-    .reference-card__ribbon {
-        flex-shrink: 0;
-    }
 }
 
 .reference-card__ribbon--primary {
