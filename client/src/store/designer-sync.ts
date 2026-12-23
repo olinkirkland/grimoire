@@ -1,4 +1,8 @@
-import { documentText, rawSteps } from '@/utils/designer-draft';
+import { rawItems } from '@/utils/designer-catalog';
+import { rawLists } from '@/utils/designer-data';
+import { documentText, ownerBlocks, rawSteps, type BlockOwner } from '@/utils/designer-draft';
+import { rawListItems } from '@/utils/list-items';
+import { record } from '@/utils/record';
 import type { WorldDocument } from '@/utils/world-library';
 import { watch, type Ref } from 'vue';
 import type { DesignerPanel, DesignerSelection, DesignerView } from './designer-types';
@@ -15,6 +19,50 @@ interface SyncContext {
     talentIndex: Ref<number>;
     selection: Ref<DesignerSelection>;
     selectCatalog: () => void;
+    /** Forgets the undo history, which belongs to the draft that was replaced. */
+    clearHistory: () => void;
+}
+
+/** Whether the block at `place` (its index in the owner's blocks, then in each frame down to it) is in the draft. */
+function blockExists(document: WorldDocument, owner: BlockOwner, place: readonly number[]): boolean {
+    let blocks: unknown = ownerBlocks(document, owner);
+    for (const [depth, index] of place.entries()) {
+        if (!Array.isArray(blocks) || !Number.isInteger(index) || index < 0 || index >= blocks.length) return false;
+        if (depth === place.length - 1) return true;
+        const frame = record(blocks[index]);
+        blocks = frame?.type === 'frame' ? (Array.isArray(frame.blocks) ? frame.blocks : []) : null;
+    }
+    return false;
+}
+
+/** Whether what the selection points at is still in the draft. */
+function selectionExists(document: WorldDocument, selection: DesignerSelection, owner: BlockOwner | null): boolean {
+    if (!selection) return false;
+    if (selection.kind === 'block') return owner !== null && blockExists(document, owner, selection.path);
+    if (selection.kind === 'path') return selection.index >= 0 && selection.index < rawItems(document, 'paths').length;
+    if (selection.kind === 'talent')
+        return selection.index >= 0 && selection.index < rawItems(document, 'talents').length;
+    if (!Object.prototype.hasOwnProperty.call(rawLists(document), selection.id)) return false;
+    return selection.item === undefined || selection.item < rawListItems(document, selection.id).length;
+}
+
+/**
+ * Shows something that exists after the draft was replaced: what was shown may have moved or gone. The step, talent
+ * page and selection stay when they are still there (`keepSelection`), else they move to the nearest one left.
+ */
+export function repairPlace(context: SyncContext, document: WorldDocument, keepSelection: boolean) {
+    const { panel, view, stepIndex, talentIndex, selection } = context;
+    stepIndex.value = Math.min(Math.max(stepIndex.value, 0), rawSteps(document).length - 1);
+    const talents = Array.isArray(document.talents) ? document.talents.length : 0;
+    if (talentIndex.value >= talents) {
+        talentIndex.value = -1;
+        if (view.value === 'talent') view.value = 'step';
+    }
+    let owner: BlockOwner | null = null;
+    if (view.value === 'talent' && talentIndex.value !== -1) owner = { kind: 'talent', index: talentIndex.value };
+    else if (view.value === 'step' && stepIndex.value !== -1) owner = { kind: 'step', index: stepIndex.value };
+    if (!keepSelection || !selectionExists(document, selection.value, owner)) selection.value = null;
+    if (panel.value === 'data') context.selectCatalog();
 }
 
 /**
@@ -22,7 +70,7 @@ interface SyncContext {
  * never touched: saving it replaces what the other tab saved.
  */
 export function followLibrary(context: SyncContext) {
-    const { worldId, draft, savedText, dirty, panel, view, stepIndex, talentIndex, selection } = context;
+    const { worldId, draft, savedText, dirty } = context;
     const worldStore = useWorldStore();
     watch(
         () => (worldId.value === null ? null : worldStore.rawOf(worldId.value)),
@@ -32,15 +80,8 @@ export function followLibrary(context: SyncContext) {
             if (!document || documentText(document) === savedText.value) return;
             draft.value = document;
             savedText.value = documentText(document);
-            // What was shown may have moved or gone.
-            selection.value = null;
-            stepIndex.value = Math.min(Math.max(stepIndex.value, 0), rawSteps(document).length - 1);
-            const talents = Array.isArray(document.talents) ? document.talents.length : 0;
-            if (talentIndex.value >= talents) {
-                talentIndex.value = -1;
-                if (view.value === 'talent') view.value = 'step';
-            }
-            if (panel.value === 'data') context.selectCatalog();
+            context.clearHistory();
+            repairPlace(context, document, false);
         }
     );
 }

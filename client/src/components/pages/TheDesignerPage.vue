@@ -101,6 +101,7 @@ import WorldSettingsForm from '@/components/designer/WorldSettingsForm.vue';
 import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import Modal from '@/components/ui/Modal.vue';
+import { useDesignerUndo } from '@/composables/use-designer-undo';
 import { useEventListener } from '@/composables/use-event-listener';
 import { PageName } from '@/router/page-name';
 import { useDesignerStore } from '@/store/designer-store';
@@ -275,6 +276,7 @@ function onKeydown(event: KeyboardEvent) {
     designer.clearSelection();
 }
 
+useDesignerUndo();
 useEventListener(window, 'beforeunload', onBeforeUnload);
 useEventListener(document, 'pointerdown', onPointerDown);
 useEventListener(document, 'keydown', onKeydown);

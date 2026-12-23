@@ -264,6 +264,8 @@
         },
         "no-problems": "No problems",
         "more-problems": "+{count} other problem | +{count} other problems",
+        "undo": "Undo",
+        "redo": "Redo",
         "save": "Save",
         "save-unsaved": "Save (unsaved changes)",
         "export": "Export JSON",

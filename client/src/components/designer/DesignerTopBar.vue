@@ -24,6 +24,27 @@
             </ButtonBar>
         </div>
         <div class="designer-bar__side flex items-center justify-end gap-3 min-w-0">
+            <!-- The tooltips sit on the wrappers: a disabled button gets no pointer events (see the style). -->
+            <span class="designer-bar__problems" v-tooltip="t('Designer.undo')">
+                <Button
+                    :disabled="!designer.canUndo"
+                    :aria-label="t('Designer.undo')"
+                    data-action="undo"
+                    @click="designer.undo()"
+                >
+                    <i class="fas fa-undo" aria-hidden="true"></i>
+                </Button>
+            </span>
+            <span class="designer-bar__problems" v-tooltip="t('Designer.redo')">
+                <Button
+                    :disabled="!designer.canRedo"
+                    :aria-label="t('Designer.redo')"
+                    data-action="redo"
+                    @click="designer.redo()"
+                >
+                    <i class="fas fa-redo" aria-hidden="true"></i>
+                </Button>
+            </span>
             <Button
                 v-tooltip="t('Designer.Settings.title')"
                 :aria-label="t('Designer.Settings.title')"
@@ -32,7 +53,6 @@
             >
                 <i class="fas fa-tools" aria-hidden="true"></i>
             </Button>
-            <!-- The tooltip sits on the wrapper: a disabled button gets no pointer events (see the style). -->
             <span class="designer-bar__problems" v-tooltip="problemsTooltip">
                 <Button
                     :disabled="!problems"
@@ -68,7 +88,7 @@ import type { DesignerMode } from '@/store/designer-types';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: Exit and the world's name, the Edit/Test toggle (centered), then Properties (icon-only),
+// The designer's top bar: Exit and the world's name, the Edit/Test toggle (centered), then Undo and Redo and Properties (icon-only),
 // the problem count and Save. Each button is the page's to carry out (they may need a dialog).
 const emit = defineEmits<{ save: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
