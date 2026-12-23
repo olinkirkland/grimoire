@@ -5,6 +5,8 @@ import {
     listItemFields,
     listItemIdProblem,
     payloadPreview,
+    listColumns,
+    idTrail,
     setListItemId
 } from './list-items';
 import type { WorldDocument } from './world-library';
@@ -63,5 +65,25 @@ describe('list items', () => {
         expect(payloadPreview(undefined)).toBe('');
         expect(payloadPreview(['a', { b: 1 }])).toBe('["a",{"b":1}]');
         expect(payloadPreview(null)).toBe('null');
+    });
+
+    it('shows description and payload columns only when some item has one', () => {
+        const plain = { id: 'a', label: 'a' };
+        expect(listColumns([plain])).toEqual(['id', 'name']);
+        expect(listColumns([plain, { ...plain, description: '   ' }])).toEqual(['id', 'name']);
+        expect(listColumns([plain, { ...plain, description: 'x' }])).toEqual(['id', 'name', 'description']);
+        expect(listColumns([{ ...plain, payload: 0 }])).toEqual(['id', 'name', 'payload']);
+        expect(listColumns([{ ...plain, payload: null }])).toEqual(['id', 'name', 'payload']);
+        expect(listColumns([{ ...plain, description: 'x', payload: {} }])).toEqual([
+            'id',
+            'name',
+            'description',
+            'payload'
+        ]);
+    });
+
+    it('splits a dotted id into a trail', () => {
+        expect(idTrail('story.backgrounds')).toBe('story · backgrounds');
+        expect(idTrail('traits')).toBe('traits');
     });
 });

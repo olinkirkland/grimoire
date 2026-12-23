@@ -1,17 +1,18 @@
 <template>
     <div class="list-table" role="table" :aria-label="t('Designer.ListData.items')" data-list-table>
-        <div class="list-table__row list-table__head" role="row">
-            <span v-for="column in COLUMNS" :key="column" class="list-table__cell px-2.5 py-2" role="columnheader">
+        <div class="list-table__row list-table__head" role="row" :style="{ gridTemplateColumns: template }">
+            <span v-for="column in columns" :key="column" class="list-table__cell px-2.5 py-2" role="columnheader">
                 {{ t(`Designer.ListItem.column.${column}`) }}
             </span>
         </div>
-        <div ref="body" class="flex flex-col" role="rowgroup" data-list-items>
+        <div ref="body" class="list-table__body flex flex-col" role="rowgroup" data-list-items>
             <div
                 v-for="(item, index) in items"
                 :key="index"
                 class="list-table__row list-table__item drag-host relative"
                 :class="{ 'list-table__item--selected': index === selected }"
                 role="row"
+                :style="{ gridTemplateColumns: template }"
                 tabindex="0"
                 :aria-selected="index === selected"
                 :data-list-item="index"
@@ -21,16 +22,21 @@
             >
                 <!-- Over the row's left edge, in the gutter, as on canvas blocks; the only place a row is grabbed. -->
                 <DragHandle class="list-table__handle" :item="item.label || item.id" />
-                <span class="list-table__cell list-table__id px-2.5 py-2" role="cell" data-cell="id">
+                <span class="list-table__cell list-table__id px-2.5 py-4" role="cell" data-cell="id">
                     <span class="list-table__clamp">{{ item.id }}</span>
                 </span>
-                <span class="list-table__cell px-2.5 py-2" role="cell" data-cell="name">
+                <span class="list-table__cell px-2.5 py-4" role="cell" data-cell="name">
                     <span class="list-table__clamp">{{ item.label }}</span>
                 </span>
-                <span class="list-table__cell px-2.5 py-2" role="cell" data-cell="description">
+                <span v-if="hasDescription" class="list-table__cell px-2.5 py-4" role="cell" data-cell="description">
                     <span class="list-table__clamp">{{ item.description }}</span>
                 </span>
-                <span class="list-table__cell list-table__payload px-2.5 py-2" role="cell" data-cell="payload">
+                <span
+                    v-if="hasPayload"
+                    class="list-table__cell list-table__payload px-2.5 py-4"
+                    role="cell"
+                    data-cell="payload"
+                >
                     <span class="list-table__clamp">{{ payloadPreview(item.payload) }}</span>
                 </span>
             </div>
@@ -40,19 +46,30 @@
 
 <script setup lang="ts">
 import DragHandle from '@/components/ui/DragHandle.vue';
-import { payloadPreview, type ListItemFields } from '@/utils/list-items';
-import { ref } from 'vue';
+import { listColumns, payloadPreview, type ListItemFields } from '@/utils/list-items';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSortableList } from '@/composables/use-sortable';
 
 // A list's items on the Data canvas as a table: id, name, description and payload (one line of JSON), each cell cut
 // to two lines. Clicking a row (or Enter on it) selects it, and its fields open in the drawer. Rows reorder by the
 // grip floating over their left edge.
-defineProps<{ items: ListItemFields[]; selected?: number }>();
+const props = defineProps<{ items: ListItemFields[]; selected?: number }>();
 const emit = defineEmits<{ select: [index: number]; reorder: [from: number, to: number] }>();
 const { t } = useI18n();
 
-const COLUMNS = ['id', 'name', 'description', 'payload'] as const;
+// Description and payload get a column only while some item has one; id and name share the freed room.
+const columns = computed(() => listColumns(props.items));
+const hasDescription = computed(() => columns.value.includes('description'));
+const hasPayload = computed(() => columns.value.includes('payload'));
+// The id column never drops below a readable width; names get more room than the one-line payload preview.
+const WIDTHS = {
+    id: 'minmax(13rem, 1fr)',
+    name: 'minmax(0, 1.6fr)',
+    description: 'minmax(0, 2fr)',
+    payload: 'minmax(0, 1fr)'
+} as const;
+const template = computed(() => columns.value.map((column) => WIDTHS[column]).join(' '));
 
 const body = ref<HTMLElement | null>(null);
 useSortableList(body, {
@@ -70,8 +87,13 @@ useSortableList(body, {
 
 .list-table__row {
     display: grid;
-    // The id column never drops below a readable width; names get more room than the one-line payload preview.
-    grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.6fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+// Rows sit a little apart; the divider is drawn in the gap under each, so a hovered or selected row's border
+// never touches it.
+.list-table__body {
+    gap: 0.6rem;
+    padding-top: 0.6rem;
 }
 
 .list-table__head {
@@ -85,9 +107,19 @@ useSortableList(body, {
 
 .list-table__item {
     border: 1px solid transparent;
-    border-bottom-color: var(--surface-border);
     border-radius: var(--radius);
     cursor: pointer;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -0.4rem;
+        height: 1px;
+        background-color: var(--surface-border);
+        pointer-events: none;
+    }
 
     &:hover {
         border-color: var(--primary);

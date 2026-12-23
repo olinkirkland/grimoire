@@ -116,6 +116,42 @@ describe('TheDesignerPage: Data ids', () => {
         expect(find('[data-data-item][aria-current], [data-data-item] [aria-current]')).not.toBeNull();
     });
 
+    it('shows the selected id as a trail under the heading and follows a change', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-filter="list"]');
+        await click('[data-data-item="list-story.traits"] [data-action="select-data"]');
+        expect(find('[data-data-id]')?.textContent).toBe('story · traits');
+        await retype('traits');
+        expect(find('[data-data-id]')?.textContent).toBe('traits');
+        await retype('a.b.c');
+        expect(find('[data-data-id]')?.textContent).toBe('a · b · c');
+    });
+
+    it('shows the description and payload columns of the items table only while some item has one', async () => {
+        await mountAt('/designer/mine');
+        await click('[data-panel="data"]');
+        await click('[data-filter="list"]');
+        await click('[data-action="new-data"]');
+        const columns = () => findAll('[data-list-table] [role="columnheader"]').length;
+        const cells = (cell: string) => findAll(`[data-list-item] [data-cell="${cell}"]`).length;
+        expect(columns()).toBe(2);
+        expect(cells('description') + cells('payload')).toBe(0);
+        const designer = useDesignerStore();
+        const id = designer.selection?.kind === 'list' ? designer.selection.id : '';
+        designer.setListItem(id, 0, 'description', 'Something');
+        await nextTick();
+        expect(columns()).toBe(3);
+        expect(cells('description')).toBe(1);
+        designer.setListItem(id, 0, 'payload', { a: 1 });
+        await nextTick();
+        expect(columns()).toBe(4);
+        designer.setListItem(id, 0, 'description', '  ');
+        await nextTick();
+        expect(columns()).toBe(3);
+        expect(cells('payload')).toBe(1);
+    });
+
     it('renames a selected list, keeping it selected', async () => {
         await mountAt('/designer/mine');
         await click('[data-panel="data"]');

@@ -182,3 +182,26 @@ export function payloadPreview(payload: unknown): string {
         return '';
     }
 }
+
+/** Whether an item has a description worth showing: not blank. */
+export function hasDescription(item: ListItemFields): boolean {
+    return !!item.description?.trim();
+}
+
+/** Whether an item has a payload: any JSON value (even `null` or `0`), only a missing one is none. */
+export function hasPayload(item: ListItemFields): boolean {
+    return payloadPreview(item.payload) !== '';
+}
+
+/** The columns a list's table shows: id and name always, description and payload only when some item has one. */
+export function listColumns(items: readonly ListItemFields[]): ('id' | 'name' | 'description' | 'payload')[] {
+    const columns: ('id' | 'name' | 'description' | 'payload')[] = ['id', 'name'];
+    if (items.some(hasDescription)) columns.push('description');
+    if (items.some(hasPayload)) columns.push('payload');
+    return columns;
+}
+
+/** A dotted id as its words joined by centered dots (`story.backgrounds` → `story · backgrounds`). */
+export function idTrail(id: string): string {
+    return id.split('.').join(' · ');
+}
