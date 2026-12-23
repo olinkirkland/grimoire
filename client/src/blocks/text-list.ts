@@ -2,6 +2,7 @@ import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
 import type { SuggestionSource } from '@/utils/suggestion';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { freshBind } from './default-refs';
 import { textListSuggestionSchema } from './suggestion';
 
 /** N inputs, fixed or growable up to `max`. */
@@ -60,6 +61,7 @@ export function entryPlaceholder(config: TextListBlock, index: number): string |
 export const textListBlock = {
     type: 'text-list',
     config: textListConfig,
+    defaultBlock: (refs) => ({ type: 'text-list', count: 3, bind: freshBind('list', refs.binds) }),
     refs: (config) => ({ bind: config.bind }),
     value: (config) => z.array(z.string()).max(textListLimit(config))
 } satisfies BlockType<TextListBlock>;

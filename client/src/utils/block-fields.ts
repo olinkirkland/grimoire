@@ -1,3 +1,4 @@
+import type { DraftRefs } from '@/blocks/default-refs';
 import { unknownImages } from '@/blocks/image-picker';
 import { blockSchema, getBlockType } from '@/blocks/registry';
 import { formatJsonPath } from './json-path';
@@ -65,14 +66,6 @@ export function blockIssues(block: unknown): BlockIssue[] {
         }));
     }
     return result.error.issues.map((issue) => ({ path: formatJsonPath(issue.path), message: issue.message }));
-}
-
-/** What a draft world offers to a block form's reference fields. */
-export interface DraftRefs {
-    /** List ids (without `lists.`). */
-    lists: string[];
-    /** Every bind a block of the draft writes, in steps and talent pages (inside frames too), without repeats. */
-    binds: string[];
 }
 
 /** The binds of stored blocks, those inside frames included. */

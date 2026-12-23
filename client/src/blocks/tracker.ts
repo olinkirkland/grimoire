@@ -22,6 +22,7 @@ export type TrackerBlock = z.infer<typeof trackerConfig>;
 export const trackerBlock = {
     type: 'tracker',
     config: trackerConfig,
+    defaultBlock: () => ({ type: 'tracker', label: 'Tracker', kind: 'boxes', count: 3 }),
     refs: (config) => ({ bind: config.bind }),
     value: (config) => {
         if (config.kind === 'counter') return z.int().min(0);

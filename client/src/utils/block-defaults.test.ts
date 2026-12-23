@@ -1,6 +1,7 @@
+import { freshBind } from '@/blocks/default-refs';
 import { blockTypes, getBlockType } from '@/blocks/registry';
 import { describe, expect, it } from 'vitest';
-import { defaultBlock, freshBind } from './block-defaults';
+import { defaultBlock } from './block-defaults';
 
 describe('block defaults', () => {
     it('gives every block type a default its own schema accepts', () => {

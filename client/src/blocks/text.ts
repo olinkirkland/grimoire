@@ -20,5 +20,6 @@ export type TextBlock = z.infer<typeof textConfig>;
 export const textBlock = {
     type: 'text',
     config: textConfig,
+    defaultBlock: () => ({ type: 'text', badge: 'Guide', body: 'Tell the player what to do here.' }),
     refs: () => ({})
 } satisfies BlockType<TextBlock>;

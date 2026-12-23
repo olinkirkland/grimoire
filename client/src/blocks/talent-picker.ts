@@ -1,6 +1,7 @@
 import { bindPathSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
+import { freshBind } from './default-refs';
 import { optionIdSchema, uniqueArray } from './options';
 
 /**
@@ -30,6 +31,13 @@ export type TalentPickerBlock = z.infer<typeof talentPickerConfig>;
 export const talentPickerBlock = {
     type: 'talent-picker',
     config: talentPickerConfig,
+    defaultBlock: (refs) => ({
+        type: 'talent-picker',
+        pathFrom: refs.binds.includes('path') ? 'path' : (refs.binds[0] ?? 'path'),
+        mode: 'path-only',
+        picks: 2,
+        bind: freshBind('talents', refs.binds)
+    }),
     refs: (config) => ({ bind: config.bind, binds: [{ key: ['pathFrom'], ref: config.pathFrom }] }),
     value: (config, ctx) => {
         const ids = ctx.world.talents.map((talent) => talent.id);

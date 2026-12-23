@@ -9,7 +9,7 @@ import { textFieldBlock } from './text-field';
 import { textListBlock } from './text-list';
 import { trackerBlock } from './tracker';
 
-/** Every block type that holds no other blocks: all of them but `frame`. */
+/** Every block type that holds no other blocks: all of them but `frame`. The one list a new type is added to. */
 export const leafBlockTypes = [
     textBlock,
     textFieldBlock,
@@ -29,18 +29,10 @@ export function inputType(input: unknown): unknown {
 
 const leafTypes = leafBlockTypes.map((blockType) => blockType.type);
 
-/** The config schemas of the leaf block types, for the unions that hold them. */
-export const leafBlockConfigs = [
-    textBlock.config,
-    textFieldBlock.config,
-    imagePickerBlock.config,
-    textListBlock.config,
-    choiceBlock.config,
-    plusMinusBlock.config,
-    statsBlock.config,
-    talentPickerBlock.config,
-    trackerBlock.config
-] as const;
+const [firstConfig, ...otherConfigs] = leafBlockTypes.map((blockType) => blockType.config);
+
+/** The config schemas of the leaf block types, for the unions that hold them (which need at least one). */
+export const leafBlockConfigs = [firstConfig, ...otherConfigs] as const;
 
 /**
  * The error of a union of blocks inside a frame: an unknown type names the known ones; with `frameError`, a frame
