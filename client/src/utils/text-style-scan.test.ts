@@ -43,6 +43,7 @@ const SPACING_EXCEPTIONS: Record<string, string> = {
 };
 const OUTLINE_EXCEPTIONS: Record<string, string> = {
     'components/JsonInspector.vue': 'the dialog is focused by script; no ring',
+    'components/blocks/player/ChoiceView.vue': 'Haunted City: separate cards undo the inset ring of ToggleCard',
     'components/pages/create/CreationRail.vue': 'an inset ring (offset only)',
     'components/ui/ComboBox.vue': 'the typing field inside the box hides its own ring; the box draws it',
     'components/ui/FieldShell.vue': 'the control inside hides its own ring; the shell draws it',

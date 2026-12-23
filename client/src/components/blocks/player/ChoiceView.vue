@@ -189,6 +189,12 @@ function onCustom(text: string) {
                 border-color: var(--primary);
                 background-color: var(--primary-light);
             }
+
+            // Separate cards have room for the usual ring, so not the inset one of a ruled cell
+            &:focus-visible {
+                outline-color: var(--primary-dark);
+                outline-offset: 2px;
+            }
         }
     }
 }

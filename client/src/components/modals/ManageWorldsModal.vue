@@ -181,9 +181,6 @@ function onEdit(id: string) {
     color: var(--surface-dark);
 }
 
-.manage-worlds__list {
-}
-
 .manage-worlds__row + .manage-worlds__row {
     border-top: 1px solid var(--surface-border);
 }
