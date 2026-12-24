@@ -111,6 +111,7 @@ describe('Manage worlds', () => {
         const push = vi.spyOn(router, 'push');
         await click('[data-world-row="other-world"] [data-action="blank-sheet"]');
         expect(push).toHaveBeenCalledWith({ name: 'blank-sheet-page', params: { worldId: 'other-world' } });
+        push.mockRestore();
     });
 
     it('Edit opens the designer for that world', async () => {

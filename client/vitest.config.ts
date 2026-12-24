@@ -16,6 +16,6 @@ export default defineConfig({
         // Transitions finish at once (see the file)
         setupFiles: ['./vitest.setup.ts'],
         // Node's experimental webstorage global shadows jsdom's localStorage
-        poolOptions: { forks: { execArgv: ['--no-experimental-webstorage'] } }
+        execArgv: ['--no-experimental-webstorage']
     }
 });
