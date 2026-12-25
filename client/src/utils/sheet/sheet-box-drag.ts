@@ -6,30 +6,44 @@ export type DragHandle = 'move' | 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | '
 
 export const RESIZE_HANDLES: DragHandle[] = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 
+/** Cells between the dots of the canvas, which a drag snaps to unless Alt is held: 40 dots along each side of a page. */
+export const SNAP_CELLS = 5;
+
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
 
 /**
- * The rectangle a drag makes, in whole cells: `start` moved or resized by a pointer movement of (`dx`, `dy`) cells
- * (fractions allowed). Everything snaps to the grid and the box stays on the page. A resize moves only the dragged
- * edges, and stops them at the page's edge or one cell from the opposite edge, which never moves.
+ * An edge at `from` moved by `delta` cells, onto a multiple of `step`. Until it has gone half a step it stays exactly
+ * where it is, so a box off the grid doesn't jump sideways when it is dragged straight down.
  */
-export function dragCells(start: Cells, handle: DragHandle, dx: number, dy: number): Cells {
+function snapped(from: number, delta: number, step: number): number {
+    return Math.abs(delta) * 2 < step ? from : Math.round((from + delta) / step) * step;
+}
+
+/**
+ * The rectangle a drag makes, in whole cells: `start` moved or resized by a pointer movement of (`dx`, `dy`) cells
+ * (fractions allowed). The dragged edges (the left and top ones for a move) snap to multiples of `step` cells and the
+ * box stays on the page. A resize stops at the page's edge or one step from the opposite edge, which never moves (a
+ * box already smaller than a step keeps its size as the smallest).
+ */
+export function dragCells(start: Cells, handle: DragHandle, dx: number, dy: number, step = 1): Cells {
     const from = clampCells(start);
     if (handle === 'move') {
         return {
             ...from,
-            x: clamp(Math.round(from.x + dx), 0, SHEET_GRID - from.w),
-            y: clamp(Math.round(from.y + dy), 0, SHEET_GRID - from.h)
+            x: clamp(snapped(from.x, dx, step), 0, SHEET_GRID - from.w),
+            y: clamp(snapped(from.y, dy, step), 0, SHEET_GRID - from.h)
         };
     }
+    const minW = Math.min(step, from.w);
+    const minH = Math.min(step, from.h);
     let left = from.x;
     let right = from.x + from.w;
     let top = from.y;
     let bottom = from.y + from.h;
-    if (handle.includes('w')) left = clamp(Math.round(left + dx), 0, right - 1);
-    if (handle.includes('e')) right = clamp(Math.round(right + dx), left + 1, SHEET_GRID);
-    if (handle.includes('n')) top = clamp(Math.round(top + dy), 0, bottom - 1);
-    if (handle.includes('s')) bottom = clamp(Math.round(bottom + dy), top + 1, SHEET_GRID);
+    if (handle.includes('w')) left = clamp(snapped(left, dx, step), 0, right - minW);
+    if (handle.includes('e')) right = clamp(snapped(right, dx, step), left + minW, SHEET_GRID);
+    if (handle.includes('n')) top = clamp(snapped(top, dy, step), 0, bottom - minH);
+    if (handle.includes('s')) bottom = clamp(snapped(bottom, dy, step), top + minH, SHEET_GRID);
     return { x: left, y: top, w: right - left, h: bottom - top };
 }
 

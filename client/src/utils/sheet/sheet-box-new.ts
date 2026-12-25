@@ -3,6 +3,7 @@ import { SHEET_GRID, type SheetBox, type SheetContentKind } from '@/schema/sheet
 import { IMAGE_IDS } from '@/utils/ui/images';
 import { cellsOf, clampCells, setBoxCells, type Cells } from './sheet-box-edit';
 import { sheetBindOptions } from './sheet-binds';
+import { SNAP_CELLS } from './sheet-box-drag';
 
 /** The margin new boxes keep from the page's edges, in cells (the same as an extra page's). */
 export const NEW_BOX_MARGIN = 10;
@@ -36,7 +37,7 @@ export function canAddKind(world: World | null | undefined, kind: SheetContentKi
 
 /**
  * The first free place, row by row from the top left margin, where a box of `size` fits without lying on a box of
- * the page. Positions step 5 cells. The top left margin when the page has no room.
+ * the page. Positions step from dot to dot (`SNAP_CELLS`). The top left margin when the page has no room.
  */
 export function freeSpot(boxes: readonly unknown[], size: { w: number; h: number }): { x: number; y: number } {
     const taken: Cells[] = [];
@@ -46,8 +47,8 @@ export function freeSpot(boxes: readonly unknown[], size: { w: number; h: number
         if (x !== null && y !== null && w !== null && h !== null) taken.push({ x, y, w, h });
     }
     const limit = SHEET_GRID - NEW_BOX_MARGIN;
-    for (let y = NEW_BOX_MARGIN; y + size.h <= limit; y += 5) {
-        for (let x = NEW_BOX_MARGIN; x + size.w <= limit; x += 5) {
+    for (let y = NEW_BOX_MARGIN; y + size.h <= limit; y += SNAP_CELLS) {
+        for (let x = NEW_BOX_MARGIN; x + size.w <= limit; x += SNAP_CELLS) {
             const clear = taken.every(
                 (box) => x + size.w <= box.x || box.x + box.w <= x || y + size.h <= box.y || box.y + box.h <= y
             );

@@ -20,6 +20,8 @@
             }"
             :data-sheet-page="page.orientation"
         >
+            <!-- Drawn on the paper, behind the boxes (the Designer's dots) -->
+            <slot></slot>
             <SheetBox
                 v-for="(box, index) in page.boxes"
                 :key="index"
