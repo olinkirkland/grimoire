@@ -1,5 +1,5 @@
 import { SHEET_GRID } from '@/schema/sheet';
-import { dragCells, keyCells, sameCells, type DragHandle } from '@/utils/sheet/sheet-box-drag';
+import { dragCells, keyCells, sameCells, SNAP_CELLS, type DragHandle } from '@/utils/sheet/sheet-box-drag';
 import type { Cells } from '@/utils/sheet/sheet-box-edit';
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue';
 
@@ -33,6 +33,8 @@ interface Drag {
     /** The last pointer position, so a scroll can redo the math. */
     x: number;
     y: number;
+    /** Alt is held: one-cell steps instead of the dots. */
+    fine: boolean;
     moved: boolean;
 }
 
@@ -44,7 +46,8 @@ const isTextField = (target: EventTarget | null) =>
  * Moving and resizing the selected box on the sheet canvas. A drag is shown live (`live`) from local state and
  * written once, on release; Escape, a lost pointer or a change of what is shown (`watched`) cancels it. Pointer
  * movement is turned into cells through the page's size on screen, measured on every move, so the page's scale and
- * the canvas scrolling both count. Arrow keys on the focused box move (or with Shift resize) it one cell.
+ * the canvas scrolling both count. A drag snaps to the canvas's dots, or to single cells while Alt is held. Arrow
+ * keys on the focused box move (or with Shift resize) it one cell.
  */
 export function useSheetBoxDrag(options: SheetBoxDragOptions) {
     const live = ref<Cells | null>(null);
@@ -65,7 +68,8 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
             drag.start,
             drag.handle,
             (now.fx - drag.fx0) * SHEET_GRID,
-            (now.fy - drag.fy0) * SHEET_GRID
+            (now.fy - drag.fy0) * SHEET_GRID,
+            drag.fine ? 1 : SNAP_CELLS
         );
     }
 
@@ -73,6 +77,7 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         if (!drag || event.pointerId !== drag.pointerId) return;
         drag.x = event.clientX;
         drag.y = event.clientY;
+        drag.fine = event.altKey;
         if (!drag.moved && Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < DRAG_THRESHOLD) return;
         if (!drag.moved) options.surface.value?.setPointerCapture?.(drag.pointerId);
         drag.moved = true;
@@ -106,6 +111,14 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         stop(true);
     }
 
+    /** Pressing or letting go of Alt counts at once, without moving. Prevented, or Windows opens the browser's menu. */
+    function onAlt(event: KeyboardEvent) {
+        if (!drag || event.key !== 'Alt') return;
+        event.preventDefault();
+        drag.fine = event.type === 'keydown';
+        update();
+    }
+
     const onScroll = () => update();
 
     function stop(refocus = false) {
@@ -115,6 +128,8 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         window.removeEventListener('pointercancel', onCancel);
         if (drag && surface?.hasPointerCapture?.(drag.pointerId)) surface.releasePointerCapture(drag.pointerId);
         window.removeEventListener('keydown', onEscape, true);
+        window.removeEventListener('keydown', onAlt, true);
+        window.removeEventListener('keyup', onAlt, true);
         window.removeEventListener('scroll', onScroll, true);
         const had = drag !== null;
         drag = null;
@@ -140,6 +155,7 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
             fy0: at.fy,
             x: event.clientX,
             y: event.clientY,
+            fine: event.altKey,
             moved: false
         };
         // On the window, so a fast move out of the box is heard. The surface captures the pointer only once the press
@@ -148,6 +164,8 @@ export function useSheetBoxDrag(options: SheetBoxDragOptions) {
         window.addEventListener('pointerup', onUp);
         window.addEventListener('pointercancel', onCancel);
         window.addEventListener('keydown', onEscape, true);
+        window.addEventListener('keydown', onAlt, true);
+        window.addEventListener('keyup', onAlt, true);
         window.addEventListener('scroll', onScroll, true);
     }
 
