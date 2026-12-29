@@ -358,7 +358,7 @@
             },
             "plus-minus": {
                 "name": "Pick and Reject",
-                "description": "Pick some options and reject others from one list. E.g., pick two things you are and reject one you are not."
+                "description": "Pick some options and reject others from one list."
             },
             "stats": {
                 "name": "Stats",

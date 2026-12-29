@@ -14,3 +14,8 @@
     - Analyze which components can be consolidated. I'm interested in the `ui/` building block components.
 
 - Drag and Drop into frame: When dragging an item into a frame, and the frame ALREADY has one item in it, the new item won't let itself be dropped and no preview is shown in the frame of the new item. I was able to reproduce this regularly but rearranged and then saved and then reloaded and the issue didn't occur again.
+
+- Since we have Frames now, ensure that none of the blocks (besides frames) have an integrated card acting as their background, unless it makes sense for them to be. Then get rid of the logic that hides their card when placing them in a frame (since they don't have a card this logic is no longer required).
+
+- Designer > Right Rail:
+    - Put Frame at the top, and organize the rest of the blocks by category, there should be 3-5 categories total and separate them with <hr> elements and add padding around those.

@@ -1,5 +1,4 @@
 <template>
-    <Card class="text-list">
         <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
             <li v-for="(item, index) in slots" :key="index" class="flex flex-col gap-1">
                 <InputGroup
@@ -38,7 +37,6 @@
                 <span>{{ t('Create.TextList.add') }}</span>
             </Button>
         </div>
-    </Card>
 </template>
 
 <script setup lang="ts">

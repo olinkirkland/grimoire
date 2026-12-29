@@ -1,6 +1,12 @@
 <template>
     <section class="flex flex-col gap-8" data-step-properties>
-        <h3 class="small-heading">{{ t('Designer.Step.title') }}</h3>
+        <div class="flex items-center justify-between gap-3">
+            <h3 class="small-heading">{{ t('Designer.Step.title') }}</h3>
+            <Button danger data-action="remove-step" @click="removing = true">
+                <i class="fas fa-trash"></i>
+                <span>{{ t('Designer.Rail.remove') }}</span>
+            </Button>
+        </div>
         <form class="flex flex-col gap-8" @submit.prevent>
             <TextInput
                 :label="t('Designer.Step.name')"
@@ -10,12 +16,6 @@
                 @blur="settled.done"
             />
         </form>
-        <div>
-            <Button danger full-width data-action="remove-step" @click="removing = true">
-                <i class="fas fa-trash"></i>
-                <span>{{ t('Designer.Rail.remove') }}</span>
-            </Button>
-        </div>
         <ConfirmModal
             :open="removing"
             :title="t('Designer.Rail.remove-title')"
