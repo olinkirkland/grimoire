@@ -22,7 +22,7 @@
                 >
                     <header class="modal__header flex items-center justify-between gap-3 p-5">
                         <h3 :id="titleId" class="modal__title title gap-3">{{ title }}</h3>
-                        <CloseButton @close="emit('close')" />
+                        <MiniButton @click="emit('close')" />
                     </header>
                     <div class="modal__body flex flex-col gap-3 p-5">
                         <slot></slot>
@@ -45,7 +45,7 @@ import { useEventListener } from '@/composables/use-event-listener';
 import { isTopModal, isTopModalFor, pushModal, removeModal } from '@/utils/ui/modal-stack';
 import { themeAround } from '@/utils/ui/theme';
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
-import CloseButton from './CloseButton.vue';
+import MiniButton from './MiniButton.vue';
 
 // Extra attributes (data-*, classes) go on the dialog, not the teleport.
 defineOptions({ inheritAttrs: false });

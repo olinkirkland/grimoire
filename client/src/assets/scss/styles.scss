@@ -449,3 +449,13 @@ section {
         grid-auto-flow: row;
     }
 }
+
+vr,
+hr {
+    border-color: var(--overlay);
+    opacity: 10%;
+}
+
+vr {
+    border-left: 1px solid;
+}

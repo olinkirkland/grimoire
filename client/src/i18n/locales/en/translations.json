@@ -380,7 +380,7 @@
         "Frame": {
             "name": "Frame {n}",
             "inside": "Inside Frame {n}",
-            "select": "Select frame",
+            "select": "Select Frame {n}",
             "style": "Style",
             "styles": {
                 "none": "None",

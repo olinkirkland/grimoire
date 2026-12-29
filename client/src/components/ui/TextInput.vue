@@ -1,18 +1,41 @@
 <template>
     <FieldShell :label="label" :label-for="id" :hint="hint" :error="error" :hide-label="hideLabel" :inline="!multiline">
-        <textarea
-            v-if="multiline"
-            :id="id"
-            class="text-input w-full px-2.5 py-2"
-            rows="4"
-            :value="textValue(value)"
-            :placeholder="placeholder"
-            :data-field="name"
-            :aria-invalid="error ? 'true' : undefined"
-            v-bind="NO_AUTOFILL"
-            @input="onInput"
-            @blur="emit('blur')"
-        ></textarea>
+        <div class="relative" v-if="multiline">
+            <textarea
+                :id="id"
+                class="text-input w-full px-2.5 py-2 pt-18"
+                rows="4"
+                :value="textValue(value)"
+                :placeholder="placeholder"
+                :data-field="name"
+                :aria-invalid="error ? 'true' : undefined"
+                v-bind="NO_AUTOFILL"
+                @input="onInput"
+                @blur="emit('blur')"
+            >
+            </textarea>
+
+            <div v-if="markdown" class="flex gap-5 w-full absolute top-0 p-2 pb-1.5 mb-2 markdown-controls">
+                <div class="flex gap-1">
+                    <MiniButton title="Undo"><i class="fas fa-undo"></i></MiniButton>
+                    <MiniButton title="Redo"><i class="fas fa-redo"></i></MiniButton>
+                </div>
+                <vr />
+                <div class="flex gap-1">
+                    <MiniButton title="Bold"><i class="fas fa-bold"></i></MiniButton>
+                    <MiniButton title="Italic"><i class="fas fa-italic"></i></MiniButton>
+                    <MiniButton title="Bind"><i class="fas fa-link"></i></MiniButton>
+                </div>
+                <MiniButton
+                    @click="useRichTextEditor = !useRichTextEditor"
+                    :title="useRichTextEditor ? 'Switch to Rich Text' : 'Switch to Markdown'"
+                    class="ml-auto"
+                >
+                    <i :class="useRichTextEditor ? 'fas fa-font' : 'fab fa-markdown'"></i>
+                </MiniButton>
+            </div>
+        </div>
+
         <input
             v-else
             :id="id"
@@ -29,10 +52,11 @@
 </template>
 
 <script setup lang="ts">
-import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { textValue } from '@/utils/block-fields';
-import { useId } from 'vue';
+import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
+import { ref, useId } from 'vue';
 import FieldShell from './FieldShell.vue';
+import MiniButton from './MiniButton.vue';
 
 // A text field of a block form (a one-line one has its label inside it, a multi-line one above it). An optional field emptied
 // emits `undefined`, so its key is removed instead of storing an empty string. Blur tells the parent typing is done.
@@ -45,6 +69,7 @@ const props = defineProps<{
     /** Hides the visible label; it stays for assistive tech. */
     hideLabel?: boolean;
     multiline?: boolean;
+    markdown?: boolean;
     hint?: string;
     placeholder?: string;
     /** Shown under the field (and marks it invalid) while what is typed can't be used. */
@@ -52,6 +77,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ update: [value: string | undefined]; blur: [] }>();
 const id = useId();
+const useRichTextEditor = ref(true);
 
 function onInput(event: Event) {
     const target = event.target as HTMLInputElement | HTMLTextAreaElement;
@@ -64,5 +90,9 @@ function onInput(event: Event) {
 
 .text-input {
     @include designer-input;
+}
+
+.markdown-controls {
+    border-bottom: 1px solid var(--input-edge);
 }
 </style>

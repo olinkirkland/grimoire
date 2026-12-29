@@ -28,7 +28,7 @@
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="small-heading" data-block-type>{{ typeLabel }}</h3>
-                <Closebutton @close="designer.clearSelection()" />
+                <MiniButton @click="designer.clearSelection()" />
             </div>
             <div
                 v-if="selectedBlock.path.length > 1"
@@ -38,7 +38,7 @@
                 <span class="muted">{{ t('Designer.Frame.inside', { n: frameNumber(blocks, parentPath) }) }}</span>
                 <Button data-action="select-frame" @click="designer.selectBlock(parentPath)">
                     <i class="fas fa-border-all"></i>
-                    <span>{{ t('Designer.Frame.select') }}</span>
+                    <span>{{ t('Designer.Frame.select', frameNumber(blocks, parentPath)) }}</span>
                 </Button>
             </div>
             <component
@@ -92,7 +92,7 @@ import { hasTalentPage, rawItems } from '@/utils/designer/designer-catalog';
 import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Closebutton from '../ui/CloseButton.vue';
+import MiniButton from '../ui/MiniButton.vue';
 import BlockActions from './BlockActions.vue';
 import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
