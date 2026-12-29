@@ -31,17 +31,17 @@
         </template>
         <slot name="below"></slot>
         <small v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</small>
-        <small v-if="hint" class="field__hint flex items-start gap-2 p-3">
-            <i class="field__hint-icon muted fas fa-info-circle" aria-hidden="true"></i>
+        <Hint v-if="hint" class="field__hint p-3">
             <span class="muted">{{ hint }}</span>
-        </small>
+        </Hint>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
 import { useCutOff } from '@/composables/use-cut-off';
 import { vTooltip } from '@/directives/tooltip';
+import { computed, ref } from 'vue';
+import Hint from './Hint.vue';
 
 // A labeled form field of the designer. With `inline` (one-line inputs) the label sits in a tinted segment at the left
 // inside the field, like InputGroup, and the border and focus ring belong to the whole field; otherwise the label is
@@ -128,16 +128,9 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
 
 .field__hint {
     font-style: italic;
-    line-height: 1.5;
+    line-height: 1.2;
     color: var(--ink);
     background-color: var(--overlay);
     border-radius: var(--radius);
-}
-
-.field__hint-icon {
-    flex-shrink: 0;
-    // The icon's box is one line of the text tall, so it sits level with the first line.
-    line-height: 1.4;
-    font-style: normal;
 }
 </style>

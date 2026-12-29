@@ -14,6 +14,3 @@
     - Analyze which components can be consolidated. I'm interested in the `ui/` building block components.
 
 - Drag and Drop into frame: When dragging an item into a frame, and the frame ALREADY has one item in it, the new item won't let itself be dropped and no preview is shown in the frame of the new item. I was able to reproduce this regularly but rearranged and then saved and then reloaded and the issue didn't occur again.
-
-- Suggestion Modal:
-    - For instances of launching a suggestion launch button, use the wand-magic-sparkles icon instead of the current arrow to the top right
