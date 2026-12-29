@@ -19,3 +19,16 @@
 
 - Designer > Right Rail:
     - Put Frame at the top, and organize the rest of the blocks by category, there should be 3-5 categories total and separate them with <hr> elements and add padding around those.
+
+- Block Renaming: Discuss each change with me first, if you think it's necessary. Make sure there are no overall naming conflicts.
+    - Input Text -> Text Input
+
+- Designer > Text Editing:
+    - Currently, in a lot of places the user can edit using markdown with **bold** and _italic_ and {{variable}}. I want this to be doable in a graphic way, with buttons.
+        - Toggle button "Rich Text/Markdown" for debugging when something's wrong with the markdown
+        - Bold button (toggle)
+        - Italic button (toggle)
+        - Variable button (toggle)
+        - Variable button, when toggled, enables a textfield where the user can enter a variable (Bind)
+        - This has to be compact and fit in one horizontal bar in the layout.
+        - See a reference image in references/ui/rich-text-editor.png

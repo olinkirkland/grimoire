@@ -22,15 +22,7 @@
                 >
                     <header class="modal__header flex items-center justify-between gap-3 p-5">
                         <h3 :id="titleId" class="modal__title title gap-3">{{ title }}</h3>
-                        <button
-                            type="button"
-                            class="modal__close flex items-center justify-center shrink-0"
-                            data-modal-close
-                            :aria-label="t('Modal.close')"
-                            @click="emit('close')"
-                        >
-                            <i class="fas fa-times"></i>
-                        </button>
+                        <CloseButton @close="emit('close')" />
                     </header>
                     <div class="modal__body flex flex-col gap-3 p-5">
                         <slot></slot>
@@ -49,11 +41,11 @@
 // and the parent's own buttons ask it to close. It is teleported to <body> but shows the theme of the place its <Modal> sits in
 // (read from a hidden marker left there each time it opens), so a Haunted City page gets a Haunted City dialog. Focus moves in when it opens and goes back when it closes.
 // Escape and Tab also work when focus was lost (the focused button was removed): focus is put back in the dialog.
-import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
 import { useEventListener } from '@/composables/use-event-listener';
-import { themeAround } from '@/utils/ui/theme';
 import { isTopModal, isTopModalFor, pushModal, removeModal } from '@/utils/ui/modal-stack';
+import { themeAround } from '@/utils/ui/theme';
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import CloseButton from './CloseButton.vue';
 
 // Extra attributes (data-*, classes) go on the dialog, not the teleport.
 defineOptions({ inheritAttrs: false });
@@ -61,7 +53,6 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<{ open: boolean; title: string }>();
 const emit = defineEmits<{ close: [] }>();
 
-const { t } = useI18n();
 const titleId = useId();
 const dialog = ref<HTMLElement | null>(null);
 const anchor = ref<HTMLElement | null>(null);
@@ -256,20 +247,6 @@ onBeforeUnmount(() => {
 
     :deep(i) {
         color: var(--surface-dark);
-    }
-}
-
-.modal__close {
-    width: 3.2rem;
-    height: 3.2rem;
-    background: transparent;
-    cursor: pointer;
-    color: var(--surface-dark);
-    border-radius: var(--radius);
-
-    &:hover {
-        color: var(--primary-dark);
-        background: var(--overlay);
     }
 }
 

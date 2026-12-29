@@ -8,23 +8,24 @@
             :value="fields.body"
             @update="set('body', $event)"
         />
-        <TextInput
-            :label="t('Designer.Field.badge')"
-            name="badge"
-            optional
-            :hint="t('Designer.Field.badge-hint')"
-            :value="fields.badge"
-            @update="setBadge"
-        />
-        <SelectInput
-            :label="t('Designer.Field.badge-color')"
-            name="badgeColor"
-            :optional="!hasBadge"
-            :disabled="!hasBadge"
-            :options="colors"
-            :value="hasBadge ? (fields.badgeColor ?? 'surface') : ''"
-            @update="set('badgeColor', $event)"
-        />
+        <div class="flex flex-col gap-3">
+            <TextInput
+                :label="t('Designer.Field.badge')"
+                name="badge"
+                optional
+                :value="fields.badge"
+                @update="setBadge"
+            />
+            <SelectInput
+                :label="t('Designer.Field.badge-color')"
+                name="badgeColor"
+                :optional="!hasBadge"
+                :disabled="!hasBadge"
+                :options="colors"
+                :value="hasBadge ? (fields.badgeColor ?? 'surface') : ''"
+                @update="set('badgeColor', $event)"
+            />
+        </div>
     </div>
 </template>
 

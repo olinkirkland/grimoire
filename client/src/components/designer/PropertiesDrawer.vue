@@ -28,7 +28,7 @@
         <template v-else-if="selectedBlock">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="small-heading" data-block-type>{{ typeLabel }}</h3>
-                <CloseButton @click="designer.clearSelection()" />
+                <Closebutton @close="designer.clearSelection()" />
             </div>
             <div
                 v-if="selectedBlock.path.length > 1"
@@ -50,11 +50,11 @@
             />
             <EmptyMessage v-else data-no-form>{{ t('Designer.Drawer.no-form') }}</EmptyMessage>
             <BlockProblems :issues="blockIssues(selectedBlock.raw)" />
-            <details class="properties-drawer__details" data-block-json-section>
+            <!-- <details class="properties-drawer__details" data-block-json-section>
                 <summary class="properties-drawer__summary small-heading">{{ t('Designer.Drawer.json') }}</summary>
                 <pre class="properties-drawer__json panel mt-2.5 p-3 overflow-auto" data-block-json>{{ json }}</pre>
-            </details>
-            <BlockActions :path="selectedBlock.path" :type-label="typeLabel" />
+            </details> -->
+            <BlockActions :path="selectedBlock.path" :type-label="typeLabel" class="mt-auto" />
         </template>
         <template v-else>
             <StepProperties
@@ -95,11 +95,11 @@ import { useI18n } from 'vue-i18n';
 import BlockActions from './BlockActions.vue';
 import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
-import CloseButton from './DrawerCloseButton.vue';
 import DataProperties from './DataProperties.vue';
 import ListItemProperties from './ListItemProperties.vue';
 import SheetProperties from './SheetProperties.vue';
 import StepProperties from './StepProperties.vue';
+import Closebutton from '../ui/CloseButton.vue';
 
 // The properties drawer: on the Sheet tab, the box's or the page's (`SheetProperties`); else the selected path's, talent's or list's Properties (name, id, remove; the rest of its form
 // is on the Data canvas), or the selected list item's (`ListItemProperties`); or the selected block's designer form,
