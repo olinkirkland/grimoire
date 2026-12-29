@@ -28,3 +28,4 @@
         - Undo/Redo buttons, Vertical rule, Bold btn, Italic btn, Variable btn, Toggle button "Rich Text/Markdown" for debugging when something's wrong with the markdown
         - Variable button, when toggled, enables a textfield where the user can enter a variable (Bind) in a popover
         - Remove the hint "Supports **bold** ..." etc."
+        - I've implemented the visual part of this for the text area, I believe this should not require additional ui (beyond the variable/bind popover). Ensure that clicking the buttons doesn't deselect (and in fact, selects if it isn't already) the component.
