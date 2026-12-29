@@ -32,10 +32,10 @@
             </div>
             <div
                 v-if="selectedBlock.path.length > 1"
-                class="properties-drawer__frame panel secondary flex items-center justify-between gap-3 p-2.5"
+                class="properties-drawer__frame panel secondary flex items-center justify-between gap-3 p-2.5 pl-5"
                 data-inside-frame
             >
-                <span>{{ t('Designer.Frame.inside', { n: frameNumber(blocks, parentPath) }) }}</span>
+                <span class="muted">{{ t('Designer.Frame.inside', { n: frameNumber(blocks, parentPath) }) }}</span>
                 <Button data-action="select-frame" @click="designer.selectBlock(parentPath)">
                     <i class="fas fa-border-all"></i>
                     <span>{{ t('Designer.Frame.select') }}</span>
@@ -82,16 +82,17 @@
 </template>
 
 <script setup lang="ts">
-import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import { designerFormFor } from '@/components/blocks/designer';
+import Button from '@/components/ui/Button.vue';
+import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockIssues } from '@/utils/block-fields';
-import { hasTalentPage, rawItems } from '@/utils/designer/designer-catalog';
-import Button from '@/components/ui/Button.vue';
 import { canvasBlockAt, canvasBlocks, frameNumber } from '@/utils/designer/designer-canvas';
+import { hasTalentPage, rawItems } from '@/utils/designer/designer-catalog';
 import { isRecord } from '@/utils/record';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import Closebutton from '../ui/CloseButton.vue';
 import BlockActions from './BlockActions.vue';
 import BlockPalette from './BlockPalette.vue';
 import BlockProblems from './BlockProblems.vue';
@@ -99,7 +100,6 @@ import DataProperties from './DataProperties.vue';
 import ListItemProperties from './ListItemProperties.vue';
 import SheetProperties from './SheetProperties.vue';
 import StepProperties from './StepProperties.vue';
-import Closebutton from '../ui/CloseButton.vue';
 
 // The properties drawer: on the Sheet tab, the box's or the page's (`SheetProperties`); else the selected path's, talent's or list's Properties (name, id, remove; the rest of its form
 // is on the Data canvas), or the selected list item's (`ListItemProperties`); or the selected block's designer form,
