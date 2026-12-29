@@ -6,7 +6,6 @@
             v-if="items.length"
             ref="rows"
             class="list-editor flex flex-col gap-2.5"
-            :class="{ 'pl-10': !fixed }"
             :data-list="name"
         >
             <li
