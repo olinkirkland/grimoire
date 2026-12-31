@@ -299,6 +299,7 @@
             "copied": "Copied",
             "copy-failed": "Couldn't copy to the clipboard.",
             "reset": "Reset the test character",
+            "save-failed": "The test character couldn't be saved in this browser.",
             "root": "character"
         },
         "Drawer": {

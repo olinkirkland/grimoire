@@ -24,6 +24,9 @@
             </div>
         </header>
         <p v-if="copyFailed" class="muted" role="alert">{{ t('Designer.TestInspector.copy-failed') }}</p>
+        <p v-if="designer.testSaveFailed" class="muted" role="alert" data-test-save-failed>
+            {{ t('Designer.TestInspector.save-failed') }}
+        </p>
         <JsonView class="grow" :data="designer.testFields" :label="t('Designer.TestInspector.root')" hide-root />
     </aside>
 </template>

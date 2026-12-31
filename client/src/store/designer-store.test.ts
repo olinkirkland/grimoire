@@ -1,5 +1,13 @@
 import { memoryBackend } from '@/utils/storage/idb';
-import { setStorageBackend, WORLDS_KEY } from '@/utils/storage/storage-util';
+import {
+    CHARACTERS_KEY,
+    flushStorage,
+    readItem,
+    setStorageBackend,
+    TEST_CHARACTERS_KEY,
+    WORLDS_KEY,
+    writeItem
+} from '@/utils/storage/storage-util';
 import { testStorage } from '@/test/test-storage';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -159,7 +167,7 @@ describe('designer store', () => {
         expect(store.dirty).toBe(true);
     });
 
-    it('keeps Test mode answers in memory and forgets them when leaving Test mode', () => {
+    it('holds the test answers in Test mode only, and never as part of the draft', () => {
         const store = useDesignerStore();
         store.open('broken');
         store.setMode('test');
@@ -173,7 +181,7 @@ describe('designer store', () => {
         expect(store.dirty).toBe(false);
     });
 
-    it('has no Test mode in Data: opening it switches to Edit and forgets the answers', () => {
+    it('has no Test mode in Data: opening it switches to Edit', () => {
         const store = useDesignerStore();
         store.open('broken');
         store.setMode('test');
@@ -188,6 +196,99 @@ describe('designer store', () => {
         store.setPanel('steps');
         store.setMode('test');
         expect(store.mode).toBe('test');
+    });
+
+    describe('the test character', () => {
+        const block = (bind: string) => ({ type: 'text-field', label: bind, bind });
+        const world = (id: string, ...binds: string[]) => ({
+            schemaVersion: 1,
+            id,
+            name: id,
+            lists: {},
+            paths: [],
+            talents: [],
+            steps: [{ id: 'a', label: 'A', blocks: binds.map(block) }]
+        });
+        const saved = (id = 'mine') => readItem(TEST_CHARACTERS_KEY, id)?.value;
+        const reload = () => {
+            setActivePinia(createPinia());
+            return useDesignerStore();
+        };
+        function openTest(id = 'mine', store = useDesignerStore()) {
+            store.open(id);
+            store.setMode('test');
+            return store;
+        }
+
+        beforeEach(() => {
+            testStorage.setItem(WORLDS_KEY, JSON.stringify([world('mine', 'name', 'motto'), world('other', 'name')]));
+            setActivePinia(createPinia());
+        });
+
+        it('is kept per world, across modes, worlds and reloads, until it is reset', () => {
+            const store = openTest();
+            store.writeTestField('name', 'Ilsa');
+            store.setMode('edit');
+            expect(store.testFields).toEqual({});
+            store.setMode('test');
+            expect(store.testFields).toEqual({ name: 'Ilsa' });
+            openTest('other', store);
+            expect(store.testFields).toEqual({});
+            store.writeTestField('name', 'Zed');
+
+            const after = openTest('mine', reload());
+            expect(after.testFields).toEqual({ name: 'Ilsa' });
+            after.resetTest();
+            expect(openTest('mine', reload()).testFields).toEqual({});
+            expect(openTest('other', reload()).testFields).toEqual({ name: 'Zed' });
+            expect(testStorage.getItem(CHARACTERS_KEY)).toBeNull();
+        });
+
+        it('loses the answers that no longer fit once Test is opened, for good', () => {
+            const store = openTest();
+            store.writeTestField('name', 'Ilsa');
+            store.writeTestField('motto', 'Onward');
+            store.setMode('edit');
+            store.removeBlock([1]);
+            expect(saved()).toEqual({ name: 'Ilsa', motto: 'Onward' });
+            store.setMode('test');
+            expect(store.testFields).toEqual({ name: 'Ilsa' });
+            expect(saved()).toEqual({ name: 'Ilsa' });
+            store.setMode('edit');
+            store.undo();
+            store.setMode('test');
+            expect(store.testFields).toEqual({ name: 'Ilsa' });
+        });
+
+        it('leaves out malformed answers', () => {
+            void writeItem(TEST_CHARACTERS_KEY, 'mine', { name: { plus: 3 }, motto: 'Onward' });
+            void writeItem(TEST_CHARACTERS_KEY, 'other', 'nonsense');
+            expect(openTest().testFields).toEqual({ motto: 'Onward' });
+            expect(openTest('other').testFields).toEqual({});
+            expect(saved('other')).toEqual({});
+        });
+
+        it('goes with its world, and is not saved again after that', async () => {
+            const store = openTest();
+            store.writeTestField('name', 'Ilsa');
+            useWorldStore().remove('mine');
+            expect(saved()).toBeUndefined();
+            store.writeTestField('name', 'Zed');
+            await flushStorage();
+            expect(saved()).toBeUndefined();
+        });
+
+        it('says so when it could not be saved', async () => {
+            const store = openTest();
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            const failing = memoryBackend();
+            failing.write = () => Promise.reject(new Error('full'));
+            setStorageBackend(failing, true);
+            store.writeTestField('name', 'Ilsa');
+            await vi.waitFor(() => expect(store.testSaveFailed).toBe(true));
+            expect(store.testFields).toEqual({ name: 'Ilsa' });
+            vi.restoreAllMocks();
+        });
     });
 
     it('selects blocks within the shown step and replaces one', () => {
