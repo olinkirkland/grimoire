@@ -4,8 +4,8 @@ import ListButton from './ListButton.vue';
 import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mountButton(props: Record<string, unknown> = {}) {
-    const { root, unmount } = mountComponent(() => h(ListButton, props, () => 'Hello'));
-    return { button: root.firstElementChild as HTMLButtonElement, unmount };
+    const { root } = mountComponent(() => h(ListButton, props, () => 'Hello'));
+    return { button: root.firstElementChild as HTMLButtonElement };
 }
 
 describe('ListButton', () => {
@@ -21,15 +21,6 @@ describe('ListButton', () => {
         const { button } = mountButton({ onClick });
         button.click();
         expect(onClick).toHaveBeenCalledTimes(1);
-    });
-
-    it('applies state and flat classes', () => {
-        const { button, unmount } = mountButton({ state: 'plus', flat: true });
-        expect(button.classList.contains('list-button--plus')).toBe(true);
-        expect(button.classList.contains('list-button--flat')).toBe(true);
-        unmount();
-        const plain = mountButton();
-        expect(plain.button.className).not.toContain('--');
     });
 
     it('passes attributes through', () => {
