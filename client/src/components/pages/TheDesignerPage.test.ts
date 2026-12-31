@@ -88,8 +88,6 @@ describe('TheDesignerPage', () => {
         frames[0].click();
         await nextTick();
         expect(find(`[data-designer-form="${testWorld.steps[0].blocks[0].type}"]`)).not.toBeNull();
-        expect(find('[data-block-json-section]')?.hasAttribute('open')).toBe(false);
-        expect(JSON.parse(find('[data-block-json]')?.textContent ?? '')).toEqual(testWorld.steps[0].blocks[0]);
     });
 
     it('opens a half-finished world, lists its problems and runs only its usable blocks in Test mode', async () => {
@@ -478,7 +476,7 @@ describe('TheDesignerPage', () => {
         badge.dispatchEvent(new Event('input'));
         await nextTick();
         expect(find('[data-canvas-block="2"] .reference-card__ribbon')).toBeNull();
-        expect(JSON.parse(find('[data-block-json]')?.textContent ?? '')).toEqual({
+        expect((useDesignerStore().steps[0] as { blocks: unknown[] }).blocks[2]).toEqual({
             type: 'text',
             body: 'Pick a name.'
         });

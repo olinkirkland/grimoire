@@ -2,12 +2,7 @@
     <FieldShell :label="label" :hint="hint">
         <!-- The left padding is the gutter the rows' grips hang in, so nothing pokes out of the list (and clips, or
              scrolls the form sideways). -->
-        <ol
-            v-if="items.length"
-            ref="rows"
-            class="list-editor flex flex-col gap-2.5"
-            :data-list="name"
-        >
+        <ol v-if="items.length" ref="rows" class="list-editor flex flex-col gap-2.5" :data-list="name">
             <li
                 v-for="(item, index) in items"
                 :key="index"

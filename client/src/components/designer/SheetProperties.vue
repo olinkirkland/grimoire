@@ -2,7 +2,7 @@
     <template v-if="box">
         <div class="flex items-center justify-between gap-3">
             <h3 class="small-heading" data-sheet-box-name>{{ boxName(box.entry, t) }}</h3>
-            <CloseButton @click="designer.clearSelection()" />
+            <CloseButton data-action="close-drawer" @click="designer.clearSelection()" />
         </div>
         <SheetBoxForm
             :key="`${box.page}-${box.entry.index}`"
@@ -67,7 +67,7 @@ import { rawOrientation, rawPageBoxes, rawSheetPages, sheetBoxEntries } from '@/
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BlockProblems from './BlockProblems.vue';
-import CloseButton from './DrawerCloseButton.vue';
+import CloseButton from '@/components/ui/CloseButton.vue';
 import SheetBoxActions from './SheetBoxActions.vue';
 import SheetBoxForm from './SheetBoxForm.vue';
 import SheetBoxPalette from './SheetBoxPalette.vue';

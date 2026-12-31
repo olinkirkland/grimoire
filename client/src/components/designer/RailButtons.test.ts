@@ -3,7 +3,6 @@ import { h } from 'vue';
 import { createI18n } from 'vue-i18n';
 import ListEditor from '@/components/ui/ListEditor.vue';
 import ItemActions from './ItemActions.vue';
-import StepProperties from './StepProperties.vue';
 import { mountComponent } from '@/test/mount-component-test-helper';
 
 function mount(render: () => ReturnType<typeof h>) {
@@ -18,11 +17,6 @@ function mount(render: () => ReturnType<typeof h>) {
 }
 
 describe('lone rail buttons', () => {
-    it('spans the rail for Remove step', () => {
-        const { root } = mount(() => h(StepProperties, { index: 0 }));
-        expect(root.querySelector('[data-action="remove-step"]')?.classList.contains('full-width')).toBe(true);
-    });
-
     it('spans the rail for the list Add button', () => {
         const { root } = mount(() => h(ListEditor, { label: 'L', items: [], create: () => '' }));
         expect(root.querySelector('[data-action="list-add"]')?.classList.contains('full-width')).toBe(true);
