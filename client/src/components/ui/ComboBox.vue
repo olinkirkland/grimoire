@@ -1,10 +1,10 @@
 <template>
-    <FieldShell :label="label" :label-for="inputId" :hint="hint" :hide-label="hideLabel">
+    <FieldShell :label="label" :label-for="inputId" :hint="hint">
         <div class="combo-box relative" data-combo-box @focusout="onFocusOut">
             <div class="combo-box__field flex flex-wrap items-center gap-1.5 px-1.5 py-0.5" @click="focusInput">
                 <ChipList
                     :chips="chips"
-                    :remove-label="removeLabel ?? ''"
+                    :remove-label="removeLabel"
                     :chip-action="chipAction"
                     @remove="remove"
                     @move="(from, to) => update(combo.moveValue(values, from, to))"
@@ -51,8 +51,7 @@
                     @mouseenter="active = index"
                     @click="choose(option.value)"
                 >
-                    <code v-if="code">{{ option.label }}</code>
-                    <template v-else>{{ option.label }}</template>
+                    {{ option.label }}
                 </li>
             </ul>
         </div>
@@ -73,8 +72,7 @@ import FieldShell from './FieldShell.vue';
 // dragging reorders), and typing shows a listbox of the options not yet chosen that match. Arrows move
 // through it, Enter or a click adds, Escape closes it, Backspace in an empty input removes the last chip. With
 // `allowCustom`, Enter also adds typed text no option offers. Options may carry labels: chips and the listbox show
-// labels, the emitted list holds values. With `chipAction`, a chip's name is a button that emits `select`. `code` shows
-// the options as code, for ids such as binds.
+// labels, the emitted list holds values. With `chipAction`, a chip's name is a button that emits `select`.
 const props = defineProps<{
     label: string;
     value: unknown;
@@ -83,11 +81,7 @@ const props = defineProps<{
     name?: string;
     hint?: string;
     placeholder?: string;
-    /** Hides the visible label; it stays for assistive tech. */
-    hideLabel?: boolean;
-    code?: boolean;
-    /** Names the chips' remove buttons; not needed where nothing stays chosen. */
-    removeLabel?: string;
+    removeLabel: string;
     chipAction?: string;
 }>();
 const emit = defineEmits<{ update: [values: string[]]; select: [value: string] }>();
@@ -199,11 +193,5 @@ function onKeydown(event: KeyboardEvent) {
 
 .combo-box__option {
     @include designer-option;
-
-    code {
-        font-family: monospace;
-        color: var(--primary-dark);
-        overflow-wrap: anywhere;
-    }
 }
 </style>

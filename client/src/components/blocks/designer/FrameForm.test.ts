@@ -1,6 +1,5 @@
 import { testStorage } from '@/test/test-storage';
 import { useDesignerStore } from '@/store/designer-store';
-import { chooseOption, selectValues } from '@/test/select-input-test-helper';
 import { WORLDS_KEY } from '@/utils/storage/storage-util';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick, ref } from 'vue';
@@ -50,13 +49,19 @@ describe('FrameForm', () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
 
-    it('offers none, plain and glass and writes the chosen style', async () => {
+    it('chooses the style with a None/Plain/Glass button bar', () => {
         const { root, last } = mountForm(FRAME);
-        const select = root.querySelector('[data-field="style"]');
-        expect(await selectValues(select)).toEqual(['none', 'plain', 'glass']);
-        await chooseOption(select, 'glass');
+        const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-frame-style] [data-style]')];
+        expect(buttons.map((button) => button.textContent?.trim())).toEqual(['None', 'Plain', 'Glass']);
+        expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
+        buttons[2].click();
         expect(last()).toEqual({ ...FRAME, style: 'glass' });
         expect(root.querySelector('[data-field="name"]')).toBeNull();
+    });
+
+    it('shows None as the style when none is stored', () => {
+        const { root } = mountForm({ type: 'frame', blocks: [] });
+        expect(root.querySelector('[data-style="none"]')?.getAttribute('aria-pressed')).toBe('true');
     });
 
     it('chooses the layout with a Vertical/Horizontal button bar, vertical when none is stored', () => {

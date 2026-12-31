@@ -379,6 +379,10 @@
             "bold": "Bold",
             "italic": "Italic",
             "bind": "Insert a variable",
+            "variable": "Variable",
+            "valid": "VALID",
+            "invalid": "INVALID",
+            "insert": "Insert",
             "no-variables": "This system has no binds yet. Blocks that ask for an answer have one.",
             "to-rich-text": "Switch to Rich Text",
             "to-markdown": "Switch to Markdown"
@@ -390,7 +394,7 @@
             "style": "Style",
             "styles": {
                 "none": "None",
-                "plain": "Plain card",
+                "plain": "Plain",
                 "glass": "Glass"
             },
             "layout": "Layout",

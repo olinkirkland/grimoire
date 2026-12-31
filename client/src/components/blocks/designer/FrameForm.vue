@@ -1,12 +1,19 @@
 <template>
     <div class="flex flex-col gap-8" data-designer-form="frame">
-        <SelectInput
-            :label="t('Designer.Frame.style')"
-            name="style"
-            :options="styles"
-            :value="fields.style"
-            @update="set('style', $event)"
-        />
+        <FieldShell :label="t('Designer.Frame.style')">
+            <ButtonBar full-width data-frame-style>
+                <Button
+                    v-for="option in FRAME_STYLES"
+                    :key="option"
+                    :pressed="style === option"
+                    :aria-pressed="style === option"
+                    :data-style="option"
+                    @click="set('style', option)"
+                >
+                    {{ t(`Designer.Frame.styles.${option}`) }}
+                </Button>
+            </ButtonBar>
+        </FieldShell>
         <FieldShell :label="t('Designer.Frame.layout')">
             <ButtonBar full-width data-frame-layout>
                 <Button
@@ -49,14 +56,13 @@ import ButtonBar from '@/components/ui/ButtonBar.vue';
 import EmptyMessage from '@/components/ui/EmptyMessage.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import ListButton from '@/components/ui/ListButton.vue';
-import SelectInput from '@/components/ui/SelectInput.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { blockRecord, listValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
 
-// The designer form of a `frame` block: its style (no panel, plain card or glass), its layout (Vertical or
+// The designer form of a `frame` block: its style (None, Plain or Glass), its layout (Vertical or
 // Horizontal columns) and the blocks inside it, each a button that selects that block. Blocks (frames too) go into
 // and out of a frame by dragging them on the canvas. Frames have no name.
 const props = defineProps<{ block: unknown }>();
@@ -65,8 +71,9 @@ const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
 const designer = useDesignerStore();
 
-const styles = computed(() => FRAME_STYLES.map((value) => ({ value, label: t(`Designer.Frame.styles.${value}`) })));
 const inner = computed(() => listValue(fields.value.blocks));
+/** The stored style; a frame without one has none. */
+const style = computed(() => fields.value.style ?? 'none');
 /** The stored layout; a frame without one is vertical. */
 const layout = computed(() => (fields.value.layout === 'horizontal' ? 'horizontal' : 'vertical'));
 
