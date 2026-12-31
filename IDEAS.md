@@ -1,0 +1,4 @@
+- I want the TEST CHARACTER to be stored, even between page reloads. It should only be cleared if the user clicks the reset button
+- Test Character: Inspector: I don't want the Copy Bath button in there. also, if the string gets too long, I want the key aligned to the top, instead of center-aligning.
+- Test Character: Inspector: I don't want the border on elements in teh inspector when I click them.
+- Test Character: Inspector: Don't show the top-level key (character), just start with the keys inside it. Also, add a "Copy" button (MiniButton, icon only) next to the clear button.
