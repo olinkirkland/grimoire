@@ -1,11 +1,18 @@
 # Tasks
 
-<!-- Next available ID: #245 -->
+<!-- Next available ID: #252 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [ ] **[S]** #245 Frames accept blocks again after being emptied — to reproduce: new frame, drag two blocks in, drag them out to the page, drag them back in; the frame then acts like a non-frame block until a reload. Lead: after a drag out of a frame Vue throws in `removeFragment` (seen in a draft test), probably because `finishDrop` puts the dragged row back outside Vue's list markers. Done when any block that fits shows its preview and drops into a frame, empty or not, from the palette, the page or another frame, with a test that acts out these drags.
+- [ ] **[S]** #246 Rename Input Text to Text Input — and Input Text List to Text Input List, wherever the app shows the names. The saved types (`text-field`, `text-list`) stay.
+- [ ] **[S]** #247 Right rail block groups — in order, with a padded `<hr>` between groups: Frame / Text / Text Input, Text Input List / Choice, Pick and Reject, Image Picker, Talent Picker / Stats, Tracker. After #246.
+- [ ] **[M]** #248 32px heights — every single-line input and dropdown, in the designer and on the player's pages, and the Data Tree items, to match the buttons. Multi-line text areas keep their own height.
+- [ ] **[M]** #249 Blocks without cards — Text Input, Image Picker, Pick and Reject, Stats and Talent Picker lose the card behind the whole block; each stat's tile and the scrollable talent list keep theirs. The logic that hides cards in frames (`bare`) goes, so a Plain or Glass frame inside another frame shows its own panel.
+- [ ] **[L]** #250 Rich text editing — the text toolbar works, on Tiptap (new dependency, approved by the user) and still saving the same markdown: Undo, Redo, Bold, Italic, Variable (a popover with a bind field) and a Rich Text/Markdown toggle. The "Supports **bold**…" hint goes. Clicking a button never deselects the component, and selects it if it isn't selected. The toolbar keeps the user's design.
+- [ ] **[M]** #251 `ui/` consolidation list — analyze `components/ui/` for near-duplicates and bring the user a list of proposed merges, with no code changes. Each approved merge becomes its own task.
 - [x] #244 **Repair main** (S): dialogs and drawers share one close button (`ui/CloseButton`), so the X shows again; the block JSON section is gone; tests, build, lint and formatting pass.
 - [x] #243 **Dotted grid on the sheet canvas** (M): in Edit mode the sheet's page shows a dotted grid (every 5th cell, 40 x 40 per page), behind the boxes and never in Test mode, the preview or print. Dragging and resizing snap to the dots; holding Alt gives the fine steps (one cell), and the arrow keys still go one cell. With a mouse, any box can be dragged without selecting it first. Boxes already off the dots stay put until they are dragged. The sheet format doesn't change.
 - [x] #242 **Vitest and vue-tsc updates** (M): Vitest 3 to 5 and vue-tsc 2 to 3, which clears the 6 `npm audit` warnings in the development tools. Development dependencies only, approved by the user.
@@ -18,6 +25,6 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 - **Sheet decisions (final):** paper is the sheet and play happens in pencil; the app only previews and prints it. Free grid; long content shrinks, then continues on an extra page; only owned talents print; Letter and A4, half-size booklets later.
 - **Style exceptions (approved 2026-12-23):** only these may set their own text size or opacity in a component: the printed sheet (`components/sheet/`), animations and overlays (fades, the background pattern), icon and picture sizes in `components/ui/`, and large display numbers (stat values). Any other exception needs the user's approval. Moving all styles into `components/ui/` was offered and not chosen.
-- **Suggested next:** no open tasks; check `IDEAS.md`. #200 is in `longterm-ideas.md`.
+- **Suggested next:** #245, then the other open tasks in order. #200 is in `longterm-ideas.md`.
 - **Known limit, left as is:** a shared character doesn't carry its system's sheet, so someone without that system sees a message instead. Fixing it changes the saved-character format, which needs user approval.
 - **Not tasks yet:** the remaining small cleanups in `codebase-report/codebase-review.md`. `future-plans-report/future-plans.md` predates the paper sheet decision, so its sheet parts are out of date.
