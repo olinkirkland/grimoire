@@ -22,6 +22,8 @@
                 <TextInput
                     :label="t('Designer.Field.stat-description')"
                     optional
+                    multiline
+                    markdown
                     :value="blockRecord(item).description"
                     @update="setStat(setField(item, 'description', $event))"
                 />

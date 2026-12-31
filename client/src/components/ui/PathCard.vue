@@ -13,7 +13,7 @@
             <h1 class="path-card__name">{{ name }}</h1>
             <p v-if="tagline" class="path-card__tagline">{{ tagline }}</p>
             <small class="path-card__ornament" aria-hidden="true">⬥⬥⬥</small>
-            <p v-if="description" class="path-card__description">{{ description }}</p>
+            <RichText v-if="description" :text="description" class="path-card__description" />
             <p v-if="coreTalent" class="path-card__core mt-auto px-4 py-1.5 flex gap-2 items-center">
                 <TalentIcon core />
                 <span>{{ coreTalent }}</span>
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import RichText from './RichText.vue';
 import TalentIcon from './TalentIcon.vue';
 
 // A path as a book plate: a card inside a framing rule, centered, with the core talent at the foot.

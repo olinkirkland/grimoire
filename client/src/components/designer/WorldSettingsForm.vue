@@ -11,6 +11,7 @@
             :label="t('Designer.Settings.description')"
             name="description"
             multiline
+            markdown
             :value="setting('description')"
             @update="designer.setSetting('description', $event ?? '')"
         />

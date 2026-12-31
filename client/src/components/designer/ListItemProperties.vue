@@ -28,6 +28,7 @@
                     name="description"
                     :value="fields.description"
                     multiline
+                    markdown
                     optional
                     @update="designer.setListItem(listId, index, 'description', $event || undefined)"
                 />

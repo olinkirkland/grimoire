@@ -12,7 +12,7 @@
                 :label="t('Designer.Talent.text')"
                 name="text"
                 multiline
-                :hint="t('Designer.Field.markup-hint')"
+                markdown
                 :value="fields.text"
                 @update="set('text', $event)"
             />
@@ -21,6 +21,7 @@
                 name="growth"
                 optional
                 multiline
+                markdown
                 :value="fields.growth ?? undefined"
                 @update="set('growth', $event)"
             />

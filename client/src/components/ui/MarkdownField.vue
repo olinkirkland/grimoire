@@ -6,12 +6,19 @@
                 :rich="rich"
                 :marks="marks"
                 :can-toggle="canToggle"
+                :can-insert="variables !== undefined"
                 @toggle="toggle"
                 @variable="choosing = true"
                 @switch="switchMode"
             />
         </div>
-        <VariableModal :open="choosing" :variables="variables" @insert="insert" @close="closeVariables" />
+        <VariableModal
+            v-if="variables"
+            :open="choosing"
+            :variables="variables"
+            @insert="insert"
+            @close="closeVariables"
+        />
         <div class="markdown-field__text" @keydown="onKeydown">
             <component
                 :is="RichTextEditor"
@@ -84,8 +91,8 @@ const props = defineProps<{
     name?: string;
     placeholder?: string;
     invalid?: boolean;
-    /** What the Variable button offers to insert. */
-    variables: readonly string[];
+    /** What the Variable button offers to insert; no button without them, where the text fills in no variables. */
+    variables?: readonly string[];
 }>();
 const emit = defineEmits<{ update: [value: string]; blur: [] }>();
 
