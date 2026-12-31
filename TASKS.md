@@ -14,4 +14,4 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 
 ## P1 — Grimoire Worlds (branch `main`)
 
-- [ ] **[M]** #278 Design of the Choice block — a "Design" field with two options. Tiles (default): today's tiles with a very small gap between them, each with its own full border, which it keeps when selected. List: a vertical table, one option per row, with the name in bold at the left and the description right-aligned. Both work in every theme.
+- [x] **[M]** #278 Design of the Choice block — a "Design" field with two options. Tiles (default): today's tiles with a very small gap between them, each with its own full border, which it keeps when selected. List: a vertical table, one option per row, with the name in bold at the left and the description right-aligned. Both work in every theme.
