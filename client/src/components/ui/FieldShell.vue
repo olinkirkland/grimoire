@@ -35,9 +35,9 @@
         </template>
         <slot name="below"></slot>
         <small v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</small>
-        <Hint v-if="hint" class="field__hint p-3">
-            <span class="muted">{{ hint }}</span>
-        </Hint>
+        <aside v-if="hint" class="field__hint relative border-l-4 mt-4 p-3">
+            <small class="muted">{{ hint }}</small>
+        </aside>
     </div>
 </template>
 
@@ -45,7 +45,6 @@
 import { useCutOff } from '@/composables/use-cut-off';
 import { vTooltip } from '@/directives/tooltip';
 import { computed, ref } from 'vue';
-import Hint from './Hint.vue';
 
 // A labeled form field of the designer. With `inline` (one-line inputs) the label sits in a tinted segment at the left
 // inside the field, and the border and focus ring belong to the whole field; otherwise the label is
@@ -147,11 +146,24 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
     color: var(--error);
 }
 
+// A panel with a small arrow pointing up at its field.
 .field__hint {
     font-style: italic;
     line-height: 1.2;
     color: var(--ink);
     background-color: var(--overlay);
+    border-left-color: rgba(0, 0, 0, 0.1);
     border-radius: var(--radius);
+
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 6px;
+        border-style: solid;
+        border-color: transparent transparent rgba(0, 0, 0, 0.05) transparent;
+    }
 }
 </style>
