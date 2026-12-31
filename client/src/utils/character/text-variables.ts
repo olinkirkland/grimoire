@@ -78,8 +78,9 @@ function blockValue(target: VariableTarget, world: World, fields: Fields): strin
     const { block } = target.site;
     const value = fields[target.bind];
     if (block.type === 'choice') return optionNames(strings(value), block.source, world, fields).join(', ');
-    if (block.type === 'talent-picker') {
-        const names = new Map(world.talents.map((talent) => [talent.id, talent.name]));
+    if (block.type === 'talent-picker' || block.type === 'path-picker') {
+        const named = block.type === 'path-picker' ? world.paths : world.talents;
+        const names = new Map(named.map(({ id, name }) => [id, name]));
         return strings(value)
             .map((id) => names.get(id) ?? id)
             .join(', ');

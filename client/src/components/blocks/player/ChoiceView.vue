@@ -3,33 +3,11 @@
         <p v-if="!options.length" class="muted">{{ t('Create.Choice.no-options') }}</p>
         <ul
             v-else
-            class="choice__options grid"
-            :class="
-                hasPaths
-                    ? 'choice__options--paths gap-6.5'
-                    : hasText
-                      ? 'choice__options--long panel'
-                      : 'choice__options--short panel'
-            "
+            class="choice__options grid panel"
+            :class="hasText ? 'choice__options--long' : 'choice__options--short'"
         >
-            <li
-                v-for="option in options"
-                :key="option.id"
-                class="choice__cell flex"
-                :class="{ '-mr-px -mb-px': !hasPaths }"
-            >
-                <PathCard
-                    v-if="option.path"
-                    :name="option.label"
-                    :tagline="option.subtitle"
-                    :description="option.description"
-                    :core-talent="option.path.coreTalent"
-                    :selected="selected.includes(option.id)"
-                    class="choice__option h-full w-full"
-                    @toggle="toggle(option)"
-                />
+            <li v-for="option in options" :key="option.id" class="choice__cell flex -mr-px -mb-px">
                 <ToggleCard
-                    v-else
                     :selected="selected.includes(option.id)"
                     :dimmed="atLimit && !selected.includes(option.id)"
                     class="choice__option"
@@ -62,7 +40,6 @@
 
 <script setup lang="ts">
 import type { ChoiceBlock } from '@/blocks/choice';
-import PathCard from '@/components/ui/PathCard.vue';
 import RichText from '@/components/ui/RichText.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import ToggleCard from '@/components/ui/ToggleCard.vue';
@@ -83,7 +60,6 @@ const options = computed(() =>
 );
 const hasText = computed(() => options.value.some((option) => option.description));
 const atLimit = computed(() => selected.value.length >= props.block.pick);
-const hasPaths = computed(() => options.value.some((option) => option.path));
 
 /** The answer when it is the player's own words rather than one of the options. */
 const customValue = computed(() => {
@@ -124,15 +100,6 @@ function onCustom(text: string) {
 
 <style scoped lang="scss">
 .choice__options {
-    // Paths keep their own gapped grid; ledger variants below are one ruled box.
-    &--paths {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        @media (max-width: 767px) {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-
     &--short,
     &--long {
         overflow: hidden;

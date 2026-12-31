@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { choiceBlock } from './choice';
 import { imagePickerBlock } from './image-picker';
+import { pathPickerBlock } from './path-picker';
 import { plusMinusBlock } from './plus-minus';
 import { statsBlock } from './stats';
 import { talentPickerBlock } from './talent-picker';
@@ -18,6 +19,7 @@ export const leafBlockTypes = [
     choiceBlock,
     plusMinusBlock,
     statsBlock,
+    pathPickerBlock,
     talentPickerBlock,
     trackerBlock
 ] as const;

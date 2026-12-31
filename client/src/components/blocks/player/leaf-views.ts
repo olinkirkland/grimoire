@@ -2,6 +2,7 @@ import type { LeafBlock } from '@/blocks/registry';
 import type { Component } from 'vue';
 import ChoiceView from './ChoiceView.vue';
 import ImagePickerView from './ImagePickerView.vue';
+import PathPickerView from './PathPickerView.vue';
 import PlusMinusView from './PlusMinusView.vue';
 import StatsView from './StatsView.vue';
 import TalentPickerView from './TalentPickerView.vue';
@@ -19,6 +20,7 @@ export const leafViews: Record<LeafBlock['type'], Component> = {
     choice: ChoiceView,
     'plus-minus': PlusMinusView,
     stats: StatsView,
+    'path-picker': PathPickerView,
     'talent-picker': TalentPickerView,
     tracker: TrackerView
 };

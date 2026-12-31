@@ -11,6 +11,7 @@ describe('block registry', () => {
             'choice',
             'plus-minus',
             'stats',
+            'path-picker',
             'talent-picker',
             'tracker',
             'frame'

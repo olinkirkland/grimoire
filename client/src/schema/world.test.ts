@@ -35,6 +35,7 @@ describe('parseWorld', () => {
             'choice',
             'plus-minus',
             'stats',
+            'path-picker',
             'talent-picker',
             'tracker'
         ])

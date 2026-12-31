@@ -99,7 +99,9 @@ describe('sheet references', () => {
     it('flags a block of the wrong type for the content', () => {
         const at = 'sheet.pages[0].boxes[0].content.bind: "identity.name" is answered by a text-field block; ';
         const wrong = (kind: string) => errorsOf(worldWith(box({ content: { kind, bind: 'identity.name' } })));
-        expect(wrong('choices')).toEqual([`${at}"choices" needs one from a block of type choice or plus-minus`]);
+        expect(wrong('choices')).toEqual([
+            `${at}"choices" needs one from a block of type choice or plus-minus or path-picker`
+        ]);
         expect(wrong('stats')).toEqual([`${at}"stats" needs one from a block of type stats`]);
         expect(wrong('image')).toEqual([`${at}"image" needs one from a block of type image-picker`]);
     });

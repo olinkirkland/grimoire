@@ -123,6 +123,12 @@ describe('CharacterSheet', () => {
         expect(count(own, '[data-choice]')).toBe(count(show(content), '[data-choice]') + 1);
     });
 
+    it('choices: every path of a Path Picker, with the picked one filled', () => {
+        const filled = show({ kind: 'choices', bind: 'path' }, ilsa);
+        expect(count(filled, '[data-choice]')).toBe(testWorld.paths.length);
+        expect(filled.querySelector('[data-choice="picked"]')?.textContent).toContain('Wizard');
+    });
+
     it('stats: a box per stat with its value; the base for one left alone', () => {
         const values = (fields?: Fields) =>
             [...show({ kind: 'stats', bind: 'stats' }, fields).querySelectorAll('[data-value]')].map(

@@ -93,6 +93,11 @@ describe('missing picks', () => {
         );
     });
 
+    it('asks for one path at a Path Picker', () => {
+        expect(missingFor({ type: 'path-picker', bind: 'path' }, {}, world)).toEqual({ kind: 'picks', count: 1 });
+        expect(missingFor({ type: 'path-picker', bind: 'path' }, { path: 'wizard' }, world)).toBe(null);
+    });
+
     it('gives a path without a core talent no core pick, and still blocks nothing else', () => {
         const noCore = structuredClone(testWorld) as unknown as { paths: Record<string, unknown>[] };
         delete noCore.paths[0].coreTalent;

@@ -5,6 +5,6 @@ export const PALETTE_GROUPS: readonly (readonly BlockTypeName[])[] = [
     ['frame'],
     ['text'],
     ['text-field', 'text-list'],
-    ['choice', 'plus-minus', 'image-picker', 'talent-picker'],
+    ['choice', 'plus-minus', 'image-picker', 'path-picker', 'talent-picker'],
     ['stats', 'tracker']
 ];

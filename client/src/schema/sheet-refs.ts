@@ -10,7 +10,7 @@ import type { World } from './world';
 
 /** The block types whose answers a kind of content can show, for those that need a certain one. */
 const ANSWERED_BY: Partial<Record<SheetContent['kind'], BlockTypeName[]>> = {
-    choices: ['choice', 'plus-minus'],
+    choices: ['choice', 'plus-minus', 'path-picker'],
     stats: ['stats'],
     image: ['image-picker']
 };

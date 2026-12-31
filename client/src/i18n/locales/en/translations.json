@@ -364,6 +364,10 @@
                 "name": "Stats",
                 "description": "Spend points on stats from a base value, up to a max."
             },
+            "path-picker": {
+                "name": "Path Picker",
+                "description": "All the paths of the system, to pick one from."
+            },
             "talent-picker": {
                 "name": "Talent Picker",
                 "description": "The path’s core talent, then a number of picks."

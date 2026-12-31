@@ -1,6 +1,4 @@
-import { sourceList } from '@/blocks/options';
 import { flatBlocks } from '@/blocks/registry';
-import { PATHS_SOURCE } from '@/schema/primitives';
 import type { Path, Talent, World } from '@/schema/world';
 
 /**
@@ -41,14 +39,12 @@ export function talentPath(world: World, talentId: string, preferred?: string): 
 
 /**
  * The path the character follows: the answer a talent picker reads its path from, when it is a string. In a world
- * without a talent picker, the answer of the first Choice that offers the paths.
+ * without a talent picker, the answer of the first Path Picker.
  */
 export function characterPathId(world: World, fields: Readonly<Record<string, unknown>>): string | undefined {
     const blocks = world.steps.flatMap((step) => flatBlocks(step.blocks));
     const pickers = blocks.flatMap((block) => (block.type === 'talent-picker' ? [block.pathFrom] : []));
-    const choices = blocks.flatMap((block) =>
-        block.type === 'choice' && sourceList(block.source).includes(PATHS_SOURCE) ? [block.bind] : []
-    );
+    const choices = blocks.flatMap((block) => (block.type === 'path-picker' ? [block.bind] : []));
     for (const bind of pickers.length ? pickers : choices) {
         const value = fields[bind];
         if (typeof value === 'string' && value) return value;
