@@ -153,15 +153,22 @@ describe('TheDesignerPage', () => {
         await nextTick();
         expect(find('[data-test-inspector] [role="treeitem"]')?.textContent).toContain('identity.name');
 
-        const status = () => find('[data-test-inspector] [role="status"]')?.textContent;
+        const failure = () => find('[data-test-inspector] [role="alert"]')?.textContent;
+        const icon = () => find('[data-action="copy-test"] i')?.className;
+        vi.useFakeTimers();
         await click('[data-action="copy-test"]');
-        await vi.waitFor(() => expect(status()).toBe('Copied to the clipboard.'));
+        await vi.advanceTimersByTimeAsync(1900);
+        expect(icon()).toContain('fa-check');
+        await vi.advanceTimersByTimeAsync(200);
+        expect(icon()).toContain('fa-copy');
+        expect(failure()).toBeUndefined();
+        vi.useRealTimers();
         expect(JSON.parse(writeText.mock.calls[0]?.[0])).toEqual({ 'identity.name': 'Ilsa' });
         await click('[data-action="copy-test"]');
-        await vi.waitFor(() => expect(status()).toBe("Couldn't copy to the clipboard."));
+        await vi.waitFor(() => expect(failure()).toBe("Couldn't copy to the clipboard."));
         designer.writeTestField('identity.name', 'Zed');
         await nextTick();
-        expect(status()).toBeUndefined();
+        expect(failure()).toBeUndefined();
         vi.unstubAllGlobals();
     });
 
