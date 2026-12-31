@@ -18,6 +18,7 @@
             :value="fields.allowUrl"
             @update="set('allowUrl', $event)"
         />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -39,6 +40,7 @@ import { stringsValue } from '@/utils/block-fields';
 import { IMAGE_IDS } from '@/utils/ui/images';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import { useBlockForm } from './use-block-form';
 
 // The designer form of an `image-picker` block: how many built-in images are offered (all when none are named),

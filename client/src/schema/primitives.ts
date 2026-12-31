@@ -41,3 +41,6 @@ export const gameTextSchema = z.string().min(1);
 export type Id = z.infer<typeof idSchema>;
 export type BindPath = z.infer<typeof bindPathSchema>;
 export type PayloadValue = z.infer<typeof payloadValueSchema>;
+
+/** On a block that takes the player's input: remind them while something in it is still open. Off when not set. */
+export const requiredSchema = z.boolean().optional();

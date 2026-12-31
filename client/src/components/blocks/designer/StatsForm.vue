@@ -51,6 +51,7 @@
             :value="fields.max"
             @update="set('max', $event)"
         />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -67,6 +68,7 @@ import NumberInput from '@/components/ui/NumberInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { blockRecord, listValue, setField } from '@/utils/block-fields';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import { useBlockForm } from './use-block-form';
 import { useDraftVariables } from './use-draft-variables';
 

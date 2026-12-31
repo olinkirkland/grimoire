@@ -28,6 +28,7 @@
             @update="set('placeholders', $event.length ? $event : undefined)"
         />
         <SuggestionFields :value="fields.suggestion" :entries="entries" @update="set('suggestion', $event)" />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -46,6 +47,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { blockRecord, listValue, numberValue, setField } from '@/utils/block-fields';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import SuggestionFields from './SuggestionFields.vue';
 import { useBlockForm } from './use-block-form';
 

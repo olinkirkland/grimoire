@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, sourceRefSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema, requiredSchema, sourceRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { defaultSource, freshBind } from './default-refs';
@@ -17,6 +17,7 @@ export const plusMinusConfig = z.strictObject({
     minus: z.int().min(0),
     plusLabel: gameTextSchema.optional(),
     minusLabel: gameTextSchema.optional(),
+    required: requiredSchema,
     bind: bindPathSchema
 });
 

@@ -166,8 +166,17 @@ describe('designer block forms', () => {
         expect(last()).not.toHaveProperty('growable');
     });
 
-    it('ticks Required on a Choice block, off by default', async () => {
-        const { root, last } = mountForm('choice', { type: 'choice', source: 'lists.folk', bind: 'pick' });
+    it.each([
+        'choice',
+        'text-field',
+        'text-list',
+        'image-picker',
+        'path-picker',
+        'talent-picker',
+        'plus-minus',
+        'stats'
+    ] as const)('ticks Required on a %s block, off by default', (type) => {
+        const { root, last } = mountForm(type, { type, bind: 'pick' });
         const box = root.querySelector('[data-field="required"]') as HTMLInputElement;
         expect(box.checked).toBe(false);
         box.checked = true;

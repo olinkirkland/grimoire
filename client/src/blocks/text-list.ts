@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema, requiredSchema } from '@/schema/primitives';
 import type { SuggestionSource } from '@/utils/character/suggestion';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
@@ -14,6 +14,7 @@ export const textListConfig = z
         max: z.int().min(1).optional(),
         placeholders: z.array(gameTextSchema).optional(),
         suggestion: textListSuggestionSchema.optional(),
+        required: requiredSchema,
         bind: bindPathSchema
     })
     .superRefine((config, ctx) => {
