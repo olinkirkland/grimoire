@@ -13,6 +13,7 @@
                 name="description"
                 multiline
                 markdown
+                :variables="variables"
                 :value="fields.description"
                 @update="set('description', $event)"
             />
@@ -77,6 +78,7 @@ import RefSelect from '@/components/ui/RefSelect.vue';
 import ComboBox from '@/components/ui/ComboBox.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { useDraftVariables } from '@/components/blocks/designer/use-draft-variables';
 
 // A path's form on the Data canvas (by its place in the draft's `paths`): every field the path schema allows but its
 // name and id (those are in the drawer, `DataProperties`), its core talent (optional) picked from the core talents,
@@ -84,6 +86,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
+const variables = useDraftVariables();
 
 const paths = computed(() => (designer.draft ? rawItems(designer.draft, 'paths') : []));
 const raw = computed(() => paths.value[props.index]);

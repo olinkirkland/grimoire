@@ -1,3 +1,4 @@
+import { markupTexts } from '@/schema/markup-texts';
 import { LIST_PREFIX } from '@/schema/primitives';
 import type { DataKind } from './designer-data';
 import { record } from '@/utils/record';
@@ -138,8 +139,8 @@ function renameTalentRefs(document: Node, from: string, to: string, talentIds: r
         if (typeof block.payloadTarget === 'string') block.payloadTarget = bind(block.payloadTarget);
         if (Array.isArray(block.source)) block.source = block.source.map(ref);
         else if (typeof block.source === 'string') block.source = ref(block.source);
-        if (block.type === 'text' && typeof block.body === 'string') block.body = variables(block.body);
     });
+    for (const { owner, key, text } of markupTexts(document)) owner[key] = variables(text);
     for (const owner of [...records(document.paths), ...records(document.talents)])
         for (const effect of records(owner.effects))
             if (typeof effect.bind === 'string') effect.bind = bind(effect.bind);

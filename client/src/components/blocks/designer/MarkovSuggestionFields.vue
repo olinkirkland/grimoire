@@ -13,6 +13,7 @@
             optional
             multiline
             markdown
+            :variables="variables"
             :hint="t('Designer.Suggestion.instructions-hint')"
             :value="source.text"
             @update="set('text', $event)"
@@ -48,6 +49,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ListsField from './ListsField.vue';
 import { useListNames } from './use-list-names';
+import { useDraftVariables } from './use-draft-variables';
 
 // A Markov Suggestion's fields: its badge, instructions (markup), the Data lists names come from (a ListsField) and
 // which of those start ticked for players. Emits the whole record with one field changed (unknown keys kept);
@@ -56,6 +58,7 @@ const props = defineProps<{ value: unknown }>();
 const emit = defineEmits<{ update: [source: Record<string, unknown>] }>();
 const { t } = useI18n();
 const { nameOf } = useListNames();
+const variables = useDraftVariables();
 
 const source = computed(() => blockRecord(props.value));
 const lists = computed(() => stringsValue(source.value.lists));

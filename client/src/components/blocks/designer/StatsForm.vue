@@ -24,6 +24,7 @@
                     optional
                     multiline
                     markdown
+                    :variables="variables"
                     :value="blockRecord(item).description"
                     @update="setStat(setField(item, 'description', $event))"
                 />
@@ -67,10 +68,12 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { blockRecord, listValue, setField } from '@/utils/block-fields';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
+import { useDraftVariables } from './use-draft-variables';
 
 // The designer form of a `stats` block: the stats (id, label, description), the base, the points to spend and the max.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
+const variables = useDraftVariables();
 </script>

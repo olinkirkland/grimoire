@@ -119,12 +119,22 @@ export function loadWorldLeniently(input: unknown, fallback: WorldFallback): Wor
     return pruneBrokenRefs(world);
 }
 
+/** The texts beside a Text block's body whose only cross-references are their variables. */
+const TEXT_KEYS: readonly unknown[] = ['description', 'text', 'growth', 'prompt', 'example'];
+
+/**
+ * Issues that cost nothing: an Image Picker ignores image ids it doesn't know, and a description or prompt shows a
+ * variable that doesn't exist as an empty answer, so its path, talent, list or block stays.
+ */
+function isHarmless({ path }: CrossRefIssue): boolean {
+    return path.at(-2) === 'images' || TEXT_KEYS.includes(path.at(-1));
+}
+
 /** Leaves out what cross-references flag, again and again, since leaving one thing out can break another. */
 function pruneBrokenRefs(world: World): World {
     let current = world;
     for (let pass = 0; pass < 100; pass++) {
-        // An Image Picker ignores image ids it doesn't know, so those never cost it its block.
-        const found = crossRefIssues(current).filter(({ path }) => path.at(-2) !== 'images');
+        const found = crossRefIssues(current).filter((issue) => !isHarmless(issue));
         if (!found.length) return current;
         // A suggestion that names a missing list loses only the suggestion, never its block; a block with several
         // sources loses only the missing ones; a broken payload target loses only the payload write; a path or

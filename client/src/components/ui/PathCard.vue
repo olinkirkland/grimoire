@@ -13,7 +13,7 @@
             <h1 class="path-card__name">{{ name }}</h1>
             <p v-if="tagline" class="path-card__tagline">{{ tagline }}</p>
             <small class="path-card__ornament" aria-hidden="true">⬥⬥⬥</small>
-            <RichText v-if="description" :text="description" class="path-card__description" />
+            <RichText v-if="description" :text="description" :variable="variable" class="path-card__description" />
             <p v-if="coreTalent" class="path-card__core mt-auto px-4 py-1.5 flex gap-2 items-center">
                 <TalentIcon core />
                 <span>{{ coreTalent }}</span>
@@ -33,6 +33,8 @@ defineProps<{
     /** Other names for the path ("Blademaster, Warrior, Sergeant"). */
     tagline?: string;
     description?: string;
+    /** What a `{{bind.path}}` in the description shows. */
+    variable?: (path: string) => string;
     /** Name of the path's core talent. */
     coreTalent?: string;
     selected?: boolean;

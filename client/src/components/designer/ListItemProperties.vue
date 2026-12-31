@@ -29,6 +29,7 @@
                     :value="fields.description"
                     multiline
                     markdown
+                    :variables="variables"
                     optional
                     @update="designer.setListItem(listId, index, 'description', $event || undefined)"
                 />
@@ -62,6 +63,7 @@ import { listItemFields, listItemIdProblem, rawListItems } from '@/utils/designe
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CloseButton from '@/components/ui/CloseButton.vue';
+import { useDraftVariables } from '@/components/blocks/designer/use-draft-variables';
 
 // The drawer's Properties for the selected item of a list (its row is highlighted in the canvas table): its id
 // (checked as it is typed; a valid new id is given to it on blur, any other text goes back to the old id), name,
@@ -70,6 +72,7 @@ import CloseButton from '@/components/ui/CloseButton.vue';
 const props = defineProps<{ listId: string; index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
+const variables = useDraftVariables();
 
 const items = computed(() => (designer.draft ? rawListItems(designer.draft, props.listId) : []));
 const count = computed(() => items.value.length);

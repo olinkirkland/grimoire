@@ -26,7 +26,12 @@
                             >
                                 {{ t('Create.Stats.bonus', { amount: signed(bonus.amount), from: bonus.from }) }}
                             </small>
-                            <RichText v-if="stat.description" :text="stat.description" class="muted text-center" />
+                            <RichText
+                                v-if="stat.description"
+                                :text="stat.description"
+                                :variable="variable"
+                                class="muted text-center"
+                            />
                         </div>
                         <Button
                             square
@@ -52,12 +57,14 @@ import { bonusTotal, statBonuses } from '@/utils/character/effects';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields } from './use-field';
+import { useVariables } from './use-variables';
 
 // Shows each stat's total: the player's own rating plus what their path and talents add, with a note for each
 // bonus. Points, limits and the saved answer use the player's own rating only.
 const props = defineProps<{ block: StatsBlock }>();
 const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();
+const variable = useVariables();
 
 const ratings = computed((): Record<string, number> => {
     const stored = fields.value[props.block.bind];

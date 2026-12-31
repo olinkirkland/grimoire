@@ -117,11 +117,11 @@ describe('designer block forms', () => {
     it.each([
         ['plus-minus' as const, { type: 'plus-minus' }, 2],
         ['stats' as const, { type: 'stats', stats: [{ id: 'brawn', label: 'Brawn' }] }, 1]
-    ])('edits the formatted texts of a %s block as rich text, without variables', (type, block, count) => {
+    ])('edits the formatted texts of a %s block as rich text, with variables', (type, block, count) => {
         const { root } = mountForm(type, block);
         expect(root.querySelectorAll('[data-markdown-field]')).toHaveLength(count);
         expect(root.querySelectorAll('[data-markdown="bold"]')).toHaveLength(count);
-        expect(root.querySelector('[data-markdown="variable"]')).toBeNull();
+        expect(root.querySelectorAll('[data-markdown="variable"]')).toHaveLength(count);
     });
 
     it('enables the badge color only while the badge has text, and resets it when emptied', async () => {

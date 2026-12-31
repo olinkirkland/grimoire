@@ -7,6 +7,7 @@
                     :name="path.name"
                     :tagline="path.tagline"
                     :description="path.description"
+                    :variable="variable"
                     :core-talent="path.core"
                     :selected="picked === path.id"
                     class="path-picker__path h-full w-full"
@@ -24,11 +25,13 @@ import { coreTalent } from '@/utils/character/path-talents';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields, useStringField } from './use-field';
+import { useVariables } from './use-variables';
 
 // Every path of the world as a card. The player picks one; clicking it again clears the pick.
 const props = defineProps<{ block: PathPickerBlock }>();
 const { t } = useI18n();
 const { world, write } = useCharacterFields();
+const variable = useVariables();
 const picked = useStringField(() => props.block.bind);
 
 const paths = computed(() => {

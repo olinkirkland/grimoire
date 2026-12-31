@@ -5,7 +5,7 @@ import { sourceOptions } from './block-options';
 import { isRecord } from '@/utils/record';
 
 /**
- * `{{bind.path}}` variables in a Text block's body: what each one shows for a character, and whether the world
+ * `{{bind.path}}` variables in a world's texts: what each one shows for a character, and whether the world
  * has an answer at that path at all.
  *
  * A variable names a bind (`{{heritage.name}}`), or one part of a bind whose answer has parts: a stat of a stats

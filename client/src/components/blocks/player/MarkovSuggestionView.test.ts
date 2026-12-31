@@ -68,6 +68,19 @@ describe('MarkovSuggestionView', () => {
         expect(root.querySelector('[data-suggestion-text]')?.textContent).toContain('markov chains');
     });
 
+    it('fills in variables in the instructions, which look like a Text block', async () => {
+        const block = nameBlock();
+        if (block.suggestion?.type !== 'markov') throw new Error('fixture changed');
+        block.suggestion.text = 'Of {{heritage.name}}';
+        mount(block);
+        const text = root.querySelector('[data-suggestion-text]');
+        expect(text?.classList.contains('secondary')).toBe(false);
+        expect(text?.textContent).toBe('Of …');
+        useCharacterStore().setField('heritage.name', 'Elf');
+        await nextTick();
+        expect(text?.textContent).toBe('Of Elf');
+    });
+
     it('rolls one name from the ticked lists into the field', async () => {
         const block = nameBlock();
         if (block.suggestion?.type !== 'markov') throw new Error('fixture changed');

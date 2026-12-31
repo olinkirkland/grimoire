@@ -27,9 +27,10 @@
             {{ pathName }}<template v-if="talent.core"> · {{ t('Create.Talents.core-line') }}</template>
         </span>
         <div v-if="open" class="talent-card__details flex flex-col gap-2 mt-2">
-            <RichText :text="talent.text" />
+            <RichText :text="talent.text" :variable="variable" />
             <p v-if="talent.growth" class="secondary">
-                <strong>{{ t('Create.Talents.growth') }}</strong> <RichText :text="talent.growth" tag="span" />
+                <strong>{{ t('Create.Talents.growth') }}</strong>{{ ' ' }}
+                <RichText :text="talent.growth" :variable="variable" tag="span" />
             </p>
         </div>
         <div v-if="talent.trackers?.length && (chosen || open)" class="flex flex-wrap gap-4 mt-2">
@@ -46,6 +47,7 @@ import type { Talent } from '@/schema/world';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import TrackerView from './TrackerView.vue';
+import { useVariables } from './use-variables';
 
 /**
  * A talent as the picker shows it: the info button (opens its rules text), the talent or core-talent
@@ -55,6 +57,7 @@ import TrackerView from './TrackerView.vue';
  */
 defineProps<{ talent: Talent; pathName: string; chosen?: boolean; unavailable?: boolean }>();
 const { t } = useI18n();
+const variable = useVariables();
 
 const open = ref(false);
 </script>

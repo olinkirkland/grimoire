@@ -212,4 +212,26 @@ describe('dataIds', () => {
         expect(dataIds(world(), 'list', 'story.traits')).not.toContain('story.traits');
         expect(dataIds({ talents: ['broken', { id: 'a' }] } as unknown as WorldDocument, 'talent', 0)).toEqual(['a']);
     });
+
+    it('renames a talent in the variables of every text that shows markup', () => {
+        const text = 'Of {{talents.a.x}}';
+        const document = {
+            description: text,
+            lists: { l: { items: ['plain', { id: 'x', label: 'X', description: text }] } },
+            paths: [{ id: 'p', description: text }],
+            talents: [{ id: 'a', text, growth: text }],
+            steps: [
+                {
+                    blocks: [
+                        { type: 'frame', blocks: [{ type: 'plus-minus', prompt: text, example: text }] },
+                        { type: 'stats', stats: [{ id: 's', description: text }] },
+                        { type: 'text-field', suggestion: { type: 'markov', text } }
+                    ]
+                }
+            ]
+        } as unknown as WorldDocument;
+        const after = JSON.stringify(renameDataId(document, 'talent', 0, 'z'));
+        expect(after).not.toContain('{{talents.a.x}}');
+        expect(after.split('{{talents.z.x}}')).toHaveLength(10);
+    });
 });

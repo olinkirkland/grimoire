@@ -23,6 +23,7 @@
                     <RichText
                         v-if="option.description"
                         :text="option.description"
+                        :variable="variable"
                         class="choice__description secondary"
                         :class="{ 'mt-2': !isList }"
                     />
@@ -42,10 +43,12 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { applyPayload } from './payload';
 import { useCharacterFields, useStringListField } from './use-field';
+import { useVariables } from './use-variables';
 
 const props = defineProps<{ block: ChoiceBlock }>();
 const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();
+const variable = useVariables();
 const selected = useStringListField(() => props.block.bind);
 
 const options = computed(() =>

@@ -16,6 +16,7 @@
                         v-if="entry.description"
                         class="pick-world__description secondary"
                         :text="entry.description"
+                        :variable="noAnswer"
                     />
                     <span v-if="entry.problems" class="pick-world__reason secondary" data-pick-reason>
                         {{ t('Worlds.Pick.invalid', { count: entry.problems }, entry.problems) }}
@@ -40,6 +41,9 @@ const emit = defineEmits<{ close: []; pick: [worldId: string] }>();
 
 const { t } = useI18n();
 const worldStore = useWorldStore();
+
+/** There is no character yet, so a variable in a description has no answer to show. */
+const noAnswer = () => '';
 </script>
 
 <style scoped lang="scss">
