@@ -23,22 +23,15 @@ defineProps({
         border-radius: 0;
     }
 
-    :deep(button:first-child > .btn__content) {
+    // The ends are round. A button may sit in a wrapper, such as one that holds its tooltip.
+    :deep(> button:first-child > *),
+    :deep(> :first-child > button > *) {
         border-top-left-radius: 5px;
         border-bottom-left-radius: 5px;
     }
 
-    :deep(button:first-child > .btn__shadow) {
-        border-top-left-radius: 5px;
-        border-bottom-left-radius: 5px;
-    }
-
-    :deep(button:last-child > .btn__content) {
-        border-top-right-radius: 5px;
-        border-bottom-right-radius: 5px;
-    }
-
-    :deep(button:last-child > .btn__shadow) {
+    :deep(> button:last-child > *),
+    :deep(> :last-child > button > *) {
         border-top-right-radius: 5px;
         border-bottom-right-radius: 5px;
     }

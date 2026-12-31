@@ -128,6 +128,21 @@ describe('TheDesignerPage', () => {
         expect(drawer().hasAttribute('inert')).toBe(true);
     });
 
+    it('disables Test in Data, with a tooltip saying why, and shows Edit as selected', async () => {
+        await mountAt('/designer/half');
+        const test = () => find('[data-mode="test"]') as HTMLButtonElement;
+        const tooltip = () => (test().parentElement as HTMLElement).dataset.tooltip;
+        expect(test().disabled).toBe(false);
+        expect(tooltip()).toBe('');
+        await click('[data-mode="test"]');
+        await click('[data-panel="data"]');
+        expect(test().disabled).toBe(true);
+        expect(tooltip()).toContain('nothing to test');
+        expect(find('[data-mode="edit"]')?.getAttribute('aria-pressed')).toBe('true');
+        await click('[data-panel="sheet"]');
+        expect(test().disabled).toBe(false);
+    });
+
     it("disables Problems when there are none, and a problem's go-to button selects its block", async () => {
         await mountAt('/designer/mine');
         const none = find('[data-action="show-problems"]') as HTMLButtonElement;

@@ -261,7 +261,8 @@
         "mode": "Mode",
         "Mode": {
             "edit": "Edit",
-            "test": "Test"
+            "test": "Test",
+            "test-off": "Data has nothing to test. Open Steps or Sheet to test."
         },
         "no-problems": "No problems",
         "more-problems": "+{count} other problem | +{count} other problems",
