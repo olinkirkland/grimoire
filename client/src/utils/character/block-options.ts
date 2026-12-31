@@ -1,5 +1,5 @@
 import type { PayloadValue } from '@/schema/primitives';
-import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
+import { LIST_PREFIX } from '@/schema/primitives';
 import { sourceList } from '@/blocks/options';
 import { itemId, itemLabel, type ListItem } from '@/schema/list';
 import type { World } from '@/schema/world';
@@ -8,8 +8,6 @@ import type { World } from '@/schema/world';
 export interface BlockOption {
     id: string;
     label: string;
-    /** A second line: other names for a path ("Blademaster, Warrior…"). */
-    subtitle?: string;
     description?: string;
     /** A list item's payload, which a Choice block writes to its `payloadTarget`. */
     payload?: PayloadValue;
@@ -21,7 +19,7 @@ function fromItem(entry: ListItem): BlockOption {
 }
 
 /**
- * The options at `source`: a world list, the world's paths, or the strings another block wrote.
+ * The options at `source`: a world list or the strings another block wrote.
  * Several sources are offered together, without repeats.
  */
 export function sourceOptions(
@@ -37,14 +35,6 @@ export function sourceOptions(
     }
     if (source.startsWith(LIST_PREFIX)) {
         return (world.lists[source.slice(LIST_PREFIX.length)]?.items ?? []).map(fromItem);
-    }
-    if (source === PATHS_SOURCE) {
-        return world.paths.map((path) => ({
-            id: path.id,
-            label: path.name,
-            subtitle: path.tagline,
-            description: path.description
-        }));
     }
     const value = fields[source];
     const words = typeof value === 'string' ? [value] : Array.isArray(value) ? value : [];

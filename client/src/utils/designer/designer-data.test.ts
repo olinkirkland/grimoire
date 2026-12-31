@@ -20,7 +20,7 @@ const DOCUMENT: WorldDocument = {
         }
     ],
     steps: [
-        { id: 'a', blocks: [{ type: 'choice', source: ['lists.origins', 'lists.origins', 'paths'] }] },
+        { id: 'a', blocks: [{ type: 'choice', source: ['lists.origins', 'lists.origins', 'name'] }] },
         { id: 'b', blocks: [{ type: 'choice', source: 'lists.unused' }] },
         'junk'
     ]

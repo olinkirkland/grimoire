@@ -22,9 +22,8 @@ const picker = world.steps
 if (!picker) throw new Error('The test world has no talent picker');
 
 describe('sourceOptions', () => {
-    it('reads lists, paths and other binds', () => {
+    it('reads lists and other binds', () => {
         expect(sourceOptions('lists.story.traits', world, {})[0]).toEqual({ id: 'Brave', label: 'Brave' });
-        expect(sourceOptions('paths', world, {}).map((option) => option.label)).toEqual(['Fighter', 'Wizard']);
         const theorems = sourceOptions('talents.spellcraft.theorems', world, {
             'talents.spellcraft.theorems': ['Slime Wall', '', 'Slime Wall', 'Spirit Gate']
         });

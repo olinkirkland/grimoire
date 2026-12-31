@@ -59,7 +59,7 @@ describe('designer canvas blocks', () => {
                 id: 'one',
                 label: 'One',
                 blocks: [
-                    { type: 'choice', source: ['paths', 'lists.gone'], bind: 'pick' },
+                    { type: 'choice', source: ['name', 'lists.gone'], bind: 'pick' },
                     { type: 'text-field', label: 'Name', bind: 'name', suggestion: { type: 'list', lists: ['gone'] } },
                     { type: 'text', body: 'Last' }
                 ]
@@ -68,7 +68,7 @@ describe('designer canvas blocks', () => {
         expect(loaded.errors.length).toBeGreaterThan(0);
         const items = canvasBlocks(document, loaded.world, { kind: 'step', index: 0 });
         expect(items.map((item) => item.block !== null)).toEqual([true, true, true]);
-        expect(items[0].block).toMatchObject({ source: ['paths'] });
+        expect(items[0].block).toMatchObject({ source: ['name'] });
     });
 
     it('finds no loaded step for a step the lenient world drops or a later step with a taken id', () => {

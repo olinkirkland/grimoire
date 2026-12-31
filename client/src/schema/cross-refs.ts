@@ -7,7 +7,7 @@ import { markupVariables } from '@/utils/markup';
 import { variableProblem } from '@/utils/character/text-variables';
 import { checkEffects } from './effect-refs';
 import { checkPayloadTargets } from './payload-refs';
-import { PATHS_SOURCE, LIST_PREFIX } from './primitives';
+import { LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
 import { checkSheetRefs } from './sheet-refs';
 import { indexBinds, walkBlocks } from './world-index';
@@ -75,7 +75,7 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         check(
             path,
             refs.sources,
-            (ref) => (ref.startsWith(LIST_PREFIX) ? listExists(ref) : ref === PATHS_SOURCE || binds.has(ref)),
+            (ref) => (ref.startsWith(LIST_PREFIX) ? listExists(ref) : binds.has(ref)),
             'an existing list or bind'
         );
         check(path, refs.lists, listExists, 'an existing list');
