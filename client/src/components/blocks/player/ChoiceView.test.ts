@@ -22,13 +22,31 @@ function mount(predicate: (block: ChoiceBlock) => boolean) {
 describe('ChoiceView', () => {
     beforeEach(() => localStorage.clear());
 
-    it('lays short options in a ruled 4-column ledger and long ones in a 2-column one', () => {
+    it('lays short options in 4 columns of tiles and long ones in 2', () => {
         mount(() => true);
         const list = root.querySelector('.choice__options');
         expect(
             list?.classList.contains('choice__options--short') || list?.classList.contains('choice__options--long')
         ).toBe(true);
         expect(root.querySelectorAll('.choice__cell').length).toBe(root.querySelectorAll('.toggle-card').length);
+    });
+
+    it('shows the options as rows of one box in the List design', async () => {
+        const block = mount((candidate) => candidate.source === 'lists.story.backgrounds');
+        expect(root.querySelector('.choice__options--long')).not.toBeNull();
+        expect(root.querySelector('.choice__options--list')).toBeNull();
+        const count = root.querySelectorAll('.toggle-card').length;
+
+        const list = mountComponent(() => h(ChoiceView, { block: { ...block, design: 'list' } }), {
+            pinia: freshPinia()
+        }).root;
+        expect(list.querySelector('.choice__options--list.panel')).not.toBeNull();
+        expect(list.querySelector('.choice__options--long, .choice__options--short')).toBeNull();
+        const rows = [...list.querySelectorAll<HTMLElement>('.toggle-card')];
+        expect(rows).toHaveLength(count);
+        rows[0].click();
+        await nextTick();
+        expect(rows[0].getAttribute('aria-pressed')).toBe('true');
     });
 
     it('marks the chosen cell and fades the rest at the pick limit', async () => {
