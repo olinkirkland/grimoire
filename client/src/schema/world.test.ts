@@ -275,4 +275,27 @@ describe('text blocks', () => {
         expectError(withText({ variant: 'advice' }), 'steps[0].blocks[0]');
         expectError(withText({ badgeColor: 'gold' }), 'steps[0].blocks[0].badgeColor');
     });
+
+    it('lets one Text Input share the bind of a one-pick Choice block, in either order', () => {
+        const choice = (pick: number) => ({ type: 'choice', source: 'lists.l', pick, bind: 'b' });
+        const text = { type: 'text-field', label: 'T', bind: 'b' };
+        const errors = (...blocks: unknown[]) => {
+            const result = parseWorld({
+                schemaVersion: 1,
+                id: 'w',
+                name: 'W',
+                lists: { l: { items: ['A'] } },
+                steps: [{ id: 's', label: 'S', blocks }],
+                paths: [],
+                talents: []
+            });
+            return result.ok ? [] : result.errors.map((error) => error.path);
+        };
+        expect(errors(choice(1), text)).toEqual([]);
+        expect(errors(text, choice(1))).toEqual([]);
+        expect(errors(choice(2), text)).toEqual(['steps[0].blocks[1].bind']);
+        expect(errors(text, text)).toEqual(['steps[0].blocks[1].bind']);
+        expect(errors(choice(1), choice(1))).toEqual(['steps[0].blocks[1].bind']);
+        expect(errors(choice(1), text, text)).toEqual(['steps[0].blocks[2].bind']);
+    });
 });

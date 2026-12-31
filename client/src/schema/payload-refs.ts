@@ -1,10 +1,9 @@
 import { sourceList } from '@/blocks/options';
-import { getBlockType } from '@/blocks/registry';
 import { formatJsonPath } from '@/utils/json-path';
 import type { CrossRefIssue } from './cross-refs';
 import { itemId } from './list';
 import { LIST_PREFIX } from './primitives';
-import { indexBinds, walkBlocks } from './world-index';
+import { answerSchema, indexBinds, walkBlocks } from './world-index';
 import type { World } from './world';
 
 /**
@@ -28,7 +27,7 @@ export function checkPayloadTargets(world: World): CrossRefIssue[] {
             errors.push({ path: at, message: `"${target}" is not an existing bind` });
             continue;
         }
-        const schema = getBlockType(site.block.type)?.value?.(site.block, { world, fields: {} });
+        const schema = answerSchema(site, { world, fields: {} });
         if (!schema) continue;
         for (const ref of sourceList(block.source)) {
             if (!ref.startsWith(LIST_PREFIX)) continue;

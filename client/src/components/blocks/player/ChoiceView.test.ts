@@ -4,6 +4,7 @@ import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 import ChoiceView from './ChoiceView.vue';
+import TextFieldView from './TextFieldView.vue';
 import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
 
 let root: HTMLElement;
@@ -92,5 +93,49 @@ describe('ChoiceView', () => {
         const first = schools[0];
         if (typeof first === 'string' || !first?.description) throw new Error('fixture changed');
         expect(root.textContent).toContain(first.label);
+    });
+
+    it('shares its answer with a Text Input on the same bind', async () => {
+        const pinia = freshPinia();
+        const world = useWorldStore().worldById(DEFAULT_WORLD_ID);
+        const blocks = world?.steps.find((step) => step.id === 'background')?.blocks ?? [];
+        const choice = blocks.find((block) => block.type === 'choice');
+        const text = blocks.find((block) => block.type === 'text-field');
+        const [first] = world?.lists['story.backgrounds']?.items ?? [];
+        if (!choice || !text || !first || typeof first === 'string') throw new Error('fixture changed');
+        ({ root } = mountComponent(() => [h(ChoiceView, { block: choice }), h(TextFieldView, { block: text })], {
+            pinia
+        }));
+        const { fields } = useCharacterStore().character;
+        const input = root.querySelector('input') as HTMLInputElement;
+        const type = async (value: string) => {
+            input.value = value;
+            input.dispatchEvent(new Event('input'));
+            await nextTick();
+        };
+        const count = (selector: string) => root.querySelectorAll(`.toggle-card${selector}`).length;
+
+        root.querySelector<HTMLElement>('.toggle-card')?.click();
+        await nextTick();
+        expect(input.value).toBe(first.label);
+
+        // Typing deselects the option and leaves the wises it filled in.
+        await type('Lamplighter');
+        expect(fields.background).toBe('Lamplighter');
+        expect(count('.selected') + count('.dimmed')).toBe(0);
+        expect(fields['background.wises']).toEqual(first.payload);
+
+        await type(first.label);
+        expect(fields.background).toBe(first.id);
+        expect(count('.selected')).toBe(1);
+
+        // An option's id picks it too, but stays as typed until the answer changes.
+        await type(first.id);
+        expect([input.value, count('.selected')]).toEqual([first.id, 1]);
+        root.querySelectorAll<HTMLElement>('.toggle-card')[1].click();
+        await nextTick();
+        expect([first.id, first.label, '']).not.toContain(input.value);
+        await type('');
+        expect(fields).not.toHaveProperty('background');
     });
 });

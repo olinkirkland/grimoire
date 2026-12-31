@@ -49,10 +49,14 @@ const props = defineProps<{ block: ChoiceBlock }>();
 const { t } = useI18n();
 const { fields, world, write } = useCharacterFields();
 const variable = useVariables();
-const selected = useStringListField(() => props.block.bind);
+const answer = useStringListField(() => props.block.bind);
 
 const options = computed(() =>
     world.value ? sourceOptions(props.block.source, world.value, withEffects(world.value, fields.value)) : []
+);
+/** The picked options. Text typed in a Text Input that shares the bind is an answer, but picks nothing here. */
+const selected = computed(() =>
+    props.block.pick === 1 ? answer.value.filter((id) => optionById(id) !== undefined) : answer.value
 );
 const isList = computed(() => props.block.design === 'list');
 /** Tiles with descriptions are wider, so fewer fit side by side. */

@@ -17,7 +17,7 @@
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
-            :hint="t('Designer.Field.bind-hint')"
+            :hint="t('Designer.Field.text-bind-hint')"
             :value="fields.bind"
             @update="set('bind', $event)"
         />

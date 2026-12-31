@@ -1,3 +1,4 @@
+import type { Block } from '@/blocks/registry';
 import { unknownImages } from '@/blocks/image-picker';
 import { getBlockType } from '@/blocks/registry';
 import type { RefSite } from '@/blocks/block-type';
@@ -11,7 +12,7 @@ import { LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
 import { markupTexts } from './markup-texts';
 import { checkSheetRefs } from './sheet-refs';
-import { indexBinds, walkBlocks } from './world-index';
+import { canShareBind, indexBinds, walkBlocks } from './world-index';
 import type { World } from './world';
 
 /** A cross-reference problem, its path kept as segments so the lenient loader can find what to skip. */
@@ -55,11 +56,13 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
         refs: getBlockType(site.block.type)?.refs(site.block) ?? {}
     }));
 
-    const binds = new Set<string>();
-    for (const { refs, path } of sites) {
+    const binds = new Map<string, Block[]>();
+    for (const { refs, path, block } of sites) {
         if (!refs.bind) continue;
-        if (binds.has(refs.bind)) fail([...path, 'bind'], `Another block already binds "${refs.bind}"`);
-        binds.add(refs.bind);
+        const others = binds.get(refs.bind) ?? [];
+        if (others.length > 1 || (others.length === 1 && !canShareBind(others[0], block)))
+            fail([...path, 'bind'], `Another block already binds "${refs.bind}"`);
+        else binds.set(refs.bind, [...others, block]);
     }
 
     const listExists = (ref: string) =>

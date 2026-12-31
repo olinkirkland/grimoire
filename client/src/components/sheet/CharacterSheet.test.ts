@@ -119,6 +119,10 @@ describe('CharacterSheet', () => {
         const filled = show(content, ilsa);
         expect(count(filled, '[data-choice="picked"]')).toBe(1);
         expect(count(filled, '[data-choice]')).toBe(count(show(content), '[data-choice]'));
+        // An answer of the player's own comes last, picked.
+        const own = show(content, { ...ilsa, background: 'Lamplighter' });
+        expect(count(own, '[data-choice]')).toBe(count(filled, '[data-choice]') + 1);
+        expect(own.querySelector('[data-choice="picked"]')?.textContent).toContain('Lamplighter');
     });
 
     it('choices: every path of a Path Picker, with the picked one filled', () => {
