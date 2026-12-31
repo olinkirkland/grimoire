@@ -423,7 +423,7 @@ describe('TheDesignerPage', () => {
         expect(useWorldStore().worldById('half')?.steps).toHaveLength(2);
     });
 
-    it('drops the panel of a block nested in a frame on the Edit canvas, keeping the block selectable', async () => {
+    it('shows nested frames with their own panel on the Edit canvas, their blocks selectable', async () => {
         await mountAt('/designer/half');
         useDesignerStore().dropBlock('frame', { list: [], index: 2 });
         useDesignerStore().updateBlock([2], { type: 'frame', style: 'plain', layout: 'vertical', blocks: [] });
@@ -431,22 +431,18 @@ describe('TheDesignerPage', () => {
         await nextTick();
         const nested = find('[data-canvas-frame="2"] [data-canvas-block="2.0"]');
         expect(nested).not.toBeNull();
-        expect(nested?.querySelector('[data-canvas-view]')?.classList.contains('canvas-block__view--bare')).toBe(true);
         expect(nested?.querySelector('[data-drag-handle]')).not.toBeNull();
         (nested as HTMLElement).click();
         await nextTick();
         expect(nested?.classList.contains('canvas-block--selected')).toBe(true);
-        // A block on the page itself keeps its panel.
-        expect(find('[data-canvas-block="0"] [data-canvas-view]')?.classList.contains('canvas-block__view--bare')).toBe(
-            false
-        );
-        // So does a block inside a frame with style "none", which draws no panel of its own.
-        const frame = useDesignerStore().steps[0] as { blocks: unknown[] };
-        useDesignerStore().updateBlock([2], { ...(frame.blocks[2] as object), style: 'none' });
+        const frame = { type: 'frame', style: 'glass', layout: 'vertical', blocks: [] };
+        useDesignerStore().updateBlock([2], { ...frame, style: 'plain', blocks: [frame] });
         await nextTick();
-        const kept = find('[data-canvas-block="2.0"] [data-canvas-view]');
-        expect(kept?.classList.contains('canvas-block__view--bare')).toBe(false);
-        expect(find('[data-canvas-frame="2"] .canvas-block__frame--none')).not.toBeNull();
+        expect(find('[data-canvas-frame="2"] > .canvas-block__frame--plain')).not.toBeNull();
+        expect(find('[data-canvas-frame="2.0"] > .canvas-block__frame--glass')).not.toBeNull();
+        useDesignerStore().updateBlock([2], { ...frame, style: 'none' });
+        await nextTick();
+        expect(find('[data-canvas-frame="2"] > .canvas-block__frame--none')).not.toBeNull();
     });
 
     it('adds a block from the palette, edits it live and clears an optional field', async () => {

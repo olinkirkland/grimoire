@@ -1,10 +1,8 @@
 <template>
     <div class="stats-view flex flex-col gap-4 w-full">
-        <Card glass>
-            <p class="w-full text-center" :class="{ 'stats-view__over': left < 0 }">
-                {{ t('Create.Stats.points-left', { left, total: block.points }, left) }}
-            </p>
-        </Card>
+        <p class="w-full text-center" :class="{ 'stats-view__over': left < 0 }">
+            {{ t('Create.Stats.points-left', { left, total: block.points }, left) }}
+        </p>
         <ul class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
             <li v-for="stat in block.stats" :key="stat.id">
                 <Card class="stats-view__stat">

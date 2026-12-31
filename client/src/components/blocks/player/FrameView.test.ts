@@ -27,6 +27,7 @@ describe('FrameView', () => {
         expect(sections).toHaveLength(2);
         expect(sections[0].textContent).toContain('Read this first.');
         expect(sections[1].querySelector('input')).not.toBeNull();
+        expect(frame?.querySelector('.card')).toBeNull();
     });
 
     it('marks a glass frame', () => {
@@ -44,22 +45,21 @@ describe('FrameView', () => {
         expect(root.querySelector('.frame-view')?.getAttribute('data-layout')).toBe('horizontal');
     });
 
-    it('draws no panel with style none, the blocks inside keeping theirs', () => {
+    it('draws no panel with style none', () => {
         mount({ type: 'frame', style: 'none', layout: 'vertical', blocks });
         const frame = root.querySelector('.frame-view');
         expect(frame?.classList.contains('card')).toBe(false);
         expect(frame?.querySelector('.frame-view__blocks')?.classList.contains('flex-col')).toBe(true);
-        expect(root.querySelector('.frame-view__block--bare')).toBeNull();
     });
 
-    it('renders frames inside frames, which drop their panel inside a panel', () => {
+    it('renders frames inside frames, each with its own panel', () => {
         const inner: FrameBlock = { type: 'frame', style: 'glass', layout: 'horizontal', blocks };
         mount({ type: 'frame', style: 'plain', layout: 'vertical', blocks: [inner] });
         const frames = root.querySelectorAll('.frame-view');
         expect(frames).toHaveLength(2);
         expect(frames[0].classList.contains('card')).toBe(true);
-        expect(frames[1].classList.contains('card')).toBe(false);
-        expect(frames[1].querySelectorAll('.frame-view__block--bare')).toHaveLength(2);
+        expect(frames[1].classList.contains('card')).toBe(true);
+        expect(frames[1].classList.contains('frame-view--glass')).toBe(true);
         expect(frames[1].textContent).toContain('Read this first.');
     });
 });

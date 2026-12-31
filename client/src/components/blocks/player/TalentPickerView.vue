@@ -2,7 +2,7 @@
     <div class="talent-picker flex flex-col gap-4 w-full">
         <p v-if="!pathId" class="muted">{{ t('Create.Talents.no-path') }}</p>
         <template v-else>
-            <Card glass class="talent-picker__chosen">
+            <div class="talent-picker__chosen flex flex-col items-start gap-4 w-full">
                 <h4 class="talent-picker__heading">
                     {{ t('Create.Talents.chosen', { made: picked.length, total: budget }) }}
                 </h4>
@@ -18,8 +18,8 @@
                         </TalentCard>
                     </li>
                 </ul>
-            </Card>
-            <Card overflow class="talent-picker__all">
+            </div>
+            <div class="talent-picker__all flex flex-col items-start gap-4 w-full">
                 <CheckboxInput
                     v-if="block.mode !== 'open'"
                     class="self-end"
@@ -28,7 +28,7 @@
                     :value="showUnavailable"
                     @update="showUnavailable = $event === true"
                 />
-                <!-- Rows run edge to edge; the card stays able to overflow so a lock's popover isn't clipped. -->
+                <!-- Rows run edge to edge; the card is able to overflow so a lock's popover isn't clipped. -->
                 <Card v-if="rows.length" overflow class="talent-picker__rows p-0!">
                     <ul class="flex flex-col w-full">
                         <li
@@ -88,7 +88,7 @@
                         </li>
                     </ul>
                 </Card>
-            </Card>
+            </div>
         </template>
     </div>
 </template>

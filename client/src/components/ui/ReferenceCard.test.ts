@@ -12,7 +12,7 @@ async function mount(props: Record<string, unknown>) {
 describe('ReferenceCard', () => {
     it('opens with its label as a ribbon before its content, in the surface color by default', async () => {
         const { root } = await mount({ label: 'Guide' });
-        const body = root.querySelector('.reference-card__body');
+        const body = root.querySelector('.reference-card');
         expect(body?.firstElementChild?.tagName).toBe('H5');
         expect(body?.firstElementChild?.textContent?.trim()).toBe('Guide');
         expect(body?.firstElementChild?.classList.contains('reference-card__ribbon--surface')).toBe(true);
