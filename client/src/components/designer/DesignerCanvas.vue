@@ -1,22 +1,28 @@
 <template>
     <section
-        class="designer-canvas world-page grow overflow-y-auto overflow-x-hidden p-6"
+        class="designer-canvas world-page grow flex flex-col overflow-y-auto overflow-x-hidden p-6"
         :data-theme="theme"
         :data-canvas-mode="designer.mode"
         data-designer-canvas
     >
         <!-- A new step or talent page slides in like the player flow, the way the rail order goes. -->
         <Transition :name="`step-transition--${direction}`" mode="out-in">
-            <div :key="canvasKey">
+            <div :key="canvasKey" class="grow shrink-0 flex flex-col">
                 <div v-if="!owner" class="flex flex-col items-center gap-3 py-12">
                     <p class="designer-canvas__empty">{{ t('Designer.Canvas.no-step') }}</p>
                 </div>
                 <TalentPageHeader v-else-if="owner.kind === 'talent' && !hasPage" :index="owner.index" />
-                <div v-else class="designer-canvas__page flex flex-col gap-6 mx-auto w-full">
+                <div v-else class="designer-canvas__page grow flex flex-col gap-6 mx-auto w-full">
                     <TalentPageHeader v-if="owner.kind === 'talent'" :index="owner.index" />
                     <h2 v-else>{{ stepLabel || t('Designer.Rail.untitled') }}</h2>
-                    <!-- Always there in Edit mode, even empty, so palette tiles can be dropped into it. -->
-                    <div v-if="designer.mode === 'edit'" ref="blockList" class="flex flex-col gap-6" data-block-list>
+                    <!-- Always there in Edit mode, even empty, and down to the canvas's bottom edge (over its padding),
+                         so a tile or block dropped anywhere below the last block lands at the end. -->
+                    <div
+                        v-if="designer.mode === 'edit'"
+                        ref="blockList"
+                        class="grow flex flex-col gap-6 -mb-6 pb-6"
+                        data-block-list
+                    >
                         <CanvasBlockFrame
                             v-for="item in items"
                             :key="item.path[0]"
