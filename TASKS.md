@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #279 -->
+<!-- Next available ID: #282 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -15,3 +15,6 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 ## P1 — Grimoire Worlds (branch `main`)
 
 - [x] **[M]** #278 Design of the Choice block — a "Design" field with two options. Tiles (default): today's tiles with a very small gap between them, each with its own full border, which it keeps when selected. List: a vertical table, one option per row, with the name in bold at the left and the description right-aligned. Both work in every theme.
+- [ ] **[S]** #279 Hints bring their own space — `HintPanel` gets its own top margin of 5.5 (about 14px, what a field's hint has today), and the elements around it stop adding any: no gap or extra margin above a hint in `FieldShell`, the Suggestion dialog or anywhere else it is used. Labels, controls and errors keep their spacing, and field hints look the same as now.
+- [ ] **[L]** #280 Variables in all rich text — every place that shows world markup fills in `{{bind.path}}` with the character's answer, as the Text block does: Markov Suggestion instructions, Choice option descriptions, Pick and Reject prompt and example, stat descriptions, path descriptions, talent text and growth (also on the printed sheet). Their designer fields get the Variable button, a variable that doesn't exist shows as a problem, and renaming what it points to updates it. Where there is no character (the system picker), an empty variable shows as "…". Also: Markov Suggestion instructions use the Text block's font size and style.
+- [ ] **[M]** #281 Test character inspector — in the designer's Test mode (Steps and Sheet), the right rail is replaced by one of the same width with no close button, showing the test character's answers as JSON, updated as they change. A toolbar on top has an icon-only button (tooltip and `aria-label`) that resets the test character at once, with no confirm. Read-only, in the same style as the `~` inspector, through one shared component.
