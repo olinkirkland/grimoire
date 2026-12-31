@@ -17,9 +17,6 @@
             <div class="field__control grow min-w-0">
                 <slot></slot>
             </div>
-            <div v-if="$slots.append" class="field__append -my-px -mr-px" data-field-append>
-                <slot name="append"></slot>
-            </div>
         </div>
         <template v-else>
             <component
@@ -51,7 +48,7 @@ import { computed, ref } from 'vue';
 // plain text above. Under the input: an error and a hint panel. `labelFor` ties the label to the input's id; `labelId`
 // gives the label an id, for a control named by `aria-labelledby`. `hideLabel` shows no label, only for assistive
 // tech. `dropdown` marks a control that isn't typed into, so its label doesn't show the text cursor. The `below` slot
-// is a row under the field, before the error; the `append` slot holds buttons at the end of an inline field. `answer`
+// is a row under the field, before the error. `answer`
 // is a field players fill in, with body-size text. An inline field with an empty label shows no segment.
 const props = defineProps<{
     label: string;
@@ -130,16 +127,6 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
     border: 0 !important;
     border-radius: 0 !important;
     outline: none !important;
-}
-
-// A button at the end takes the field's corners, whatever shape the theme gives buttons, and covers its border.
-.field__append {
-    --button-radius: var(--radius);
-
-    :deep(.btn:first-of-type > .btn__content) {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-    }
 }
 
 .field__error {

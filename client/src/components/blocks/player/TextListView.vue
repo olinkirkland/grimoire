@@ -8,25 +8,24 @@
                     :value="item"
                     :placeholder="entryPlaceholder(block, index)"
                     @update="onInput(index, $event ?? '')"
-                >
-                    <template v-if="suggestions[index]" #append>
-                        <SuggestionButtons
-                            :entry="index + 1"
-                            :suggestion="suggestions[index]"
-                            :prompt="block.suggestion?.text"
-                            @fill="(text: string) => onInput(index, text)"
-                        />
-                    </template>
-                </TextInput>
-                <TextLink
-                    v-if="index >= block.count"
-                    class="self-start"
-                    data-action="remove-entry"
-                    :aria-label="t('Create.TextList.remove-entry', { n: index + 1 })"
-                    @click="onRemove(index)"
-                >
-                    {{ t('Create.TextList.remove') }}
-                </TextLink>
+                />
+                <div v-if="suggestions[index] || index >= block.count" class="flex flex-wrap gap-x-4 gap-y-1">
+                    <SuggestionLinks
+                        v-if="suggestions[index]"
+                        :entry="index + 1"
+                        :suggestion="suggestions[index]"
+                        :prompt="block.suggestion?.text"
+                        @fill="(text: string) => onInput(index, text)"
+                    />
+                    <TextLink
+                        v-if="index >= block.count"
+                        data-action="remove-entry"
+                        :aria-label="t('Create.TextList.remove-entry', { n: index + 1 })"
+                        @click="onRemove(index)"
+                    >
+                        {{ t('Create.TextList.remove') }}
+                    </TextLink>
+                </div>
             </li>
             <li v-for="(entry, index) in added" :key="`added-${index}`" class="flex flex-col gap-1" data-added-entry>
                 <span class="text-list__added panel px-4 py-2">{{ entry.text }}</span>
@@ -51,11 +50,11 @@ import { removeAt } from '@/utils/array';
 import { listEntries } from '@/utils/character/effects';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import SuggestionButtons from './SuggestionButtons.vue';
+import SuggestionLinks from './SuggestionLinks.vue';
 import { useCharacterFields, useStringListField } from './use-field';
 
 // Numbered inputs (#1, #2, …) in a row of three, one column on mobile. With a
-// suggestion, each entry has its own Randomize and dialog buttons inside its input (TextInput's append slot), which fill
+// suggestion, each entry has its own Randomize and dialog links below its input, which fill
 // that entry: from the shared suggestion, or from the entry's own ("Different per entry"). Entries the character's path
 // and talents add follow, each naming its source: they can't be edited, don't count against the list's entries and are
 // never saved.

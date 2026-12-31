@@ -42,16 +42,14 @@ async function click(element: Element | null | undefined) {
 describe('List Suggestion', () => {
     beforeEach(() => localStorage.clear());
 
-    it('shows Randomize and the dialog button inside the input, and no panel', () => {
+    it('shows Randomize and More options as links below the input, and no panel', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
-        const append = root.querySelector('[data-field-box] [data-field-append]');
-        expect(append?.querySelectorAll('button')).toHaveLength(2);
-        const randomize = append?.querySelector('[data-action="randomize"]');
-        expect(randomize?.getAttribute('aria-label')).toBe('Randomize');
-        expect(randomize?.querySelector('i.fa-random')).not.toBeNull();
-        expect(append?.querySelector('[data-action="suggestion-modal"] i.fa-external-link-square-alt')).not.toBeNull();
+        expect(root.querySelector('[data-field-box] button')).toBeNull();
+        const links = [...root.querySelectorAll('.field + [data-suggestion-links] button')];
+        expect(links.map((link) => link.textContent?.trim())).toEqual(['Randomize', 'More options']);
+        expect(links.map((link) => link.getAttribute('aria-label'))).toEqual(['Randomize', 'More options']);
         expect(root.querySelector('[data-suggestion]')).toBeNull();
         expect(root.textContent).not.toContain(block.suggestion?.text);
     });
@@ -90,7 +88,7 @@ describe('List Suggestion', () => {
         expect(value).not.toMatch(/[{}]/);
     });
 
-    it('hides the modal button with one list and no templates', () => {
+    it('hides More options with one list and no templates', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         block.suggestion = { type: 'list', lists: ['story.traits'] };
@@ -99,15 +97,25 @@ describe('List Suggestion', () => {
         expect(root.querySelector('[data-action="suggestion-modal"]')).toBeNull();
     });
 
+    it('disables the links when the lists are empty', () => {
+        const pinia = setup();
+        const block = worldBlock<TextFieldBlock>('heritage.name');
+        block.suggestion = { type: 'list', lists: ['no.such', 'no.list'] };
+        mount(TextFieldView, block, pinia);
+        const links = [...root.querySelectorAll<HTMLButtonElement>('[data-suggestion-links] button')];
+        expect(links.map((link) => link.disabled)).toEqual([true, true]);
+    });
+
     it('shows nothing without a suggestion', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         delete block.suggestion;
         mount(TextFieldView, block, pinia);
         expect(root.querySelector('[data-suggestion]')).toBeNull();
+        expect(root.querySelector('[data-suggestion-links]')).toBeNull();
     });
 
-    it('puts the buttons inside each input of a Text Input List, and shows no panel', () => {
+    it('puts the links below each input of a Text Input List, and shows no panel', () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
         mount(TextListView, block, pinia);
@@ -116,7 +124,7 @@ describe('List Suggestion', () => {
         const entries = [...root.querySelectorAll('li')];
         expect(entries).toHaveLength(3);
         for (const [index, entry] of entries.entries()) {
-            const randomize = entry.querySelector('[data-field-box] [data-field-append] [data-action="randomize"]');
+            const randomize = entry.querySelector('.field + div [data-action="randomize"]');
             expect(randomize?.getAttribute('aria-label')).toBe(`Randomize entry #${index + 1}`);
             expect(entry.querySelector('[data-action="suggestion-modal"]')?.getAttribute('aria-label')).toBe(
                 `More options for entry #${index + 1}`

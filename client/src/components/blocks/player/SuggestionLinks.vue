@@ -1,28 +1,19 @@
 <template>
-    <div class="flex gap-2 shrink-0" data-suggestion-buttons>
-        <Button
-            icon
+    <div class="flex flex-wrap gap-x-4 gap-y-1" data-suggestion-links>
+        <TextLink :disabled="!canRoll" :aria-label="randomizeLabel" data-action="randomize" @click="randomize">
+            {{ t('Create.Suggestion.randomize') }}
+        </TextLink>
+        <TextLink
+            v-if="hasDialog"
             :disabled="!canRoll"
-            v-tooltip="randomizeLabel"
-            :aria-label="randomizeLabel"
-            data-action="randomize"
-            @click="randomize"
-        >
-            <i class="fas fa-random"></i>
-        </Button>
-        <Button
-            v-if="showModalButton"
-            icon
-            :disabled="!canRoll"
-            v-tooltip="moreLabel"
             :aria-label="moreLabel"
             data-action="suggestion-modal"
             @click="modalOpen = true"
         >
-            <i class="fas fa-external-link-square-alt"></i>
-        </Button>
+            {{ t('Create.Suggestion.more') }}
+        </TextLink>
         <SuggestionModal
-            v-if="showModalButton"
+            v-if="hasDialog"
             :open="modalOpen"
             :suggestion="suggestion"
             :lists="lists"
@@ -35,8 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import { vTooltip } from '@/directives/tooltip';
-import Button from '@/components/ui/Button.vue';
+import TextLink from '@/components/ui/TextLink.vue';
 import {
     hasSuggestionDialog,
     randomSuggestion,
@@ -49,9 +39,9 @@ import { useI18n } from 'vue-i18n';
 import SuggestionModal from './SuggestionModal.vue';
 import { useCharacterFields } from './use-field';
 
-// A suggestion's icon buttons: Randomize (one suggestion straight into the field) and, unless it would only repeat
+// A suggestion's text links: Randomize (one suggestion straight into the field) and, unless it would only repeat
 // Randomize (one list, no templates), a dialog to build one by hand, which opens with the designer's `prompt`. They sit
-// inside the input; a Text Input List shows them in each entry's, with `entry` (#1, #2, …) in their labels.
+// below the input; a Text Input List shows them below each entry's, with `entry` (#1, #2, …) in their labels.
 // The view decides what a suggestion fills (`fill`).
 const props = defineProps<{ suggestion: SuggestionSource; prompt?: string; entry?: number }>();
 const emit = defineEmits<{ fill: [text: string] }>();
@@ -64,7 +54,7 @@ const listLabels = computed(() =>
     Object.fromEntries(props.suggestion.lists.map((id) => [id, world.value?.lists[id]?.label ?? id]))
 );
 const canRoll = computed(() => usableLists(props.suggestion, lists.value).length > 0);
-const showModalButton = computed(() => hasSuggestionDialog(props.suggestion));
+const hasDialog = computed(() => hasSuggestionDialog(props.suggestion));
 const randomizeLabel = computed(() =>
     props.entry === undefined
         ? t('Create.Suggestion.randomize')

@@ -52,7 +52,7 @@ describe('MarkovSuggestionView', () => {
         const frame = root.querySelector('[data-suggestion]');
         expect(frame?.textContent).toContain('Name Generator');
         expect(frame?.querySelector('[data-suggestion-text] em')?.textContent).toBe('This does not use generative AI.');
-        expect(root.querySelector('[data-suggestion-buttons]')).toBeNull();
+        expect(root.querySelector('[data-suggestion-links]')).toBeNull();
         const suggestion = block.suggestion?.type === 'markov' ? block.suggestion : null;
         for (const id of suggestion?.lists ?? []) expect(box(id)?.checked).toBe(suggestion?.ticked?.includes(id));
         expect(frame?.textContent).toContain('Dwarven');
