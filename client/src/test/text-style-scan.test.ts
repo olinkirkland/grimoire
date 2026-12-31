@@ -47,6 +47,7 @@ const OUTLINE_EXCEPTIONS: Record<string, string> = {
     'components/ui/ComboBox.vue': 'the typing field inside the box hides its own ring; the box draws it',
     'components/ui/FieldShell.vue': 'the control inside hides its own ring; the shell draws it',
     'components/ui/JsonTree.vue': 'tree rows are focused by script, so the ring follows `:focus`, inset',
+    'components/ui/MarkdownField.vue': 'the frame shows the ring for the text inside it',
     'components/ui/Modal.vue': 'the dialog is focused by script; no ring',
     'components/ui/ThemeCard.vue': 'a transparent ring that turns solid when focused or selected, in the theme colors',
     'components/ui/ToggleCard.vue': 'an inset ring (color and offset only)'

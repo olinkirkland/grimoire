@@ -97,6 +97,15 @@ function paste(kind: string, data: string) {
 }
 
 describe('MarkdownField in rich text', () => {
+    it('opens the variables in the header, between the buttons and the text', async () => {
+        await mountField('one');
+        await click('variable');
+        const header = find('[data-markdown-header]');
+        expect([...header.children]).toEqual([find('[data-markdown-toolbar]'), picker()]);
+        expect(header.nextElementSibling?.contains(content())).toBe(true);
+        expect(header.nextElementSibling?.contains(area())).toBe(true);
+    });
+
     it.each(['**a** _b_\n\n{{ x.y }} **c', '', 'one\r\ntwo\n', '_**a**_ 2 * 3 {{no var}}'])(
         'opens %j without an update, also when only the selection moves',
         async (text) => {

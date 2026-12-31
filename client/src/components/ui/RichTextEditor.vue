@@ -102,7 +102,7 @@ onMounted(() => {
         enablePasteRules: false,
         editorProps: {
             attributes: {
-                class: 'rich-text-editor__text px-2.5 py-2 pt-18',
+                class: 'rich-text-editor__text px-2.5 py-2',
                 role: 'textbox',
                 'aria-multiline': 'true'
             },
@@ -144,13 +144,9 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
-@use '@/assets/scss/designer-fields' as *;
-
 // The editable element is made by Tiptap, so it doesn't carry this component's scope attribute.
 .rich-text-editor :deep(.rich-text-editor__text) {
-    @include designer-input;
-    min-height: 12.4rem; // The 4 rows of the text area
-    resize: none;
+    min-height: calc(4lh + 1rem); // The 4 rows of the text area and its padding
     font-style: normal;
     white-space: break-spaces;
     overflow-wrap: anywhere;

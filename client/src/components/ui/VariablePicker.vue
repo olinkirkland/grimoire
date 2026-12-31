@@ -1,11 +1,5 @@
 <template>
-    <div
-        ref="root"
-        class="variable-picker p-2"
-        data-variable-picker
-        @keydown.esc.capture.stop.prevent="emit('cancel')"
-        @focusout="onFocusOut"
-    >
+    <div ref="root" data-variable-picker @keydown.esc.capture.stop.prevent="emit('cancel')" @focusout="onFocusOut">
         <ComboBox
             :label="t('Designer.Markdown.bind')"
             name="variable"
@@ -24,7 +18,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ComboBox from './ComboBox.vue';
 
-// The combo box under a text toolbar that asks which variable to insert. It exists only while open and takes the focus.
+// The combo box in a text field's header that asks which variable to insert. It exists only while open and takes the focus.
 // Picking a variable emits `pick` at once. Escape (kept from the page, where it lets go of the selected block) emits
 // `cancel`, and focus moving elsewhere emits `leave`.
 const props = defineProps<{ variables: readonly string[] }>();
@@ -40,11 +34,3 @@ function onFocusOut(event: FocusEvent) {
     if (!root.value?.contains(event.relatedTarget as Node | null)) emit('leave');
 }
 </script>
-
-<style scoped lang="scss">
-// Covers the text it opens over.
-.variable-picker {
-    background-color: var(--background);
-    border-bottom: 1px solid var(--input-edge);
-}
-</style>

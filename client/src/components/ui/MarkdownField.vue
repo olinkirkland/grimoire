@@ -1,6 +1,25 @@
 <template>
-    <div class="relative" data-markdown-field>
-        <div @keydown="onKeydown">
+    <div class="markdown-field" data-markdown-field>
+        <!-- A press on the header's own padding keeps the focus where it is, like one on the toolbar. -->
+        <div class="markdown-field__header flex flex-col gap-2 p-2 pb-1.5" data-markdown-header @mousedown.self.prevent>
+            <MarkdownToolbar
+                :rich="rich"
+                :marks="marks"
+                :can-toggle="canToggle"
+                :choosing="choosing"
+                @toggle="toggle"
+                @variable="toggleVariables"
+                @switch="switchMode"
+            />
+            <VariablePicker
+                v-if="choosing"
+                :variables="variables"
+                @pick="insert"
+                @cancel="toggleVariables"
+                @leave="choosing = false"
+            />
+        </div>
+        <div class="markdown-field__text" @keydown="onKeydown">
             <component
                 :is="RichTextEditor"
                 v-if="RichTextEditor"
@@ -18,7 +37,7 @@
                 v-show="!rich"
                 :id="id"
                 ref="area"
-                class="text-input w-full px-2.5 py-2 pt-18"
+                class="text-input block w-full px-2.5 py-2"
                 :class="{ 'text-input--code': !wantsRich }"
                 rows="4"
                 :value="state.text"
@@ -32,24 +51,6 @@
                 @click="rich && focus()"
             >
             </textarea>
-        </div>
-        <div class="w-full absolute top-0">
-            <MarkdownToolbar
-                :rich="rich"
-                :marks="marks"
-                :can-toggle="canToggle"
-                :choosing="choosing"
-                @toggle="toggle"
-                @variable="toggleVariables"
-                @switch="switchMode"
-            />
-            <VariablePicker
-                v-if="choosing"
-                :variables="variables"
-                @pick="insert"
-                @cancel="toggleVariables"
-                @leave="choosing = false"
-            />
         </div>
     </div>
 </template>
@@ -274,9 +275,32 @@ watch(
 
 <style scoped lang="scss">
 @use '@/assets/scss/designer-fields' as *;
+@use '@/assets/scss/focus-ring' as *;
+
+// One frame around the header and the text. The text shows its focus on the frame; the header's controls have their own.
+.markdown-field {
+    @include designer-input;
+    resize: none;
+
+    &:has(.markdown-field__text :focus) {
+        @include focus-ring;
+    }
+}
+
+.markdown-field__header {
+    border-bottom: 1px solid var(--input-edge);
+}
+
+.markdown-field__text :deep(:focus-visible) {
+    outline: none;
+}
 
 .text-input {
-    @include designer-input;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    resize: vertical;
 }
 
 // Markdown reads as code; not while the text area only stands in for the editor that is loading.
