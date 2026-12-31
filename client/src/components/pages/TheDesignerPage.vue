@@ -33,7 +33,8 @@
                     <SheetCanvas v-if="designer.panel === 'sheet'" />
                     <DataCanvas v-else-if="dataMode && hasDataItems" />
                     <DesignerCanvas v-else-if="!dataMode" />
-                    <PropertiesDrawer v-if="!dataMode || hasDataItems" />
+                    <TestInspector v-if="designer.mode === 'test'" />
+                    <PropertiesDrawer v-else-if="!dataMode || hasDataItems" />
                 </div>
             </div>
         </template>
@@ -49,6 +50,7 @@ import DesignerLeftPanel from '@/components/designer/DesignerLeftPanel.vue';
 import DesignerTopBar from '@/components/designer/DesignerTopBar.vue';
 import PropertiesDrawer from '@/components/designer/PropertiesDrawer.vue';
 import SheetCanvas from '@/components/designer/SheetCanvas.vue';
+import TestInspector from '@/components/designer/TestInspector.vue';
 import { useDesignerUndo } from '@/composables/use-designer-undo';
 import { useEventListener } from '@/composables/use-event-listener';
 import { PageName } from '@/router/page-name';

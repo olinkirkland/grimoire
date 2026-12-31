@@ -295,6 +295,11 @@
             "talent-properties": "Talent properties",
             "talent-missing": "This talent is no longer in the system."
         },
+        "TestInspector": {
+            "title": "Test character",
+            "reset": "Reset the test character",
+            "root": "character"
+        },
         "Drawer": {
             "label": "Properties",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",

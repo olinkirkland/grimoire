@@ -96,17 +96,18 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 const query = ref('');
-const expanded = ref(new Set<string>());
+const expanded = ref(initialExpanded(props.data, props.openDepth));
 const activeIndex = ref(0);
 const treeEl = ref<HTMLUListElement>();
 
+// Changed data keeps what is open and closed; only nodes that are new start open, down to `openDepth`.
 watch(
     () => props.data,
-    (data) => {
-        expanded.value = initialExpanded(data, props.openDepth);
-        activeIndex.value = 0;
-    },
-    { immediate: true }
+    (data, before) => {
+        const known = initialExpanded(before, props.openDepth);
+        const added = [...initialExpanded(data, props.openDepth)].filter((id) => !known.has(id));
+        expanded.value = new Set([...expanded.value, ...added]);
+    }
 );
 
 const search = computed(() => searchTree(props.data, query.value.trim()));
