@@ -1,3 +1,0 @@
-- In the Backgrounds step, I've got a Text Input block for `background.own`. I don't want it to be background.own, though, I want it to be bound to `background`, same as the Choice block above it. Does this mean I want multiple things should be able to be bound to the same value, and reflect the changes in real time?
-    - I want Text Input to have an optional "Required" checkbox, too. If there's any text, then that condition is satisfied. This would always count as "1" as far as # Picks left in the step navigation badges. Come up with a message for this besides "# picks left".
-    - I think this same required checkbox should probably be available as an option to the designer in almost every user-facing block that takes in user input?
