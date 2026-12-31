@@ -1,1 +1,2 @@
 - Suggestion Modal: I want the modal to fit the width of the contents. The SuggestionWord elements should all fit nicely in a horizontal row together.
+- Dragging onto the canvas: When the canvas is empty (or mostly empty) it currently seems required to drag new blocks precisely below the existing blocks in the canvas, but I want to be able to drag anywhere on the empty canvas (anywhere between the bottom of the current blocks, if there are any, and to the screen bottom) to drop a new block.
