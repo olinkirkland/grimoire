@@ -78,7 +78,7 @@ describe('List Suggestion', () => {
         expect(document.body.querySelector('[data-suggestion-prompt]')).toBeNull();
     });
 
-    it('randomize replaces an Input Text value with a filled template', async () => {
+    it('randomize replaces a Text Input value with a filled template', async () => {
         const pinia = setup();
         mount(TextFieldView, worldBlock<TextFieldBlock>('heritage.name'), pinia);
         useCharacterStore().setField('heritage.name', 'Old');
@@ -107,7 +107,7 @@ describe('List Suggestion', () => {
         expect(root.querySelector('[data-suggestion]')).toBeNull();
     });
 
-    it('puts the buttons inside each input of an Input Text List, and shows no panel', () => {
+    it('puts the buttons inside each input of a Text Input List, and shows no panel', () => {
         const pinia = setup();
         const block = worldBlock<TextListBlock>('personality.features');
         mount(TextListView, block, pinia);

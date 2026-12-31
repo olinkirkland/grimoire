@@ -15,7 +15,7 @@ export function checkEffects(world: World): CrossRefIssue[] {
                 if (block?.type !== 'text-list')
                     errors.push({
                         path: [...at, 'bind'],
-                        message: `"${effect.bind}" is not an existing Input Text List`
+                        message: `"${effect.bind}" is not an existing Text Input List`
                     });
             } else if (block?.type !== 'stats')
                 errors.push({ path: [...at, 'bind'], message: `"${effect.bind}" is not an existing Stats block` });

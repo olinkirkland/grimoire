@@ -40,11 +40,11 @@ describe('effects of paths and talents', () => {
         expect(errorsOf(worldWith({ ...good, amount: 1.5 })).length).toBeGreaterThan(0);
     });
 
-    it('must name an Input Text List to add entries, and have some', () => {
+    it('must name a Text Input List to add entries, and have some', () => {
         const list = { kind: 'list', bind: 'heritage.wises', entries: ['War'] };
         expect(errorsOf(worldWith(list))).toEqual([]);
         expect(catalogIssues(worldWith(list)).paths.get(0)).toBeUndefined();
-        const problem = { path: 'effects[0].bind', message: '"stats" is not an existing Input Text List' };
+        const problem = { path: 'effects[0].bind', message: '"stats" is not an existing Text Input List' };
         const doc = worldWith({ ...list, bind: 'stats' }, list, { ...list, entries: [] });
         expect(catalogIssues(worldWith({ ...list, bind: 'stats' })).talents.get(0)).toEqual([problem]);
         expect(errorsOf(worldWith({ ...list, entries: [''] })).length).toBeGreaterThan(0);

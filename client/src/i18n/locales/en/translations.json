@@ -339,7 +339,7 @@
                 "description": "A block of markdown text with an optional badge."
             },
             "text-field": {
-                "name": "Input Text",
+                "name": "Text Input",
                 "description": "One labeled input, such as a name."
             },
             "image-picker": {
@@ -347,7 +347,7 @@
                 "description": "A grid of images to pick one from, with an optional image URL."
             },
             "text-list": {
-                "name": "Input Text List",
+                "name": "Text Input List",
                 "description": "Several inputs, fixed or growable, such as features."
             },
             "choice": {
@@ -551,7 +551,7 @@
         "Effect": {
             "title": "Effects",
             "hint": "What it adds for a character who has it. Bonuses cost no points and can go past the maximum. Added entries don't count against the list's limit.",
-            "no-targets": "Effects add to stats and lists, and this system has no Stats or Input Text List block yet.",
+            "no-targets": "Effects add to stats and lists, and this system has no Stats or Text Input List block yet.",
             "add": "Add effect",
             "kind": "Kind",
             "kinds": {

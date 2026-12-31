@@ -36,7 +36,7 @@ function requireLists(source: SourceFields, ctx: z.RefinementCtx) {
 }
 
 /**
- * An Input Text's List Suggestion: words drawn from World Data lists, optionally shaped by templates such as
+ * A Text Input's List Suggestion: words drawn from World Data lists, optionally shaped by templates such as
  * `"{weapon.styles} of {weapon.origins}"`, whose braces name assigned lists.
  */
 export const listSuggestionSchema = z
@@ -49,7 +49,7 @@ export const listSuggestionSchema = z
 export type ListSuggestion = z.infer<typeof listSuggestionSchema>;
 
 /**
- * An Input Text's Markov Suggestion (a name generator): players tick some of `lists` (the designer's `ticked` start
+ * A Text Input's Markov Suggestion (a name generator): players tick some of `lists` (the designer's `ticked` start
  * ticked), then Generate a new name from a Markov chain over the ticked lists' item names, or Roll one of them.
  * `badge` is the ribbon and `text` the instructions (markup); either falls back to the app's default when unset.
  */
@@ -75,7 +75,7 @@ export const markovSuggestionSchema = z
 
 export type MarkovSuggestion = z.infer<typeof markovSuggestionSchema>;
 
-/** An Input Text's suggestion: one type at a time (no suggestion is no `suggestion` key). */
+/** A Text Input's suggestion: one type at a time (no suggestion is no `suggestion` key). */
 export const suggestionSchema = z.discriminatedUnion('type', [listSuggestionSchema, markovSuggestionSchema]);
 
 export type Suggestion = z.infer<typeof suggestionSchema>;
@@ -93,7 +93,7 @@ export const SUGGESTION_MODES = ['same', 'per-entry'] as const;
 export type SuggestionMode = (typeof SUGGESTION_MODES)[number];
 
 /**
- * An Input Text List's suggestion. "same" (the default): the top-level lists and templates serve every entry.
+ * A Text Input List's suggestion. "same" (the default): the top-level lists and templates serve every entry.
  * "per-entry": `entries[i]` serves entry i, one per fixed entry; the top-level prompt opens every entry's dialog. An entry
  * with no lists only lends its prompt, as the entry's placeholder.
  * Each mode's fields are kept while the other is chosen, so switching back loses nothing.

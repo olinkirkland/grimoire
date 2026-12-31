@@ -43,7 +43,7 @@ import { useI18n } from 'vue-i18n';
 import SuggestionFrame from './SuggestionFrame.vue';
 import { useCharacterFields } from './use-field';
 
-// A Markov Suggestion (name generator) under an Input Text: its badge and instructions, one checkbox per name list,
+// A Markov Suggestion (name generator) under a Text Input: its badge and instructions, one checkbox per name list,
 // and Generate (a new name from a Markov chain over the ticked lists' item names) and Roll (one of those names).
 // Both `fill` the field; with nothing ticked (or ticked lists without items) they are disabled. The ticks are kept
 // per `bind` in the name generator store, starting from the designer's `ticked`.

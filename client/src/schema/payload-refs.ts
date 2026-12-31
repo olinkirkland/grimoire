@@ -9,7 +9,7 @@ import type { World } from './world';
 
 /**
  * A Choice block's `payloadTarget` must name another block's bind, and every payload on the lists it offers must
- * be a value that block accepts (a string array for an Input Text List). Every issue points at the block's
+ * be a value that block accepts (a string array for a Text Input List). Every issue points at the block's
  * `payloadTarget`, so the lenient loader drops only the payload write, never the block.
  */
 export function checkPayloadTargets(world: World): CrossRefIssue[] {

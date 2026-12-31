@@ -35,7 +35,7 @@ import { useI18n } from 'vue-i18n';
 import MarkovSuggestionFields from './MarkovSuggestionFields.vue';
 import SuggestionSourceFields from './SuggestionSourceFields.vue';
 
-// The `suggestion` of an Input Text's form: a type ((None), List Suggestion or Markov Suggestion), then that type's
+// The `suggestion` of a Text Input's form: a type ((None), List Suggestion or Markov Suggestion), then that type's
 // fields. Choosing a type starts it fresh (a Markov Suggestion with the default badge and instructions); (None)
 // emits undefined, removing the suggestion.
 const props = defineProps<{ value: unknown }>();

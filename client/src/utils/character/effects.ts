@@ -68,7 +68,7 @@ function bonusesAt(active: Active, binds: Binds, bind: string): Map<string, Stat
     return stats;
 }
 
-/** The entries added to the Input Text List at `bind`. Blank ones are skipped. */
+/** The entries added to the Text Input List at `bind`. Blank ones are skipped. */
 function entriesAt(active: Active, binds: Binds, bind: string): ListEntry[] {
     if (binds.get(bind)?.block.type !== 'text-list') return [];
     return active.flatMap(({ effect, from }) =>

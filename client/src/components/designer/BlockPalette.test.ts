@@ -4,6 +4,7 @@ import { h, nextTick } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { blockTypes } from '@/blocks/registry';
 import { useDesignerStore } from '@/store/designer-store';
+import { PALETTE_GROUPS } from '@/utils/designer/palette-groups';
 import BlockPalette from './BlockPalette.vue';
 import { mountComponent } from '@/test/mount-component-test-helper';
 
@@ -30,6 +31,16 @@ describe('BlockPalette', () => {
         }
         expect(root.querySelector('h3')).toBeNull();
         expect(root.querySelector('.fa-plus')).toBeNull();
+    });
+
+    it('groups every block type once, frames first, with a rule between groups', () => {
+        const { root } = mountPalette();
+        const tiles = Array.from(root.querySelectorAll('[data-add-block]'), (tile) =>
+            tile.getAttribute('data-add-block')
+        );
+        expect(tiles[0]).toBe('frame');
+        expect([...tiles].sort()).toEqual(blockTypes.map(({ type }) => type).sort());
+        expect(root.querySelectorAll('hr')).toHaveLength(PALETTE_GROUPS.length - 1);
     });
 
     it('adds nothing on a plain click', async () => {

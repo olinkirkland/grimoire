@@ -74,7 +74,7 @@ describe('suggestion fields', () => {
         testStorage.setItem(WORLDS_KEY, JSON.stringify([WORLD]));
     });
 
-    it('offers a suggestion type on an Input Text, (None) by default', async () => {
+    it('offers a suggestion type on a Text Input, (None) by default', async () => {
         const { root, last } = mountForm(TextFieldForm, BLOCK);
         const select = root.querySelector('[data-field="suggestion-type"]');
         expect(selectValue(select)).toBe('none');
@@ -165,7 +165,7 @@ describe('suggestion fields', () => {
         expect(document.activeElement).toBe(root.querySelector('[data-field="suggestion-lists"]'));
     });
 
-    it('keeps an Input Text List on the on/off toggle and removes an empty suggestion when turned off', async () => {
+    it('keeps a Text Input List on the on/off toggle and removes an empty suggestion when turned off', async () => {
         const empty = mountForm(TextListForm, { ...LIST, suggestion: { enabled: true, lists: [] } });
         expect(empty.root.querySelector('[data-field="suggestion-type"]')).toBeNull();
         await tick(empty.root, '[data-field="suggestion-enabled"]', false);
@@ -182,7 +182,7 @@ describe('suggestion fields', () => {
         expect(filled.last()).toMatchObject({ suggestion: { enabled: false, lists: ['folk'] } });
     });
 
-    it('offers the entry mode on an Input Text List only', () => {
+    it('offers the entry mode on a Text Input List only', () => {
         const field = mountForm(TextFieldForm, { ...BLOCK, suggestion: { type: 'list', lists: [] } });
         expect(field.root.querySelector('[data-field="suggestion-mode"]')).toBeNull();
         field.unmount();
