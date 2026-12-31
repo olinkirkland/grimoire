@@ -26,12 +26,13 @@
                 </template>
                 <ul class="choose-images__tiles grid grid-cols-2 gap-2 max-md:grid-cols-1">
                     <li v-for="image in group.images" :key="image.id" class="flex">
-                        <ImageCheckTile
+                        <ImageTile
                             class="grow"
                             :src="imageUrl(image)"
                             :label="image.fileName"
                             :name="`image-${image.id}`"
-                            :value="ticked.includes(image.id)"
+                            :selected="ticked.includes(image.id)"
+                            checkable
                             :data-image="image.id"
                             @update="setImage(image.id, $event)"
                         />
@@ -53,7 +54,7 @@
 import Button from '@/components/ui/Button.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import CollapsibleSection from '@/components/ui/CollapsibleSection.vue';
-import ImageCheckTile from '@/components/ui/ImageCheckTile.vue';
+import ImageTile from '@/components/ui/ImageTile.vue';
 import Modal from '@/components/ui/Modal.vue';
 import {
     groupImages,

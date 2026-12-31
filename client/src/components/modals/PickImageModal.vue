@@ -16,7 +16,7 @@
                             :label="image.fileName"
                             :selected="picked === image.id"
                             :data-image="image.id"
-                            @click="picked = image.id"
+                            @update="picked = image.id"
                         />
                     </li>
                 </ul>
