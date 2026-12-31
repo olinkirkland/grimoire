@@ -1,0 +1,2 @@
+- Markov Suggestion instructions shoudl be the same font size and style as the text block. Additionally, all instances of rich text should support variables.
+- Add a feature: When Edit/Test is set to "Test", the right rail should be swapped with a rail identical in width, but without a close-button. This rail should have a JSON-inspector of the test character, with a toolbar on the top with icon-only button to reset the test character. Use the same JSON inspector style (probably one shared component?) that you do in the panel that appears upon pressing "~".
