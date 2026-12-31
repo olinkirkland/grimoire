@@ -111,6 +111,7 @@ useSortableList(blockList, {
     rowAttribute: 'data-canvas-block',
     handle: '[data-drag-handle]',
     group: { name: CANVAS_GROUP },
+    nests: '[data-canvas-frame]',
     onReorder: (from, to) => designer.reorderBlock(from, to),
     onTransfer: canvasTransfer(designer.transferBlock)
 });

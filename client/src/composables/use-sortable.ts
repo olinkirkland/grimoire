@@ -1,4 +1,4 @@
-import Sortable, { type SortableEvent } from 'sortablejs';
+import Sortable, { type MoveEvent, type SortableEvent } from 'sortablejs';
 import { onBeforeUnmount, watch, type Ref } from 'vue';
 import type { SortableListOptions, Transfer } from './sortable-options';
 
@@ -17,13 +17,16 @@ export function prefersReducedMotion(): boolean {
 /**
  * Ends a drop: puts the dragged row back where it was, so Vue (which owns the list) moves it when the world
  * changes, and reports the move among the rows that move, when there was one: a reorder within the list, or a
- * transfer when the row landed in another list.
+ * transfer when the row landed in another list. `next` is the node that followed the row when it was picked up: Vue
+ * marks where a list ends with an empty text node, so a last row put back at the end of its parent instead would
+ * land past that mark and break the next update.
  */
 export function finishDrop(
     event: SortableEvent,
     onReorder: (from: number, to: number) => void,
     onTransfer?: Transfer,
-    targetRow?: string
+    targetRow?: string,
+    next?: Node | null
 ) {
     const { item, from, to, oldIndex, oldDraggableIndex } = event;
     const transferred = !!to && to !== from && item.parentElement === to;
@@ -31,7 +34,7 @@ export function finishDrop(
     const newDraggableIndex = transferred && targetRow ? rowsBefore(item, targetRow) : event.newDraggableIndex;
     if (oldIndex !== undefined && item.parentElement) {
         item.parentElement.removeChild(item);
-        from.insertBefore(item, from.children[oldIndex] ?? null);
+        from.insertBefore(item, next?.parentNode === from ? next : (from.children[oldIndex] ?? null));
     }
     if (oldDraggableIndex === undefined || newDraggableIndex === undefined) return;
     if (to && to !== from) onTransfer?.(from, oldDraggableIndex, to, newDraggableIndex);
@@ -115,6 +118,18 @@ export function matchGhostLook(ghost: HTMLElement, look: TileLook) {
     ghost.style.borderRadius = look.borderRadius;
 }
 
+/**
+ * Which side of a row that holds a list of its own (a frame) a dragged row goes on: the side the pointer is nearer
+ * to (`-1` before, `1` after). SortableJS would swap the two as soon as they touch, which moves the frame out from
+ * under the pointer before it gets inside.
+ */
+export function sideOf(rect: DOMRect | MoveEvent['relatedRect'], pointer: MouseEvent, horizontal: boolean): -1 | 1 {
+    const past = horizontal
+        ? pointer.clientX > rect.left + rect.width / 2
+        : pointer.clientY > rect.top + rect.height / 2;
+    return past ? 1 : -1;
+}
+
 /** A SortableJS group: rows leave freely and come in when `accepts` lets them. */
 function sortableGroup(group: NonNullable<SortableListOptions['group']>): Sortable.GroupOptions {
     const accepts = group.accepts;
@@ -133,6 +148,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
     let sortable: Sortable | null = null;
     let standIn: HTMLElement | null = null;
     let look: TileLook | null = null;
+    let next: Node | null = null;
     let stopFollowing: (() => void) | null = null;
 
     function destroy() {
@@ -165,6 +181,7 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     look = readTileLook(event.item);
                 },
                 onStart(event) {
+                    next = event.item.nextSibling;
                     if (options.inline) {
                         Sortable.ghost?.style.setProperty('opacity', '0');
                         return;
@@ -175,12 +192,17 @@ export function useSortableList(list: Ref<HTMLElement | null>, options: Sortable
                     event.item.after(standIn);
                     stopFollowing = followAway(event.item, event.from);
                 },
+                onMove(event, pointer) {
+                    if (!options.nests || !event.related.matches(options.nests)) return true;
+                    return sideOf(event.relatedRect, pointer as MouseEvent, options.horizontal?.() ?? false);
+                },
                 onEnd(event) {
                     standIn?.remove();
                     standIn = null;
                     stopFollowing?.();
                     stopFollowing = null;
-                    finishDrop(event, options.onReorder, options.onTransfer, options.targetRow);
+                    finishDrop(event, options.onReorder, options.onTransfer, options.targetRow, next);
+                    next = null;
                 }
             });
         },

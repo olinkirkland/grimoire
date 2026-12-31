@@ -17,6 +17,10 @@ export interface SortableListOptions {
     onTransfer?: Transfer;
     /** Whether rows reorder within this list (default true); off for a list rows are only dragged out of. */
     sort?: boolean;
+    /** The selector of rows that hold a list of their own (frames): they stay put while a row is dragged into them. */
+    nests?: string;
+    /** Whether the rows run left to right (default: top to bottom); only used with `nests`. */
+    horizontal?: () => boolean;
     /**
      * The selector of the rows of the lists rows are dropped into, when they differ from this list's (palette tiles
      * dropped among canvas blocks); a transfer's target place counts those.
