@@ -11,7 +11,7 @@
             >
                 <template #end>
                     <span class="shrink-0 flex pr-1" role="status">
-                        <Badge v-if="path" :tone="known ? 'success' : 'warning'" data-variable-badge>
+                        <Badge v-if="path" :variant="known ? 'success' : 'caution'" data-variable-badge>
                             {{ t(known ? 'Designer.Markdown.valid' : 'Designer.Markdown.invalid') }}
                         </Badge>
                     </span>

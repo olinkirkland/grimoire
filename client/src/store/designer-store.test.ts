@@ -173,6 +173,23 @@ describe('designer store', () => {
         expect(store.dirty).toBe(false);
     });
 
+    it('has no Test mode in Data: opening it switches to Edit and forgets the answers', () => {
+        const store = useDesignerStore();
+        store.open('broken');
+        store.setMode('test');
+        store.writeTestField('identity.name', 'Ilsa');
+        store.setPanel('sheet');
+        expect(store.mode).toBe('test');
+        store.setPanel('data');
+        expect(store.mode).toBe('edit');
+        expect(store.testFields).toEqual({});
+        store.setMode('test');
+        expect(store.mode).toBe('edit');
+        store.setPanel('steps');
+        store.setMode('test');
+        expect(store.mode).toBe('test');
+    });
+
     it('selects blocks within the shown step and replaces one', () => {
         const store = useDesignerStore();
         store.open('broken');

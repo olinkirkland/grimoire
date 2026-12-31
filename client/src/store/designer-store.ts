@@ -128,9 +128,12 @@ export const useDesignerStore = defineStore('designer', () => {
         return ok;
     }
 
+    /** Whether there is something to test: not in Data, which has no player view. */
+    const canTest = computed(() => panel.value !== 'data');
+
     /** Switches mode. Leaving Test mode forgets its answers. */
     function setMode(next: DesignerMode) {
-        if (next === mode.value) return;
+        if (next === mode.value || (next === 'test' && !canTest.value)) return;
         if (mode.value === 'test') testFields.value = {};
         if (selection.value?.kind === 'box') selection.value = null;
         mode.value = next;
@@ -161,10 +164,11 @@ export const useDesignerStore = defineStore('designer', () => {
         selection.value = null;
     }
 
-    /** Shows the Data view: the selected path, talent or list. */
+    /** Shows the Data view: the selected path, talent or list. Data has no Test mode, so it switches to Edit. */
     function selectCatalog() {
         view.value = 'catalog';
         panel.value = 'data';
+        setMode('edit');
         if (selection.value?.kind === 'block' || selection.value?.kind === 'box') selection.value = null;
         catalog.ensureDataSelection();
     }
@@ -346,6 +350,7 @@ export const useDesignerStore = defineStore('designer', () => {
         open,
         close,
         save,
+        canTest,
         setMode,
         setPanel,
         selectStep,

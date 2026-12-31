@@ -10,17 +10,23 @@
         </div>
         <div role="group" :aria-label="t('Designer.mode')">
             <ButtonBar>
-                <Button
+                <span
                     v-for="item in modes"
                     :key="item"
-                    :pressed="designer.mode === item"
-                    :aria-pressed="designer.mode === item"
-                    :data-mode="item"
-                    @click="designer.setMode(item)"
+                    class="designer-bar__mode"
+                    v-tooltip="isOff(item) ? t('Designer.Mode.test-off') : ''"
                 >
-                    <i :class="item === 'edit' ? 'fas fa-pen' : 'fas fa-play'"></i>
-                    <span>{{ t(`Designer.Mode.${item}`) }}</span>
-                </Button>
+                    <Button
+                        :pressed="designer.mode === item"
+                        :disabled="isOff(item)"
+                        :aria-pressed="designer.mode === item"
+                        :data-mode="item"
+                        @click="designer.setMode(item)"
+                    >
+                        <i :class="item === 'edit' ? 'fas fa-pen' : 'fas fa-play'"></i>
+                        <span>{{ t(`Designer.Mode.${item}`) }}</span>
+                    </Button>
+                </span>
             </ButtonBar>
         </div>
         <div class="designer-bar__side flex items-center justify-end gap-3 min-w-0">
@@ -90,12 +96,13 @@ import type { DesignerMode } from '@/store/designer-types';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The designer's top bar: Exit and the world's name, the Edit/Test toggle (centered), then Undo and Redo and Properties (icon-only),
+// The designer's top bar: Exit and the world's name, the Edit/Test toggle (centered; Test is off in Data), then Undo and Redo and Properties (icon-only),
 // the problem count and Save. Each button is the page's to carry out (they may need a dialog).
 const emit = defineEmits<{ save: []; exit: []; problems: []; settings: [] }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
 const modes: DesignerMode[] = ['edit', 'test'];
+const isOff = (item: DesignerMode) => item === 'test' && !designer.canTest;
 
 const name = computed(() => designer.loaded?.world.name ?? '');
 const problems = computed(() => designer.loaded?.errors.length ?? 0);
@@ -121,6 +128,7 @@ const problemsTooltip = computed(() => {
     border-bottom: 1px solid var(--surface-border);
 }
 
+.designer-bar__mode,
 .designer-bar__problems,
 .designer-bar__history {
     display: inline-flex;
