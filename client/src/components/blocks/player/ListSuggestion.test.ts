@@ -187,6 +187,9 @@ describe('List Suggestion', () => {
         expect(modal?.querySelector('details')).toBeNull();
         expect(modal?.textContent).not.toContain('Words in');
         expect(modal?.textContent).not.toContain('Result');
+        expect(modal?.querySelectorAll('[data-flow-arrow]')).toHaveLength(4);
+        expect(modal?.querySelector('[data-suggestion-hint]')).not.toBeNull();
+        expect(modal?.querySelector('[data-action="roll-all"] [data-preview]')).not.toBeNull();
         const rows = [...(modal?.querySelectorAll('[data-row]') ?? [])];
         expect(rows.map((row) => row.getAttribute('data-row'))).toEqual([
             'heritage.folk',
@@ -200,6 +203,7 @@ describe('List Suggestion', () => {
         expect(rows[0].querySelector<HTMLButtonElement>('[data-action="reroll"]')?.disabled).toBe(true);
         expect(rows[0].querySelector('[data-action="reroll"]')?.textContent).toBe(before);
         expect(rows[0].querySelector('[data-word-list]')?.textContent).toBe('Folk');
+        expect(rows[0].querySelector('.suggestion-word__card [data-word-list]')).toBeNull();
         await click(modal?.querySelector('[data-action="roll-all"]'));
         expect(word()).toBe(before);
 
@@ -209,7 +213,20 @@ describe('List Suggestion', () => {
         expect(field('heritage.name')).toBe(preview);
     });
 
-    it('a click on a word rerolls only that word, and Roll All rolls every unlocked one', async () => {
+    it('leaves out the template and its arrow with fewer than two templates', async () => {
+        const pinia = setup();
+        const block = worldBlock<TextFieldBlock>('heritage.name');
+        block.suggestion = { type: 'list', lists: ['heritage.folk', 'heritage.land'] };
+        mount(TextFieldView, block, pinia);
+        await click(root.querySelector('[data-action="suggestion-modal"]'));
+        await nextTick();
+        const modal = document.body.querySelector('[data-suggestion-modal]');
+        expect(modal?.querySelector('[data-field="suggestion-template"]')).toBeNull();
+        expect(modal?.querySelectorAll('[data-row] [data-flow-arrow]')).toHaveLength(2);
+        expect(modal?.querySelectorAll('[data-flow-arrow]')).toHaveLength(2);
+    });
+
+    it('a click on a word rerolls only that word, and a click on the result rolls every unlocked one', async () => {
         const pinia = setup();
         mount(TextFieldView, worldBlock<TextFieldBlock>('heritage.name'), pinia);
         await click(root.querySelector('[data-action="suggestion-modal"]'));
