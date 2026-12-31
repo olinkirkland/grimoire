@@ -1,5 +1,5 @@
 <template>
-    <div class="markdown-controls flex gap-5 w-full p-2 pb-1.5" data-markdown-toolbar @mousedown="keepFocus">
+    <div class="flex gap-5 w-full" data-markdown-toolbar @mousedown="keepFocus">
         <div class="flex gap-1">
             <MiniButton
                 v-for="mark in MARKS"
@@ -56,10 +56,6 @@ function keepFocus(event: MouseEvent) {
 </script>
 
 <style scoped lang="scss">
-.markdown-controls {
-    border-bottom: 1px solid var(--input-edge);
-}
-
 [aria-pressed='true'],
 [aria-expanded='true'] {
     color: var(--primary-dark);
