@@ -103,29 +103,44 @@ describe('TheDesignerPage', () => {
         expect(find('[data-left-out]')).not.toBeNull();
     });
 
-    it('locks the properties drawer in Test mode on every tab, and keeps the selected block', async () => {
+    it('swaps the properties drawer for the test character in Test mode, and keeps the selected block', async () => {
         await mountAt('/designer/half');
         await click('[data-canvas-block]');
         const selection = { kind: 'block', path: [0] };
         expect(useDesignerStore().selection).toEqual(selection);
-        const drawer = () => find('[data-properties-drawer]') as HTMLElement;
-        expect(drawer().hasAttribute('inert')).toBe(false);
-        expect(drawer().classList).toContain('overflow-y-auto');
+        expect(find('[data-test-inspector]')).toBeNull();
 
         await click('[data-mode="test"]');
         document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         await nextTick();
-        expect(drawer().hasAttribute('inert')).toBe(true);
-        expect(drawer().classList).toContain('overflow-hidden');
-        expect(drawer().classList).not.toContain('overflow-y-auto');
+        expect(find('[data-properties-drawer]')).toBeNull();
+        expect(find('[data-test-inspector]')).not.toBeNull();
+        expect(find('[data-test-inspector] [data-action="close-drawer"]')).toBeNull();
         await click('[data-mode="edit"]');
-        expect(drawer().hasAttribute('inert')).toBe(false);
+        expect(find('[data-test-inspector]')).toBeNull();
+        expect(find('[data-properties-drawer]')).not.toBeNull();
         expect(useDesignerStore().selection).toEqual(selection);
 
         await click('[data-mode="test"]');
         useDesignerStore().setPanel('sheet');
         await nextTick();
-        expect(drawer().hasAttribute('inert')).toBe(true);
+        expect(find('[data-properties-drawer]')).toBeNull();
+        expect(find('[data-test-inspector]')).not.toBeNull();
+    });
+
+    it("shows the test character's answers as they change, and resets them", async () => {
+        await mountAt('/designer/half');
+        await click('[data-mode="test"]');
+        const designer = useDesignerStore();
+        designer.writeTestField('identity.name', 'Ilsa');
+        await nextTick();
+        const tree = () => find('[data-test-inspector] [role="tree"]')?.textContent;
+        expect(tree()).toContain('identity.name');
+        expect(tree()).toContain('Ilsa');
+        await click('[data-action="reset-test"]');
+        expect(designer.testFields).toEqual({});
+        expect(tree()).not.toContain('Ilsa');
+        expect(designer.mode).toBe('test');
     });
 
     it('disables Test in Data, with a tooltip saying why, and shows Edit as selected', async () => {

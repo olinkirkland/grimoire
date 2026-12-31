@@ -61,6 +61,8 @@ export const useDesignerStore = defineStore('designer', () => {
     /** The Data category the left panel lists. */
     const dataFilter = ref<DataKind>('path');
     const testFields = ref<Record<string, FieldValue>>({});
+    /** Counts resets of the test character, so the canvas starts its blocks over. */
+    const testRun = ref(0);
     const history = createDesignerHistory(draft);
 
     const dirty = computed(() => draft.value !== null && documentText(draft.value) !== savedText.value);
@@ -323,6 +325,12 @@ export const useDesignerStore = defineStore('designer', () => {
         testFields.value = next;
     }
 
+    /** Clears the test character. */
+    function resetTest() {
+        testFields.value = {};
+        testRun.value++;
+    }
+
     return {
         worldId,
         draft,
@@ -339,6 +347,7 @@ export const useDesignerStore = defineStore('designer', () => {
         selection,
         dataFilter,
         testFields,
+        testRun,
         canUndo,
         canRedo,
         undo,
@@ -367,6 +376,7 @@ export const useDesignerStore = defineStore('designer', () => {
         settleWorldName,
         setTheme,
         writeTestField,
+        resetTest,
         ...blocks,
         ...catalog,
         ...listItems,

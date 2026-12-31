@@ -39,7 +39,7 @@
                     </div>
                     <p v-else-if="!items.length" class="designer-canvas__empty" data-canvas-empty>{{ emptyText }}</p>
                     <template v-else>
-                        <BlockList v-if="testBlocks.length" :blocks="testBlocks" />
+                        <BlockList v-if="testBlocks.length" :key="designer.testRun" :blocks="testBlocks" />
                         <p
                             v-if="testBlocks.length < items.length"
                             class="designer-canvas__left-out secondary"

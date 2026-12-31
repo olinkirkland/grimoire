@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { h, nextTick } from 'vue';
+import { h, nextTick, ref } from 'vue';
 import JsonTree from './JsonTree.vue';
 import { mountComponent } from '@/test/mount-component-test-helper';
 
@@ -48,6 +48,21 @@ describe('JsonTree', () => {
         key(row(root, 'steps'), 'Enter');
         await nextTick();
         expect(paths(root)).toContain('steps[1]');
+    });
+
+    it('keeps what is open when the data changes', async () => {
+        const live = ref<unknown>({ wises: ['a'], name: 'Ilsa' });
+        const { root } = mountComponent(() => h(JsonTree, { data: live.value, label: 'character' }));
+        row(root, 'wises').click();
+        await nextTick();
+        live.value = { wises: ['a', 'b'], name: 'Zed' };
+        await nextTick();
+        expect(paths(root)).toEqual(['', 'wises', 'wises[0]', 'wises[1]', 'name']);
+        row(root, '').click();
+        await nextTick();
+        live.value = { name: 'Zed' };
+        await nextTick();
+        expect(paths(root)).toEqual(['']);
     });
 
     it('moves focus with the arrow keys', async () => {

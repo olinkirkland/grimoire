@@ -57,21 +57,15 @@
             @confirm="onReset"
         />
 
-        <JsonTree
-            :key="activeTab"
-            class="json-inspector__tree grow p-2"
-            :data="current.data"
-            :label="current.label"
-            @copy-path="copyPath"
-        />
+        <JsonView :key="activeTab" class="grow" :data="current.data" :label="current.label" />
     </div>
 </template>
 
 <script setup lang="ts">
+import JsonView from '@/components/JsonView.vue';
 import Button from '@/components/ui/Button.vue';
 import ConfirmModal from '@/components/ui/ConfirmModal.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
-import JsonTree from '@/components/ui/JsonTree.vue';
 import { useEventListener } from '@/composables/use-event-listener';
 import { useCharacterStore } from '@/store/character-store';
 import { useDebugStore } from '@/store/debug-store';
@@ -93,6 +87,7 @@ const open = ref(false);
 /** The Reset IndexedDB confirm (debug mode only). */
 const resetOpen = ref(false);
 const activeTab = ref<TabId>('world');
+/** Says when the reset failed. */
 const status = ref('');
 const dialogEl = ref<HTMLElement>();
 let returnFocus: HTMLElement | null = null;
@@ -138,15 +133,6 @@ watch(open, async (isOpen) => {
         returnFocus = null;
     }
 });
-
-async function copyPath(path: string) {
-    try {
-        await navigator.clipboard.writeText(path);
-        status.value = t('Inspector.copied', { path });
-    } catch {
-        status.value = t('Inspector.copy-failed', { path });
-    }
-}
 
 /** Deletes the database and reloads the page; the page reloading is the success state. */
 async function onReset() {
@@ -195,11 +181,5 @@ defineExpose({ open });
     code {
         font-weight: bold;
     }
-}
-
-.json-inspector__tree {
-    border: 1px solid var(--surface-border);
-    border-radius: 0.4rem;
-    background-color: var(--surface);
 }
 </style>
