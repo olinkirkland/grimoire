@@ -1,0 +1,11 @@
+- To trigger suggestions, right now there's an icon in the input text field of an arrow in a box, pointing diagonally up-right. Let's change this behavior.
+    - Put the "Randomize" and "More Options" buttons as small text links below the input text field.
+    - This removes the icon buttons from the right side of the input text field.
+- Suggestion Modal:
+    - Suggestion Word (Card with little lock icon):
+        - Put the lock icon on the right side of the card, and write the category of word (e.g., Folk, Mood, Land) underneath the card so it's not on top of the card's background.
+        - Add a down-facing arrow (fontawesome icon) centered beneath each Suggestion Word Card (under the category of word). This indicates that the Suggestion Words flow into the Template selector.
+    - Template selector stays the same, but add another down-facing arrow beneath it, centered. This indicates the Suggestion Words + Template selector flow into the result ('preview').
+    - Result ('preview'): Put it in a button, centered on a full-width overlay colored tile, (matching the Suggestion Word cards). Clicking the button randomizes the result. Add a brief hint below it explaining what to do and how it all works incl how the lock buttons in the category words work.
+- Edit/Play button bar:
+    - Since Play is only a feature that makes any sense when you're viewing a Step (not Data or Sheet), in Data or Sheet view, it should be either disabled, hidden, or otherwise indicated that it's not a valid action. Discuss with me what you recommend. I don't want to hide it because I don't want the apparently higher-level UI changing dramatically when a sub-level UI choice is made (Edit/Play sits in the app header). Maybe, Edit is automatically selected and Play is disabled when Data or Sheet is active?
