@@ -4,6 +4,7 @@ import { DEFAULT_WORLD_ID, useWorldStore } from '@/store/world-store';
 import testWorld from '@/worlds/test-world.json';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
+import TalentCard from './TalentCard.vue';
 import TalentPickerView from './TalentPickerView.vue';
 import { freshPinia, mountComponent } from '@/test/mount-component-test-helper';
 
@@ -150,5 +151,19 @@ describe('TalentPickerView', () => {
         countermagic?.querySelector<HTMLButtonElement>('.talent-card__info')?.click();
         await nextTick();
         expect(countermagic?.querySelector('.talent-card__details')).not.toBeNull();
+    });
+
+    it('fills in the variables of a talent’s text and growth, with a space after the growth label', async () => {
+        const pinia = freshPinia();
+        useCharacterStore().setField('heritage.name', 'Elf');
+        const text = 'As {{heritage.name}}';
+        const talent = { id: 'a', name: 'A', core: false, text, growth: text };
+        ({ root } = mountComponent(() => h(TalentCard, { talent, pathName: 'P' }), { pinia }));
+        root.querySelector<HTMLButtonElement>('.talent-card__info')?.click();
+        await nextTick();
+        const details = root.querySelector('.talent-card__details');
+        expect(details?.querySelector('.rich-text')?.textContent).toBe('As Elf');
+        // The browser shows a run of spaces as one.
+        expect(details?.querySelector('p.secondary')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Growth: As Elf');
     });
 });

@@ -34,11 +34,11 @@
 import { BADGE_COLORS } from '@/blocks/text';
 import SelectInput from '@/components/ui/SelectInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
-import { useDesignerStore } from '@/store/designer-store';
-import { draftVariables, setField, textValue } from '@/utils/block-fields';
+import { setField, textValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
+import { useDraftVariables } from './use-draft-variables';
 
 // The designer form of a `text` block: its text, an optional badge (free text, empty for none) and the badge's
 // color family (none chosen means `surface`).
@@ -46,8 +46,7 @@ const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
-const designer = useDesignerStore();
-const variables = computed(() => draftVariables(designer.draft));
+const variables = useDraftVariables();
 
 // The color only applies to a badge: without badge text the select is disabled and shows (none), and emptying the
 // badge drops the stored color. With badge text there is no (none); a missing color shows as `surface`.

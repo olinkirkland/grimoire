@@ -9,6 +9,7 @@ import { checkEffects } from './effect-refs';
 import { checkPayloadTargets } from './payload-refs';
 import { LIST_PREFIX } from './primitives';
 import type { ValidationError } from './result';
+import { markupTexts } from './markup-texts';
 import { checkSheetRefs } from './sheet-refs';
 import { indexBinds, walkBlocks } from './world-index';
 import type { World } from './world';
@@ -98,17 +99,16 @@ export function crossRefIssues(world: World): CrossRefIssue[] {
 }
 
 /**
- * Every `{{bind.path}}` in a Text block's body must name a bind (or a part of one, like `stats.brawn`), or it
+ * Every `{{bind.path}}` in a text that shows markup must name a bind (or a part of one, like `stats.brawn`), or it
  * would show nothing. Brace text that isn't shaped like a path is plain text, not a variable, so it isn't checked.
  */
 function checkTextVariables(world: World): CrossRefIssue[] {
     const errors: CrossRefIssue[] = [];
     const binds = indexBinds(world);
-    for (const { block, path } of walkBlocks(world)) {
-        if (block.type !== 'text') continue;
-        for (const variable of new Set(markupVariables(block.body))) {
+    for (const { text, path } of markupTexts(world)) {
+        for (const variable of new Set(markupVariables(text))) {
             const message = variableProblem(world, variable, binds);
-            if (message) errors.push({ path: [...path, 'body'], message });
+            if (message) errors.push({ path, message });
         }
     }
     return errors;

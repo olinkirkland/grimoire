@@ -1,3 +1,4 @@
+import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
 import { catalogIssues } from './catalog-issues';
 import type { WorldDocument } from '@/utils/world/world-library';
@@ -62,5 +63,41 @@ describe('catalog issues', () => {
             paths: new Map(),
             talents: new Map()
         });
+    });
+
+    it('reports only the variables that no block of the draft answers', () => {
+        const document: WorldDocument = {
+            id: 'w',
+            name: 'W',
+            paths: [{ id: 'p', name: 'P', description: '{{name}} {{inner}} {{nope}}' }],
+            talents: [
+                {
+                    id: 't',
+                    name: 'T',
+                    core: false,
+                    text: '{{talents.t.name}}',
+                    growth: '{{gone}}',
+                    blocks: [{ type: 'text-field', label: 'N', bind: 'talents.t.name' }]
+                }
+            ],
+            steps: [
+                {
+                    id: 's',
+                    label: 'S',
+                    blocks: [
+                        { type: 'text-field', label: 'N', bind: 'name' },
+                        { type: 'frame', blocks: [{ type: 'text-field', label: 'I', bind: 'inner' }] }
+                    ]
+                }
+            ]
+        };
+        const issues = catalogIssues(document);
+        expect(messages(issues.paths.get(0))).toEqual(['description: "{{nope}}" shows nothing: no block binds "nope"']);
+        expect(messages(issues.talents.get(0))).toEqual(['growth: "{{gone}}" shows nothing: no block binds "gone"']);
+    });
+
+    it('has nothing to report for the test world, trackers included', () => {
+        const issues = catalogIssues(testWorld as unknown as WorldDocument);
+        expect([issues.paths.size, issues.talents.size]).toEqual([0, 0]);
     });
 });

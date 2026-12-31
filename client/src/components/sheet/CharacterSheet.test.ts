@@ -214,4 +214,12 @@ describe('CharacterSheet', () => {
         expect(blank.querySelector('[data-image]')).not.toBeNull();
         expect(show({ kind: 'image', image: 'high-fantasy.genasi-sorcerer' }).querySelector('img')).not.toBeNull();
     });
+
+    it('fills in the variables of talent texts, with nothing for an empty answer', () => {
+        const world = worldWith(boxOf({ kind: 'talents' }));
+        for (const talent of world.talents) talent.text = 'By {{identity.name}}{{heritage.name}}.';
+        const fields = { ...ilsa, 'identity.name': 'Ilsa' };
+        delete (fields as Record<string, unknown>)['heritage.name'];
+        expect(mount(world, fields).querySelector('[data-talent] .rich-text')?.textContent).toBe('By Ilsa.');
+    });
 });

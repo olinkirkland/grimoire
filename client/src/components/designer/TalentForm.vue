@@ -13,6 +13,7 @@
                 name="text"
                 multiline
                 markdown
+                :variables="variables"
                 :value="fields.text"
                 @update="set('text', $event)"
             />
@@ -22,6 +23,7 @@
                 optional
                 multiline
                 markdown
+                :variables="variables"
                 :value="fields.growth ?? undefined"
                 @update="set('growth', $event)"
             />
@@ -63,6 +65,7 @@ import TalentTrackers from './TalentTrackers.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import ComboBox from '@/components/ui/ComboBox.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { useDraftVariables } from '@/components/blocks/designer/use-draft-variables';
 
 // A talent's form on the Data canvas (by its place in the draft's `talents`): every field the talent schema allows but
 // its name and id (those are in the drawer, `DataProperties`; it names no path: paths name their talents), its
@@ -70,6 +73,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 const props = defineProps<{ index: number }>();
 const { t } = useI18n();
 const designer = useDesignerStore();
+const variables = useDraftVariables();
 
 const talents = computed(() => (designer.draft ? rawItems(designer.draft, 'talents') : []));
 const raw = computed(() => talents.value[props.index]);

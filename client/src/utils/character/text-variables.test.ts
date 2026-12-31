@@ -1,4 +1,4 @@
-import type { World } from '@/schema';
+import { loadWorldLeniently, type World } from '@/schema';
 import { checkCrossRefs } from '@/schema/cross-refs';
 import testWorld from '@/worlds/test-world.json';
 import { describe, expect, it } from 'vitest';
@@ -110,5 +110,67 @@ describe('text variable cross-refs', () => {
             /stats block at "stats" has no part "luck"; use one of: brawn/
         );
         expect(variableProblem(world(), 'identity.name.first')).toMatch(/no block binds|has no part "first"$/);
+    });
+
+    it('reports a missing variable in every other text that shows markup, and costs a loaded world nothing', () => {
+        const bad = 'A {{nope}}';
+        const draft = world();
+        draft.description = bad;
+        draft.lists.odd = { items: [{ id: 'a', label: 'A', description: bad }] };
+        draft.paths[0].description = bad;
+        draft.talents[0].text = bad;
+        draft.talents[0].growth = bad;
+        draft.steps = [
+            ...draft.steps,
+            {
+                id: 'extra',
+                label: 'Extra',
+                blocks: [
+                    {
+                        type: 'frame',
+                        layout: 'vertical',
+                        style: 'none',
+                        blocks: [
+                            {
+                                type: 'plus-minus',
+                                prompt: bad,
+                                example: bad,
+                                source: 'lists.odd',
+                                plus: 1,
+                                minus: 0,
+                                bind: 'x.p'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'stats',
+                        stats: [{ id: 'a', label: 'A', description: bad }],
+                        base: 0,
+                        points: 1,
+                        max: 1,
+                        bind: 'x.s'
+                    },
+                    {
+                        type: 'text-field',
+                        label: 'N',
+                        bind: 'x.n',
+                        suggestion: { type: 'markov', text: bad, lists: ['odd'] }
+                    }
+                ]
+            }
+        ];
+        const at = `steps[${draft.steps.length - 1}].blocks`;
+        expect(checkCrossRefs(draft).map((issue) => issue.path)).toEqual([
+            'description',
+            'lists.odd.items[0].description',
+            'paths[0].description',
+            'talents[0].text',
+            'talents[0].growth',
+            `${at}[0].blocks[0].prompt`,
+            `${at}[0].blocks[0].example`,
+            `${at}[1].stats[0].description`,
+            `${at}[2].suggestion.text`
+        ]);
+        expect(loadWorldLeniently(draft, { id: 'f', name: 'F' })).toEqual(draft);
     });
 });

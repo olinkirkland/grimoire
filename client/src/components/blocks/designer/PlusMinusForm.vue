@@ -6,6 +6,7 @@
             optional
             multiline
             markdown
+            :variables="variables"
             :hint="t('Designer.Field.pick-prompt-hint')"
             :value="fields.prompt"
             @update="set('prompt', $event)"
@@ -16,6 +17,7 @@
             optional
             multiline
             markdown
+            :variables="variables"
             :hint="t('Designer.Field.pick-example-hint')"
             :value="fields.example"
             @update="set('example', $event)"
@@ -71,6 +73,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
 import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
+import { useDraftVariables } from './use-draft-variables';
 
 // The designer form of a `plus-minus` ("Pick and Reject") block: a prompt and example, then `plus` options to pick
 // and `minus` to reject from one source.
@@ -79,4 +82,5 @@ const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
 const { binds } = useDraftRefs(props);
+const variables = useDraftVariables();
 </script>

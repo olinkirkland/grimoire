@@ -12,6 +12,7 @@ function mount(props: {
     description?: string;
     coreTalent?: string;
     selected?: boolean;
+    variable?: (path: string) => string;
 }) {
     toggles = 0;
     ({ root } = mountComponent(() => h(PathCard, { ...props, onToggle: () => toggles++ })));
@@ -68,5 +69,10 @@ describe('PathCard', () => {
         card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
         card.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
         expect(toggles).toBe(3);
+    });
+
+    it('fills in the variables of its description', () => {
+        const card = mount({ ...fighter, description: 'For {{name}}', variable: (path) => `<${path}>` });
+        expect(card.querySelector('.path-card__description')?.textContent).toBe('For <name>');
     });
 });
