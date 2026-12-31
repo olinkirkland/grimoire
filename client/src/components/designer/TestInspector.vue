@@ -6,14 +6,14 @@
     >
         <header class="flex items-center justify-between gap-3">
             <h3 class="small-heading">{{ t('Designer.TestInspector.title') }}</h3>
-            <Button
+            <MiniButton
                 v-tooltip="t('Designer.TestInspector.reset')"
                 :aria-label="t('Designer.TestInspector.reset')"
                 data-action="reset-test"
                 @click="designer.resetTest()"
             >
-                <i class="fas fa-sync-alt" aria-hidden="true"></i>
-            </Button>
+                <i class="fas fa-eraser" aria-hidden="true"></i>
+            </MiniButton>
         </header>
         <JsonView class="grow" :data="designer.testFields" :label="t('Designer.TestInspector.root')" />
     </aside>
@@ -25,6 +25,7 @@ import Button from '@/components/ui/Button.vue';
 import { vTooltip } from '@/directives/tooltip';
 import { useDesignerStore } from '@/store/designer-store';
 import { useI18n } from 'vue-i18n';
+import MiniButton from '../ui/MiniButton.vue';
 
 // Test mode's right rail, in the place of the properties drawer: the test character's answers as JSON, as they are
 // now, under a toolbar with a button that clears them.
