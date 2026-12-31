@@ -35,6 +35,14 @@ describe('PathCard', () => {
         expect(card.querySelector('.path-card__core .talent-icon')?.textContent?.trim()).toBe('◈');
     });
 
+    it('shows the markup of the description', () => {
+        const description = mount({ ...fighter, description: '**One** with it.' }).querySelector(
+            '.path-card__description'
+        );
+        expect(description?.querySelector('strong')?.textContent).toBe('One');
+        expect(description?.textContent).toBe('One with it.');
+    });
+
     it('omits the other names and core talent when absent', () => {
         const card = mount({ name: 'Fighter', description: 'x' });
         expect(card.querySelector('.path-card__tagline')).toBeNull();

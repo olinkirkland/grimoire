@@ -5,6 +5,7 @@
             name="prompt"
             optional
             multiline
+            markdown
             :hint="t('Designer.Field.pick-prompt-hint')"
             :value="fields.prompt"
             @update="set('prompt', $event)"
@@ -13,6 +14,8 @@
             :label="t('Designer.Field.pick-example')"
             name="example"
             optional
+            multiline
+            markdown
             :hint="t('Designer.Field.pick-example-hint')"
             :value="fields.example"
             @update="set('example', $event)"

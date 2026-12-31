@@ -12,6 +12,7 @@
             name="suggestion-text"
             optional
             multiline
+            markdown
             :hint="t('Designer.Suggestion.instructions-hint')"
             :value="source.text"
             @update="set('text', $event)"

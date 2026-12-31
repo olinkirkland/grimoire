@@ -14,6 +14,7 @@
                 <i :class="`fas fa-${mark}`"></i>
             </MiniButton>
             <MiniButton
+                v-if="canInsert"
                 :label="t('Designer.Markdown.bind')"
                 aria-haspopup="dialog"
                 data-markdown="variable"
@@ -38,8 +39,9 @@ import type { Marks, TextMark } from '@/utils/markdown-tokens';
 import { useI18n } from 'vue-i18n';
 import MiniButton from './MiniButton.vue';
 
-// The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection.
-defineProps<{ rich: boolean; marks: Marks; canToggle: Marks }>();
+// The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection;
+// `canInsert` shows the Variable button.
+defineProps<{ rich: boolean; marks: Marks; canToggle: Marks; canInsert: boolean }>();
 const emit = defineEmits<{
     toggle: [mark: TextMark];
     variable: [];

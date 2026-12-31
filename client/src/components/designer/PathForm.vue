@@ -12,7 +12,7 @@
                 :label="t('Designer.Path.description')"
                 name="description"
                 multiline
-                :hint="t('Designer.Field.markup-hint')"
+                markdown
                 :value="fields.description"
                 @update="set('description', $event)"
             />
