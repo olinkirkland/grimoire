@@ -25,7 +25,7 @@ describe('loading a world leniently', () => {
         const world = loadWorldLeniently(doc, fallback);
         expect(parseWorld(world).ok).toBe(true);
         expect(world.steps).toHaveLength(testWorld.steps.length);
-        expect(world.steps[1].blocks.map((block) => block.type)).toEqual(['choice', 'text', 'text-list']);
+        expect(world.steps[1].blocks.map((block) => block.type)).toEqual(['choice', 'text-field', 'text', 'text-list']);
         expect(world.talents).toHaveLength(testWorld.talents.length);
     });
 

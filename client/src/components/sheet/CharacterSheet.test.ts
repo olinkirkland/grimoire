@@ -114,13 +114,11 @@ describe('CharacterSheet', () => {
         expect(count(blank, '.bubble--empty')).toBe(count(blank, '[data-choice]'));
     });
 
-    it('choices: one pick, and an answer the player wrote themself', () => {
+    it('choices: one pick of a Choice block', () => {
         const content: SheetContent = { kind: 'choices', bind: 'background' };
-        const own = show(content, { ...ilsa, background: 'Lighthouse keeper' });
-        const picked = own.querySelectorAll('[data-choice="picked"]');
-        expect(picked).toHaveLength(1);
-        expect(picked[0].textContent).toContain('Lighthouse keeper');
-        expect(count(own, '[data-choice]')).toBe(count(show(content), '[data-choice]') + 1);
+        const filled = show(content, ilsa);
+        expect(count(filled, '[data-choice="picked"]')).toBe(1);
+        expect(count(filled, '[data-choice]')).toBe(count(show(content), '[data-choice]'));
     });
 
     it('choices: every path of a Path Picker, with the picked one filled', () => {

@@ -54,7 +54,7 @@ describe('variableText', () => {
         expect(variableText(w, { 'heritage.wises': ['Rivers', 'Salt'] }, 'heritage.wises')).toBe('Rivers, Salt');
     });
 
-    it('shows a picked option by its name, and a custom answer as typed', () => {
+    it('shows a picked option by its name, and an id that is no option as stored', () => {
         expect(variableText(w, { background: backgrounds[0].id }, 'background')).toBe(backgrounds[0].label);
         expect(variableText(w, { background: 'Lamplighter' }, 'background')).toBe('Lamplighter');
         expect(variableText(w, { path: path.id }, 'path')).toBe(path.name);

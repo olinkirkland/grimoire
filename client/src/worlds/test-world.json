@@ -2046,9 +2046,14 @@
                     "type": "choice",
                     "source": "lists.story.backgrounds",
                     "pick": 1,
-                    "allowCustom": true,
                     "bind": "background",
                     "payloadTarget": "background.wises"
+                },
+                {
+                    "type": "text-field",
+                    "label": "Your own background",
+                    "placeholder": "Or write your own",
+                    "bind": "background.own"
                 },
                 {
                     "type": "text",
@@ -2380,7 +2385,7 @@
                         "fill": true,
                         "content": {
                             "kind": "text",
-                            "body": "**Heritage** {{heritage.name}}\n{{heritage.wises}}\n**Background** {{background}}\n{{background.wises}}"
+                            "body": "**Heritage** {{heritage.name}}\n{{heritage.wises}}\n**Background** {{background}} {{background.own}}\n{{background.wises}}"
                         }
                     },
                     {
