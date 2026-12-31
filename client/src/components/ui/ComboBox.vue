@@ -1,7 +1,7 @@
 <template>
     <FieldShell :label="label" :label-for="inputId" :hint="hint">
         <div class="combo-box relative" data-combo-box @focusout="onFocusOut">
-            <div class="combo-box__field flex flex-wrap items-center gap-1.5 px-1.5 py-1.5" @click="focusInput">
+            <div class="combo-box__field flex flex-wrap items-center gap-1.5 px-1.5 py-0.5" @click="focusInput">
                 <ChipList
                     :chips="chips"
                     :remove-label="removeLabel"
@@ -14,7 +14,7 @@
                     :id="inputId"
                     ref="input"
                     v-model="draft"
-                    class="combo-box__input secondary flex-1 px-1 py-1"
+                    class="combo-box__input secondary flex-1 px-1"
                     role="combobox"
                     aria-autocomplete="list"
                     :aria-expanded="isOpen"
@@ -168,6 +168,7 @@ function onKeydown(event: KeyboardEvent) {
 
 .combo-box__field {
     @include designer-input;
+    min-height: var(--control-height); // Grows as its chips wrap
     cursor: text;
 
     &:focus-within {

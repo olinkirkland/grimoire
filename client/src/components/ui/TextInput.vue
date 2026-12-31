@@ -39,7 +39,7 @@
         <input
             v-else
             :id="id"
-            class="text-input w-full px-2.5 py-2"
+            class="text-input w-full px-2.5"
             :value="textValue(value)"
             :placeholder="placeholder"
             :data-field="name"
@@ -92,6 +92,10 @@ function onInput(event: Event) {
 
 .text-input {
     @include designer-input;
+}
+
+input.text-input {
+    height: var(--control-height);
 }
 
 .markdown-controls {

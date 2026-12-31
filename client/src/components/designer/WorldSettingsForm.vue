@@ -3,7 +3,7 @@
         <label class="flex flex-col gap-1.5">
             <span class="small-heading">{{ t('Designer.Settings.name') }}</span>
             <input
-                class="world-settings__field px-2.5 py-2"
+                class="world-settings__field px-2.5"
                 :value="setting('name')"
                 data-setting="name"
                 v-bind="NO_AUTOFILL"
@@ -96,6 +96,10 @@ function onInput(key: WorldSettingKey, event: Event) {
     &:focus {
         @include focus-ring;
     }
+}
+
+input.world-settings__field {
+    height: var(--control-height);
 }
 
 .world-settings__id {

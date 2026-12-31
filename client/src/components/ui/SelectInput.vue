@@ -12,7 +12,7 @@
             ref="trigger"
             type="button"
             role="combobox"
-            class="select-input flex items-center gap-2 py-2 pl-2 pr-3"
+            class="select-input flex items-center gap-2 pl-2 pr-3"
             :class="{ 'select-input--open': isOpen, disabled }"
             aria-haspopup="listbox"
             :aria-expanded="isOpen"
@@ -235,6 +235,7 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
 
 .select-input {
     @include designer-input;
+    height: var(--control-height);
     width: 100%;
     text-align: left;
     cursor: pointer;

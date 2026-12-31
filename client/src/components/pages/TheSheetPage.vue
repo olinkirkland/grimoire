@@ -57,7 +57,7 @@
             <Notice :message="message" :dismiss-label="t('Notice.dismiss')" @dismiss="dismiss" />
             <input
                 v-if="fallbackLink"
-                class="sheet-page__link w-full p-2"
+                class="sheet-page__link w-full px-2"
                 readonly
                 :value="fallbackLink"
                 v-bind="NO_AUTOFILL"
@@ -291,6 +291,7 @@ async function onShare() {
 }
 
 .sheet-page__link {
+    height: var(--control-height);
     border: 1px solid var(--surface-border);
     border-radius: 5px;
     font-family: monospace;

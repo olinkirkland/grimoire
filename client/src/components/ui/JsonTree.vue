@@ -3,7 +3,7 @@
         <div class="flex items-center gap-2">
             <input
                 v-model="query"
-                class="json-tree__search grow px-2 py-1"
+                class="json-tree__search grow px-2"
                 type="search"
                 v-bind="NO_AUTOFILL"
                 :placeholder="t('Inspector.search')"
@@ -192,6 +192,7 @@ function onKeydown(event: KeyboardEvent) {
 
 <style scoped lang="scss">
 .json-tree__search {
+    height: var(--control-height);
     font: inherit;
     border: 1px solid var(--surface-border);
     border-radius: 0.4rem;

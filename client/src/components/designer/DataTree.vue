@@ -18,7 +18,7 @@
             </li>
             <li
                 v-else-if="ticked"
-                class="data-tree__header data-tree__tick hover-fill px-3 py-1"
+                class="data-tree__header data-tree__tick hover-fill flex items-center px-3"
                 :style="{ '--depth': row.depth }"
                 :data-data-item="row.item.key"
                 :data-kind="row.item.kind"
@@ -35,6 +35,7 @@
             <RailListItem
                 v-else
                 class="data-tree__row"
+                compact
                 :style="{ '--depth': row.depth }"
                 :indent="row.depth > 0"
                 :label="nameOf(row.item)"
@@ -112,6 +113,7 @@ function ruleBefore(at: number): boolean {
 }
 
 .data-tree__tick {
+    min-height: var(--control-height);
     border-radius: var(--radius);
 }
 </style>

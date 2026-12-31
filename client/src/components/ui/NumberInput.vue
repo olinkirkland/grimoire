@@ -2,7 +2,7 @@
     <FieldShell class="number-field" :label="label" :label-for="id" :hint="hint" inline>
         <input
             :id="id"
-            class="number-input w-full px-2.5 py-2"
+            class="number-input w-full px-2.5"
             type="number"
             step="1"
             :min="min"
@@ -60,6 +60,7 @@ function onChange(event: Event) {
 
 .number-input {
     @include designer-input;
+    height: var(--control-height);
 }
 
 // Narrow, but with room for the label segment as well as the number.
