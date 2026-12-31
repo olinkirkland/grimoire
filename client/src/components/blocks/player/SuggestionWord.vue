@@ -1,7 +1,7 @@
 <template>
     <li class="suggestion-word flex flex-col items-center gap-2">
         <div class="suggestion-word__card flex items-center gap-1 w-full p-2">
-            <button
+            <Button
                 type="button"
                 class="suggestion-word__word grow min-w-0"
                 :disabled="locked || !word"
@@ -11,7 +11,7 @@
                 @click="emit('reroll')"
             >
                 <span data-word>{{ word ?? '—' }}</span>
-            </button>
+            </Button>
             <button
                 type="button"
                 class="suggestion-word__lock flex items-center justify-center shrink-0"
@@ -36,6 +36,7 @@ import { vTooltip } from '@/directives/tooltip';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import FlowArrow from './FlowArrow.vue';
+import Button from '@/components/ui/Button.vue';
 
 // One list's box in the Suggestion dialog: a card with its current word, which rolls a new one when clicked, and a
 // small lock; below it the list's name and an arrow to what the word goes into. Every box has the same width, so a long word or name is cut with "…". A locked word, or a
@@ -52,7 +53,7 @@ const lockLabel = computed(() =>
 <style scoped lang="scss">
 // Three fit side by side in the dialog.
 .suggestion-word {
-    width: 13rem;
+    width: 20rem;
 }
 
 .suggestion-word__card {

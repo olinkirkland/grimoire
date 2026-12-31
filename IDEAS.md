@@ -1,0 +1,1 @@
+- Suggestion Modal: I want the modal to fit the width of the contents. The SuggestionWord elements should all fit nicely in a horizontal row together.
