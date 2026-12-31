@@ -166,6 +166,18 @@ describe('designer block forms', () => {
         expect(last()).not.toHaveProperty('growable');
     });
 
+    it('ticks Required on a Choice block, off by default', async () => {
+        const { root, last } = mountForm('choice', { type: 'choice', source: 'lists.folk', bind: 'pick' });
+        const box = root.querySelector('[data-field="required"]') as HTMLInputElement;
+        expect(box.checked).toBe(false);
+        box.checked = true;
+        box.dispatchEvent(new Event('change'));
+        expect(last()).toMatchObject({ required: true });
+        box.checked = false;
+        box.dispatchEvent(new Event('change'));
+        expect(last()).not.toHaveProperty('required');
+    });
+
     it('picks the kind of a source, then a list by name in the dialog or an earlier answer', async () => {
         const { root, last } = mountForm('choice', { type: 'choice', source: 'name', bind: 'pick' });
         const list = () => root.querySelector('[data-field="source-0-list"]')?.textContent?.trim();

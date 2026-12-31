@@ -5,7 +5,7 @@ import { defaultSource, freshBind } from './default-refs';
 import { optionIdSchema, resolveOptionIds, uniqueArray } from './options';
 
 /**
- * Pick `pick` options from `source`. A picked list item's payload is written to `payloadTarget`, when set.
+ * Pick up to `pick` options from `source`. A picked list item's payload is written to `payloadTarget`, when set.
  * The value is one option id when `pick` is 1, otherwise an array of ids.
  */
 export const choiceConfig = z.strictObject({
@@ -13,6 +13,8 @@ export const choiceConfig = z.strictObject({
     /** One source, or several whose options are offered together (Mastered Theorem reads every theorem list). */
     source: z.union([sourceRefSchema, z.array(sourceRefSchema).min(1)]),
     pick: z.int().min(1).default(1),
+    /** Remind the player of the picks they still have to make. */
+    required: z.boolean().optional(),
     bind: bindPathSchema,
     /** Where a picked item's payload goes (e.g. a background's wises); without it, payloads are ignored. */
     payloadTarget: bindPathSchema.optional()
