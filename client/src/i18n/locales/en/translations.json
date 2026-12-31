@@ -390,7 +390,7 @@
             "style": "Style",
             "styles": {
                 "none": "None",
-                "plain": "Plain card",
+                "plain": "Plain",
                 "glass": "Glass"
             },
             "layout": "Layout",
