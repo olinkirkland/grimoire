@@ -1,38 +1,40 @@
 <template>
-    <div class="field flex flex-col gap-1.5">
-        <div v-if="boxed" class="field__box flex items-stretch" data-field-box>
-            <component
-                :is="labelFor ? 'label' : 'span'"
-                :id="labelId"
-                v-tooltip="cutOff ? label : ''"
-                v-if="label"
-                class="field__tag flex items-center px-3"
-                :class="{ 'field__tag--text': labelFor && !dropdown }"
-                :for="labelFor"
-                @click="emit('label-click')"
-                @pointerenter="measure"
-            >
-                <span ref="tagText" :class="{ secondary: !answer }">{{ label }}</span>
-            </component>
-            <div class="field__control grow min-w-0">
-                <slot></slot>
+    <div class="field flex flex-col">
+        <div class="field__main flex flex-col gap-1.5">
+            <div v-if="boxed" class="field__box flex items-stretch" data-field-box>
+                <component
+                    :is="labelFor ? 'label' : 'span'"
+                    :id="labelId"
+                    v-tooltip="cutOff ? label : ''"
+                    v-if="label"
+                    class="field__tag flex items-center px-3"
+                    :class="{ 'field__tag--text': labelFor && !dropdown }"
+                    :for="labelFor"
+                    @click="emit('label-click')"
+                    @pointerenter="measure"
+                >
+                    <span ref="tagText" :class="{ secondary: !answer }">{{ label }}</span>
+                </component>
+                <div class="field__control grow min-w-0">
+                    <slot></slot>
+                </div>
             </div>
+            <template v-else>
+                <component
+                    :is="labelFor ? 'label' : 'span'"
+                    :id="labelId"
+                    class="field__label secondary"
+                    :class="{ 'sr-only': hideLabel }"
+                    :for="labelFor"
+                >
+                    {{ label }}
+                </component>
+                <slot></slot>
+            </template>
+            <slot name="below"></slot>
+            <small v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</small>
         </div>
-        <template v-else>
-            <component
-                :is="labelFor ? 'label' : 'span'"
-                :id="labelId"
-                class="field__label secondary"
-                :class="{ 'sr-only': hideLabel }"
-                :for="labelFor"
-            >
-                {{ label }}
-            </component>
-            <slot></slot>
-        </template>
-        <slot name="below"></slot>
-        <small v-if="error" class="field__error" role="alert" data-field-error>{{ error }}</small>
-        <HintPanel v-if="hint" class="field__hint mt-4">{{ hint }}</HintPanel>
+        <HintPanel v-if="hint" class="field__hint">{{ hint }}</HintPanel>
     </div>
 </template>
 

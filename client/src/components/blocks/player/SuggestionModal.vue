@@ -30,19 +30,21 @@
             />
             <FlowArrow />
         </template>
-        <div class="suggestion-modal__result suggestion-modal__fill flex justify-center p-4">
-            <Button
-                class="suggestion-modal__roll max-w-full"
-                :disabled="!canRollAll"
-                v-tooltip="canRollAll ? t('Create.Suggestion.click-to-reroll') : ''"
-                :aria-label="t('Create.Suggestion.reroll-all', { result: preview })"
-                data-action="roll-all"
-                @click="rollAll"
-            >
-                <span class="suggestion-modal__preview min-w-0 py-1" data-preview>{{ preview }}</span>
-            </Button>
+        <div class="suggestion-modal__fill flex flex-col">
+            <div class="suggestion-modal__result flex justify-center p-4">
+                <Button
+                    class="suggestion-modal__roll max-w-full"
+                    :disabled="!canRollAll"
+                    v-tooltip="canRollAll ? t('Create.Suggestion.click-to-reroll') : ''"
+                    :aria-label="t('Create.Suggestion.reroll-all', { result: preview })"
+                    data-action="roll-all"
+                    @click="rollAll"
+                >
+                    <span class="suggestion-modal__preview min-w-0 py-1" data-preview>{{ preview }}</span>
+                </Button>
+            </div>
+            <HintPanel data-suggestion-hint>{{ t('Create.Suggestion.hint') }}</HintPanel>
         </div>
-        <HintPanel class="suggestion-modal__fill" data-suggestion-hint>{{ t('Create.Suggestion.hint') }}</HintPanel>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">

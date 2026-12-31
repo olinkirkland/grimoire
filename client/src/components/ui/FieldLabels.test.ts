@@ -77,7 +77,7 @@ describe('inline label tooltip and ref field row', () => {
 
     it('keeps the empty "Other…" host from taking space until it is used', () => {
         const root = mountOne(RefInput, { value: 'a', options: ['a'] });
-        const host = root.querySelector('.field > div:not([data-field-box])') as HTMLElement;
+        const host = root.querySelector('.field__main > div:not([data-field-box])') as HTMLElement;
         expect(host.children.length).toBe(0);
         expect(host.classList.contains('empty:hidden')).toBe(true);
     });
