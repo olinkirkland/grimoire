@@ -269,6 +269,7 @@ describe('MarkdownField in Markdown', () => {
         expect(content().closest<HTMLElement>('.rich-text-editor')?.style.display).toBe('none');
         expect(area().style.display).toBe('');
         expect(area().value).toBe(text);
+        expect(area().classList).toContain('text-input--code');
         expect(area().value.slice(area().selectionStart, area().selectionEnd)).toBe('a');
         expect(updates).toEqual([]);
 

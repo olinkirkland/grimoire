@@ -19,6 +19,7 @@
                 :id="id"
                 ref="area"
                 class="text-input w-full px-2.5 py-2 pt-18"
+                :class="{ 'text-input--code': !wantsRich }"
                 rows="4"
                 :value="state.text"
                 :placeholder="placeholder"
@@ -276,5 +277,10 @@ watch(
 
 .text-input {
     @include designer-input;
+}
+
+// Markdown reads as code; not while the text area only stands in for the editor that is loading.
+.text-input--code {
+    font-family: monospace;
 }
 </style>
