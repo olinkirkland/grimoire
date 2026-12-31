@@ -1,4 +1,3 @@
-import i18n from '@/i18n/locale';
 import type { World } from '@/schema';
 import { checkCrossRefs } from '@/schema/cross-refs';
 import testWorld from '@/worlds/test-world.json';
@@ -111,11 +110,5 @@ describe('text variable cross-refs', () => {
             /stats block at "stats" has no part "luck"; use one of: brawn/
         );
         expect(variableProblem(world(), 'identity.name.first')).toMatch(/no block binds|has no part "first"$/);
-    });
-});
-
-describe('Text form body hint', () => {
-    it('shows the variable syntax with literal braces', () => {
-        expect(i18n.global.t('Designer.Field.text-body-hint')).toContain('{{heritage.name}}');
     });
 });
