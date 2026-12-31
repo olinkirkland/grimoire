@@ -17,7 +17,9 @@
             >
                 <i :class="`fas fa-${mark}`"></i>
             </MiniButton>
-            <VariablePopover @insert="emit('insert', $event)" @cancel="emit('cancel')" />
+            <MiniButton :label="t('Designer.Markdown.bind')" data-markdown="variable" @click="emit('variable')">
+                <i class="fas fa-link"></i>
+            </MiniButton>
         </div>
         <MiniButton
             :label="t(rich ? 'Designer.Markdown.to-markdown' : 'Designer.Markdown.to-rich-text')"
@@ -34,23 +36,20 @@
 import type { Marks, TextMark } from '@/utils/markdown-tokens';
 import { useI18n } from 'vue-i18n';
 import MiniButton from './MiniButton.vue';
-import VariablePopover from './VariablePopover.vue';
 
 // The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection.
 defineProps<{ rich: boolean; marks: Marks; canToggle: Marks }>();
 const emit = defineEmits<{
     toggle: [mark: TextMark];
-    insert: [path: string];
-    /** The Variable popover was closed with Escape. */
-    cancel: [];
+    variable: [];
     switch: [];
 }>();
 const { t } = useI18n();
 const MARKS = ['bold', 'italic'] as const;
 
-/** A press on the toolbar leaves focus and the selection in the text; the popover's own field may take them. */
+/** A press on the toolbar leaves focus and the selection in the text. */
 function keepFocus(event: MouseEvent) {
-    if (event.target instanceof Element && !event.target.closest('[data-variable-form]')) event.preventDefault();
+    event.preventDefault();
 }
 </script>
 

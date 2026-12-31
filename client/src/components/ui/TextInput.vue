@@ -16,6 +16,7 @@
             :name="name"
             :placeholder="placeholder"
             :invalid="Boolean(error)"
+            :variables="variables ?? []"
             @update="update"
             @blur="emit('blur')"
         />
@@ -91,6 +92,8 @@ const props = defineProps<{
     hideLabel?: boolean;
     multiline?: boolean;
     markdown?: boolean;
+    /** The variables a `markdown` field offers to insert. */
+    variables?: readonly string[];
     hint?: string;
     placeholder?: string;
     /** Shown under the field (and marks it invalid) while what is typed can't be used. */

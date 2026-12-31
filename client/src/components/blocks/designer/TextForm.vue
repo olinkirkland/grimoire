@@ -5,6 +5,7 @@
             name="body"
             multiline
             markdown
+            :variables="variables"
             :value="fields.body"
             @update="set('body', $event)"
         />
@@ -33,7 +34,8 @@
 import { BADGE_COLORS } from '@/blocks/text';
 import SelectInput from '@/components/ui/SelectInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
-import { setField, textValue } from '@/utils/block-fields';
+import { useDesignerStore } from '@/store/designer-store';
+import { draftVariables, setField, textValue } from '@/utils/block-fields';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBlockForm } from './use-block-form';
@@ -44,6 +46,8 @@ const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
+const designer = useDesignerStore();
+const variables = computed(() => draftVariables(designer.draft));
 
 // The color only applies to a badge: without badge text the select is disabled and shows (none), and emptying the
 // badge drops the stored color. With badge text there is no (none); a missing color shows as `surface`.

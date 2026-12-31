@@ -2,6 +2,7 @@ import type { DraftRefs } from '@/blocks/default-refs';
 import { unknownImages } from '@/blocks/image-picker';
 import { blockSchema, getBlockType } from '@/blocks/registry';
 import { formatJsonPath } from './json-path';
+import { isVariablePath } from './markdown-edit';
 import { record } from './record';
 
 /**
@@ -68,21 +69,43 @@ export function blockIssues(block: unknown): BlockIssue[] {
     return result.error.issues.map((issue) => ({ path: formatJsonPath(issue.path), message: issue.message }));
 }
 
-/** The binds of stored blocks, those inside frames included. */
-function blockBinds(blocks: unknown): string[] {
+/** The stored blocks with a bind, those inside frames included. */
+function boundBlocks(blocks: unknown): (Record<string, unknown> & { bind: string })[] {
     return listValue(blocks).flatMap((block) => {
         const item = blockRecord(block);
-        if (item.type === 'frame') return blockBinds(item.blocks);
-        return typeof item.bind === 'string' && item.bind ? [item.bind] : [];
+        if (item.type === 'frame') return boundBlocks(item.blocks);
+        return typeof item.bind === 'string' && item.bind ? [{ ...item, bind: item.bind }] : [];
     });
+}
+
+/** Every block with a bind in a stored world document: the steps', then the talents'. */
+function worldBoundBlocks(world: Record<string, unknown>) {
+    return [
+        ...listValue(world.steps).flatMap((step) => boundBlocks(blockRecord(step).blocks)),
+        ...listValue(world.talents).flatMap((talent) => boundBlocks(blockRecord(talent).blocks))
+    ];
 }
 
 /** The lists and binds of a stored world document, read leniently so an unfinished world still offers them. */
 export function draftRefs(document: unknown): DraftRefs {
     const world = blockRecord(document);
-    const binds = [
-        ...listValue(world.steps).flatMap((step) => blockBinds(blockRecord(step).blocks)),
-        ...listValue(world.talents).flatMap((talent) => blockBinds(blockRecord(talent).blocks))
-    ];
+    const binds = worldBoundBlocks(world).map((block) => block.bind);
     return { lists: Object.keys(blockRecord(world.lists)), binds: [...new Set(binds)] };
+}
+
+/**
+ * What `{{…}}` in a text can show in a stored world document: every bind, and the parts of an answer that has them (a
+ * stat of a Stats block, the sides of a Pick and Reject block).
+ */
+export function draftVariables(document: unknown): string[] {
+    const paths = worldBoundBlocks(blockRecord(document)).flatMap(({ type, bind, stats }) => {
+        const parts =
+            type === 'stats'
+                ? listValue(stats).map((stat) => textValue(blockRecord(stat).id))
+                : type === 'plus-minus'
+                  ? ['plus', 'minus']
+                  : [];
+        return [bind, ...parts.map((part) => `${bind}.${part}`)];
+    });
+    return [...new Set(paths)].filter(isVariablePath);
 }
