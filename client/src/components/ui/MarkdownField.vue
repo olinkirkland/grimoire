@@ -19,6 +19,7 @@
                 :id="id"
                 ref="area"
                 class="text-input w-full px-2.5 py-2 pt-18"
+                :class="{ 'text-input--code': !wantsRich }"
                 rows="4"
                 :value="state.text"
                 :placeholder="placeholder"
@@ -32,15 +33,24 @@
             >
             </textarea>
         </div>
-        <MarkdownToolbar
-            :rich="rich"
-            :marks="marks"
-            :can-toggle="canToggle"
-            @toggle="toggle"
-            @variable="choosing = true"
-            @switch="switchMode"
-        />
-        <VariableModal :open="choosing" :variables="variables" @close="closeVariables" @pick="insert" />
+        <div class="w-full absolute top-0">
+            <MarkdownToolbar
+                :rich="rich"
+                :marks="marks"
+                :can-toggle="canToggle"
+                :choosing="choosing"
+                @toggle="toggle"
+                @variable="toggleVariables"
+                @switch="switchMode"
+            />
+            <VariablePicker
+                v-if="choosing"
+                :variables="variables"
+                @pick="insert"
+                @cancel="toggleVariables"
+                @leave="choosing = false"
+            />
+        </div>
     </div>
 </template>
 
@@ -69,7 +79,7 @@ import { type Marks, type TextMark } from '@/utils/markdown-tokens';
 import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { computed, nextTick, ref, watch } from 'vue';
 import MarkdownToolbar from './MarkdownToolbar.vue';
-import VariableModal from './VariableModal.vue';
+import VariablePicker from './VariablePicker.vue';
 
 // A multi-line text with a toolbar, edited as rich text or as plain markdown (utils/markup.ts). The markdown is the one
 // value both modes work on, and undo covers both. `update` is only emitted when the user changes the text.
@@ -186,15 +196,14 @@ function toggle(mark: TextMark) {
 
 const choosing = ref(false);
 
-/** Closes the variable dialog and goes back to the text, once the dialog has let go of the focus. */
-async function closeVariables() {
-    choosing.value = false;
-    await nextTick();
-    focus();
+/** Opens the variable picker, which takes the focus, or closes it and goes back to the text. */
+function toggleVariables() {
+    choosing.value = !choosing.value;
+    if (!choosing.value) focus();
 }
 
-async function insert(path: string) {
-    await closeVariables();
+function insert(path: string) {
+    choosing.value = false;
     const next = insertVariable(state.value, path, rich.value ? marks.value : undefined);
     commit(next, false);
     show(next);
@@ -268,5 +277,10 @@ watch(
 
 .text-input {
     @include designer-input;
+}
+
+// Markdown reads as code; not while the text area only stands in for the editor that is loading.
+.text-input--code {
+    font-family: monospace;
 }
 </style>

@@ -94,8 +94,8 @@ describe('designer block forms', () => {
         const { root, last } = mountForm('text', { type: 'text', body: 'Hi', extra: true });
         root.querySelector<HTMLElement>('[data-markdown="variable"]')?.click();
         await nextTick();
-        expect(document.querySelector('[data-variable="name"]')).not.toBeNull();
-        document.querySelector<HTMLElement>('[data-variables] [data-action="cancel"]')?.click();
+        expect(document.querySelector('[data-variable-picker] [data-option="name"]')).not.toBeNull();
+        root.querySelector<HTMLElement>('[data-markdown="variable"]')?.click();
         await nextTick();
         expect(root.querySelector('[data-field="title"]')).toBeNull();
         await type(root, '[data-field="badge"]', 'Read first');
