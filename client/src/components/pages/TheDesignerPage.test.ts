@@ -260,7 +260,7 @@ describe('TheDesignerPage', () => {
         expect(find('[data-settings-modal]')).toBeNull();
         await click('[data-designer-bar] [data-action="world-settings"]');
         await vi.waitFor(() => expect(find('[data-settings-modal]')?.getAttribute('role')).toBe('dialog'));
-        const name = find('[data-settings-modal] [data-setting="name"]') as HTMLInputElement;
+        const name = find('[data-settings-modal] [data-field="name"]') as HTMLInputElement;
         name.value = 'Whole';
         name.dispatchEvent(new Event('input'));
         await nextTick();
@@ -295,7 +295,7 @@ describe('TheDesignerPage', () => {
 
         await click('[data-designer-bar] [data-action="world-settings"]');
         await vi.waitFor(() => expect(find('[data-settings-modal]')).not.toBeNull());
-        await type('[data-settings-modal] [data-setting="name"]', 'My World');
+        await type('[data-settings-modal] [data-field="name"]', 'My World');
         expect(find('[data-designer-name]')?.textContent).toBe('My World');
         // Closing the dialog counts as done typing too.
         await click('[data-settings-modal] .modal__close');
