@@ -17,18 +17,18 @@
 
             <div v-if="markdown" class="flex gap-5 w-full absolute top-0 p-2 pb-1.5 mb-2 markdown-controls">
                 <div class="flex gap-1">
-                    <MiniButton title="Undo"><i class="fas fa-undo"></i></MiniButton>
-                    <MiniButton title="Redo"><i class="fas fa-redo"></i></MiniButton>
+                    <MiniButton :label="t('Designer.Markdown.undo')"><i class="fas fa-undo"></i></MiniButton>
+                    <MiniButton :label="t('Designer.Markdown.redo')"><i class="fas fa-redo"></i></MiniButton>
                 </div>
-                <vr />
+                <div class="vr"></div>
                 <div class="flex gap-1">
-                    <MiniButton title="Bold"><i class="fas fa-bold"></i></MiniButton>
-                    <MiniButton title="Italic"><i class="fas fa-italic"></i></MiniButton>
-                    <MiniButton title="Bind"><i class="fas fa-link"></i></MiniButton>
+                    <MiniButton :label="t('Designer.Markdown.bold')"><i class="fas fa-bold"></i></MiniButton>
+                    <MiniButton :label="t('Designer.Markdown.italic')"><i class="fas fa-italic"></i></MiniButton>
+                    <MiniButton :label="t('Designer.Markdown.bind')"><i class="fas fa-link"></i></MiniButton>
                 </div>
                 <MiniButton
                     @click="useRichTextEditor = !useRichTextEditor"
-                    :title="useRichTextEditor ? 'Switch to Rich Text' : 'Switch to Markdown'"
+                    :label="t(useRichTextEditor ? 'Designer.Markdown.to-rich-text' : 'Designer.Markdown.to-markdown')"
                     class="ml-auto"
                 >
                     <i :class="useRichTextEditor ? 'fas fa-font' : 'fab fa-markdown'"></i>
@@ -55,12 +55,13 @@
 import { textValue } from '@/utils/block-fields';
 import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { ref, useId } from 'vue';
+import { useI18n } from 'vue-i18n';
 import FieldShell from './FieldShell.vue';
 import MiniButton from './MiniButton.vue';
 
 // A text field of a block form (a one-line one has its label inside it, a multi-line one above it). An optional field emptied
 // emits `undefined`, so its key is removed instead of storing an empty string. Blur tells the parent typing is done.
-// A stored value of the wrong type shows as its JSON, ready to be typed over.
+// A stored value of the wrong type shows as its JSON, ready to be typed over. `markdown` adds a toolbar above a multi-line field (its buttons do nothing yet).
 const props = defineProps<{
     label: string;
     value: unknown;
@@ -76,6 +77,7 @@ const props = defineProps<{
     error?: string;
 }>();
 const emit = defineEmits<{ update: [value: string | undefined]; blur: [] }>();
+const { t } = useI18n();
 const id = useId();
 const useRichTextEditor = ref(true);
 

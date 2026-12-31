@@ -119,8 +119,8 @@ describe('TalentPickerView', () => {
             (name) => name.textContent
         );
         expect(chosen).toEqual(['Spellcraft', 'Countermagic']);
-        expect(card('Spellcraft', true)?.querySelector('.talent-icon--core')).not.toBeNull();
-        expect(card('Countermagic', true)?.querySelector('.talent-icon--core')).toBeNull();
+        expect(card('Spellcraft', true)?.querySelector('.talent-icon')?.textContent).toContain('◈');
+        expect(card('Countermagic', true)?.querySelector('.talent-icon')?.textContent).toContain('⬦');
 
         const added = addButton(card('Countermagic'));
         expect(added?.disabled).toBe(true);
@@ -132,7 +132,7 @@ describe('TalentPickerView', () => {
     it('lists the path’s own talents first and names each talent’s path from the path’s list', async () => {
         mount({ path: 'fighter', 'talents.chosen': ['weapon-mastery'] });
         await nextTick();
-        expect(card('Weapon Mastery', true)?.querySelector('.talent-icon--core')).not.toBeNull();
+        expect(card('Weapon Mastery', true)?.querySelector('.talent-icon')?.textContent).toContain('◈');
         const names = [...root.querySelectorAll('.talent-picker__rows .talent-card__name')].map(
             (name) => name.textContent
         );

@@ -2,7 +2,7 @@
     <section class="flex flex-col gap-8" data-data-properties :data-kind="kind">
         <div class="flex items-center justify-between gap-3">
             <h3 class="small-heading">{{ t(`${SECTIONS[kind]}.title`) }}</h3>
-            <CloseButton @click="designer.clearSelection()" />
+            <CloseButton data-action="close-drawer" @click="designer.clearSelection()" />
         </div>
         <EmptyMessage v-if="!exists" data-item-missing>{{ t(`${SECTIONS[kind]}.missing`) }}</EmptyMessage>
         <template v-else>
@@ -50,7 +50,7 @@ import { rawListName, rawLists, type DataKind } from '@/utils/designer/designer-
 import { isRecord } from '@/utils/record';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import CloseButton from './DrawerCloseButton.vue';
+import CloseButton from '@/components/ui/CloseButton.vue';
 import ItemActions from './ItemActions.vue';
 
 // The drawer's Properties for the selected Data item, laid out like Step Properties: its kind, its name (written

@@ -35,9 +35,8 @@ describe('CreationRail', () => {
         const tabs = Array.from(root.querySelectorAll('a'));
         expect(tabs).toHaveLength(entries.length);
         const talentTabs = tabs.filter((tab) => tab.dataset.kind === 'talent');
-        expect(talentTabs.map((tab) => tab.textContent?.trim())).toEqual(['Spellcraft', 'Alchemist']);
-        expect(talentTabs.map((tab) => tab.querySelector('svg')?.querySelectorAll('path').length)).toEqual([2, 1]);
-        expect(talentTabs[0]?.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+        expect(talentTabs.map((tab) => tab.textContent?.trim())).toEqual(['◈Spellcraft', '⬦Alchemist']);
+        expect(talentTabs[0]?.querySelector('.talent-icon')?.getAttribute('aria-hidden')).toBe('true');
         expect(tabs[0]?.getAttribute('aria-current')).toBe('step');
     });
 

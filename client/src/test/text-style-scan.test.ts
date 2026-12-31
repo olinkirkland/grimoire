@@ -24,6 +24,7 @@ const TEXT_EXCEPTIONS: Record<string, string> = {
     'components/blocks/player/SuggestionFrame.vue': 'a 10% tint behind the content',
     'components/ui/CollapsibleSection.vue': 'icon size (the chevron)',
     'components/ui/ImageFrame.vue': 'icon size (the placeholder portrait)',
+    'components/ui/MiniButton.vue': 'icon size',
     'components/ui/Modal.vue': 'the fade of the dialog and its backdrop',
     'components/ui/Popover.vue': 'the fade of the popover',
     'components/ui/Tooltip.vue': 'a fade animation'

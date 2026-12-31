@@ -10,6 +10,8 @@
 </template>
 
 <script setup lang="ts">
+// The talent marker: a small diamond for a talent, a diamond with a filled inset for a core talent. A text character, so
+// it takes the size and color of the text around it. Hidden from screen readers unless given a label.
 defineProps<{ core?: boolean; label?: string }>();
 </script>
 

@@ -2,7 +2,7 @@
     <section class="flex flex-col gap-8" data-list-item-properties>
         <div class="flex items-center justify-between gap-3">
             <h3 class="small-heading">{{ t('Designer.ListItem.title') }}</h3>
-            <CloseButton @click="designer.selectListItem(listId)" />
+            <CloseButton data-action="close-drawer" @click="designer.selectListItem(listId)" />
         </div>
         <EmptyMessage v-if="!fields" data-item-missing>{{ t('Designer.ListItem.missing') }}</EmptyMessage>
         <template v-else>
@@ -60,7 +60,7 @@ import { useDesignerStore } from '@/store/designer-store';
 import { listItemFields, listItemIdProblem, rawListItems } from '@/utils/designer/list-items';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import CloseButton from './DrawerCloseButton.vue';
+import CloseButton from '@/components/ui/CloseButton.vue';
 
 // The drawer's Properties for the selected item of a list (its row is highlighted in the canvas table): its id
 // (checked as it is typed; a valid new id is given to it on blur, any other text goes back to the old id), name,

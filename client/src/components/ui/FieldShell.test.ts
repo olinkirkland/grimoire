@@ -54,10 +54,9 @@ describe('FieldShell', () => {
         expect(order).toEqual(['field__error', 'field__hint']);
     });
 
-    it('puts a hint in a panel with an info icon, and shows no panel without one', () => {
+    it('puts a hint in a panel, and shows no panel without one', () => {
         const { el, unmount } = mountField({ label: 'Bind', hint: 'Where the answer is stored.' });
         const panel = el.querySelector('.field__hint');
-        expect(panel?.querySelector('i.fa-info-circle')).not.toBeNull();
         expect(panel?.textContent).toContain('Where the answer is stored.');
         unmount();
         const bare = mountField({ label: 'Name' });

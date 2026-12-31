@@ -297,9 +297,7 @@
         },
         "Drawer": {
             "label": "Properties",
-            "close": "Close",
             "no-form": "This block has no known type, so there is no form for it. Remove it, or fix it in the exported JSON.",
-            "json": "JSON",
             "problems": "No problems | 1 problem | {count} problems"
         },
         "Settings": {
@@ -376,6 +374,15 @@
                 "name": "Frame",
                 "description": "A panel around other blocks. Drag blocks into it on the canvas."
             }
+        },
+        "Markdown": {
+            "undo": "Undo",
+            "redo": "Redo",
+            "bold": "Bold",
+            "italic": "Italic",
+            "bind": "Bind",
+            "to-rich-text": "Switch to Rich Text",
+            "to-markdown": "Switch to Markdown"
         },
         "Frame": {
             "name": "Frame {n}",

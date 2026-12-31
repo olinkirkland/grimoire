@@ -32,7 +32,7 @@ describe('PathCard', () => {
         expect(card.querySelector('.path-card__tagline')?.textContent).toBe('Blademaster, Warrior');
         expect(card.querySelector('.path-card__description')?.textContent).toBe('You become one with your weapon.');
         expect(card.querySelector('.path-card__core')?.textContent).toContain('Weapon Mastery');
-        expect(card.querySelector('.path-card__core svg')).not.toBeNull();
+        expect(card.querySelector('.path-card__core .talent-icon')?.textContent?.trim()).toBe('◈');
     });
 
     it('omits the other names and core talent when absent', () => {
