@@ -38,7 +38,7 @@
     },
     "Inspector": {
         "title": "JSON inspector",
-        "hint": "~ toggles · Esc closes · arrows move · Enter expands · C copies a path",
+        "hint": "~ toggles · Esc closes · arrows move · Enter expands",
         "close": "Close",
         "Tabs": {
             "world": "System",
@@ -49,10 +49,6 @@
         "matches": "No matches | 1 match | {count} matches",
         "items": "no items | 1 item | {count} items",
         "keys": "no keys | 1 key | {count} keys",
-        "copy-path": "Copy path",
-        "copy-path-of": "Copy path {path}",
-        "copied": "Copied {path}",
-        "copy-failed": "Couldn't copy {path} to the clipboard",
         "world-errors": "This system has 1 error | This system has {count} errors",
         "Reset": {
             "button": "Reset IndexedDB",
@@ -299,6 +295,9 @@
         },
         "TestInspector": {
             "title": "Test character",
+            "copy": "Copy as JSON",
+            "copied": "Copied to the clipboard.",
+            "copy-failed": "Couldn't copy to the clipboard.",
             "reset": "Reset the test character",
             "root": "character"
         },
