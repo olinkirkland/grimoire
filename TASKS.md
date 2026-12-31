@@ -1,11 +1,12 @@
 # Tasks
 
-<!-- Next available ID: #244 -->
+<!-- Next available ID: #245 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
 ## P1 — Grimoire Worlds (branch `main`)
 
+- [x] #244 **Repair main** (S): dialogs and drawers share one close button (`ui/CloseButton`), so the X shows again; the block JSON section is gone; tests, build, lint and formatting pass.
 - [x] #243 **Dotted grid on the sheet canvas** (M): in Edit mode the sheet's page shows a dotted grid (every 5th cell, 40 x 40 per page), behind the boxes and never in Test mode, the preview or print. Dragging and resizing snap to the dots; holding Alt gives the fine steps (one cell), and the arrow keys still go one cell. With a mouse, any box can be dragged without selecting it first. Boxes already off the dots stay put until they are dragged. The sheet format doesn't change.
 - [x] #242 **Vitest and vue-tsc updates** (M): Vitest 3 to 5 and vue-tsc 2 to 3, which clears the 6 `npm audit` warnings in the development tools. Development dependencies only, approved by the user.
 - [x] #241 **ESLint** (M): `npm run verify` also lints `client/` with ESLint (`typescript-eslint` and `eslint-plugin-vue`, rules that catch mistakes only; Prettier keeps formatting). Everything it finds is fixed. Development dependencies only, approved by the user.
