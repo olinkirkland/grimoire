@@ -1,11 +1,12 @@
 <template>
-    <aside class="hint-panel relative border-l-4 p-3">
+    <aside class="hint-panel relative border-l-4 p-3 mt-5.5">
         <small class="muted"><slot></slot></small>
     </aside>
 </template>
 
 <script setup lang="ts">
-// A hint's translucent panel, with a small arrow pointing up at what it explains. The parent leaves room above it.
+// A hint's translucent panel, with a small arrow pointing up at what it explains. It brings its own space above, so
+// put it right after that element, in a parent without a gap.
 </script>
 
 <style scoped lang="scss">

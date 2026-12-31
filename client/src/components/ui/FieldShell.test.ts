@@ -58,6 +58,9 @@ describe('FieldShell', () => {
         const { el, unmount } = mountField({ label: 'Bind', hint: 'Where the answer is stored.' });
         const panel = el.querySelector('.field__hint');
         expect(panel?.textContent).toContain('Where the answer is stored.');
+        // The panel brings its own space, so nothing around it has a gap.
+        expect(panel?.classList.contains('mt-5.5')).toBe(true);
+        expect(panel?.parentElement?.className).not.toContain('gap-');
         unmount();
         const bare = mountField({ label: 'Name' });
         expect(bare.el.querySelector('.field__hint')).toBeNull();
