@@ -4,3 +4,5 @@
         - The modal should have the combobox, but also let the user write in a custom variable if they wish.
         - A variable recognized to be already implemented (appears in the dropdown of the combobox) results in a green "VALID" badge at the end of the combobox input.
             - Otherwise, a yellow badge "INVALID"
+- Frame Style: Instead of a drop-down, make this a button bar with three buttons.
+- Dropdown select: Do not bold the selected item. The highlight and checkmark are enough.
