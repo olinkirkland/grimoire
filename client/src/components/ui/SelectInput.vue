@@ -50,10 +50,7 @@
                     :key="`${index}-${entry.value}`"
                     role="option"
                     class="select-input__option flex items-center gap-2 px-3 py-1.5"
-                    :class="{
-                        'select-input__option--active': index === active,
-                        'select-input__option--current': entry.value === current
-                    }"
+                    :class="{ 'select-input__option--active': index === active }"
                     :aria-selected="index === active"
                     :data-option="entry.value"
                     @mouseenter="active = index"
@@ -269,10 +266,6 @@ onBeforeUnmount(() => clearTimeout(typedTimer));
 
 .select-input__option {
     @include designer-option;
-
-    &--current {
-        font-weight: bold;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
