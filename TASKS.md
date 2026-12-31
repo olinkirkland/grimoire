@@ -1,6 +1,6 @@
 # Tasks
 
-<!-- Next available ID: #267 -->
+<!-- Next available ID: #271 -->
 
 Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCHESTRATION.md`.
 
@@ -23,3 +23,7 @@ Sizes: S = 1 pt, M = 3 pts, L = 5 pts. Priority: P1 > P2 > P3. See `.agents/ORCH
 - [x] **[S]** #264 No bold on a dropdown's selected item — the highlight and check mark stay.
 - [x] **[M]** #265 Insert a variable from a dialog again — replaces the combo box in the text header (#260, #262). The dialog's combo box lists the binds as code and also takes a typed variable. A badge at the end of the input says VALID (green) when the variable is in the list, else INVALID (yellow); none while it is empty. Insert works for both; Cancel and Escape insert nothing.
 - [x] **[M]** #266 Rich text editor in every formatted field — Pick and Reject's Prompt and Example, a suggestion's Instructions, a path's Description, a talent's Text and Growth, a list item's Description, a stat's Description and the system's Description. No variable button there, since only Text blocks fill in variables. The bold and italic hints go away; the rest of a hint stays.
+- [ ] **[S]** #267 Suggestion links under the field — "Randomize" and "More options" become small text links below the text input, replacing the icon buttons inside it. Same in each entry of a Text Input List, where they share a row with "Remove". "More options" still shows only when there is a dialog, and the links are disabled when the lists are empty. The Name Generator doesn't change.
+- [ ] **[M]** #268 Suggestion dialog that reads top to bottom — word cards, template, result. Each card has its word with the lock at the right, and under the card its category (Folk, Mood, Land) and a centered down arrow. The template dropdown stays, with a down arrow under it; without a dropdown (fewer than two templates) that second arrow is left out. The result is a button centered on a full-width overlay tile that matches the cards; a click rolls every unlocked word, replacing the dice button, and it is disabled when nothing can roll. A short hint below explains clicking a word, the locks and the result. The designer's prompt, Use and Cancel stay.
+- [ ] **[S]** #269 No Test in Data — in the designer's Data panel, Edit is selected and Test is disabled but still visible, with a tooltip saying why. Going from Test to Data switches to Edit, which clears the test answers as it does today. Steps and Sheet keep Test, since Sheet shows the test answers.
+- [ ] **[S]** #270 Badge variants set by the themes — `Badge` gets default, success, caution and danger, each a soft tint: colored text on a pale tint of the same color, or light text on a dark tint in dark themes. Every theme sets its own readable colors. Custom background and text colors are possible for rare cases. VALID is success, INVALID is caution, and Page and the character card's path stay default. The Text blocks' ribbons are separate and don't change.
