@@ -19,9 +19,6 @@
                     @keydown.space.prevent="toggle(option)"
                 >
                     <strong class="choice__name">{{ option.label }}</strong>
-                    <small v-if="option.subtitle"
-                        ><em>{{ option.subtitle }}</em></small
-                    >
                     <RichText v-if="option.description" :text="option.description" class="secondary mt-2" />
                 </ToggleCard>
             </li>

@@ -30,7 +30,7 @@ export interface RefSite {
 export interface BlockRefs {
     /** Where the block writes its answer. */
     bind?: string;
-    /** Option sources: `lists.<id>`, `paths` or another block's bind. */
+    /** Option sources: `lists.<id>` or another block's bind. */
     sources?: RefSite[];
     /** References that must name a world list. */
     lists?: RefSite[];

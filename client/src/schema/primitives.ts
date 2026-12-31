@@ -16,19 +16,15 @@ export const dataIdSchema = z.string().regex(PATH_PATTERN, {
     error: 'Use lowercase letters, digits, hyphens and dots (e.g. "spells.fire-bolt")'
 });
 
-/** The reserved source that lists the world's paths. */
-export const PATHS_SOURCE = 'paths';
 export const LIST_PREFIX = 'lists.';
 
 /** Where a block writes its answer on the character, e.g. `heritage.name`. */
 export const bindPathSchema = z
     .string()
     .regex(PATH_PATTERN, { error: PATH_HINT })
-    .refine((path) => !path.startsWith(LIST_PREFIX) && path !== PATHS_SOURCE, {
-        error: 'A bind cannot start with "lists." or be "paths"'
-    });
+    .refine((path) => !path.startsWith(LIST_PREFIX), { error: 'A bind cannot start with "lists."' });
 
-/** Where a block reads options from: `lists.<id>`, `paths`, or another block's bind. */
+/** Where a block reads options from: `lists.<id>` or another block's bind. */
 export const sourceRefSchema = z.string().regex(PATH_PATTERN, { error: PATH_HINT });
 
 /** A reference to a world list: `lists.<id>`. */

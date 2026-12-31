@@ -354,7 +354,7 @@
             },
             "choice": {
                 "name": "Choice",
-                "description": "Pick one or more options from a list, the paths or earlier answers."
+                "description": "Pick one or more options from lists or earlier answers."
             },
             "plus-minus": {
                 "name": "Pick and Reject",
@@ -764,7 +764,6 @@
         },
         "Source": {
             "list": "A list",
-            "paths": "The paths",
             "bind": "An earlier answer",
             "bind-label": "Answer",
             "pick-bind": "Pick an answer"

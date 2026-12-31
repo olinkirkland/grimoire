@@ -1,6 +1,6 @@
 import { flatBlocks, getBlockType, isFrame, type Block } from '@/blocks/registry';
 import type { Character, FieldValue } from '@/schema/character';
-import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
+import { LIST_PREFIX } from '@/schema/primitives';
 import { itemId, listSchema, type List } from '@/schema/list';
 import { indexBinds } from '@/schema/world-index';
 import { pathSchema, stepSchema, talentSchema, type World } from '@/schema/world';
@@ -43,17 +43,11 @@ function strings(value: FieldValue | undefined): string[] {
 function collectOptions(block: Block, value: FieldValue | undefined, world: World, snapshot: WorldSnapshot) {
     const picked = new Set(strings(value));
     if (!picked.size) return;
-    const addPaths = () => {
-        for (const path of world.paths) {
-            if (picked.has(path.id) && !snapshot.paths.includes(path)) snapshot.paths.push(path);
-        }
-    };
-    if (block.type === 'path-picker') addPaths();
+    if (block.type === 'path-picker')
+        snapshot.paths.push(...world.paths.filter((path) => picked.has(path.id) && !snapshot.paths.includes(path)));
     const refs = getBlockType(block.type)?.refs(block);
     for (const { ref } of refs?.sources ?? []) {
-        if (ref === PATHS_SOURCE) {
-            addPaths();
-        } else if (ref.startsWith(LIST_PREFIX)) {
+        if (ref.startsWith(LIST_PREFIX)) {
             const id = ref.slice(LIST_PREFIX.length);
             const list = world.lists[id];
             if (!list) continue;

@@ -1,4 +1,4 @@
-import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
+import { LIST_PREFIX } from '@/schema/primitives';
 import { itemId } from '@/schema/list';
 import { z } from 'zod';
 import type { ValueContext } from './block-type';
@@ -21,7 +21,6 @@ export function resolveOptionIds(source: string | readonly string[], ctx: ValueC
         const list = ctx.world.lists[source.slice(LIST_PREFIX.length)];
         return list ? list.items.map(itemId) : [];
     }
-    if (source === PATHS_SOURCE) return ctx.world.paths.map((path) => path.id);
     const value = ctx.fields[source];
     if (typeof value === 'string') return [value];
     if (Array.isArray(value)) return value.filter((item): item is string => typeof item === 'string');
