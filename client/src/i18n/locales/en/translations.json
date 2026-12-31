@@ -98,9 +98,7 @@
             "from": "from {from}"
         },
         "Choice": {
-            "no-options": "Nothing to choose from yet. Earlier answers fill this list.",
-            "custom": "Your own",
-            "custom-placeholder": "Or write your own"
+            "no-options": "Nothing to choose from yet. Earlier answers fill this list."
         },
         "ImagePicker": {
             "url": "Or use an image URL",
@@ -446,7 +444,6 @@
             "add-source": "Add source",
             "pick": "Picks",
             "pick-hint": "1 when empty.",
-            "allow-custom": "The player can write their own answer",
             "plus": "Picks",
             "minus": "Rejects",
             "plus-label": "Pick label",

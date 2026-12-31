@@ -13,8 +13,6 @@ export const choiceConfig = z.strictObject({
     /** One source, or several whose options are offered together (Mastered Theorem reads every theorem list). */
     source: z.union([sourceRefSchema, z.array(sourceRefSchema).min(1)]),
     pick: z.int().min(1).default(1),
-    /** Let the player write their own answer instead. */
-    allowCustom: z.boolean().optional(),
     bind: bindPathSchema,
     /** Where a picked item's payload goes (e.g. a background's wises); without it, payloads are ignored. */
     payloadTarget: bindPathSchema.optional()
@@ -38,7 +36,7 @@ export const choiceBlock = {
         return { bind: config.bind, sources };
     },
     value: (config, ctx) => {
-        const option = optionIdSchema(resolveOptionIds(config.source, ctx), config.allowCustom);
+        const option = optionIdSchema(resolveOptionIds(config.source, ctx));
         return config.pick === 1 ? option : uniqueArray(option, config.pick);
     }
 } satisfies BlockType<ChoiceBlock>;

@@ -72,7 +72,8 @@ describe('parseCharacter', () => {
         expect(paths.every((path) => path.startsWith(prefix))).toBe(true);
     });
 
-    it('accepts a custom background, since that choice allows custom answers', () => {
-        expect(errorPaths(withField('background', 'Lamplighter'))).toEqual([]);
+    it('takes a background of the player’s own in its text input, not in the choice', () => {
+        expect(errorPaths(withField('background.own', 'Lamplighter'))).toEqual([]);
+        expect(errorPaths(withField('background', 'Lamplighter'))).toHaveLength(1);
     });
 });

@@ -68,7 +68,7 @@ function plainValue(value: unknown): string {
     return strings(value).join(', ');
 }
 
-/** Option ids as their names; an id the options don't list (a custom answer) shows as typed. */
+/** Option ids as their names; an id the options don't list shows as stored. */
 function optionNames(ids: string[], source: string | readonly string[], world: World, fields: Fields): string[] {
     const labels = new Map(sourceOptions(source, world, fields).map((option) => [option.id, option.label]));
     return ids.map((id) => labels.get(id) ?? id);

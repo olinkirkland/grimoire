@@ -27,10 +27,10 @@ export function resolveOptionIds(source: string | readonly string[], ctx: ValueC
     return null;
 }
 
-/** A string that must be one of `ids` (unless custom answers are allowed or the ids are unknown). */
-export function optionIdSchema(ids: string[] | null, allowCustom = false) {
+/** A string that must be one of `ids` (unless the ids are unknown). */
+export function optionIdSchema(ids: string[] | null) {
     const base = z.string().min(1);
-    if (ids === null || allowCustom) return base;
+    if (ids === null) return base;
     return base.refine((value) => ids.includes(value), {
         error: (issue) => `"${String(issue.input)}" is not one of the options (${preview(ids)})`
     });

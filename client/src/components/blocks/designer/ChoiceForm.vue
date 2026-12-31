@@ -27,12 +27,6 @@
             :value="fields.pick"
             @update="set('pick', $event)"
         />
-        <CheckboxInput
-            :label="t('Designer.Field.allow-custom')"
-            name="allowCustom"
-            :value="fields.allowCustom"
-            @update="set('allowCustom', $event)"
-        />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -53,7 +47,6 @@
 </template>
 
 <script setup lang="ts">
-import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import ListEditor from '@/components/ui/ListEditor.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
 import RefInput from '@/components/ui/RefInput.vue';

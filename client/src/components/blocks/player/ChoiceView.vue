@@ -23,22 +23,12 @@
                 </ToggleCard>
             </li>
         </ul>
-        <TextInput
-            v-if="block.allowCustom && block.pick === 1"
-            class="w-full"
-            answer
-            :label="t('Create.Choice.custom')"
-            :value="customValue"
-            :placeholder="t('Create.Choice.custom-placeholder')"
-            @update="onCustom($event ?? '')"
-        />
     </div>
 </template>
 
 <script setup lang="ts">
 import type { ChoiceBlock } from '@/blocks/choice';
 import RichText from '@/components/ui/RichText.vue';
-import TextInput from '@/components/ui/TextInput.vue';
 import ToggleCard from '@/components/ui/ToggleCard.vue';
 import { sourceOptions, type BlockOption } from '@/utils/character/block-options';
 import { withEffects } from '@/utils/character/effects';
@@ -57,12 +47,6 @@ const options = computed(() =>
 );
 const hasText = computed(() => options.value.some((option) => option.description));
 const atLimit = computed(() => selected.value.length >= props.block.pick);
-
-/** The answer when it is the player's own words rather than one of the options. */
-const customValue = computed(() => {
-    const [value] = selected.value;
-    return value !== undefined && !options.value.some((option) => option.id === value) ? value : '';
-});
 
 function optionById(id: string | undefined): BlockOption | undefined {
     return options.value.find((option) => option.id === id);
@@ -87,11 +71,6 @@ function toggle(option: BlockOption) {
         applyPayload(fields.value, write, props.block.payloadTarget, undefined, option.payload);
         write(props.block.bind, [...current, option.id]);
     }
-}
-
-function onCustom(text: string) {
-    applyPayload(fields.value, write, props.block.payloadTarget, optionById(selected.value[0])?.payload, undefined);
-    write(props.block.bind, text);
 }
 </script>
 
