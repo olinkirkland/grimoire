@@ -167,7 +167,7 @@ describe('MarkdownField in rich text', () => {
         paste('text/html', '<h1>Big</h1><p><b>a</b> <u>b</u><br><a href="x">c</a> <i>d</i></p>');
         expect(value.value).toBe('Big\n**a** b\nc _d_');
         await nextTick();
-        await click('undo');
+        press(content(), 'z', { ctrlKey: true });
         expect(value.value).toBe('');
         paste('text/plain', '**a**\n\n# {{x.y}}');
         expect(value.value).toBe('**a**\n\n# {{x.y}}');
@@ -217,7 +217,8 @@ describe('MarkdownField focus', () => {
         expect(document.activeElement).toBe(document.body);
         await click('bold');
         expect(document.activeElement).toBe(field());
-        await click('undo');
+        press(field(), 'z', { ctrlKey: true });
+        await nextTick();
         if (rich) select(1, 4);
         else {
             area().setSelectionRange(0, 3);
@@ -272,22 +273,20 @@ describe('MarkdownField in Markdown', () => {
 });
 
 describe('MarkdownField undo', () => {
-    it('undoes and redoes with the buttons, across a switch of mode', async () => {
+    it('undoes and redoes toolbar changes, across a switch of mode', async () => {
         const { value } = await mountField('_**a**_ b');
-        expect(button('undo').disabled).toBe(true);
         select(3, 4);
         await click('bold');
         expect(value.value).toBe('_**a**_ **b**');
         await click('mode');
-        await click('undo');
+        press(area(), 'z', { ctrlKey: true });
         expect(value.value).toBe('_**a**_ b');
         expect(area().value).toBe('_**a**_ b');
-        expect(button('undo').disabled).toBe(true);
         await click('mode');
-        await click('redo');
+        press(content(), 'y', { ctrlKey: true });
+        await nextTick();
         expect(value.value).toBe('_**a**_ **b**');
         expect(content().querySelectorAll('strong')).toHaveLength(2);
-        expect(button('redo').disabled).toBe(true);
     });
 
     it('takes the undo keys itself, typing without a pause as one step', async () => {
@@ -331,6 +330,7 @@ describe('MarkdownField changed from outside', () => {
         expect(area().value).toBe('**two**');
         if (rich) expect(content().querySelector('strong')?.textContent).toBe('two');
         expect(updates).toEqual([]);
-        expect(button('undo').disabled).toBe(true);
+        press(rich ? content() : area(), 'z', { ctrlKey: true });
+        expect(value.value).toBe('**two**');
     });
 });

@@ -376,8 +376,6 @@
             }
         },
         "Markdown": {
-            "undo": "Undo",
-            "redo": "Redo",
             "bold": "Bold",
             "italic": "Italic",
             "bind": "Insert a variable",
