@@ -143,6 +143,28 @@ describe('TheDesignerPage', () => {
         expect(designer.mode).toBe('test');
     });
 
+    it('starts the test character with its answers, and copies them all as JSON', async () => {
+        const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('refused'));
+        vi.stubGlobal('navigator', { clipboard: { writeText } });
+        await mountAt('/designer/half');
+        await click('[data-mode="test"]');
+        const designer = useDesignerStore();
+        designer.writeTestField('identity.name', 'Ilsa');
+        await nextTick();
+        expect(find('[data-test-inspector] [role="treeitem"]')?.textContent).toContain('identity.name');
+
+        const status = () => find('[data-test-inspector] [role="status"]')?.textContent;
+        await click('[data-action="copy-test"]');
+        await vi.waitFor(() => expect(status()).toBe('Copied to the clipboard.'));
+        expect(JSON.parse(writeText.mock.calls[0]?.[0])).toEqual({ 'identity.name': 'Ilsa' });
+        await click('[data-action="copy-test"]');
+        await vi.waitFor(() => expect(status()).toBe("Couldn't copy to the clipboard."));
+        designer.writeTestField('identity.name', 'Zed');
+        await nextTick();
+        expect(status()).toBeUndefined();
+        vi.unstubAllGlobals();
+    });
+
     it('disables Test in Data, with a tooltip saying why, and shows Edit as selected', async () => {
         await mountAt('/designer/half');
         const test = () => find('[data-mode="test"]') as HTMLButtonElement;

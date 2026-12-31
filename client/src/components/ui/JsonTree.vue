@@ -24,11 +24,11 @@
             <li
                 v-for="(row, index) in rows"
                 :key="row.id"
-                class="json-tree__row hover-fill flex items-center gap-1 pr-2"
+                class="json-tree__row hover-fill flex items-start gap-1 pr-2"
                 role="treeitem"
-                :style="{ '--depth': row.depth }"
+                :style="{ '--depth': row.depth - topDepth }"
                 :data-path="row.id"
-                :aria-level="row.depth + 1"
+                :aria-level="row.depth - topDepth + 1"
                 :aria-expanded="row.expandable ? row.expanded : undefined"
                 :aria-selected="index === activeIndex"
                 :tabindex="index === activeIndex ? 0 : -1"
@@ -53,24 +53,12 @@
                         <template v-else>{{ part.text }}</template>
                     </template>
                 </span>
-                <button
-                    v-if="row.id"
-                    class="json-tree__copy ml-auto px-1"
-                    type="button"
-                    tabindex="-1"
-                    v-tooltip="t('Inspector.copy-path')"
-                    :aria-label="t('Inspector.copy-path-of', { path: row.id })"
-                    @click.stop="emit('copy-path', row.id)"
-                >
-                    {{ t('Inspector.copy-path') }}
-                </button>
             </li>
         </ul>
     </div>
 </template>
 
 <script setup lang="ts">
-import { vTooltip } from '@/directives/tooltip';
 import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { flattenTree, initialExpanded, searchTree, splitMatches, type TreeRow } from '@/utils/ui/json-tree';
 import { computed, nextTick, ref, watch } from 'vue';
@@ -80,18 +68,15 @@ const props = withDefaults(
     defineProps<{
         /** Any JSON-like value. Read-only. */
         data: unknown;
-        /** Names the tree for screen readers and labels the root node. */
+        /** Names the tree for screen readers and labels the root node, if it shows. */
         label: string;
         /** How many levels start expanded. */
         openDepth?: number;
+        /** Leaves out the root's own row, so the tree starts with what is inside it. */
+        hideRoot?: boolean;
     }>(),
     { openDepth: 1 }
 );
-
-const emit = defineEmits<{
-    /** A node's path in `steps[2].blocks[1].bind` form. The parent does the clipboard write. */
-    'copy-path': [path: string];
-}>();
 
 const { t } = useI18n();
 
@@ -118,7 +103,14 @@ watch(search, ({ ancestors }) => {
     if (ancestors.size) expanded.value = new Set([...expanded.value, ...ancestors]);
 });
 
-const rows = computed(() => flattenTree(props.data, expanded.value));
+/** The depth of the outermost rows. */
+const topDepth = computed(() => (props.hideRoot ? 1 : 0));
+
+const rows = computed(() =>
+    props.hideRoot
+        ? flattenTree(props.data, new Set([...expanded.value, ''])).slice(1)
+        : flattenTree(props.data, expanded.value)
+);
 
 watch(rows, (list) => {
     if (activeIndex.value >= list.length) activeIndex.value = Math.max(0, list.length - 1);
@@ -143,7 +135,7 @@ function onClick(index: number) {
 }
 
 async function focusRow(index: number) {
-    activeIndex.value = Math.min(Math.max(index, 0), rows.value.length - 1);
+    activeIndex.value = Math.max(0, Math.min(index, rows.value.length - 1));
     await nextTick();
     const item = treeEl.value?.children.item(activeIndex.value);
     if (item instanceof HTMLElement) item.focus();
@@ -175,18 +167,13 @@ function onKeydown(event: KeyboardEvent) {
         case 'ArrowLeft':
             handled();
             if (row.expanded) return setExpanded(row, false);
-            if (row.parentId !== null) return void focusRow(rows.value.findIndex((r) => r.id === row.parentId));
+            if (row.depth > topDepth.value) return void focusRow(rows.value.findIndex((r) => r.id === row.parentId));
             return;
         case 'Enter':
         case ' ':
             handled();
             if (row.expandable) setExpanded(row, !row.expanded);
             return;
-        case 'c':
-        case 'C':
-            if (event.ctrlKey || event.metaKey || event.altKey || !row.id) return;
-            handled();
-            emit('copy-path', row.id);
     }
 }
 </script>
@@ -217,13 +204,12 @@ function onKeydown(event: KeyboardEvent) {
 
     &:focus {
         background-color: var(--overlay);
-        outline: 2px solid var(--primary);
-        outline-offset: -2px;
     }
 
-    &:hover .json-tree__copy,
-    &:focus .json-tree__copy {
-        visibility: visible;
+    // Only for the keyboard: a clicked row gets no outline.
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
     }
 }
 
@@ -259,14 +245,6 @@ function onKeydown(event: KeyboardEvent) {
     &--null {
         color: color-mix(in srgb, var(--text) 60%, transparent);
     }
-}
-
-.json-tree__copy {
-    visibility: hidden;
-    border: 1px solid var(--surface-border);
-    border-radius: 0.2rem;
-    background-color: var(--background);
-    cursor: pointer;
 }
 
 mark {

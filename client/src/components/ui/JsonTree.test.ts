@@ -12,12 +12,9 @@ const data = {
 };
 
 async function mount() {
-    const copied: string[] = [];
-    const { root } = mountComponent(() =>
-        h(JsonTree, { data, label: 'world', onCopyPath: (path: string) => copied.push(path) })
-    );
+    const { root } = mountComponent(() => h(JsonTree, { data, label: 'world' }));
     await nextTick();
-    return { root, copied };
+    return { root };
 }
 
 const paths = (root: HTMLElement) =>
@@ -87,19 +84,22 @@ describe('JsonTree', () => {
         expect(root.textContent).toContain('2 matches');
     });
 
-    it('emits copy-path with a JSON path', async () => {
-        const { root, copied } = await mount();
+    it('can leave out the root row and start with what is inside it', async () => {
+        const { root } = mountComponent(() => h(JsonTree, { data, label: 'world', hideRoot: true }));
+        expect(paths(root)).toEqual(['id', 'steps']);
+        expect(row(root, 'steps').getAttribute('aria-level')).toBe('1');
         row(root, 'steps').click();
         await nextTick();
-        row(root, 'steps[1]').click();
+        expect(paths(root)).toEqual(['id', 'steps', 'steps[0]', 'steps[1]']);
+        expect(row(root, 'steps[0]').getAttribute('aria-level')).toBe('2');
+
+        key(row(root, 'steps'), 'ArrowLeft');
         await nextTick();
-        row(root, 'steps[1].blocks').click();
-        await nextTick();
-        row(root, 'steps[1].blocks[0]').click();
-        await nextTick();
-        row(root, 'steps[1].blocks[0].bind').querySelector('button')!.click();
+        expect(paths(root)).toEqual(['id', 'steps']);
         row(root, 'steps').focus();
-        key(row(root, 'steps'), 'c');
-        expect(copied).toEqual(['steps[1].blocks[0].bind', 'steps']);
+        key(row(root, 'steps'), 'ArrowLeft');
+        await nextTick();
+        await nextTick();
+        expect(document.activeElement).toBe(row(root, 'steps'));
     });
 });
