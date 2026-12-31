@@ -14,6 +14,7 @@
             @update="set('placeholder', $event)"
         />
         <TextSuggestionFields :value="fields.suggestion" @update="set('suggestion', $event)" />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -27,6 +28,7 @@
 <script setup lang="ts">
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import TextSuggestionFields from './TextSuggestionFields.vue';
 import { useBlockForm } from './use-block-form';
 

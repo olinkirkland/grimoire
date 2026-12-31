@@ -27,13 +27,7 @@
             :value="fields.pick"
             @update="set('pick', $event)"
         />
-        <CheckboxInput
-            :label="t('Designer.Field.required')"
-            name="required"
-            :hint="t('Designer.Field.required-hint')"
-            :value="fields.required"
-            @update="set('required', $event)"
-        />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <FieldShell :label="t('Designer.Choice.design')" :label-id="designLabelId">
             <ButtonBar full-width role="group" :aria-labelledby="designLabelId" data-choice-design>
                 <Button
@@ -73,7 +67,6 @@
 import { CHOICE_DESIGNS } from '@/blocks/choice';
 import Button from '@/components/ui/Button.vue';
 import ButtonBar from '@/components/ui/ButtonBar.vue';
-import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import FieldShell from '@/components/ui/FieldShell.vue';
 import ListEditor from '@/components/ui/ListEditor.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
@@ -82,6 +75,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { stringsValue, textValue } from '@/utils/block-fields';
 import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 

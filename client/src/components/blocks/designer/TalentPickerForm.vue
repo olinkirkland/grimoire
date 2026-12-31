@@ -23,6 +23,7 @@
             :value="fields.picks"
             @update="set('picks', $event)"
         />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -41,6 +42,7 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { talentModeSchema } from '@/blocks/talent-picker';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
 // The designer form of a `talent-picker` block: the path's core talent plus `picks` more, by `mode`.

@@ -3,9 +3,9 @@ import type { World } from '@/schema/world';
 import { record } from '@/utils/record';
 import { coreTalent, pickBudget } from './talent-picks';
 
-/** What a block still needs: picks to make or stat points to spend. */
+/** What a block still needs: picks to make, texts to write or stat points to spend. */
 export interface Missing {
-    kind: 'picks' | 'points';
+    kind: 'picks' | 'answers' | 'points';
     count: number;
 }
 
@@ -32,17 +32,28 @@ function spentPoints(value: unknown, base: number, statIds: string[]): number {
     }, 0);
 }
 
-/**
- * The picks a block still needs, or null when it needs none. Only picks and stat points count; text
- * inputs and Choice blocks that aren't `required` need nothing.
- */
+/** The empty boxes among a list's first `count`; entries the player added beyond those never count. */
+function emptyBoxes(value: unknown, count: number): number {
+    const texts = Array.isArray(value) ? value : [];
+    return Array.from({ length: count }, (_, index) => countPicks(texts[index])).filter((filled) => !filled).length;
+}
+
+/** What a block still needs, or null when it needs nothing. Only a `required` block needs anything. */
 export function missingFor(block: Block, fields: Readonly<Record<string, unknown>>, world: World): Missing | null {
+    if (!('required' in block) || !block.required) return null;
     let missing: Missing | null = null;
     switch (block.type) {
         case 'choice':
-            if (block.required) missing = { kind: 'picks', count: block.pick - countPicks(fields[block.bind]) };
+            missing = { kind: 'picks', count: block.pick - countPicks(fields[block.bind]) };
+            break;
+        case 'text-field':
+            missing = { kind: 'answers', count: 1 - countPicks(fields[block.bind]) };
+            break;
+        case 'text-list':
+            missing = { kind: 'answers', count: emptyBoxes(fields[block.bind], block.count) };
             break;
         case 'path-picker':
+        case 'image-picker':
             missing = { kind: 'picks', count: 1 - countPicks(fields[block.bind]) };
             break;
         case 'plus-minus': {
@@ -69,18 +80,25 @@ export function missingFor(block: Block, fields: Readonly<Record<string, unknown
     return missing && missing.count > 0 ? missing : null;
 }
 
-/** Everything a list of blocks (and the blocks inside its frames) still needs, added up by kind. */
+/**
+ * Everything a list of blocks (and the blocks inside its frames) still needs, added up by kind. Blocks that share a
+ * bind (a Choice block and a Text Input) need one answer between them, so only the first counts.
+ */
 export function missingForBlocks(
     blocks: readonly Block[],
     fields: Readonly<Record<string, unknown>>,
     world: World
 ): Missing[] {
-    const totals = { picks: 0, points: 0 };
+    const totals = { picks: 0, answers: 0, points: 0 };
+    const counted = new Set<string>();
     for (const block of flatBlocks(blocks)) {
         const missing = missingFor(block, fields, world);
-        if (missing) totals[missing.kind] += missing.count;
+        const bind = 'bind' in block ? block.bind : undefined;
+        if (!missing || !bind || counted.has(bind)) continue;
+        counted.add(bind);
+        totals[missing.kind] += missing.count;
     }
-    return (['picks', 'points'] as const)
+    return (['picks', 'answers', 'points'] as const)
         .filter((kind) => totals[kind] > 0)
         .map((kind) => ({ kind, count: totals[kind] }));
 }

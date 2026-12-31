@@ -12,7 +12,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterFields } from './use-field';
 
-// The note under a block that still needs picks or stat points; nothing when it needs none.
+// The note under a block that still needs picks, texts or stat points; nothing when it needs none or isn't required.
 const props = defineProps<{ block: Block }>();
 const { t } = useI18n();
 const { fields, world } = useCharacterFields();

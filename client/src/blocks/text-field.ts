@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema, requiredSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { freshBind } from './default-refs';
@@ -10,6 +10,7 @@ export const textFieldConfig = z.strictObject({
     label: gameTextSchema,
     placeholder: gameTextSchema.optional(),
     suggestion: suggestionSchema.optional(),
+    required: requiredSchema,
     bind: bindPathSchema
 });
 

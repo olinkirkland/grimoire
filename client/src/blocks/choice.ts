@@ -1,4 +1,4 @@
-import { bindPathSchema, sourceRefSchema } from '@/schema/primitives';
+import { bindPathSchema, requiredSchema, sourceRefSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType, RefSite } from './block-type';
 import { defaultSource, freshBind } from './default-refs';
@@ -16,8 +16,7 @@ export const choiceConfig = z.strictObject({
     /** One source, or several whose options are offered together (Mastered Theorem reads every theorem list). */
     source: z.union([sourceRefSchema, z.array(sourceRefSchema).min(1)]),
     pick: z.int().min(1).default(1),
-    /** Remind the player of the picks they still have to make. */
-    required: z.boolean().optional(),
+    required: requiredSchema,
     design: z.enum(CHOICE_DESIGNS).optional(),
     bind: bindPathSchema,
     /** Where a picked item's payload goes (e.g. a background's wises); without it, payloads are ignored. */

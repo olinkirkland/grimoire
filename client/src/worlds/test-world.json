@@ -2119,6 +2119,7 @@
                     "blocks": [
                         {
                             "type": "plus-minus",
+                            "required": true,
                             "prompt": "Choose 2 **traits** that strongly describe you and 1 that definitely doesn't.",
                             "example": "e.g., Brave and rash, **not** quiet.",
                             "source": "lists.story.traits",
@@ -2130,6 +2131,7 @@
                         },
                         {
                             "type": "plus-minus",
+                            "required": true,
                             "prompt": "Choose 2 **desires** that you strongly desire and 1 that you don't at all.",
                             "example": "e.g., Love and thrills, **not** wealth.",
                             "source": "lists.story.desires",
@@ -2191,6 +2193,7 @@
                 },
                 {
                     "type": "path-picker",
+                    "required": true,
                     "bind": "path"
                 }
             ]
@@ -2206,6 +2209,7 @@
                 },
                 {
                     "type": "talent-picker",
+                    "required": true,
                     "pathFrom": "path",
                     "mode": "open-with-prerequisites",
                     "picks": 1,
@@ -2224,6 +2228,7 @@
                 },
                 {
                     "type": "stats",
+                    "required": true,
                     "base": 1,
                     "points": 4,
                     "max": 3,

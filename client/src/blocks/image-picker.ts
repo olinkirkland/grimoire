@@ -1,4 +1,4 @@
-import { bindPathSchema, dataIdSchema } from '@/schema/primitives';
+import { bindPathSchema, dataIdSchema, requiredSchema } from '@/schema/primitives';
 import { IMAGE_IDS, isHttpsUrl } from '@/utils/ui/images';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
@@ -13,6 +13,7 @@ export const imagePickerConfig = z.strictObject({
     type: z.literal('image-picker'),
     images: z.array(dataIdSchema).optional(),
     allowUrl: z.boolean().optional(),
+    required: requiredSchema,
     bind: bindPathSchema
 });
 

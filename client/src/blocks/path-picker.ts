@@ -1,4 +1,4 @@
-import { bindPathSchema } from '@/schema/primitives';
+import { bindPathSchema, requiredSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { freshBind } from './default-refs';
@@ -7,6 +7,7 @@ import { optionIdSchema } from './options';
 /** All the world's paths, to pick one from. The value is a path id. */
 export const pathPickerConfig = z.strictObject({
     type: z.literal('path-picker'),
+    required: requiredSchema,
     bind: bindPathSchema
 });
 

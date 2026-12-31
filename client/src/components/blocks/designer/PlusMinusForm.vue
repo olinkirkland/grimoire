@@ -57,6 +57,7 @@
             :value="fields.minusLabel"
             @update="set('minusLabel', $event)"
         />
+        <RequiredField :value="fields.required" @update="set('required', $event)" />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -71,6 +72,7 @@
 import NumberInput from '@/components/ui/NumberInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { useI18n } from 'vue-i18n';
+import RequiredField from './RequiredField.vue';
 import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 import { useDraftVariables } from './use-draft-variables';

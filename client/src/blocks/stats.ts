@@ -1,4 +1,4 @@
-import { bindPathSchema, gameTextSchema, idSchema } from '@/schema/primitives';
+import { bindPathSchema, gameTextSchema, idSchema, requiredSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { freshBind } from './default-refs';
@@ -17,6 +17,7 @@ export const statsConfig = z
         base: z.int().min(0),
         points: z.int().min(0),
         max: z.int().min(0),
+        required: requiredSchema,
         bind: bindPathSchema
     })
     .superRefine((config, ctx) => {

@@ -1,4 +1,4 @@
-import { bindPathSchema } from '@/schema/primitives';
+import { bindPathSchema, requiredSchema } from '@/schema/primitives';
 import { z } from 'zod';
 import type { BlockType } from './block-type';
 import { freshBind } from './default-refs';
@@ -23,6 +23,7 @@ export const talentPickerConfig = z.strictObject({
     pathFrom: bindPathSchema,
     mode: talentModeSchema,
     picks: z.int().min(0),
+    required: requiredSchema,
     bind: bindPathSchema
 });
 

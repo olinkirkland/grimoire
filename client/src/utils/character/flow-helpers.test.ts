@@ -1,3 +1,4 @@
+import { flatBlocks, type Block } from '@/blocks/registry';
 import type { TalentPickerBlock } from '@/blocks/talent-picker';
 import { parseWorld, type World } from '@/schema';
 import { sampleCharacter } from '@/schema/__fixtures__/sample-character';
@@ -104,8 +105,40 @@ describe('missing picks', () => {
     });
 
     it('asks for one path at a Path Picker', () => {
-        expect(missingFor({ type: 'path-picker', bind: 'path' }, {}, world)).toEqual({ kind: 'picks', count: 1 });
-        expect(missingFor({ type: 'path-picker', bind: 'path' }, { path: 'wizard' }, world)).toBe(null);
+        const paths = { type: 'path-picker', required: true, bind: 'path' } as const;
+        expect(missingFor(paths, {}, world)).toEqual({ kind: 'picks', count: 1 });
+        expect(missingFor(paths, { path: 'wizard' }, world)).toBe(null);
+    });
+
+    it('counts a required image as a pick, and required texts as answers', () => {
+        const image = { type: 'image-picker', required: true, bind: 'image' } as const;
+        expect(missingFor(image, {}, world)).toEqual({ kind: 'picks', count: 1 });
+        const text = { type: 'text-field', label: 'Name', required: true, bind: 'name' } as const;
+        expect(missingFor(text, { name: ' ' }, world)).toEqual({ kind: 'answers', count: 1 });
+        expect(missingFor(text, { name: 'Ilsa' }, world)).toBe(null);
+        // Only the list's own boxes count, not entries added after them.
+        const list = { type: 'text-list', count: 3, growable: true, required: true, bind: 'wises' } as const;
+        expect(missingFor(list, {}, world)).toEqual({ kind: 'answers', count: 3 });
+        expect(missingFor(list, { wises: ['A', '', 'C', 'D'] }, world)).toEqual({ kind: 'answers', count: 1 });
+        expect(missingFor(list, { wises: ['A', 'B', 'C', ''] }, world)).toBe(null);
+    });
+
+    it('needs nothing from any block that is not required', () => {
+        const blocks = world.steps
+            .flatMap((step) => flatBlocks(step.blocks))
+            .map((block) => ({ ...block, required: undefined }) as Block);
+        expect(missingForBlocks(blocks, {}, world)).toEqual([]);
+    });
+
+    it('counts required blocks that share a bind once', () => {
+        const choice = { type: 'choice', source: 'lists.l', pick: 1, required: true, bind: 'b' } as const;
+        const text = { type: 'text-field', label: 'Own', required: true, bind: 'b' } as const;
+        const name = { ...text, bind: 'name' };
+        expect(missingForBlocks([choice, text, name], {}, world)).toEqual([
+            { kind: 'picks', count: 1 },
+            { kind: 'answers', count: 1 }
+        ]);
+        expect(missingForBlocks([choice, text], { b: 'Lamplighter' }, world)).toEqual([]);
     });
 
     it('gives a path without a core talent no core pick, and still blocks nothing else', () => {
