@@ -14,6 +14,8 @@ type Box = { x: number; y: number; width: number; height: number };
 type Point = readonly [x: number, y: number];
 const ROW = '[data-canvas-block]';
 const LIST = '[data-block-list], [data-frame-list]';
+/** Empty canvas below the last block, which the page's own list also covers. */
+const ROOM_BELOW = 400;
 
 const rows = (list: Element) => Array.from(list.children).filter((child) => child.matches(ROW));
 function rowHeight(row: Element): number {
@@ -28,7 +30,8 @@ function listHeight(list: Element): number {
 }
 function boxOf(element: Element): Box | null {
     const parent = element.parentElement;
-    if (element.matches('[data-block-list]')) return { x: 100, y: 100, width: 1000, height: listHeight(element) };
+    if (element.matches('[data-block-list]'))
+        return { x: 100, y: 100, width: 1000, height: listHeight(element) + ROOM_BELOW };
     if (element.matches('[data-frame-list]')) {
         const frame = element.closest(ROW);
         const box = frame && boxOf(frame);
@@ -67,10 +70,15 @@ function point(target: EventTarget, name: 'down' | 'move' | 'up', [x, y]: Point)
 }
 
 /** Drags the block at `path` slowly to `to` (read again as the canvas shifts) and drops it. */
-async function drag(path: string, to: () => Point) {
-    const row = find(`[data-canvas-block="${path}"]`);
-    let at = middle(row);
-    point(find(`[data-canvas-block="${path}"] > [data-drag-handle]`), 'down', at);
+function drag(path: string, to: () => Point) {
+    const row = `[data-canvas-block="${path}"]`;
+    return dragFrom(find(`${row} > [data-drag-handle]`), middle(find(row)), to);
+}
+
+/** Presses on `grip` at `start`, moves slowly to `to` and lets go there. */
+async function dragFrom(grip: Element, start: Point, to: () => Point) {
+    let at = start;
+    point(grip, 'down', at);
     await wait(10);
     // Held still at the end for longer than the rows take to slide (180 ms), as a hand would.
     for (let i = 0, still = 0; i < 120 && still < 6; i++) {
@@ -144,6 +152,28 @@ describe('dragging blocks in and out of a frame', () => {
         expect(page()).toBe('[A] B');
         await drag('1', inFrame);
         expect(page()).toMatch(/^\[(A B|B A)\]$/);
+    });
+
+    // Well below the last block, near the bottom of the canvas.
+    const farBelow = (): Point => [600, below()[1] + ROOM_BELOW - 20];
+
+    it('puts a block dropped anywhere below the last one at the end', async () => {
+        await open(text('A'), { type: 'frame', style: 'plain', layout: 'vertical', blocks: [text('B')] }, text('C'));
+        await drag('0', farBelow);
+        expect(page()).toBe('[B] C A');
+        await drag('0.0', farBelow);
+        expect(page()).toBe('[] C A B');
+    });
+
+    it('adds a palette tile dropped anywhere below the last block, also on an empty page', async () => {
+        await open();
+        const tile = (type: string) => dragFrom(find(`[data-add-block="${type}"]`), [0, 0], farBelow);
+        await tile('tracker');
+        expect(page()).toBe('tracker');
+        useDesignerStore().clearSelection();
+        await nextTick();
+        await tile('stats');
+        expect(page()).toBe('tracker stats');
     });
 
     it('keeps the canvas in the stored order after the last block is dragged', async () => {
