@@ -1,5 +1,5 @@
 <template>
-    <ReferenceCard :label="badge" class="suggestion-frame w-full p-4!" data-suggestion>
+    <ReferenceCard :label="badge" class="suggestion-frame p-4" data-suggestion>
         <RichText :text="text" class="secondary" data-suggestion-text />
         <slot></slot>
     </ReferenceCard>
@@ -15,18 +15,15 @@ defineProps<{ text: string; badge: string }>();
 </script>
 
 <style scoped lang="scss">
-// The ReferenceCard's fill, border and shadow give way to a 10% tint behind the content.
+// A 10% tint behind the content.
 .suggestion-frame {
     position: relative;
-    border: none;
-    background: none;
-    box-shadow: none;
 
     &::before {
         content: '';
         position: absolute;
         inset: 0;
-        border-radius: inherit;
+        border-radius: var(--radius);
         background-color: var(--primary);
         opacity: 0.1;
         pointer-events: none;

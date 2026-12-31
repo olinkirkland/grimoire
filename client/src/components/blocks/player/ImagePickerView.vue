@@ -1,5 +1,5 @@
 <template>
-    <Card class="image-picker" data-image-picker>
+    <div class="image-picker flex flex-col items-start gap-4 w-full" data-image-picker>
         <div class="w-full flex items-end gap-5 max-md:flex-col max-md:items-start">
             <span class="image-picker__image flex-none" data-image-current>
                 <ImageFrame :src="src" :alt="currentAlt" />
@@ -22,14 +22,13 @@
             </div>
         </div>
         <PickImageModal :open="choosing" :offered="offered" :value="value" @pick="pick" @close="choosing = false" />
-    </Card>
+    </div>
 </template>
 
 <script setup lang="ts">
 import { offeredImages, type ImagePickerBlock } from '@/blocks/image-picker';
 import PickImageModal from '@/components/modals/PickImageModal.vue';
 import Button from '@/components/ui/Button.vue';
-import Card from '@/components/ui/Card.vue';
 import ImageFrame from '@/components/ui/ImageFrame.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { getImage, imageSrc, isHttpsUrl } from '@/utils/ui/images';

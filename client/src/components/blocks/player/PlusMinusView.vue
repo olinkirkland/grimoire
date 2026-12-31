@@ -1,5 +1,5 @@
 <template>
-    <Card class="plus-minus-view">
+    <div class="plus-minus-view flex flex-col items-start gap-4 w-full">
         <p v-if="block.prompt || block.example" class="plus-minus-view__prompt">
             <RichText v-if="block.prompt" tag="span" :text="block.prompt" />
             <template v-if="block.prompt && block.example">{{ ' ' }}</template>
@@ -16,13 +16,12 @@
             :none-label="t('Create.PlusMinus.none')"
             @change="onChange"
         />
-    </Card>
+    </div>
 </template>
 
 <script setup lang="ts">
 // A "Pick and Reject" block: its prompt (the example after it in muted italics) over the options in an inset grid.
 import type { PlusMinusBlock } from '@/blocks/plus-minus';
-import Card from '@/components/ui/Card.vue';
 import PlusMinusList from '@/components/ui/PlusMinusList.vue';
 import RichText from '@/components/ui/RichText.vue';
 import { sourceOptions } from '@/utils/character/block-options';

@@ -7,12 +7,7 @@ export function frameLayoutClasses(layout: unknown): string[] {
     return layout === 'horizontal' ? ['frame-layout--horizontal'] : ['flex', 'flex-col'];
 }
 
-/** Whether a frame with `style` draws its panel: `plain` and `glass` do, unless it sits inside another panel. */
-export function framePanel(style: unknown, bare: boolean): boolean {
-    return !bare && (style === 'plain' || style === 'glass');
-}
-
-/** Whether the blocks inside a frame drop their own panel: inside any frame with a panel, however deep. */
-export function childrenBare(style: unknown, bare: boolean): boolean {
-    return bare || style === 'plain' || style === 'glass';
+/** Whether a frame with `style` draws its panel: `plain` and `glass` do. */
+export function framePanel(style: unknown): boolean {
+    return style === 'plain' || style === 'glass';
 }
