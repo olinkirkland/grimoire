@@ -48,22 +48,23 @@
                 </ToggleCard>
             </li>
         </ul>
-        <InputGroup
+        <TextInput
             v-if="block.allowCustom && block.pick === 1"
-            :model-value="customValue"
+            class="w-full"
+            answer
+            :label="t('Create.Choice.custom')"
+            :value="customValue"
             :placeholder="t('Create.Choice.custom-placeholder')"
-            @update:model-value="onCustom"
-        >
-            <span>{{ t('Create.Choice.custom') }}</span>
-        </InputGroup>
+            @update="onCustom($event ?? '')"
+        />
     </div>
 </template>
 
 <script setup lang="ts">
 import type { ChoiceBlock } from '@/blocks/choice';
-import InputGroup from '@/components/ui/InputGroup.vue';
 import PathCard from '@/components/ui/PathCard.vue';
 import RichText from '@/components/ui/RichText.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import ToggleCard from '@/components/ui/ToggleCard.vue';
 import { sourceOptions, type BlockOption } from '@/utils/character/block-options';
 import { withEffects } from '@/utils/character/effects';

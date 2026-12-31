@@ -21,6 +21,16 @@
     }
 }
 
+// On top of `designer-input`: a field players fill in, with body-size text and a quiet placeholder.
+@mixin answer-input {
+    font-size: 1.6rem;
+
+    &::placeholder {
+        font-style: italic;
+        color: color-mix(in srgb, var(--text) calc(var(--muted-opacity) * 100%), transparent);
+    }
+}
+
 // A select with its own chevron, so the chevron's right padding can match the text's left padding (0.5rem) and
 // long option text never runs under it.
 @mixin designer-select {

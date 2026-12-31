@@ -5,16 +5,20 @@
                 :is="labelFor ? 'label' : 'span'"
                 :id="labelId"
                 v-tooltip="cutOff ? label : ''"
+                v-if="label"
                 class="field__tag flex items-center px-3"
                 :class="{ 'field__tag--text': labelFor && !dropdown }"
                 :for="labelFor"
                 @click="emit('label-click')"
                 @pointerenter="measure"
             >
-                <span ref="tagText" class="secondary">{{ label }}</span>
+                <span ref="tagText" :class="{ secondary: !answer }">{{ label }}</span>
             </component>
             <div class="field__control grow min-w-0">
                 <slot></slot>
+            </div>
+            <div v-if="$slots.append" class="field__append -my-px -mr-px" data-field-append>
+                <slot name="append"></slot>
             </div>
         </div>
         <template v-else>
@@ -44,11 +48,12 @@ import { computed, ref } from 'vue';
 import Hint from './Hint.vue';
 
 // A labeled form field of the designer. With `inline` (one-line inputs) the label sits in a tinted segment at the left
-// inside the field, like InputGroup, and the border and focus ring belong to the whole field; otherwise the label is
+// inside the field, and the border and focus ring belong to the whole field; otherwise the label is
 // plain text above. Under the input: an error and a hint panel. `labelFor` ties the label to the input's id; `labelId`
 // gives the label an id, for a control named by `aria-labelledby`. `hideLabel` shows no label, only for assistive
 // tech. `dropdown` marks a control that isn't typed into, so its label doesn't show the text cursor. The `below` slot
-// is a row under the field, before the error.
+// is a row under the field, before the error; the `append` slot holds buttons at the end of an inline field. `answer`
+// is a field players fill in, with body-size text. An inline field with an empty label shows no segment.
 const props = defineProps<{
     label: string;
     labelFor?: string;
@@ -58,6 +63,7 @@ const props = defineProps<{
     hideLabel?: boolean;
     inline?: boolean;
     dropdown?: boolean;
+    answer?: boolean;
 }>();
 const emit = defineEmits<{ 'label-click': [] }>();
 const boxed = computed(() => props.inline && !props.hideLabel);
@@ -82,7 +88,7 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
     border-radius: var(--radius);
 
     // No hover border while the control is disabled.
-    &:hover:not(:has(:disabled)) {
+    &:hover:not(:has(.field__control :disabled)) {
         border-color: var(--input-edge-hover);
     }
 
@@ -125,6 +131,16 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
     border: 0 !important;
     border-radius: 0 !important;
     outline: none !important;
+}
+
+// A button at the end takes the field's corners, whatever shape the theme gives buttons, and covers its border.
+.field__append {
+    --button-radius: var(--radius);
+
+    :deep(.btn:first-of-type > .btn__content) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
 }
 
 .field__error {

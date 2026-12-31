@@ -2,12 +2,13 @@
     <div class="flex flex-col items-start gap-4 w-full">
         <ul class="grid grid-cols-3 gap-4 w-full max-md:grid-cols-1">
             <li v-for="(item, index) in slots" :key="index" class="flex flex-col gap-1">
-                <InputGroup
-                    :model-value="item"
+                <TextInput
+                    answer
+                    :label="`#${index + 1}`"
+                    :value="item"
                     :placeholder="entryPlaceholder(block, index)"
-                    @update:model-value="(text: string) => onInput(index, text)"
+                    @update="onInput(index, $event ?? '')"
                 >
-                    <span>#{{ index + 1 }}</span>
                     <template v-if="suggestions[index]" #append>
                         <SuggestionButtons
                             :entry="index + 1"
@@ -16,7 +17,7 @@
                             @fill="(text: string) => onInput(index, text)"
                         />
                     </template>
-                </InputGroup>
+                </TextInput>
                 <TextLink
                     v-if="index >= block.count"
                     class="self-start"
@@ -44,7 +45,7 @@
 <script setup lang="ts">
 import { entryPlaceholder, entrySuggestion, textListLimit, type TextListBlock } from '@/blocks/text-list';
 import Button from '@/components/ui/Button.vue';
-import InputGroup from '@/components/ui/InputGroup.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import TextLink from '@/components/ui/TextLink.vue';
 import { removeAt } from '@/utils/array';
 import { listEntries } from '@/utils/character/effects';
@@ -53,8 +54,8 @@ import { useI18n } from 'vue-i18n';
 import SuggestionButtons from './SuggestionButtons.vue';
 import { useCharacterFields, useStringListField } from './use-field';
 
-// Numbered input groups (#1, #2, …) in a row of three, one column on mobile. With a
-// suggestion, each entry has its own Randomize and dialog buttons inside its input (InputGroup's append slot), which fill
+// Numbered inputs (#1, #2, …) in a row of three, one column on mobile. With a
+// suggestion, each entry has its own Randomize and dialog buttons inside its input (TextInput's append slot), which fill
 // that entry: from the shared suggestion, or from the entry's own ("Different per entry"). Entries the character's path
 // and talents add follow, each naming its source: they can't be edited, don't count against the list's entries and are
 // never saved.
