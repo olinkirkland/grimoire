@@ -106,6 +106,8 @@ useSortableList(innerList, {
     handle: '[data-drag-handle]',
     // A frame (of the canvas, or the palette's frame tile) comes in only while it wouldn't nest too deep.
     group: { name: CANVAS_GROUP, accepts: (row) => rowFits(row, props.item.path) },
+    nests: '[data-canvas-frame]',
+    horizontal: () => layout.value === 'horizontal',
     onReorder: (from, to) =>
         designer.transferBlock({ list: props.item.path, index: from }, { list: props.item.path, index: to }),
     onTransfer: canvasTransfer(designer.transferBlock)
