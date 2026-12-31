@@ -466,12 +466,12 @@ describe('TheDesignerPage', () => {
         await nextTick();
         expect(find('[data-canvas-block="2"]')?.textContent).toContain('Pick a name.');
         // A new text block starts with the Guide badge; clearing it drops the field (no badge).
-        expect(find('[data-canvas-block="2"] .reference-card__ribbon')?.textContent).toContain('Guide');
+        expect(find('[data-canvas-block="2"] .ribbon-text__ribbon')?.textContent).toContain('Guide');
         const badge = find('[data-field="badge"]') as HTMLInputElement;
         badge.value = '';
         badge.dispatchEvent(new Event('input'));
         await nextTick();
-        expect(find('[data-canvas-block="2"] .reference-card__ribbon')).toBeNull();
+        expect(find('[data-canvas-block="2"] .ribbon-text__ribbon')).toBeNull();
         expect((useDesignerStore().steps[0] as { blocks: unknown[] }).blocks[2]).toEqual({
             type: 'text',
             body: 'Pick a name.'

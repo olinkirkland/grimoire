@@ -97,7 +97,7 @@ describe('ImagePickerForm', () => {
         const block = mount({ type: 'image-picker', bind: 'p' });
         await click('[data-action="choose-images"]');
         const tile = find('[data-image="high-fantasy.tabaxi-ranger"]');
-        expect(tile?.querySelector('.image-check-tile__label')?.textContent?.trim()).toBe('tabaxi-ranger.jpg');
+        expect(tile?.querySelector('.image-tile__label')?.textContent?.trim()).toBe('tabaxi-ranger.jpg');
         expect(document.body.textContent).not.toContain('Tabaxi Ranger');
         expect(tile?.querySelector('input')?.closest('label')?.textContent?.trim()).toBe('tabaxi-ranger.jpg');
         expect(find('[data-image-category="high-fantasy"] ul')?.classList.contains('grid-cols-2')).toBe(true);

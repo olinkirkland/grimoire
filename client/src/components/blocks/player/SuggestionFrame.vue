@@ -1,12 +1,12 @@
 <template>
-    <ReferenceCard :label="badge" class="suggestion-frame p-4" data-suggestion>
+    <RibbonText :label="badge" class="suggestion-frame p-4" data-suggestion>
         <RichText :text="text" class="secondary" data-suggestion-text />
         <slot></slot>
-    </ReferenceCard>
+    </RibbonText>
 </template>
 
 <script setup lang="ts">
-import ReferenceCard from '@/components/ui/ReferenceCard.vue';
+import RibbonText from '@/components/ui/RibbonText.vue';
 import RichText from '@/components/ui/RichText.vue';
 
 // A Markov Suggestion's frame: a gray ribbon (the Text blocks' badge), the designer's instructions (world markup) and,

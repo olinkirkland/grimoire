@@ -1,7 +1,7 @@
 <template>
-    <div class="reference-card w-full">
+    <div class="ribbon-text w-full">
         <!-- Beside running text, the margin centers the ribbon on the first line and keeps it within that line. -->
-        <h5 v-if="label" class="reference-card__ribbon mt-0.5" :class="`reference-card__ribbon--${color ?? 'surface'}`">
+        <h5 v-if="label" class="ribbon-text__ribbon mt-0.5" :class="`ribbon-text__ribbon--${color ?? 'surface'}`">
             {{ label }}
         </h5>
         <slot></slot>
@@ -18,25 +18,25 @@ defineProps<{ label?: string; color?: 'primary' | 'secondary' | 'surface' }>();
 <style lang="scss" scoped>
 // A plain block (not flex), so the floated ribbon sits on the first line and the text wraps after it; `flow-root`
 // keeps the ribbon inside when it is taller than the text.
-.reference-card {
+.ribbon-text {
     display: flow-root;
 }
 
-.reference-card__ribbon {
+.ribbon-text__ribbon {
     float: left;
     // Lined up by its margin, not by the offset of a ribbon inside running text
     top: 0;
 }
 
-.reference-card__ribbon--primary {
+.ribbon-text__ribbon--primary {
     --badge-color: var(--primary);
 }
 
-.reference-card__ribbon--secondary {
+.ribbon-text__ribbon--secondary {
     --badge-color: var(--secondary);
 }
 
-.reference-card__ribbon--surface {
+.ribbon-text__ribbon--surface {
     --badge-color: var(--surface-dark);
 }
 </style>

@@ -1,12 +1,12 @@
 <template>
-    <ReferenceCard :label="block.badge?.trim()" :color="block.badgeColor" class="text-view">
+    <RibbonText :label="block.badge?.trim()" :color="block.badgeColor" class="text-view">
         <RichText :text="block.body" :variable="variable" />
-    </ReferenceCard>
+    </RibbonText>
 </template>
 
 <script setup lang="ts">
 import type { TextBlock } from '@/blocks/text';
-import ReferenceCard from '@/components/ui/ReferenceCard.vue';
+import RibbonText from '@/components/ui/RibbonText.vue';
 import RichText from '@/components/ui/RichText.vue';
 import { indexBinds } from '@/schema/world-index';
 import { withEffects } from '@/utils/character/effects';

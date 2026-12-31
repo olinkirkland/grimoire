@@ -1,25 +1,12 @@
 <template>
-    <button
-        type="button"
-        class="list-button panel hover-edge flex items-center gap-3 w-full"
-        :class="[
-            flat ? 'list-button--flat py-1.5 px-3' : 'p-3',
-            state ? `list-button--${state}` : '',
-            state === 'minus' ? 'muted' : ''
-        ]"
-    >
+    <button type="button" class="list-button panel hover-edge flex items-center gap-3 w-full p-3">
         <slot></slot>
     </button>
 </template>
 
 <script setup lang="ts">
 // A full-width, left-aligned clickable row: quiet by default, olive on hover and focus.
-// `state` marks it: 'plus' (picked, olive and bold) or 'minus' (rejected, struck through and faded).
-// `flat` drops the border and tightens the padding, for dense grids. Attributes (data-*, aria-*) go to the button.
-defineProps<{
-    state?: 'plus' | 'minus' | 'none';
-    flat?: boolean;
-}>();
+// Attributes (data-*, aria-*) go to the button.
 </script>
 
 <style scoped lang="scss">
@@ -32,28 +19,6 @@ defineProps<{
     &:disabled,
     &[aria-disabled='true'] {
         cursor: default;
-    }
-
-    &--flat {
-        background: none;
-        border-color: transparent;
-        font-style: italic;
-
-        &:hover:not(:disabled) {
-            background-color: var(--background);
-            border-color: transparent;
-        }
-    }
-
-    &--plus {
-        color: var(--primary-dark);
-        font-weight: bold;
-    }
-
-    &--minus {
-        :deep(.list-button__label) {
-            text-decoration: line-through;
-        }
     }
 }
 </style>
