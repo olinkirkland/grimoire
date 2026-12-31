@@ -38,9 +38,13 @@ function ids(value: unknown): string[] {
     return list.filter((item): item is string => typeof item === 'string' && item.trim() !== '');
 }
 
-/** Every option of the Choice, Pick and Reject or Path Picker block at `bind`. */
+/**
+ * Every option of the Choice, Pick and Reject or Path Picker block at `bind`, and last the player's own answer when
+ * they typed one in the Text Input that shares it.
+ */
 export function sheetChoices({ world, fields, binds }: SheetContext, bind: string): SheetChoice[] {
-    const block = binds.get(bind)?.block;
+    const site = binds.get(bind);
+    const block = site?.block;
     if (block?.type !== 'choice' && block?.type !== 'plus-minus' && block?.type !== 'path-picker') return [];
     const value = fields[bind];
     const sides = isRecord(value) ? value : { plus: value, minus: [] };
@@ -50,7 +54,8 @@ export function sheetChoices({ world, fields, binds }: SheetContext, bind: strin
         block.type === 'path-picker'
             ? world.paths.map(({ id, name }) => ({ id, label: name }))
             : sourceOptions(block.source, world, fields);
-    return options.map(({ id, label }) => ({
+    const own = site?.typed ? picked.filter((id) => !options.some((option) => option.id === id)) : [];
+    return [...options, ...own.map((id) => ({ id, label: id }))].map(({ id, label }) => ({
         id,
         label,
         state: picked.includes(id) ? 'picked' : rejected.includes(id) ? 'rejected' : 'open'

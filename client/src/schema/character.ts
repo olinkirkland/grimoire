@@ -3,7 +3,7 @@ import { withEffects } from '@/utils/character/effects';
 import { formatJsonPath } from '@/utils/json-path';
 import { z } from 'zod';
 import { zodErrors, type ParseResult, type ValidationError } from './result';
-import { indexBinds } from './world-index';
+import { answerSchema, indexBinds } from './world-index';
 import type { World } from './world';
 
 /** Any value a block can bind. */
@@ -43,15 +43,14 @@ export function parseCharacter(input: unknown, world: World): ParseResult<Charac
     const context = { world, fields: withEffects(world, character.fields as Record<string, FieldValue>, binds) };
     for (const [bind, value] of Object.entries(character.fields)) {
         const site = binds.get(bind);
-        const blockType = site && getBlockType(site.block.type);
-        const schema = site && blockType?.value?.(site.block, context);
+        const schema = site && answerSchema(site, context);
         if (!schema) {
             errors.push({ path: formatJsonPath(['fields', bind]), message: `No block in this world binds "${bind}"` });
             continue;
         }
         const result = schema.safeParse(value);
         if (result.success) fields[bind] = result.data as FieldValue;
-        else if (blockType?.dropInvalid) continue;
+        else if (getBlockType(site.block.type)?.dropInvalid) continue;
         else errors.push(...zodErrors(result.error, ['fields', bind]));
     }
 

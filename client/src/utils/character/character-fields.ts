@@ -1,6 +1,5 @@
-import { getBlockType } from '@/blocks/registry';
 import type { FieldValue } from '@/schema/character';
-import { indexBinds } from '@/schema/world-index';
+import { answerSchema, indexBinds } from '@/schema/world-index';
 import type { World } from '@/schema/world';
 import { withEffects } from './effects';
 import { withoutStaleTalentAnswers } from './talent-answers';
@@ -25,7 +24,7 @@ export function validFields(fields: Readonly<Record<string, FieldValue>>, world:
         const context = { world, fields: withEffects(world, current, binds) };
         for (const [bind, value] of Object.entries(current)) {
             const site = binds.get(bind);
-            const schema = site && getBlockType(site.block.type)?.value?.(site.block, context);
+            const schema = site && answerSchema(site, context);
             if (schema?.safeParse(value).success) next[bind] = value;
         }
         if (Object.keys(next).length === Object.keys(current).length) return next;

@@ -2,6 +2,7 @@ import testWorld from '@/worlds/test-world.json';
 import { formatJsonPath } from '@/utils/json-path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sampleCharacter } from './__fixtures__/sample-character';
+import { validFields } from '@/utils/character/character-fields';
 import { parseCharacter, parseWorld, type World } from './index';
 
 let world: World;
@@ -72,8 +73,8 @@ describe('parseCharacter', () => {
         expect(paths.every((path) => path.startsWith(prefix))).toBe(true);
     });
 
-    it('takes a background of the player’s own in its text input, not in the choice', () => {
-        expect(errorPaths(withField('background.own', 'Lamplighter'))).toEqual([]);
-        expect(errorPaths(withField('background', 'Lamplighter'))).toHaveLength(1);
+    it('takes a background of the player’s own in the text input that shares the choice’s bind', () => {
+        expect(errorPaths(withField('background', 'Lamplighter'))).toEqual([]);
+        expect(validFields({ background: 'Lamplighter' }, world)).toEqual({ background: 'Lamplighter' });
     });
 });

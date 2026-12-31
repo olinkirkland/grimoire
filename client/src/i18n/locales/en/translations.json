@@ -446,6 +446,7 @@
             "placeholder": "Placeholder",
             "bind": "Bind",
             "bind-hint": "Where the answer is stored on the character, e.g. heritage.name.",
+            "text-bind-hint": "Where the answer is stored on the character, e.g. heritage.name. Use the same one as a Choice block with one pick to let players write their own answer to it.",
             "count": "Inputs",
             "growable": "The player can add more inputs",
             "max": "Max inputs",
