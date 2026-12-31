@@ -34,6 +34,22 @@
             :value="fields.required"
             @update="set('required', $event)"
         />
+        <FieldShell :label="t('Designer.Choice.design')" :label-id="designLabelId">
+            <ButtonBar full-width role="group" :aria-labelledby="designLabelId" data-choice-design>
+                <Button
+                    v-for="option in CHOICE_DESIGNS"
+                    :key="option"
+                    type="button"
+                    :pressed="design === option"
+                    :aria-pressed="design === option"
+                    :data-design="option"
+                    @click="set('design', option)"
+                >
+                    <i :class="option === 'list' ? 'fas fa-list' : 'fas fa-th-large'"></i>
+                    <span>{{ t(`Designer.Choice.designs.${option}`) }}</span>
+                </Button>
+            </ButtonBar>
+        </FieldShell>
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -54,12 +70,17 @@
 </template>
 
 <script setup lang="ts">
+import { CHOICE_DESIGNS } from '@/blocks/choice';
+import Button from '@/components/ui/Button.vue';
+import ButtonBar from '@/components/ui/ButtonBar.vue';
 import CheckboxInput from '@/components/ui/CheckboxInput.vue';
+import FieldShell from '@/components/ui/FieldShell.vue';
 import ListEditor from '@/components/ui/ListEditor.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
 import RefInput from '@/components/ui/RefInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { stringsValue, textValue } from '@/utils/block-fields';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
@@ -71,6 +92,8 @@ const emit = defineEmits<{ update: [block: unknown] }>();
 const { t } = useI18n();
 const { fields, set } = useBlockForm(props, emit);
 const { binds } = useDraftRefs(props);
+const designLabelId = useId();
+const design = computed(() => CHOICE_DESIGNS.find((option) => option === fields.value.design) ?? 'tiles');
 
 /** One source is stored as a string, several as a list; none removes the key (which then shows as a problem). */
 function onSources(list: string[]) {

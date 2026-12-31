@@ -178,6 +178,17 @@ describe('designer block forms', () => {
         expect(last()).not.toHaveProperty('required');
     });
 
+    it('picks the design of a Choice block, tiles unless set', async () => {
+        const { root, last } = mountForm('choice', { type: 'choice', source: 'lists.folk', bind: 'pick' });
+        const button = (design: string) => root.querySelector<HTMLElement>(`[data-design="${design}"]`);
+        expect(button('tiles')?.getAttribute('aria-pressed')).toBe('true');
+        button('list')?.click();
+        await nextTick();
+        expect(last()).toMatchObject({ design: 'list' });
+        expect(button('list')?.getAttribute('aria-pressed')).toBe('true');
+        expect(button('tiles')?.getAttribute('aria-pressed')).toBe('false');
+    });
+
     it('picks the kind of a source, then a list by name in the dialog or an earlier answer', async () => {
         const { root, last } = mountForm('choice', { type: 'choice', source: 'name', bind: 'pick' });
         const list = () => root.querySelector('[data-field="source-0-list"]')?.textContent?.trim();

@@ -410,6 +410,13 @@
             "no-blocks": "No blocks yet.",
             "drop-here": "Drag blocks here."
         },
+        "Choice": {
+            "design": "Design",
+            "designs": {
+                "tiles": "Tiles",
+                "list": "List"
+            }
+        },
         "Block": {
             "remove": "Remove block",
             "remove-title": "Remove this block?",

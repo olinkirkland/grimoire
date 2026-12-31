@@ -8,9 +8,8 @@
 </template>
 
 <script setup lang="ts">
-// One cell of a ledger: the options of a choice share one ruled grid (the grid and its rules
-// live in the parent). A chosen cell is a flat `primary-light` fill; `dimmed` fades a cell that
-// can no longer be picked because the pick limit is reached.
+// One option of a choice, a tile or a row (its border and layout live in the parent). A chosen one is a
+// flat `primary-light` fill; `dimmed` fades one that can no longer be picked because the pick limit is reached.
 const props = defineProps({
     selected: Boolean,
     dimmed: Boolean

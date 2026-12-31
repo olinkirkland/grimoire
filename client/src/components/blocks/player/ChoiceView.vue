@@ -3,14 +3,15 @@
         <p v-if="!options.length" class="muted">{{ t('Create.Choice.no-options') }}</p>
         <ul
             v-else
-            class="choice__options grid panel"
-            :class="hasText ? 'choice__options--long' : 'choice__options--short'"
+            class="choice__options"
+            :class="isList ? 'choice__options--list panel' : ['grid gap-1', tileColumns]"
         >
-            <li v-for="option in options" :key="option.id" class="choice__cell flex -mr-px -mb-px">
+            <li v-for="option in options" :key="option.id" class="choice__cell flex">
                 <ToggleCard
                     :selected="selected.includes(option.id)"
                     :dimmed="atLimit && !selected.includes(option.id)"
                     class="choice__option"
+                    :class="{ 'gap-6': isList }"
                     role="button"
                     tabindex="0"
                     :aria-pressed="selected.includes(option.id)"
@@ -19,7 +20,12 @@
                     @keydown.space.prevent="toggle(option)"
                 >
                     <strong class="choice__name">{{ option.label }}</strong>
-                    <RichText v-if="option.description" :text="option.description" class="secondary mt-2" />
+                    <RichText
+                        v-if="option.description"
+                        :text="option.description"
+                        class="choice__description secondary"
+                        :class="{ 'mt-2': !isList }"
+                    />
                 </ToggleCard>
             </li>
         </ul>
@@ -45,7 +51,11 @@ const selected = useStringListField(() => props.block.bind);
 const options = computed(() =>
     world.value ? sourceOptions(props.block.source, world.value, withEffects(world.value, fields.value)) : []
 );
-const hasText = computed(() => options.value.some((option) => option.description));
+const isList = computed(() => props.block.design === 'list');
+/** Tiles with descriptions are wider, so fewer fit side by side. */
+const tileColumns = computed(() =>
+    options.value.some((option) => option.description) ? 'choice__options--long' : 'choice__options--short'
+);
 const atLimit = computed(() => selected.value.length >= props.block.pick);
 
 function optionById(id: string | undefined): BlockOption | undefined {
@@ -76,18 +86,6 @@ function toggle(option: BlockOption) {
 
 <style scoped lang="scss">
 .choice__options {
-    &--short,
-    &--long {
-        overflow: hidden;
-
-        // Each cell draws its right and bottom rule and overhangs its track by 1px, so the
-        // box clips the outer ones and a partly filled last row still looks right.
-        .choice__cell {
-            border-right: 1px solid var(--surface-border);
-            border-bottom: 1px solid var(--surface-border);
-        }
-    }
-
     &--short {
         grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -103,46 +101,61 @@ function toggle(option: BlockOption) {
             grid-template-columns: minmax(0, 1fr);
         }
     }
-}
 
-.choice__option {
-    text-align: center;
-}
-
-// Haunted City: separate cards instead of one ruled box
-[data-theme='haunted-city'] {
-    .choice__options--short,
-    .choice__options--long {
-        gap: 0.8rem;
-        border: none;
-        background: none;
-        overflow: visible;
-
-        .choice__cell {
-            margin: 0;
-            border: none;
-        }
-
+    // Tiles stand apart, each with its own border, selected or not
+    &--short,
+    &--long {
         .choice__option {
             border: 1px solid var(--option-edge);
             border-radius: var(--radius);
-            background-color: var(--option-fill);
-
-            &:hover:not(.dimmed, .selected) {
-                background-color: var(--option-fill-hover);
-            }
-
-            &.selected {
-                border-color: var(--primary);
-                background-color: var(--primary-light);
-            }
-
-            // Separate cards have room for the usual ring, so not the inset one of a ruled cell
-            &:focus-visible {
-                outline-color: var(--primary-dark);
-                outline-offset: 2px;
-            }
         }
+    }
+
+    // One ruled box with an option per row: the name at the left, the description at the right
+    &--list {
+        overflow: hidden;
+
+        .choice__cell:not(:last-child) {
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .choice__option {
+            flex-direction: row;
+            align-items: baseline;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .choice__name {
+            flex: none;
+            max-width: 40%;
+        }
+
+        .choice__description {
+            text-align: right;
+        }
+    }
+}
+
+.choice__option:not(.selected) {
+    background-color: var(--option-fill);
+
+    &:hover:not(.dimmed) {
+        background-color: var(--option-fill-hover);
+    }
+}
+
+// Haunted City draws no edge around a tile, so a selected one gets the accent
+[data-theme='haunted-city'] {
+    .choice__options--short,
+    .choice__options--long {
+        .choice__option.selected {
+            border-color: var(--primary);
+        }
+    }
+
+    .choice__option:focus-visible {
+        outline-color: var(--primary-dark);
     }
 }
 </style>
