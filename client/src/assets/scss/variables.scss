@@ -35,15 +35,14 @@
     --on-primary: #ffffff; // Text on a primary or secondary fill
 
     // Additional
-    --danger: #7a2727; // Only buttons that delete or discard
+    --danger: #7a2727; // Buttons that delete or discard, and badges that say something is wrong
     --danger-dark: #4b1313; // Their edge and shadow
 
     // Utility
     --error: #f03e3e; // Used for error states, alerts
-    --success: #3f7a37; // Green fill of a badge that says something is right, in every theme
-    --on-success: #ffffff;
-    --warning: #f2c230; // Yellow fill of a badge that says to look again, in every theme
-    --on-warning: #000000;
+    // Badge text; the badge's fill is a tint of the same color. At least 4.5:1 on that tint over a card or the page
+    --success: #2f572a; // Something is right
+    --caution: #6b4500; // Something to look at again
 
     // Theme colors
     --color-forest: #717854; // Gameplay
