@@ -64,9 +64,6 @@
                 <i class="fas fa-times-circle"></i>
             </button>
         </div>
-        <template v-if="$slots.append" #append>
-            <slot name="append"></slot>
-        </template>
     </FieldShell>
 </template>
 
@@ -81,8 +78,7 @@ import MarkdownField from './MarkdownField.vue';
 // emits `undefined`, so its key is removed instead of storing an empty string. Blur tells the parent typing is done.
 // A stored value of the wrong type shows as its JSON, ready to be typed over. `markdown` makes a multi-line field
 // a rich text editor of the markup world text may use, with a toolbar (MarkdownField). `answer` makes a one-line field
-// one that players fill in: larger text, a clear button while it is focused, and Enter finishes typing. The `append`
-// slot puts buttons at the end of a one-line field.
+// one that players fill in: larger text, a clear button while it is focused, and Enter finishes typing.
 const props = defineProps<{
     label: string;
     value: unknown;

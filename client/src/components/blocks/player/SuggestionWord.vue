@@ -1,18 +1,17 @@
 <template>
-    <li class="suggestion-word flex flex-col gap-2 p-3">
-        <button
-            type="button"
-            class="suggestion-word__word px-1"
-            :disabled="locked || !word"
-            v-tooltip="locked || !word ? '' : t('Create.Suggestion.click-to-reroll')"
-            :aria-label="t('Create.Suggestion.reroll', { list: label, word: word ?? '—' })"
-            data-action="reroll"
-            @click="emit('reroll')"
-        >
-            <span data-word>{{ word ?? '—' }}</span>
-        </button>
-        <hr class="suggestion-word__rule w-full" />
-        <div class="flex items-center gap-1">
+    <li class="suggestion-word flex flex-col items-center gap-2">
+        <div class="suggestion-word__card flex items-center gap-1 w-full p-2">
+            <button
+                type="button"
+                class="suggestion-word__word grow min-w-0"
+                :disabled="locked || !word"
+                v-tooltip="locked || !word ? '' : t('Create.Suggestion.click-to-reroll')"
+                :aria-label="t('Create.Suggestion.reroll', { list: label, word: word ?? '—' })"
+                data-action="reroll"
+                @click="emit('reroll')"
+            >
+                <span data-word>{{ word ?? '—' }}</span>
+            </button>
             <button
                 type="button"
                 class="suggestion-word__lock flex items-center justify-center shrink-0"
@@ -26,8 +25,9 @@
                     <i class="fas" :class="locked ? 'fa-lock' : 'fa-lock-open'"></i>
                 </small>
             </button>
-            <small class="suggestion-word__list muted min-w-0" data-word-list>{{ label }}</small>
         </div>
+        <small class="suggestion-word__list muted w-full" data-word-list>{{ label }}</small>
+        <FlowArrow />
     </li>
 </template>
 
@@ -35,9 +35,10 @@
 import { vTooltip } from '@/directives/tooltip';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import FlowArrow from './FlowArrow.vue';
 
-// One list's box in the Suggestion dialog: its current word, which rolls a new one when clicked, then a line, a small
-// lock and the list's name. Every box has the same width, so a long word or name is cut with "…". A locked word, or a
+// One list's box in the Suggestion dialog: a card with its current word, which rolls a new one when clicked, and a
+// small lock; below it the list's name and an arrow to what the word goes into. Every box has the same width, so a long word or name is cut with "…". A locked word, or a
 // list with no words, can't be rolled.
 const props = defineProps<{ label: string; word?: string; locked: boolean }>();
 const emit = defineEmits<{ reroll: []; 'toggle-lock': [] }>();
@@ -52,6 +53,9 @@ const lockLabel = computed(() =>
 // Three fit side by side in the dialog.
 .suggestion-word {
     width: 13rem;
+}
+
+.suggestion-word__card {
     background-color: var(--overlay);
     border-radius: var(--radius);
 }
@@ -61,6 +65,7 @@ const lockLabel = computed(() =>
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    text-align: center;
 }
 
 .suggestion-word__word {
@@ -68,7 +73,6 @@ const lockLabel = computed(() =>
     color: var(--primary);
     font-style: italic;
     font-weight: normal;
-    text-align: center;
 
     &:not(:disabled) {
         cursor: pointer;
@@ -77,10 +81,6 @@ const lockLabel = computed(() =>
     &:not(:disabled):hover {
         color: var(--primary-dark);
     }
-}
-
-.suggestion-word__rule {
-    border-top: 1px solid var(--surface-border);
 }
 
 .suggestion-word__lock {

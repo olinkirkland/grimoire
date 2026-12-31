@@ -13,27 +13,29 @@
                 @toggle-lock="toggleLock(id)"
             />
         </ul>
-        <SelectInput
-            v-if="templates.length > 1"
-            :label="t('Create.Suggestion.template')"
-            name="suggestion-template"
-            :value="String(templateIndex)"
-            :options="templateOptions"
-            @update="onTemplate($event)"
-        />
-        <div class="flex items-center justify-center gap-4 mt-3">
-            <p class="suggestion-modal__preview min-w-0" data-preview>{{ preview }}</p>
+        <template v-if="templates.length > 1">
+            <SelectInput
+                :label="t('Create.Suggestion.template')"
+                name="suggestion-template"
+                :value="String(templateIndex)"
+                :options="templateOptions"
+                @update="onTemplate($event)"
+            />
+            <FlowArrow />
+        </template>
+        <div class="suggestion-modal__result flex justify-center p-4">
             <Button
-                icon
+                class="suggestion-modal__roll max-w-full"
                 :disabled="!canRollAll"
-                v-tooltip="t('Create.Suggestion.roll-all')"
-                :aria-label="t('Create.Suggestion.roll-all')"
+                v-tooltip="canRollAll ? t('Create.Suggestion.click-to-reroll') : ''"
+                :aria-label="t('Create.Suggestion.reroll-all', { result: preview })"
                 data-action="roll-all"
                 @click="rollAll"
             >
-                <i class="fas fa-dice"></i>
+                <span class="suggestion-modal__preview min-w-0 py-1" data-preview>{{ preview }}</span>
             </Button>
         </div>
+        <small class="suggestion-modal__hint muted" data-suggestion-hint>{{ t('Create.Suggestion.hint') }}</small>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">
@@ -59,11 +61,12 @@ import {
 } from '@/utils/character/suggestion';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import FlowArrow from './FlowArrow.vue';
 import SuggestionWord from './SuggestionWord.vue';
 
-// Building a suggestion by hand: the designer's prompt, one box per list the template uses (its current word, which
-// rolls a new one, and a lock), the template (with 2+), the result as it stands with Roll All, and "Use", which hands
-// the result to the field.
+// Building a suggestion by hand, top to bottom with arrows between: the designer's prompt, one box per list the
+// template uses (its current word, which rolls a new one, and a lock), the template (with 2+), the result, which rolls
+// every unlocked word when clicked, and a hint. "Use" hands the result to the field.
 const props = defineProps<{
     open: boolean;
     suggestion: SuggestionSource;
@@ -83,7 +86,7 @@ const words = ref<SuggestionWords>({});
 const locked = ref(new Set<string>());
 const preview = computed(() => composeSuggestion(props.suggestion, template.value, words.value));
 
-/** Whether Roll All would change anything: some list has words and isn't locked. */
+/** Whether a click on the result would change anything: some list has words and isn't locked. */
 const canRollAll = computed(() => rows.value.some((id) => words.value[id] !== undefined && !locked.value.has(id)));
 
 /** Rolls every unlocked list's word. */
@@ -132,10 +135,24 @@ function listLabel(id: string): string {
     list-style: none;
 }
 
+.suggestion-modal__result {
+    background-color: var(--overlay);
+    border-radius: var(--radius);
+}
+
+// A long result wraps, so the button grows with it.
+.suggestion-modal__roll :deep(.btn__content) {
+    height: auto;
+    min-height: var(--control-height);
+}
+
 .suggestion-modal__preview {
     font-style: italic;
     text-align: center;
-    color: var(--primary-dark);
     overflow-wrap: anywhere;
+}
+
+.suggestion-modal__hint {
+    text-align: center;
 }
 </style>

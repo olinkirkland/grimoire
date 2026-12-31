@@ -3,15 +3,17 @@ import { h, nextTick, ref } from 'vue';
 import TextInput from './TextInput.vue';
 import { mountComponent } from '@/test/mount-component-test-helper';
 
-function mountInput(props: Record<string, unknown>, slots = {}) {
+function mountInput(props: Record<string, unknown>) {
     const value = ref<string | undefined>('Ash');
     const onBlur = vi.fn();
     const { root } = mountComponent(() =>
-        h(
-            TextInput,
-            { label: 'Name', value: value.value, onUpdate: (text?: string) => (value.value = text), onBlur, ...props },
-            slots
-        )
+        h(TextInput, {
+            label: 'Name',
+            value: value.value,
+            onUpdate: (text?: string) => (value.value = text),
+            onBlur,
+            ...props
+        })
     );
     const input = root.querySelector('input') as HTMLInputElement;
     return { root, input, value, onBlur, clear: () => root.querySelector<HTMLElement>('[data-action="clear"]') };
@@ -52,13 +54,6 @@ describe('TextInput as an answer', () => {
         press(plain.input);
         expect(plain.onBlur).not.toHaveBeenCalled();
         expect(plain.clear()).toBeNull();
-    });
-
-    it('puts appended buttons inside the box, after the control', () => {
-        const { root } = mountInput({}, { append: () => h('button', { id: 'extra' }) });
-        const append = root.querySelector('[data-field-box] > [data-field-append]');
-        expect(append?.querySelector('#extra')).not.toBeNull();
-        expect(append?.previousElementSibling?.querySelector('input')).not.toBeNull();
     });
 
     it('draws no label segment for an empty label', () => {
