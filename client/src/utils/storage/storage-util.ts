@@ -1,8 +1,8 @@
 /**
- * The only place the app saves and reads its data. Saved data (characters, worlds, last pages) lives in IndexedDB,
- * each item under its own key, so saving one never touches the others (`storage-core.ts` has the reading, writing and
- * following of other tabs). Small UI prefs (Home sort) stay in localStorage. Reads return `unknown`: callers validate
- * what they get.
+ * The only place the app saves and reads its data. Saved data (characters, worlds, last pages, test characters) lives
+ * in IndexedDB, each item under its own key, so saving one never touches the others (`storage-core.ts` has the
+ * reading, writing and following of other tabs). Small UI prefs (Home sort) stay in localStorage. Reads return
+ * `unknown`: callers validate what they get.
  *
  * IndexedDB is asynchronous, so the app calls `loadStorage()` once before any store is made (App.vue shows a load
  * state meanwhile). Reads then come from memory.
@@ -25,11 +25,14 @@ export const LAST_PAGES_KEY = 'grimoire-worlds.last-pages';
 /** The worlds the player made or imported: world documents, valid or not. The default world is never stored. */
 export const WORLDS_KEY = 'grimoire-worlds.worlds';
 
+/** The World Designer's test character of each world, by world id: its answers only. Not one of the characters. */
+export const TEST_CHARACTERS_KEY = 'grimoire-worlds.test-characters';
+
 /** A kind of saved item. Each item is kept under `<list key>/<id>`. */
-export type ListKey = typeof CHARACTERS_KEY | typeof LAST_PAGES_KEY | typeof WORLDS_KEY;
+export type ListKey = typeof CHARACTERS_KEY | typeof LAST_PAGES_KEY | typeof WORLDS_KEY | typeof TEST_CHARACTERS_KEY;
 
 /** In the order listeners hear about them: a character is read with its world, and a page belongs to a character. */
-const LISTS: readonly ListKey[] = [WORLDS_KEY, CHARACTERS_KEY, LAST_PAGES_KEY];
+const LISTS: readonly ListKey[] = [WORLDS_KEY, CHARACTERS_KEY, LAST_PAGES_KEY, TEST_CHARACTERS_KEY];
 
 /** Keys once kept in localStorage; removed on load (data is not copied). */
 const OLD_LOCAL_KEYS = [...LISTS, CURRENT_CHARACTER_KEY, 'grimoire-worlds.draft-character'];

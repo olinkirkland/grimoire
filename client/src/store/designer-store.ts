@@ -1,6 +1,4 @@
-import type { FieldValue } from '@/schema';
 import { indexAfterReorder } from '@/utils/designer/catalog-groups';
-import { isEmptyValue } from '@/utils/character/character-fields';
 import {
     addStep as addDraftStep,
     documentText,
@@ -26,6 +24,7 @@ import { listItemActions } from './designer-list-actions';
 import { sheetActions } from './designer-sheet-actions';
 import { createDesignerHistory } from './designer-history';
 import { followLibrary, repairPlace } from './designer-sync';
+import { testCharacter } from './designer-test-character';
 import type {
     DesignerMode,
     DesignerOpenResult,
@@ -38,7 +37,8 @@ import { DEFAULT_WORLD_ID, useWorldStore } from './world-store';
 /**
  * The World Designer's working state: a draft of one library world (a deep copy of its document, kept
  * apart from the library until Save), whether it has unsaved changes, what the left panel lists (Steps or Data),
- * what the canvas shows (a step, a data item or a talent page), the selection, the mode, and the answers given in Test mode (in memory only).
+ * what the canvas shows (a step, a data item or a talent page), the selection, the mode, and the test
+ * character's answers (saved apart, see `designer-test-character.ts`).
  */
 export const useDesignerStore = defineStore('designer', () => {
     const worldStore = useWorldStore();
@@ -60,9 +60,6 @@ export const useDesignerStore = defineStore('designer', () => {
     const selection = ref<DesignerSelection>(null);
     /** The Data category the left panel lists. */
     const dataFilter = ref<DataKind>('path');
-    const testFields = ref<Record<string, FieldValue>>({});
-    /** Counts resets of the test character, so the canvas starts its blocks over. */
-    const testRun = ref(0);
     const history = createDesignerHistory(draft);
 
     const dirty = computed(() => draft.value !== null && documentText(draft.value) !== savedText.value);
@@ -70,6 +67,7 @@ export const useDesignerStore = defineStore('designer', () => {
     const loaded = computed((): LoadedWorld | null =>
         draft.value ? loadDocument(draft.value, worldId.value ?? 'draft') : null
     );
+    const test = testCharacter({ worldId, world: () => loaded.value?.world ?? null });
     const steps = computed((): unknown[] => (draft.value ? rawSteps(draft.value) : []));
     /** The step or talent page on the canvas, whose blocks the block actions change; null in the overview. */
     const blockOwner = computed((): BlockOwner | null => {
@@ -105,7 +103,7 @@ export const useDesignerStore = defineStore('designer', () => {
         talentIndex.value = -1;
         selection.value = null;
         dataFilter.value = 'path';
-        testFields.value = {};
+        test.leaveTest();
     }
 
     /** Counts saves, so a slower, older one never marks the draft saved over a newer one. */
@@ -133,10 +131,11 @@ export const useDesignerStore = defineStore('designer', () => {
     /** Whether there is something to test: not in Data, which has no player view. */
     const canTest = computed(() => panel.value !== 'data');
 
-    /** Switches mode. Leaving Test mode forgets its answers. */
+    /** Switches mode. Test mode picks up the saved test character. */
     function setMode(next: DesignerMode) {
         if (next === mode.value || (next === 'test' && !canTest.value)) return;
-        if (mode.value === 'test') testFields.value = {};
+        if (next === 'test') test.enterTest();
+        else test.leaveTest();
         if (selection.value?.kind === 'box') selection.value = null;
         mode.value = next;
     }
@@ -317,20 +316,6 @@ export const useDesignerStore = defineStore('designer', () => {
         if (draft.value) update(withDocumentTheme(draft.value, id));
     }
 
-    /** Writes a Test mode answer, or removes it when empty. */
-    function writeTestField(bind: string, value: FieldValue | undefined) {
-        const next = { ...testFields.value };
-        if (isEmptyValue(value)) delete next[bind];
-        else next[bind] = value;
-        testFields.value = next;
-    }
-
-    /** Clears the test character. */
-    function resetTest() {
-        testFields.value = {};
-        testRun.value++;
-    }
-
     return {
         worldId,
         draft,
@@ -346,8 +331,9 @@ export const useDesignerStore = defineStore('designer', () => {
         blockOwner,
         selection,
         dataFilter,
-        testFields,
-        testRun,
+        testFields: test.testFields,
+        testRun: test.testRun,
+        testSaveFailed: test.testSaveFailed,
         canUndo,
         canRedo,
         undo,
@@ -375,8 +361,8 @@ export const useDesignerStore = defineStore('designer', () => {
         setSetting,
         settleWorldName,
         setTheme,
-        writeTestField,
-        resetTest,
+        writeTestField: test.writeTestField,
+        resetTest: test.resetTest,
         ...blocks,
         ...catalog,
         ...listItems,

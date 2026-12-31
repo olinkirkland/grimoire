@@ -1,6 +1,13 @@
 import type { ValidationError, World } from '@/schema';
 import { mergeStored } from '@/utils/storage/merge-stored';
-import { deleteItem, onStoredChange, readItems, WORLDS_KEY, writeItem } from '@/utils/storage/storage-util';
+import {
+    deleteItem,
+    onStoredChange,
+    readItems,
+    TEST_CHARACTERS_KEY,
+    WORLDS_KEY,
+    writeItem
+} from '@/utils/storage/storage-util';
 import { copyName, uniqueName } from '@/utils/unique-name';
 import {
     duplicateDocument,
@@ -129,7 +136,9 @@ export const useWorldStore = defineStore('world', () => {
         return ok;
     }
 
+    /** Deletes a stored world, and its test character with it. */
     function erase(id: string) {
+        void deleteItem(TEST_CHARACTERS_KEY, id);
         void deleteItem(WORLDS_KEY, id).then((ok) => {
             if (!ok) notice.value = 'library-save-failed';
         });

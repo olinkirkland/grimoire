@@ -7,6 +7,7 @@ import { mergeStored } from '@/utils/storage/merge-stored';
 import {
     CHARACTERS_KEY,
     deleteItem,
+    LAST_PAGES_KEY,
     onStoredChange,
     readCurrentCharacterId,
     readItem,
@@ -142,8 +143,8 @@ export const useCharacterStore = defineStore('character', () => {
 
     onStoredChange((list, ids) => {
         if (list === CHARACTERS_KEY) adopt(ids);
-        else if (list !== WORLDS_KEY) lastPages.adopt(ids);
-        else {
+        else if (list === LAST_PAGES_KEY) lastPages.adopt(ids);
+        else if (list === WORLDS_KEY) {
             // The tab that deleted a world stored a copy of it with its characters (`keepWorld`). The world store,
             // made first, has let go of it by now, so read those characters again to get the copy.
             const orphaned = characters.value.filter(

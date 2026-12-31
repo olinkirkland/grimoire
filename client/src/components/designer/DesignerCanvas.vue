@@ -75,7 +75,7 @@ import { useSortableList } from '@/composables/use-sortable';
 
 // The live canvas (Steps mode; Data mode has none): the selected draft step or talent page rendered with the real
 // player blocks (a talent with no page shows only its header, with Add a page). The player views below read
-// the draft world and the designer's in-memory answers instead of the character and the active world.
+// the draft world and the test character's answers instead of the character and the active world.
 // Edit mode frames each stored block (selectable, not usable; dragged by the grip in its left gutter to reorder, or
 // into and out of a frame's panel; palette tiles are dropped into the same lists to add blocks; closing a block's
 // drawer brings the palette back); Test mode runs the step like the player flow.
