@@ -45,7 +45,7 @@ export function statOptions(world: World): BindOption[] {
     return [...indexBinds(world).values()].flatMap(({ block }) => (block.type === 'stats' ? statParts(block) : []));
 }
 
-/** The lists an effect can add entries to: every Input Text List of the world. */
+/** The lists an effect can add entries to: every Text Input List of the world. */
 export function listOptions(world: World): BindOption[] {
     return [...indexBinds(world)].flatMap(([bind, { block }]) =>
         block.type === 'text-list' ? [bindOption(block, bind)] : []

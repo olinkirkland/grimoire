@@ -51,7 +51,7 @@ import { useCharacterFields } from './use-field';
 
 // A suggestion's icon buttons: Randomize (one suggestion straight into the field) and, unless it would only repeat
 // Randomize (one list, no templates), a dialog to build one by hand, which opens with the designer's `prompt`. They sit
-// inside the input; an Input Text List shows them in each entry's, with `entry` (#1, #2, …) in their labels.
+// inside the input; a Text Input List shows them in each entry's, with `entry` (#1, #2, …) in their labels.
 // The view decides what a suggestion fills (`fill`).
 const props = defineProps<{ suggestion: SuggestionSource; prompt?: string; entry?: number }>();
 const emit = defineEmits<{ fill: [text: string] }>();

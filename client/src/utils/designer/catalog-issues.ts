@@ -23,7 +23,7 @@ function talentShell(raw: unknown): unknown {
     return rest;
 }
 
-/** The draft's usable Stats and Input Text List blocks, from steps and talent pages: what effects can name. */
+/** The draft's usable Stats and Text Input List blocks, from steps and talent pages: what effects can name. */
 function effectTargets(document: WorldDocument): (StatsBlock | TextListBlock)[] {
     const found: (StatsBlock | TextListBlock)[] = [];
     eachBlock(document, (raw) => {

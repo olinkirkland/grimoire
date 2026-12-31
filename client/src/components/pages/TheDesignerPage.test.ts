@@ -453,7 +453,7 @@ describe('TheDesignerPage', () => {
         await mountAt('/designer/half');
         // The palette names block types in title case, from the same strings as the drawer's heading.
         const palette = find('[data-block-palette]')?.textContent ?? '';
-        for (const name of ['Input Text', 'Input Text List', 'Pick and Reject', 'Talent Picker']) {
+        for (const name of ['Text Input', 'Text Input List', 'Pick and Reject', 'Talent Picker']) {
             expect(palette).toContain(name);
         }
         // Dragging is SortableJS's; the palette's drop hands the tile to dropBlock.
