@@ -1,6 +1,12 @@
 <template>
-    <Modal :open="open" :title="t('Create.Suggestion.title')" data-suggestion-modal @close="emit('close')">
-        <p v-if="prompt" class="secondary" data-suggestion-prompt>{{ prompt }}</p>
+    <Modal
+        :open="open"
+        :title="t('Create.Suggestion.title')"
+        class="suggestion-modal"
+        data-suggestion-modal
+        @close="emit('close')"
+    >
+        <p v-if="prompt" class="suggestion-modal__fill secondary" data-suggestion-prompt>{{ prompt }}</p>
         <ul class="suggestion-modal__words flex flex-wrap justify-center gap-3">
             <SuggestionWord
                 v-for="id in rows"
@@ -15,6 +21,7 @@
         </ul>
         <template v-if="templates.length > 1">
             <SelectInput
+                class="suggestion-modal__fill"
                 :label="t('Create.Suggestion.template')"
                 name="suggestion-template"
                 :value="String(templateIndex)"
@@ -23,7 +30,7 @@
             />
             <FlowArrow />
         </template>
-        <div class="suggestion-modal__result flex justify-center p-4">
+        <div class="suggestion-modal__result suggestion-modal__fill flex justify-center p-4">
             <Button
                 class="suggestion-modal__roll max-w-full"
                 :disabled="!canRollAll"
@@ -35,7 +42,7 @@
                 <span class="suggestion-modal__preview min-w-0 py-1" data-preview>{{ preview }}</span>
             </Button>
         </div>
-        <small class="suggestion-modal__hint muted" data-suggestion-hint>{{ t('Create.Suggestion.hint') }}</small>
+        <HintPanel class="suggestion-modal__fill" data-suggestion-hint>{{ t('Create.Suggestion.hint') }}</HintPanel>
         <template #actions>
             <Button @click="emit('close')">{{ t('Create.Suggestion.cancel') }}</Button>
             <Button primary :disabled="!preview" data-action="use-suggestion" @click="emit('use', preview)">
@@ -48,6 +55,7 @@
 <script setup lang="ts">
 import { vTooltip } from '@/directives/tooltip';
 import Button from '@/components/ui/Button.vue';
+import HintPanel from '@/components/ui/HintPanel.vue';
 import Modal from '@/components/ui/Modal.vue';
 import SelectInput from '@/components/ui/SelectInput.vue';
 import {
@@ -131,6 +139,14 @@ function listLabel(id: string): string {
 </script>
 
 <style scoped lang="scss">
+// As wide as the row of word boxes, up to the window's width; only then do they wrap. The dialog is teleported, so its
+// width is set from outside the scope.
+:global(.modal.suggestion-modal[role='dialog']) {
+    width: fit-content;
+    min-width: min(100%, 32rem);
+    max-width: 100%;
+}
+
 .suggestion-modal__words {
     list-style: none;
 }
@@ -152,7 +168,9 @@ function listLabel(id: string): string {
     overflow-wrap: anywhere;
 }
 
-.suggestion-modal__hint {
-    text-align: center;
+// These take the width the word boxes give the dialog and wrap inside it, instead of making it wider.
+.suggestion-modal__fill {
+    width: 0;
+    min-width: 100%;
 }
 </style>

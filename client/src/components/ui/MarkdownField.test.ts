@@ -224,10 +224,10 @@ describe('MarkdownField in rich text', () => {
         expect(insertButton.disabled).toBe(true);
         await typeVariable('stats');
         expect(offered()).toEqual(['stats', 'stats.brawn']);
-        expect(badge()).toBe('VALID');
+        expect(badge()).toBe('Valid');
         await typeVariable(' BRAWN');
         expect(offered()).toEqual(['stats.brawn']);
-        expect(badge()).toBe('INVALID');
+        expect(badge()).toBe('Invalid');
         expect(insertButton.disabled).toBe(false);
         await typeVariable(' ');
         expect(badge()).toBeUndefined();

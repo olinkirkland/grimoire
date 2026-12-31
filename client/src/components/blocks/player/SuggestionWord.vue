@@ -3,14 +3,14 @@
         <div class="suggestion-word__card flex items-center gap-1 w-full p-2">
             <Button
                 type="button"
-                class="suggestion-word__word grow min-w-0"
+                class="suggestion-word__word min-w-0"
                 :disabled="locked || !word"
                 v-tooltip="locked || !word ? '' : t('Create.Suggestion.click-to-reroll')"
                 :aria-label="t('Create.Suggestion.reroll', { list: label, word: word ?? '—' })"
                 data-action="reroll"
                 @click="emit('reroll')"
             >
-                <span data-word>{{ word ?? '—' }}</span>
+                <span class="suggestion-word__text min-w-0" data-word>{{ word ?? '—' }}</span>
             </Button>
             <button
                 type="button"
@@ -39,8 +39,8 @@ import FlowArrow from './FlowArrow.vue';
 import Button from '@/components/ui/Button.vue';
 
 // One list's box in the Suggestion dialog: a card with its current word, which rolls a new one when clicked, and a
-// small lock; below it the list's name and an arrow to what the word goes into. Every box has the same width, so a long word or name is cut with "…". A locked word, or a
-// list with no words, can't be rolled.
+// small lock; below it the list's name and an arrow to what the word goes into. Every box has the same width, so a
+// long word or name is cut with "…". A locked word, or a list with no words, can't be rolled.
 const props = defineProps<{ label: string; word?: string; locked: boolean }>();
 const emit = defineEmits<{ reroll: []; 'toggle-lock': [] }>();
 const { t } = useI18n();
@@ -51,7 +51,7 @@ const lockLabel = computed(() =>
 </script>
 
 <style scoped lang="scss">
-// Three fit side by side in the dialog.
+// The dialog is as wide as these side by side.
 .suggestion-word {
     width: 20rem;
 }
@@ -61,7 +61,7 @@ const lockLabel = computed(() =>
     border-radius: var(--radius);
 }
 
-.suggestion-word__word,
+.suggestion-word__text,
 .suggestion-word__list {
     overflow: hidden;
     white-space: nowrap;
@@ -70,17 +70,12 @@ const lockLabel = computed(() =>
 }
 
 .suggestion-word__word {
-    background: none;
-    color: var(--primary);
+    flex: 1 1 0; // the same width whatever the word, next to the lock
     font-style: italic;
     font-weight: normal;
 
-    &:not(:disabled) {
-        cursor: pointer;
-    }
-
-    &:not(:disabled):hover {
-        color: var(--primary-dark);
+    :deep(.btn__content) {
+        justify-content: center;
     }
 }
 
