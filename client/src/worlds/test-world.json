@@ -1644,6 +1644,7 @@
                     "type": "choice",
                     "source": "lists.weapon.styles",
                     "pick": 1,
+                    "required": true,
                     "bind": "talents.weapon-mastery.style"
                 },
                 {
@@ -1966,6 +1967,7 @@
                     "type": "choice",
                     "source": ["talents.spellcraft.theorems", "talents.arcane-training.theorems"],
                     "pick": 1,
+                    "required": true,
                     "bind": "talents.mastered-theorem.theorem"
                 }
             ]
@@ -1986,6 +1988,7 @@
                     "type": "choice",
                     "source": "lists.magic.schools",
                     "pick": 1,
+                    "required": true,
                     "bind": "talents.specialty-school.school"
                 }
             ]

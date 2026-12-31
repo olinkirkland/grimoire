@@ -34,13 +34,13 @@ function spentPoints(value: unknown, base: number, statIds: string[]): number {
 
 /**
  * The picks a block still needs, or null when it needs none. Only picks and stat points count; text
- * inputs are never required.
+ * inputs and Choice blocks that aren't `required` need nothing.
  */
 export function missingFor(block: Block, fields: Readonly<Record<string, unknown>>, world: World): Missing | null {
     let missing: Missing | null = null;
     switch (block.type) {
         case 'choice':
-            missing = { kind: 'picks', count: block.pick - countPicks(fields[block.bind]) };
+            if (block.required) missing = { kind: 'picks', count: block.pick - countPicks(fields[block.bind]) };
             break;
         case 'path-picker':
             missing = { kind: 'picks', count: 1 - countPicks(fields[block.bind]) };

@@ -27,6 +27,13 @@
             :value="fields.pick"
             @update="set('pick', $event)"
         />
+        <CheckboxInput
+            :label="t('Designer.Field.required')"
+            name="required"
+            :hint="t('Designer.Field.required-hint')"
+            :value="fields.required"
+            @update="set('required', $event)"
+        />
         <TextInput
             :label="t('Designer.Field.bind')"
             name="bind"
@@ -47,6 +54,7 @@
 </template>
 
 <script setup lang="ts">
+import CheckboxInput from '@/components/ui/CheckboxInput.vue';
 import ListEditor from '@/components/ui/ListEditor.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
 import RefInput from '@/components/ui/RefInput.vue';
@@ -56,7 +64,7 @@ import { useI18n } from 'vue-i18n';
 import SourceField from './SourceField.vue';
 import { useBlockForm, useDraftRefs } from './use-block-form';
 
-// The designer form of a `choice` block: pick `pick` options from one source or several offered together. A picked
+// The designer form of a `choice` block: pick up to `pick` options from one source or several offered together. A picked
 // list item's payload goes to `payloadTarget`, another block's bind.
 const props = defineProps<{ block: unknown }>();
 const emit = defineEmits<{ update: [block: unknown] }>();

@@ -92,6 +92,17 @@ describe('missing picks', () => {
         );
     });
 
+    it('counts the picks of a Choice block only when it is required', () => {
+        const choice = { type: 'choice', source: 'lists.story.traits', pick: 2, bind: 'pick' } as const;
+        expect(missingFor(choice, {}, world)).toBe(null);
+        expect(missingFor({ ...choice, required: true }, {}, world)).toEqual({ kind: 'picks', count: 2 });
+        expect(missingFor({ ...choice, required: true }, { pick: ['Brave'] }, world)).toEqual({
+            kind: 'picks',
+            count: 1
+        });
+        expect(missingFor({ ...choice, required: true }, { pick: ['Brave', 'Curious'] }, world)).toBe(null);
+    });
+
     it('asks for one path at a Path Picker', () => {
         expect(missingFor({ type: 'path-picker', bind: 'path' }, {}, world)).toEqual({ kind: 'picks', count: 1 });
         expect(missingFor({ type: 'path-picker', bind: 'path' }, { path: 'wizard' }, world)).toBe(null);
