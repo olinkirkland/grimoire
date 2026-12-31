@@ -1,11 +1,17 @@
 <template>
     <div class="text-field flex flex-col items-start gap-4 w-full">
-        <InputGroup :model-value="value" :placeholder="block.placeholder" @update:model-value="onInput">
-            <span>{{ block.label }}</span>
+        <TextInput
+            class="w-full"
+            answer
+            :label="block.label"
+            :value="value"
+            :placeholder="block.placeholder"
+            @update="onInput($event ?? '')"
+        >
             <template v-if="listSuggestion?.lists.length" #append>
                 <SuggestionButtons :suggestion="listSuggestion" :prompt="listSuggestion.text" @fill="onInput" />
             </template>
-        </InputGroup>
+        </TextInput>
         <MarkovSuggestionView
             v-if="block.suggestion?.type === 'markov'"
             :suggestion="block.suggestion"
@@ -17,7 +23,7 @@
 
 <script setup lang="ts">
 import type { TextFieldBlock } from '@/blocks/text-field';
-import InputGroup from '@/components/ui/InputGroup.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { computed } from 'vue';
 import MarkovSuggestionView from './MarkovSuggestionView.vue';
 import SuggestionButtons from './SuggestionButtons.vue';

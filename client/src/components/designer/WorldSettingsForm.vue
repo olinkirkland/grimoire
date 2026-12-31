@@ -1,29 +1,20 @@
 <template>
     <form class="world-settings flex flex-col gap-8" data-world-settings @submit.prevent>
-        <label class="flex flex-col gap-1.5">
-            <span class="small-heading">{{ t('Designer.Settings.name') }}</span>
-            <input
-                class="world-settings__field px-2.5"
-                :value="setting('name')"
-                data-setting="name"
-                v-bind="NO_AUTOFILL"
-                @input="onInput('name', $event)"
-                @blur="settled.done"
-            />
-        </label>
-        <label class="flex flex-col gap-1.5">
-            <span class="small-heading">{{ t('Designer.Settings.description') }}</span>
-            <textarea
-                class="world-settings__field px-2.5 py-2"
-                rows="6"
-                :value="setting('description')"
-                data-setting="description"
-                v-bind="NO_AUTOFILL"
-                @input="onInput('description', $event)"
-            ></textarea>
-        </label>
-        <div class="flex flex-col gap-1.5">
-            <span class="small-heading">{{ t('Designer.Settings.theme') }}</span>
+        <TextInput
+            :label="t('Designer.Settings.name')"
+            name="name"
+            :value="setting('name')"
+            @update="onName($event ?? '')"
+            @blur="settled.done"
+        />
+        <TextInput
+            :label="t('Designer.Settings.description')"
+            name="description"
+            multiline
+            :value="setting('description')"
+            @update="designer.setSetting('description', $event ?? '')"
+        />
+        <FieldShell :label="t('Designer.Settings.theme')">
             <div
                 class="world-settings__themes grid grid-cols-2 gap-3"
                 role="group"
@@ -38,7 +29,7 @@
                     @select="designer.setTheme"
                 />
             </div>
-        </div>
+        </FieldShell>
         <Button full-width data-action="export-world" @click="emit('export')">
             {{ t('Designer.export') }}
         </Button>
@@ -49,9 +40,10 @@
 </template>
 
 <script setup lang="ts">
-import ThemeCard from '@/components/ui/ThemeCard.vue';
 import Button from '@/components/ui/Button.vue';
-import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
+import FieldShell from '@/components/ui/FieldShell.vue';
+import TextInput from '@/components/ui/TextInput.vue';
+import ThemeCard from '@/components/ui/ThemeCard.vue';
 import { useSettledName } from '@/composables/use-settled-name';
 import { useDesignerStore } from '@/store/designer-store';
 import { worldSetting, type WorldSettingKey } from '@/utils/designer/designer-draft';
@@ -74,34 +66,13 @@ const theme = computed((): ThemeId => (designer.draft ? documentTheme(designer.d
 
 const settled = useSettledName(() => setting('name'), designer.settleWorldName);
 
-function onInput(key: WorldSettingKey, event: Event) {
-    const target = event.target;
-    if (key === 'name') settled.typing();
-    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)
-        designer.setSetting(key, target.value);
+function onName(name: string) {
+    settled.typing();
+    designer.setSetting('name', name);
 }
 </script>
 
 <style scoped lang="scss">
-@use '@/assets/scss/focus-ring' as *;
-
-.world-settings__field {
-    font: inherit;
-    color: var(--primary);
-    background-color: var(--background);
-    border: 1px solid var(--surface-dark);
-    border-radius: var(--radius);
-    resize: vertical;
-
-    &:focus {
-        @include focus-ring;
-    }
-}
-
-input.world-settings__field {
-    height: var(--control-height);
-}
-
 .world-settings__id {
     font-style: italic;
     color: var(--surface-dark);

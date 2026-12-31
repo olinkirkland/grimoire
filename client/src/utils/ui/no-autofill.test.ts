@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { h, nextTick, type Component } from 'vue';
-import InputGroup from '@/components/ui/InputGroup.vue';
 import NumberInput from '@/components/ui/NumberInput.vue';
 import StringListInput from '@/components/ui/StringListInput.vue';
 import TextInput from '@/components/ui/TextInput.vue';
@@ -25,11 +24,6 @@ function expectQuiet(element: Element | null) {
 }
 
 describe('shared text inputs', () => {
-    it('InputGroup turns browser and password-manager autofill off', async () => {
-        const { root } = await mount(InputGroup, { modelValue: '', placeholder: 'Name' });
-        expectQuiet(root.querySelector('input'));
-    });
-
     it('designer TextInput (single and multi line) keeps data-field and turns autofill off', async () => {
         for (const multiline of [false, true]) {
             const { root, unmount } = await mount(TextInput, { label: 'Name', value: '', name: 'name', multiline });

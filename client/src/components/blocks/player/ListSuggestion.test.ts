@@ -46,7 +46,7 @@ describe('List Suggestion', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
-        const append = root.querySelector('.input-group .append');
+        const append = root.querySelector('[data-field-box] [data-field-append]');
         expect(append?.querySelectorAll('button')).toHaveLength(2);
         const randomize = append?.querySelector('[data-action="randomize"]');
         expect(randomize?.getAttribute('aria-label')).toBe('Randomize');
@@ -116,7 +116,7 @@ describe('List Suggestion', () => {
         const entries = [...root.querySelectorAll('li')];
         expect(entries).toHaveLength(3);
         for (const [index, entry] of entries.entries()) {
-            const randomize = entry.querySelector('.input-group .append [data-action="randomize"]');
+            const randomize = entry.querySelector('[data-field-box] [data-field-append] [data-action="randomize"]');
             expect(randomize?.getAttribute('aria-label')).toBe(`Randomize entry #${index + 1}`);
             expect(entry.querySelector('[data-action="suggestion-modal"]')?.getAttribute('aria-label')).toBe(
                 `More options for entry #${index + 1}`
