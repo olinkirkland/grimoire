@@ -43,12 +43,16 @@ function strings(value: FieldValue | undefined): string[] {
 function collectOptions(block: Block, value: FieldValue | undefined, world: World, snapshot: WorldSnapshot) {
     const picked = new Set(strings(value));
     if (!picked.size) return;
+    const addPaths = () => {
+        for (const path of world.paths) {
+            if (picked.has(path.id) && !snapshot.paths.includes(path)) snapshot.paths.push(path);
+        }
+    };
+    if (block.type === 'path-picker') addPaths();
     const refs = getBlockType(block.type)?.refs(block);
     for (const { ref } of refs?.sources ?? []) {
         if (ref === PATHS_SOURCE) {
-            for (const path of world.paths) {
-                if (picked.has(path.id) && !snapshot.paths.includes(path)) snapshot.paths.push(path);
-            }
+            addPaths();
         } else if (ref.startsWith(LIST_PREFIX)) {
             const id = ref.slice(LIST_PREFIX.length);
             const list = world.lists[id];

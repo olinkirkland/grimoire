@@ -50,6 +50,12 @@
                 </span>
             </div>
         </template>
+        <template v-else-if="type === 'path-picker'">
+            <div v-for="row in 2" :key="row" class="sk-row gap-1.5">
+                <span class="sk sk-box sk-h-4 sk-grow"></span>
+                <span class="sk sk-box sk-h-4 sk-grow"></span>
+            </div>
+        </template>
         <template v-else-if="type === 'talent-picker'">
             <div class="sk-row gap-1.5">
                 <span class="sk sk-box sk-h-9 sk-grow"></span>

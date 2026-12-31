@@ -1,6 +1,5 @@
 import { flatBlocks } from '@/blocks/registry';
 import { PageName } from '@/router/page-name';
-import { PATHS_SOURCE } from '@/schema/primitives';
 import type { World } from '@/schema/world';
 import type { CreationPage } from '@/utils/character/creation-pages';
 import type { RouteLocationRaw } from 'vue-router';
@@ -29,15 +28,13 @@ export function entryIndex(
 }
 
 /**
- * The name of the path picked on a step that offers the world's paths (one pick), or undefined.
+ * The name of the path picked on a step with a Path Picker, or undefined.
  * The step row then reads "Path of the Wizard" instead of the step's own label.
  */
 export function pickedPathName(entry: CreationEntry, world: World, fields: Readonly<Record<string, unknown>>) {
     if (entry.kind !== 'step') return undefined;
     for (const block of flatBlocks(entry.blocks)) {
-        if (block.type !== 'choice' || block.pick !== 1) continue;
-        const sources = Array.isArray(block.source) ? block.source : [block.source];
-        if (!sources.includes(PATHS_SOURCE)) continue;
+        if (block.type !== 'path-picker') continue;
         const value = fields[block.bind];
         const path = typeof value === 'string' ? world.paths.find((candidate) => candidate.id === value) : undefined;
         if (path) return path.name;

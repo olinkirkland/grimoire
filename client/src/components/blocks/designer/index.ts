@@ -3,6 +3,7 @@ import type { Component } from 'vue';
 import ChoiceForm from './ChoiceForm.vue';
 import FrameForm from './FrameForm.vue';
 import ImagePickerForm from './ImagePickerForm.vue';
+import PathPickerForm from './PathPickerForm.vue';
 import PlusMinusForm from './PlusMinusForm.vue';
 import StatsForm from './StatsForm.vue';
 import TalentPickerForm from './TalentPickerForm.vue';
@@ -23,6 +24,7 @@ export const designerForms: Record<BlockTypeName, Component> = {
     choice: ChoiceForm,
     'plus-minus': PlusMinusForm,
     stats: StatsForm,
+    'path-picker': PathPickerForm,
     'talent-picker': TalentPickerForm,
     tracker: TrackerForm,
     frame: FrameForm

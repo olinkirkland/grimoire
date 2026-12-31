@@ -2181,9 +2181,7 @@
                     "badge": "Guide"
                 },
                 {
-                    "type": "choice",
-                    "source": "paths",
-                    "pick": 1,
+                    "type": "path-picker",
                     "bind": "path"
                 }
             ]

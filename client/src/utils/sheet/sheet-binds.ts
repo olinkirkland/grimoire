@@ -13,7 +13,7 @@ export interface BindOption {
 
 /** The block types whose answers a kind of box can show; an answer box takes any. Kinds not listed have no bind. */
 const FITTING: Partial<Record<SheetContentKind, BlockTypeName[]>> = {
-    choices: ['choice', 'plus-minus'],
+    choices: ['choice', 'plus-minus', 'path-picker'],
     stats: ['stats'],
     image: ['image-picker']
 };

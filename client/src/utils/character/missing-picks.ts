@@ -42,6 +42,9 @@ export function missingFor(block: Block, fields: Readonly<Record<string, unknown
         case 'choice':
             missing = { kind: 'picks', count: block.pick - countPicks(fields[block.bind]) };
             break;
+        case 'path-picker':
+            missing = { kind: 'picks', count: 1 - countPicks(fields[block.bind]) };
+            break;
         case 'plus-minus': {
             const made = plusMinus(fields[block.bind]);
             missing = { kind: 'picks', count: block.plus - made.plus + (block.minus - made.minus) };

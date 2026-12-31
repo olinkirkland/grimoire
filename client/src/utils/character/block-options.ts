@@ -3,7 +3,6 @@ import { PATHS_SOURCE, LIST_PREFIX } from '@/schema/primitives';
 import { sourceList } from '@/blocks/options';
 import { itemId, itemLabel, type ListItem } from '@/schema/list';
 import type { World } from '@/schema/world';
-import { coreTalent } from './path-talents';
 
 /** One option a block offers the player, whatever its source. */
 export interface BlockOption {
@@ -12,8 +11,6 @@ export interface BlockOption {
     /** A second line: other names for a path ("Blademaster, Warrior…"). */
     subtitle?: string;
     description?: string;
-    /** Set on a path option: its core talent's name, for the path card. */
-    path?: { coreTalent?: string };
     /** A list item's payload, which a Choice block writes to its `payloadTarget`. */
     payload?: PayloadValue;
 }
@@ -46,8 +43,7 @@ export function sourceOptions(
             id: path.id,
             label: path.name,
             subtitle: path.tagline,
-            description: path.description,
-            path: { coreTalent: coreTalent(world, path.id)?.name }
+            description: path.description
         }));
     }
     const value = fields[source];

@@ -22,26 +22,8 @@ function mount(predicate: (block: ChoiceBlock) => boolean) {
 describe('ChoiceView', () => {
     beforeEach(() => localStorage.clear());
 
-    it('renders path options as path cards and selects on click', async () => {
-        const block = mount((candidate) => candidate.source === 'paths');
-        const cards = [...root.querySelectorAll<HTMLElement>('.path-card')];
-        expect(cards.length).toBeGreaterThan(1);
-        expect(root.querySelector('.toggle-card')).toBeNull();
-        const wizard = cards.find((card) => card.querySelector('h1')?.textContent === 'Wizard');
-        expect(wizard?.querySelector('.path-card__core')?.textContent).toContain('Spellcraft');
-        wizard?.click();
-        await nextTick();
-        expect(useCharacterStore().character.fields[block.bind]).toBe('wizard');
-        expect(wizard?.getAttribute('aria-pressed')).toBe('true');
-    });
-
-    it('keeps toggle cards for other sources', () => {
-        mount((candidate) => candidate.source !== 'paths');
-        expect(root.querySelector('.path-card')).toBeNull();
-    });
-
     it('lays short options in a ruled 4-column ledger and long ones in a 2-column one', () => {
-        mount((candidate) => candidate.source !== 'paths');
+        mount(() => true);
         const list = root.querySelector('.choice__options');
         expect(
             list?.classList.contains('choice__options--short') || list?.classList.contains('choice__options--long')
@@ -50,7 +32,7 @@ describe('ChoiceView', () => {
     });
 
     it('marks the chosen cell and fades the rest at the pick limit', async () => {
-        const block = mount((candidate) => candidate.source !== 'paths' && candidate.pick === 1);
+        const block = mount((candidate) => candidate.pick === 1);
         const cards = () => [...root.querySelectorAll<HTMLElement>('.toggle-card')];
         expect(cards().some((card) => card.classList.contains('dimmed'))).toBe(false);
         cards()[0].click();
