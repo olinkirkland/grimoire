@@ -71,13 +71,19 @@ function press(target: HTMLElement, key: string, init: KeyboardEventInit = {}) {
 
 async function insertVariable(path: string) {
     await click('variable');
-    find(`[data-variable="${path}"]`).click();
-    await nextTick();
+    find(`[data-option="${path}"]`).click();
     await nextTick();
 }
 
-const offered = () =>
-    [...document.body.querySelectorAll<HTMLElement>('[data-variable]')].map((row) => row.dataset.variable);
+const picker = () => find('[data-variable-picker]');
+const pickerInput = () => find<HTMLInputElement>('[data-field="variable"]');
+const offered = () => [...picker().querySelectorAll('[data-option] code')].map((option) => option.textContent);
+
+async function search(text: string) {
+    pickerInput().value = text;
+    pickerInput().dispatchEvent(new Event('input'));
+    await nextTick();
+}
 
 function paste(kind: string, data: string) {
     const event = new Event('paste', { bubbles: true, cancelable: true });
@@ -176,51 +182,56 @@ describe('MarkdownField in rich text', () => {
         expect(content().querySelector('[data-variable-chip]')).not.toBeNull();
     });
 
-    it('inserts a variable picked in the dialog at the text cursor', async () => {
+    it('inserts a variable picked in the combo box at the text cursor', async () => {
         const { value } = await mountField('Born .');
         editor().view.focus();
         select(6);
         await insertVariable('heritage.name');
         expect(value.value).toBe('Born {{heritage.name}}.');
-        expect(find('[data-variables]')).toBeNull();
+        expect(picker()).toBeNull();
         expect(document.activeElement).toBe(content());
         expect(content().querySelector('[data-variable-chip="heritage.name"]')).not.toBeNull();
     });
 
-    it('searches the variables, sorted, and starts over each time', async () => {
-        await mountField('a');
+    it('offers the variables as code, sorted, and inserts the first match with Enter', async () => {
+        const { value, updates } = await mountField('');
         await click('variable');
+        expect(document.activeElement).toBe(pickerInput());
         expect(offered()).toEqual(['heritage.name', 'stats', 'stats.brawn', 'x.y']);
-        const search = async (text: string) => {
-            const input = find<HTMLInputElement>('[data-field="variables-search"]');
-            input.value = text;
-            input.dispatchEvent(new Event('input'));
-            await nextTick();
-        };
-        await search(' STAT');
-        expect(offered()).toEqual(['stats', 'stats.brawn']);
         await search('zzz');
-        expect(find('[data-variables-no-match]')).not.toBeNull();
-        find('[data-variables] [data-action="cancel"]').click();
+        press(pickerInput(), 'Enter');
         await nextTick();
-        await click('variable');
-        expect(offered()).toHaveLength(4);
+        expect(updates).toEqual([]);
+        await search(' BRAWN');
+        expect(offered()).toEqual(['stats.brawn']);
+        press(pickerInput(), 'Enter');
+        await nextTick();
+        expect(value.value).toBe('{{stats.brawn}}');
+        expect(picker()).toBeNull();
     });
 
-    it('closes the dialog on Escape, keeps the key from the page and goes back to the text', async () => {
+    it('closes on Escape, on a second click and when focus leaves', async () => {
         const { updates } = await mountField('a');
         const heard = vi.fn();
         document.addEventListener('keydown', heard);
         await click('variable');
-        const input = find('[data-field="variables-search"]');
-        expect(document.activeElement).toBe(input);
-        press(input, 'Escape');
-        await nextTick();
+        press(pickerInput(), 'Escape');
         await nextTick();
         document.removeEventListener('keydown', heard);
         expect(heard).not.toHaveBeenCalled();
-        expect(find('[data-variables]')).toBeNull();
+        expect(picker()).toBeNull();
         expect(document.activeElement).toBe(content());
+
+        await click('variable');
+        expect(button('variable').getAttribute('aria-expanded')).toBe('true');
+        await click('variable');
+        expect(picker()).toBeNull();
+        expect(document.activeElement).toBe(content());
+
+        await click('variable');
+        pickerInput().blur();
+        await nextTick();
+        expect(picker()).toBeNull();
         expect(updates).toEqual([]);
     });
 });

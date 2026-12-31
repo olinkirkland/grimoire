@@ -1,9 +1,5 @@
 <template>
-    <div
-        class="markdown-controls flex gap-5 w-full absolute top-0 p-2 pb-1.5 mb-2"
-        data-markdown-toolbar
-        @mousedown="keepFocus"
-    >
+    <div class="markdown-controls flex gap-5 w-full p-2 pb-1.5" data-markdown-toolbar @mousedown="keepFocus">
         <div class="flex gap-1">
             <MiniButton
                 v-for="mark in MARKS"
@@ -17,7 +13,12 @@
             >
                 <i :class="`fas fa-${mark}`"></i>
             </MiniButton>
-            <MiniButton :label="t('Designer.Markdown.bind')" data-markdown="variable" @click="emit('variable')">
+            <MiniButton
+                :label="t('Designer.Markdown.bind')"
+                :aria-expanded="choosing"
+                data-markdown="variable"
+                @click="emit('variable')"
+            >
                 <i class="fas fa-link"></i>
             </MiniButton>
         </div>
@@ -37,8 +38,9 @@ import type { Marks, TextMark } from '@/utils/markdown-tokens';
 import { useI18n } from 'vue-i18n';
 import MiniButton from './MiniButton.vue';
 
-// The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection.
-defineProps<{ rich: boolean; marks: Marks; canToggle: Marks }>();
+// The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection;
+// `choosing` is whether the variable picker is open.
+defineProps<{ rich: boolean; marks: Marks; canToggle: Marks; choosing: boolean }>();
 const emit = defineEmits<{
     toggle: [mark: TextMark];
     variable: [];
@@ -58,7 +60,8 @@ function keepFocus(event: MouseEvent) {
     border-bottom: 1px solid var(--input-edge);
 }
 
-[aria-pressed='true'] {
+[aria-pressed='true'],
+[aria-expanded='true'] {
     color: var(--primary-dark);
     background-color: var(--overlay);
 }
