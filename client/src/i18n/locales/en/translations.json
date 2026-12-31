@@ -774,8 +774,8 @@
             "done": "Done"
         },
         "Source": {
-            "list": "A list",
-            "bind": "An earlier answer",
+            "list": "List",
+            "bind": "Answer",
             "bind-label": "Answer",
             "pick-bind": "Pick an answer"
         },
