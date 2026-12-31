@@ -15,7 +15,7 @@
             </MiniButton>
             <MiniButton
                 :label="t('Designer.Markdown.bind')"
-                :aria-expanded="choosing"
+                aria-haspopup="dialog"
                 data-markdown="variable"
                 @click="emit('variable')"
             >
@@ -38,9 +38,8 @@ import type { Marks, TextMark } from '@/utils/markdown-tokens';
 import { useI18n } from 'vue-i18n';
 import MiniButton from './MiniButton.vue';
 
-// The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection;
-// `choosing` is whether the variable picker is open.
-defineProps<{ rich: boolean; marks: Marks; canToggle: Marks; choosing: boolean }>();
+// The toolbar above a MarkdownField. `rich` is the mode the field is in; `marks` are those of the selection.
+defineProps<{ rich: boolean; marks: Marks; canToggle: Marks }>();
 const emit = defineEmits<{
     toggle: [mark: TextMark];
     variable: [];
@@ -56,8 +55,7 @@ function keepFocus(event: MouseEvent) {
 </script>
 
 <style scoped lang="scss">
-[aria-pressed='true'],
-[aria-expanded='true'] {
+[aria-pressed='true'] {
     color: var(--primary-dark);
     background-color: var(--overlay);
 }

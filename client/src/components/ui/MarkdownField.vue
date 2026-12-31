@@ -1,24 +1,17 @@
 <template>
     <div class="markdown-field" data-markdown-field>
         <!-- A press on the header's own padding keeps the focus where it is, like one on the toolbar. -->
-        <div class="markdown-field__header flex flex-col gap-2 p-2 pb-1.5" data-markdown-header @mousedown.self.prevent>
+        <div class="markdown-field__header p-2 pb-1.5" data-markdown-header @mousedown.self.prevent>
             <MarkdownToolbar
                 :rich="rich"
                 :marks="marks"
                 :can-toggle="canToggle"
-                :choosing="choosing"
                 @toggle="toggle"
-                @variable="toggleVariables"
+                @variable="choosing = true"
                 @switch="switchMode"
             />
-            <VariablePicker
-                v-if="choosing"
-                :variables="variables"
-                @pick="insert"
-                @cancel="toggleVariables"
-                @leave="choosing = false"
-            />
         </div>
+        <VariableModal :open="choosing" :variables="variables" @insert="insert" @close="closeVariables" />
         <div class="markdown-field__text" @keydown="onKeydown">
             <component
                 :is="RichTextEditor"
@@ -80,7 +73,7 @@ import { type Marks, type TextMark } from '@/utils/markdown-tokens';
 import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { computed, nextTick, ref, watch } from 'vue';
 import MarkdownToolbar from './MarkdownToolbar.vue';
-import VariablePicker from './VariablePicker.vue';
+import VariableModal from './VariableModal.vue';
 
 // A multi-line text with a toolbar, edited as rich text or as plain markdown (utils/markup.ts). The markdown is the one
 // value both modes work on, and undo covers both. `update` is only emitted when the user changes the text.
@@ -197,14 +190,15 @@ function toggle(mark: TextMark) {
 
 const choosing = ref(false);
 
-/** Opens the variable picker, which takes the focus, or closes it and goes back to the text. */
-function toggleVariables() {
-    choosing.value = !choosing.value;
-    if (!choosing.value) focus();
+/** Closes the variable dialog and goes back to the text, once the dialog has let go of the focus. */
+async function closeVariables() {
+    choosing.value = false;
+    await nextTick();
+    focus();
 }
 
-function insert(path: string) {
-    choosing.value = false;
+async function insert(path: string) {
+    await closeVariables();
     const next = insertVariable(state.value, path, rich.value ? marks.value : undefined);
     commit(next, false);
     show(next);

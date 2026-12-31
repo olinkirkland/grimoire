@@ -69,20 +69,41 @@ function press(target: HTMLElement, key: string, init: KeyboardEventInit = {}) {
     return event;
 }
 
-async function insertVariable(path: string) {
+const dialog = () => find('[data-variable-modal]');
+const variableInput = () => find<HTMLInputElement>('[data-field="variable"]');
+const badge = () => find('[data-variable-badge]')?.textContent?.trim();
+const offered = () =>
+    find('[data-combo-options]').style.display === 'none'
+        ? []
+        : [...dialog().querySelectorAll('[data-option] code')].map((option) => option.textContent);
+
+/** Waits for the dialog to open or close, which moves the focus. */
+async function settle() {
+    for (let tick = 0; tick < 4; tick += 1) await nextTick();
+}
+
+async function openVariables() {
     await click('variable');
-    find(`[data-option="${path}"]`).click();
+    await settle();
+}
+
+async function typeVariable(text: string) {
+    variableInput().value = text;
+    variableInput().dispatchEvent(new Event('input'));
     await nextTick();
 }
 
-const picker = () => find('[data-variable-picker]');
-const pickerInput = () => find<HTMLInputElement>('[data-field="variable"]');
-const offered = () => [...picker().querySelectorAll('[data-option] code')].map((option) => option.textContent);
+/** A button in the dialog's tray. */
+async function clickAction(name: string) {
+    find<HTMLButtonElement>(`[data-variable-modal] [data-action="${name}"]`).click();
+    await settle();
+}
 
-async function search(text: string) {
-    pickerInput().value = text;
-    pickerInput().dispatchEvent(new Event('input'));
+async function insertVariable(path: string) {
+    await openVariables();
+    find(`[data-option="${path}"]`).click();
     await nextTick();
+    await clickAction('insert-variable');
 }
 
 function paste(kind: string, data: string) {
@@ -97,15 +118,6 @@ function paste(kind: string, data: string) {
 }
 
 describe('MarkdownField in rich text', () => {
-    it('opens the variables in the header, between the buttons and the text', async () => {
-        await mountField('one');
-        await click('variable');
-        const header = find('[data-markdown-header]');
-        expect([...header.children]).toEqual([find('[data-markdown-toolbar]'), picker()]);
-        expect(header.nextElementSibling?.contains(content())).toBe(true);
-        expect(header.nextElementSibling?.contains(area())).toBe(true);
-    });
-
     it.each(['**a** _b_\n\n{{ x.y }} **c', '', 'one\r\ntwo\n', '_**a**_ 2 * 3 {{no var}}'])(
         'opens %j without an update, also when only the selection moves',
         async (text) => {
@@ -191,56 +203,88 @@ describe('MarkdownField in rich text', () => {
         expect(content().querySelector('[data-variable-chip]')).not.toBeNull();
     });
 
-    it('inserts a variable picked in the combo box at the text cursor', async () => {
+    it('inserts a variable picked in the dialog at the text cursor', async () => {
         const { value } = await mountField('Born .');
         editor().view.focus();
         select(6);
         await insertVariable('heritage.name');
         expect(value.value).toBe('Born {{heritage.name}}.');
-        expect(picker()).toBeNull();
+        expect(dialog()).toBeNull();
         expect(document.activeElement).toBe(content());
         expect(content().querySelector('[data-variable-chip="heritage.name"]')).not.toBeNull();
     });
 
-    it('offers the variables as code, sorted, and inserts the first match with Enter', async () => {
-        const { value, updates } = await mountField('');
-        await click('variable');
-        expect(document.activeElement).toBe(pickerInput());
+    it('offers the variables as code, sorted, and says whether the typed one is among them', async () => {
+        const { updates } = await mountField('');
+        await openVariables();
+        const insertButton = find<HTMLButtonElement>('[data-action="insert-variable"]');
+        expect(document.activeElement).toBe(variableInput());
         expect(offered()).toEqual(['heritage.name', 'stats', 'stats.brawn', 'x.y']);
-        await search('zzz');
-        press(pickerInput(), 'Enter');
-        await nextTick();
-        expect(updates).toEqual([]);
-        await search(' BRAWN');
+        expect(badge()).toBeUndefined();
+        expect(insertButton.disabled).toBe(true);
+        await typeVariable('stats');
+        expect(offered()).toEqual(['stats', 'stats.brawn']);
+        expect(badge()).toBe('VALID');
+        await typeVariable(' BRAWN');
         expect(offered()).toEqual(['stats.brawn']);
-        press(pickerInput(), 'Enter');
-        await nextTick();
-        expect(value.value).toBe('{{stats.brawn}}');
-        expect(picker()).toBeNull();
+        expect(badge()).toBe('INVALID');
+        expect(insertButton.disabled).toBe(false);
+        await typeVariable(' ');
+        expect(badge()).toBeUndefined();
+        expect(insertButton.disabled).toBe(true);
+        find('[data-variable-form]').dispatchEvent(new Event('submit', { cancelable: true }));
+        await settle();
+        expect(dialog()).not.toBeNull();
+        expect(updates).toEqual([]);
     });
 
-    it('closes on Escape, on a second click and when focus leaves', async () => {
+    it('fills in the highlighted variable with Enter, and leaves the next Enter to the form', async () => {
+        const { value } = await mountField('');
+        await openVariables();
+        press(variableInput(), 'ArrowDown');
+        await nextTick();
+        expect(press(variableInput(), 'Enter').defaultPrevented).toBe(true);
+        await nextTick();
+        expect(variableInput().value).toBe('heritage.name');
+        expect(offered()).toEqual([]);
+        expect(value.value).toBe('');
+        expect(press(variableInput(), 'Enter').defaultPrevented).toBe(false);
+        find('[data-variable-form]').dispatchEvent(new Event('submit', { cancelable: true }));
+        await settle();
+        expect(value.value).toBe('{{heritage.name}}');
+    });
+
+    it('inserts a typed variable that is not in the list', async () => {
+        const { value } = await mountField('');
+        await openVariables();
+        await typeVariable(' later.on ');
+        await clickAction('insert-variable');
+        expect(value.value).toBe('{{later.on}}');
+        await openVariables();
+        expect(variableInput().value).toBe('');
+        await typeVariable('Two words');
+        await clickAction('insert-variable');
+        expect(value.value).toBe('{{later.on}}{{Two words}}');
+    });
+
+    it('inserts nothing on Cancel or Escape, which closes an open list first', async () => {
         const { updates } = await mountField('a');
-        const heard = vi.fn();
-        document.addEventListener('keydown', heard);
-        await click('variable');
-        press(pickerInput(), 'Escape');
-        await nextTick();
-        document.removeEventListener('keydown', heard);
-        expect(heard).not.toHaveBeenCalled();
-        expect(picker()).toBeNull();
+        await openVariables();
+        await typeVariable('x');
+        press(variableInput(), 'Escape');
+        await settle();
+        expect(dialog()).not.toBeNull();
+        expect(offered()).toEqual([]);
+        press(variableInput(), 'Escape');
+        await settle();
+        expect(dialog()).toBeNull();
         expect(document.activeElement).toBe(content());
 
-        await click('variable');
-        expect(button('variable').getAttribute('aria-expanded')).toBe('true');
-        await click('variable');
-        expect(picker()).toBeNull();
+        await openVariables();
+        await typeVariable('x.y');
+        await clickAction('cancel');
+        expect(dialog()).toBeNull();
         expect(document.activeElement).toBe(content());
-
-        await click('variable');
-        pickerInput().blur();
-        await nextTick();
-        expect(picker()).toBeNull();
         expect(updates).toEqual([]);
     });
 });

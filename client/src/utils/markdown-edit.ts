@@ -11,7 +11,6 @@ import {
     spotAfter,
     spotBefore,
     type Marks,
-    type MarkdownToken,
     type TextMark
 } from './markdown-tokens';
 import { mergeMarkdown } from './markdown-write';
@@ -78,7 +77,10 @@ export function toggleMarkers({ text, start }: TextSelectionState, mark: TextMar
     return { text: before + marker + marker + after, ...at(start + marker.length) };
 }
 
-/** Puts `{{path}}` in place of the selection, with `marks` or else the marks of the text it replaces. */
+/**
+ * Puts `{{path}}` in place of the selection, with `marks` or else the marks of the text it replaces. A path that can't be
+ * a variable goes in as the text it is.
+ */
 export function insertVariable(state: TextSelectionState, path: string, marks?: Marks): TextSelectionState {
     const { text, start, end } = state;
     const raw = `{{${path}}}`;
@@ -89,13 +91,10 @@ export function insertVariable(state: TextSelectionState, path: string, marks?: 
     const source = readMarkdown(text);
     const from = spotBefore(source, start).index;
     const to = spotAfter(source, end).index;
-    const token: MarkdownToken = {
-        kind: 'variable',
-        text: path,
-        ...(marks ?? marksOf(source.tokens[from] ?? NO_MARKS))
-    };
-    const merged = mergeMarkdown(source, [...source.tokens.slice(0, from), token, ...source.tokens.slice(to)]);
+    const wanted = marks ?? marksOf(source.tokens[from] ?? NO_MARKS);
+    const added = readMarkdown(raw).tokens.map((token) => ({ ...token, ...wanted }));
+    const merged = mergeMarkdown(source, [...source.tokens.slice(0, from), ...added, ...source.tokens.slice(to)]);
     const result = readMarkdown(merged.text);
-    const cursor = merged.editEnd ?? cursorOffset(result, from + 1, token);
+    const cursor = merged.editEnd ?? cursorOffset(result, from + added.length, wanted);
     return { text: merged.text, start: cursor, end: cursor };
 }

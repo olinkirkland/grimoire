@@ -151,6 +151,7 @@ describe('toolbar edits', () => {
         expect(insertVariable(at('**a **', 4), 'x.y')).toEqual(at('**a {{x.y}}**', 11));
         expect(insertVariable(at('a ', 2), 'x', { bold: true, italic: false })).toEqual(at('a **{{x}}**', 9));
         expect(insertVariable({ text: 'a bc d', start: 2, end: 4 }, 'x')).toEqual(at('a {{x}} d', 7));
+        expect(insertVariable(at('a ', 2), 'Two words', NO_MARKS)).toEqual(at('a {{Two words}}', 15));
         expect(isVariablePath('heritage.name')).toBe(true);
         for (const path of ['', 'Two words', 'a..b', 'x}} {{y', ' a']) expect(isVariablePath(path), path).toBe(false);
     });
