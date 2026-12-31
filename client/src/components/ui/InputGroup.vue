@@ -92,8 +92,8 @@ function onPressEnterKey() {
 
 .input-group {
     border-radius: var(--radius);
-    height: 3.2rem;
-    min-height: 3.2rem;
+    height: var(--control-height);
+    min-height: var(--control-height);
     background-color: var(--input-fill);
     border: 1px solid var(--input-edge);
 

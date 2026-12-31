@@ -114,6 +114,11 @@ const { cutOff, measure } = useCutOff(tagText, () => props.label);
     }
 }
 
+// The box's border counts toward the height, so the control inside is that much shorter.
+.field__control {
+    --control-height: calc(3.2rem - 2px);
+}
+
 // The control inside loses its own frame (important: the inputs' own hover and focus rules are as specific).
 .field__control :deep(:is(input, select, button)) {
     background-color: transparent !important;

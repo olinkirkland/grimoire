@@ -75,6 +75,7 @@
     --button-radius: var(--radius);
     --button-padding: 1.25rem;
     --button-lift: -0.25rem;
+    --control-height: 3.2rem; // Buttons, one-line inputs, dropdowns and Data Tree rows
     --button-slab: block; // `none` for a flat button
     --button-press-brightness: 0.95; // The face's filter while pressed
     --button-press-ring: none; // Box shadow of a pressed face (inside it, so it never shifts or clips)

@@ -50,7 +50,7 @@ button {
 
 .btn__content {
     top: var(--button-lift);
-    height: 3.2rem;
+    height: var(--control-height);
     padding: 0 var(--button-padding);
     border-radius: var(--button-radius);
     background-color: var(--button-fill);

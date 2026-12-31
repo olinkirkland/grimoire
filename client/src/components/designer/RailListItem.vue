@@ -4,13 +4,14 @@
         :class="{
             'rail-item--current': current,
             'rail-item--indent px-5': indent,
+            'rail-item--compact': compact,
             'drag-host': handle,
             'hover-fill': !current
         }"
     >
         <button
-            class="rail-item__select flex items-center gap-2 grow min-w-0 px-3 py-2"
-            :class="{ 'rail-item__select--handled': handle }"
+            class="rail-item__select flex items-center gap-2 grow min-w-0 px-3"
+            :class="[compact ? 'self-stretch' : 'py-2', { 'rail-item__select--handled': handle }]"
             :aria-current="current ? ariaCurrent : undefined"
             :aria-label="ariaLabel"
             :data-action="selectAction"
@@ -36,6 +37,8 @@ withDefaults(
         current: boolean;
         handle?: boolean;
         indent?: boolean;
+        /** As high as a button (Data Tree rows). */
+        compact?: boolean;
         ariaCurrent?: 'step' | 'page' | 'true';
         ariaLabel?: string;
         selectAction: string;
@@ -50,6 +53,10 @@ const emit = defineEmits<{ select: [] }>();
     border-radius: var(--radius);
     border: 1px solid transparent;
     color: var(--surface-dark);
+}
+
+.rail-item--compact {
+    min-height: var(--control-height);
 }
 
 .rail-item--indent::before {
