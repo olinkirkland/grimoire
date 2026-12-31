@@ -296,7 +296,7 @@
         "TestInspector": {
             "title": "Test character",
             "copy": "Copy as JSON",
-            "copied": "Copied to the clipboard.",
+            "copied": "Copied",
             "copy-failed": "Couldn't copy to the clipboard.",
             "reset": "Reset the test character",
             "root": "character"

@@ -7,8 +7,12 @@
         <header class="flex items-center justify-between gap-3">
             <h3 class="small-heading">{{ t('Designer.TestInspector.title') }}</h3>
             <div class="flex items-center gap-1">
-                <MiniButton :label="t('Designer.TestInspector.copy')" data-action="copy-test" @click="copy">
-                    <i class="fas fa-copy" aria-hidden="true"></i>
+                <MiniButton
+                    :label="t(copied ? 'Designer.TestInspector.copied' : 'Designer.TestInspector.copy')"
+                    data-action="copy-test"
+                    @click="copy"
+                >
+                    <i class="fas" :class="copied ? 'fa-check' : 'fa-copy'" aria-hidden="true"></i>
                 </MiniButton>
                 <MiniButton
                     :label="t('Designer.TestInspector.reset')"
@@ -19,7 +23,7 @@
                 </MiniButton>
             </div>
         </header>
-        <p v-if="status" class="muted" role="status">{{ status }}</p>
+        <p v-if="copyFailed" class="muted" role="alert">{{ t('Designer.TestInspector.copy-failed') }}</p>
         <JsonView class="grow" :data="designer.testFields" :label="t('Designer.TestInspector.root')" hide-root />
     </aside>
 </template>
@@ -28,7 +32,7 @@
 import JsonView from '@/components/JsonView.vue';
 import { useDesignerStore } from '@/store/designer-store';
 import { copyText } from '@/utils/storage/file-util';
-import { ref, watch } from 'vue';
+import { onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import MiniButton from '../ui/MiniButton.vue';
 
@@ -36,18 +40,27 @@ import MiniButton from '../ui/MiniButton.vue';
 // now, under a toolbar with buttons that copy and clear them.
 const { t } = useI18n();
 const designer = useDesignerStore();
-/** Says whether the last copy worked, until the answers change. */
-const status = ref('');
+/** How long the copy button shows a checkmark after a copy, in ms. */
+const COPIED_MS = 2000;
+const copied = ref(false);
+/** The last copy failed; cleared when the answers change. */
+const copyFailed = ref(false);
+let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
 watch(
     () => designer.testFields,
-    () => (status.value = '')
+    () => (copyFailed.value = false)
 );
 
 async function copy() {
-    const copied = await copyText(JSON.stringify(designer.testFields, null, 4));
-    status.value = t(copied ? 'Designer.TestInspector.copied' : 'Designer.TestInspector.copy-failed');
+    const worked = await copyText(JSON.stringify(designer.testFields, null, 4));
+    clearTimeout(copiedTimer);
+    copied.value = worked;
+    copyFailed.value = !worked;
+    if (worked) copiedTimer = setTimeout(() => (copied.value = false), COPIED_MS);
 }
+
+onUnmounted(() => clearTimeout(copiedTimer));
 </script>
 
 <style scoped lang="scss">
