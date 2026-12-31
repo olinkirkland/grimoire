@@ -42,14 +42,14 @@ async function click(element: Element | null | undefined) {
 describe('List Suggestion', () => {
     beforeEach(() => localStorage.clear());
 
-    it('shows Randomize and More options as links below the input, and no panel', () => {
+    it('shows Randomize and Suggestions as links below the input, and no panel', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         mount(TextFieldView, block, pinia);
         expect(root.querySelector('[data-field-box] button')).toBeNull();
         const links = [...root.querySelectorAll('.field + [data-suggestion-links] button')];
-        expect(links.map((link) => link.textContent?.trim())).toEqual(['Randomize', 'More options']);
-        expect(links.map((link) => link.getAttribute('aria-label'))).toEqual(['Randomize', 'More options']);
+        expect(links.map((link) => link.textContent?.trim())).toEqual(['Randomize', 'Suggestions']);
+        expect(links.map((link) => link.getAttribute('aria-label'))).toEqual(['Randomize', 'Suggestions']);
         expect(root.querySelector('[data-suggestion]')).toBeNull();
         expect(root.textContent).not.toContain(block.suggestion?.text);
     });
@@ -88,7 +88,7 @@ describe('List Suggestion', () => {
         expect(value).not.toMatch(/[{}]/);
     });
 
-    it('hides More options with one list and no templates', () => {
+    it('hides Suggestions with one list and no templates', () => {
         const pinia = setup();
         const block = worldBlock<TextFieldBlock>('heritage.name');
         block.suggestion = { type: 'list', lists: ['story.traits'] };
@@ -127,7 +127,7 @@ describe('List Suggestion', () => {
             const randomize = entry.querySelector('.field + div [data-action="randomize"]');
             expect(randomize?.getAttribute('aria-label')).toBe(`Randomize entry #${index + 1}`);
             expect(entry.querySelector('[data-action="suggestion-modal"]')?.getAttribute('aria-label')).toBe(
-                `More options for entry #${index + 1}`
+                `Suggestions for entry #${index + 1}`
             );
         }
     });

@@ -154,8 +154,8 @@
         "Suggestion": {
             "randomize": "Randomize",
             "randomize-entry": "Randomize entry #{n}",
-            "more": "More options",
-            "more-entry": "More options for entry #{n}",
+            "more": "Suggestions",
+            "more-entry": "Suggestions for entry #{n}",
             "title": "Suggestion",
             "template": "Template",
             "reroll": "Reroll {list}: {word}",
