@@ -380,7 +380,9 @@
             "redo": "Redo",
             "bold": "Bold",
             "italic": "Italic",
-            "bind": "Bind",
+            "bind": "Insert a variable",
+            "bind-invalid": "Type a bind such as heritage.name.",
+            "insert": "Insert",
             "to-rich-text": "Switch to Rich Text",
             "to-markdown": "Switch to Markdown"
         },
@@ -421,7 +423,6 @@
             "other-placeholder": "Type a value",
             "body": "Text",
             "markup-hint": "**bold** for game terms, _italic_ for examples.",
-            "text-body-hint": "Supports **bold**, _italic_ and {'{{'}bind.path{'}}'} variables, which show the character’s answer at that bind: “Born {'{{'}heritage.name{'}}'}.”",
             "badge": "Badge",
             "badge-hint": "The ribbon’s text, such as “Guide” or “Optional”. Leave it empty for no ribbon.",
             "badge-color": "Badge color",

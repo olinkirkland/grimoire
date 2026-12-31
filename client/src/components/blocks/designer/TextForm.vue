@@ -5,7 +5,6 @@
             name="body"
             multiline
             markdown
-            :hint="t('Designer.Field.text-body-hint')"
             :value="fields.body"
             @update="set('body', $event)"
         />
