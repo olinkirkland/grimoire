@@ -26,6 +26,7 @@ async function mountField(initial: string) {
             name: 'body',
             multiline: true,
             markdown: true,
+            variables: ['x.y', 'stats', 'heritage.name', 'stats.brawn'],
             value: value.value,
             onUpdate: (next) => {
                 updates.push(next);
@@ -70,13 +71,13 @@ function press(target: HTMLElement, key: string, init: KeyboardEventInit = {}) {
 
 async function insertVariable(path: string) {
     await click('variable');
-    const input = find<HTMLInputElement>('[data-field="variable-path"]');
-    input.value = path;
-    input.dispatchEvent(new Event('input'));
+    find(`[data-variable="${path}"]`).click();
     await nextTick();
-    find('[data-action="insert-variable"]').click();
     await nextTick();
 }
+
+const offered = () =>
+    [...document.body.querySelectorAll<HTMLElement>('[data-variable]')].map((row) => row.dataset.variable);
 
 function paste(kind: string, data: string) {
     const event = new Event('paste', { bubbles: true, cancelable: true });
@@ -167,7 +168,7 @@ describe('MarkdownField in rich text', () => {
         paste('text/html', '<h1>Big</h1><p><b>a</b> <u>b</u><br><a href="x">c</a> <i>d</i></p>');
         expect(value.value).toBe('Big\n**a** b\nc _d_');
         await nextTick();
-        await click('undo');
+        press(content(), 'z', { ctrlKey: true });
         expect(value.value).toBe('');
         paste('text/plain', '**a**\n\n# {{x.y}}');
         expect(value.value).toBe('**a**\n\n# {{x.y}}');
@@ -175,36 +176,52 @@ describe('MarkdownField in rich text', () => {
         expect(content().querySelector('[data-variable-chip]')).not.toBeNull();
     });
 
-    it('inserts a variable at the text cursor, and refuses text that is not a bind', async () => {
-        const { value, updates } = await mountField('Born .');
+    it('inserts a variable picked in the dialog at the text cursor', async () => {
+        const { value } = await mountField('Born .');
+        editor().view.focus();
         select(6);
-        await insertVariable('Two words');
-        expect(updates).toEqual([]);
-        expect(find('[data-variable-form] [data-field-error]')).not.toBeNull();
-        const input = find<HTMLInputElement>('[data-field="variable-path"]');
-        input.value = 'heritage.name';
-        input.dispatchEvent(new Event('input'));
-        await nextTick();
-        find('[data-action="insert-variable"]').click();
-        await nextTick();
+        await insertVariable('heritage.name');
         expect(value.value).toBe('Born {{heritage.name}}.');
-        expect(find('[data-variable-form]')).toBeNull();
+        expect(find('[data-variables]')).toBeNull();
         expect(document.activeElement).toBe(content());
         expect(content().querySelector('[data-variable-chip="heritage.name"]')).not.toBeNull();
     });
 
-    it('closes the popover on Escape, keeps the key from the page and goes back to the text', async () => {
+    it('searches the variables, sorted, and starts over each time', async () => {
         await mountField('a');
+        await click('variable');
+        expect(offered()).toEqual(['heritage.name', 'stats', 'stats.brawn', 'x.y']);
+        const search = async (text: string) => {
+            const input = find<HTMLInputElement>('[data-field="variables-search"]');
+            input.value = text;
+            input.dispatchEvent(new Event('input'));
+            await nextTick();
+        };
+        await search(' STAT');
+        expect(offered()).toEqual(['stats', 'stats.brawn']);
+        await search('zzz');
+        expect(find('[data-variables-no-match]')).not.toBeNull();
+        find('[data-variables] [data-action="cancel"]').click();
+        await nextTick();
+        await click('variable');
+        expect(offered()).toHaveLength(4);
+    });
+
+    it('closes the dialog on Escape, keeps the key from the page and goes back to the text', async () => {
+        const { updates } = await mountField('a');
         const heard = vi.fn();
         document.addEventListener('keydown', heard);
         await click('variable');
-        expect(document.activeElement).toBe(find('[data-field="variable-path"]'));
-        press(find('[data-field="variable-path"]'), 'Escape');
+        const input = find('[data-field="variables-search"]');
+        expect(document.activeElement).toBe(input);
+        press(input, 'Escape');
+        await nextTick();
         await nextTick();
         document.removeEventListener('keydown', heard);
         expect(heard).not.toHaveBeenCalled();
-        expect(find('[data-variable-form]')).toBeNull();
+        expect(find('[data-variables]')).toBeNull();
         expect(document.activeElement).toBe(content());
+        expect(updates).toEqual([]);
     });
 });
 
@@ -217,7 +234,8 @@ describe('MarkdownField focus', () => {
         expect(document.activeElement).toBe(document.body);
         await click('bold');
         expect(document.activeElement).toBe(field());
-        await click('undo');
+        press(field(), 'z', { ctrlKey: true });
+        await nextTick();
         if (rich) select(1, 4);
         else {
             area().setSelectionRange(0, 3);
@@ -272,22 +290,20 @@ describe('MarkdownField in Markdown', () => {
 });
 
 describe('MarkdownField undo', () => {
-    it('undoes and redoes with the buttons, across a switch of mode', async () => {
+    it('undoes and redoes toolbar changes, across a switch of mode', async () => {
         const { value } = await mountField('_**a**_ b');
-        expect(button('undo').disabled).toBe(true);
         select(3, 4);
         await click('bold');
         expect(value.value).toBe('_**a**_ **b**');
         await click('mode');
-        await click('undo');
+        press(area(), 'z', { ctrlKey: true });
         expect(value.value).toBe('_**a**_ b');
         expect(area().value).toBe('_**a**_ b');
-        expect(button('undo').disabled).toBe(true);
         await click('mode');
-        await click('redo');
+        press(content(), 'y', { ctrlKey: true });
+        await nextTick();
         expect(value.value).toBe('_**a**_ **b**');
         expect(content().querySelectorAll('strong')).toHaveLength(2);
-        expect(button('redo').disabled).toBe(true);
     });
 
     it('takes the undo keys itself, typing without a pause as one step', async () => {
@@ -331,6 +347,7 @@ describe('MarkdownField changed from outside', () => {
         expect(area().value).toBe('**two**');
         if (rich) expect(content().querySelector('strong')?.textContent).toBe('two');
         expect(updates).toEqual([]);
-        expect(button('undo').disabled).toBe(true);
+        press(rich ? content() : area(), 'z', { ctrlKey: true });
+        expect(value.value).toBe('**two**');
     });
 });

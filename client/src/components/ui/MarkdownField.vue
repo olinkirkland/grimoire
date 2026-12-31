@@ -36,15 +36,11 @@
             :rich="rich"
             :marks="marks"
             :can-toggle="canToggle"
-            :can-undo="history.canUndo.value"
-            :can-redo="history.canRedo.value"
-            @undo="step('undo')"
-            @redo="step('redo')"
             @toggle="toggle"
-            @insert="insert"
-            @cancel="focus"
+            @variable="choosing = true"
             @switch="switchMode"
         />
+        <VariableModal :open="choosing" :variables="variables" @close="closeVariables" @pick="insert" />
     </div>
 </template>
 
@@ -73,6 +69,7 @@ import { type Marks, type TextMark } from '@/utils/markdown-tokens';
 import { NO_AUTOFILL } from '@/utils/ui/no-autofill';
 import { computed, nextTick, ref, watch } from 'vue';
 import MarkdownToolbar from './MarkdownToolbar.vue';
+import VariableModal from './VariableModal.vue';
 
 // A multi-line text with a toolbar, edited as rich text or as plain markdown (utils/markup.ts). The markdown is the one
 // value both modes work on, and undo covers both. `update` is only emitted when the user changes the text.
@@ -83,6 +80,8 @@ const props = defineProps<{
     name?: string;
     placeholder?: string;
     invalid?: boolean;
+    /** What the Variable button offers to insert. */
+    variables: readonly string[];
 }>();
 const emit = defineEmits<{ update: [value: string]; blur: [] }>();
 
@@ -185,7 +184,17 @@ function toggle(mark: TextMark) {
     show(next);
 }
 
-function insert(path: string) {
+const choosing = ref(false);
+
+/** Closes the variable dialog and goes back to the text, once the dialog has let go of the focus. */
+async function closeVariables() {
+    choosing.value = false;
+    await nextTick();
+    focus();
+}
+
+async function insert(path: string) {
+    await closeVariables();
     const next = insertVariable(state.value, path, rich.value ? marks.value : undefined);
     commit(next, false);
     show(next);

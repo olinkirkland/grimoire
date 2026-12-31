@@ -3,6 +3,7 @@ import {
     blockIssues,
     blockRecord,
     draftRefs,
+    draftVariables,
     listValue,
     numberValue,
     setField,
@@ -56,5 +57,25 @@ describe('block field helpers', () => {
         };
         expect(draftRefs(document)).toEqual({ lists: ['folk', 'mood'], binds: ['name', 'spell'] });
         expect(draftRefs({})).toEqual({ lists: [], binds: [] });
+    });
+
+    it('offers every bind as a variable, with the parts of answers that have them', () => {
+        const stats = { type: 'stats', bind: 'stats', stats: [{ id: 'brawn' }, { id: '' }, null] };
+        const document = {
+            steps: [
+                { blocks: [stats, { type: 'text-field', bind: 'Not a path' }] },
+                { blocks: [{ type: 'frame', blocks: [{ type: 'plus-minus', bind: 'traits' }] }] }
+            ],
+            talents: [{ blocks: [{ type: 'text-field', bind: 'talents.x.pet' }] }]
+        };
+        expect(draftVariables(document)).toEqual([
+            'stats',
+            'stats.brawn',
+            'traits',
+            'traits.plus',
+            'traits.minus',
+            'talents.x.pet'
+        ]);
+        expect(draftVariables({})).toEqual([]);
     });
 });

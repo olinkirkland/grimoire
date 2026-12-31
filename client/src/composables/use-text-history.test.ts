@@ -26,10 +26,9 @@ describe('useTextHistory', () => {
         const history = useTextHistory();
         history.record(at(''), false);
         history.undo(at('a'));
-        expect(history.canRedo.value).toBe(true);
         history.record(at(''), false);
-        expect(history.canRedo.value).toBe(false);
+        expect(history.redo(at('b'))).toBeNull();
         history.reset();
-        expect(history.canUndo.value).toBe(false);
+        expect(history.undo(at('b'))).toBeNull();
     });
 });
